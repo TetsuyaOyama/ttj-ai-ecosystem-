@@ -107,6 +107,19 @@ footer a{color:var(--gold-l)}
 <figcaption>図3：パニックは不要、引っ越しは必要。古い鍵に最新の二重ロックを足していくのが移行期の正解である。</figcaption>
 </figure>
 
+
+<h2>最新動向：11月29〜30日、専門家たちが動き出した</h2>
+<p>週末に入り、噂は「専門家の対応」という新しい局面に入った。ここが一番新しくて、一番大事な部分だ。</p>
+<ul class="compact">
+<li><strong>暗号学者21人が CIRG を結成（11月29日）。</strong>Dan Boneh（Stanford）、Matthew Green（Johns Hopkins）、Yael Tauman Kalai、Vinod Vaikuntanathan（いずれもMIT）らが名を連ねる独立レビュー組織「Cryptography Incident Review Group」が公開された。目的は、暗号解読の進展が出たときに「どう開示し、影響を受ける側へどう伝え、どう備えるか」を助言すること。ただし最初の公式声明は11月30日時点で「近日公開（forthcoming）」のままで、まだ出ていない。Weis がリンクを共有したことで「Anthropic の発表だ」と誤読が広がり、本人が「独立組織であり、発表ではない」と火消しに回った。</li>
+<li><strong>当事者周辺から否定寄りの声。</strong>MIT の Vaikuntanathan はオンラインの主張について「一部は誇張、一部は誤り」という趣旨の見解を示したと報じられている。Coinbase や Blockstream の Adam Back からも「差し迫った脅威は観測されていない」という趣旨の反応があった。</li>
+<li><strong>セキュリティ研究者 Marcus Hutchins の冷や水。</strong>「現行最速の因数分解手法でも、地球上の全GPUを使っても RSA-2048 を1つ割るのに数千年かかるだろう」という趣旨で、無責任な主張だと批判した。</li>
+<li><strong>金融当局まで届いた。</strong>英 Guardian（11月28日）は、イングランド銀行の Andrew Bailey 総裁がこの暗号突破への懸念に言及したことまで報じた。噂がテック界の内輪話を超えた証拠である。</li>
+<li><strong>「11月30日にラボが発表する」という予告は、実現しなかった。</strong>11月30日時点で、Anthropic・OpenAI・Google のいずれからも声明はなく、NIST・CISA など当局の注意喚起も、主要クラウドや認証局による緊急の鍵ローテーションも確認されていない。</li>
+<li><strong>そもそも「Anthropic の成果」は格子（lattice）の話かもしれない。</strong>11月16〜17日に MIT で開かれた非公開の Lattice Frontier Workshop のプログラムには「Anthropic の成果を理解する」という枠があり、11月29日に「Discussion」と改名された、という報告がある。格子はポスト量子暗号の基盤技術の系統であり、RSA の因数分解とは別物だ。噂の「爆弾」の正体が、そもそも RSA ですらない可能性が残る。</li>
+</ul>
+<p>なお、AIによる暗号解読の「本物の進展」もちゃんと存在する。Anthropic は2026年7月、署名方式の候補 HAWK や、ラウンド数を減らした AES-128 への攻撃を公表している。いずれも実運用システムへの実害はないが、「AIが暗号解読の研究速度を上げている」こと自体は事実だ。噂は誇張でも、方向感まで否定する必要はない。</p>
+
 <h2>まとめ：噂は因数分解できなかったが、教訓は残った</h2>
 <ul class="compact">
 <li>「AIがRSA-2048を破った」は、2026年12月1日時点で<strong>証拠ゼロの噂</strong>。素数が出ていない以上、それ以上でも以下でもない。</li>
@@ -125,6 +138,8 @@ footer a{color:var(--gold-l)}
 <li>PostQuantum.com による RSA-896 と計算量スケーリングの分析</li>
 <li>NIST IR 8547 “Transition to Post-Quantum Cryptography Standards” 最終版（2026-10-27）</li>
 <li>Reuters / SecurityAffairs（BSI の「精査中」回答、2026-11-30）</li>
+<li>SOCRadar / KuCoin News / Asia Daily ほか（CIRG 結成、専門家の反応、11月30日時点の状況、2026-11-30）</li>
+<li>The Guardian（2026-11-28、Bailey 総裁の言及を含む報道）</li>
 <li>本記事の見出し・比喩・図解アイデアの一部は Gemini 4 Neon（Google AI Ultra）で生成し、数字と事実は上記ソースで検証のうえ編集した（2026-12-01）。</li>
 </ul>
 </div></main>
