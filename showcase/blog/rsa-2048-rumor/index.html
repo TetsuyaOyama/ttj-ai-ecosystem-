@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「何人かから聞いた」では世界は滅びない ― RSA-2048の噂を因数分解する | TTJ Blog</title>
+<meta name="description" content="「AIがRSA-2048を破った」という未確認の噂を、因数分解記録・専門家の発言・NISTの移行計画まで検証しながらユーモアたっぷりに解説。結論：証拠はゼロ、でも引っ越し準備は本物です。">
+<style>
+:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+header{background:var(--navy);color:#F5F1E3;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:var(--gold);font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px}
+.sub{color:#C7D2E2;font-size:.98rem;margin:0}
+.meta{margin-top:18px;font-size:.82rem;color:#8CA3C4;font-family:monospace}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout.red{border-left-color:var(--red)}
+.callout .ttl{font-weight:700;color:var(--navy);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:#7a5d00}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 004 · CRYPTO RUMOR</p>
+<h1>「何人かから聞いた」では<br>世界は滅びない</h1>
+<p class="sub">― 「AIがRSA-2048を破った」噂を、冷静に因数分解してみた ―</p>
+<p class="meta">元ネタ: Franz Bruckhoff の投稿群と一連の報道（2026-11）／ 膨らまし: Gemini 4 Neon ／ 事実検証: 編集部（2026-12-01）</p>
+</div></header>
+<main><div class="wrap">
+
+<p class="lead">2026年11月末、Xのタイムラインがざわついた。「フロンティアAIラボのひとつが、2048ビットRSAを破ったらしい」。銀行もウォレットもパスワード金庫も守る現代の錠前が、AIに開けられた――という噂だ。Elon Musk まで「何人かから聞いた」と反応し、火に油が注がれた。</p>
+<p>だが、暗号の世界には美しいルールがある。<strong>因数分解は、証明が一瞬で終わる</strong>。破ったのなら、2つの素数を並べて見せればいい。掛け算すれば誰でも1秒で確かめられる。金庫を破ったと自慢するなら、中身を見せれば済む話だ。では、その素数はどこにあるのか。答え：<strong>どこにもない</strong>。公開された証拠は、2026年12月1日現在、ゼロである。</p>
+
+<figure>
+<svg viewBox="0 0 760 210" role="img" aria-label="2026年9月の因数分解記録から11月の噂拡散までの年表">
+<rect width="760" height="210" fill="#0B1F3A" rx="8"/>
+<line x1="30" y1="105" x2="730" y2="105" stroke="#C9A227" stroke-width="3"/>
+<g font-family="sans-serif" font-size="11.5">
+<circle cx="80" cy="105" r="7" fill="#2E7D4F"/><text x="80" y="66" fill="#DFF3E4" text-anchor="middle" font-weight="bold">9/3</text><text x="80" y="140" fill="#C7D2E2" text-anchor="middle">RSA-260 分解</text><text x="80" y="157" fill="#C7D2E2" text-anchor="middle">（Cognition+Devin）</text>
+<circle cx="215" cy="105" r="7" fill="#2E7D4F"/><text x="215" y="66" fill="#DFF3E4" text-anchor="middle" font-weight="bold">9/19</text><text x="215" y="140" fill="#C7D2E2" text-anchor="middle">RSA-896 分解</text><text x="215" y="157" fill="#C7D2E2" text-anchor="middle">（Anthropic Weis+Claude）</text>
+<circle cx="350" cy="105" r="7" fill="#EEDDA0"/><text x="350" y="66" fill="#EEDDA0" text-anchor="middle" font-weight="bold">11/15頃</text><text x="350" y="140" fill="#C7D2E2" text-anchor="middle">Xで噂が回り始める</text>
+<circle cx="470" cy="105" r="7" fill="#EEDDA0"/><text x="470" y="66" fill="#EEDDA0" text-anchor="middle" font-weight="bold">11/25</text><text x="470" y="140" fill="#C7D2E2" text-anchor="middle">Aaronson</text><text x="470" y="157" fill="#C7D2E2" text-anchor="middle">「爆弾を抱えている」</text>
+<circle cx="580" cy="105" r="7" fill="#EEDDA0"/><text x="580" y="66" fill="#EEDDA0" text-anchor="middle" font-weight="bold">11/26</text><text x="580" y="140" fill="#C7D2E2" text-anchor="middle">Nature 報道</text><text x="580" y="157" fill="#C7D2E2" text-anchor="middle">「確認できず」と明記</text>
+<circle cx="690" cy="105" r="7" fill="#B3402A"/><text x="690" y="66" fill="#F2C4B8" text-anchor="middle" font-weight="bold">11/28-29</text><text x="690" y="140" fill="#F2C4B8" text-anchor="middle">10の対策投稿</text><text x="690" y="157" fill="#F2C4B8" text-anchor="middle">＋ Musk「聞いた」</text>
+</g></svg>
+<figcaption>図1：緑＝確認済みの記録、黄＝発言と報道、赤＝噂の拡散。色が変わる境界が、この事件の本質である。</figcaption>
+</figure>
+
+<h2>仕分け：確認済みの事実 vs 未確認の噂</h2>
+<table>
+<tr><th>主張</th><th>判定</th></tr>
+<tr><td>AI支援で因数分解の記録が更新された</td><td><span class="ok">事実。</span>2026年9月3日に RSA-260（862ビット、Cognition の Eric Lu とAIエージェント Devin、約13.5 GPU年）、9月19日に RSA-896（896ビット、Anthropic の Stephen Weis と Claude、最大2,048 GPU・約30 GPU年・約10日）。どちらも古典アルゴリズム GNFS を GPU 化したもので、Weis 本人が「GNFS の実行時間に意味のある改良はしていない」と明言している。2020年の RSA-250 以来6年半ぶりの記録更新が、16日間に2件起きた。</td></tr>
+<tr><td>AIラボが暗号分野の大きな成果を未公表で抱えている</td><td><span class="mid">権威ある人物の見解（中身は不明）。</span>計算量理論の Scott Aaronson が11月25日、「複数の信頼できる情報源から、ラボが暗号分野の “bombshells” を抱えているとほぼ確信している」とブログに書いた。ただし本人は11月27日に明確化している。自分が具体的に知るのは「理論的暗号解読の大きな成果」で、「現在デプロイされている暗号システムに即時の危険はない」。他の破壊的な噂については「具体的で実行可能な情報はない」。さらに後日、「自分を多項式時間因数分解の主張の根拠として引用しないでほしい」とまで書いた。火のない所に煙は立たない、と言った本人が、「大火事だ」の証人に祭り上げられて慌てて降りた構図である。</td></tr>
+<tr><td>フロンティアラボが RSA-2048 を破った</td><td><span class="warn">証拠ゼロの噂。</span>論文なし、素数なし、ラボの声明なし。ドイツの連邦情報セキュリティ庁（BSI）も「精査中」と答えるにとどまる。「国家機密だから公開できない」という説明は、それ自体が検証不可能で、反証もできない。暗号学者21人が集まる独立レビュー組織 CIRG が話題になったが、共有した Weis 本人が「Anthropic の組織ではなく、発表でもない」と明確化している。</td></tr>
+<tr><td>Bitcoin や AES も危ない</td><td><span class="warn">誤り。</span>Bitcoin は楕円曲線（secp256k1）の離散対数問題で、因数分解とは別系統。AES のような共通鍵暗号も無関係。Signal は既にポスト量子の仕組みを取り入れている。</td></tr>
+</table>
+
+<h2>896 と 2048 のあいだにある「絶壁」</h2>
+<p>「896が解けたなら、2048も時間の問題では？」――ビット数は2.3倍に見える。しかし因数分解の計算量は、ビット数に対してなだらかには増えない。同じ手法・同じ効率で見積もると、RSA-2048 の仕事量は RSA-896 の<strong>約350億倍</strong>、ざっくり<strong>1兆GPU年</strong>という試算がある。100メートル走の記録が縮んだニュースを見て「人類は瞬間移動を習得した」と騒ぐような飛躍が、今回の噂の正体だ。</p>
+<figure>
+<svg viewBox="0 0 760 230" role="img" aria-label="RSA-896とRSA-2048の計算量の絶壁を示す図">
+<rect width="760" height="230" fill="#0B1F3A" rx="8"/>
+<g font-family="sans-serif">
+<path d="M40 190 H300 L330 190 L360 60 L720 60" fill="none" stroke="#C9A227" stroke-width="3"/>
+<circle cx="180" cy="190" r="6" fill="#2E7D4F"/>
+<text x="180" y="168" fill="#DFF3E4" text-anchor="middle" font-size="13" font-weight="bold">RSA-896（2026年9月・分解済み）</text>
+<text x="180" y="214" fill="#8CA3C4" text-anchor="middle" font-size="12">約30 GPU年</text>
+<circle cx="560" cy="60" r="6" fill="#B3402A"/>
+<text x="560" y="38" fill="#F2C4B8" text-anchor="middle" font-size="13" font-weight="bold">RSA-2048（未分解）</text>
+<text x="560" y="86" fill="#8CA3C4" text-anchor="middle" font-size="12">同じ手法なら約350億倍 ≒ 1兆GPU年</text>
+<text x="352" y="140" fill="#EEDDA0" font-size="12.5" transform="rotate(-72 352 140)">絶壁</text>
+</g></svg>
+<figcaption>図2：坂に見えて、崖。桁違いとはこのことである。</figcaption>
+</figure>
+
+<h2>では、対策リストは無駄だったのか</h2>
+<p>Bruckhoff が11月28日に投稿した「パラノイア向け10の対策」――SSH鍵を Ed25519 へ、TLS 1.3 + ECDSA を優先、極秘は Signal、ハイブリッドポスト量子（X25519 + ML-KEM）へ移行、など――は、噂がデマでも<strong>ほぼ全部、そのまま正しい引っ越し準備</strong>である。理由は噂とは別にある。</p>
+<p>ひとつは「Harvest Now, Decrypt Later（今盗んで、後で解読）」。今すぐ解けなくても、暗号化された通信を今のうちに保存しておけば、将来解読技術が実用化した日に中身が開く。長期に秘密でなければならないデータほど、この脅威は現実的だ。</p>
+<p>もうひとつは、公式の時計が既に動いていることだ。NIST は2026年10月27日に IR 8547 の最終版を出し、量子コンピュータに弱い公開鍵暗号（RSA、楕円曲線など）を<strong>全て、2030年以降は非推奨、2035年以降は禁止</strong>とする方針を示した（2024年の草案では「RSA-3072やP-256は2035年まで猶予」と読めたが、最終版で2030年組に繰り上がった）。代替は ML-KEM（FIPS 203）などのポスト量子標準で、ブラウザやCDNではハイブリッド方式の導入が静かに進んでいる。</p>
+<figure>
+<svg viewBox="0 0 760 170" role="img" aria-label="ポスト量子移行のロードマップ">
+<rect width="760" height="170" fill="#0B1F3A" rx="8"/>
+<g font-family="sans-serif">
+<line x1="40" y1="90" x2="720" y2="90" stroke="#C9A227" stroke-width="3"/><path d="M706 82 L722 90 L706 98" fill="none" stroke="#C9A227" stroke-width="3"/>
+<rect x="60" y="62" width="170" height="56" rx="10" fill="#14305A" stroke="#C9A227"/><text x="145" y="86" fill="#EEDDA0" text-anchor="middle" font-size="12.5">いま</text><text x="145" y="106" fill="#C7D2E2" text-anchor="middle" font-size="11.5">ハイブリッド移行を開始</text>
+<rect x="300" y="62" width="170" height="56" rx="10" fill="#14305A" stroke="#C9A227"/><text x="385" y="86" fill="#EEDDA0" text-anchor="middle" font-size="12.5">2030年〜</text><text x="385" y="106" fill="#C7D2E2" text-anchor="middle" font-size="11.5">RSA等は非推奨</text>
+<rect x="540" y="62" width="170" height="56" rx="10" fill="#5A1F14" stroke="#B3402A"/><text x="625" y="86" fill="#F2C4B8" text-anchor="middle" font-size="12.5">2035年〜</text><text x="625" y="106" fill="#C7D2E2" text-anchor="middle" font-size="11.5">RSA等は禁止</text>
+<text x="380" y="146" fill="#8CA3C4" text-anchor="middle" font-size="12">出典: NIST IR 8547 最終版（2026-10-27）。噂とは無関係に、この時計は公式に動いている</text>
+</g></svg>
+<figcaption>図3：パニックは不要、引っ越しは必要。古い鍵に最新の二重ロックを足していくのが移行期の正解である。</figcaption>
+</figure>
+
+<h2>まとめ：噂は因数分解できなかったが、教訓は残った</h2>
+<ul class="compact">
+<li>「AIがRSA-2048を破った」は、2026年12月1日時点で<strong>証拠ゼロの噂</strong>。素数が出ていない以上、それ以上でも以下でもない。</li>
+<li>本当に起きたのは、AI支援による<strong>古典的手法の高速化</strong>（GPU化）と記録更新。それでも2048までは約350億倍の絶壁がある。</li>
+<li>専門家の慎重な発言が伝言ゲームで「崩壊確定」に化ける過程こそ、この事件のいちばんの教材。Blog 001 の「認知的降伏」を、情報の受け手としてやらかさないことが大事だ。</li>
+<li>そして対策は噂と切り離して進める。暗号の棚卸しとハイブリッド移行は、NIST の時計（2030／2035）に合わせて淡々と。これが「状況認識パラメータを最大にする」という、元投稿者の最後の一文への、編集部なりの同意である。</li>
+</ul>
+<p>なお TTJ 本サイトの第22章「暗号の噂と検証 ― RSA-2048は破られたのか」でも同じ事件を扱っている。本記事はその速報・読み物版という位置づけだ。</p>
+
+<h3>出典・参考</h3>
+<ul class="src">
+<li>Franz Bruckhoff の投稿群（2026-11-26〜28、ユーザ提供の解説に基づく）および Musk の返信（11-29）</li>
+<li>Nature, “Has AI just cracked Internet encryption?”, 2026-11-26（噂は確認できなかったと明記）</li>
+<li>Scott Aaronson, Shtetl-Optimized（2026-11-25 投稿、11-27 明確化、引用に関する追記）</li>
+<li>Stephen A. Weis による RSA-896 分解の公表（2026-09-19）／ Cognition による RSA-260 分解（2026-09-03）</li>
+<li>PostQuantum.com による RSA-896 と計算量スケーリングの分析</li>
+<li>NIST IR 8547 “Transition to Post-Quantum Cryptography Standards” 最終版（2026-10-27）</li>
+<li>Reuters / SecurityAffairs（BSI の「精査中」回答、2026-11-30）</li>
+<li>本記事の見出し・比喩・図解アイデアの一部は Gemini 4 Neon（Google AI Ultra）で生成し、数字と事実は上記ソースで検証のうえ編集した（2026-12-01）。</li>
+</ul>
+</div></main>
+<footer><div class="wrap">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 関連：<a href="../riemann-superintelligence/">1,700万行の証明を、まだ誰も読んでいない</a>・<a href="../cognitive-surrender/">認知的降伏しないための生存マニュアル</a></div></footer>
+</body>
+</html>
