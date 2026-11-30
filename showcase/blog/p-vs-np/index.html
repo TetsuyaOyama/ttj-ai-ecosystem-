@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数独は解けない。でも答え合わせは1秒 ― P対NPと暗号の未来 | TTJ Blog</title>
+<meta name="description" content="電話帳と数独で理解するP対NP問題超入門。VP≠VNPの同日証明と「因数分解がPに入った」という噂を線引きしながら、暗号の未来を考えます。">
+<style>
+:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+header{background:var(--navy);color:#F5F1E3;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:var(--gold);font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px}
+.sub{color:#C7D2E2;font-size:.98rem;margin:0}
+.meta{margin-top:18px;font-size:.82rem;color:#8CA3C4;font-family:monospace}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--navy);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:#7a5d00}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 005 · P VS NP</p>
+<h1>数独は解けない。<br>でも答え合わせは1秒</h1>
+<p class="sub">― P対NP問題の超入門と、暗号の未来 ―</p>
+<p class="meta">元ネタ: P対NPと暗号を解説する一般向け記事（ユーザ提供）／ 膨らまし: Gemini 4 Neon ／ 事実検証: 編集部（2026-12-01）／ 挿絵: ユーザ提供の生成イラスト4点</p>
+</div></header>
+<main><div class="wrap">
+
+<p class="lead">2026年11月23日、数学界で変なことが起きた。Anthropic と OpenAI が、同じ日に、同じ未解決問題「VP ≠ VNP」の証明を発表したのだ。しかも翌日には「あるラボが因数分解を多項式時間で解いたらしい」という噂まで飛び出した（Blog 004 で扱った RSA 騒動の震源のひとつである）。</p>
+<p>でも待ってほしい。VP とか NP とか、多項式とか――そもそも何の話なのか。安心してほしい。この記事は電話帳と数独だけで最後まで行く。ついでに「何が本当で、何が噂で、私たちのパスワードはどうなるのか」まで、きっちり線を引く。</p>
+
+<h2>P：解くのが速い問題（電話帳）</h2>
+<p>電話帳から誰かの番号を探す場面を思い浮かべてほしい。名前は五十音順に並んでいるから、本がどれだけ分厚くても、目的の名前にはすぐにたどり着ける。入力サイズ n が大きくなっても、作業量は n、n²、n³ のような「多項式」の範囲でしか増えない。こういう問題の集まりが <strong>P</strong> だ。</p>
+<figure>
+<img src="img/phonebook.jpg" alt="電話帳で名前から番号を探すのは簡単、という挿絵">
+<figcaption>挿絵1：電話帳は構造化されているから速い。これが P の感覚。</figcaption>
+</figure>
+<p>ちなみに逆向き――番号を渡されて持ち主を探す――は一気に面倒になる。構造が使えないので端から端まで目で追うしかない。ただし注意：それでも分類上は P のままだ（全部チェックしても作業量は n に比例する）。「面倒くさい」と「計算量のクラスが違う」は別物、というのが最初の大事なポイントである。</p>
+
+<h2>NP：解くのは大変、確かめるのは一瞬（数独）</h2>
+<p>次に数独。9×9でも骨のある問題は頭を抱えるのに、完成した盤面が正しいかどうかのチェックは一瞬だ。行・列・ブロックに1〜9がそろっているか見るだけだからである。これを100×100、1,000×1,000に拡大すると、チェックは相変わらず機械的にできるのに、解を探す作業は爆発的に膨らむ。</p>
+<figure>
+<img src="img/sudoku.jpg" alt="数独は検証は簡単だが解くのは爆発的に難しい、という挿絵">
+<figcaption>挿絵2：検証は O(N²)、探索は指数関数的。この非対称こそ NP の心臓部。</figcaption>
+</figure>
+<p>「解くのは難しいが、答え合わせは速い」問題の集まりが <strong>NP</strong>。そして全ての P は NP に含まれる（速く解けるなら、答え合わせも当然速い）。未解決の大問題は、その逆が成り立つか――つまり <strong>P = NP か？</strong> という一点だ。もし等しければ、「検証が簡単な問題は、実は全部、速く解けるはずだ。私たちがまだ解き方を知らないだけだ」ということになる。</p>
+<figure>
+<img src="img/p-vs-np.jpg" alt="PはNPの部分集合である、という関係図">
+<figcaption>挿絵3：P ⊂ NP は確定。NP の全部が P に収まるかどうかが、懸賞金100万ドルの問い。</figcaption>
+</figure>
+
+<h2>暗号は、この「非対称」に鍵を預けている</h2>
+<p>インターネットの安全な通信は、「検証は速いが、解くのは現実的な時間では無理」という問題が存在する、という賭けの上に成り立っている。代表例が RSA だ。大きな素数 p と q を掛けて n を作るのは一瞬（絵の具を混ぜるのは1秒）。でも n から p と q を言い当てる因数分解は、混ざった絵の具を元の2色に分けるようなもので、途方もなく難しい。この一方向性を使って、公開鍵（e と n）と秘密鍵（d）のペアが作られる。d は φ（n と互いに素な数の個数）から導かれ、ネットワークには流れない。</p>
+<figure>
+<img src="img/rsa.jpg" alt="RSA暗号の素数と鍵ペアの関係を示す挿絵">
+<figcaption>挿絵4：掛け算は簡単、因数分解は困難。この「一方向の扉」が RSA の全て。</figcaption>
+</figure>
+<p>もし P = NP が証明されれば、因数分解にも多項式時間の解法が存在することになり、RSA は原理的に崩れる。それどころか「一方向関数」そのものが存在しなくなるので、ポスト量子暗号を含むほぼ全ての暗号が理論上は土台を失う。逆に P ≠ NP が証明されても、それだけでは暗号の安全性が証明されたことにはならない。素因数分解は、後で見るように、NP の中でも特殊な場所にいるからだ。</p>
+
+<h2>一番大事な線引き：因数分解は「中ボス」である</h2>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="NPの中でのP、NP完全、因数分解の位置を示すベン図">
+<rect width="760" height="300" fill="#0B1F3A" rx="8"/>
+<g font-family="sans-serif">
+<ellipse cx="330" cy="150" rx="290" ry="125" fill="#14305A" stroke="#C9A227" stroke-width="2"/>
+<text x="90" y="55" fill="#EEDDA0" font-size="16" font-weight="bold">NP（答え合わせは速い）</text>
+<ellipse cx="215" cy="175" rx="120" ry="75" fill="#0B1F3A" stroke="#2E7D4F" stroke-width="2"/>
+<text x="215" y="160" fill="#DFF3E4" text-anchor="middle" font-size="14" font-weight="bold">P</text>
+<text x="215" y="182" fill="#C7D2E2" text-anchor="middle" font-size="11.5">解くのも速い</text>
+<text x="215" y="200" fill="#C7D2E2" text-anchor="middle" font-size="11.5">電話帳・整列など</text>
+<rect x="430" y="55" width="170" height="62" rx="10" fill="#5A1F14" stroke="#B3402A"/>
+<text x="515" y="80" fill="#F2C4B8" text-anchor="middle" font-size="13" font-weight="bold">NP完全</text>
+<text x="515" y="100" fill="#C7D2E2" text-anchor="middle" font-size="11.5">NPで一番難しい一群（数独の一般形など）</text>
+<rect x="395" y="185" width="215" height="62" rx="10" fill="#14305A" stroke="#EEDDA0" stroke-width="2"/>
+<text x="502" y="210" fill="#EEDDA0" text-anchor="middle" font-size="13" font-weight="bold">因数分解（RSAの根拠）</text>
+<text x="502" y="230" fill="#C7D2E2" text-anchor="middle" font-size="11.5">NP ∩ coNP。NP完全とは考えられていない</text>
+<text x="330" y="288" fill="#8CA3C4" text-anchor="middle" font-size="12">因数分解が P に入っても、NP完全が P に入るわけではない ＝ P=NP にはならない</text>
+</g></svg>
+<figcaption>図1：因数分解の居場所。ここを取り違えると、ニュースの全部が大げさに聞こえる。</figcaption>
+</figure>
+<p>因数分解は NP に属し、しかも「答えが違うことの検証も速い」coNP にも属する、珍しい問題だ。そのため NP完全（NPで最も難しい一群）とは考えられていない。ここから決定的に大事な帰結が出る。<strong>仮に噂どおり「因数分解が P に入った」としても、それは中ボス1人に特効薬が見つかっただけ</strong>で、ラスボス（P対NP）とは無関係に RSA だけがピンポイントで危なくなる、という構図だ。逆に言えば、P対NPが未解決でも RSA は安全とは限らない。Blog 004 の噂が厄介だったのは、まさにこの「中ボスだけ倒された可能性」を含んでいたからである。</p>
+
+<h2>では、11月23日の「VP≠VNP」は何だったのか</h2>
+<table>
+<tr><th>項目</th><th>内容（2026-12-01 編集部確認）</th></tr>
+<tr><td>何が発表されたか</td><td>Anthropic（著者は内部研究用 Claude、70ページ）と OpenAI（30ページ、約6時間遅れ、成果自体は11月6日に得たと記載）が、P対NPの<strong>代数版</strong>である VP ≠ VNP の証明を同日公開。どちらも Lean 4 による形式証明付き。</td></tr>
+<tr><td>P対NP本体との関係</td><td><span class="mid">別館の攻略であって、本丸ではない。</span>両社とも「これは P対NP を解決しない」と明記している。代数回路は全ての体の元に対して正しく計算しなければならないが、通常の回路は 0 と 1 だけ相手にすればよい、という構造の違いがあるためだ。</td></tr>
+<tr><td>検証の状態</td><td><span class="mid">機械検証済み、人間の精査はこれから。</span>Anthropic 自身が「人間の数学者はまだ証明をチェックしていない」と明記。Lean が確認できるのは「定義から証明が従うこと」までで、「その定義が Valiant の元々の予想を正しく写しているか」は人間が読むしかない。</td></tr>
+<tr><td>同じ週の噂</td><td><span class="warn">「Factoring in P」は未確認。</span>11月24日、Aaronson がブログのコメントで「一方または両方のラボが因数分解の多項式時間解法を持っているという噂をたくさん聞いた。どれほど信じていいか分からない」と書いたことが震源。論文も素数も出ていない（詳細は Blog 004）。</td></tr>
+</table>
+<p>つまり2026年11月下旬は、「確認済みの歴史的快挙（VP≠VNP、ただし別館）」と「未確認のヤバい噂（Factoring in P、本丸の隣の金庫の話）」が同じ週に重なった、情報の交通渋滞だったわけだ。</p>
+
+<h2>「多項式時間＝速い」の落とし穴</h2>
+<p>仮に因数分解が P に入っても、即座に RSA が破れるとは限らない。多項式時間というのは「n の固定乗」のことだが、その指数や定数が巨大なら、現実の鍵サイズでは総当たりより遅いことさえある。「徒歩で行ける距離です」と言われて歩道が地球100周分あったら、実用とは呼ばないだろう。</p>
+<p>実例がある。素数判定は2002年の AKS アルゴリズムで「P に入った」（多項式時間で決定的に判定できる）と証明され、大ニュースになった。しかし現場では、その後も高速な確率的判定法が使われ続けた。理論の金メダルと現場の実用品は、しばしば別物なのだ。同じ週に Google の AI（Cogentic）が出した因数分解の論文も、計算量の形こそ GNFS と同じだが定数は105（GNFS は約1.923）と巨大で、「厳密に証明できたが、実用では従来法より遅い」という代物だった。</p>
+
+<h2>まとめ：ラスボスは健在、金庫の点検は続けよう</h2>
+<ul class="compact">
+<li>P は「解くのが速い」、NP は「確かめるのが速い」。暗号はこの非対称の上に建っている。</li>
+<li>VP≠VNP の同日証明は本物の快挙だが、P対NP 本体（本丸）は未解決のまま。懸賞金100万ドルも無事（？）である。</li>
+<li>因数分解は NP の中でも特殊な「中ボス」。だから「Factoring in P」の噂は、P対NPとは切り離して、RSA への直接攻撃として評価すべき話だった。</li>
+<li>「多項式時間」の一言で慌てない。指数と定数と、検証可能な証拠（素数）を見る。それが Blog 003・004 から続く、この一週間シリーズの共通の教訓である。</li>
+</ul>
+<p>もっと深く知りたい人には、元ネタが紹介していた makingsoftware.com の暗号・時間計算量・量子コンピューティングの章が良い入口になる。</p>
+
+<h3>出典・参考</h3>
+<ul class="src">
+<li>P対NPと暗号を解説する一般向け記事（ユーザ提供、2026-12-01）および同記事の挿絵4点</li>
+<li>Anthropic, “VP ≠ VNP over every field”（2026-11-23、GitHub、Lean 形式化つき）／ OpenAI, “VP and VNP are different”（同日、openai/math）</li>
+<li>DataStudios / Hashlytics / Post-Cutoff による両証明の比較報道（2026-11）</li>
+<li>Scott Aaronson, Shtetl-Optimized（2026-11-24 コメント：Factoring in P の噂について）</li>
+<li>Google Research, Cogentic による因数分解の論文（2026-11-25、L_N[1/3, O(1)]、定数105）</li>
+<li>AKS 素数判定（Agrawal–Kayal–Saxena, 2002）</li>
+<li>本記事の見出し・比喩・図解アイデアの一部は Gemini 4 Neon（Google AI Ultra）で生成し、数字と事実は上記ソースで検証のうえ編集した（2026-12-01）。</li>
+</ul>
+</div></main>
+<footer><div class="wrap">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 関連：<a href="../rsa-2048-rumor/">RSA-2048の噂を因数分解する</a>・<a href="../riemann-superintelligence/">1,700万行の証明を、まだ誰も読んでいない</a></div></footer>
+</body>
+</html>
