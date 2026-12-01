@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>diffが取れる映像 ― 動画生成AIゼロのコード映像 | TTJ Blog</title>
+<meta name="description" content="フォロワー153人の日本の初心者クリエイター・よっしぃ氏が、動画生成AIを一切使わずClaude Opus 5.5×Three.js＋GLSLで作ったリアルタイム3D映像。トルコの映像エンジン制作者Bozma氏が絶賛した理由は『毎回diffが取れる』こと。ガチャ型とdiff型の映像制作を対比する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#232946;--hdr2:#3E5C9A;--hdr3:#E8A13A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 027 · AI VIDEO</p>
+<h1 class="ja">動画生成AIの「ガチャ」に疲れた人類へ。フォロワー153人の初心者がコードで殴り込んだ「diffが取れる映像」の衝撃</h1>
+<h1 class="en">For Humanity, Tired of the Video-AI Gacha: a Beginner with 153 Followers Punches In with Code — Video You Can Diff</h1>
+<p class="sub ja">― 気に入らなければ、再生成ではなく数字を1つ変えるだけ ―</p>
+<p class="sub en">— Don’t like it? Don’t regenerate. Change one number</p>
+<p class="meta ja">出典： Ali Cem Bozma氏（@grafikcem）のX投稿と、よっしぃ氏（@yoshi_visuals）の作品・技術メモ</p>
+<p class="meta en">Source: Ali Cem Bozma’s (@grafikcem) X post, and Yoshi’s (@yoshi_visuals) work and tech notes</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="葉を透かして差す朝の光の写真"></figure>
+
+<p class="lead ja">動画生成AIを使っていて、こんな絶望を味わったことはないだろうか。「完璧な映像ができた！……あ、でも右端の光の強さだけ、あとちょっと弱くしたいな」。そう思ってプロンプトを微調整し、再生成ボタンを押す。するとどうだろう。光の強さは変わったかもしれないが、ついでにカメラアングルが崩壊し、背景の建物が溶け、さっきまで完璧だったシーンが別世界に転生している。動画生成AIの世界では、気に入らない箇所を修正する手段が、しばしば「もう一度ガチャを回す」ことになってしまう。どこがどう変わるかは、神と乱数のみぞ知る。そんな「映像ガチャ時代」のど真ん中に、まったく別のルールブックを持ち込んだ作品が現れた。しかも、作ったのはフォロワー153人の日本の初心者クリエイターである。</p>
+<p class="lead en">Have you tasted this despair with video-generation AI? “The perfect shot! …Except I want the light at the right edge just a bit weaker.” You tweak the prompt and hit regenerate. The light may have changed — but the camera angle has collapsed, the background buildings have melted, and your perfect scene has reincarnated into another world. In video AI, fixing one disliked spot so often means pulling the gacha again; what changes, and how, is known only to god and the random seed. Into the middle of this “video gacha era” came a work carrying an entirely different rulebook — made by a Japanese beginner creator with 153 followers.</p>
+<figure>
+<svg viewBox="0 0 760 230" role="img" aria-label="ガチャ型とdiff型の修正フロー比較">
+<rect width="760" height="230" fill="#141A33" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">直し方の違い ― ガチャ型 vs diff型</text>
+<rect x="26" y="54" width="344" height="150" rx="8" fill="#3D2430"/>
+<text x="44" y="82" fill="#F0B8A6" font-size="14" font-weight="bold">動画生成AI（ガチャ型）</text>
+<text x="44" y="108" fill="#F5F1E3" font-size="12">プロンプト → 生成 → 「ここだけ直したい」</text>
+<text x="44" y="130" fill="#F5F1E3" font-size="12">→ 再生成（全部振り直し）</text>
+<text x="44" y="152" fill="#F5F1E3" font-size="12">→ 関係ない場所まで全部変わる</text>
+<text x="44" y="182" fill="#E07840" font-size="13" font-weight="bold">結果：運次第（絶望）</text>
+<rect x="390" y="54" width="344" height="150" rx="8" fill="#1E3A2E"/>
+<text x="408" y="82" fill="#A8E0C0" font-size="14" font-weight="bold">コード映像（diff型）</text>
+<text x="408" y="108" fill="#F5F1E3" font-size="12">コード → リアルタイム描画 → 「ここだけ」</text>
+<text x="408" y="130" fill="#F5F1E3" font-size="12">→ 数字を1つ変更（diff）</text>
+<text x="408" y="152" fill="#F5F1E3" font-size="12">→ 狙った場所だけが変わる</text>
+<text x="408" y="182" fill="#7BA23F" font-size="13" font-weight="bold">結果：差分どおり（歓喜）</text>
+</g></svg>
+<figcaption class="ja">図1：修正フローの比較。ガチャ型は「全部」、diff型は「そこだけ」。</figcaption>
+<figcaption class="en">Figure 1: Two ways to fix a shot — the gacha re-rolls everything; the diff changes only the spot.</figcaption>
+</figure>
+
+<h2 class="ja">「AIと美少女で世界を獲る」初心者が、トルコの職人を唸らせた</h2>
+<h2 class="en">The Beginner Who Would “Take the World with AI and Bishojo” Made a Turkish Craftsman Groan</h2>
+<p class="ja">発端は、トルコの映像エンジン制作者であるAli Cem Bozma氏（@grafikcem）のX投稿（status/2127384740852379739）だった。映像エンジンを手がけるプロが紹介したのは、日本のクリエイター・Yoshi／よっしぃ氏（@yoshi_visuals）の作品だ。記事執筆時点でフォロワーは153人。しかし、この作品の投稿は約7.4万回表示され、520いいねを集めている。ここで、よっしぃ氏のプロフィール欄をそっとのぞいてみよう。そこには、こう書かれている。「AIと美少女で世界を獲る。プログラミング：初心者」。潔すぎる野望と、あまりにも謙虚な自己申告。このコントラストがすごい。プログラミング初心者を名乗る人物が、なぜトルコの映像エンジン制作者を唸らせるほどの3D映像を生み出せたのか。その秘密は、「動画生成AIを一切使っていない」という点にある。</p>
+<p class="en">It began with a post by Ali Cem Bozma (@grafikcem), a video-engine maker in Turkey. The pro’s pick was a work by Japanese creator Yoshi (@yoshi_visuals) — 153 followers at the time of writing, yet the work’s post drew some 74,000 views and 520 likes. Peek at the profile: “I will take the world with AI and bishojo. Programming: beginner.” The contrast between the brazen ambition and the humble self-assessment is magnificent. How did a self-declared programming beginner create 3D video that made a Turkish engine craftsman groan? The secret: he used no video-generation AI at all.</p>
+
+<h2 class="ja">プリレンダリングなし。ブラウザ上で「今、計算して描いている」</h2>
+<h2 class="en">No Pre-Rendering — “Computing and Drawing, Right Now,” in the Browser</h2>
+<p class="ja">よっしぃ氏の作品は、動画ファイルを生成したものではない。Claude Opus 5.5とThree.js（WebGL2）、そしてGLSLシェーダーを組み合わせ、Claude Codeで構築された3D映像である。技術的にとてつもなく面白いのは、この映像が、事前に計算して動画化する「プリレンダリング」ではないことだ。ブラウザ上でリアルタイムに描画されているのである。録画済みの映像を再生しているのではなく、ブラウザという小さな箱の中で、今まさに3D空間が計算され、描画され続けている。だからこそ、360°カメラでの視点移動や、構造が丸見えになるワイヤーフレーム比較といった見せ場も盛り込める。しかも、Xのリプライからライブデモにアクセスし、実際に自分で操作することまでできる。さらに徹底しているのが、音作りだ。音楽はGeminiで生成し、Pythonでビートを解析することで、映像と音楽をピタリと合わせる「音ハメ」を実現している。動画生成AIに「いい感じのMVを作って」と丸投げするのではない。Claudeで映像のプログラムを書き、Geminiで音楽を作り、Pythonでビートを解析して同期させる。複数のAIとプログラムを適材適所で組み合わせた、見事なオーケストレーションである。</p>
+<p class="en">Yoshi’s work is not a generated video file. It is 3D imagery built with Claude Opus 5.5, Three.js (WebGL2), and GLSL shaders, assembled in Claude Code. The technically delicious part: it is not pre-rendered — not computed in advance and baked into a video. It is drawn in real time in the browser. You are not playing back a recording; inside the small box of the browser, a 3D space is being computed and drawn, right now, continuously. That is why it can include showpieces like a 360° camera and wireframe comparisons that expose the structure. You can even open the live demo from the replies on X and operate it yourself. The sound is just as thorough: the music was made with Gemini, then beat-analyzed in Python to lock picture and music together. No tossing “make me a nice MV” at a video AI — code the visuals with Claude, compose with Gemini, analyze beats with Python, and synchronize. A fine orchestration of several AIs and programs, each in its proper place.</p>
+
+<h2 class="ja">決定的な違いは「毎回『diff』が取れる」こと</h2>
+<h2 class="en">The Decisive Difference: “You Can Take a Diff, Every Time”</h2>
+<p class="ja">では、トルコの映像エンジン制作者であるBozma氏は、この作品のどこに最も衝撃を受けたのか。彼のトルコ語コメントの核心部分を引用しよう。「エフェクトは本当に美しい。決定的な違いはこれだ：気に入らないシーンがあれば、再生成するのではなく、数字を1つ変えて再レンダリングする。毎回『diff』（差分）が取れる」。これを読んだ瞬間、動画生成AIで何度もガチャを爆死させてきた人たちの脳内に、雷が落ちたはずだ。動画生成AIによる再生成は、言ってみれば「100個のサイコロを全部振り直す」ようなものだ。1個だけ出目が気に入らなくても、全部まとめて振り直す。運が良ければ理想に近づくが、別の場所が壊れてしまうこともある。しかし、コードで書かれた映像は違う。料理のレシピで「塩をひとつまみ増やす」ように、プログラムの中の数字を1つ書き換えて再レンダリングすればいい。変更箇所を明確にし、ほかの部分を維持しながら調整できる。エンジニアにとっておなじみの「diff（差分）」という考え方が、映像制作の世界でもそのまま成立するのだ。「ここをちょっとだけ直したい」という、クリエイターにとって切実な願いに、ガチャではなく「差分のある動画」で応える。Bozma氏が「決定的な違いだ」と断言した理由は、まさにここにある。</p>
+<p class="en">So what struck Bozma most? Here is the core of his Turkish comment: “The effects are truly beautiful. Here is the decisive difference: if you dislike a scene, you don’t regenerate it — you change one number and re-render. You can take a diff, every time.” Anyone who has watched their video-AI pulls explode must have felt lightning at that line. Regeneration is like re-rolling all 100 dice because you disliked one face: with luck you get closer to the ideal; often, something else breaks. Code-drawn video is different. Like adding a pinch of salt to a recipe, you rewrite one number in the program and re-render — the change is explicit, and everything else stays put. The engineer’s familiar “diff” holds, as-is, in the world of video. To the creator’s most earnest wish — “just fix this little bit” — it answers not with a gacha but with video that has diffs. That is exactly why Bozma called it decisive.</p>
+
+<h2 class="ja">「映像を直すAI」と「映像をコードで生むAI」</h2>
+<h2 class="en">“AI That Fixes Video” vs “AI That Births Video from Code”</h2>
+<p class="ja">実は今回の記事は、当ブログのBlog 026と対をなす話になっている。Blog 026では、「Gemini 4 Neonの動画編集術」として、AIが既存の映像を「観て、直す」アプローチを取り上げた。すでにある映像素材に、AIが腕利きのリフォーム業者のように手を加えていく世界だ。対して、今回紹介したよっしぃ氏の手法は、更地からコードで映像そのものを組み上げる「建築家」のアプローチである。</p>
+<p class="en">This article is, in fact, the counterpart to Blog 026. There, in “Gemini 4 Neon’s video editing arts,” the AI watches existing footage and fixes it — a master renovator working on footage that already exists. Yoshi’s method, by contrast, is the architect’s approach: assembling the video itself from code, starting from an empty lot.</p>
+<ul class="compact">
+<li><span class="ja">Blog 026：既存の映像を、AIが観て直す</span><span class="en">Blog 026: the AI watches existing footage and fixes it</span></li>
+<li><span class="ja">今回：映像そのものを、AIとコードで生み出す</span><span class="en">This time: the video itself is born from AI and code</span></li>
+</ul>
+<p class="ja">アプローチは正反対に見えるが、両者に共通しているのは、「ブラックボックスなガチャに頼り切らず、意図通りに映像をコントロールしようとしている」点だ。「プログラミング：初心者」を名乗るクリエイターが、Claude Codeの力を借りてWebGL2やGLSLシェーダーを操り、Pythonでビート解析までこなす。そして、動画生成AIが抱える「制御不能さ」という弱点を、別のアプローチで軽々と飛び越えてみせたのである。次にあなたが「あとちょっとだけここを直したいのに！」と、動画生成AIの前で頭を抱えたとき、思い出してみてほしい。再生成ボタンを連打する代わりに、コードの数字を1つ書き換えるという選択肢が、すでに目の前にあることを。まずはリプライ先のライブデモで、360°カメラをグリグリ回しながら、その「差分のある未来」を体感してみるのが一番早いかもしれない。</p>
+<p class="en">The approaches look opposite, yet they share one thing: refusing to rely wholly on a black-box gacha, and insisting on controlling the video as intended. A creator who calls himself a programming beginner wielded WebGL2 and GLSL shaders through Claude Code, handled beat analysis in Python, and lightly vaulted over video AI’s weakness — uncontrollability — from a completely different direction. Next time you clutch your head before a video AI — “I just want to fix this little bit!” — remember: instead of hammering the regenerate button, the option of changing one number in the code is already lying in front of you. The fastest way to feel it may be the live demo in the replies: spin the 360° camera around and experience the future that has diffs.</p>
+<div class="callout">
+<p class="ttl ja">🎲 編集部の一行まとめ</p>
+<p class="ttl en">🎲 The Editors’ One-Liner</p>
+<p class="ja">サイコロを全部振り直す時代から、数字を1つ直す時代へ。映像にも「差分」が来ました。</p>
+<p class="en">From re-rolling every die to fixing one number — diffs have come to video.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Ali Cem Bozma氏（@grafikcem）のX投稿（status/2127384740852379739）と、よっしぃ氏（@yoshi_visuals）の作品投稿・技術メモ</li>
+<li>当ブログ関連記事： <a href="../neon-video-editing/">Blog 026「Gemini 4 Neonの動画編集術」</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../neon-video-editing/">Gemini 4 Neonの動画編集術</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../neon-video-editing/">Gemini 4 Neon’s Video Editing Arts</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
