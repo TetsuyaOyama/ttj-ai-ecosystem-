@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「知りたいし、知りたくない」 | TTJ Blog</title>
+<meta name="description" content="GPUチップ設計者tarunyaa氏の話題記事「P=NPは工学にとって何を意味するのか？」を読み解く。P≠NP／P=NPだが非実用的／P=NPかつ実用的の3つの世界、3-SATとVP≠VNPで揺れる天秤、工学の「やりくり」（分解・緩和・ヒューリスティクス）、そして最後に残る「熱」の話です。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#14532D;--hdr2:#2E7D5B;--hdr3:#C9A227}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 022 · SCIENCE</p>
+<h1 class="ja">「知りたいし、知りたくない」 ― GPU設計者が語るP=NPの3つの世界と、結局消えてくれない「熱」の話</h1>
+<h1 class="en">“I Want to Know, and I Don’t” — A GPU Designer on the Three Worlds of P vs NP, and the Heat That Never Goes Away</h1>
+<p class="sub ja">― お金は本物ではない、とまで言わせた記事の正体 ―</p>
+<p class="sub en">— The article behind “money isn’t real”</p>
+<p class="meta ja">出典： tarunyaa氏（@tarunyaa_）のX記事／@0xsero氏の推薦投稿（2026年）</p>
+<p class="meta en">Sources: tarunyaa’s X article and @0xsero’s recommendation post (2026)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="森の中で3つに分かれる小道の写真"></figure>
+
+<h2 class="ja">「お金は本物ではない」とまで言わせた一本の記事</h2>
+<h2 class="en">The Article That Made Someone Say “Money Isn’t Real”</h2>
+<p class="lead ja">タイムラインを眺めていて、こんな言葉が飛び込んできたら、思わずスクロールする指が止まるだろう。「お金は本物ではない、すべてはデフォルトで公開、私たちは何世代も自分の知能を制限してきた、という考えを中心に生活を組み直す必要がある」。ずいぶんと壮大な宣言である。これをXに投稿したのは、@0xsero 氏。「NVIDIAのチップ設計者による信じられない記事」としてある記事を推薦し、その推薦文だけで約16.9万回も表示された。元記事は、GPUチップ設計者の tarunyaa 氏がXに公開した「What would P=NP mean for engineering?（P=NPは工学にとって何を意味するのか？）」だ。こちらも約20.6万回表示と大きな注目を集めている。記事が書かれたきっかけは2つある。11月25日に計算機科学者のScott Aaronson氏が「P≠NPの証明が近づいているかもしれない」と書いたこと。そして、フロンティアラボによる暗号ブレークスルーの噂である。数学界のラスボス級の未解決問題「P対NP」が、AIの進化と相まって、にわかに注目を浴びるなか、現役のチップ設計者は何を見ているのか。ユーモアと少しの畏怖を込めながら、その中身をのぞいてみよう。</p>
+<p class="lead en">Scroll a timeline and a line like this stops your thumb: “We need to reorganise our lives around the idea that money is not real, everything is public by default, and that we’ve wasted generations limiting our own intelligence.” A grand declaration — posted on X by @0xsero, recommending “an incredible article from an Nvidia chip designer”; the recommendation alone drew some 169,000 views. The article itself is GPU chip designer tarunyaa’s “What would P=NP mean for engineering?”, itself viewed about 206,000 times. Two things prompted it: on November 25, computer scientist Scott Aaronson wrote that a proof of P ≠ NP might be close; and there were rumors of cryptographic breakthroughs at frontier labs. As the final-boss unsolved problem of mathematics, P vs NP, suddenly feels close again in the age of AI — what does a working chip designer see? Let us look inside, with humor and a little awe.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="P対NPの3つの世界">
+<rect width="760" height="300" fill="#16283C" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">私たちは、どの世界に住んでいるのか？</text>
+<rect x="26" y="56" width="224" height="150" rx="8" fill="#1E3A52"/>
+<text x="42" y="88" fill="#E8A13A" font-size="14" font-weight="bold">世界1：P≠NP</text>
+<text x="42" y="116" fill="#F5F1E3" font-size="12.5">多項式時間の解法は存在しない</text>
+<text x="42" y="142" fill="#9DB2CC" font-size="12">未来：AIエージェントの群れが</text>
+<text x="42" y="162" fill="#9DB2CC" font-size="12">人間の「分解」の中で並列探索</text>
+<text x="42" y="188" fill="#9DB2CC" font-size="12">おなじみの厳しい現実</text>
+<rect x="268" y="56" width="224" height="150" rx="8" fill="#1E3A52"/>
+<text x="284" y="88" fill="#E8A13A" font-size="14" font-weight="bold">世界2：P=NPだが非実用的</text>
+<text x="284" y="116" fill="#F5F1E3" font-size="12.5">例：O(n^1000)、力任せより遅い</text>
+<text x="284" y="142" fill="#9DB2CC" font-size="12">未来：「限界」が分かることで</text>
+<text x="284" y="162" fill="#9DB2CC" font-size="12">最適までの距離が測れる</text>
+<text x="284" y="188" fill="#9DB2CC" font-size="12">「明日の納期は？」と真顔の現場</text>
+<rect x="510" y="56" width="224" height="150" rx="8" fill="#1E3A52"/>
+<text x="526" y="88" fill="#E8A13A" font-size="14" font-weight="bold">世界3：P=NPかつ実用的</text>
+<text x="526" y="116" fill="#F5F1E3" font-size="12.5">効率的なアルゴリズムが実在</text>
+<text x="526" y="142" fill="#9DB2CC" font-size="12">未来：段階を越えた統合最適化、</text>
+<text x="526" y="162" fill="#9DB2CC" font-size="12">「作る時点で正しい設計」へ</text>
+<text x="526" y="188" fill="#9DB2CC" font-size="12">文字通りのゲームチェンジ</text>
+<text x="26" y="248" fill="#9DB2CC" font-size="12">どの世界でも、工学は前に進む。違うのは「進み方」だけだ。</text>
+<text x="26" y="272" fill="#9DB2CC" font-size="11.5">そして3つの世界のすべてで、最後に残る壁がある ― 物理そのもの（熱は消えない）。</text>
+</g></svg>
+<figcaption class="ja">図1：P対NPの3つの世界と、それぞれの未来。分岐は運命ではなく、進み方の違い。</figcaption>
+<figcaption class="en">Figure 1: The three worlds of P vs NP and the future in each. The fork changes how engineering advances, not whether it does.</figcaption>
+</figure>
+
+<h2 class="ja">3つの世界の地図</h2>
+<h2 class="en">A Map of Three Worlds</h2>
+<p class="ja">tarunyaa 氏はまず、私たちが住んでいるかもしれない世界を3つに分類する。世界1：P≠NP。NP完全問題に多項式時間アルゴリズムが存在しない世界。これまで多くの人が「たぶんこっちだろう」と考えてきた、おなじみの厳しい現実である。世界2：P=NPだが非実用的。理論上は多項式時間で解けるものの、その指数kが巨大すぎる世界だ。たとえばO(n^1000)のようなアルゴリズムが見つかったところで、実用的な規模では力任せに探すより遅いこともある。数学者は歓喜するが、現場のエンジニアは「それで明日の納期には間に合うんですか？」と真顔になる世界である。世界3：P=NPかつ実用的。これまで「手に負えない」とされてきた問題に、本当に効率的なアルゴリズムが見つかる世界。文字通り、ゲームチェンジが起きる。</p>
+<p class="en">Tarunyaa first sorts the worlds we might live in into three. World 1: P ≠ NP — no polynomial-time algorithm exists for NP-complete problems; the familiar harsh reality most people have assumed. World 2: P = NP but impractical — solvable in polynomial time in theory, but the exponent k is so huge that something like O(n^1000) can be slower than brute force at practical scales; mathematicians rejoice while working engineers ask, deadpan, “and will it meet tomorrow’s deadline?” World 3: P = NP and practical — genuinely efficient algorithms for problems long treated as intractable. A literal game change.</p>
+
+<h2 class="ja">2つの軸で揺れる天秤</h2>
+<h2 class="en">A Balance Swayed on Two Axes</h2>
+<p class="ja">では、私たちは今、どの世界にいるのだろうか。最近のAI支援による数学的成果は、2つの軸から私たちの認識を揺さぶっている。軸1は、NP完全問題である「3-SAT」だ。OpenAIとAnthropicが指数時間未満のアルゴリズムを報告し、「指数時間仮説」への大きな挑戦となった。これを受け、Aaronson氏も世界1（P≠NP）への確信を弱めたという。ところが、話はそう単純ではない。軸2として、両ラボは「VP≠VNP」の証明を報告した。こちらは逆に、Aaronson氏の確信を世界1側へと押し戻す結果となったのだ。天秤が右へ左へと揺れるなか、もうひとつ見逃せない成果がある。行列乗算において、OpenAIが上限と下限の一致する「9/4」を報告したとされる件だ。上限と下限がピタリと一致すれば、「自分たちの解法が最適にどれだけ近いか」を正確に測れるようになる。ちなみに、ここで大切な注意点がひとつある。暗号の話題と絡めて語られがちだが、RSA暗号の基盤である素因数分解は、NP完全とは知られていない。実用的なP=NPが実現すればRSAは破られるが、逆に「RSAが破れたからといってP=NPとは限らない」のだ。暗号が破られたという噂だけで、数学界のラスボスまで倒されたことにしてはいけない。ここは冷静に区別しておきたい。</p>
+<p class="en">So which world are we in now? Recent AI-assisted mathematical results are shaking our picture along two axes. Axis 1 is 3-SAT, an NP-complete problem: OpenAI and Anthropic have reported sub-exponential algorithms for it — a serious challenge to the Exponential Time Hypothesis — and Aaronson’s confidence in World 1 (P ≠ NP) duly weakened. But it is not that simple. On Axis 2, both labs reported proofs of VP ≠ VNP, which pushed his confidence back toward World 1. While the balance swings, there is another result not to miss: for matrix multiplication, OpenAI is reported to have matching upper and lower bounds of 9/4. When upper and lower bounds coincide exactly, you can finally measure precisely how close your method is to optimal. One important caveat, since this topic tangles with cryptography: integer factoring, the basis of RSA, is not known to be NP-complete. A practical P = NP would break RSA — but breaking RSA would not imply P = NP. A rumor of broken crypto does not slay mathematics’ final boss; keep the distinction coolly in mind.</p>
+
+<h2 class="ja">工学のやりくり：壁を壊さず、内側で暮らす</h2>
+<h2 class="en">Engineering’s Coping Strategies: Living Inside the Wall</h2>
+<p class="ja">さて、ここからが現役チップ設計者の真骨頂である。工学の現場はこれまで、計算複雑性という巨大なモンスターと、どう共存してきたのか。記事では、その課題を2つのタイプに整理している。Type 1は「組合せ最適化」だ。チップの配置配線、創薬、航空宇宙、ロボティクス——これらの分野にはNP困難な問題が立ちはだかる。正面からぶつかっていては計算が終わらない。そこで人間は、3つの巧みな「回避策」を編み出してきた。分解：チップ設計を「合成→フロアプラン→配置→配線」といった段階に分けること。扱いやすくなる一方、各段階の「局所最適」をつなげても、「全体最適」になるとは限らないのが痛いところだ。緩和：いきなり白黒をつけるのを諦め、まずはグレーの濃淡の中で答えを探し、最後に白黒へと固める手法。ヒューリスティクス：直感や経験則を頼りに解を探すこと。実用的だが、囲碁の「第37手」のような、人間の直感の外にある妙手を見落とすリスクがつきまとう。こうしたやりくりによって実用的な設計は可能になった。しかし、「本当はもっと良い設計があったのではないか？」という問いは残る。計算を現実的な範囲に収める代償として、どれほどの最適性を犠牲にしてきたのか。それは未知のままである。Type 2は「正しさの検証」だ。回路の等価性チェックでは、SATソルバが使われる。条件を満たす解が見つかれば「SAT＝反例あり（バグ発見！）」、存在しないことが示されれば「UNSAT＝等価の証明（おめでとう！）」となる。ここでは、人間が設計に「階層構造」と「モジュール性」を持たせることで、探索範囲をうまく剪定（枝刈り）してきた。tarunyaa 氏の言葉が、すべてを言い表している。「私たちは計算複雑性を消したのではない。その内側で働くための工学分野を築いただけだ」。壁をぶち壊したのではなく、壁に囲まれた窮屈な空間で、いかに快適に暮らすか。そのための知恵を総動員してきたのが、現代の工学なのである。</p>
+<p class="en">Now the working chip designer’s home turf: how has engineering coexisted with the monster called computational complexity? The article sorts the problem into two types. Type 1 is combinatorial optimization — chip placement and routing, drug discovery, aerospace, robotics all face NP-hard formulations, and a frontal assault never finishes computing. So humans devised three coping strategies. Decomposition: split chip design into stages — synthesis, floorplanning, placement, routing. Manageable, yes; but chaining each stage’s local optimum does not guarantee a global one. Relaxation: give up on black-and-white at first, search in shades of grey, then harden the answer. Heuristics: lean on intuition and rules of thumb — practical, but haunted by the risk of missing a “Move 37,” the brilliant move outside human intuition. These strategies made practical design possible, yet the question lingers: how much optimality did we sacrifice to keep computation tractable? Nobody knows. Type 2 is correctness. In circuit equivalence checking, SAT solvers rule: SAT means a counterexample exists (bug found!); UNSAT is a proof of equivalence (congratulations!). Here, hierarchy and modularity in human designs prune the search tree. Tarunyaa’s sentence says it all: “We haven’t eliminated computational complexity. We’ve just built engineering disciplines around working within it.” Modern engineering did not smash the wall — it mobilized every wit to live comfortably in the cramped space inside it.</p>
+
+<h2 class="ja">どの世界でも来る未来</h2>
+<h2 class="en">The Future That Arrives in Every World</h2>
+<p class="ja">面白いのは、ここからだ。tarunyaa 氏は、3つの世界のうち、どれが正解だったとしても、工学の未来は動くと指摘する。世界1（P≠NP）なら：人間が作った「分解」の枠組みの中で、AIエージェントの群れが猛烈な勢いで並列探索を行うようになる。世界2（P=NPだが非実用的）なら：計算の「限界」がわかること自体に、大きな価値がある。自分たちのヒューリスティクスが、真の最適解からどれほど離れていたのかを測れるようになるからだ。世界3（P=NPかつ実用的）なら：工学は3段階で劇的に変わる。まずは「段階内の探索改善」、次に「段階を越えた統合最適化」、そして最後には「表現そのものの見直し」へと進む。バグを後から探すのではなく、「作る時点で正しい設計」すら視野に入ってくる。どうやら、どの世界線に転んでも、エンジニアの仕事は退屈にはなりそうにない。</p>
+<p class="en">Here is the delightful part: whichever of the three worlds turns out to be ours, tarunyaa argues, engineering’s future moves anyway. In World 1 (P ≠ NP): swarms of AI agents will search in parallel, furiously, inside the decompositions humans built. In World 2 (P = NP but impractical): knowing the limits is itself valuable — we could finally measure how far our heuristics sit from the true optimum. In World 3 (P = NP and practical): engineering changes in three steps — better search within each stage, then joint optimization across stage boundaries, then rethinking the representations themselves — until even “designs correct by construction,” rather than bugs hunted afterward, come into view. On every timeline, it seems, engineering will not be boring.</p>
+
+<h2 class="ja">結び：熱は消えない、そして「知りたいし、知りたくない」</h2>
+<h2 class="en">Conclusion: Heat Doesn’t Disappear — “I Want to Know, and I Don’t”</h2>
+<p class="ja">最後に tarunyaa 氏は、私たちが直面している限界を3つに切り分けてみせる。1. 計算の手に負えなさへの対処能力。2. 物理をモデル化する能力。3. 物理そのもの（熱は消えない）。たとえ実用的なP=NPが実現し、「1」の壁が吹き飛んだとしても、「2」のモデル化の難しさや、「3」の物理法則が魔法のように消えるわけではない。計算機科学の奇跡が起きても、チップから熱は出る。数学者が歓喜する横で、物理の現実は相変わらず居座り続けるのである。tarunyaa 氏は、自身の信念は「P≠NP」だと明かしつつ、この問いに対して「知りたいし、知りたくない」と複雑な本音を漏らしている。長年築き上げてきた工学の知恵が、「実はもっと簡単な道がありました」という発見によって覆されるかもしれない。そう考えると、その気持ちも少しわかる気がする。なお、P対NP問題そのものの基本や背景をおさらいしたい方は、当ブログの<a href="../p-vs-np/">P対NP解説記事（Blog 005）</a>もあわせてチェックしてみてほしい。世界1から世界3のどこに私たちが着地するにせよ、しばらくは、AIと数学が揺らす天秤から目が離せそうにない。</p>
+<p class="en">Finally, tarunyaa separates the limits we face into three: (1) our ability to cope with computational intractability; (2) our ability to model physics; (3) physics itself — heat does not disappear. Even if a practical P = NP blew away wall (1), the modeling difficulty of (2) and the laws of (3) would not magically vanish. A computer-science miracle still leaves chips hot; beside the rejoicing mathematicians, physical reality stays put, as stubborn as ever. Tarunyaa states a personal belief in P ≠ NP, yet admits to this question: “I both want and don’t want to know.” If decades of engineering wisdom were overturned by “there was an easier road all along,” the ambivalence is understandable. For a refresher on P vs NP itself, see this blog’s <a href="../p-vs-np/">earlier explainer (Blog 005)</a>. Whichever world we land in, the balance swayed by AI and mathematics will be hard to look away from for a while.</p>
+<div class="callout">
+<p class="ttl ja">🌡️ 編集部の一行まとめ</p>
+<p class="ttl en">🌡️ The Editors’ One-Liner</p>
+<p class="ja">数学の奇跡が起きても、チップは熱いまま。最後に残る壁は、いつも物理でした。</p>
+<p class="en">Even if the mathematical miracle happens, chips stay hot. The last wall standing is always physics.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>tarunyaa氏（@tarunyaa_）のX記事「What would P=NP mean for engineering?」（status/2127466258744365467、約20.6万回表示）</li>
+<li>@0xsero氏の推薦投稿（status/2127577678911795679、約16.9万回表示）</li>
+<li>tarunyaa氏の関連投稿（status/2126529548065837117、チップ設計と計算複雑性について）</li>
+<li>当ブログ関連記事： <a href="../p-vs-np/">Blog 005「P対NPと暗号の未来」</a>、<a href="../galactic-lattice/">Blog 009「格子暗号と銀河級アルゴリズム」</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../detour-craft/">「403？ 混雑制限？ 上等だ」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../detour-craft/">“403? Rate Limits? Bring It On”</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
