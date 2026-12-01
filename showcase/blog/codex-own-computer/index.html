@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI、ついに「マイPC」を持つ | TTJ Blog</title>
+<meta name="description" content="OpenAIのCodex CloudがクラウドVM内でブラウザとデスクトップを操作可能に。バグ再現からプレイテストまで、ノートPCを閉じても働くエージェント。人間の窓口3つ、プラン別VMスペック、クラウド比率3.7倍の背景を解説します。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#4A3721;--hdr2:#7A5C2E;--hdr3:#3E7CB1}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 019 · DEV TOOLS</p>
+<h1 class="ja">AI、ついに「マイPC」を持つ ― OpenAI「Codex Cloud」がブラウザとデスクトップを自力操作、格闘ゲームのテストプレイまで完遂</h1>
+<h1 class="en">AI Finally Gets a Computer of Its Own — OpenAI’s Codex Cloud Drives a Browser and Desktop, Even Playtests Its Own Fighting Game</h1>
+<p class="sub ja">― ノートPCを閉じても、向こう側ではまだ誰かが働いている ―</p>
+<p class="sub en">— Close your laptop; on the other side, someone is still working</p>
+<p class="meta ja">元ネタ: OpenAI 開発者向け公式アカウント @OpenAIDevs の発表（2026-11-30）／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Source: the announcement by OpenAI’s developer account @OpenAIDevs (Nov 30, 2026) / Fact-check: the editors (2026-12-01)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="森の池に作られたビーバーのダムの写真"></figure>
+
+<p class="lead ja">ノートPCのフタをパタンと閉じる。それは長らく、開発者にとって「今日の作業はここまで」を意味する儀式のひとつだった。どれほど優秀なAIコーディングアシスタントを使っていても、手元のマシンがスリープに入れば、たいていの作業はそこで止まる。ところが2026年11月30日、その常識を軽やかにひっくり返す発表があった。OpenAIの開発者向け公式アカウント（@OpenAIDevs）が、コーディングエージェント「Codex」のクラウド版である「Codex Cloud」の大型アップデートを公開したのだ。ひとことで言えば、AIに「自分専用のパソコン」が与えられた日である。</p>
+<p class="lead en">Closing a laptop lid has long been a developer’s ritual meaning “that’s it for today.” However good your AI coding assistant is, once your machine sleeps, the work stops. On November 30, 2026, an announcement quietly overturned that common sense: OpenAI’s developer account (@OpenAIDevs) unveiled a major update to Codex Cloud, the cloud edition of its coding agent Codex. In one sentence: the day AI was given a computer of its own.</p>
+<figure>
+<svg viewBox="0 0 760 240" role="img" aria-label="クラウド対ローカル比率の棒グラフ">
+<rect width="760" height="240" fill="#14202E" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">「クラウド対ローカル」比率の逆転（中央値トークン量ベース）</text>
+<text x="70" y="92" fill="#9DB2CC" font-size="13">ローンチ週</text>
+<rect x="70" y="102" width="148" height="30" fill="#5A6A7D"/>
+<text x="228" y="123" fill="#F5F1E3" font-size="14" font-weight="bold">0.8倍（ローカル優勢）</text>
+<text x="70" y="162" fill="#9DB2CC" font-size="13">DevDay以降の平均</text>
+<rect x="70" y="172" width="684" height="30" fill="#E8A13A"/>
+<text x="70" y="152" fill="#F5F1E3" font-size="14" font-weight="bold">3.7倍（クラウド圧勝）</text>
+<text x="26" y="228" fill="#9DB2CC" font-size="11.5">出典：プロダクトマネージャー Yan Katcharovski 氏の公表値。仕事の中心は手元のPCからクラウドへ移った。</text>
+</g></svg>
+<figcaption class="ja">図1：ローンチ週はローカル優勢（0.8倍）だった利用比率が、DevDay以降はクラウド3.7倍へ逆転。</figcaption>
+<figcaption class="en">Figure 1: The cloud-to-local usage ratio flipped from 0.8x (local ahead) at launch week to 3.7x after DevDay.</figcaption>
+</figure>
+
+<h2 class="ja">画面を見て、押して、バグまで再現する「Browser Use / Computer Use」</h2>
+<h2 class="en">Seeing, Clicking, Even Reproducing Bugs: Browser Use / Computer Use</h2>
+<p class="ja">今回の目玉は、Codex Cloud上のエージェントが、クラウド上の仮想マシン（VM）内でブラウザとデスクトップを直接操作できるようになったことだ（Browser Use / Computer Use）。これまでのコーディングエージェントには、いわば「目隠しをしたままコードを書き換える職人」のようなところがあった。ソースコードを読み、編集し、コマンドラインでテストを実行することはできる。しかし、実際にアプリが画面上でどう見えるのか、ボタンを押したときに変な挙動をしないかまでは、人間が目視で確認する必要があった。新しいCodex Cloudは違う。VMの中でアプリを起動し、実際に画面を操作しながら、機能の実装、テスト、バグの再現、変更の確認までをひと通り自分でこなす。しかも、作業場所はクラウド上のVMである。開発者がノートPCを閉じてコーヒーを買いに行こうが、布団に入って眠ってしまおうが、クラウドの向こう側ではエージェントが黙々と作業を続けてくれる。</p>
+<p class="en">The headline: agents on Codex Cloud can now directly operate a browser and a desktop inside a cloud virtual machine (VM) — Browser Use and Computer Use. Coding agents until now were like craftsmen rewriting code blindfolded: they could read and edit source and run tests from the command line, but how the app actually looked on screen, and whether a button behaved oddly when pressed, still needed human eyes. The new Codex Cloud is different. Inside the VM it launches the app and, manipulating the real screen, handles implementation, testing, bug reproduction, and verification of changes end to end. And because the workplace is a cloud VM, the agent keeps working whether you close your laptop to buy coffee — or crawl into bed.</p>
+
+<h2 class="ja">人間側の窓口は3つ。「眺める」「試す」「合鍵で入る」</h2>
+<h2 class="en">Three Doors for Humans: Watch, Try, Walk In With a Spare Key</h2>
+<p class="ja">とはいえ、AIがクラウドの奥深くで勝手に画面を操作しているとなると、人間としては少し落ち着かない。「本当にちゃんとやっているのか？」と、作業場をのぞき込みたくなるのが人情だ。そのあたりの心理を、OpenAIはよくわかっている。人間側からVMにアクセスするための窓口が、3つ用意された。</p>
+<p class="en">Still, an AI clicking away deep inside the cloud can make humans restless — everyone wants to peek in and ask, “Is it really doing the job?” OpenAI understands this psychology well. It prepared three doors through which humans can reach the VM:</p>
+<h3 class="ja">Desktop viewer（眺める）</h3>
+<h3 class="en">Desktop viewer (watch)</h3>
+<p class="ja">エージェントがVMのデスクトップやブラウザを操作する様子を、ライブで眺められる機能だ。いわば「ガラス張りの開発室」である。AIがカーソルを動かし、画面を確認しながら作業する姿を見守ることができる。</p>
+<p class="en">Watch the agent operate the VM’s desktop and browser, live — a glass-walled development room where you can observe the AI moving its cursor and checking the screen as it works.</p>
+<h3 class="ja">HTTP Previews（試す）</h3>
+<h3 class="en">HTTP Previews (try)</h3>
+<p class="ja">エージェントが作ったアプリを、自分専用の非公開HTTPSリンクから、手元のブラウザでそのまま試せる。わざわざローカル環境に持ってきてビルドし直す必要はない。鍵付きの試着室に入るような感覚で、動作をチェックできるわけだ。</p>
+<p class="en">Try the app the agent built, right in your own browser, through a private HTTPS link visible only to you. No hauling it down to a local environment and rebuilding — it is like stepping into a fitting room with a lock.</p>
+<h3 class="ja">SSH（直接入る）</h3>
+<h3 class="en">SSH (walk in)</h3>
+<p class="ja">「ちょっとそこ、自分が直接いじった方が早いな」という場面もあるだろう。そんなときはSSHを使い、手元のターミナルや使い慣れたエディタから、クラウド上のVMへ直接接続できる。AIと同じ作業場に、合鍵で入っていけるような距離感である。始め方もシンプルだ。Webまたはデスクトップアプリから「Work in」→「Cloud」と進み、リポジトリ不要の一回きりの作業に適した「Default environment」を選ぶか、GitHubやGitLabのリポジトリと紐づけた名前付き環境を使えばいい。思い立ったときに、クラウド上の作業机をサッと借りられる設計になっている。</p>
+<p class="en">Sometimes it is faster to just do it yourself. Then SSH lets you connect from your own terminal or favorite editor directly into the cloud VM — walking into the same workshop as the AI, with a spare key. Starting is simple: in the web or desktop app choose “Work in” → “Cloud,” then pick the Default environment (suited to one-off jobs with no repository) or a named environment tied to a GitHub or GitLab repo. A cloud workbench, rentable the moment you think of it.</p>
+
+<h2 class="ja">気になるプラン、VMスペック、そして「7日間の猶予」</h2>
+<h2 class="en">Plans, VM Specs, and the Seven-Day Grace</h2>
+<p class="ja">この「AI専用のパソコン」が、どれほどのスペックなのかも気になるところだろう。対象となるのはChatGPT Plus / Pro / Businessプラン（VMスペック区分にはEnterpriseも含まれる）だ。</p>
+<p class="en">How powerful is this “AI’s own computer”? It is available on ChatGPT Plus, Pro, and Business plans (the VM spec tiers also include Enterprise):</p>
+<ul class="compact">
+<li class="ja">Plusプラン：2 vCPU ／ メモリ 8GiB ／ ディスク 8GiB</li>
+<li class="en">Plus: 2 vCPUs / 8 GiB memory / 8 GiB disk</li>
+<li class="ja">Pro / Business / Enterprise：4 vCPU ／ メモリ 16GiB ／ ディスク 32GiB</li>
+<li class="en">Pro / Business / Enterprise: 4 vCPUs / 16 GiB memory / 32 GiB disk</li>
+</ul>
+<p class="ja">さらに嬉しいのが、作業状態の保持である。VMの保存状態は、最終ターンから最大7日間復元できる。金曜日のお昼にエージェントへ作業を依頼し、そのまま週末を挟んで、月曜日の朝に「さて、続きをやるか」と戻ってきても、作業机は片付けられずに残っている計算だ。</p>
+<p class="en">Better still is the state retention: a VM’s saved state can be restored for up to seven days after the last turn. Hand work to the agent at Friday noon, take the weekend off, and return Monday morning to find the workbench exactly as you left it.</p>
+
+<h2 class="ja">クラウド比率「3.7倍」の衝撃と、DevDay 2026以降の地道な底上げ</h2>
+<h2 class="en">The 3.7x Cloud Ratio — and the Quiet Groundwork Since DevDay 2026</h2>
+<p class="ja">「クラウド上でAIに作業させるって、本当にみんな使っているの？」そう懐疑的に見る人もいるかもしれない。しかし、数字はかなり雄弁である。プロダクトマネージャーのYan Katcharovski氏によると、DevDay以降、アクティブスレッドあたりの中央値トークン量の「クラウド対ローカル」比率は、平均3.7倍に達したという。ローンチ週には0.8倍、つまりローカルの方が多かったことを考えると、見事な逆転劇だ。この変化を支えているのは、単なる目新しさだけではない。DevDay 2026以降、Codex Cloudは実務で使うための足回りを着々と強化してきた。</p>
+<p class="en">“Do people actually let AI work in the cloud?” Skeptics may ask — but the numbers speak. According to product manager Yan Katcharovski, since DevDay the cloud-to-local ratio of median tokens per active thread has averaged 3.7x. In launch week it was 0.8x — local ahead. A complete reversal. And it is not novelty alone: since DevDay 2026, Codex Cloud has been steadily reinforcing the practical plumbing:</p>
+<ul class="compact">
+<li class="ja">SSH接続</li>
+<li class="en">SSH access</li>
+<li class="ja">OIDCによる短命のクラウド資格情報（AWS／Google Cloud／Azure）</li>
+<li class="en">Short-lived cloud credentials via OIDC (AWS / Google Cloud / Azure)</li>
+<li class="ja">Tailscale経由のプライベートネットワーク接続</li>
+<li class="en">Private networking via Tailscale</li>
+<li class="ja">GitHub Enterprise CloudとGitLabへの対応</li>
+<li class="en">GitHub Enterprise Cloud and GitLab support</li>
+<li class="ja">HIPAA BAA対象</li>
+<li class="en">HIPAA BAA eligibility</li>
+</ul>
+<p class="ja">セキュリティや企業ネットワークの要件にも対応し、個人のおもちゃではなく、「会社のインフラに組み込める作業場」へと進化してきた。こうした地道な底上げが、3.7倍という数字の背景にある。</p>
+<p class="en">By meeting security and corporate-network requirements, it evolved from a personal toy into a workshop that fits company infrastructure. That unglamorous groundwork is what stands behind the 3.7x figure.</p>
+
+<h2 class="ja">公式デモの面白さ：格闘ゲームを作って、自分で遊ぶAI</h2>
+<h2 class="en">The Official Demo: an AI That Builds a Fighting Game — Then Plays It</h2>
+<p class="ja">今回の発表で、いちばんニヤリとさせられたのが公式デモの内容だ。開発者体験担当のTony Deng氏が、Codexに「2D対戦格闘ゲームを作って」と依頼した。するとCodexは、『SALT CIRCUIT』というゲームを生成した。ここまでは、従来のAIでも見慣れた光景かもしれない。面白いのは、そのあとである。Codexはゲームを作りっぱなしにせず、ブラウザをスマホサイズで開き、自分でプレイテストまでやってのけたのだ。自分が書いたコードで動くゲームを、自分で画面を開いて遊び、出来栄えを確かめる。もはや「コード生成ツール」というより、自作ゲームのテストプレイに励むインディーゲーム開発者の振る舞いに近い。</p>
+<p class="en">The biggest grin came from the official demo. Developer-experience staffer Tony Deng asked Codex to “build me a 2D two-player fighting game.” Codex generated a game called SALT CIRCUIT — familiar enough so far. The delightful part comes next: instead of stopping at delivery, Codex opened the game in a phone-sized browser and playtested it itself. An AI opening its own creation, playing it, and checking how it turned out — less a code-generation tool, more an indie game developer absorbed in playtesting their own work.</p>
+
+<h2 class="ja">注意点と、記憶に残る「2026年11月30日」</h2>
+<h2 class="en">Caveats — and the Memorable Date of November 30, 2026</h2>
+<p class="ja">もちろん、万能というわけではない。Browser Use / Computer Useは、タスクの内容やアプリのバージョン、ワークスペースの設定によっては使えない場合がある。実際に試す際には、自分の環境やタスクが対応しているかを確認しておきたい。それにしても、2026年11月30日は、開発ツール業界にとって妙に記憶に残る一日となった。OpenAIがCodex Cloudにブラウザとデスクトップの操作能力を与えた、まさにその日、人気エディタのCursorが「Grok Build」へと改名したのである（Blog 018）。ローカルのエディタが新たな看板を掲げる一方、クラウドの向こう側では、AIが自分専用の仮想マシンとブラウザを手に入れ、人間がノートPCを閉じたあとも黙々とテストプレイを続けている。開発ツールは今、「人間が握る道具」から、「AIと同僚のように共有する作業場」へと姿を変えつつある。次にあなたがノートPCのフタを閉じるとき、クラウドの向こうでは、まだ誰かが画面を見つめているかもしれない。</p>
+<p class="en">Not omnipotent, of course: Browser Use and Computer Use may be unavailable depending on the task, the app version, and workspace settings — check your own setup before relying on them. Even so, November 30, 2026 became an oddly memorable day for developer tools. On the very day OpenAI gave Codex Cloud a browser and a desktop, the popular editor Cursor renamed itself Grok Build (Blog 018). While the local editor hung a new sign, on the far side of the cloud an AI received its own virtual machine and browser, and kept playtesting quietly after its human closed the laptop. Developer tools are changing from “instruments humans grip” into “workshops shared with AI, like colleagues.” Next time you close your laptop lid, remember: beyond the cloud, someone may still be staring at a screen.</p>
+<div class="callout">
+<p class="ttl ja">🦫 編集部の一行まとめ</p>
+<p class="ttl en">🦫 The Editors’ One-Liner</p>
+<p class="ja">AIに「自分の作業場」を渡したら、仕事の中心は手元のPCからクラウドへ移っていました。3.7倍という数字が、それを物語っています。</p>
+<p class="en">Give AI a workshop of its own, and the center of work moved from your laptop to the cloud. The 3.7x figure tells the story.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>OpenAI 開発者向け公式アカウント @OpenAIDevs の発表（2026-11-30）／ OpenAI の Codex Cloud ドキュメント（VMスペック・状態保持）</li>
+<li>解説： AlphaSignal／ The Daily Fledgling（2026-12-01、クラウド比率3.7倍の数値）／ AI Letter ほか</li>
+<li>関連：Blog 018「さよならCursor、こんにちはGrok Build」（同じ2026年11月30日の発表）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../cursor-grok-build/">さよならCursor、こんにちはGrok Build</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../cursor-grok-build/">Goodbye Cursor, Hello Grok Build</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
