@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「惑星を全部見るのに衛星は14機？ いや8機でいい」― 69年越しの幾何学予想と、13,725行のLean 4が突きつけた現実 | TTJ Blog 043</title>
+<meta name="description" content="どんな凸体も8個の小さいコピーで覆えるか。1957年のHadwiger被覆予想（3次元）は16個（1999年）→14個（2023年）と24年で2個しか進まなかった。それがGemini 4 Carbon上の実験的ハーネスで発見され、Lean 4で13,725行形式検証されたプレプリントで8個に到達したと主張された。証明の骨格2+6=8と、査読前である冷静な現在地を点検する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B1E3A;--hdr2:#155E75;--hdr3:#F59E0B}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 043 · AI × MATHEMATICS</p>
+<h1 class="ja">「惑星を全部見るのに衛星は14機？ いや8機でいい」― 69年越しの幾何学予想と、13,725行のLean 4が突きつけた現実</h1>
+<h1 class="en">“Fourteen Satellites to Watch a Planet? No — Eight Will Do”: A 69-Year-Old Geometry Conjecture Meets 13,725 Lines of Lean 4</h1>
+<p class="sub ja">― Hadwiger被覆予想（3次元）：16個→14個と24年かかった上限が、一気に8個へ ―</p>
+<p class="sub en">— Hadwiger’s covering conjecture in 3D: a bound that took 24 years to go 16 → 14 may have just landed on 8</p>
+<p class="meta ja">出典： Mirza氏のX投稿／ Aiger・Har-Peled・Žužić プレプリント（2026-11-24、査読前）／ Traictory分析／ Google Research発表（2026-11-30）</p>
+<p class="meta en">Sources: Mirza on X; Aiger, Har-Peled & Žužić preprint (Nov 24, 2026, pre-peer-review); Traictory analysis; Google Research announcement (Nov 30, 2026)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">2026年11月末、数学とAIの界隈がちょっとしたお祭り騒ぎになった。きっかけはMirza（@b1rkh0ff）氏のX投稿、そして2026年11月30日のGoogle ResearchによるXでの発表である。話題の主役は、「3次元Hadwiger被覆予想」。1957年にHugo Hadwigerが提示し、1960年にGohbergとMarkusも独立に提示した、実に69年越し（Mirza氏の表現を借りれば「70年越し」）の幾何学の未解決問題だ。</p>
+<p class="lead en">In late November 2026, the math and AI worlds had a small festival. It started with a post by Mirza (@b1rkh0ff) on X and Google Research’s announcement there on November 30. The star: Hadwiger’s covering conjecture in three dimensions — an unsolved geometry problem posed by Hugo Hadwiger in 1957 (and independently by Gohberg and Markus in 1960), 69 years old, or “70 years” in Mirza’s telling.</p>
+<p class="ja">「Geminiが69年の難問を解いた！」といった威勢のいい見出しが飛び交ったが、まずは深呼吸しよう。この話、大騒ぎするだけの面白さは確かにあるのだが、査読前のプレプリントであり、AIの関与の仕方についても正確な表現を押さえておく必要がある。まずは、この予想がいったい何の話をしているのか、宇宙規模のわかりやすい比喩から見ていこう。</p>
+<p class="en">Headlines like “Gemini solved a 69-year problem!” flew around, but take a breath first. The story is genuinely exciting — and it is also a pre-peer-review preprint, where the AI’s role deserves precise wording. Start with what the conjecture is even about, via a cosmic metaphor.</p>
+<h2 class="ja">惑星を死角ゼロで監視するには、衛星が何機いるか？</h2>
+<h2 class="en">How Many Satellites Does It Take to Watch a Whole Planet?</h2>
+<p class="ja">Mirza氏は自身のX投稿で、この問題を「惑星の表面全体を漏れなく見るには、衛星が何機要るか」という比喩で解説した。数学的な元の表現はこうだ。「d次元の任意の凸体（へこみのない立体）は、最大で2のd乗個の『より小さい相似コピー』で覆うことができる」。3次元なら2の3乗=8個である。そして、より小さい相似コピーで立体を覆うことは、その表面を「照明する」ことと等価だとされている。つまり、ライトを当てて死角をなくすのも、衛星で表面を全部監視するのも、本質的には同じ話なのだ。</p>
+<p class="en">Mirza explained the problem as: how many satellites do you need to see an entire planet’s surface with no blind spots? The original mathematical statement: any convex body in d dimensions can be covered by at most 2^d smaller homothetic copies of itself. In 3D, that is 2^3 = 8 copies. Covering a body this way is equivalent to “illuminating” its surface — so shining lights to eliminate shadows and stationing satellites to watch everything are, at heart, the same question.</p>
+<p class="ja">さて、ここで具体的な形を思い浮かべてみよう。丸い球の惑星：これなら衛星は4機あれば表面全体を漏れなく見られる。サイコロ型（立方体）の惑星：角が8つあるせいで、どんなに工夫しても8機が必要になる。立方体（平行六面体）は、どうしても8個を強制するのだ。じゃあ、どんなに妙な形をした凸体の惑星であっても、最大8機あれば全部見られるんじゃないの？――というのが、3次元におけるHadwiger被覆予想である。直感的には「そりゃそうでしょ、立方体が一番意地悪な形っぽいし」と思いたくなる。ところが、数学の世界では「っぽく見える」と「証明できる」の間に、とてつもなく深い溝がある。</p>
+<p class="en">Picture concrete shapes. A spherical planet: 4 satellites suffice to see the whole surface. A dice-shaped (cube) planet: its 8 corners force 8 satellites, no matter how clever you are — the cube (parallelepiped) demands 8 copies. So: shouldn’t 8 be enough for any convex planet, however oddly shaped? That is Hadwiger’s conjecture in 3D. Intuition says “obviously — the cube looks like the meanest shape.” But in mathematics, the gulf between “looks true” and “provable” is very deep indeed.</p>
+<h2 class="ja">16 → 14 → 8：じわじわ削った上限の長い歴史</h2>
+<h2 class="en">16 → 14 → 8: The Long Grind of the Upper Bound</h2>
+<p class="ja">この問題の進捗を振り返ると、数学者たちの粘り強さと、3次元という空間の厄介さがよくわかる。まず、2次元（平面）の世界は平和だった。1955年にLeviが「どんな凸な図形も4個で足りる」とすでに証明している。3次元でも、行儀のいい立体なら話が早かった。1984年にLassakが「中心対称な3次元体なら8個で足りる」と証明している。問題は、対称性のない一般の3次元凸体だ。ここからが長かった。</p>
+<p class="en">The history shows both mathematicians’ persistence and how nasty 3D is. The 2D world was peaceful: Levi proved in 1955 that 4 copies suffice for any planar convex shape. Well-behaved 3D bodies were also quick: Lassak proved in 1984 that centrally symmetric 3D bodies need only 8. The trouble was general 3D convex bodies with no symmetry. That is where it got long.</p>
+<ul class="compact">
+<li><span class="ja">1999年： Papadoperakisが、どんな3次元凸体でも16個あれば覆えることを示した</span><span class="en">1999: Papadoperakis showed 16 copies suffice for any 3D convex body</span></li>
+<li><span class="ja">2023年： Prymakが、厳密演算の線形計画法を用いたコンピュータ支援の結果によって、上限を14個まで引き下げた</span><span class="en">2023: Prymak lowered the bound to 14, a computer-assisted result using exact-arithmetic linear programming</span></li>
+</ul>
+<figure>
+<svg viewBox="0 0 640 190" role="img" aria-label="上限の変遷">
+<rect x="60" y="40" width="120" height="110" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<text x="120" y="88" text-anchor="middle" fill="#1e3a8a" font-size="26" font-weight="bold">16</text>
+<text x="120" y="112" text-anchor="middle" fill="#1e3a8a" font-size="12.5">1999年</text>
+<text x="120" y="130" text-anchor="middle" fill="#1e3a8a" font-size="12.5">Papadoperakis</text>
+<path d="M185 95 L245 95" stroke="#64748B" stroke-width="3" marker-end="url(#arw4)"/>
+<defs><marker id="arw4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#64748B"/></marker></defs>
+<rect x="250" y="60" width="120" height="90" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="310" y="100" text-anchor="middle" fill="#92400e" font-size="26" font-weight="bold">14</text>
+<text x="310" y="124" text-anchor="middle" fill="#92400e" font-size="12.5">2023年 Prymak</text>
+<path d="M375 95 L435 95" stroke="#64748B" stroke-width="3" marker-end="url(#arw4)"/>
+<rect x="440" y="95" width="120" height="55" fill="#DCFCE7" stroke="#15803D" stroke-width="2.5"/>
+<text x="500" y="120" text-anchor="middle" fill="#14532d" font-size="24" font-weight="bold">8</text>
+<text x="500" y="140" text-anchor="middle" fill="#14532d" font-size="12">2026年・査読前</text>
+<text x="320" y="178" text-anchor="middle" fill="#5a6a7d" font-size="12.5">一般の3次元凸体を覆うのに必要なコピー数の上限の変遷（予想値は8）</text>
+</svg>
+<figcaption class="ja">図1： 上限の階段。24年で16→14、そして今回のプレプリントは一気に8を主張する。</figcaption>
+<figcaption class="en">Figure 1: The staircase of upper bounds — 24 years from 16 to 14, then a preprint claiming 8 at once.</figcaption>
+</figure>
+<p class="ja">1999年から2023年まで24年かけて、ようやく「16個」が「14個」になったのである。予想されている「8個」までは、まだ6個分の分厚い壁が残っていた。「あと1個ずつ減らしていくとしたら、あと何十年かかるんだ……」と遠い目をしたくなるペースだ。そこに飛び込んできたのが、2026年11月24日に投稿された査読前プレプリントである。Dror Aiger、Sariel Har-Peled、Goran Žužićの3氏による論文『Hadwiger's Covering Conjecture in Three Dimensions』は、全ての3次元凸体が8個のコピーで覆えると証明したと主張している。前述のとおり、立方体（平行六面体）は8個を強制するため、この証明が正しければ、3次元での予想は完全に解決したことになる。16、14と刻んできた上限が、一気に8へ着地したわけだ。</p>
+<p class="en">From 1999 to 2023 — 24 years — the bound crept from 16 to 14, with a thick wall of 6 still standing before the conjectured 8. At one-at-a-time pace, who knew how many decades remained. Then, on November 24, 2026, a pre-peer-review preprint landed: “Hadwiger’s Covering Conjecture in Three Dimensions” by Dror Aiger, Sariel Har-Peled and Goran Žužić, claiming a proof that every 3D convex body can be covered by 8 copies. Since the cube forces 8, if the proof is right, the 3D case is settled completely. The bound that ticked 16, 14 would have jumped straight to 8.</p>
+<h2 class="ja">証明の骨格：「2 + 6 = 8」の鮮やかな仕分け</h2>
+<h2 class="en">The Proof’s Skeleton: A Clean “2 + 6 = 8”</h2>
+<p class="ja">では、どうやって一気に8個まで持ち込んだのか。論文の証明の骨格は、驚くほど見通しがいい。まず問題を「境界照明」に帰着させる。立方体のような平行六面体については8個で済むことがわかっているので、ターゲットは「平行六面体でない凸体」だ。ここで登場するのが、「影境界（shadow boundary）」と呼ばれる閉曲線である。立体にある方向から光を当てたとき、光が当たる部分と影になる部分の境目にできる輪郭線だと思えばいい。</p>
+<p class="en">How do you get to 8 in one leap? The skeleton of the proof is surprisingly transparent. First, reduce the problem to boundary illumination. Parallelepipeds like the cube are already known to be fine with 8, so the target is convex bodies that are not parallelepipeds. Enter the “shadow boundary”: the closed curve where light meets shadow on the body’s surface when lit from some direction.</p>
+<p class="ja">証明の核心はこうだ。平行六面体でない凸体には、この「影境界」の閉曲線の長さが、ある測度で12未満になる方向が必ず存在する。長さが12未満なのだから、その閉曲線を長さ2未満の6つの弧に分割することができる。ここでHellyの定理を使うと、長さ2未満の弧はそれぞれ1個のコピーで覆うことができる。弧は6つあるので、これで6個。あとは、影境界以外の残りの部分を2個のコピーで覆う。結果、2 + 6 = 8。見事に8個で収まる、という筋書きである。もちろん、この「長さ12未満の方向が必ず存在する」ことをあらゆるいびつな凸体に対して厳密に言い切るのがとてつもなく大変なのだが、大枠のロジック自体は「12未満だから2未満を6個、残りを2個」という、思わず膝を打ちたくなるシンプルさだ。</p>
+<p class="en">The core: for any non-parallelepiped convex body, there is a direction whose shadow-boundary curve has length less than 12 in a suitable measure. A curve shorter than 12 splits into six arcs each shorter than 2. By Helly’s theorem, each such arc can be covered by a single copy — six arcs, six copies. Cover what remains with two more. Total: 2 + 6 = 8. Proving that a sub-12 direction always exists, for every lopsided convex body, is of course enormously hard — but the logic’s outline, “under 12, so six arcs under 2, plus 2,” is knee-slappingly simple.</p>
+<p class="ja">69年越しの難問の証明が、最後には2+6=8という計算に着地する。数学というのは、実に面白い。</p>
+<p class="en">A 69-year problem whose proof lands, in the end, on the arithmetic 2 + 6 = 8. Mathematics is a wonderful thing.</p>
+<h2 class="ja">AIの関与と、34ファイル・13,725行のLean 4</h2>
+<h2 class="en">The AI’s Role, and 13,725 Lines of Lean 4</h2>
+<p class="ja">そして今回、数学界だけでなくテック界隈までざわつかせた最大の理由が、この証明の発見プロセスと検証方法にある。論文によれば、この証明は「Gemini 4 Carbonの上に構築した実験的ハーネスを使って発見され、人間の誘導は最小限だった」という。さらに、出来上がった証明は定理証明支援系であるLean 4で形式検証されており、その規模は34ファイル・13,725行に及ぶ。</p>
+<p class="en">What stirred the tech world as much as the math world is how the proof was found and checked. According to the paper, the proof was discovered using an experimental harness built on Gemini 4 Carbon, with minimal human guidance. And the finished proof is formally verified in the Lean 4 theorem prover — 34 files, 13,725 lines of it.</p>
+<p class="ja">数学の論文において「うっかり見落としがありました」というミスは珍しくないが、Lean 4のような形式検証を通っているということは、論理のステップに穴がないことをコンピュータが厳密にチェック済みであることを意味する。34ファイル・13,725行という物量は、人間の手作業だけでは気が遠くなるような検証作業を、形式的なコードとして組み上げた証でもある。証明の骨格は2+6=8と実にシンプルだが、その厳密さを支える形式化は13,725行。この落差が、数学における直感と厳密な証明の距離をよく物語っている。</p>
+<p class="en">Oversights in math papers are not rare, but passing formal verification in Lean 4 means a computer has rigorously checked that the logic has no holes. Those 34 files and 13,725 lines are the physical bulk of a verification effort that would be mind-numbing by hand. The proof’s skeleton is a simple 2 + 6 = 8; the formalization underwriting its rigor is 13,725 lines. That gap is exactly the distance between intuition and proof.</p>
+<h2 class="ja">冷静な現在地：「見出し」を少し割り引いて読む</h2>
+<h2 class="en">A Sober Reading: Discount the Headline a Little</h2>
+<p class="ja">ここまで読むと、「ついにAIが69年の難問を単独で解き明かしたのか！」と叫びたくなる気持ちもわかる。しかし、ここで一度ブレーキを踏んでおきたい。第一に、この論文は2026年11月24日に投稿された査読前のプレプリントである。Lean 4で形式検証されているとはいえ、使われている定義が元の数学的予想と完全に一致しているかなど、数学コミュニティによる正式な査読と精査はこれからだ。第二に、AIの貢献度合いについての表現だ。分析記事Traictoryも指摘しているとおり、メディアが打った「Geminiが69年の問題を解いた」という見出しは、複数の主張を混ぜたものであり、当事者が書いた文面そのものではない。論文が述べているのは、あくまで「Gemini 4 Carbonの上に構築した実験的ハーネスを使って発見され、人間の誘導は最小限だった」という事実であり、AIモデルが単独でゼロから完結させた、という単純な話ではない。そして第三に、Hadwiger被覆予想そのものは、4次元以上の高次元では依然として未解決のままである。3次元という巨大なマイルストーンに到達した（かもしれない）一方で、数学のフロンティアはまだまだ広大だ。</p>
+<p class="en">It is tempting to shout “AI solved a 69-year problem on its own!” — but press the brake. First: this is a preprint posted on November 24, 2026, not yet peer-reviewed. Lean 4 verification notwithstanding, whether the formalized definitions match the original conjecture exactly is precisely what community scrutiny must still confirm. Second: the wording of the AI’s contribution. As the analysis site Traictory notes, the media headline “Gemini solved a 69-year problem” blends several claims and is not what the authors wrote. The paper says the proof was discovered using an experimental harness on Gemini 4 Carbon with minimal human guidance — not that a model completed it alone from zero. Third: the conjecture itself remains open in four dimensions and above. A giant 3D milestone may have been reached, but the frontier is still vast.</p>
+<p class="ja">16から14へ。そして、14から8へ。この鮮やかな着地が数学史に刻まれることになるのか。過熱する見出しから少し距離を置きつつも、「実験的ハーネス」と「13,725行のLean 4」という組み合わせが、69年動かなかった3次元の壁に風穴を開けようとしている光景は、素直にワクワクする。査読の行方を、惑星を見守る8機の衛星のようにじっくりと注視したい。</p>
+<p class="en">From 16 to 14 — and now, perhaps, from 14 to 8. Will this landing be written into mathematical history? Keeping a little distance from the heated headlines, the sight of an “experimental harness” plus 13,725 lines of Lean 4 prying at a wall that stood for 69 years is honestly thrilling. Let us watch the peer review the way those 8 satellites watch their planet: patiently, and from every angle.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">上限は24年で2個しか減らなかった。それが一晩で8になった。査読が通れば、の話だが。</p>
+<p class="en">The bound fell by two in 24 years — then to 8 overnight. Pending peer review, that is.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Mirza氏（@b1rkh0ff）の投稿（X、2026-11）</li>
+<li>Aiger, Har-Peled, Žužić「Hadwiger's Covering Conjecture in Three Dimensions」（プレプリント、2026-11-24、査読前）</li>
+<li>Traictory 分析記事（2026-11-29） <a href="https://traictory.com/news/2026-11-29-hadwiger-3d-covering-lean-gemini">traictory.com</a></li>
+<li>Interesting Engineering 報道 <a href="https://interestingengineering.com/ai-robotics/gemini-assisted-proof-hadwiger-covering-conjecture">interestingengineering.com</a></li>
+<li>Prymak (2023) 論文 <a href="https://arxiv.org/pdf/2112.10698">arxiv.org</a></li>
+<li>Google Research 発表（X、2026-11-30）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../halmos-agent-labs/">Blog 042「Halmos Labs」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../halmos-agent-labs/">Blog 042: Halmos Labs</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
