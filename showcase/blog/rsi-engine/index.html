@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英国が「砂に線を引く」横で、DeepMindはもうAIに実験を任せていた | TTJ Blog</title>
+<meta name="description" content="英国AISIがRSI（再帰的自己改善）の接近を警告した同じ週、Google DeepMindの新トップ、カヴクチュオール氏はFTに「Geminiの進歩の秘訣はRSI」と語った。AIが実験コードを書き、研究方向を選び、次世代モデルの学習を改善する時代を解説します。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout.red{border-left-color:var(--red)}
+.callout.green{border-left-color:var(--green)}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#14402E;--hdr2:#2E7D5B;--hdr3:#E8A13A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 012 · RECURSIVE SELF-IMPROVEMENT</p>
+<h1 class="ja">英国が「砂に線を引く」横で、Google DeepMindはもうAIに実験を任せていた ― 『再帰的自己改善』という名の、ちょっと怖い業務効率化</h1>
+<h1 class="en">While Britain Drew Its Line in the Sand, Google DeepMind Was Already Letting AI Run the Experiments — “Recursive Self-Improvement,” a Slightly Scary Productivity Hack</h1>
+<p class="sub ja">― 警告する側と「もう使ってます」と言う側が、同じ週に現れた ―</p>
+<p class="sub en">— The warning camp and the “we already use it” camp, appearing in the same week</p>
+<p class="meta ja">元ネタ: Google DeepMind コライ・カヴクチュオール上級副社長の Financial Times インタビュー（2026-11-29）ほか ／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Sources: Financial Times interview with Google DeepMind SVP Koray Kavukcuoglu (Nov 29, 2026) and others / Fact-check: the editors (2026-12-01)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="渦巻くシダの新芽が広がる森の写真"></figure>
+
+<p class="lead ja">SF映画の定番プロットといえば、「AIが自分で自分を賢くし始め、気づけば人間には制御できなくなっていた」というアレである。映画館でポップコーンを食べながら観るぶんには最高だが、現実のニュースとして耳にすると、少しばかり胃がキリキリする。</p>
+<p class="lead en">The classic sci-fi plot: “the AI started making itself smarter, and before anyone noticed, humans couldn’t control it anymore.” Delightful with popcorn at the cinema. As real news, it makes your stomach tighten a little.</p>
+<p class="ja">2026年11月末、このSFの定番プロットをめぐって、なんともシュールな「同じ週のすれ違い」が起きた。11月30日、英国のAIセキュリティ研究所（AISI）が「再帰的自己改善に至るかどうかは極めて不確実だが、ここ数か月でかなり近づいた」と警告を発し、英国首相が「砂に線を引く」と宣言した。いかにも「ここから先は危ないぞ」という、緊張感あふれる場面である。</p>
+<p class="en">At the end of November 2026, this classic plot produced a surreal “same-week mismatch.” On November 30, the UK’s AI Security Institute (AISI) warned that whether AI reaches recursive self-improvement is “highly uncertain” but has come “considerably closer in recent months,” and the Prime Minister declared he would “draw a line in the sand.” A tense scene, very much “danger ahead.”</p>
+<p class="ja">ところが、ほぼ同じタイミングの11月29日（現地時間）、Google DeepMindのトップであるコライ・カヴクチュオール上級副社長が、英フィナンシャル・タイムズ（FT）のインタビューで、実にさらりと言ってのけた。最近のGeminiの性能向上と、新モデル投入サイクルの短縮の秘訣は「再帰的自己改善（RSI）」の進歩である、と。警告する側が「砂に線を引く」と身構えている横で、開発現場のトップが「あ、うち、もうそれで効率が上がっています」と語っているのである。この温度差だけで、すでに1本のコメディドラマが書けそうだ。</p>
+<p class="en">Then, almost simultaneously — November 29, local time — Koray Kavukcuoglu, the head of Google DeepMind, said something remarkably casual in a Financial Times interview: the secret behind Gemini’s recent performance gains and its shorter release cycles is progress in “recursive self-improvement (RSI).” On one side, officials bracing to draw a line in the sand; on the other, the lab’s chief saying, in effect, “oh, we already run on that — efficiency is up.” The temperature gap alone could carry a comedy series.</p>
+
+<h2 class="ja">「自分で自分を賢くする」って、具体的に何をしているのか？</h2>
+<h2 class="en">What Does “Making Itself Smarter” Actually Mean?</h2>
+<p class="ja">まずは「再帰的自己改善（RSI）」の中身を見てみよう。名前だけ聞くと、AIが勝手にサーバー室を乗っ取り、世界征服を企むような響きがある。しかし、カヴクチュオール氏が明かした実態は、むしろ「優秀な研究アシスタント」の仕事に近い。同氏によると、現在のAIは以下の4つの工程を担っているという。</p>
+<p class="en">First, what is inside “recursive self-improvement (RSI)”? The name sounds like an AI seizing the server room to plot world domination. What Kavukcuoglu described, though, looks much more like the work of an excellent research assistant. According to him, today’s AI handles four steps:</p>
+<ul class="compact">
+<li class="ja">実験コードの作成</li>
+<li class="en">Writing experiment code</li>
+<li class="ja">有望な研究方向の特定</li>
+<li class="en">Identifying promising research directions</li>
+<li class="ja">結果の分析</li>
+<li class="en">Analyzing results</li>
+<li class="ja">次世代モデルの学習アルゴリズムの改善</li>
+<li class="en">Improving the training algorithms of the next-generation model</li>
+</ul>
+<p class="ja">人間が取り組めば何日も、あるいは何週間もかかりそうな地味で複雑な試行錯誤を、AI自身が回しているわけだ。さらに、別のポッドキャストでの発言（The Decoderが11月25日に報道）では、AIエージェントがGeminiの次世代モデルの実験に使う計算リソースの一部を、人間の介在なしに自律的に制御していることも明かされている。つまり、AIが自分の「後輩（次世代モデル）」を育てるための実験を、ある程度自律的に進めている状態だ。料理に例えるなら、自分で試作し、味見をして結果を分析し、次世代のシェフのためにレシピを書き換え続けるシェフのようなものである。それは、新モデルの投入サイクルも短くなるわけだ。</p>
+<p class="en">The tedious, complex trial-and-error that would take humans days or weeks is being run by the AI itself. And in a separate podcast appearance (reported by The Decoder on November 25), it emerged that AI agents autonomously control part of the compute used to experiment on the next generation of Gemini — no human in the loop. In other words, the AI is, to a degree, running the experiments that raise its own “junior,” the next model. Like a chef who prototypes a dish, tastes it, analyzes the result, and keeps rewriting the recipe book for the next generation of chefs. No wonder release cycles are getting shorter.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="AIがAIを育てる4ステップのループ図">
+<rect width="760" height="300" fill="#14202E" rx="8"/>
+<g font-family="sans-serif">
+<rect x="70" y="36" width="270" height="56" rx="10" fill="#1E3A2A" stroke="#2E7D5B" stroke-width="2"/><text x="88" y="60" fill="#DFF3E4" font-size="14.5" font-weight="bold">① 実験コードの作成</text><text x="88" y="80" fill="#C7D2E2" font-size="12">AIが実験のプログラムを書く</text>
+<rect x="420" y="36" width="270" height="56" rx="10" fill="#1E3A2A" stroke="#2E7D5B" stroke-width="2"/><text x="438" y="60" fill="#DFF3E4" font-size="14.5" font-weight="bold">② 有望な研究方向の特定</text><text x="438" y="80" fill="#C7D2E2" font-size="12">次に試すべき当たりを付ける</text>
+<rect x="420" y="150" width="270" height="56" rx="10" fill="#1E3A2A" stroke="#2E7D5B" stroke-width="2"/><text x="438" y="174" fill="#DFF3E4" font-size="14.5" font-weight="bold">③ 結果の分析</text><text x="438" y="194" fill="#C7D2E2" font-size="12">うまくいった理由・ダメだった理由を読む</text>
+<rect x="70" y="150" width="270" height="56" rx="10" fill="#1E3A2A" stroke="#2E7D5B" stroke-width="2"/><text x="88" y="174" fill="#DFF3E4" font-size="14.5" font-weight="bold">④ 学習アルゴリズムの改善</text><text x="88" y="194" fill="#C7D2E2" font-size="12">次世代モデルの育て方を書き換える</text>
+<text x="368" y="72" fill="#E8A13A" font-size="22">→</text><text x="550" y="140" fill="#E8A13A" font-size="22" text-anchor="middle">↓</text><text x="368" y="186" fill="#E8A13A" font-size="22">←</text><text x="205" y="140" fill="#E8A13A" font-size="22" text-anchor="middle">↑</text>
+<circle cx="380" cy="121" r="30" fill="#0B1F3A" stroke="#C9A227" stroke-width="2"/><text x="380" y="116" fill="#EEDDA0" font-size="11.5" text-anchor="middle" font-weight="bold">実験用</text><text x="380" y="133" fill="#EEDDA0" font-size="11.5" text-anchor="middle" font-weight="bold">コンピュート</text>
+<text x="380" y="248" fill="#C7D2E2" font-size="12.5" text-anchor="middle">コンピュートの一部はAIエージェントが自律制御。ただし「人間による監督は決して放棄しない」</text>
+<text x="380" y="272" fill="#8CA3C4" font-size="11.5" text-anchor="middle">（カヴクチュオール氏。完全なRSIには「まだほど遠い」とも）</text>
+</g></svg>
+<figcaption class="ja">図1：AIがAIを育てるループ。中心の計算資源の一部は、すでにAIエージェントが人間の介在なしに回している。</figcaption>
+<figcaption class="en">Figure 1: The loop in which AI raises AI. Part of the compute at its center is already run by AI agents without human involvement.</figcaption>
+</figure>
+
+<h2 class="ja">周期表から飛び出した4モデルと、コスパの星「Neon」</h2>
+<h2 class="en">Four Models Out of the Periodic Table, and the Value Star “Neon”</h2>
+<p class="ja">この「AIによるAI開発」の成果として、ここ数か月で投入されたのが、Gemini 4系の新しい4モデルである。名前は「Argon（アルゴン）」「Carbon（カーボン）」「Hydrogen（水素）」「Neon（ネオン）」。完全に理科室の周期表である。開発チームが元素記号を眺めながらネーミング会議をしていたのかと想像すると、少し微笑ましい。この4兄弟の中で、カヴクチュオール氏が最も大きな期待を寄せているのが、中級モデルの「Neon」だ。理由はシンプルで、価格と性能のバランスが良いからである。</p>
+<p class="en">The fruit of this “AI developing AI” is a set of four new Gemini 4 models released over the past few months: Argon, Carbon, Hydrogen, and Neon — straight out of the chemistry classroom’s periodic table. (One can picture the naming meeting, everyone staring at element symbols.) Of the four siblings, Kavukcuoglu’s biggest hope is the mid-tier model, Neon, for a simple reason: the balance of price and performance.</p>
+<p class="ja">最先端のフラッグシップモデルが話題になりがちなAI業界だが、毎日使う人間にとってありがたいのは、やはり「安くて賢い」モデルだ。実際、Neonは11月中旬以降、コーディングツールとGeminiアプリで利用記録を更新し続けているという。研究上の進歩を、現場のエンジニアや一般ユーザーが「これ、使いやすいな」と実感できる製品に落とし込んでいるあたりが、実にしたたかである。</p>
+<p class="en">Flagship models grab the headlines, but what daily users appreciate is a model that is cheap and smart. Since mid-November, Neon has reportedly kept breaking usage records in coding tools and the Gemini app. Turning research progress into products that engineers and ordinary users can actually feel — “this is easy to use” — is a shrewd move.</p>
+
+<h2 class="ja">「プライオリティ・ゼロ」の執念と、新トップの100%の自信</h2>
+<h2 class="en">“Priority Zero” Obsession, and the New Chief’s 100% Confidence</h2>
+<p class="ja">それにしても、カヴクチュオール氏の言葉は強気だ。同氏は2026年8月、共同創業者デミス・ハサビス氏の後任としてDeepMindのトップに就任したばかりだが、FTのインタビューでは「最先端に立つことが最優先課題（priority zero）」と断言している。「プライオリティ・ワン（最優先）」ではない。「プライオリティ・ゼロ」である。プログラミングの世界では0から数えることが多いとはいえ、1番目よりさらに前に割り込むあたりに、絶対に負けられないという執念が透けて見える。</p>
+<p class="en">Kavukcuoglu’s language is, in any case, bold. He took over DeepMind in August 2026, succeeding co-founder Demis Hassabis, and told the FT that staying at the frontier is “priority zero.” Not priority one — priority zero. Programmers count from zero, true, but cutting in ahead of “first” itself betrays an obsession with never losing.</p>
+<p class="ja">さらに同氏は、「我々が最先端AIの基準を定めることになると100%確信している」とも語った。99%でもなければ、「ほぼ確実」でもない。100%である。そして、その先にある最終目標は、大半の作業で人間と同等か、それを上回る「汎用人工知能（AGI）」だ。</p>
+<p class="en">He also said he is “100% confident” that DeepMind will set the standard for frontier AI. Not 99%, not “almost certain” — 100%. And the final goal beyond that is artificial general intelligence: AI that matches or exceeds humans at most work.</p>
+
+<h2 class="ja">大丈夫？ 暴走しない？ ― 「まだほど遠い」と「監督は放棄しない」</h2>
+<h2 class="en">Is This Safe? “Still Far Away” and “We Will Never Give Up Oversight”</h2>
+<p class="ja">ここまで読むと、「ちょっと待って、それって本当に大丈夫なの？」と、英国首相と一緒に砂に線を引きたくなる読者も多いだろう。AIが自ら性能を高める過程で、人間の制御を離れた超知能が登場するのではないか。そんな懸念が生まれるのも当然だ。この点について、カヴクチュオール氏は明確に釘を刺している。ポッドキャストでは「完全な再帰的自己改善にはまだほど遠い」と明言し、現在の成果はあくまでその途上にあることを強調した。また、FTのインタビューでは、制御不能になる懸念に対し、「人間による監督を決して放棄しない」と述べている。</p>
+<p class="en">By this point, many readers will want to draw a line in the sand alongside the British Prime Minister: “Wait — is this actually safe?” If AI keeps improving itself, might a superintelligence slip beyond human control? Kavukcuoglu nailed down both points. On the podcast, he stated plainly that “full recursive self-improvement is still far away,” stressing that current results are waypoints. And in the FT interview, on the loss-of-control concern, he said human oversight will never be given up.</p>
+<p class="ja">アクセルを全開で踏み込みながら、「ちゃんとハンドルは握っていますし、ブレーキにも足を乗せています」と説明している格好だ。もちろん、外から見ている側としては、「そのスピードで本当に止まれるのか？」という不安も拭えない。だからこそ、AISIの警告とDeepMindの自信に満ちた発言が同じ週に並ぶと、妙な緊張感と可笑しみが生まれるのである。かつてSF小説の中で、人類への警告として描かれてきた「AIによる自己改善」。その途上にある技術は今、怪しげな地下研究室の陰謀としてではなく、新モデルのリリースを早め、利用記録を塗り替えるための現実的なエンジンとして稼働し始めている。AIがAIを育てる時代は、もはやSFの警告にとどまらない。四半期決算の説明材料にもなったのである。</p>
+<p class="en">It is the posture of flooring the accelerator while explaining, “my hands are on the wheel and my foot is on the brake.” From the outside, the worry lingers: at that speed, can it really stop? Which is exactly why AISI’s warning and DeepMind’s confidence, side by side in the same week, create such an odd mix of tension and comedy. “AI improving itself” was once science fiction’s warning to humanity. The technology on the way there now runs not as some shady underground conspiracy, but as a practical engine for faster releases and broken usage records. The age of AI raising AI is no longer just an SF warning. It has become material for quarterly earnings explanations, too.</p>
+<div class="callout">
+<p class="ttl ja">🌿 編集部の一行まとめ</p>
+<p class="ttl en">🌿 The Editors’ One-Liner</p>
+<p class="ja">警告する側が線を引く横で、現場は「もう使ってます」。RSIはSFの悪夢から、四半期決算の説明材料になった。</p>
+<p class="en">While the warners draw their line, the lab says “already in use.” RSI has moved from sci-fi nightmare to earnings-call material.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Financial Times インタビュー（コライ・カヴクチュオール氏、2026-11-29現地時間）／ ChosunBiz・LinkedIn News の報道</li>
+<li>The Decoder（2026-11-25、カヴクチュオール氏のポッドキャスト発言の報道）</li>
+<li>前編：Blog 011「AIがAIを育てる時代に『ちょっと待って、14日間だけ冷静になろう』と言い出した大人たち」（AISI警告とAmodeiの速度調整）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../line-in-the-sand/">AIがAIを育てる時代に「ちょっと待って、14日間だけ冷静になろう」と言い出した大人たち</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../line-in-the-sand/">“Hold On — Just 14 Days to Cool Off,” Said the Adults</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
