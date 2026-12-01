@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI会社が84時間かけて「うちの子の限界」を無料で教えてくれるらしい | TTJ Blog</title>
+<meta name="description" content="Anthropicの公式無料学習サイト「Claude Academy」は29コース・約438レッスン・合計約84時間分が全部無料、登録はメアドだけ。しかも筆頭コースは「AIのできることと限界」。4D（委任・記述・見極め・誠実さ）と正直な注意点を解説します。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#3E5E1E;--hdr2:#7BA23F;--hdr3:#C97B3D}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 015 · AI EDUCATION</p>
+<h1 class="ja">AI会社が84時間かけて「うちの子の限界」を無料で教えてくれるらしい ― Claude Academyの正直すぎる太っ腹</h1>
+<h1 class="en">An AI Company Will Spend 84 Hours Teaching You Its Own Product’s Limits — for Free: The Honest Generosity of Claude Academy</h1>
+<p class="sub ja">― クレカ不要、必要なのはメアドと「見極める力」 ―</p>
+<p class="sub en">— No credit card. All you need is an email address and discernment</p>
+<p class="meta ja">元ネタ: Anthropic 公式学習サイト「Claude Academy」と Coursera 連携コース（2026-10-05 発表）／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Sources: Anthropic’s official learning site “Claude Academy” and the Coursera course launch (announced Oct 5, 2026) / Fact-check: the editors (2026-12-01)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="大木の下の野外読書スペースの写真"></figure>
+
+<p class="lead ja">世の中の企業というものは、基本的に自社の商品を褒めちぎる生き物である。掃除機メーカーが「実はこの掃除機、こういうゴミは吸えません」と、4時間もかけて講義する姿は、あまり見たことがない。ところが、AI「Claude（クロード）」を開発するAnthropicは、それを堂々とやっている。しかも、無料で。</p>
+<p class="lead en">Companies, as a rule, exist to praise their own products. You rarely see a vacuum maker spend four hours lecturing on the kinds of dirt its machine cannot pick up. Yet Anthropic, the maker of the AI “Claude,” does exactly that — openly, and for free.</p>
+<p class="ja">AIの使い方を学ぼうと検索すれば、怪しい高額情報商材から玉石混交の解説動画まで、いくらでも出てくる時代である。そんな中、なんと「作っている本家」が、大規模な無料学習サイトを運営しているのだ。その名も「Claude Academy（academy.claude.com）」。今回は、このちょっと出来すぎた公式学習サイトの中身と、そこに隠された「売る側の本音」をのぞいてみたい。</p>
+<p class="en">Search for how to learn AI today and you will find everything from dubious expensive “info products” to videos of wildly varying quality. Amid all that, the company that actually builds the thing runs a large free learning site of its own: “Claude Academy” (academy.claude.com). Let us peek inside this almost-too-good official school — and at the seller’s honest intentions behind it.</p>
+
+<h2 class="ja">29コース、約84時間。必要なのはメアドだけ</h2>
+<h2 class="en">29 Courses, About 84 Hours — All You Need Is an Email</h2>
+<p class="ja">まずは、その規模から確認しよう。このサイトは、もともと2026年3月2日に「Anthropic Academy」という名前で、13コースからスタートした。同年8月20日に現在の「Claude Academy」へと改称され、2026年11月時点では29コース、約438レッスン、合計約84時間分という、ちょっとした大学の講義群並みのボリュームに成長している。驚くのは、その料金体系だ。すべて無料。登録に必要なのはメールアドレスだけで、クレジットカードの入力すら求められない。「無料体験と言いながら、解約し忘れたら翌月から課金されるんでしょ？」そんな現代人の警戒心を、気持ちよく裏切る潔さである。</p>
+<p class="en">First, the scale. The site began on March 2, 2026 as “Anthropic Academy” with 13 courses. Renamed “Claude Academy” on August 20, by November 2026 it had grown to 29 courses, roughly 438 lessons, about 84 hours in total — a small university’s worth of lectures. The pricing is the surprise: everything is free. Signing up takes only an email address; no credit card is even requested. It cheerfully betrays the modern suspicion that “free trial” means “forgot to cancel, billed next month.”</p>
+<p class="ja">さらに、29コースのうち25コースでは修了バッジがもらえる。ビジネスSNSのLinkedInにも掲載できるというのだから、学習意欲をくすぐるツボも心得ている。「でも、どうせ全部英語なんでしょ？」と身構えた方にも朗報だ。動画自体は英語だが、主要コースには日本語を含む吹き替えが用意されており、ページやレッスンも日本語を含む6言語に対応している。AIを学びに来たはずが、英語のリスニングテストを受ける羽目にならずに済むのはありがたい。</p>
+<p class="en">Twenty-five of the 29 courses award a completion badge you can post on LinkedIn — they know how to tickle motivation. And for those bracing for an all-English wall: the videos are in English, but flagship courses carry dubs including Japanese, and pages and lessons are available in six languages including Japanese. You came to learn AI, not to sit a listening exam.</p>
+
+<h2 class="ja">いちばん面白いのは「限界」を教えるコースが筆頭なこと</h2>
+<h2 class="en">The Funniest Part: the Flagship Course Teaches “Limitations”</h2>
+<p class="ja">Claude Academyは、単なる「Claudeの便利なボタン操作ガイド」ではない。学習体系の中核に据えられているのが、「AI Fluency（AIフルーエンシー）」という考え方だ。大学教授のリック・ダカン氏とジョセフ・フェラー氏との共同開発によるもので、AIを使いこなすための4つの力——頭文字を取って「4D」——で構成されている。Delegation（委任）：そもそも何をAIに任せるか。Description（記述）：どう頼めば伝わるか。Discernment（見極め）：出てきたものをどう評価・判断するか。Diligence（誠実さ）：責任を持ってどう使うか。</p>
+<p class="en">Claude Academy is no mere “handy buttons” manual for Claude. At its core sits “AI Fluency,” co-developed with professors Rick Dakan and Joseph Feller: four skills, the “4D.” Delegation — what to hand to AI in the first place. Description — how to ask so it lands. Discernment — how to evaluate what comes back. Diligence — how to use it responsibly.</p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="AI Fluencyの4Dサイクル図">
+<rect width="760" height="250" fill="#14202E" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="36" fill="#F5F1E3" font-size="15" font-weight="bold">AI Fluency の「4D」 ― 任せて、頼んで、見極めて、責任を持つ</text>
+<rect x="26" y="60" width="160" height="86" rx="10" fill="#1F4E79"/>
+<text x="106" y="94" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">Delegation</text>
+<text x="106" y="118" fill="#DCE9F7" font-size="12" text-anchor="middle">委任：何を任せるか</text>
+<rect x="206" y="60" width="160" height="86" rx="10" fill="#2E7D5B"/>
+<text x="286" y="94" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">Description</text>
+<text x="286" y="118" fill="#DFF3E4" font-size="12" text-anchor="middle">記述：どう頼むか</text>
+<rect x="386" y="60" width="160" height="86" rx="10" fill="#B3402A"/>
+<text x="466" y="94" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">Discernment</text>
+<text x="466" y="118" fill="#F6E3DE" font-size="12" text-anchor="middle">見極め：どう判断するか</text>
+<rect x="566" y="60" width="160" height="86" rx="10" fill="#7A4A21"/>
+<text x="646" y="94" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">Diligence</text>
+<text x="646" y="118" fill="#F2E3C4" font-size="12" text-anchor="middle">誠実さ：責任を持つか</text>
+<g fill="#E8A13A"><path d="M188 96 l14 7 l-14 7 z"/><path d="M368 96 l14 7 l-14 7 z"/><path d="M548 96 l14 7 l-14 7 z"/></g>
+<text x="26" y="182" fill="#C7D2E2" font-size="12.5">筆頭コース「AI Capabilities and Limitations（AIのできることと限界）」が教えるのは、まさに3つ目の「見極め」。</text>
+<text x="26" y="206" fill="#C7D2E2" font-size="12.5">AIに丸投げする前に「何ができないか」を知る。それが本家のカリキュラムの出発点です</text>
+<text x="26" y="230" fill="#8CA3C4" font-size="11.5">出典: Anthropic「AI Fluency」フレームワーク（Dakan &amp; Feller 両教授と共同開発）</text>
+</g></svg>
+<figcaption class="ja">図1：AI Fluencyの4D。「見極め」こそ、このブログ部屋の第1話「認知的降伏」への本家からの処方箋でもある。</figcaption>
+<figcaption class="en">Figure 1: The 4D of AI Fluency. “Discernment” is also the maker’s own prescription for the “cognitive surrender” of Blog 001.</figcaption>
+</figure>
+<p class="ja">どれも重要だが、個人的にいちばんニヤリとしたのは、2026年10月5日にオンライン講座大手のCourseraと発表した、無料コース10本の追加である。これらは11月初旬に開講した。その筆頭に置かれたコースのタイトルが、「AI Capabilities and Limitations（AIのできることと限界）」なのだ。約4時間かけて、AIの仕組みと「苦手なこと」をみっちり教えるという。開発元がわざわざ先頭に持ってきたのが、「うちのAIは万能じゃありません。こういうところは苦手です」という講義なのである。</p>
+<p class="en">All four matter, but what made me grin was the set of ten free courses announced with the online-learning giant Coursera on October 5, 2026, and opened in early November. At the head of the list sits “AI Capabilities and Limitations” — about four hours on how AI works and what it is bad at. The very first thing the maker chose to teach is: “Our AI is not omnipotent. Here is where it struggles.”</p>
+<p class="ja">これはまさに、4Dのなかの「Discernment（見極め）」に直結する。AIに「いい感じにやっておいて」と丸投げし、出てきたものをそのまま信じて大惨事になる。そんな悲劇を防ぐために、まずは「何ができないか」を知ってもらおうという設計だ。アクセルを売る側が、ここまで丁寧にブレーキの踏み方を教えてくれるのは、実に健全である。</p>
+<p class="en">This speaks directly to Discernment, the third D. The design aims to prevent the classic tragedy: tossing a vague “handle it nicely” at the AI, believing whatever comes back, and causing a disaster. First, learn what it cannot do. A seller of accelerators teaching customers how to brake, carefully and for free, is a genuinely healthy sight.</p>
+
+<h2 class="ja">開発者から学校の先生まで、誰向けに何がある？</h2>
+<h2 class="en">From Developers to Schoolteachers — What Is There for Whom?</h2>
+<p class="ja">「約84時間もあると、どこから手をつければいいかわからない」という人のために、ラインナップをざっくり眺めてみよう。対象は、エンジニアだけではない。入門編には、基本を学べる「Claude 101」（2.5時間）や、開発者向けの「Claude Code 101」（1.5時間）がある。週末の午後を使えば、十分に取り組めるサイズ感だ。一方、じっくり腰を据えて学びたい開発者向けには、最長となる「Building with the Claude API」がある。こちらは、なんと75レッスンという大作である。APIとは、自分のアプリやシステムにClaudeの頭脳を組み込むための「接続口」のようなものだ。さらにCoursera側には、複数のAIに役割を分担させて動かす仕組みを学ぶ「Subagents入門」も用意されている。</p>
+<p class="en">With 84 hours on offer, where do you start? The audience is not just engineers. Beginners get “Claude 101” (2.5 hours) and developers “Claude Code 101” (1.5 hours) — a weekend afternoon each. Developers who want the deep end get the longest course, “Building with the Claude API,” a 75-lesson epic. An API, in plain words, is the socket for plugging Claude’s brain into your own app or system. Coursera also carries an “Introduction to Subagents,” on splitting work among multiple AIs by role.</p>
+<p class="ja">コードを書かない人向けの講座も手厚い。小規模事業者向け、クリエイター向け、さらにはTeach for Americaや米国教員連盟と協力して作られた、学校の先生向けのコースまで揃っている。プログラミングの知識がなくても、「自分の仕事にAIをどう組み込むか」という視点で講座を選べるわけだ。</p>
+<p class="en">Non-coders are well covered too: courses for small businesses, for creative work, and even for schoolteachers, built with Teach for America and the American Federation of Teachers. No programming required — you choose by how AI fits your own work.</p>
+
+<h2 class="ja">正直な注意点もちゃんと確認しておこう</h2>
+<h2 class="en">The Honest Fine Print, Checked Properly</h2>
+<p class="ja">ここまで褒めてきたが、良い話には、だいたい小さな注釈がつくものである。受講を始める前に知っておきたい注意点を、3つ整理しておこう。</p>
+<p class="en">Good stories usually come with small print. Three caveats worth knowing before you start:</p>
+<h3 class="ja">Coursera版は「修了証」が出ない</h3>
+<h3 class="en">The Coursera Versions Issue No Certificate</h3>
+<p class="ja">Courseraで提供される無料コースは、レッスン自体は無料で受講できるものの、修了証は発行されない。バッジが欲しい場合は、Claude Academy本体の対象コース（25コース）を選ぶ必要がある。</p>
+<p class="en">The Coursera courses are free to take, but they award no certificate. If you want a badge, pick one of the 25 badge-bearing courses on Claude Academy itself.</p>
+<h3 class="ja">実習にはお金がかかる場合がある</h3>
+<h3 class="en">Hands-On Practice Can Cost Money</h3>
+<p class="ja">講座を見るだけなら無料だが、実際に手を動かしてAPIなどを使う実習では、有料のAPIクレジットが必要になる場合がある。「完全0円で実習まで全部！」と思い込んでいると、途中で「おっと」となるかもしれない。ここは気をつけたいところだ。</p>
+<p class="en">Watching is free; doing can require paid API credits for the exercises. Assume “zero yen all the way through the practice” and you may hit an “uh-oh” midway.</p>
+<h3 class="ja">旧サイトの閉鎖と「引っ越し」</h3>
+<h3 class="en">The Old Site Closes — Mind the Move</h3>
+<p class="ja">以前から受講していた人にとって、最も急を要するのがこれだ。旧サイト（anthropic.skilljar.com）は2026年12月上旬に閉鎖される。過去に取得した修了証がある人は、閉鎖前に忘れず保存しておく必要がある。引っ越し前の部屋に、大事な賞状を置き忘れないようにしたい。</p>
+<p class="en">For returning learners, this one is urgent: the old site (anthropic.skilljar.com) closes in early December 2026. If you earned certificates there, save them before the move — do not leave your diplomas behind in the old apartment.</p>
+
+<h2 class="ja">「売る側が使い方と限界を教える」時代の意味</h2>
+<h2 class="en">What It Means When the Seller Teaches the Limits</h2>
+<p class="ja">ちなみに、Anthropicは何もかも無料で提供しているわけではない。2026年7月からは、パートナー組織向けに、監督付きの有料「認定試験」を開始している。つまり、「講座は全員に無料、認定はプロ向けに有料」という、実にわかりやすい二層構造である。誰でも無料で学べる教習所を開放しつつ、プロとしての証明が必要な人には、きちんとした試験を用意する。ビジネスとしても理にかなっている。</p>
+<p class="en">Anthropic does not give everything away. Since July 2026 it has run proctored, paid certification exams for partner organizations. The structure is refreshingly clear: courses free for everyone, certification paid for professionals. A driving school open to all, plus a proper licensing exam for those who need the credential. Sound business, too.</p>
+<p class="ja">それにしても、AIを作る企業が自ら「AIの限界」や「見極める力」を無料で教える時代になったというのは、象徴的な出来事だ。AIが普及するほど、本当に価値を持つのは「AIに丸投げする人」ではなく、「何をAIに任せ、出てきた結果をどう見極め、どう責任を持つか」を判断できる人になる。AIを使いこなすための学習が、AIをむやみに信じないことから始まる。なんとも面白い時代である。クレジットカードもいらず、日本語の吹き替えもあり、約84時間分の講座がいつでも開かれている。とりあえず今夜、メールアドレスだけ握りしめて、「AIの苦手なこと」からのぞいてみるのも、なかなか知的な時間のつぶし方ではないだろうか。</p>
+<p class="en">Still, an AI maker teaching “AI’s limits” and “discernment” for free is symbolic of the times. The more AI spreads, the more value belongs not to those who dump everything on it, but to those who can judge what to delegate, how to scrutinize what returns, and how to own the result. Learning to master AI begins with learning not to trust it blindly — a delicious irony. No credit card, Japanese dubs available, and some 84 hours of courses open around the clock. Tonight, email address in hand, why not start with “what AI is bad at”? A rather intellectual way to spend an evening.</p>
+<div class="callout">
+<p class="ttl ja">🎓 編集部の一行まとめ</p>
+<p class="ttl en">🎓 The Editors’ One-Liner</p>
+<p class="ja">試食コーナーかと思ったらフルコース84時間。しかも最初の皿は「うちの子の苦手なもの」でした。</p>
+<p class="en">You came for a tasting corner and found an 84-hour full course — whose first dish is “what our kid can’t do.”</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Claude Academy（academy.claude.com）／ Anthropic と Coursera の無料コース10本の発表（2026-10-05、11月初旬開講）</li>
+<li>コース数・レッスン数・バッジ等のカタログ調査（2026-11-22 実地確認の集計サイト）、AI Fluency フレームワーク（Dakan &amp; Feller）</li>
+<li>関連：Blog 001「『LGTM』と打つ指だけが鍛えられていく」（認知的降伏と見極めの話）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../chatgpt-turns-four/">4歳で週12億人に頼られるAIと、急に「しつけ」を心配しだした生みの親</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../chatgpt-turns-four/">The AI Relied On by 1.2 Billion People a Week at Age Four</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
