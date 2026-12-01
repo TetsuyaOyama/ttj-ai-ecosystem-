@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursorが「Grok Build」になった日 ― 名前は消えてもハーネスは残る、SpaceX流・垂直統合の完成形 | TTJ Blog 048</title>
+<meta name="description" content="SpaceXSIがCursorを「Grok Build」に改名し、両社のコーディング製品を統一した。ロゴと中核体験はそのままに、Agents WindowはVS Code離れの全面書き直しで応答性3倍、ターミナル版の中身はCursorのハーネスに。12月7日の@Build切替という実務の期限と、計算資源からエディタまでを1社が握る垂直統合の意味を点検する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B0F19;--hdr2:#1F2937;--hdr3:#38BDF8}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 048 · AI × DEV TOOLS</p>
+<h1 class="ja">Cursorが「Grok Build」になった日 ― 名前は消えてもハーネスは残る、SpaceX流・垂直統合の完成形</h1>
+<h1 class="en">The Day Cursor Became “Grok Build”: The Name Is Gone, the Harness Remains</h1>
+<p class="sub ja">― 改名の裏で進んだVS Code離れの全面書き直しと、宇宙まで伸びる計算資源の構図 ―</p>
+<p class="sub en">— Behind the rename: a ground-up rewrite, and a stack that reaches from the editor to orbit</p>
+<p class="meta ja">出典： Grok Build公式X（@build）／ SpaceXSI公式ブログ「Cursor is now Grok Build」</p>
+<p class="meta en">Sources: Grok Build (@build) on X; SpaceXSI, “Cursor is now Grok Build”</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">2026年11月30日、多くの開発者にとって見慣れた名前が公式の表舞台から姿を消した。SpaceXSIが公式ブログ（grok.com/news）で「Cursor is now Grok Build」を公開し、SpaceXSIとCursorのコーディング製品を「Grok Build」という1つの名前に統一すると発表したのだ。公式Xアカウント（@build）が投稿した「Today, Cursor becomes Grok Build. We also rewrote it from scratch. It's 3-10x faster and uses less memory.」という一文は、たちまち880万回表示される大きな反響を呼んだ。2026年8月にSpaceXがCursorの買収を完了し、両社のプロダクトチームとMLチームを統合してから約3か月。ついにブランド統合の幕が上がったことになる。</p>
+<p class="lead en">On November 30, 2026, a name developers saw every day left the official stage. SpaceXSI’s blog post “Cursor is now Grok Build” unified the two companies’ coding products under one name. The @build post — “Today, Cursor becomes Grok Build. We also rewrote it from scratch. It's 3-10x faster and uses less memory.” — racked up 8.8 million views. Three months after SpaceX completed its acquisition of Cursor in August and merged the product and ML teams, the brand merger has arrived.</p>
+<p class="ja">しかし、この発表を「買収されたプロダクトのありがちな改名劇」と片づけるのは早計だ。公式発表の中身を丁寧に読み解くと、見えてくるのは名前の変更以上に野心的なアーキテクチャの刷新と、開発者のワークフローを丸ごと飲み込むSpaceX流の垂直統合の姿である。</p>
+<p class="en">But filing this under “typical post-acquisition rename” would be a mistake. Read closely, the announcement is less about a name than about an ambitious architectural rebuild — and a vertically integrated stack that wants to swallow the developer workflow whole.</p>
+<h2 class="ja">何が変わり、何が変わらないのか</h2>
+<h2 class="en">What Changed, What Didn't</h2>
+<p class="ja">まず、開発者が最も気にする「明日から何がどう変わるのか」を整理しよう。今回の統合により、Grokブランドは以下の5製品で構成される体制が明確になった。</p>
+<p class="en">First, what actually changes tomorrow morning? The Grok brand now stands as five products:</p>
+<ul class="compact">
+<li><span class="ja"><strong>Grok</strong> ― 汎用チャット</span><span class="en"><strong>Grok</strong> — the general chat assistant</span></li>
+<li><span class="ja"><strong>Grok Build</strong> ― 開発者・企業向けのコーディングアプリ（Cursorはここのデスクトップアプリになる）</span><span class="en"><strong>Grok Build</strong> — the coding app for developers and enterprise teams (Cursor becomes its desktop app)</span></li>
+<li><span class="ja"><strong>Grok Bot</strong> ― 一般ナレッジワーク向けのAIチームメイト</span><span class="en"><strong>Grok Bot</strong> — AI teammates for general knowledge work</span></li>
+<li><span class="ja"><strong>Grok API</strong> ― 音声・画像などを扱うAPI</span><span class="en"><strong>Grok API</strong> — products for voice, image, and more</span></li>
+<li><span class="ja"><strong>Grok Origin</strong> ― エージェントファーストのコードリポジトリ</span><span class="en"><strong>Grok Origin</strong> — an agent-first code repository</span></li>
+</ul>
+<p class="ja">このなかで、従来のCursorは「Grok Buildデスクトップアプリ」という位置づけになる。名前は変わるが、Cursorのロゴは維持される。さらに重要なのは、中核体験が変わらない点だ。IDEとしての使い勝手、既存のエージェントセッション、そしてサードパーティモデルの利用は従来通り動作する。名前こそGrokの冠を背負うことになったが、これまでCursor上で積み上げてきた開発環境が突然リセットされるわけではない。</p>
+<p class="en">Cursor becomes the Grok Build desktop app. The name changes; the Cursor logo stays. More importantly, the core experience is unchanged: the IDE, your existing agent sessions, and third-party models all work as before. The environment you built up in Cursor is not being reset — it just wears a Grok badge now.</p>
+<h2 class="ja">本命は名前ではなく「全面書き直し」にある</h2>
+<h2 class="en">The Real Story Is the Rewrite</h2>
+<figure>
+<svg viewBox="0 0 640 190" role="img" aria-label="Agents Windowの刷新 前後比較">
+<rect x="10" y="30" width="290" height="120" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="155" y="55" text-anchor="middle" fill="#475569" font-size="14" font-weight="bold">従来のAgents Window</text>
+<text x="155" y="82" text-anchor="middle" fill="#64748B" font-size="12.5">VS Codeの内部構造の上に構築</text>
+<text x="155" y="104" text-anchor="middle" fill="#64748B" font-size="12.5">長いチャットの切替に最大数秒</text>
+<text x="155" y="126" text-anchor="middle" fill="#64748B" font-size="12.5">エディタの延長として成長</text>
+<rect x="340" y="30" width="290" height="120" rx="10" fill="#0B0F19"/>
+<text x="485" y="55" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">新しいAgents Window</text>
+<text x="485" y="82" text-anchor="middle" fill="#BAE6FD" font-size="12.5">ゼロから設計＋ワーカースレッド分離</text>
+<text x="485" y="104" text-anchor="middle" fill="#BAE6FD" font-size="12.5">応答性3倍・切替はほぼ瞬時</text>
+<text x="485" y="126" text-anchor="middle" fill="#BAE6FD" font-size="12.5">数十〜数百エージェントの並列管理</text>
+<text x="320" y="98" text-anchor="middle" fill="#F97316" font-size="20" font-weight="bold">→</text>
+<text x="320" y="172" text-anchor="middle" fill="#5a6a7d" font-size="12.5">書き直し自体をGrok Build Projectsで実施： 数か月見込み → 数週間で完了（オープンベータ中）</text>
+</svg>
+<figcaption class="ja">図1： Agents Windowの刷新。名前より中身が変わった。</figcaption>
+<figcaption class="en">Figure 1: The Agents Window rebuild — the substance changed more than the name.</figcaption>
+</figure>
+<p class="ja">今回の発表で技術的に最も注目すべきは、リブランドそのものではなく、エージェントとコーディングを行う主画面「Agents Window」の全面書き直しだ。公式ブログによると、新しいAgents Windowは読み込みの高速化とメモリ削減を実現し、応答性は3倍になったという。従来は最大で数秒かかっていた長いエージェントチャットの切り替えが、ほぼ瞬時に完了するようになった。この高速化を支えているのが、思い切った「VS Code離れ」である。これまでのようにVS Codeの内部構造の上に構築するアプローチをやめ、重い処理をワーカースレッドに分離したうえで、数十から数百のエージェントを並列管理するためにゼロから設計し直した。しかも、Web版も同じ基盤に統一されている。新しいAgents Windowはすでにオープンベータが開始されており、今後数週間で広く展開される予定だ。</p>
+<p class="en">The technical headline is not the rebrand but the complete rewrite of the Agents Window, the main surface for coding with agents. Per the official blog, the new window loads faster, uses less memory, and is 3x more responsive; switching between long agent chats, which used to take up to a few seconds, now feels instant. Underneath is a decisive break from VS Code: heavy work moved into worker threads, and the window designed from the ground up — no longer on the IDE’s internals — for managing dozens or hundreds of agents in parallel. The web version now runs on the same foundation. The new window is in open beta, rolling out more broadly in the coming weeks.</p>
+<p class="ja">興味深いのは、この大規模な書き直し自体がGrok BuildのProjects機能を使って実施されたという事実である。エンジニア、PM、デザイナーからなる小チームが1つの共有プロジェクトで作業し、共有コンテキストとマルチエージェント協調をフル活用することで、当初は数か月かかると見込まれていた書き直しを、わずか数週間で完了させたという。自分たちのツールを使って自分自身を作り直す――開発ツールとしてこれ以上ない自己言及的なデモンストレーションだ。最近の機能拡充を見ても方向性ははっきりしている。チームとエージェントが共有空間で協働するマルチプレイヤー型の「Projects」、作ったものをホスト型アプリとしてURLで共有・デプロイできる「Apps」、Grok Buildと同じハーネス上で自作エージェントを構築できる「Agents SDK」。さらに、ローカルやクラウドVMでデスクトップアプリを操作してUIを確認する「Computer use」や、ノートPCを閉じても動き続ける「SSH経由のエージェント」まで揃い、単なるコード補完エディタから「マルチエージェント開発基盤」へと完全に脱皮している。</p>
+<p class="en">The delicious detail: the rewrite itself was done using Grok Build Projects. A small team of engineers, PMs and designers worked in one shared project, with shared context and multi-agent coordination, and finished in weeks a rewrite initially expected to take months — a development tool rebuilding itself with itself. The surrounding feature set points the same way: multiplayer Projects where teams and agents share one space; Apps, to deploy what you build as a hosted app and share it by URL; an Agents SDK on the same harness that powers Grok Build; computer use, locally or on cloud VMs; and agents over SSH that keep working with your laptop closed. This is no longer a code-completion editor — it has fully molted into a multi-agent development platform.</p>
+<h2 class="ja">ターミナル側の静かな主役交代と「引っ越し歓迎」の姿勢</h2>
+<h2 class="en">The Terminal's Quiet Changing of the Guard</h2>
+<p class="ja">デスクトップアプリの裏で、ターミナル側でも静かな主役交代が起きている。ターミナル版の「Grok Build TUI」は、従来のインターフェースを維持しながらも、中身は改良版のCursorのエージェントハーネスで動くようになったのだ。機能面も充実している。Anthropic、Google、オープンモデルといったサードパーティモデルがターミナルから利用でき、大きなタスクを自動分解して数百のエージェントで並列実行・検証し、1つのレポートに集約する「Code mode」とワークフローを備える。セッションから学習して次回に引き継ぐ「Dynamic memory」、サブエージェント同士が直接やり取りしながら人間がいつでも介入できる「エージェント間メッセージング」、さらにはノートPCで始めたセッションをモバイルアプリから操縦できる「リモートコントロール」（実行自体は自分のマシン上で行われる）にも対応している。</p>
+<p class="en">Behind the desktop news, the terminal quietly changed leads too. The Grok Build TUI keeps its familiar interface, but now runs a new, improved version of Cursor’s agent harness underneath. Third-party models from Anthropic, Google and the open ecosystem work right in the terminal. Code mode and workflows break large tasks down automatically, run them across hundreds of agents in parallel, verify the work and summarize it in one report. Dynamic memory carries learning from one session to the next; subagents can message each other directly while you steer any of them; and remote control lets you drive a session from the mobile app while commands still run on your own machine.</p>
+<p class="ja">そして極めつけが、他のコーディングCLIとの相互運用だ。/import-claudeコマンドを使えば、Claude Codeの設定（権限、環境変数、MCPサーバー、フック）を一括で取り込める。さらに/resume-claudeや/resume-codexを使えば、過去のセッションをそのまま再開することすら可能だ。他社のツールに囲い込まれている開発者に対し、「設定も履歴もそのまま持って引っ越してきていい」と扉を大きく開け放つ設計は、極めて現実的で強い。</p>
+<p class="en">The clincher is interoperability with rival CLIs. /import-claude pulls your Claude Code setup — permissions, environment variables, MCP servers, hooks — over in one step; /resume-claude and /resume-codex pick up your previous sessions where they left off. To developers fenced into other tools, the message is: bring your settings and your history, the door is wide open. As a land-grab strategy, it is disarmingly practical.</p>
+<h2 class="ja">実務の期限と、垂直統合が突きつける問い</h2>
+<h2 class="en">A Deadline, and the Question Vertical Integration Poses</h2>
+<p class="ja">実務面で忘れてはならない期限がある。Slack、GitHub、Linear、Jiraなどのツール上で「@Cursor」とタグ付けして運用している場合、12月7日から「@Build」へ切り替える必要がある。一方で、コマンドラインやAPIによる自動化（agent呼び出し）はそのまま動作する。チームで連携を組んでいる現場は、早めの確認が欠かせない。一歩引いてこの統合を眺めると、SpaceX流の垂直統合の構図が浮かび上がる。計算資源、モデル、そして開発者が毎日触るエディタとエージェント基盤までを1社が握る体制は、性能の最適化や製品間連携において圧倒的な強みを持つ。</p>
+<p class="en">One practical deadline: if your team tags @Cursor in Slack, GitHub, Linear, Jira or other apps, switch to @Build starting December 7. Command-line and API automations calling `agent` keep working as written. Step back, and the shape is unmistakably SpaceX: one company holding the compute, the models, and now the editor and agent platform developers touch every day — a formidable advantage for optimization and integration.</p>
+<p class="ja">ただ、冷静に見つめるべき点もある。かつてCursorが多くの開発者から支持を集めた理由のひとつは、特定のモデルベンダーに縛られない「モデル中立な独立系エディタ」としての立ち位置だった。現在はデスクトップ版でもTUIでもサードパーティモデルが従来通り使えると明言されているが、Grokという自社モデルを冠するブランドの一部になった以上、その中立性が長期的にどう維持されるのかは、開発者が今後も注視すべきポイントになる。垂直統合による性能面の恩恵と、モデル選択の自由。この両立が、今後のGrok Buildにとって重要な問いになりそうだ。</p>
+<p class="en">There is a cooler question, though. Much of Cursor’s appeal was its stance as the model-neutral independent editor — the choice you made precisely to avoid a model vendor’s walled garden. SpaceXSI is explicit that third-party models work as before, on desktop and in the terminal. But now that Cursor is a brand inside the house of Grok, how that neutrality holds over the long term is something developers will keep watching. Performance through vertical integration, versus freedom of model choice: holding both is Grok Build’s open exam question.</p>
+<h2 class="ja">名前は消えても、ハーネスは残った</h2>
+<h2 class="en">The Name Is Gone; the Harness Remains</h2>
+<p class="ja">公式発表の末尾では、2027年の展望として「追加で10 GWの計算能力をオンライン化し、初のStarmind衛星を打ち上げて宇宙ベースの計算を実現する」という、SpaceXらしい壮大な計画が語られている。コーディングツールの改名発表を読んでいたはずが、最後には計算資源の話が宇宙にまで飛んでいく。実にSpaceXらしい。もっとも、現時点で浮かれすぎるわけにもいかない。Xの投稿では「3〜10倍高速」と謳われているものの、公式ブログに記載されている数値はAgents Windowの「応答性3倍」である点は区別して受け止める必要がある。また、今回の公式発表には料金やプランの変更についての記載はなく、8月の買収額も明記されていない。</p>
+<p class="en">The announcement closes with a 2027 outlook worthy of SpaceX: an additional 10 GW of compute capacity coming online, and the first Starmind satellite to make space-based compute real. You start reading a coding tool’s rename notice and end up in orbit. Discipline, though: the X post’s “3-10x faster” and the blog’s official figure — the Agents Window is “3x more responsive” — are different claims, and should be kept separate. The announcement also says nothing about pricing or plan changes, and the August acquisition price is not stated.</p>
+<p class="ja">それでも、1つの確かな事実がある。「Cursor」という名前はGrok Buildへと姿を変えたが、開発者が毎日手を動かし、数百のエージェントを束ねる中核のハーネスは消えるどころか、VS Codeの制約を脱ぎ捨ててターミナルからWebまで広がった。看板は変わったが、開発者の相棒としての本質は、より強固な土台の上で生き続けている。そして、その土台の先には、10 GWの計算能力とStarmind衛星という構想まで待っている。Cursorの改名劇だと思って蓋を開けてみたら、そこにあったのは、開発環境から宇宙の計算資源までをつなごうとする、SpaceX流の垂直統合だったのである。</p>
+<p class="en">One fact stands regardless. The name “Cursor” has become Grok Build, but the harness at the center — the thing developers’ hands touch daily to marshal hundreds of agents — did not disappear. It shed the constraints of VS Code and spread from the terminal to the web. The sign changed; the partner remains, on a stronger foundation — one whose blueprint now extends to 10 GW of compute and a Starmind satellite. What looked like a rename turned out to be vertical integration, all the way from the editor to orbit.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">看板はGrokに架け替わったが、開発者が毎日触るハーネスはCursorのまま、しかも速くなった。</p>
+<p class="en">The sign now says Grok, but the harness developers touch every day is still Cursor’s — and faster.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Grok Build公式（@build）の投稿（X、2026-12-01） <a href="https://x.com/build/status/2127470300136964424">x.com/build</a></li>
+<li>SpaceXSI公式ブログ「Cursor is now Grok Build」（2026-11-30） <a href="https://grok.com/news/cursor-is-now-grok-build">grok.com/news</a></li>
+<li>Cursor Community Forum「Cursor is now Grok Build」（2026-11-30） <a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">forum.cursor.com</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../kylon-self-driving-crm/">Blog 047「Self-Driving CRM」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../kylon-self-driving-crm/">Blog 047: Self-Driving CRM</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
