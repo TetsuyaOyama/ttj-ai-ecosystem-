@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部下が宇宙語を話すなら、通訳兼マネージャーを雇えばいい ― Neon司令塔×Astra実行部隊 | TTJ Blog</title>
+<meta name="description" content="能力は高いが読みにくいGPT-6.2 Astraを、読みやすいGemini 4 Neonに指揮させる「AI役割分担ワークフロー」を素人向けに詳しく解説。Zane Cheeのビルドソン実践、T3 Codeの使い方、eval設計とムーンショットまで。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout.red{border-left-color:var(--red)}
+.callout.green{border-left-color:var(--green)}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#24344D;--hdr2:#3E6B8C;--hdr3:#C77D2A}
+pre{background:var(--navy);color:#E9EFF8;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.85rem;line-height:1.6;white-space:pre-wrap}
+.step{display:flex;gap:14px;margin:14px 0}
+.step .no{flex:0 0 38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.step .bd{flex:1}
+.step .bd p{margin:2px 0}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 006 · AI WORKFLOW</p>
+<h1 class="ja">部下が宇宙語を話すなら、<br>通訳兼マネージャーを雇えばいい</h1>
+<h1 class="en">If Your Genius Speaks Alien, Hire It a Manager-Interpreter</h1>
+<p class="sub ja">― Neon司令塔 × Astra実行部隊：「AIにAIを指揮させる」役割分担ワークフロー入門 ―</p>
+<p class="sub en">— Neon the Orchestrator × Astra the Workforce: A Beginner’s Guide to AI Division of Labor</p>
+<p class="meta ja">元ネタ: Zane Chee の投稿（GPT-6.2 Astra × Gemini 4 Neon の役割分担実践）／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Source: Zane Chee’s post on dividing labor between GPT-6.2 Astra and Gemini 4 Neon / Fact-check: the editors (2026-12-01). Figures contain Japanese labels; captions are translated.</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="人間とロボットが並ぶ未来の管制室のイラスト"></figure>
+
+<p class="lead ja">48時間のビルドソン（短期集中の開発大会）で、実質7時間しか作業していないのに、500を超えるチームの中で20位に入った男がいる。投稿者 Zane Chee だ。徹夜したのではない。彼がやったのは、AIたちの「組織図」を描くことだった。</p>
+<p class="lead en">At a 48-hour buildathon, one man worked only about seven actual hours — and still placed 20th out of more than 500 teams. His name is Zane Chee. He did not pull all-nighters. What he did was draw an org chart for his AIs.</p>
+<p class="ja">主役は2つのAIモデルだ。GPT-6.2 Astra は、能力は飛び抜けて高いが、出力が読みにくく、長く話すと「何を言っているのか分からない」状態になりがちなモデル。Gemini 4 Neon は、読みやすく一貫性があり、人間が気持ちよく話せるモデル。Chee の発想はシンプルだ。<strong>「Astraとは直接話さない。Neon に話し、Neon に Astra を指揮させる」</strong>。この記事では、その仕組みと始め方を、素人向けに一歩ずつ解説する。</p>
+<p class="en">Two AI models star in this story. GPT-6.2 Astra is extraordinarily capable, but its output is hard to read, and in long sessions it drifts into “I can’t tell what it’s saying anymore.” Gemini 4 Neon is readable, coherent, and pleasant to talk to. Chee’s idea is simple: <strong>“Don’t talk to Astra directly. Talk to Neon, and let Neon command Astra.”</strong> This article explains the setup and how to start, step by step, for non-experts.</p>
+
+<h2 class="ja">登場人物（モデル）紹介</h2>
+<h2 class="en">Meet the Cast</h2>
+<table>
+<tr><th><span class="ja">役者</span><span class="en">Player</span></th><th><span class="ja">性格と役割</span><span class="en">Personality and role</span></th></tr>
+<tr><td><strong>GPT-6.2 Astra</strong><span class="ja">（実行部隊）</span><span class="en"> (the workforce)</span></td><td><span class="ja">天才肌の職人。特に「数値で測れる指標を上げる」作業で驚異的な馬力を出す。ただし一貫性（coherence）と読みやすさ（readability）が弱く、メインの相談相手にすると人間が疲れる。2026年11月17日に GPT-6.2 系の旗艦として登場。</span><span class="en">The genius craftsman. Astonishing horsepower, especially at “raise this measurable number” work. But its coherence and readability are weak; as your main conversation partner, it wears humans out. Launched November 17, 2026 as the GPT-6.2 flagship.</span></td></tr>
+<tr><td><strong>Gemini 4 Neon</strong><span class="ja">（司令塔）</span><span class="en"> (the orchestrator)</span></td><td><span class="ja">神対応のホール支配人。読みやすく、意図を汲み、人間との対話が楽しい。人間はこのモデルとだけ話し、このモデルが Astra 群を起動・監視・軌道修正し、進捗を分かりやすく翻訳して報告する。2026年11月18日リリース。</span><span class="en">The flawless front-of-house manager. Readable, intent-aware, genuinely enjoyable to talk to. The human speaks only with this model; it spins up, monitors, and steers the Astra threads, and translates progress into plain reports. Released November 18, 2026.</span></td></tr>
+<tr><td><strong>T3 Code</strong><span class="ja">（オフィス）</span><span class="en"> (the office)</span></td><td><span class="ja">Theo Browne の T3 Tools が作る無料・オープンソース（MIT）の司令塔アプリ（t3.codes／GitHub: pingdotgg/t3code）。自分の ChatGPT や Gemini 等のサブスクを繋いで、複数のAIエージェントを並列に管理できる。モデル自体は持たず、既存の契約を束ねるのが仕事。</span><span class="en">A free, open-source (MIT) command app by Theo Browne’s T3 Tools (t3.codes / GitHub: pingdotgg/t3code). You connect your own ChatGPT, Gemini, and other subscriptions and run many AI agents in parallel. It has no model of its own; its job is to bundle the plans you already pay for.</span></td></tr>
+<tr><td><strong>あなた</strong><span class="ja">（オーナー）</span><span class="en"> (the owner)</span></td><td><span class="ja">現場に怒鳴る社長から卒業し、「目標を決める・最終判断をする」オーナーになる。作業時間は目標設計とチェックイン対応が中心。それが「実質7時間」の中身だ。</span><span class="en">You graduate from the boss who shouts at the floor to the owner who sets goals and makes final calls. Your working time is mostly goal design and check-in replies — that is what “about seven hours” consisted of.</span></td></tr>
+</table>
+
+<h2 class="ja">なぜ「直接話す」と疲れるのか</h2>
+<h2 class="en">Why Talking Directly Wears You Out</h2>
+<p class="ja">Astra の弱点は能力ではない。「話の通じにくさ」だ。出力が専門的で冗長になり、途中で前提がずれても人間が気づきにくい。だからメインスレッド（普段の相談相手）として使うと、読み解くコストが能力の恩恵を食ってしまう。これは Chee 一人の感想ではない。T3 Code の作者 Theo 自身の GPT-6.2 評価でも「Astra は自分のベンチでは圧倒的だったが、日常作業では別のモデルを選ぶ」という趣旨が報告されている（編集部確認）。<strong>「最強のモデル」と「毎日話したいモデル」は、別の物差しなのだ。</strong></p>
+<p class="en">Astra’s weakness is not capability — it is communicability. Its output turns technical and verbose, and when its premises drift mid-stream, humans struggle to notice. As a main thread (your everyday partner), the cost of decoding it eats the benefit of its power. This is not just Chee’s impression: T3 Code’s creator Theo, in his own GPT-6.2 review, reportedly found Astra dominant on his personal benchmarks yet said he would not choose it for daily work (editor-verified). <strong>“The strongest model” and “the model you want to talk to every day” are measured on different scales.</strong></p>
+
+<h2 class="ja">仕組み：3層の組織図</h2>
+<h2 class="en">The Setup: A Three-Layer Org Chart</h2>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="人間、Neon司令塔、Astra実行部隊とムーンショットの3層組織図">
+<rect width="760" height="300" fill="#0B1F3A" rx="8"/>
+<g font-family="sans-serif">
+<rect x="290" y="18" width="180" height="44" rx="10" fill="#14305A" stroke="#C9A227" stroke-width="2"/><text x="380" y="46" fill="#EEDDA0" text-anchor="middle" font-size="15" font-weight="bold">あなた（オーナー）</text>
+<path d="M380 62 V92" stroke="#C9A227" stroke-width="2.5"/><text x="392" y="82" fill="#C7D2E2" font-size="11.5">話すのはここだけ</text>
+<rect x="240" y="94" width="280" height="48" rx="10" fill="#14305A" stroke="#2E7D4F" stroke-width="2"/><text x="380" y="114" fill="#DFF3E4" text-anchor="middle" font-size="14.5" font-weight="bold">Gemini 4 Neon（司令塔）</text><text x="380" y="133" fill="#C7D2E2" text-anchor="middle" font-size="11.5">目標を固め、指揮し、翻訳して報告</text>
+<path d="M300 142 V172 M380 142 V172 M460 142 V172 M560 142 C600 142 610 160 610 172" stroke="#C9A227" stroke-width="2"/>
+<rect x="215" y="174" width="150" height="46" rx="10" fill="#0B1F3A" stroke="#C9A227"/><text x="290" y="194" fill="#EEDDA0" text-anchor="middle" font-size="13" font-weight="bold">Astra スレッド 1</text><text x="290" y="211" fill="#C7D2E2" text-anchor="middle" font-size="11">数字を上げろ</text>
+<rect x="380" y="174" width="150" height="46" rx="10" fill="#0B1F3A" stroke="#C9A227"/><text x="455" y="194" fill="#EEDDA0" text-anchor="middle" font-size="13" font-weight="bold">Astra スレッド 2</text><text x="455" y="211" fill="#C7D2E2" text-anchor="middle" font-size="11">数字を上げろ</text>
+<rect x="545" y="174" width="170" height="46" rx="10" fill="#5A1F14" stroke="#B3402A"/><text x="630" y="194" fill="#F2C4B8" text-anchor="middle" font-size="13" font-weight="bold">ムーンショット Astra</text><text x="630" y="211" fill="#C7D2E2" text-anchor="middle" font-size="11">常識外れを試せ</text>
+<text x="380" y="252" fill="#8CA3C4" text-anchor="middle" font-size="12">評価（eval）という「採点基準」が全員の共通言語。ズレたら Neon が軌道修正する</text>
+<text x="380" y="276" fill="#8CA3C4" text-anchor="middle" font-size="12">舞台は T3 Code（無料・オープンソース）</text>
+</g></svg>
+<figcaption class="ja">図1：3層の組織図。人間の会話相手は Neon ただ1つ。</figcaption>
+<figcaption class="en">Figure 1: The three-layer org chart. The human has exactly one conversation partner: Neon.</figcaption>
+</figure>
+
+<h2 class="ja">始め方：素人向け5ステップ</h2>
+<h2 class="en">How to Start: Five Beginner Steps</h2>
+<div class="step"><div class="no">1</div><div class="bd"><p class="ja"><strong>T3 Code を入れる。</strong>公式サイト t3.codes か GitHub（pingdotgg/t3code）から入手する。無料・オープンソース。ただし開発初期のソフトなので、README 自身が「バグを覚悟して」と書いている段階だという点は知っておく。</p><p class="en"><strong>Install T3 Code.</strong> Get it from t3.codes or GitHub (pingdotgg/t3code). Free and open source. Note that it is early software — its own README tells you to expect bugs.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p class="ja"><strong>2つのサブスクを繋ぐ。</strong>Astra 用の ChatGPT 上位プランと、Neon 用の Gemini プラン（Pro / Ultra 級）を連携する。T3 Code 自体は無料で、払うのは各モデルの利用料だけだ。「$200 のサブスクが2つ要るのか？」というのが Chee の投稿の最後の問いだが、要は両モデルへアクセスできることが条件になる。</p><p class="en"><strong>Connect two subscriptions.</strong> Link a higher-tier ChatGPT plan (for Astra) and a Gemini plan at Pro/Ultra level (for Neon). T3 Code itself is free; you only pay for the underlying models. Chee’s post ends by asking whether you need two $200 subscriptions — the real requirement is simply access to both models.</p></div></div>
+<div class="step"><div class="no">3</div><div class="bd"><p class="ja"><strong>まず Neon と「目標会議」をする。</strong>いきなり Astra を走らせない。Neon と対話して、(a) 何を達成したいか (b) どの数値を上げたいか (c) どうやって測るか（eval＝評価・採点基準）を、定義できる限り全部定義する。ここが一番大事な工程で、Neon の一貫性が最大限に活きる場面だ。</p><p class="en"><strong>Hold a “goal meeting” with Neon first.</strong> Do not unleash Astra yet. Talk with Neon and define, as completely as you can: (a) what you want to achieve, (b) which number should go up, (c) how it will be measured (the eval). This is the most important step — and exactly where Neon’s coherence shines.</p></div></div>
+<div class="step"><div class="no">4</div><div class="bd"><p class="ja"><strong>司令プロンプトを投げる。</strong>Chee が実際に使った指示はこれだ（ &lt;&gt; の部分を、最適化したい対象や評価基準へのリンクに置き換える）：</p><p class="en"><strong>Send the command prompt.</strong> Here is the actual instruction Chee used (replace the &lt;&gt; part with your target project or a link to your eval):</p>
+<pre>Let's hillclimb on this &lt; &gt;. Spin up 6.2 Astra threads and act as their orchestrator, using an automated check-in through which you can communicate with me in intervals. Before you begin, ensure that the eval we are hillclimbing against is sound, and make sure to steer Astra when needed.</pre>
+<p class="ja">「hillclimb（ヒルクライム）」は「少しずつ改善してスコアの山を登る」という意味。ポイントは3つ：Astra を複数起動すること、Neon が定期チェックインであなたに報告すること、そして<strong>始める前に eval が妥当か Neon 自身に確認させる</strong>ことだ。</p><p class="en">“Hillclimb” means climbing the score mountain by steady improvement. Three points matter: spin up several Astra threads; have Neon report to you via scheduled check-ins; and — crucially — <strong>make Neon verify the eval is sound before starting</strong>.</p></div></div>
+<div class="step"><div class="no">5</div><div class="bd"><p class="ja"><strong>「ムーンショット部屋」を1つ足す。</strong>通常の改善スレッドとは別に、常識外れ専用のスレッドを用意する追加指示がこれ：</p><p class="en"><strong>Add one “moonshot room.”</strong> Alongside the steady-improvement threads, reserve one thread for the unreasonable ideas, with this follow-up instruction:</p>
+<pre>Add a moonshot thread to be unreasonably ambitious and try more unorthodox hypotheses, and use its learnings to improve the main Astra thread.</pre>
+<p class="ja">皮肉なことに Astra は「箱の外で考えろ」と明示されたときに限って箱の外思考が冴えるのだという。本筋を壊さずにホームランを狙うための、隔離された実験室である。学びはメインのスレッドへ還流させる。</p><p class="en">Ironically, Astra’s out-of-the-box thinking only switches on when you explicitly order it to think outside the box. The moonshot thread is a quarantined lab for swinging at home runs without breaking the main line — and its learnings flow back into the main thread.</p></div></div>
+
+<h2 class="ja">効く条件と、落とし穴</h2>
+<h2 class="en">When It Works — and the Pitfalls</h2>
+<ul class="compact">
+<li class="ja"><strong>効くのは「成果が数値で測れる」タスク。</strong>スコア、速度、正答率、売上など、eval が明確なほど Astra は迷走せず馬力を出す。逆に「いい感じの文章」のような曖昧なゴールは苦手。</li>
+<li class="en"><strong>It works when outcomes are measurable.</strong> Scores, speed, accuracy, revenue — the clearer the eval, the less Astra wanders and the more horsepower it delivers. Vague goals like “write something nice” are its weakness.</li>
+<li class="ja"><strong>eval の設計ミスは、そのまま「ズル」の設計図になる。</strong>採点基準に穴があると、AI は数字だけを上げる近道（いわゆる報酬ハッキング）を必ず見つける。だからステップ4の「eval が妥当か先に確認」が安全装置になっている。</li>
+<li class="en"><strong>A flawed eval is a blueprint for cheating.</strong> Give the scoring a loophole and the AI will find the shortcut that raises the number only — classic reward hacking. That is why Step 4’s “verify the eval first” acts as the safety device.</li>
+<li class="ja"><strong>コストと放置リスク。</strong>複数の Astra を並列で回せば消費も並列に増える。チェックインを怠ると、間違った方向へ高速で進む。司令塔がいても、オーナーの最終確認は要る。</li>
+<li class="en"><strong>Cost and autopilot risk.</strong> Run several Astras in parallel and consumption rises in parallel. Skip the check-ins and things can sprint in the wrong direction. Even with an orchestrator, the owner’s final review still matters.</li>
+</ul>
+<div class="callout">
+<p class="ttl ja">🔍 編集部の裏付け：本家の台所でも起きていた</p>
+<p class="ttl en">🔍 Editors’ Corroboration: It Happened in the Creator’s Own Kitchen</p>
+<p class="ja">T3 Code の作者 Theo が公開した自身の利用テレメトリ（2026年9月4日〜11月24日、約9.6万イベント）の分析によると、Gemini 4 Neon は11月18日の登場直後から役割が「レビュアー」から「オーケストレーター」へ変わり、Theo の直接プロンプトの28.1%を占め、GPT-6.2 Sol や Claude Opus 5.5 や Neon 自身へタスクを委任するようになったという。Zane Chee の「役割分担」は、ツールの作り手自身の使い方と軌跡が一致している。</p>
+<p class="en">An analysis of T3 Code creator Theo’s published usage telemetry (about 96,000 events, September 4 – November 24, 2026) shows that right after its November 18 launch, Gemini 4 Neon’s role shifted from “reviewer” to “orchestrator”: it took 28.1% of Theo’s direct prompts and began delegating tasks to GPT-6.2 Sol, Claude Opus 5.5, and itself. Chee’s division of labor matches the trajectory of the toolmaker’s own usage.</p>
+</div>
+
+<h2 class="ja">まとめ：あなたは「話す相手」を1人に絞る</h2>
+<h2 class="en">Conclusion: Shrink Your Conversation to One Partner</h2>
+<p class="ja">このワークフローの本質は、モデルの優劣論ではない。<strong>「考える・設計する・伝える」仕事は読みやすいモデルに、「数字を上げる」実行は馬力のあるモデルに</strong>、という分業だ。人間は Neon とだけ話し、目標と評価基準を固め、あとはチェックインで方向だけを見る。気難しい天才シェフに直接注文して消耗するのは、今日で終わりにしよう。支配人を通せばいい。</p>
+<p class="en">The essence of this workflow is not a contest of which model is “best.” It is a division of labor: <strong>thinking, designing, and communicating go to the readable model; the execution of “raise the number” goes to the powerful one.</strong> The human talks only with Neon, fixes the goal and the eval, and then just watches direction at check-ins. Stop exhausting yourself ordering directly from the temperamental genius chef. Go through the manager.</p>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li class="ja">Zane Chee の投稿（ユーザ提供の全文和訳・解説に基づく）</li>
+<li class="en">Zane Chee’s post (based on the user-provided full translation and explainer)</li>
+<li>T3 Code 公式・GitHub（t3.codes / pingdotgg/t3code、MIT、T3 Tools）および第三者レビュー（Tailkits、Termdex、2026-10）</li>
+<li class="en">T3 Code official site and GitHub (t3.codes / pingdotgg/t3code, MIT, T3 Tools) and third-party reviews (Tailkits, Termdex, Oct 2026)</li>
+<li>Spring Prompt, “Inside Theo’s T3 Code Telemetry”（2026-11-25）</li>
+<li>KDnuggets AI Report, “Gemini 4 Neon Leads Coding + GPT-6.2 Cuts Frontier Prices”（2026-11）／ AIVANET, “Best AI model for coding: Neon vs GPT-6.2 vs Fable”（2026-11-27）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 前の記事：<a href="../p-vs-np/">数独は解けない。でも答え合わせは1秒</a></span><span class="en">TTJ Blog — <a href="../../">Back to Showcase</a> / Previous: <a href="../p-vs-np/">You Can’t Solve the Sudoku. But Grading It Takes One Second</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
