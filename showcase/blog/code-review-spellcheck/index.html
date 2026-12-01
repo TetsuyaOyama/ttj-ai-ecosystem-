@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コードレビューは「門番」から「スペルチェック」になった | TTJ Blog</title>
+<meta name="description" content="Claude Code のコードの約9割を Claude 自身が書く Anthropic で、コードレビューはどう変わったか。6層の自動チェック、AI陪審員、リスク段階制の人間承認、高速ロールバック。マージPR2倍超・巻き戻し4割超減の裏側と、その割り引き方まで。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout.red{border-left-color:var(--red)}
+.callout.green{border-left-color:var(--green)}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1F4E79;--hdr2:#3E7CB1;--hdr3:#E8A13A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 008 · AGENTIC ENGINEERING</p>
+<h1 class="ja">コードレビューは「門番」から<br>「スペルチェック」になった</h1>
+<h1 class="en">Code Review Stopped Being a Gatekeeper and Became a Spellchecker</h1>
+<p class="sub ja">― コードの約9割をAIが書く Anthropic の、6層防御とAI陪審員 ―</p>
+<p class="sub en">— Six Layers and an AI Jury at Anthropic, Where AI Writes ~90% of the Code</p>
+<p class="meta ja">元ネタ: Anthropic 公式記事「How the Claude Code team does code review」（Addy Osmani ら、2026-10-15）を本人が X で共有した投稿／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Source: Anthropic’s official post “How the Claude Code team does code review” (Osmani et al., Oct 15, 2026), shared by the author on X / Fact-check: the editors (2026-12-01). Figures contain Japanese labels; captions are translated.</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="青い海に面した一面のひまわり畑のイラスト"></figure>
+
+<p class="lead ja">書くスピードが10倍になったのに、読む人間の脳みそは1倍のままだ。AIコーディングの現場でいま起きている渋滞がこれである。では、コードの約9割をAI自身が書いているチームは、どうしているのか。Anthropic の Claude Code チームの答えは、「レビューをやめた」のではなかった。<strong>「読む作業の大半を機械に移し、人間の注意はリスクの高い変更にだけ使い、間違いは安く巻き戻せるようにした」</strong>のだ。</p>
+<p class="lead en">Writing got ten times faster; the human brain that reads stayed at 1×. That is the traffic jam now forming in AI-era engineering. So what does the team do where AI writes about 90% of the code? The Claude Code team at Anthropic did not abolish review. <strong>They moved most of the reading to machines, spent human attention only where risk is highest, and made mistakes cheap to undo.</strong></p>
+
+<h2 class="ja">問いの転換：「人間が読んだか？」は、もう聞くな</h2>
+<h2 class="en">The New Question: Stop Asking “Did a Human Read It?”</h2>
+<p class="ja">従来の安心材料は「誰かが目を通した（LGTM）」ことだった。だがチームは言う。その問いは「不正確な代理指標」だ、と。正しい問いはこうなる：<strong>「この変更で何が壊れうるか。そして、どのチェック（自動であれ人間であれ）がそれを捕まえるべきか」</strong>。型のエラーは型チェッカーの仕事。単独では通るが合体すると壊れる変更はマージキューの仕事。「そもそも作るべき機能か」は人間の仕事。壊れ方ごとに番人を割り当てる。これが再設計の出発点だ。</p>
+<p class="en">The old comfort blanket was “someone looked at it (LGTM).” The team calls that question an imprecise proxy. The right question is: <strong>“What could go wrong with this change — and which check, automated or human, is the right one to catch it?”</strong> A type error belongs to the type checker. Two changes that pass alone but break together belong to the merge queue. “Should this feature exist at all?” belongs to a human. Assign each failure mode its own guard: that is the redesign’s starting point.</p>
+<p class="ja">背景にある圧力も桁違いだ。Anthropic 全体では、1日にマージされる変更が2026年5月の約2,500件から9月には3万件超へ（モノレポ全体の数字）。Claude Code は別リポジトリだが同じ圧力を受け、コードの約9割を Claude 自身が書く。全行を人間が読む方式は、算術的に破綻している。</p>
+<p class="en">The pressure behind it is absurd in scale: across Anthropic, merged changes per day went from about 2,500 in May 2026 to over 30,000 by September (company monorepo figures). Claude Code lives in a separate repository under the same pressure, with Claude writing roughly 90% of its code. Line-by-line human reading fails arithmetically.</p>
+
+<h2 class="ja">6層のチーズと、最後のUターンレーン</h2>
+<h2 class="en">Six Slices of Cheese, Plus a U-Turn Lane</h2>
+<figure>
+<svg viewBox="0 0 760 268" role="img" aria-label="PRが6層のチェックを通り、最後にロールバックのUターンレーンが待つ図">
+<rect width="760" height="268" fill="#0B1F3A" rx="8"/>
+<g font-family="sans-serif" font-size="11.5">
+<rect x="14" y="52" width="104" height="120" rx="8" fill="#14305A" stroke="#3E7CB1"/><text x="66" y="80" fill="#DCE9F7" text-anchor="middle" font-weight="bold">① PR前検証</text><text x="66" y="102" fill="#C7D2E2" text-anchor="middle">証拠の提示</text><text x="66" y="120" fill="#C7D2E2" text-anchor="middle">別室の採点官</text><text x="66" y="146" fill="#8CA3C4" text-anchor="middle">（AI）</text>
+<rect x="126" y="52" width="104" height="120" rx="8" fill="#14305A" stroke="#3E7CB1"/><text x="178" y="80" fill="#DCE9F7" text-anchor="middle" font-weight="bold">② AIレビュー</text><text x="178" y="102" fill="#C7D2E2" text-anchor="middle">検察＋陪審員</text><text x="178" y="120" fill="#C7D2E2" text-anchor="middle">タグ付き指摘</text><text x="178" y="146" fill="#8CA3C4" text-anchor="middle">（AI）</text>
+<rect x="238" y="52" width="104" height="120" rx="8" fill="#4A1410" stroke="#B3402A"/><text x="290" y="80" fill="#F2C4B8" text-anchor="middle" font-weight="bold">③ セキュリティ</text><text x="290" y="102" fill="#C7D2E2" text-anchor="middle">遮断機つき</text><text x="290" y="120" fill="#C7D2E2" text-anchor="middle">マージ不可</text><text x="290" y="146" fill="#8CA3C4" text-anchor="middle">（AI）</text>
+<rect x="350" y="52" width="104" height="120" rx="8" fill="#14305A" stroke="#3E7CB1"/><text x="402" y="80" fill="#DCE9F7" text-anchor="middle" font-weight="bold">④ 自動チェック</text><text x="402" y="102" fill="#C7D2E2" text-anchor="middle">lint・型・テスト</text><text x="402" y="120" fill="#C7D2E2" text-anchor="middle">数十件を実行</text><text x="402" y="146" fill="#8CA3C4" text-anchor="middle">（機械）</text>
+<rect x="462" y="52" width="104" height="120" rx="8" fill="#14305A" stroke="#C9A227"/><text x="514" y="80" fill="#EEDDA0" text-anchor="middle" font-weight="bold">⑤ 人間の承認</text><text x="514" y="102" fill="#C7D2E2" text-anchor="middle">リスク段階制</text><text x="514" y="120" fill="#C7D2E2" text-anchor="middle">0人／1人／2人</text><text x="514" y="146" fill="#8CA3C4" text-anchor="middle">（人間）</text>
+<rect x="574" y="52" width="82" height="120" rx="8" fill="#1E3A12" stroke="#7BA23F"/><text x="615" y="80" fill="#DFF3E4" text-anchor="middle" font-weight="bold">マージ</text><text x="615" y="102" fill="#C7D2E2" text-anchor="middle">段階的</text><text x="615" y="120" fill="#C7D2E2" text-anchor="middle">リリース</text>
+<rect x="664" y="52" width="82" height="120" rx="8" fill="#3A2E12" stroke="#E8A13A"/><text x="705" y="80" fill="#F5E3B8" text-anchor="middle" font-weight="bold">巻き戻し</text><text x="705" y="102" fill="#C7D2E2" text-anchor="middle">高速</text><text x="705" y="120" fill="#C7D2E2" text-anchor="middle">Uターン</text><text x="705" y="146" fill="#8CA3C4" text-anchor="middle">（保険）</text>
+<text x="380" y="30" fill="#EEDDA0" text-anchor="middle" font-size="13" font-weight="bold">穴の位置が違うチーズを重ねる。すり抜けたら、最後は巻き戻す</text>
+<text x="380" y="200" fill="#8CA3C4" text-anchor="middle" font-size="12">人間の出番は⑤だけ。しかも大半の変更は「最大1人（作者でも可）」で通るのが目標</text>
+<text x="380" y="226" fill="#8CA3C4" text-anchor="middle" font-size="12">出典：Anthropic 公式記事（2026-10-15）の構成を編集部が図化</text>
+</g></svg>
+<figcaption class="ja">図1：6層＋ロールバックの全体像。人間は最後の関所ではなく、リスク配分の一点になった。</figcaption>
+<figcaption class="en">Figure 1: The six layers plus rollback. Humans are no longer the final gate — they are one allocated point of risk control.</figcaption>
+</figure>
+<p class="ja"><strong>① PR前の検証。</strong>Claude は「できました」と言うだけでは足りず、テストやビルド、デザインとの比較スクリーンショットなど、実行できる証拠を提示しなければならない。さらに、書いた本人とは記憶を共有しない「別コンテキストのサブエージェント」が差分をレビューする。自分の作文は自分では直せない、という人間臭い弱点を、制度で潰している。<strong>② 全PRへのAIレビュー。</strong>ここが白眉で、構造は裁判だ。複数のエージェント（検察）が並列にバグを探し、別のグループ（陪審員）が各指摘に投票し、合意したものだけが投稿される。指摘には Important（重要）／Nit（細部）／Pre-existing（既存の問題）のタグが付き、スタイルだけの指摘は捨てられる。「AIレビューはうるさい」という現場あるあるへの、正面からの回答である。</p>
+<p class="en"><strong>Layer 1 — verification before the PR.</strong> Claude may not merely claim “done”: it must present runnable evidence — tests, a build, a screenshot compared against the design. Then a subagent with fresh context, sharing no memory with the author, reviews the diff. The very human weakness of being unable to proofread your own writing is engineered away. <strong>Layer 2 — AI review on every PR.</strong> The centerpiece, structured like a trial: several agents (the prosecution) hunt bugs in parallel; a separate group (the jury) votes on each finding; only consensus findings get posted, tagged Important / Nit / Pre-existing, with style-only findings dropped. It is a head-on answer to the usual complaint that AI review is just noise.</p>
+<p class="ja"><strong>③ セキュリティレビューは遮断機つき。</strong>未解決のバグやセキュリティ指摘があるPRはマージできない。誤検知なら理由を書いて閉じる——その記録自体が、AIレビュアーの精度を測る材料になる。<strong>④ 自動チェック。</strong>lint、型、全プラットフォームのテスト、ビルド。典型的なPRで数十件が人の目より先に走る。<strong>⑤ 人間の承認はリスク段階制。</strong>ドキュメントやフラグ付きの追加変更は0人、通常の製品変更は1人、最重要パスは2人。空港の保安検査と同じで、全員の荷物を手で開けていたら空港は麻痺する。危険物がありそうな所にだけ保安官を呼ぶのだ。そして全層の後ろに <strong>⑥ 高速ロールバック</strong> が控える。「絶対に転ばない靴」を作るのではなく、「転んでも1秒で起き上がれるマット」を敷く発想である。</p>
+<p class="en"><strong>Layer 3 — security review, with a barrier arm.</strong> A PR with an open bug or security finding cannot merge. False positives are closed with a written reason — and that record itself becomes data for measuring the AI reviewer. <strong>Layer 4 — automated checks:</strong> lint, types, tests on every platform, builds; a typical PR runs dozens before any human looks. <strong>Layer 5 — human approval by risk tier:</strong> zero approvers for docs and flagged additive changes, one for ordinary product changes, two for the riskiest paths. Like airport security: open everyone’s bag by hand and the airport seizes up; call the officer only where something smells dangerous. And behind all layers waits <strong>Layer 6 — fast rollback</strong>. Not “shoes you can never trip in,” but mats that let you stand back up in one second.</p>
+
+<h2 class="ja">成果と、その割り引き方</h2>
+<h2 class="en">The Results — and How to Discount Them</h2>
+<p class="ja">報告される成果は、Claude Code のコードベースで2026年6月から9月にかけて<strong>マージPRが2倍超に増え、巻き戻し（revert）の割合は4割超減った</strong>。チームが数えているのも面白い。PRあたりの人間の承認数（中央値と95パーセンタイル）、人間のコメント数、人待ち時間——「人間の時間」を在庫として管理し、revert率とインシデント率をガードレールにしている。ただし編集部の注記：絶対数や対照群は公開されておらず、これは統制実験ではなく一チームの経験談だ。数字は「方向の証拠」として読むのが正しい。</p>
+<p class="en">The reported results: on the Claude Code codebase, from June to September 2026, <strong>merged PRs more than doubled while the share that had to be reverted fell by more than 40%</strong>. What the team counts is also telling: human approvals per PR (median and 95th percentile), human comments, and time a PR waits on a person — managing “human time” as inventory, with revert and incident rates as the guardrail. Editors’ note, though: no absolute counts and no control group are published. This is one team’s experience, not a controlled study. Read the numbers as evidence of direction, not proof of magnitude.</p>
+
+<h2 class="ja">Blog 001 と並べると見えること</h2>
+<h2 class="en">Read Alongside Blog 001, a Pattern Appears</h2>
+<p class="ja">この記事の共著者 Addy Osmani は、当ブログ001で扱った「認知的降伏」の人でもある。「AIに考えることを明け渡すな」と警戒する同じ人が、「読む作業の大半は機械へ」と書く。矛盾ではない。彼の線引きは一貫していて、<strong>機械に渡すのは「読み取り」で、人間が握り続けるのは「判断と責任」</strong>だ。レビューの第二の仕事——コードベースへの共通理解を育てること——も、AI生成の解説文書などで別途担保する設計になっている。降伏と分業は、見た目が似ていて中身が正反対なのである。</p>
+<p class="en">Co-author Addy Osmani is also the voice behind Blog 001’s “cognitive surrender.” The same person who warns “don’t hand your thinking to AI” writes “move most of the reading to machines.” It is not a contradiction. His line is consistent: <strong>hand machines the reading; keep judgment and ownership in human hands.</strong> Even review’s second job — building shared understanding of the codebase — is covered separately, with tools like AI-generated explainers. Surrender and division of labor look alike; inside, they are opposites.</p>
+<div class="callout">
+<p class="ttl ja">📝 編集部の一行まとめ</p>
+<p class="ttl en">📝 The Editors’ One-Liner</p>
+<p class="ja">門番は引退した。代わりに来たのは、書いている最中から赤い波線を引くスペルチェックと、多数決でしか口を開かない陪審員と、転んだときのマットだった。</p>
+<p class="en">The gatekeeper has retired. In its place: a spellchecker drawing red squiggles while you write, a jury that speaks only by majority vote, and a mat for when you fall anyway.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Addy Osmani, Morgan Westlee Lunt, Qing Wang, “How the Claude Code team does code review”（claude.dev, 2026-10-15）および本人の X 共有投稿</li>
+<li>GenAI Brief, “How Anthropic’s Claude Code team reviews AI-written code”（2026-11）／ Project Delphi, “Code Review at Agent Speed”／ LaoZhang Blog, “How the Claude Code Team Does Code Review: What You Can Copy”</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../anti-vision/">新年の抱負はだいたい燃えるゴミ</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../anti-vision/">New Year’s Resolutions Are Mostly Burnable Trash</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
