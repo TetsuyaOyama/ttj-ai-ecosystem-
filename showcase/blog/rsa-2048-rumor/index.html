@@ -5,51 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>「何人かから聞いた」では世界は滅びない ― RSA-2048の噂を因数分解する | TTJ Blog</title>
 <meta name="description" content="「AIがRSA-2048を破った」という未確認の噂を、因数分解記録・専門家の発言・NISTの移行計画まで検証しながらユーモアたっぷりに解説。結論：証拠はゼロ、でも引っ越し準備は本物です。">
-<style>
-:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F}
-*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
-header{background:var(--navy);color:#F5F1E3;padding:56px 20px 44px}
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
 header .wrap,main .wrap{max-width:820px;margin:0 auto}
-.eyebrow{color:var(--gold);font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px}
-h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px}
-.sub{color:#C7D2E2;font-size:.98rem;margin:0}
-.meta{margin-top:18px;font-size:.82rem;color:#8CA3C4;font-family:monospace}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
 main{padding:36px 20px 60px}
 h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
 p{margin:10px 0}
 .lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout.red{border-left-color:var(--red)}
+.callout.green{border-left-color:var(--green)}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
 figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
 figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
 table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
 th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
 th{background:var(--navy);color:#F5F1E3}
 .ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
 ul.compact li{margin:4px 0}
 .src{font-size:.85rem;color:var(--mut)}
-a{color:#7a5d00}
+a{color:var(--link)}
 footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
 footer .wrap{max-width:820px;margin:0 auto}
 footer a{color:var(--gold-l)}
-/* language toggle */
 .langbar{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
 .langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
 .langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
 .langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
 .en{display:none}
 body[data-mode="en"] .ja{display:none}
 body[data-mode="en"] .en{display:block}
 body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
 body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
-body[data-mode="both"] h1.en{font-size:1.5rem;color:#C7D2E2}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
 td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#FF6B5E;--hdr2:#7B3FE4;--hdr3:#0FA3A3}
 </style>
 </head>
-<body data-mode="ja">
+<body data-mode="ja" data-theme="light">
 <div class="langbar"><span class="lbl">LANG</span>
 <button type="button" data-set="ja" class="on">日本語</button>
 <button type="button" data-set="both">併記 JA+EN</button>
 <button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
 </div>
 <header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 004 · CRYPTO RUMOR</p>
@@ -57,10 +70,12 @@ td .en,li .en{margin-top:6px}
 <h1 class="en">“I Heard It From a Few People” Won’t End the World</h1>
 <p class="sub ja">― 「AIがRSA-2048を破った」噂を、冷静に因数分解してみた ―</p>
 <p class="sub en">— Factoring the “AI Broke RSA-2048” Rumor, Calmly</p>
-<p class="meta ja">元ネタ: Franz Bruckhoff の投稿群と一連の報道（2026-11）／ 膨らまし: Gemini 4 Neon ／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta ja">元ネタ: Franz Bruckhoff の投稿群と一連の報道（2026-11）／ ／ 事実検証: 編集部（2026-12-01）</p>
 <p class="meta en">Source material: Franz Bruckhoff’s posts and subsequent reporting (Nov 2026) / Expansion ideas: Gemini 4 Neon / Fact-check: the editors (2026-12-01). Note: text inside figures is in Japanese; captions are translated.</p>
 </div></header>
 <main><div class="wrap">
+<figure class="hero"><img src="img/hero.webp" alt="金の南京錠と素数の鍵を描いたカラフルなイラスト"></figure>
+
 
 <p class="lead ja">2026年11月末、Xのタイムラインがざわついた。「フロンティアAIラボのひとつが、2048ビットRSAを破ったらしい」。銀行もウォレットもパスワード金庫も守る現代の錠前が、AIに開けられた――という噂だ。Elon Musk まで「何人かから聞いた」と反応し、火に油が注がれた。</p>
 <p class="lead en">In late November 2026, X lit up: “One of the frontier AI labs has apparently cracked 2048-bit RSA.” The lock that guards bank accounts, wallets and password vaults, picked by an AI — that was the rumor. Elon Musk poured fuel on it with a four-word reply: “Heard this from a few people.”</p>
@@ -209,18 +224,19 @@ td .en,li .en{margin-top:6px}
 <li class="en">SOCRadar / KuCoin News / Asia Daily and others (CIRG formation, expert reactions, status as of Nov 30, 2026)</li>
 <li class="ja">The Guardian（2026-11-28、Bailey 総裁の言及を含む報道）</li>
 <li class="en">The Guardian (Nov 28, 2026, including Governor Bailey’s remarks)</li>
-<li class="ja">本記事の見出し・比喩・図解アイデアの一部は Gemini 4 Neon（Google AI Ultra）で生成し、数字と事実は上記ソースで検証のうえ編集した（2026-12-01）。</li>
-<li class="en">Some headline, metaphor and figure ideas were generated with Gemini 4 Neon (Google AI Ultra); all numbers and facts were verified against the sources above before editing (2026-12-01).</li>
 </ul>
 </div></main>
 <footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 関連：<a href="../riemann-superintelligence/">1,700万行の証明を、まだ誰も読んでいない</a>・<a href="../cognitive-surrender/">認知的降伏しないための生存マニュアル</a></span><span class="en">TTJ Blog — <a href="../../">Back to Showcase</a> / Related: <a href="../riemann-superintelligence/">A 17-Million-Line Proof Nobody Has Read Yet</a> · <a href="../cognitive-surrender/">A Survival Manual Against Cognitive Surrender</a></span></div></footer>
 <script>
-document.querySelectorAll('.langbar button').forEach(function(b){
-  b.addEventListener('click',function(){
-    document.body.dataset.mode=b.dataset.set;
-    document.querySelectorAll('.langbar button').forEach(function(x){x.classList.toggle('on',x===b);});
-  });
-});
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
 </script>
 </body>
 </html>
