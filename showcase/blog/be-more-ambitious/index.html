@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「もっと野心的になれ」は根性論じゃなかった ― Felix Riesebergの野心チュートリアルと /sharpen | TTJ Blog 030</title>
+<meta name="description" content="AnthropicでClaudeを率いるFelix Rieseberg氏のチュートリアル『How to be more ambitious』を解説。野心の4種類（Speed／Altitude／Depth／Range）、200ミリ秒の法則、外部の判定者、そして締めのメタプロンプトがGitHub cursor/pluginsのpstackで /sharpen スキルになった話。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0D2B26;--hdr2:#17604A;--hdr3:#8FAE5A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 030 · AMBITION</p>
+<h1 class="ja">「もっと野心的になれ」とAnthropicのリードエンジニアに言われたので、とりあえずAIにMarkdownの表を作らせるのをやめた</h1>
+<h1 class="en">An Anthropic Lead Engineer Told Me to “Be More Ambitious,” So I Stopped Asking AI for Markdown Tables</h1>
+<p class="sub ja">― 野心は4種類。速さの次は、高度・深さ・範囲 ―</p>
+<p class="sub en">— Ambition comes in four kinds. After speed: altitude, depth, and range</p>
+<p class="meta ja">出典： Felix Rieseberg氏のチュートリアル「How to be more ambitious」（2026-10-13）とX投稿（約190万回表示）／ GitHub cursor/plugins「pstack」の /sharpen スキル</p>
+<p class="meta en">Sources: Felix Rieseberg’s tutorial “How to be more ambitious” (Oct 13, 2026) and his X post (~1.9M views); the /sharpen skill in GitHub’s cursor/plugins “pstack”</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="夜明けの山脈の上を飛ぶワシの写真"></figure>
+
+<p class="lead ja">AI界隈を眺めていると、偉い人たちがよくこう言う。「AIを使うときは、もっと野心的になれ（be more ambitious）」。いや、気持ちはわかる。わかるのだが、現場の人間としては「具体的にどう野心的になればいいんだよ！」とツッコミたくなるのも本音だ。明日から急に「世界平和を達成して」とプロンプトを打てばいいのか？ たぶん違う。</p>
+<p class="lead en">People in AI keep saying it: “Be more ambitious when you use AI.” Sure — but how, exactly? Should we start typing “achieve world peace” into the prompt box tomorrow? Probably not.</p>
+<p class="ja">そんなモヤモヤに真正面から答えるチュートリアルが、2026年10月に公開され、話題になっている。書いたのはFelix Rieseberg氏（@felixrieseberg）。Electronの共同メンテナであり、AnthropicでClaude.ai、Cowork、Claude Code Desktopを率いるエンジニアリングリードだ。</p>
+<p class="en">A tutorial published in October 2026 answers that frustration head-on. Its author is Felix Rieseberg (@felixrieseberg) — co-maintainer of Electron and the engineering lead at Anthropic who runs Claude.ai, Cowork, and Claude Code Desktop.</p>
+<p class="ja">2026年10月14日のX投稿で、同氏はこう告知した。「AIを使うとき『もっと野心的になれ（be more ambitious）』と我々はよく言うが、それに従うのは難しい。だからチュートリアルを書いた」。この投稿は、約190万回表示、いいね約2.3万、ブックマーク約3.7万という凄まじい反響を呼んだ。さらに、Md Ismail Šojal氏（@0x0sojalsec）がこれを引用し、「Anthropic's lead engineer btw.（ちなみにAnthropicのリードエンジニアだ）」と紹介したことで、拡散に拍車がかかった。</p>
+<p class="en">Announcing it on X on October 14, 2026, he wrote that “be more ambitious” is advice everyone gives but nobody can follow — so he wrote the tutorial. The post drew roughly 1.9 million views, some 23,000 likes, and about 37,000 bookmarks. Md Ismail Šojal (@0x0sojalsec) then quote-posted it — “Anthropic's lead engineer btw.” — and the spread accelerated.</p>
+<p class="ja">2026年10月13日にfelixrieseberg.comで公開されたチュートリアル『How to be more ambitious: A tutorial for humans with models』は、特定のAI製品に限定されない、モデル非依存の助言として書かれている。読んでみると、「うわ、自分、AIに雑用しかさせてなかったわ……」と心地よく殴られる名著だった。</p>
+<p class="en">Published on felixrieseberg.com on October 13, the tutorial “How to be more ambitious: A tutorial for humans with models” is deliberately model-agnostic — advice for humans with any model. Reading it feels like a pleasant punch: “wait, I’ve only been giving AI the chores…”</p>
+<h2 class="ja">「速さ」はもう卒業。野心には4種類ある</h2>
+<h2 class="en">Graduating from Speed: Ambition Comes in Four Kinds</h2>
+<p class="ja">Rieseberg氏は、AI活用における「野心」を4つに分類している。</p>
+<p class="en">Rieseberg sorts ambition in AI work into four kinds:</p>
+<ul class="compact">
+<li><span class="ja"><strong>Speed（速さ）</strong>：同じ仕事をより速くこなすこと。AIの経済価値の主役だが、すでに確立されており、創造性も必要としないため、チュートリアルでは省略されている</span><span class="en"><strong>Speed</strong>: the same work, faster. It is the main driver of AI’s economic value — but already established and requiring no creativity, so the tutorial simply skips it</span></li>
+<li><span class="ja"><strong>Altitude（高度）</strong>：抽象度を上げ、タスクではなく「成果」を考えること</span><span class="en"><strong>Altitude</strong>: raise the abstraction — think in outcomes, not tasks</span></li>
+<li><span class="ja"><strong>Depth（深さ）</strong>：その分野の一流の専門家ならどうするかを考え、一段深く潜り、生データ・道具・問題そのものに触れること</span><span class="en"><strong>Depth</strong>: ask how a top expert in the field would do it; go one level down and touch the raw data, the tools, and the problem itself</span></li>
+<li><span class="ja"><strong>Range（範囲）</strong>：1分野にとどまらず、複数分野の知識・道具・技法を動員すること</span><span class="en"><strong>Range</strong>: mobilise knowledge, tools, and techniques from several fields, not just one</span></li>
+</ul>
+<p class="ja">ここで「Speedは確立済みだから省略」とバッサリ切られるのが、実に清々しい。私たちはつい、メール返信を3秒で終わらせたり、資料の要約を10秒で済ませたりして、「AI使いこなしてるぜ！」と満足しがちだ。しかし、本当に面白いのは、その先にある「高度・深さ・範囲」なのである。</p>
+<p class="en">The brisk dismissal — “Speed is established, so we skip it” — is refreshing. We all pat ourselves on the back for three-second email replies and ten-second summaries. But the interesting territory lies beyond: altitude, depth, and range.</p>
+<figure>
+<svg viewBox="0 0 760 260" role="img" aria-label="野心の3方向マップ">
+<rect width="760" height="260" fill="#10231D" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">野心の地図：土台はSpeed、その先に3方向</text>
+<rect x="280" y="196" width="200" height="40" rx="8" fill="#2E4A3E"/>
+<text x="380" y="221" fill="#F5F1E3" font-size="13" text-anchor="middle">Speed（土台・確立済み）</text>
+<path d="M380 196 V84" stroke="#E8B34B" stroke-width="3"/><path d="M368 96 L380 78 L392 96" fill="#E8B34B"/>
+<text x="380" y="66" fill="#E8B34B" font-size="14" font-weight="bold" text-anchor="middle">Altitude（高度）成果を問う</text>
+<path d="M330 236 L300 254" stroke="#7FB069" stroke-width="3"/>
+<text x="70" y="252" fill="#7FB069" font-size="14" font-weight="bold">Depth（深さ）生データと本物の道具へ</text>
+<path d="M480 216 H640" stroke="#6FB3C9" stroke-width="3"/><path d="M628 204 L646 216 L628 228" fill="#6FB3C9"/>
+<text x="560" y="196" fill="#6FB3C9" font-size="14" font-weight="bold">Range（範囲）</text>
+<text x="560" y="252" fill="#6FB3C9" font-size="12">複数分野を総動員</text>
+</g></svg>
+<figcaption class="ja">図1：野心の4種類。Speedは土台として確立済みで、本題は上（Altitude）・下（Depth）・横（Range）の3方向。</figcaption>
+<figcaption class="en">Figure 1: The four kinds of ambition. Speed is the established base; the real game is up (Altitude), down (Depth), and sideways (Range).</figcaption>
+</figure>
+<h2 class="ja">Altitude（高度）：テンプレの数字を更新するな、仕組みを疑え</h2>
+<h2 class="en">Altitude: Don’t Update the Template’s Numbers — Question the System</h2>
+<p class="ja">モデルにタスクを渡すとき、私たちが実行させているのは、「欲しい成果へのあなたの最善の当て推量」にすぎないとRieseberg氏は指摘する。本当に問うべきなのは、「次に何が起きてほしいか」「目標の向こうにある目標は何か」だ。分かりやすい例として挙げられているのが、架空の会社「Acme Inc」の四半期ビジネスレビュー（QBR）資料作りである。高度を上げていくと、AIへの頼み方は次のように変わる。</p>
+<p class="en">When you hand a model a task, Rieseberg points out, you are really asking it to execute your best guess at how to reach the outcome you want. The better questions are: “What do I want to happen next?” and “What is the goal behind the goal?” His example is the quarterly business review (QBR) deck of a fictional company, Acme Inc. As the altitude rises, the request changes:</p>
+<ul class="compact">
+<li><span class="ja"><strong>地上レベル</strong>：テンプレートの数字を最新のものに更新させる</span><span class="en"><strong>Ground level</strong>: update the template’s numbers to the latest</span></li>
+<li><span class="ja"><strong>少し上昇</strong>：集められるだけのデータを渡し、「今四半期に何が変わり、なぜか、何をすべきか」を聞く</span><span class="en"><strong>Climbing</strong>: hand over all the data you can gather and ask “what changed this quarter, why, and what should we do?”</span></li>
+<li><span class="ja"><strong>さらに上昇</strong>：最も緊急な3つの意思決定と、それぞれの賛否両論を出させる</span><span class="en"><strong>Higher</strong>: ask for the three most urgent decisions, with the arguments for and against each</span></li>
+<li><span class="ja"><strong>成層圏レベル</strong>：レビューの本来の目的——つまり「経営陣が問題を早期に発見し、金と人を正しい場所へ動かすこと」に立ち返り、そもそも四半期資料そのものより優れた仕組みを設計させる</span><span class="en"><strong>Stratosphere</strong>: return to the review’s real purpose — executives spotting problems early and moving money and people to the right places — and have it design something better than the quarterly deck itself</span></li>
+</ul>
+<p class="ja">「資料の数字を入れ替えて」から「そもそも四半期資料より良い仕組みを作って」へのジャンプ。これぞAltitudeである。目の前の作業という木だけを見るのではなく、経営という森全体を見渡す視点だ。</p>
+<p class="en">The leap from “swap in the new numbers” to “build a better system than the quarterly deck” — that is Altitude. Not staring at the tree of the immediate task, but surveying the whole forest of the business.</p>
+<h2 class="ja">Depth（深さ）：Markdownの表で満足するな、本物の道具を使わせろ</h2>
+<h2 class="en">Depth: Don’t Settle for a Markdown Table — Make It Use the Real Tools</h2>
+<p class="ja">続いて「Depth（深さ）」である。ここでは、Acmeの顧客離反（チャーン）分析を題材に、5つの実践的な技法が紹介されている。どれも耳が痛いほど的確だ。</p>
+<p class="en">Next, Depth. Using Acme’s customer-churn analysis as the running example, the tutorial offers five practical techniques — each one uncomfortably on target.</p>
+<h3 class="ja">1. 専門家の本物の道具を使え</h3>
+<h3 class="en">1. Demand the expert’s real tools</h3>
+<p class="ja">モデルは、使う語彙だけを専門家らしく変え、やり方自体はまったく変えないことがある。白衣を着ただけで、中身は素人のまま、という状態だ。だからこそ、「Markdownの表ではなくデータベースと統計モデルを要求せよ」とRieseberg氏は説く。</p>
+<p class="en">Models often change only the vocabulary — sounding expert while working exactly as before. A white coat over an amateur. So Rieseberg insists: demand a database and a statistical model, not a Markdown table.</p>
+<h3 class="ja">2. 非常識な目標を「常識」として提示せよ</h3>
+<h3 class="en">2. Present the outrageous target as the obvious one</h3>
+<p class="ja">ページの表示速度を10秒から5秒にしたいなら、AIには「200ミリ秒」を要求せよという。常識的な改善を頼めば、常識的な小手先の修正が返ってくる。しかし、非常識な目標を当たり前のように突きつけると、アプローチそのものが変わる。</p>
+<p class="en">If you want a page to load in 5 seconds instead of 10, demand 200 milliseconds. Ask for a sensible improvement and you get sensible tinkering; present an outrageous target as plain common sense, and the whole approach changes.</p>
+<h3 class="ja">3. 自分の前提に挑戦させよ</h3>
+<h3 class="en">3. Make it challenge your own assumptions</h3>
+<p class="ja">人間は思い込みの生き物である。生データをAIに渡し、「離反はオンボーディングの問題だという我々の前提を再現してみて」と頼む。自分の仮説を肯定してもらうのではなく、生データを使って検証させるのだ。</p>
+<p class="en">Humans run on assumptions. Hand the AI the raw data and say: “Try to reproduce our assumption that churn is an onboarding problem.” Not confirmation of your hypothesis — a test of it, against the raw data.</p>
+<h3 class="ja">4. 新しい知識を作らせよ</h3>
+<h3 class="en">4. Make it create new knowledge</h3>
+<p class="ja">すでに知っていることを綺麗にまとめさせるだけでは、浅い。誰も知らない離反の最も早いシグナルを探させ、さらに、それが「まだ見せていないデータ」でも予測に使えることを示させる。</p>
+<p class="en">Tidily summarising what is already known is shallow. Have it hunt for the earliest churn signal nobody knows yet — and prove that the signal predicts on data it has never seen.</p>
+<h3 class="ja">5. 外部の判定者を使え</h3>
+<h3 class="en">5. Use an external judge</h3>
+<p class="ja">これが一番の金言かもしれない。「モデルにモデル自身を判定させるな」。自分で答案を書き、自分で「100点です！」と丸をつけるテストに意味はない。理想は、モデルが実行でき、即座にフィードバックが返ってくるツールを判定者として置くことである。</p>
+<p class="en">Perhaps the golden rule: “Don’t let the model judge itself.” A test where the student writes the answers and awards itself 100 points proves nothing. Ideally, the judge is a tool the model can run — one that returns feedback immediately.</p>
+<h2 class="ja">明日から使えるメタプロンプトと、Cursorの /sharpen スキル</h2>
+<h2 class="en">A Meta-Prompt You Can Use Tomorrow — and Cursor’s /sharpen Skill</h2>
+<p class="ja">「理屈はわかったけど、毎回そこまで頭を回すのは大変だよ」という人もいるだろう。そんな人のために、Rieseberg氏はDepth節の締めくくりで、自身が実際に使っているメタプロンプトを公開している。</p>
+<p class="en">“Fine in theory, but who has the headspace every time?” For exactly that reader, Rieseberg closes the Depth section by publishing the meta-prompt he actually uses:</p>
+<div class="callout">
+<p class="ttl ja">Felix氏のメタプロンプト（Depth節の締め）</p>
+<p class="ttl en">Felix’s meta-prompt (closing the Depth section)</p>
+<p class="ja">「このタスクの、より深い版が欲しい。より大きな版ではなく。書き直す前に4つ答えてほしい： (1)この分野の一流の専門家なら、ここで何をするか。私が頼んでいないことで (2)彼らが始めるのは、私のためにすでに消化されたものではなく、どんな最も生の素材か (3)彼らが使う具体的な手法と道具は何か (4)あなたでも私でもない何が、結果が正しいことを示すか。そのうえで、私のプロンプトをまさにそれを求めるものに書き直してほしい」</p>
+<p class="en">“I’d like a deeper version of this task. Not a bigger one. Before you rewrite it, answer four things: (1) What would a top expert in this field do here — that I haven’t asked for? (2) What is the rawest material they would start from, not something already digested for me? (3) What specific methods and tools would they use? (4) What — neither you nor I — would show that the result is right? Then rewrite my prompt to ask for exactly that.”</p>
+</div>
+<p class="ja">「より大きな版ではなく、より深い版（deeper, not bigger）」。ここが重要だ。量を増やすのではなく、解像度を高め、問題の本質に迫るのである。</p>
+<p class="en">“Deeper, not bigger.” That is the crux: not more volume, but higher resolution — closer to the essence of the problem.</p>
+<p class="ja">しかも、このメタプロンプトはすでにツール化されている。GitHubの「cursor/plugins」リポジトリにある pstack/skills/sharpen/SKILL.md が、これをそのままスキル化したものだ。スキル名は sharpen。説明には "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen." と記されている。</p>
+<p class="en">And the meta-prompt already exists as a tool. In GitHub’s “cursor/plugins” repository, pstack/skills/sharpen/SKILL.md turns it into a skill named sharpen, described as: “Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen.”</p>
+<p class="ja">面白いのは、disable-model-invocation: true が設定されている点である。つまり、モデルが勝手に気を利かせて呼び出すのではなく、人間が意図して /sharpen と打ったときだけ発動する。さらに、スキル版には追加の注文もある。書き直したプロンプトに対し、「実験で決着がつく選択は、試作品を作って観察した結果に基づき推奨すること。実験では決着のつかない製品や好みの選択は、私が決めることとして残すこと」を求めるのだ。AIに任せるべき「検証」と、人間が握るべき「意思決定・好み」。この線引きが実に見事である。</p>
+<p class="en">The delightful detail: disable-model-invocation: true. The model may not invoke it on its own — it fires only when a human deliberately types /sharpen. The skill version adds one more instruction to the rewritten prompt: choices an experiment can settle should be prototyped, observed, and recommended on that basis; choices of product and taste that no experiment can settle stay with the human. Verification delegated to AI; decisions and taste kept by humans. A masterful line to draw.</p>
+<p class="ja">この pstack は、poteto氏（@poteto）の個人スキル集だ。本人の自己紹介では、Meta、Netflix、Cursor で数百万行規模のコードに携わり、Reactコアチームで React Compiler の構築・保守を手伝っている。その信条は「速く行きたいなら、まず深く行け」。pstack はコードの量を最大化するためではなく、書く量を減らして質を上げるためのものだという。Felix氏の Depth が、そのまま道具の哲学になっているわけだ。</p>
+<p class="en">pstack is the personal skill stack of poteto (@poteto), who — by his own bio — has worked on millions of lines of code at Meta, Netflix, and Cursor, and helps build and maintain React Compiler with the React core team. His creed: “If you want to go fast, go deep first.” pstack exists not to maximise the amount of code, but to write less of it, better. Felix’s Depth, turned into a toolmaker’s philosophy.</p>
+<h2 class="ja">野心を支えるのは、結局「失敗してもいい」という許可</h2>
+<h2 class="en">What Underwrites Ambition Is Permission to Fail</h2>
+<p class="ja">チュートリアルの結びで、Rieseberg氏は、野心を支えるのは「自己効力感」だと語っている。それは、可能だと信じられること。他の誰かが成功するのを見たこと。そして、失敗してもいいと自分に許すことだ。</p>
+<p class="en">The tutorial closes on what sustains ambition: self-efficacy. Believing it is possible. Having seen someone else succeed. And giving yourself permission to fail.</p>
+<p class="ja">AI相手に「200ミリ秒にしろ」とか「四半期資料より優れた仕組みを作れ」と無茶振りするのは、最初は少し気恥ずかしい。うまくいかず、妙な出力が返ってくることもあるだろう。しかし、そこで「まあ失敗してもいいか」と笑えるかどうかが、単なる「時短ツールユーザー」と「野心的な使い手」の分かれ目になる。</p>
+<p class="en">Demanding “200 milliseconds” or “a better system than the quarterly deck” from an AI feels embarrassing at first, and sometimes the output will be strange. Whether you can laugh and say “failure is allowed” is the dividing line between a mere time-saving tool user and an ambitious one.</p>
+<p class="ja">……と、ここまで偉そうに解説してきたわけだが、実はこのブログ部屋自体、速さではなく、高度・深さ・範囲を意識して作られている。次にAIへ仕事を頼むとき、いつもの依頼をそのまま投げる前に、考えてみてほしい。もっと高いところから見られないか。もっと深く掘れないか。もっと広い分野の知識を持ち込めないか。Markdownの表を頼むのは、それからでも遅くない。ちょっとだけ、/sharpen の精神を思い出してみよう。</p>
+<p class="en">And — after all this lecturing — a confession: this very blog room is built with altitude, depth, and range in mind, not speed. Next time you hand AI a job, pause before sending the usual request. Can I see it from higher up? Dig deeper? Bring in a wider field? The Markdown table can wait. Remember the spirit of /sharpen.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">野心とは、大きく頼むことではない。深く頼むことだ。――そしてその深さは、/sharpen と打つだけで借りてこられる。</p>
+<p class="en">Ambition is not asking bigger. It is asking deeper — and that depth is one /sharpen away.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Felix Rieseberg氏（@felixrieseberg）のチュートリアル「How to be more ambitious: A tutorial for humans with models」（felixrieseberg.com、2026-10-13公開） <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">felixrieseberg.com</a></li>
+<li>同氏のX投稿（2026-10-14、約190万回表示・いいね約2.3万・ブックマーク約3.7万）と、それを引用紹介した Md Ismail Šojal氏（@0x0sojalsec）の投稿 <a href="https://x.com/0x0sojalsec/status/2127121086882218023">x.com/0x0sojalsec</a></li>
+<li>GitHub「cursor/plugins」リポジトリ： poteto氏（@poteto）のスキル集 pstack の <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md">pstack/skills/sharpen/SKILL.md</a> と pstack の README（poteto氏の経歴・信条は同READMEの自己紹介に基づく）。Claude Code からも導入可能</li>
+<li>当ブログ関連記事： <a href="../critical-thinking-agents/">Blog 004「『考えないAI』を作る技術」</a>（外部の判定者）、<a href="../claude-18-steps/">Blog 014「Claudeを『18ステップ』で飼いならす」</a>（プロンプト術）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../cognitive-surrender/">Blog 029「認知的降伏」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../cognitive-surrender/">Blog 029: Cognitive Surrender</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
