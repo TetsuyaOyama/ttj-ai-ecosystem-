@@ -5,66 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>「LGTM」と打つ指だけが鍛えられていく ― 認知的降伏しないための生存マニュアル | TTJ Blog</title>
 <meta name="description" content="AIエージェント全盛時代に、批判的思考と責任をどう守るか。Addy Osmaniの論考を、Whartonの実験データで裏付けながらユーモアたっぷりに解説します。">
-<style>
-:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F}
-*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
-header{background:var(--navy);color:#F5F1E3;padding:56px 20px 44px;position:relative;overflow:hidden}
-header .wrap,main .wrap{max-width:820px;margin:0 auto;position:relative}
-.eyebrow{color:var(--gold);font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px}
-h1{font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.35;margin:0 0 14px}
-.sub{color:#C7D2E2;font-size:.98rem;margin:0}
-.meta{margin-top:18px;font-size:.82rem;color:#8CA3C4;font-family:monospace}
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
 main{padding:36px 20px 60px}
 h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
-h3{font-size:1.08rem;margin:26px 0 8px;color:var(--navy)}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
 p{margin:10px 0}
 .lead{font-size:1.06rem}
 .callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
 .callout.red{border-left-color:var(--red)}
 .callout.green{border-left-color:var(--green)}
-.callout .ttl{font-weight:700;color:var(--navy);margin:0 0 6px}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
 figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
 figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
-.big{font-size:1.9rem;font-weight:800;color:var(--navy)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#FF6B5E;--hdr2:#E8A020;--hdr3:#6C4CF1}
+.big{font-size:1.9rem;font-weight:800;color:var(--h3c)}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
 .stat{background:var(--navy);color:#F5F1E3;border-radius:12px;padding:16px;text-align:center}
 .stat .n{font-size:1.7rem;font-weight:800;color:var(--gold-l)}
 .stat .l{font-size:.8rem;color:#C7D2E2}
-ul{padding-left:1.3em}
+.pill{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:1px 12px;font-size:.78rem;font-weight:700;margin-right:6px}
 .quiz{background:var(--navy);color:#F5F1E3;border-radius:14px;padding:22px;margin:26px 0}
 .quiz h3{color:var(--gold-l);margin-top:0}
 .quiz label{display:block;background:var(--navy2);border-radius:8px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:.95rem}
 .quiz input{margin-right:8px}
 .quiz button{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:10px 22px;font-weight:700;cursor:pointer;font-size:1rem}
 #quiz-result{margin-top:14px;font-weight:700;color:var(--gold-l);min-height:1.6em}
-.src{font-size:.85rem;color:var(--mut)}
-.src li{margin:4px 0}
-a{color:#7a5d00}
-footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
-footer .wrap{max-width:820px;margin:0 auto}
-footer a{color:var(--gold-l)}
-.pill{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:1px 12px;font-size:.78rem;font-weight:700;margin-right:6px}
 </style>
 </head>
-<body>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
 <header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 001 · AI &amp; THINKING</p>
-<h1>「LGTM」と打つ指だけが<br>鍛えられていく</h1>
-<p class="sub">― AIエージェント時代に「認知的降伏」しないための生存マニュアル ―</p>
-<p class="meta">元ネタ: Addy Osmani の論考（AIエージェント時代の批判的思考と責任）／ 膨らまし: Gemini 4 Neon ／ 事実検証: 編集部（2026-12-01）</p>
+<h1 class="ja">「LGTM」と打つ指だけが<br>鍛えられていく</h1>
+<h1 class="en">Only the Finger That Types “LGTM” Is Getting Stronger</h1>
+<p class="sub ja">― AIエージェント時代に「認知的降伏」しないための生存マニュアル ―</p>
+<p class="sub en">— A Survival Manual Against Cognitive Surrender in the Age of AI Agents</p>
+<p class="meta ja">元ネタ: Addy Osmani の論考（AIエージェント時代の批判的思考と責任）／ 膨らまし: Gemini 4 Neon ／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Source: Addy Osmani’s essay on critical thinking and ownership in the agent era / Expansion: Gemini 4 Neon / Fact-check: the editors (2026-12-01). Figures contain Japanese labels; captions are translated.</p>
 </div></header>
 <main><div class="wrap">
+<figure class="hero"><img src="img/hero.webp" alt="ロボットアームが運ぶ書類に承認スタンプを押す人と、風船のように浮かぶ脳のカラフルなイラスト"></figure>
 
-<p class="lead">昨夜、AIエージェントと爆速で仕上げたコード。今朝開いた瞬間、思った。「……これ、誰が書いたんだ？」</p>
-<p>他人じゃない。昨日の自分（と、その相棒のAI）だ。テストは緑、体裁も完璧。なのに中身を聞かれると、しどろもどろになる。Googleのエンジニア Addy Osmani は、この「速いのに、頭が空っぽ」という奇妙な感覚に名前と処方箋を与えてくれた。本記事は彼の論考を、笑いながら読めて、最後は少し背筋が伸びる形でお届けする。</p>
+<p class="lead ja">昨夜、AIエージェントと爆速で仕上げたコード。今朝開いた瞬間、思った。「……これ、誰が書いたんだ？」</p>
+<p class="lead en">Last night you shipped code at terrifying speed with an AI agent. This morning you open it and think: “…who wrote this?”</p>
+<p class="ja">他人じゃない。昨日の自分（と、その相棒のAI）だ。テストは緑、体裁も完璧。なのに中身を聞かれると、しどろもどろになる。Googleのエンジニア Addy Osmani は、この「速いのに、頭が空っぽ」という奇妙な感覚に名前と処方箋を与えてくれた。本記事は彼の論考を、笑いながら読めて、最後は少し背筋が伸びる形でお届けする。</p>
+<p class="en">Not a stranger — yesterday’s you (and your AI sidekick). Tests are green, formatting is perfect. But ask what the code actually does and the words won’t come. Google engineer Addy Osmani gave this strange feeling — fast, yet empty-headed — a name and a prescription. This article delivers his argument in a form you can laugh through, and sit up straighter by the end of.</p>
 
-<h2>消えた「問いと答えの間の空間」</h2>
-<p>昔は、質問してから答えが返るまでに時間があった。その待ち時間に、人間は考えていた。「本当にそれでいいのか？」「別の見方は？」と。ところが今、その空間は数秒に圧縮された。エージェントは速く、文章は上手く、だいたい正しい。だからこそ厄介なのだ。<strong>明らかな間違いは「見直そう」という動機をくれるが、「ほぼ正しい」はくれない。</strong></p>
-<p>しかも、エージェントを10体並列で走らせても、出力を見る目は自分の1対だけ。生産量は10倍、検品係は1名。工場長が悲鳴を上げる構図である。</p>
+<h2 class="ja">消えた「問いと答えの間の空間」</h2>
+<h2 class="en">The Vanished Space Between Question and Answer</h2>
+<p class="ja">昔は、質問してから答えが返るまでに時間があった。その待ち時間に、人間は考えていた。「本当にそれでいいのか？」「別の見方は？」と。ところが今、その空間は数秒に圧縮された。エージェントは速く、文章は上手く、だいたい正しい。だからこそ厄介なのだ。<strong>明らかな間違いは「見直そう」という動機をくれるが、「ほぼ正しい」はくれない。</strong></p>
+<p class="en">There used to be a gap between asking and being answered. In that waiting time, humans thought: “Is that really right? What’s another angle?” Now the gap has collapsed to seconds. Agents are fast, well-written, and mostly correct — which is exactly the problem. <strong>An obvious error gives you a reason to double-check. “Mostly correct” does not.</strong></p>
+<p class="ja">しかも、エージェントを10体並列で走らせても、出力を見る目は自分の1対だけ。生産量は10倍、検品係は1名。工場長が悲鳴を上げる構図である。</p>
+<p class="en">And even if you run ten agents in parallel, you still have exactly one pair of eyes to inspect the output. Production up 10×, quality inspectors still one. The factory manager is screaming.</p>
 
-<h2>気づかぬうちに滑り落ちる「3段滑り台」</h2>
-<p>Osmani は、AIへの委ね方を3段階のスペクトラムで説明する。怖いのは、各段がどれも「合理的」に見えることだ。</p>
+<h2 class="ja">気づかぬうちに滑り落ちる「3段滑り台」</h2>
+<h2 class="en">The Three-Step Slide You Don’t Notice Sliding Down</h2>
+<p class="ja">Osmani は、AIへの委ね方を3段階のスペクトラムで説明する。怖いのは、各段がどれも「合理的」に見えることだ。</p>
+<p class="en">Osmani describes our delegation to AI as a three-step spectrum. The scary part: every step looks perfectly reasonable.</p>
 <figure>
 <svg viewBox="0 0 760 300" role="img" aria-label="認知的オフローディングから認知的降伏へ下っていく3段の滑り台図">
 <rect width="760" height="300" fill="#0B1F3A" rx="8"/>
@@ -78,24 +117,31 @@ footer a{color:var(--gold-l)}
 <text x="520" y="230" fill="#F2C4B8" font-size="12">説明できないのに承認している</text>
 <text x="50" y="272" fill="#8CA3C4" font-size="12">脳の出番: 多い → 少ない → ほぼゼロ　／　「前回読んだから今回はざっと」で1段ずつ降りる</text>
 </g></svg>
-<figcaption>図1：認知的降伏への滑り台。降りるたびに「まあ大丈夫だろう」が口癖になる。</figcaption>
+<figcaption class="ja">図1：認知的降伏への滑り台。降りるたびに「まあ大丈夫だろう」が口癖になる。</figcaption>
+<figcaption class="en">Figure 1: The slide into cognitive surrender. Each step down, “eh, it’s probably fine” becomes your catchphrase.</figcaption>
 </figure>
-<p>たとえばカーナビ。最初は知らない場所だけ頼っていたのに、いつしか近所のスーパーにもナビが要るようになり、最後は「右です」と言われれば川へでも曲がりそうになる。①は道具、③は運転手交代である。</p>
+<p class="ja">たとえばカーナビ。最初は知らない場所だけ頼っていたのに、いつしか近所のスーパーにもナビが要るようになり、最後は「右です」と言われれば川へでも曲がりそうになる。①は道具、③は運転手交代である。</p>
+<p class="en">Think of car navigation. At first you used it only for unfamiliar places; then you needed it for the neighborhood supermarket; finally you’d turn into a river if it said “turn right.” Step ① is a tool. Step ③ is handing over the driver’s seat.</p>
 
 <div class="callout">
-<p class="ttl">🔬 独自調査：その「認知的降伏」、実験で測られていました</p>
-<p>「認知的降伏（Cognitive Surrender）」は Wharton 経営大学院の Steven Shaw と Gideon Nave の造語で、論文『Thinking — Fast, Slow, and Artificial』（2026年1月、SSRN掲載）に実験データがある。事前登録された3つの実験、参加者1,372人・9,593試行の結果はこうだ。</p>
+<p class="ttl ja">🔬 独自調査：その「認知的降伏」、実験で測られていました</p>
+<p class="ttl en">🔬 Our Own Check: “Cognitive Surrender” Has Been Measured in Experiments</p>
+<p class="ja">「認知的降伏（Cognitive Surrender）」は Wharton 経営大学院の Steven Shaw と Gideon Nave の造語で、論文『Thinking — Fast, Slow, and Artificial』（2026年1月、SSRN掲載）に実験データがある。事前登録された3つの実験、参加者1,372人・9,593試行の結果はこうだ。</p>
+<p class="en">“Cognitive surrender” was coined by Wharton’s Steven Shaw and Gideon Nave, and their paper “Thinking — Fast, Slow, and Artificial” (SSRN, January 2026) backs it with data: three preregistered experiments, 1,372 participants, 9,593 trials.</p>
 <div class="stat-grid">
-<div class="stat"><div class="n">+25pt</div><div class="l">AIが正しいときの正答率上昇</div></div>
-<div class="stat"><div class="n">−15pt</div><div class="l">AIが間違うときの正答率低下</div></div>
-<div class="stat"><div class="n">80%超</div><div class="l">AIの誤答でもそのまま採用した割合</div></div>
-<div class="stat"><div class="n">↑</div><div class="l">AIが半分間違っていても自信は上昇</div></div>
+<div class="stat"><div class="n">+25pt</div><div class="l"><span class="ja">AIが正しいときの正答率上昇</span><span class="en">Accuracy gain when the AI was right</span></div></div>
+<div class="stat"><div class="n">−15pt</div><div class="l"><span class="ja">AIが間違うときの正答率低下</span><span class="en">Accuracy drop when the AI was wrong</span></div></div>
+<div class="stat"><div class="n">80%+</div><div class="l"><span class="ja">AIの誤答でもそのまま採用した割合</span><span class="en">Adopted the AI’s answer even when it was wrong</span></div></div>
+<div class="stat"><div class="n">↑</div><div class="l"><span class="ja">AIが半分間違っていても自信は上昇</span><span class="en">Confidence rose even when the AI was wrong half the time</span></div></div>
 </div>
-<p>つまり「降伏」は気合いの問題ではなく、人間の標準仕様らしい。なお正直に書いておくと、この論文は査読前のプレプリント。数字は「確定した科学」ではなく「かなり本気の警告」として受け取るのが正確だ。……という留保を付けること自体が、本記事のテーマ（鵜呑みにしない）の実践である。</p>
+<p class="ja">つまり「降伏」は気合いの問題ではなく、人間の標準仕様らしい。なお正直に書いておくと、この論文は査読前のプレプリント。数字は「確定した科学」ではなく「かなり本気の警告」として受け取るのが正確だ。……という留保を付けること自体が、本記事のテーマ（鵜呑みにしない）の実践である。</p>
+<p class="en">In other words, surrender isn’t a failure of willpower; it appears to be factory-standard human firmware. Full disclosure: the paper is a preprint, not yet peer-reviewed. Read the numbers not as settled science but as a serious warning. Adding that caveat is, of course, this article’s whole point: don’t swallow things whole.</p>
 </div>
 
-<h2>緑のチェックは、視力検査の「A」みたいなもの</h2>
-<p>「テストが全部緑だから大丈夫」――それは健康診断で視力だけA判定だった人が「私は完全に健康です！」と宣言するようなものだ。緑のチェックが証明するのは、たった1つの性質だけ。同じ勘違いで書かれたテストは、仲良く一緒に通る。</p>
+<h2 class="ja">緑のチェックは、視力検査の「A」みたいなもの</h2>
+<h2 class="en">A Green Check Is Like an “A” on an Eye Exam</h2>
+<p class="ja">「テストが全部緑だから大丈夫」――それは健康診断で視力だけA判定だった人が「私は完全に健康です！」と宣言するようなものだ。緑のチェックが証明するのは、たった1つの性質だけ。同じ勘違いで書かれたテストは、仲良く一緒に通る。</p>
+<p class="en">“All the tests are green, so we’re fine” is like declaring perfect health because your eyesight scored an A at the checkup. A green check certifies exactly one property. Tests written with the same misunderstanding as the code will happily pass together, hand in hand.</p>
 <figure>
 <svg viewBox="0 0 760 300" role="img" aria-label="緑のチェックの氷山モデル。水面上はテスト通過、水面下に負債が沈む">
 <rect width="760" height="300" fill="#0B1F3A" rx="8"/>
@@ -111,23 +157,34 @@ footer a{color:var(--gold-l)}
 <text x="560" y="80" fill="#EEDDA0">水面上：テスト通過（緑）</text>
 <text x="520" y="200">水面下：沈んでいるもの</text>
 </g></svg>
-<figcaption>図2：緑のチェックの氷山モデル。沈没する船は、いつも水面下のほうでやられる。</figcaption>
+<figcaption class="ja">図2：緑のチェックの氷山モデル。沈没する船は、いつも水面下のほうでやられる。</figcaption>
+<figcaption class="en">Figure 2: The green-check iceberg. Ships are always sunk by the part below the waterline.</figcaption>
 </figure>
 
-<h2>3種類の「負債」はリボ払いである</h2>
-<p><span class="pill">認知的負債</span> 考えなかった分が溜まる。発覚は「システムを理解しているつもりで触った瞬間」。</p>
-<p><span class="pill">理解負債</span> コードは綺麗、テストも緑。でも変更しようとしたら「誰も分かっていない」と判明する。Margaret-Anne Storey らの言う共有理解の侵食の、コード版だ。</p>
-<p><span class="pill">意図の負債</span> 曖昧な依頼を、人間なら「それ決めてないじゃん」と突っ込んでくれた。エージェントは突っ込まない。抜けを埋めて、完成品の顔で返してくる。「さっぱりした和食」と頼んだつもりが、美味しい冷製パスタが出てきて、まあいいかで済ませるうちに目的が迷子になる、あれである。</p>
-<p>どれも共通点は1つ。<strong>目先のスピードという買い物ができて、請求は本番障害の日に一括で来る。</strong>リボ払いの利息は「理解」だ。</p>
+<h2 class="ja">3種類の「負債」はリボ払いである</h2>
+<h2 class="en">Three Kinds of Debt — All on a Revolving Credit Plan</h2>
+<p class="ja"><span class="pill">認知的負債</span> 考えなかった分が溜まる。発覚は「システムを理解しているつもりで触った瞬間」。</p>
+<p class="en"><span class="pill">Cognitive debt</span> Every thought you skipped accrues. It surfaces the moment you touch a system you assumed you understood.</p>
+<p class="ja"><span class="pill">理解負債</span> コードは綺麗、テストも緑。でも変更しようとしたら「誰も分かっていない」と判明する。Margaret-Anne Storey らの言う共有理解の侵食の、コード版だ。</p>
+<p class="en"><span class="pill">Comprehension debt</span> The code is clean, the tests are green — until you try to change it and discover nobody understands it. It’s the code version of what Margaret-Anne Storey describes as the erosion of shared understanding in teams.</p>
+<p class="ja"><span class="pill">意図の負債</span> 曖昧な依頼を、人間なら「それ決めてないじゃん」と突っ込んでくれた。エージェントは突っ込まない。抜けを埋めて、完成品の顔で返してくる。「さっぱりした和食」と頼んだつもりが、美味しい冷製パスタが出てきて、まあいいかで済ませるうちに目的が迷子になる、あれである。</p>
+<p class="en"><span class="pill">Intent debt</span> A human colleague would push back on a vague request: “You haven’t decided that yet.” An agent never does. It fills the gaps and returns the result wearing a finished-product face. You ordered light Japanese food; a delicious cold pasta arrives; you say “fine, whatever” — and the original purpose quietly gets lost.</p>
+<p class="ja">どれも共通点は1つ。<strong>目先のスピードという買い物ができて、請求は本番障害の日に一括で来る。</strong>リボ払いの利息は「理解」だ。</p>
+<p class="en">All three share one trait: <strong>you get the speed now, and the bill arrives in full on the day of the production incident.</strong> The interest on this revolving plan is paid in understanding.</p>
 
-<h2>楽になったはずなのに疲れる「オーケストレーション税」</h2>
-<p>書く手間は減った。でも指示を出し、待ち、ズレを直し、検品する手間が増えた。この見えないコストを Osmani は「オーケストレーション税」と呼ぶ。自分が後ろ盾になれる量を超えて生産しているとき、人はレビューしているのではない。<strong>祈っている</strong>のである。600行のPRに捺すその印鑑、祈りの道具になっていないだろうか。</p>
+<h2 class="ja">楽になったはずなのに疲れる「オーケストレーション税」</h2>
+<h2 class="en">The “Orchestration Tax”: Easier, Yet Somehow More Tiring</h2>
+<p class="ja">書く手間は減った。でも指示を出し、待ち、ズレを直し、検品する手間が増えた。この見えないコストを Osmani は「オーケストレーション税」と呼ぶ。自分が後ろ盾になれる量を超えて生産しているとき、人はレビューしているのではない。<strong>祈っている</strong>のである。600行のPRに捺すその印鑑、祈りの道具になっていないだろうか。</p>
+<p class="en">The writing got easier. But prompting, waiting, correcting drift, and inspecting all grew. Osmani calls this invisible cost the “orchestration tax.” And when you produce more than you can personally stand behind, you are no longer reviewing. <strong>You are praying.</strong> That stamp you press onto a 600-line PR — has it quietly become a prayer tool?</p>
 
-<h2>でも、裁判に出るのは人間である</h2>
-<p>自動運転のハンドルから手を離せても、事故の法廷に立つのは人間だ。「AIが勝手にやりました」は通用しない。ホテル選びのような「間違えても安い場面」は全力で委任していい。逆に、お金の判断、人のキャリア、「何を作るか」「出荷して安全か」では推論を手放すな、というのが線引きだ。</p>
-<div class="callout green"><p class="ttl">合言葉</p><p style="margin:0">間違えても安い場面では委任し、他者が結果を背負う場面では推論を自分で持つ。</p></div>
+<h2 class="ja">でも、裁判に出るのは人間である</h2>
+<h2 class="en">But It’s the Human Who Stands in Court</h2>
+<p class="ja">自動運転のハンドルから手を離せても、事故の法廷に立つのは人間だ。「AIが勝手にやりました」は通用しない。ホテル選びのような「間違えても安い場面」は全力で委任していい。逆に、お金の判断、人のキャリア、「何を作るか」「出荷して安全か」では推論を手放すな、というのが線引きだ。</p>
+<p class="en">You can take your hands off the self-driving wheel, but it’s the human who stands in court after the crash. “The AI did it on its own” is not a defense. Delegate wholeheartedly where mistakes are cheap — picking a hotel, say. But where money, people’s careers, “what should we build,” or “is this safe to ship” are at stake, keep the reasoning in your own hands. That is the line.</p>
+<div class="callout green"><p class="ttl ja">合言葉</p><p class="ttl en">The Rule</p><p class="ja" style="margin:0">間違えても安い場面では委任し、他者が結果を背負う場面では推論を自分で持つ。</p><p class="en" style="margin:0">Delegate where mistakes are cheap; keep the reasoning where others bear the consequences.</p></div>
 
-<h2>思考の筋トレ：4つの型</h2>
+<h2 class="ja">思考の筋トレ：4つの型</h2>
+<h2 class="en">Brain Training: A Four-Step Routine</h2>
 <figure>
 <svg viewBox="0 0 760 240" role="img" aria-label="思考の筋トレの循環図。仮説、実装、クイズ、素振りの4ステップ">
 <rect width="760" height="240" fill="#0B1F3A" rx="8"/>
@@ -139,49 +196,72 @@ footer a{color:var(--gold-l)}
 <path d="M190 72 H224 M390 72 H424 M590 72 C650 72 675 100 675 124 M610 162 H120 C60 162 110 130 110 110" fill="none" stroke="#C9A227" stroke-width="2.5"/>
 <text x="380" y="222" fill="#8CA3C4" text-anchor="middle">このループが回る限り、あなたは「承認ボタン押し係」にはならない</text>
 </g></svg>
-<figcaption>図3：思考の筋トレ・ルーティン。筋肉と同じで、使わない部位から先に衰える。</figcaption>
+<figcaption class="ja">図3：思考の筋トレ・ルーティン。筋肉と同じで、使わない部位から先に衰える。</figcaption>
+<figcaption class="en">Figure 3: The brain-training loop. Like muscles, the parts you stop using atrophy first.</figcaption>
 </figure>
 <ul>
-<li><strong>仮説を立ててから聞く。</strong>悪い予想でいい。答えを読んだ後では、もう他の可能性を思いつけない。</li>
-<li><strong>「間違っているとしたら何が真か」を実際に調べる。</strong>モデルの自己評価より、自分で実行できるテスト1つのほうが偉い。</li>
-<li><strong>サマリーの前に、実行されたコマンドと出力を見る。</strong>証拠から読む。</li>
-<li><strong>「何か見落としてない？」を最後に聞く。</strong>馬鹿らしく聞こえるが、だいたい2〜3個出てくる。</li>
-<li><strong>月に一度、「やらなくなったこと」の棚卸し。</strong>手放していいものと、ダメなものを自分で決める。</li>
+<li class="ja"><strong>仮説を立ててから聞く。</strong>悪い予想でいい。答えを読んだ後では、もう他の可能性を思いつけない。</li>
+<li class="en"><strong>Hypothesize before you ask.</strong> A bad guess is fine. After reading the answer, you can no longer imagine alternatives.</li>
+<li class="ja"><strong>「間違っているとしたら何が真か」を実際に調べる。</strong>モデルの自己評価より、自分で実行できるテスト1つのほうが偉い。</li>
+<li class="en"><strong>Actually test “if this were wrong, what would be true?”</strong> One test you can run yourself beats the model’s self-assessment.</li>
+<li class="ja"><strong>サマリーの前に、実行されたコマンドと出力を見る。</strong>証拠から読む。</li>
+<li class="en"><strong>Read the executed commands and outputs before the summary.</strong> Evidence first.</li>
+<li class="ja"><strong>「何か見落としてない？」を最後に聞く。</strong>馬鹿らしく聞こえるが、だいたい2〜3個出てくる。</li>
+<li class="en"><strong>End by asking, “What am I missing?”</strong> It sounds silly; it usually surfaces two or three things.</li>
+<li class="ja"><strong>月に一度、「やらなくなったこと」の棚卸し。</strong>手放していいものと、ダメなものを自分で決める。</li>
+<li class="en"><strong>Once a month, inventory what you’ve stopped doing.</strong> Decide yourself which of those are fine to let go — and which are not.</li>
 </ul>
 
 <div class="quiz" id="quiz">
-<h3>🧪 降伏度セルフチェック（当てはまるものにチェック）</h3>
-<label><input type="checkbox" class="q"> エージェントの出力を、最後まで読まずに承認したことが今週ある</label>
-<label><input type="checkbox" class="q"> 自分が承認したコードの1行を、理由つきで説明できない</label>
-<label><input type="checkbox" class="q"> 「テストが緑＝安全」と思って出荷したことがある</label>
-<label><input type="checkbox" class="q"> 聞く前に自分の予想を書いたことが、ほとんどない</label>
-<label><input type="checkbox" class="q"> エージェントなしでコードを書くのが、正直ちょっと怖い</label>
-<button onclick="score()">診断する</button>
+<h3 class="ja">🧪 降伏度セルフチェック（当てはまるものにチェック）</h3>
+<h3 class="en">🧪 Surrender Self-Check (tick all that apply)</h3>
+<label><input type="checkbox" class="q"> <span class="ja">エージェントの出力を、最後まで読まずに承認したことが今週ある</span><span class="en">This week I approved agent output without reading it to the end</span></label>
+<label><input type="checkbox" class="q"> <span class="ja">自分が承認したコードの1行を、理由つきで説明できない</span><span class="en">There’s a line of code I approved that I can’t explain</span></label>
+<label><input type="checkbox" class="q"> <span class="ja">「テストが緑＝安全」と思って出荷したことがある</span><span class="en">I’ve shipped on the logic “green tests = safe”</span></label>
+<label><input type="checkbox" class="q"> <span class="ja">聞く前に自分の予想を書いたことが、ほとんどない</span><span class="en">I almost never write down my own prediction before asking</span></label>
+<label><input type="checkbox" class="q"> <span class="ja">エージェントなしでコードを書くのが、正直ちょっと怖い</span><span class="en">Honestly, writing code without an agent feels a bit scary</span></label>
+<button onclick="score()"><span class="ja">診断する</span><span class="en">Diagnose me</span></button>
 <p id="quiz-result"></p>
 </div>
 <script>
-function score(){var n=document.querySelectorAll('.q:checked').length;var m={
-0:'0個：完全なる所有権保持者。あなたは道具を使いこなしている側です。',
-1:'1個：健全な範囲。道具は道具のままです。',
-2:'2個：滑り台の2段目が見えてきました。今週は「仮説を書く」から。',
-3:'3個：先送りゾーン滞在中。クイズを出させて理解の穴を炙り出しましょう。',
-4:'4個：降伏寸前。週1の素振り（AIなし）をカレンダーに入れてください。',
-5:'5個：完全降伏。しかし大丈夫、自覚した瞬間がリハビリ初日です。'}[n];
-document.getElementById('quiz-result').textContent='チェック '+n+' 個 ― '+m;}
+var MSGS={
+ja:{0:'0個：完全なる所有権保持者。あなたは道具を使いこなしている側です。',1:'1個：健全な範囲。道具は道具のままです。',2:'2個：滑り台の2段目が見えてきました。今週は「仮説を書く」から。',3:'3個：先送りゾーン滞在中。クイズを出させて理解の穴を炙り出しましょう。',4:'4個：降伏寸前。週1の素振り（AIなし）をカレンダーに入れてください。',5:'5個：完全降伏。しかし大丈夫、自覚した瞬間がリハビリ初日です。'},
+en:{0:'0 ticks: a true owner. The tool works for you.',1:'1 tick: healthy range. The tool is still a tool.',2:'2 ticks: step two of the slide is in sight. Start this week by writing hypotheses.',3:'3 ticks: you are residing in the deferral zone. Have the AI quiz you and expose the gaps.',4:'4 ticks: near surrender. Put a weekly no-AI practice session in your calendar.',5:'5 ticks: full surrender. But relax — the moment you notice is day one of rehab.'}};
+function score(){var n=document.querySelectorAll('.q:checked').length;var mode=document.body.dataset.mode;var out=[];
+if(mode!=='en')out.push(MSGS.ja[n]);if(mode!=='ja')out.push(MSGS.en[n]);
+document.getElementById('quiz-result').textContent=((mode==='ja')?'チェック ':'Checked ')+n+((mode==='en')?' — ':' 個 ― ')+out.join(' / ');}
 </script>
 
-<h2>まとめ：責任だけは、オフロードできない</h2>
-<p>仕事の多くはオフロードできる。監査だってかなり任せられる。でも<strong>説明責任だけは、どうやっても外注できない</strong>。「何を作るのか」「なぜ価値があるのか」「誰に影響するのか」「何を犠牲にしていいのか」――この4つに答えるのは、いつも人間だ。</p>
-<p>最後に Osmani の提案する、今日からできる最小の一手で締めよう。エージェントに聞く前に「こうなるだろう」と1行書き、終わった後に「これがチェックしなかったこと」を1行書く。それだけで、出力の読み方が変わる。指だけ鍛える時代は、今日で卒業だ。</p>
+<h2 class="ja">まとめ：責任だけは、オフロードできない</h2>
+<h2 class="en">Conclusion: Accountability Is the One Thing You Can’t Offload</h2>
+<p class="ja">仕事の多くはオフロードできる。監査だってかなり任せられる。でも<strong>説明責任だけは、どうやっても外注できない</strong>。「何を作るのか」「なぜ価値があるのか」「誰に影響するのか」「何を犠牲にしていいのか」――この4つに答えるのは、いつも人間だ。</p>
+<p class="en">Most of the work can be offloaded. Even much of the auditing can. But <strong>accountability is the one thing that cannot be outsourced</strong>. “What are we building?” “Why is it valuable?” “Who does it affect?” “What may we sacrifice?” — answering these four is always a human job.</p>
+<p class="ja">最後に Osmani の提案する、今日からできる最小の一手で締めよう。エージェントに聞く前に「こうなるだろう」と1行書き、終わった後に「これがチェックしなかったこと」を1行書く。それだけで、出力の読み方が変わる。指だけ鍛える時代は、今日で卒業だ。</p>
+<p class="en">Close with Osmani’s smallest possible move, starting today. Before asking the agent, write one line: “I think it will go like this.” After it finishes, write one line: “Here is what I did not check.” That alone changes how you read the output. The era of training only your LGTM finger ends today.</p>
 
-<h3>出典・参考</h3>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
 <ul class="src">
-<li>Addy Osmani の論考（X長文投稿、ユーザ提供の和訳に基づく）</li>
-<li>Shaw &amp; Nave, “Thinking—Fast, Slow, and Artificial”, SSRN, 2026-01-11（プレプリント）― https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646</li>
+<li class="ja">Addy Osmani の論考（X長文投稿、ユーザ提供の和訳に基づく）</li>
+<li class="en">Addy Osmani’s essay (long-form X post; based on the user-provided Japanese translation)</li>
+<li>Shaw &amp; Nave, “Thinking—Fast, Slow, and Artificial”, SSRN, 2026-01-11（プレプリント / preprint）― https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646</li>
 <li>Wharton Executive Education, “Thinking Fast, Slow, Artificially: AI and Your Brain”, 2026-05</li>
-<li>本記事の見出し・比喩・図解アイデアの一部は Gemini 4 Neon（Google AI Ultra）で生成し、数字と事実は上記ソースで検証のうえ編集した（2026-12-01）。</li>
+<li class="ja">本記事の見出し・比喩・図解アイデアの一部は Gemini 4 Neon（Google AI Ultra）で生成し、数字と事実は上記ソースで検証のうえ編集した（2026-12-01）。ヒーロー画像は編集部生成のカラフルイラスト。</li>
+<li class="en">Headlines, metaphors, and figure ideas were partly generated with Gemini 4 Neon (Google AI Ultra); all numbers and facts were verified against the sources above (2026-12-01). The hero image is a colorful illustration generated by the editors.</li>
 </ul>
 </div></main>
-<footer><div class="wrap">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 次の記事：<a href="../software-foil/">ソフトウェアはアルミホイルになる</a></div></footer>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 次の記事：<a href="../software-foil/">ソフトウェアはアルミホイルになる</a></span><span class="en">TTJ Blog — <a href="../../">Back to Showcase</a> / Next: <a href="../software-foil/">Software Becomes Aluminum Foil</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
 </body>
 </html>
