@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>普段は爆睡、Slackが鳴ったら即起動。トークン消費94%削減を叩き出した『Grok Bot』のできること・できないこと | TTJ Blog 034</title>
+<meta name="description" content="Grok Bot公式（@bot）が2026年12月1〜2日に発表した「イベント駆動型」エージェントを特集。人事受付ルーチンは1日285回のチェックが12回の実行になり、トークン使用量94%削減。実践者Brandon Chin氏の「Xコンテンツ90%自動化」ガイドとあわせ、できること・できないこと・他のエージェントとの位置付けを編集部の整理として解説する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#111827;--hdr2:#0F766E;--hdr3:#F59E0B}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 034 · AI × AGENTS</p>
+<h1 class="ja">普段は爆睡、Slackが鳴ったら即起動。トークン消費94%削減を叩き出した『Grok Bot』のできること・できないこと</h1>
+<h1 class="en">Sound Asleep Until Slack Pings: Grok Bot Cut Token Use by 94% — What It Can and Can’t Do</h1>
+<p class="sub ja">― イベントが起きた瞬間にだけ起きるエージェントは、1日285回の空振りチェックを12回の実行に変えた ―</p>
+<p class="sub en">— An agent that wakes only when something happens turned 285 empty checks a day into 12 real runs</p>
+<p class="meta ja">出典： Grok Bot公式アカウント（@bot）のX投稿（2026-12-01〜02）／ Brandon Chin氏（@BentoBoiNFT）のX Article（2026-12-01）</p>
+<p class="meta en">Sources: Posts by the official Grok Bot account (@bot) on X (Dec 1–2, 2026); Brandon Chin’s (@BentoBoiNFT) X Article (Dec 1, 2026)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">もしあなたの部下が、1日に285回も「メール来てますか？」「まだですね、異常なしです！」と報告しに来たらどうだろう。真面目なのは認めるが、さすがに仕事にならない。しかも、報告のたびに給料（トークン）が発生するとなれば、経理担当者は頭を抱えるはずだ。</p>
+<p class="lead en">Imagine an employee who checks in 285 times a day: “Any new mail?” “Nothing yet, all clear!” Diligent, sure — but unworkable. And if every check-in costs salary (tokens), accounting would clutch its head.</p>
+<p class="ja">これまでの「自律型AIエージェント」の多くは、実はこれに似た働き方をしていた。決まった時刻にアプリを巡回し、「新しい仕事はあるかな？」と確認し続ける方式である。そんな「真面目すぎる空振り問題」に対し、実に割り切った解決策を提示したのがGrok Botだ。2026年12月1〜2日にかけてGrok Bot公式アカウント（@bot）が発表した内容と、実践者のガイドをもとに、その特徴や他のAIとの位置付け、そして「できないこと」までを冷静に整理してみよう。</p>
+<p class="en">Many “autonomous AI agents” have worked exactly like that: patrolling apps on a schedule, asking “anything new?” over and over. Grok Bot offers a bluntly simple answer to this over-earnest empty-check problem. Drawing on the official @bot announcements of December 1–2, 2026 and a practitioner’s guide, let us sort out what it does, where it sits among AI agents, and what it cannot do.</p>
+<h2 class="ja">「仕事があるときだけ起きる」という潔い仕組み</h2>
+<h2 class="en">The Clean Idea: Wake Only When There Is Work</h2>
+<p class="ja">Grok Bot公式アカウント（@bot）は2026年12月1〜2日、その動作原理について次のように発表している。「Grok Botはイベントが起きた瞬間に動く。見込み客から返信が来た、請求書が支払われた、チームメイトからSlackが来た――その瞬間にBotが作業を始める。アプリをスケジュールで巡回確認する方式ではない」。この投稿は457,233回表示、4,914いいね、1,655ブックマークと、大きな反響を呼んだ。</p>
+<p class="en">The official account (@bot) explained the principle on December 1–2: “Grok Bot acts as soon as an event happens. A prospect replies, an invoice gets paid, a teammate Slacks you — and Bot starts work right away, instead of checking your apps on a schedule.” The post drew 457,233 views, 4,914 likes and 1,655 bookmarks.</p>
+<p class="ja">仕組み自体はシンプルだ。5分おきに郵便受けをのぞきに行くのではなく、玄関のチャイムが鳴ったときだけ立ち上がる。つまり、「イベント駆動型」である。</p>
+<p class="en">The mechanism is simple. Instead of peeking into the mailbox every five minutes, you stand up only when the doorbell rings. In a word: event-driven.</p>
+<p class="ja">これが実務でどれほどの差を生むのか。公式の続報で明かされた具体例が強烈だ。「Botは仕事があるときにだけ目覚めるので、トークン消費が少ない。たとえば当社の人事受付ルーチンは、1日285回のチェックから、新着メールが来たときの12回の実行になり、トークン使用量が94%削減された」。1日285回のチェックが、12回の実行に。トークン使用量は94%削減された。従来と比べ、273回分もの確認作業が不要になった計算だ。</p>
+<p class="en">How big is the difference in practice? The official follow-up gave a striking example: “Bot only wakes up when there’s work to do, so it spends fewer tokens. Our HR intake routine went from 285 checks a day to 12 runs when new emails arrived, cutting token usage by 94%.” Two hundred eighty-five checks became twelve runs — 273 check-ins simply vanished.</p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="285回から12回へ">
+<rect width="760" height="250" fill="#0F2A26" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="36" fill="#F5F1E3" font-size="15" font-weight="bold">人事受付ルーチンの1日（公式発表の具体例）</text>
+<text x="26" y="72" fill="#9DB2CC" font-size="13">従来型（スケジュール巡回）: 285回のチェック ― ほとんどが空振り</text>
+<g fill="#5A6A7D">
+<circle cx="40" cy="92" r="4"/><circle cx="58" cy="92" r="4"/><circle cx="76" cy="92" r="4"/><circle cx="94" cy="92" r="4"/><circle cx="112" cy="92" r="4"/><circle cx="130" cy="92" r="4"/><circle cx="148" cy="92" r="4"/><circle cx="166" cy="92" r="4"/><circle cx="184" cy="92" r="4"/><circle cx="202" cy="92" r="4"/><circle cx="220" cy="92" r="4"/><circle cx="238" cy="92" r="4"/><circle cx="256" cy="92" r="4"/><circle cx="274" cy="92" r="4"/><circle cx="292" cy="92" r="4"/><circle cx="310" cy="92" r="4"/><circle cx="328" cy="92" r="4"/><circle cx="346" cy="92" r="4"/><circle cx="364" cy="92" r="4"/><circle cx="382" cy="92" r="4"/><circle cx="400" cy="92" r="4"/><circle cx="418" cy="92" r="4"/><circle cx="436" cy="92" r="4"/><circle cx="454" cy="92" r="4"/><circle cx="472" cy="92" r="4"/><circle cx="490" cy="92" r="4"/><circle cx="508" cy="92" r="4"/><circle cx="526" cy="92" r="4"/><circle cx="544" cy="92" r="4"/><circle cx="562" cy="92" r="4"/><circle cx="580" cy="92" r="4"/><circle cx="598" cy="92" r="4"/><circle cx="616" cy="92" r="4"/><circle cx="634" cy="92" r="4"/><circle cx="652" cy="92" r="4"/><circle cx="670" cy="92" r="4"/><circle cx="688" cy="92" r="4"/><circle cx="706" cy="92" r="4"/>
+</g>
+<text x="26" y="140" fill="#F5F1E3" font-size="13">Grok Bot（イベント駆動）: 新着メールが来た12回だけ実行</text>
+<g fill="#F59E0B">
+<circle cx="40" cy="160" r="5"/><circle cx="94" cy="160" r="5"/><circle cx="166" cy="160" r="5"/><circle cx="220" cy="160" r="5"/><circle cx="292" cy="160" r="5"/><circle cx="346" cy="160" r="5"/><circle cx="418" cy="160" r="5"/><circle cx="472" cy="160" r="5"/><circle cx="544" cy="160" r="5"/><circle cx="598" cy="160" r="5"/><circle cx="652" cy="160" r="5"/><circle cx="706" cy="160" r="5"/>
+</g>
+<text x="380" y="222" fill="#FDE68A" font-size="22" font-weight="bold" text-anchor="middle">トークン使用量 −94%</text>
+</g></svg>
+<figcaption class="ja">図1： 公式が明かした具体例。285回の巡回チェック（上）が、イベント駆動では12回の実行（下）に。</figcaption>
+<figcaption class="en">Figure 1: The official example — 285 scheduled checks (top) collapse into 12 event-driven runs (bottom).</figcaption>
+</figure>
+<p class="ja">人間でいえば、普段はこたつで寝ているのに、大事な通知音には0.1秒で反応し、きっちり仕事を片付けるタイプである。ズボラに見えるかもしれないが、コスト効率という点では、究極の合理主義だ。</p>
+<p class="en">In human terms: the type who naps under the kotatsu all day yet reacts to the one important notification sound in 0.1 seconds and finishes the job properly. It may look lazy; in cost efficiency, it is the ultimate rationalism.</p>
+<h2 class="ja">実践者はどう使っているのか？「90%自動化」の中身</h2>
+<h2 class="en">How a Practitioner Uses It: Inside the “90% Automation” Claim</h2>
+<p class="ja">実際のユーザーは、Grok Botをどう活用しているのだろうか。注目したいのが、Brandon Chin氏（@BentoBoiNFT）が2026年12月1日に公開したX Article『How I Got 1M+ Impressions on X Using Grok Bot (Full Guide)』だ。こちらも36,506回表示、535ブックマークと、高い関心を集めている。</p>
+<p class="en">How do real users put it to work? Brandon Chin (@BentoBoiNFT) published an X Article on December 1, “How I Got 1M+ Impressions on X Using Grok Bot (Full Guide)” — itself drawing 36,506 views and 535 bookmarks.</p>
+<p class="ja">記事の導入部によると、同氏はX投稿歴5年以上でありながら、コンテンツ調査はどうしても「ゴミの中を何時間もスクロールする」作業になりがちだったという。そこでGrok Botをセットアップし、アイデアの発見と「自分の声でのツイート下書き作成」を任せることで、Xコンテンツの90%を自動化したと主張している。ちなみに、著者自身の返信投稿もGrok Botで作っているとのこと（"Yes all grok bot"）。徹底している。</p>
+<p class="en">In the introduction, Chin — posting on X for over five years — says content research still tended to become hours of scrolling through trash. So he built a Grok Bot setup that finds ideas and drafts tweets in his own voice, claiming it automates 90% of his X content. Even his replies are made with Grok Bot (“Yes all grok bot”). Thorough, indeed.</p>
+<p class="ja">ただし、ここで「なるほど、Grok Botを入れればX運用が90%自動化されて100万インプレッション取れるのか！」と鵜呑みにするのは早計だ。あくまで著者本人の主張であり、もともとのアカウント運用歴（5年以上）やセットアップの工夫など、前提条件も大きい。むしろ注目すべきは、「完全放置で勝手に投稿させる」のではなく、「アイデア発見と下書き作成」を任せる設計になっている点だ。ここに、Grok Botの現実的な使いどころを考えるうえでの重要なヒントがある。</p>
+<p class="en">But swallowing “install Grok Bot, automate 90%, get a million impressions” whole would be hasty. It is the author’s own claim, resting on five-plus years of account history and a tuned setup. The real hint lies elsewhere: he does not let it post unattended — he delegates idea-finding and drafting. That design choice tells us where Grok Bot realistically fits.</p>
+<h2 class="ja">他のAIエージェントとの位置付け（編集部の整理）</h2>
+<h2 class="en">Where It Sits Among AI Agents (The Editors’ Take)</h2>
+<p class="ja">ここからは、公式発表と実践事例を踏まえ、Grok Botが既存のAIツールの中でどこに位置付けられるのかを、編集部の視点で整理してみたい。現在のAIアシスタント・エージェントは、起動のきっかけに着目すると、大きく次の3タイプに分けられると考えられる。</p>
+<p class="en">From here, our editorial take — based on the official posts and the practitioner case — of where Grok Bot sits. Judged by what wakes them up, today’s AI assistants and agents fall into three types:</p>
+<ul class="compact">
+<li><span class="ja"><strong>対話型チャットボット</strong>： 人間が話しかけたとき（「聞かれたら答える」）。調べもの、文章作成、壁打ちなど単発の相談に向く。</span><span class="en"><strong>Conversational chatbots</strong>: Wake when a human speaks to them (“answer when asked”). Good for one-off research, writing and brainstorming.</span></li>
+<li><span class="ja"><strong>スケジュール型エージェント</strong>： 決まった時刻になったとき（「巡回して起きる」）。定期レポート作成、定時の巡回監視に向く。</span><span class="en"><strong>Scheduled agents</strong>: Wake when the clock says so (“patrol on schedule”). Good for periodic reports and routine monitoring.</span></li>
+<li><span class="ja"><strong>Grok Bot（イベント駆動型）</strong>： 接続したアプリでイベントが起きたとき。メール返信、請求書処理、Slack対応などの即時リアクションに向く。</span><span class="en"><strong>Grok Bot (event-driven)</strong>: Wakes when an event fires in a connected app. Good for instant reactions — email replies, invoice handling, Slack responses.</span></li>
+</ul>
+<p class="ja">対話型は、人間が声をかけなければ動かない。スケジュール型は自律的に動くが、仕事がなくても決まった時刻に起きるため、空振りが発生する。Grok Botは、その隙間を埋めるように、「何かが起きた瞬間」に反応するポジションを取っている。</p>
+<p class="en">Conversational bots never move unless spoken to. Scheduled agents move on their own, but wake even when there is nothing to do — hence the empty checks. Grok Bot slips into the gap between them: it reacts at the moment something happens.</p>
+<h2 class="ja">できないこと・苦手なこと（編集部の整理）</h2>
+<h2 class="en">What It Can’t Do — or Struggles With (The Editors’ Take)</h2>
+<p class="ja">イベント駆動型という特徴は強力な武器だが、裏を返せば、それ自体が弱点にもなる。公式発表の仕組みや実践ガイドの設計から推測される「苦手なこと・できないこと」を、編集部の整理として2点挙げておきたい。</p>
+<p class="en">The event-driven design is a powerful weapon — and, flipped over, its weakness. From the official mechanics and the guide’s design, we infer two limitations, flagged as editorial analysis:</p>
+<p class="ja"><strong>1. トリガー（イベント）とアプリ接続がなければ何も起きない</strong>。イベント駆動型である以上、「何が起きたら動くのか」というトリガーの設定と、対象アプリとの接続が前提になる。アプリを接続していない業務や、明確なイベントが発生しない仕事では、Grok Botは文字通り何もしてくれない。呼び鈴と配線がなければ、どれだけ優秀な番犬でも寝ているだけである。</p>
+<p class="en"><strong>1. No trigger, no connection — nothing happens.</strong> Being event-driven means a defined trigger and a connected app are prerequisites. For work in unconnected apps, or tasks where no clear event ever fires, Grok Bot literally does nothing. Without a bell and wiring, even the best watchdog just sleeps.</p>
+<p class="ja"><strong>2. 「丸投げ・完全放置」よりも「人間との組み合わせ」が前提になりやすい</strong>。Brandon Chin氏のガイドでも、Grok Botに任せているのは、アイデア発見やツイートの下書き作成といった工程だ。こうした実践例から見えてくるのは、すべてをAIに丸投げするのではなく、「下書き支援はBotに任せ、最終的な確認や判断は人間が行う」という設計思想である。特に外部への発信や顧客対応など、ミスが許されない領域では、人間の最終確認を挟む運用が現実的だろう。</p>
+<p class="en"><strong>2. It pairs with humans rather than replacing them.</strong> Even in Chin’s guide, what is delegated is idea-finding and drafting. The design philosophy visible here is not “hand everything over,” but “let the bot draft; let the human confirm and decide.” For outward-facing posts or customer replies, where mistakes are costly, keeping a human final check is the realistic setup.</p>
+<h2 class="ja">「働きすぎないAI」という選択肢</h2>
+<h2 class="en">The Option of an AI That Doesn’t Overwork</h2>
+<p class="ja">「1日285回のチェックが12回になり、トークンが94%減った」という数字は、AIエージェントの進化における興味深い方向性を示している。「どれだけ賢く長時間動くか」だけでなく、「どれだけ無駄に動かず、必要な瞬間だけ正確に働くか」という方向だ。もちろん、魔法のように何でも自動で片付けてくれるわけではない。トリガーの設定もアプリ接続も必要だし、人間によるチェックも手放せない。それでも、空振り確認でトークンを溶かし続ける毎日に疲れているなら、この省エネな相棒は、一度試してみる価値がありそうだ。</p>
+<p class="en">“285 checks became 12 runs, tokens down 94%” points to an interesting direction in agent evolution: not only “how smartly and how long can it run,” but “how little it moves — and how precisely it works at the moment that matters.” It is no magic wand: triggers and app connections must be set up, and human checks remain. Still, if you are tired of melting tokens on empty checks, this energy-saving partner may be worth a try.</p>
+<p class="ja">AIの優秀さは、稼働時間の長さだけでは測れない。仕事がなければ寝ている。必要な瞬間に起きて、きっちり仕事をする。どうやらAIの世界でも、働きすぎないことが、優秀さのひとつになりつつあるようだ。</p>
+<p class="en">An AI’s excellence is not measured by hours awake. No work? It sleeps. The moment comes? It rises and delivers. In the AI world, too, not overworking is becoming a form of excellence.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">仕事がなければ寝ている。必要な瞬間に起きて、きっちり働く。Grok Botは「働きすぎないAI」の先行例だ。</p>
+<p class="en">It sleeps when there is no work, and delivers the moment it matters — Grok Bot is an early example of the AI that doesn’t overwork.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Grok Bot公式アカウント（@bot）の発表投稿（X、2026-12-01〜02） <a href="https://x.com/bot/status/2127825509849743636">x.com/bot</a></li>
+<li>Brandon Chin氏（@BentoBoiNFT）「How I Got 1M+ Impressions on X Using Grok Bot (Full Guide)」（X Article、2026-12-01） <a href="https://x.com/bentoboinft/status/2127550304225001555">x.com/bentoboinft</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../tensor-euclid/">Blog 033「テンソル幾何学」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../tensor-euclid/">Blog 033: Tensor Geometry</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
