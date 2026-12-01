@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAIがGitHubに数学論文9本を突然投下 ― 「距離でテンソルに値段を付けたら未解決問題がドミノ倒しになった」件（ただし査読前） | TTJ Blog 033</title>
+<meta name="description" content="OpenAIが2026年11月24日にGitHubで公開した数学原稿9本を解説。中核論文『テンソルの漸近スペクトル内のユークリッド幾何学』は距離＝コストという幾何学的な物差し（三角形なら周長の半分）を提案し、行列積の指数ω=9/4、VP≠VNP、エルデシュ–ラドーのヒマワリ予想まで主張する。ただし全て査読前のプレプリントで、証明は独立検証されていない。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1E1B4B;--hdr2:#4338CA;--hdr3:#D97706}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 031 · AI × MEDICINE</p>
+<h1 class="ja">「デカいモデルが偉い」時代、終了のお知らせ？ GPU 1枚でがん細胞を丸裸にするGoogle DeepMindの『CellGemma』がヤバい</h1>
+<h1 class="en">The “Bigger Model Wins” Era Is Over? CellGemma Strips Cancer Cells Bare on a Single GPU</h1>
+<p class="sub ja">― 6分の1サイズのオープンモデルが、100万回の仮想実験で「ステルスがん細胞」への目印を見つけた ―</p>
+<p class="sub en">— A one-sixth-size open model ran a million virtual experiments to put a target back on stealth cancer cells</p>
+<p class="meta ja">出典： サンダー・ピチャイ氏とデミス・ハサビス氏のX投稿（2026-12-02）／ Google公式ブログ「CellGemma: Predicting cell responses to help accelerate cancer research」（2026-12-01）</p>
+<p class="meta en">Sources: X posts by Sundar Pichai and Demis Hassabis (Dec 2, 2026); Google’s official blog post “CellGemma: Predicting cell responses to help accelerate cancer research” (Dec 1, 2026)</p>
+</div></header>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 033 · AI × MATHEMATICS</p>
+<h1 class="ja">OpenAIがGitHubに数学論文9本を突然投下。「距離でテンソルに値段を付けたら未解決問題がドミノ倒しになった」件（ただし査読前）</h1>
+<h1 class="en">OpenAI Quietly Dropped Nine Math Papers on GitHub — Pricing Tensors by Distance Toppled Unsolved Problems Like Dominoes (Preprints, Though)</h1>
+<p class="sub ja">― ω=9/4、VP≠VNP、ヒマワリ予想まで。1つの「価格定理」が運んできた主張と、「査読前」という大事な留保 ―</p>
+<p class="sub en">— ω = 9/4, VP ≠ VNP, even the sunflower conjecture: the claims one “price theorem” delivered, and the all-important “not yet peer-reviewed” caveat</p>
+<p class="meta ja">出典： OpenAI「Euclidean geometry in the asymptotic spectrum of tensors」ほか原稿群（GitHub openai/math、2026-11-24）／ Ryan Yan氏のX投稿</p>
+<p class="meta en">Sources: OpenAI’s manuscripts incl. “Euclidean geometry in the asymptotic spectrum of tensors” (GitHub openai/math, Nov 24, 2026); Ryan Yan’s post on X</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">2026年11月24日、OpenAIがGitHub（openai/math）に、ひっそりと、しかしとんでもないものを置いた。新しいチャット機能でも、画像生成モデルでもない。数学の原稿、9本である。</p>
+<p class="lead en">On November 24, 2026, OpenAI quietly placed something outrageous on GitHub (openai/math). Not a new chat feature, not an image model. Nine mathematics manuscripts.</p>
+<p class="ja">しかも、著者欄に個人の名前はない。名義は「OpenAI」。同社のページによれば、公開済みのモデルは使っていないという。9本は2つのグループに分かれており、そのうち7本が「ユークリッド・テンソル幾何学」のグループで、定理証明支援系Leanによる形式化まで付いている。</p>
+<p class="en">The author line carries no individual names — just “OpenAI.” According to the company’s pages, no released model was used. The nine fall into two groups; seven form the “Euclidean tensor geometry” group, complete with Lean formalizations.</p>
+<p class="ja">ここで、最初に一番大事なブレーキを踏んでおこう。これらはすべて査読前のプレプリントであり、証明はまだ独立に検証されていない。どれほど景気のいい主張が並んでいても、現時点では「OpenAIがそう主張する原稿を公開した」という段階である。そこを忘れると、あとで盛大に転ぶことになる。……と、冷静にシートベルトを締めたうえで中身をのぞいてみると、これがまた笑ってしまうほど野心的なのだ。</p>
+<p class="en">First, the most important brake. All of these are preprints, not yet peer-reviewed, and the proofs have not been independently verified. However spectacular the claims, the current status is: “OpenAI published manuscripts asserting this.” Forget that, and you will trip hard later. Seatbelt fastened — now let us peek inside, because the contents are ambitious to the point of comedy.</p>
+<h2 class="ja">テンソルに「距離で値段を付ける」という発想</h2>
+<h2 class="en">The Idea: Pricing Tensors by Distance</h2>
+<p class="ja">7本のグループの中核をなす論文のタイトルは、『Euclidean geometry in the asymptotic spectrum of tensors（テンソルの漸近スペクトル内のユークリッド幾何学）』。Xで論文PDFを共有したRyan Yan氏への返信でも、「シュトラッセンの1980年代の漸近スペクトル理論の拡張」と位置づけられている。</p>
+<p class="en">The core paper of the seven is titled “Euclidean geometry in the asymptotic spectrum of tensors.” In replies to Ryan Yan, who shared the PDF on X, it was framed as an extension of Strassen’s 1980s asymptotic spectrum theory.</p>
+<p class="ja">名前を聞いただけで、白目をむいてブラウザを閉じたくなるかもしれない。だが、中核となるアイデアは、驚くほど絵に浮かびやすい。テンソルの添字（インデックス）を実ヒルベルト空間——要するにユークリッド的な空間——に配置し、そこにコスト（値段）を割り当てるというものだ。</p>
+<p class="en">The title alone may make you want to close the tab. But the core idea is surprisingly visual: place a tensor’s indices in a real Hilbert space — a Euclidean-style space — and assign each a cost, a price.</p>
+<p class="ja">ルールは明快である。2つの地点で共有されるビットのコストは、「ちょうどその距離」。離れているほど高くなる、まるで距離制の配送料金表だ。このコストは、シュトラッセンの「漸近スペクトル」のスペクトル点の対数をスケールしたものになっている。そして「直和なら足し算」「テンソル積なら掛け算」「局所的な線形写像では増えない」という、計算量を測る物差しとして都合のいい3つの性質を持つ。</p>
+<p class="en">The rules are crisp. A bit shared between two sites costs exactly their distance — the farther apart, the pricier, like a distance-based delivery tariff. The cost is a scaled logarithm of a spectral point of Strassen’s asymptotic spectrum, and it enjoys three properties ideal for a complexity ruler: it adds under direct sums, multiplies under tensor products, and never increases under local linear maps.</p>
+<p class="ja">さらに面白いのは、地点が2つより増えた場合だ。有限個の地点で共有されるビットのコストは、それらの点が作る凸包の「平均幅（mean width）」に等しい（正規化あり）。「凸包の平均幅」と言われてもピンとこない人には、もっと分かりやすい例がある。3点、つまり三角形なら、コストはその周長の半分になるのだ。テンソルだの漸近スペクトルだのと難しい顔をしておきながら、蓋を開けてみれば「距離」と「三角形の周長の半分」である。この“やけに幾何学的な物差し”を使って、応用論文たちは計算複雑性理論と組合せ論の大問題に、次々と斬り込んでいく。</p>
+<p class="en">It gets better with more sites: a bit shared among finitely many sites costs the normalized mean width of their convex hull. If “mean width of the convex hull” means nothing to you, here is the friendly version — for three sites, a triangle, the cost is half its perimeter. For all the talk of tensors and asymptotic spectra, the lid lifts to reveal “distance” and “half a triangle’s perimeter.” Armed with this oddly geometric ruler, the companion papers march on the big problems of complexity theory and combinatorics.</p>
+<h2 class="ja">応用論文6本の主張が、もはや「ラスボス福袋」</h2>
+<h2 class="en">Six Companion Claims: A Lucky Bag of Final Bosses</h2>
+<p class="ja">同じ2026年11月24日に公開された応用論文の主張を並べると、ちょっとしためまいがする。どれか1本だけでも大ニュースになりそうなテーマが、6つも並んでいるのだ。</p>
+<p class="en">Line up the claims of the companion papers, all released the same day, and you may feel dizzy. Any one of them would be headline news; there are six.</p>
+<ul class="compact">
+<li><span class="ja"><strong>① 行列積の指数 ω＝9/4</strong>： 正方行列の掛け算の指数（ω）は、すべての体でちょうど9/4＝2.25。上限については以前から知られていた。今回新しいのは下限の主張で、n×n行列の積には、少なくとも n^{9/4}/2 個の乗算・除算ゲートが必要だとしている。</span><span class="en"><strong>Matrix multiplication exponent ω = 9/4</strong>: The exponent of square matrix multiplication is exactly 9/4 = 2.25 over every field. The upper bound was known; the new claim is the lower bound — multiplying n×n matrices needs at least n^{9/4}/2 multiplication/division gates.</span></li>
+<li><span class="ja"><strong>② VP≠VNP（すべての体）</strong>： すべての体でVP≠VNPを証明したと主張。かの「P対NP問題」の代数版とも言える大問題である。証人として使われているのは、n×n格子の状態和だ。</span><span class="en"><strong>VP ≠ VNP over every field</strong>: A claimed proof that VP ≠ VNP over every field — the algebraic cousin of the P versus NP problem. The witness is the state sum on an n×n grid.</span></li>
+<li><span class="ja"><strong>③ ハミルトン閉路とパーマネントの回路下限</strong>： ハミルトン閉路（すべての体）とパーマネント（標数2以外）の回路下限。どちらも計算の難しさを象徴する、定番の難問である。</span><span class="en"><strong>Circuit lower bounds for Hamiltonian cycle and the permanent</strong>: Lower bounds for Hamiltonian cycle (every field) and the permanent (outside characteristic two) — two canonical emblems of computational hardness.</span></li>
+<li><span class="ja"><strong>④ フーリエ変換の対数指数は1/2</strong>： 有限アーベル群のフーリエ変換の対数指数は1/2。</span><span class="en"><strong>Fourier transform log-exponent 1/2</strong>: The logarithmic exponent of finite abelian Fourier transforms is 1/2.</span></li>
+<li><span class="ja"><strong>⑤ 整数の掛け算の対数指数も1/2</strong>： テープ上の整数の掛け算の最適な対数指数も1/2。こちらはWeak ETHという仮定のもとでの下限と一致するという。</span><span class="en"><strong>Integer multiplication log-exponent 1/2</strong>: The optimal logarithmic exponent of integer multiplication on tapes is also 1/2, matching a lower bound under the Weak ETH assumption.</span></li>
+<li><span class="ja"><strong>⑥ ヒマワリ予想を証明したと主張</strong>： エルデシュ–ラドーの「ヒマワリ予想」（花弁の数が固定の場合）を証明したと主張。組合せ論の有名な予想まで、同じ日に片付けたと宣言している。</span><span class="en"><strong>The sunflower conjecture, claimed proven</strong>: A claimed proof of the Erdős–Rado sunflower conjecture for a fixed number of petals — a famous combinatorics conjecture, declared settled the same day.</span></li>
+</ul>
+<p class="ja">正直なところ、リストを読み上げるだけで「ちょっと待って、1日に出しすぎでは？」とツッコミを入れたくなる。計算量の王道から組合せ論の有名予想まで、1つの「価格定理」という物差しでまとめて測れてしまった。それが、今回のOpenAI側のストーリーである。</p>
+<p class="en">Reading the list aloud invites the heckle: “Wait — isn’t that too much for one day?” From complexity’s main road to a famous combinatorics conjecture, one “price theorem” claims to measure them all. That is OpenAI’s story this time.</p>
+<figure>
+<svg viewBox="0 0 760 340" role="img" aria-label="価格定理と6つの応用">
+<rect width="760" height="340" fill="#14112E" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">1つの価格定理 → 6つの主張（すべて査読前・未検証）</text>
+<rect x="230" y="48" width="300" height="46" rx="8" fill="#4338CA"/>
+<text x="380" y="76" fill="#F5F1E3" font-size="14" text-anchor="middle">中核： 距離＝コスト（三角形なら周長の半分）</text>
+<path d="M300 94 V116" stroke="#E8B34B" stroke-width="2"/><path d="M460 94 V116" stroke="#E8B34B" stroke-width="2"/><path d="M380 94 V116" stroke="#E8B34B" stroke-width="2"/>
+<rect x="30" y="120" width="220" height="40" rx="8" fill="#3730A3"/><text x="140" y="145" fill="#F5F1E3" font-size="13" text-anchor="middle">① 行列積 ω = 9/4</text>
+<rect x="270" y="120" width="220" height="40" rx="8" fill="#3730A3"/><text x="380" y="145" fill="#F5F1E3" font-size="13" text-anchor="middle">② VP ≠ VNP</text>
+<rect x="510" y="120" width="220" height="40" rx="8" fill="#3730A3"/><text x="620" y="145" fill="#F5F1E3" font-size="13" text-anchor="middle">③ 回路下限（HC／永久式）</text>
+<rect x="30" y="172" width="220" height="40" rx="8" fill="#3730A3"/><text x="140" y="197" fill="#F5F1E3" font-size="13" text-anchor="middle">④ フーリエ変換 1/2</text>
+<rect x="270" y="172" width="220" height="40" rx="8" fill="#3730A3"/><text x="380" y="197" fill="#F5F1E3" font-size="13" text-anchor="middle">⑤ 整数乗算 1/2</text>
+<rect x="510" y="172" width="220" height="40" rx="8" fill="#3730A3"/><text x="620" y="197" fill="#F5F1E3" font-size="13" text-anchor="middle">⑥ ヒマワリ予想</text>
+<rect x="180" y="240" width="400" height="52" rx="8" fill="#7C2D12"/>
+<text x="380" y="262" fill="#FDE68A" font-size="14" font-weight="bold" text-anchor="middle">※ すべてプレプリント（2026-11-24公開）</text>
+<text x="380" y="282" fill="#FDE68A" font-size="13" text-anchor="middle">証明は独立検証されていない ― 検証はこれから</text>
+</g></svg>
+<figcaption class="ja">図1： 中核の「価格定理」から主張される6つの応用と、その検証ステータス。</figcaption>
+<figcaption class="en">Figure 1: The six claimed applications of the core “price theorem” — and their verification status.</figcaption>
+</figure>
+<h2 class="ja">ただし、まだ「未検品」。研究者たちの反応も冷静かつ高速</h2>
+<h2 class="en">Still “Uninspected,” Though: Researchers React Fast — and Calmly</h2>
+<p class="ja">ここで、最初に踏んだブレーキを改めて確認しておきたい。これら9本の原稿は、すべて査読前のプレプリントであり、証明の正しさはまだ独立に検証されていない。Leanによる形式化が付いているとはいえ、数学界が「はい、これで完全解決です」と拍手喝采しているわけではない。実際、レーニ研究所の解説ノートにも、「証明の主張は独立検証されていない」と明記されている。</p>
+<p class="en">Time to press that first brake again. All nine manuscripts are preprints; the correctness of the proofs has not been independently verified. Lean formalizations exist, but mathematics is not applauding “case closed.” The Rényi Institute’s explanatory note states it plainly: the proof claims have not been independently verified.</p>
+<p class="ja">興味深いのは、数学者たちの反応の速さと冷静さのバランスだ。公開の翌日、2026年11月25日には、TUミュンヘンのSuvrit Sra氏によって、この価格定理を「条件付きで」使う続報論文が早くも登場した。そして、その論文にも、きちんとこう書かれている。「価格定理の証明自体は検証していない」と。「この新パーツ、本物かどうかはまだ検品してないけど、もし本当に動くならこういうことも言えるぞ」そうして24時間以内に次の論文を書き上げてしまうあたり、研究者のフットワークの軽さには驚かされる。一方で、何が検証済みで、何がまだ仮定にすぎないのかという線引きは、実に慎重だ。このスピード感と冷静さの同居が、なんとも味わい深い。</p>
+<p class="en">What fascinates is the balance of speed and calm. One day after release, on November 25, Suvrit Sra (TU Munich) already had a follow-up paper using the price theorem conditionally — and it, too, states properly: “we have not verified the proof of the price theorem.” “This new part is uninspected, but if it works, here is what follows” — written up within 24 hours. The footwork is astonishing; the line between what is verified and what is merely assumed, scrupulously drawn. Speed and sobriety, coexisting deliciously.</p>
+<h2 class="ja">いま楽しむべきは「結論」ではなく「検証のゆくえ」</h2>
+<h2 class="en">What to Enjoy Now Is Not the Conclusion, but the Verification</h2>
+<p class="ja">もし、中核となるユークリッド・テンソル幾何学の価格定理と、そこから導かれる6つの応用が独立検証をくぐり抜ければ、計算複雑性理論や組合せ論の景色は大きく変わるだろう。逆に、どこか1箇所でも致命的な穴が見つかれば、この壮大なドミノ倒しは途中で止まるかもしれない。だからこそ、いま私たちがやるべきことは、「数学の未解決問題が全部解けた！」と早合点することではない。</p>
+<p class="en">If the core price theorem and its six applications survive independent verification, the landscape of complexity theory and combinatorics changes enormously. If one fatal hole appears anywhere, the grand domino run stops midway. So the thing not to do now is jump to “every unsolved problem is solved!”</p>
+<p class="ja">むしろ、注目すべきはここからである。OpenAI名義・公開済みモデル不使用で出てきたこの9本は、独立検証の目にどう耐えるのか。Leanの形式化は、どこまで証明を支えきれているのか。「距離＝コスト」「三角形なら周長の半分」という美しい幾何学的アイデアは、本当にω＝9/4やVP≠VNP、さらにはヒマワリ予想まで運んでくれるのか。査読と検証という本番の試合は、まだ始まったばかりだ。ポップコーンは用意してもいいが、勝利のシャンパンを開けるのはまだ早い。この特大プレプリントのゆくえを、好奇心いっぱいに、しかし冷静な目で見守りたい。</p>
+<p class="en">The real show starts now. How will these nine — under OpenAI’s name, made without a released model — withstand independent scrutiny? How much of the proofs do the Lean formalizations actually carry? Can a beautiful geometric idea — distance equals cost, half a triangle’s perimeter — really deliver ω = 9/4, VP ≠ VNP, and the sunflower conjecture? The main event, review and verification, has only just begun. Popcorn is fine; champagne is premature. Let us watch this oversized preprint with full curiosity and cool eyes.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">距離＝コスト、三角形なら周長の半分。その美しい物差しが本物かどうかは、これからの検証が決める。</p>
+<p class="en">Distance equals cost; for a triangle, half the perimeter. Whether that beautiful ruler is real is now for verification to decide.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>OpenAI「Euclidean geometry in the asymptotic spectrum of tensors」（GitHub openai/math、2026-11-24） <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">github.com/openai/math</a></li>
+<li>原稿群の概要「Euclidean tensor geometry and its applications to complexity and combinatorics」（MathHelm、7原稿の要旨） <a href="https://mathhelm.org/t/400/euclidean-tensor-geometry-and-its-applications-to-complexity-and-combin">mathhelm.org</a></li>
+<li>レーニ研究所の解説ノート「Euclidean geometry in the asymptotic spectrum of tensors: an introduction」（「証明の主張は独立検証されていない」と明記） <a href="https://static.renyi.hu/ai-shared/daniel/tensor_geometry_explained.pdf">static.renyi.hu（PDF）</a></li>
+<li>Ryan Yan氏（@RyanYanBuilds）の共有投稿（X、2026-12-02） <a href="https://x.com/ryanyanbuilds/status/2127775405977510234">x.com/ryanyanbuilds</a></li>
+<li>当ブログ関連記事： <a href="../p-vs-np/">Blog 008「P対NP」</a>／ <a href="../three-worlds-pnp/">Blog 009「P≠NPの三つの世界」</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../ai-security-mame/">Blog 032「AIセキュリティ豆知識」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../ai-security-mame/">Blog 032: AI Security Tips</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+
+</body>
+</html>
