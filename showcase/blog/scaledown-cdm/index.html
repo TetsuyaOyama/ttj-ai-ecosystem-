@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部の仕事に天才は要らない ― ScaleDownの「1タスク専用モデル」と、200倍・467倍という数字の正直な読み方 | TTJ Blog 049</title>
+<meta name="description" content="ScaleDownのConstrained Decoding Modelsは、分類・抽出・要約・圧縮に特化した1タスク専用モデル。入力100万トークン0.05ドルで出力は無料、12月中は全モデル無料開放。ローンチの「200倍高速・467倍低コスト」と、自社ベンチマーク文書の控えめな数字、独立実測（Classify 97.3%、ただし200倍は再現せず）を突き合わせ、正直に読み解く。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1A2E05;--hdr2:#4D7C0F;--hdr3:#F59E0B}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 049 · AI × COST</p>
+<h1 class="ja">全部の仕事に天才は要らない ― ScaleDownの「1タスク専用モデル」と、200倍・467倍という数字の正直な読み方</h1>
+<h1 class="en">Not Every Job Needs a Genius: ScaleDown’s Single-Task Models, and How to Read “200x / 467x” Honestly</h1>
+<p class="sub ja">― 分類・抽出・要約は専門家へ。宣伝値と実測値のあいだを正直に歩く ―</p>
+<p class="sub en">— Sorting, extraction and summaries belong to specialists — and marketing numbers deserve a careful read</p>
+<p class="meta ja">出典： Neal Patel氏のX投稿／ ScaleDownの公表ベンチマーク（Forbes報道）／ Ishank Choudhary氏の独立実測（dev.to）</p>
+<p class="meta en">Sources: Neal Patel on X; ScaleDown’s published benchmarks (via Forbes); Ishank Choudhary’s independent test (dev.to)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">「Not every AI task needs a frontier LLM（すべてのAIタスクにフロンティアLLMが必要なわけではない）」。2026年12月、Xのタイムラインでこんな一文が拡散した。発信源はニューヨークを拠点とする応用AIラボ、ScaleDownだ。2024年設立の同社は、UC Berkeley出身の共同創業者CEOであるNeal Patel氏が率いており、12月にMenlo Ventures主導で500万ドルのプレシード調達を発表した。さらに調達を祝して、12月中は全モデルをクレジットカード不要で無料開放している。AI開発の現場にいると、問い合わせのタグ付けや議事録の要約、文書からの項目抽出といった定型作業にまで、つい最先端のフロンティアLLMを呼び出してしまうことがある。よく考えれば、郵便物の仕分け作業に超一流の小説家を雇っているようなものだ。</p>
+<p class="lead en">“Not every AI task needs a frontier LLM.” The line spread across X in December 2026. Its source: ScaleDown, a New York applied-AI lab founded in 2024 and led by co-founder and CEO Neal Patel, a UC Berkeley alum. In December the company announced a $5M pre-seed led by Menlo Ventures — and, to celebrate, made every model free for the whole month, no credit card required. The pitch lands because it names a real habit: we call the smartest model in the building to tag support tickets, summarize meeting notes and extract fields from documents. That is hiring a great novelist to sort the mail.</p>
+<p class="ja">しかも同社は、ローンチ時に「フロンティアLLMのAPIと比べて200倍高速・467倍低コスト」という強烈な数字を掲げた。果たしてその実力は本物なのか。無料開放で誰でも試せる今だからこそ、技術の仕組みと、景気のいい数字の裏にある「正直な読み方」を整理しておきたい。</p>
+<p class="en">ScaleDown also launched with a thunderclap of a claim: 200x faster and 467x cheaper than frontier LLM APIs. Is it real? Precisely because anyone can try the models free this month, it is worth sorting the mechanism from the marketing — and learning how to read numbers like these honestly.</p>
+<h2 class="ja">CDMとは何か――「おしゃべり」を禁じた4つの専門モデル</h2>
+<h2 class="en">What a CDM Is: Four Specialists Forbidden to Ramble</h2>
+<p class="ja">ScaleDownが2026年10月13日にローンチした製品群は、「Constrained Decoding Models（CDM）」と呼ばれる。最大の特徴は、各モデルが1つのタスク専用に作られている点だ。一般的なLLMは、入力を読んだあと「次の1トークン」を予測しては出力し、それを繰り返す生成ループを回す。一方、CDMは入力を一度だけ読み込み、トークンを1つずつ生成するループをスキップする。出力も自由な文章ではなく、指定したラベルの中から選ぶ、入力の該当箇所を抜き出す、決められたJSONフィールドに収めるといった具合に、そのタスクが許す形に厳格に制約される。小論文試験ではなく、マークシート試験に特化したような設計だ。用意されているモデルは以下の4つである。</p>
+<p class="en">ScaleDown’s product line, launched on October 13, 2026, is called Constrained Decoding Models (CDMs). Each model is built for exactly one task. A normal LLM reads the input, then loops: predict one token, output it, repeat. A CDM reads the input once and skips the generation loop entirely. Its output is strictly constrained to the shape the task allows — pick from your labels, return spans of the input, fill fixed JSON fields. Less essay exam, more mark-sheet. There are four models:</p>
+<ul class="compact">
+<li><span class="ja"><strong>Classify</strong> ― ラベルごとに較正済み確率と理由を返す。振り分け、タグ付け、意図検出向け</span><span class="en"><strong>Classify</strong> — a calibrated probability and a reason for each of your labels; for routing, tagging and intent detection</span></li>
+<li><span class="ja"><strong>Extract</strong> ― 自然言語で欲しい項目を記述すると、信頼度スコアと出典つきのJSONで返す。文書処理や個人情報の除去向け</span><span class="en"><strong>Extract</strong> — describe the fields you want in natural language; get JSON with confidence scores and citations; for document processing and PII redaction</span></li>
+<li><span class="ja"><strong>Summarize</strong> ― 長文や画像、PDFから1,000トークン以下の要約を作る。文脈の圧縮や議事録の要約向け</span><span class="en"><strong>Summarize</strong> — summaries of at most 1,000 tokens from long text, images or PDFs; for context compaction and meeting digests</span></li>
+<li><span class="ja"><strong>Compress</strong> ― LLMを呼び出す前に文脈を間引くモデル</span><span class="en"><strong>Compress</strong> — trims context before you call an LLM</span></li>
+</ul>
+<p class="ja">スペック面で目を引くのは、全モデルが最大100万トークンの入力（テキスト＋画像）に対応していることだ。さらにExtract、Summarize、Classifyの3つは、画像やスキャンPDFもそのまま読み込める。価格設定も攻めている。入力は100万トークンあたり0.05ドル（画像は0.15ドル）で、なんと出力は無料だ。要約を生成するSummarizeであっても出力課金は発生しない。自社APIのほか、OpenRouter（プロモ価格0.04ドル）、Vercel AI Gateway、LiteLLM、LangChainからも利用でき、LangChainの長時間エージェント向けの仕組みにも組み込めるようになっている。</p>
+<p class="en">Every model accepts up to 1 million tokens of input (text plus images), and Extract, Summarize and Classify also read images and scanned PDFs directly. The pricing is aggressive: $0.05 per million input tokens ($0.15 for images), and output is free — even for Summarize, which obviously generates text. Beyond its own API, the models are on OpenRouter (at a $0.04 promo price), Vercel AI Gateway, LiteLLM and LangChain, including LangChain’s machinery for long-running agents.</p>
+<h2 class="ja">なぜ速くて安いのか――「書く」仕事をやめるという発想</h2>
+<h2 class="en">Why It’s Fast and Cheap: Quitting the Writing Business</h2>
+<p class="ja">では、なぜこれほど低コストかつ高速に動かせるのか。Neal Patel氏はポッドキャストの中で、その作り方を明かしている。オープンモデルの入力の表現（エンコーダ側の理解）はそのまま流用し、文章を紡ぎ出すための汎用デコーダ部分を、タスク専用のニューラルヘッドに置き換えているのだ。強力なモーターを持つ電動工具の本体はそのままに、先端のアタッチメントだけを分類用や抽出用に付け替えるようなアプローチと言える。汎用的な文章生成能力を削ぎ落としたことで、計算コストと待ち時間を大幅に圧縮できるわけだ。</p>
+<p class="en">How can it be this cheap and fast? On a podcast, Patel explained the construction: keep an open model’s input representation — the understanding side — and replace the general-purpose decoder, the part that spins out prose, with a task-specific neural head. Same powerful motor, swappable attachments: one head for classifying, another for extracting. By amputating general text generation, you compress both compute cost and latency.</p>
+<p class="ja">この設計の背景には、ScaleDownの明確な主張がある。「本番のAI処理の大半は『文章を書く』仕事ではなく、ラベルや項目、短い要約が欲しいだけだ」という見立てである。だとすれば、賢い汎用LLMはユーザーとの会話や高度な推論といった「メインの会話役」に残し、その周辺に発生する膨大な定型作業は専門モデルに分担させるのが合理的だ。特に近年増えている長時間稼働のAIエージェントでは、膨大な履歴や文書をそのままフロンティアLLMに投げるとコストもレイテンシも跳ね上がる。その手前でCompressが文脈を間引き、Extractが必要な情報だけを抜き出す――そうした「エージェントの周りの文脈整理」こそが、CDMの実際の居場所になる。</p>
+<p class="en">The design rests on a clear claim: most production AI work is not writing. It wants a label, a field, a short summary. So keep the brilliant generalist LLM in the conversational role — talking to users, doing the hard reasoning — and hand the surrounding routine work to specialists. This matters most around long-running agents, where feeding entire histories and documents to a frontier model makes cost and latency explode. Compress thins the context first; Extract pulls out just what is needed. The janitorial work around the agent loop is the CDM’s real habitat.</p>
+<h2 class="ja">「200倍・467倍」を正直に読む――宣伝文句と実測値のギャップ</h2>
+<h2 class="en">Reading “200x / 467x” Honestly</h2>
+<figure>
+<svg viewBox="0 0 640 178" role="img" aria-label="速度の数字の3つの読み方">
+<text x="10" y="30" fill="#33415c" font-size="13">ローンチ時の主張（最大値）</text>
+<rect x="230" y="16" width="330" height="20" rx="5" fill="#F59E0B"/><text x="568" y="31" fill="#92400e" font-size="13.5" font-weight="bold">200倍</text>
+<text x="10" y="72" fill="#33415c" font-size="13">自社ベンチマーク文書（各社平均比）</text>
+<rect x="230" y="58" width="70" height="20" rx="5" fill="#4D7C0F"/><text x="308" y="73" fill="#3F6212" font-size="13.5" font-weight="bold">2.2〜13.9倍</text>
+<text x="10" y="114" fill="#33415c" font-size="13">独立実測（Choudhary氏）</text>
+<rect x="230" y="100" width="46" height="20" rx="5" fill="#0369A1"/><text x="284" y="115" fill="#075985" font-size="13">中央値162ms／200倍は再現せず</text>
+<text x="10" y="150" fill="#5a6a7d" font-size="12.5">精度は実測でも本物： ClassifyはCLINC150で97.3%（Qwen3 1.7Bの90.7%超え）</text>
+<text x="10" y="170" fill="#5a6a7d" font-size="12.5">コストはフラッグシップ比で45〜102倍安い（同テスト）。比較相手で評価が変わる</text>
+</svg>
+<figcaption class="ja">図1： 「200倍」という数字の3つの読み方。棒の長さは概念図。</figcaption>
+<figcaption class="en">Figure 1: Three ways to read the “200x” number. Bar lengths are schematic.</figcaption>
+</figure>
+<p class="ja">ここからが本題だ。ローンチ時に掲げられた「200倍高速・467倍低コスト」という数字は、額面通りに受け取っていいのだろうか。まず、同社自身が公表し、2026年6月にForbesでも報じられた人気LLM 8モデルとの比較ベンチマークを見てみよう。ここでは平均52倍安く、精度は平均9%高いとされている。主要ベンダー別の内訳は以下の通りだ。</p>
+<p class="en">Now the main event: should the launch numbers — 200x faster, 467x cheaper — be taken at face value? Start with the company’s own published benchmark against eight popular LLMs, reported by Forbes in June 2026: on average 52x cheaper and 9% more accurate. By vendor:</p>
+<ul class="compact">
+<li><span class="ja"><strong>対Claude</strong> ― 精度+8%、コスト161分の1、速度3.8倍</span><span class="en"><strong>vs. Claude</strong> — +8% accuracy, 1/161 the cost, 3.8x the speed</span></li>
+<li><span class="ja"><strong>対OpenAI</strong> ― 精度+8.72%、コスト89分の1、速度2.4倍</span><span class="en"><strong>vs. OpenAI</strong> — +8.72% accuracy, 1/89 the cost, 2.4x the speed</span></li>
+<li><span class="ja"><strong>対Gemini</strong> ― 精度+9%、コスト29分の1、速度8.3倍</span><span class="en"><strong>vs. Gemini</strong> — +9% accuracy, 1/29 the cost, 8.3x the speed</span></li>
+</ul>
+<p class="ja">また、要約を1日1万件こなす試算では、GPT-4.1 Miniが1日58ドルかかるのに対し、ScaleDownは1日7.20ドルで済み、人間による評価でも品質の差は有意ではなかったという。さらに同社自身のベンチマーク文書を確認すると、表現はローンチ時よりもずっと控えめだ。速度は各社平均比で2.2〜13.9倍、コストはOpenAI平均の89分の1、Anthropic平均の161分の1という水準に落ち着いている。ローンチ時の「200倍・467倍」は、かなり極端な比較条件での最大値と見るのが妥当だろう。なお、独自ベンチマーク「DecisionBench」で77.2%（競合のJevは72%）を記録したという主張についても、現時点で公開ソースは確認できていない。</p>
+<p class="en">A worked example: 10,000 summaries a day cost $7.20 with ScaleDown versus $58 with GPT-4.1 Mini, with human evaluators finding no significant quality difference. Yet the company’s own benchmark documentation is far more modest than the launch post: speeds of 2.2–13.9x against provider averages, and costs at 1/89 of the OpenAI average and 1/161 of the Anthropic average. The “200x / 467x” is best read as a maximum under extreme comparison conditions. The claim of 77.2% on its own DecisionBench (versus a rival Jev’s 72%) has, so far, no public source.</p>
+<p class="ja">では、第三者の実測はどうか。エンジニアのIshank Choudhary氏が約1,000コール規模で検証し、dev.toに公開したレポートが非常に参考になる。まず精度面では、Classifyの実力は本物だった。意図分類データセット「CLINC150」の300件で97.3%（95%信頼区間94.8〜98.6）を叩き出し、ローカルで動かしたQwen3 1.7Bの90.7%を明確に上回っている。応答の中央値も162ミリ秒と実用的に速い。しかし一方で、Choudhary氏は「200倍高速は、自分の測れた範囲では再現しなかった」と率直に記している。もう一つ、実務で見落としてはいけないのが課金トークンの数え方だ。ScaleDownでは、ラベルの基準やスキーマ、内部プロンプトも入力トークンとしてカウントされる。Choudhary氏の実測では、素のプロンプトなら172トークンの分類1件に対し、実際の請求は481トークンになっていた。居酒屋の「お通し代」のように固定のオーバーヘッドが乗るため、短いテキストの単純な分類では、小型の汎用モデルを使った方がかえって安くつくケースもあり得る。もっとも、大きなコスト削減効果があること自体は否定できない。同テストでも、フラッグシップモデルであるgpt-5.5と比較した場合、ScaleDownは45〜102倍安いという結果が出ている。比較対象が「小型モデル」なのか「フラッグシップモデル」なのかで、コスパの評価は大きく変わるのだ。</p>
+<p class="en">What does an outsider measure? Engineer Ishank Choudhary’s roughly 1,000-call test on dev.to is the reference. On accuracy, Classify is the real thing: 97.3% on 300 CLINC150 intent utterances (95% CI 94.8–98.6), clearly beating a locally run Qwen3 1.7B at 90.7%, with a practical median latency of 162 ms. But he also writes, plainly, that he could not reproduce “200x faster” against anything he could measure. One more practical trap: billing. ScaleDown counts label criteria, schemas and its internal prompts as input tokens — in his test, a classification whose raw prompt was 172 tokens billed at 481. Like a cover charge at a bar, the fixed overhead means short, simple classifications can cost more than using a small general model. Still, the savings against flagships are undeniable: in the same test, ScaleDown ran 45–102x cheaper than gpt-5.5. Whether the comparison flatters or damns depends entirely on what you compare against.</p>
+<h2 class="ja">適材適所の分業へ――無料の12月は試す好機</h2>
+<h2 class="en">Toward a Division of Labor — and a Free December to Test It</h2>
+<p class="ja">派手な「200倍・467倍」という看板をそのまま鵜呑みにするのは危険だが、ScaleDownが提示している方向性自体は極めて真っ当だ。「賢い汎用モデル1人に全部やらせる」という力技の時代から、会話は汎用LLM、分類・抽出・圧縮は専用モデルという「適材適所の分業」へ。AIシステム設計の重心は確実にそちらへ移りつつある。現時点で出回っているベンチマーク数字の大半は自社計測が中心であり、DecisionBenchの出典不明や内部プロンプト課金といった留保事項も正直に残っている。だからこそ、クレジットカード不要で全モデルが無料開放されているこの12月は、自分の手元のワークロードで実測してみる絶好の機会だ。まずは手持ちの分類タスクや長文要約をOpenRouterや自社API経由で流し込み、自社のデータで本当に速く、安く、正確なのかを確かめてみてはどうだろうか。超一流の小説家には、小説を書いてもらえばいい。郵便物の仕分けまで頼む必要はないのである。天才に任せきりにしていた雑務を、そろそろ専門家に引き継ぐタイミングかもしれない。</p>
+<p class="en">Swallowing the “200x / 467x” billboard whole would be careless — but the direction ScaleDown points to is sound. The era of making one brilliant generalist do everything is giving way to a division of labor: conversation to the general LLM, classifying, extracting and compressing to specialists. Most of the benchmark numbers in circulation are still the company’s own measurements, and the caveats — the unsourced DecisionBench, the internal-prompt billing — remain honestly on the table. Which is exactly why this December, with every model free and no card required, is the moment to measure on your own workload. Run your classification tasks and long-document summaries through OpenRouter or the API and see whether it is fast, cheap and accurate on your data. Let the great novelist write novels. The mail can be sorted by someone else.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">天才に仕分けをさせるな。数字は盛られていても、分業の方向は本物だ。</p>
+<p class="en">Don’t make the genius sort the mail. The numbers are inflated; the division of labor is real.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Out of Context Human Race（@NoContextHumans）の投稿とNeal Patel氏の引用投稿（X、2026-12-01〜02） <a href="https://x.com/NoContextHumans/status/2127780377150226760">x.com/NoContextHumans</a></li>
+<li>Ishank Choudhary「ScaleDown CDMs: Fast, Cheap Classify, Extract and Summarize Models Tested」（dev.to、独立実測） <a href="https://dev.to/ishank-dev/scaledown-cdms-fast-cheap-classify-extract-and-summarize-models-tested-1adp">dev.to</a></li>
+<li>ScaleDownのCDMローンチまとめ（Advance Intelligence、2026-10-13） <a href="https://www.advanceintelligence.ai/story/2026-10-13-02">advanceintelligence.ai</a></li>
+<li>ScaleDownの公表ベンチマーク集計（Forbes報道に基づく整理） <a href="https://www.refontelearning.com/blog/small-language-models-vs-frontier-models-cost-speed">refontelearning.com</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../grok-build-cursor/">Blog 048「Grok Build」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../grok-build-cursor/">Blog 048: Grok Build</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
