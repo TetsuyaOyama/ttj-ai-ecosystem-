@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeの残り90%を解放する18ステップ | TTJ Blog</title>
+<meta name="description" content="Anatoli Kopadze氏の2,120万回表示のガイド「Claudeの本当の使い方：潜在能力を100%解放する18ステップ」を解説。Projectとカスタム指示、まず質問させる、スパーリング、スタイル・クローニング、前置きの封印、ファインマン法まで。自動販売機ではなくパートナーとして使うための処方箋。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#4A2E6B;--hdr2:#7A4BA8;--hdr3:#E8A13A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 025 · AI HOW-TO</p>
+<h1 class="ja">「いい質問ですね！」を封印せよ。Claudeの残り90%を解放する、2,120万回読まれた18の処方箋</h1>
+<h1 class="en">Seal Away “Great Question!” — 18 Steps to Unlock Claude’s Other 90%, Read 21.2 Million Times</h1>
+<p class="sub ja">― 毎日使っているのに、能力の10%しか使っていないとしたら ―</p>
+<p class="sub en">— What if daily users are only using 10% of what Claude can do?</p>
+<p class="meta ja">出典： Anatoli Kopadze氏のX記事「How to Actually Use Claude. 18 steps that unlock 100% of its potential」</p>
+<p class="meta en">Source: Anatoli Kopadze’s X article “How to Actually Use Claude. 18 steps that unlock 100% of its potential”</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="職人の作業台の写真"></figure>
+
+<p class="lead ja">「いい質問ですね！」Claudeに何かを尋ねるたび、この元気な相槌と、頼んでもいない丁寧な前置き、そして最後の「まとめると……」という振り返りまで、律儀に読んでいないだろうか。もしそうなら、少し耳の痛い話をしなければならない。</p>
+<p class="lead en">“Great question!” Every time you ask Claude something, do you dutifully read through this cheerful nod, the unrequested polite preamble, and the closing “in summary…” recap? If so, here is a slightly uncomfortable truth.</p>
+<p class="ja">Xで圧倒的な注目を集めたAnatoli Kopadze氏の記事「How to Actually Use Claude. 18 steps that unlock 100% of its potential（Claudeの本当の使い方：潜在能力を100%解放する18ステップ）」は、約2,120万回表示、8,300いいね、そして実に30,000ブックマークという反響を呼んだ。いいねの3倍以上ものブックマークを集めた背景には、冒頭の強烈な一撃がある。「Claudeが出て2年になるのに、毎日使っている人でも能力の10%しか使っていない」。しかも、私たちが10%しか使えていないのは、Claudeが難しすぎるからではない。「残りの90%がどんな姿をしているのか、誰も見せてくれなかったから」だという。</p>
+<p class="en">Anatoli Kopadze’s X article “How to Actually Use Claude. 18 steps that unlock 100% of its potential” drew some 21.2 million views, 8,300 likes, and a remarkable 30,000 bookmarks — more than three times the likes. Behind those bookmarks is a stinging opener: two years after Claude’s release, even daily users are using only 10% of its ability. And not because Claude is too hard — but because nobody ever showed us what the other 90% looks like.</p>
+<p class="ja">では、その封印された90%をどうやって解放するのか。Kopadze氏が提示した18のステップを、「セットアップ」「思考法」「書き方」「実践」の4つのステージに分けて見ていこう。</p>
+<p class="en">So how do we unseal the 90%? Let us walk through Kopadze’s 18 steps in four stages: setup, thinking, writing, and practice.</p>
+<figure>
+<svg viewBox="0 0 760 190" role="img" aria-label="18ステップの4フェーズマップ">
+<rect width="760" height="190" fill="#2A1B3D" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">18ステップ攻略マップ ― 4つのステージ</text>
+<rect x="26" y="56" width="168" height="86" rx="8" fill="#4A2E6B"/>
+<text x="42" y="84" fill="#F5F1E3" font-size="14" font-weight="bold">① セットアップ</text>
+<text x="42" y="106" fill="#D9C8EE" font-size="12">Project／カスタム指示</text>
+<text x="42" y="124" fill="#D9C8EE" font-size="12">ステップ 1・2・3・12・13</text>
+<rect x="206" y="56" width="168" height="86" rx="8" fill="#5E3A82"/>
+<text x="222" y="84" fill="#F5F1E3" font-size="14" font-weight="bold">② 思考法</text>
+<text x="222" y="106" fill="#E2D4F2" font-size="12">質問させる／攻撃させる</text>
+<text x="222" y="124" fill="#E2D4F2" font-size="12">ステップ 4・5・7・8</text>
+<rect x="386" y="56" width="168" height="86" rx="8" fill="#7A4BA8"/>
+<text x="402" y="84" fill="#F5F1E3" font-size="14" font-weight="bold">③ 書き方</text>
+<text x="402" y="106" fill="#EADCF7" font-size="12">文体複製／長さ指定</text>
+<text x="402" y="124" fill="#EADCF7" font-size="12">ステップ 6・9・10・11</text>
+<rect x="566" y="56" width="168" height="86" rx="8" fill="#9A6224"/>
+<text x="582" y="84" fill="#F5F1E3" font-size="14" font-weight="bold">④ 実践</text>
+<text x="582" y="106" fill="#F7E3C2" font-size="12">旅行／支出／事業テスト</text>
+<text x="582" y="124" fill="#F7E3C2" font-size="12">ステップ 14〜18</text>
+<text x="26" y="170" fill="#9DB2CC" font-size="12">番号は原記事のステップ番号。並びは「土台→使い方」の順に再構成されている</text>
+</g></svg>
+<figcaption class="ja">図1：18ステップの全体地図。まず「覚えてもらう土台」を作り、次に付き合い方、出力の整え方、最後に日常への応用へ。</figcaption>
+<figcaption class="en">Figure 1: The map of all 18 steps — first build the foundation of being remembered, then how you work together, then output craft, then everyday applications.</figcaption>
+</figure>
+
+<h2 class="ja">【セットアップ編】「毎朝、はじめまして」を卒業する</h2>
+<h2 class="en">[Setup] Graduating from “Nice to Meet You, Every Morning”</h2>
+<p class="ja">まず取り組みたいのが、通常チャットからの卒業である。</p>
+<p class="en">The first move is graduating from the ordinary chat.</p>
+<p class="ja"><strong>(1) チャットではなく「Project」を作る</strong> ― 通常のチャットは、毎回ゼロから始まる。いわば、毎朝記憶がリセットされる相手と仕事をするようなものだ。対して「Project」は、文脈を会話間で持続させる永続ワークスペースである。まずは、ここを仕事の拠点にしよう。</p>
+<p class="en"><strong>(1) Create a “Project,” not a chat</strong> — An ordinary chat starts from zero every time, like working with a colleague whose memory resets each morning. A Project is a persistent workspace that carries context across conversations. Make it your base of operations.</p>
+<p class="ja"><strong>(2) 自分が何者かをClaudeに教える</strong> ― テンプレートを埋め、自分の情報をProjectの知識ベースに保存する。Claudeは、Project内のすべての会話の冒頭で、それを読んでくれる。</p>
+<p class="en"><strong>(2) Teach Claude who you are</strong> — Fill in a template and save your information into the Project’s knowledge base. Claude reads it at the start of every conversation in that Project.</p>
+<p class="ja"><strong>(3) それを「カスタム指示」に変換する</strong> ― さらに賢いのが、ここからだ。自分の背景を保存したら、Claude自身に「私の背景をもとに、このProject用のカスタム指示を400語以内・二人称で書いて」と頼む。指示には、自分の素性、既定の文体、やってはいけないこと、望むトーン、既定の振る舞いを含めてもらう。</p>
+<p class="en"><strong>(3) Convert it into custom instructions</strong> — Here is the clever part. Once your background is saved, ask Claude itself: “Based on my background, write custom instructions for this Project, within 400 words, in the second person.” Have it include who you are, your default style, what it must never do, your preferred tone, and its default behavior.</p>
+<p class="ja"><strong>(12) 毎回自己紹介を貼らない</strong> ― Projectとカスタム指示があるのに、毎回プロンプトに自己紹介を貼り付けるのは、トークンの無駄遣いである。せっかく用意した仕組みに任せてしまおう。</p>
+<p class="en"><strong>(12) Stop pasting your self-introduction every time</strong> — With a Project and custom instructions in place, pasting your bio into every prompt is a waste of tokens. Let the setup do its job.</p>
+<p class="ja"><strong>(13) 話題が変わったら新しいチャットを立てる</strong> ― Projectの記憶は保ったまま、話題が変わるたびに新しいチャットへ移る。これで、無関係な文脈という余計な荷物を持ち運ばずに済み、文脈の混入も防げる。</p>
+<p class="en"><strong>(13) Start a new chat when the topic changes</strong> — The Project memory stays, but each new topic gets a fresh chat. No dragging unrelated context around, no cross-contamination.</p>
+
+<h2 class="ja">【思考法編】検索窓ではなく、リングの上の相棒にする</h2>
+<h2 class="en">[Thinking] Not a Search Box — a Partner in the Ring</h2>
+<p class="ja">セットアップが済んだら、次はClaudeとの向き合い方を変える番だ。</p>
+<p class="en">Setup done, it is time to change how you face Claude.</p>
+<p class="ja"><strong>(4) Claudeは検索エンジンではない</strong> ― 「プロンプトキャッシュとは？」と聞いて、辞書の暗唱をさせるだけではもったいない。Claudeは検索エンジンではなく、思考のパートナーである。「セッションで20回呼ぶワークフローで、キャッシュは私の場合にコストを下げるか一緒に考えて」。このように、自分の具体的な状況を持ち込み、一緒に問題を解いてもらうのだ。</p>
+<p class="en"><strong>(4) Claude is not a search engine</strong> — Asking “what is prompt caching?” and getting a dictionary recital is a waste. Claude is a thinking partner: “In my workflow, where a session calls this 20 times, would caching lower my costs? Think it through with me.” Bring your concrete situation and solve the problem together.</p>
+<p class="ja"><strong>(5) まずClaudeに質問させる</strong> ― 複雑な作業を、いきなり丸投げしてはいけない。先に「良いものを作るために必要なことを聞いて」と頼み、Claudeから質問させる。必要な前提が揃うことで、その後の出力の質が大きく変わる。</p>
+<p class="en"><strong>(5) Let Claude ask the questions first</strong> — Do not throw a complex task over the fence. First say “ask me what you need to do this well,” and let Claude question you. With the prerequisites in place, the output quality changes dramatically.</p>
+<p class="ja"><strong>(7) スパーリングパートナーにする</strong> ― 自分のアイデアに「素晴らしいですね！」と同意させ、話を膨らませるだけでは危うい。計画や決断、文章を固める前に、あえて「攻撃して（attack）」と頼もう。Kopadze氏は、単なる「批判（critique）」と「攻撃（attack）」は別物だと強調する。優しく添削してもらうのではなく、弱点を容赦なく突いてもらう。欲しいのは拍手ではなく、手強い練習相手なのである。</p>
+<p class="en"><strong>(7) Make it a sparring partner</strong> — Having it agree “wonderful idea!” and inflate your plan is dangerous. Before you finalize a plan, a decision, or a text, deliberately say “attack this.” Kopadze stresses that a mere critique and an attack are different things: not a gentle edit, but a merciless probe of weak points. What you want is not applause but a tough training partner.</p>
+<p class="ja"><strong>(8) Extended Thinkingを使う</strong> ― 難しい判断や深い分析が必要なときは、答えを急がせず、段階的に推論させる「Extended Thinking」モードをオンにする。</p>
+<p class="en"><strong>(8) Use Extended Thinking</strong> — For hard judgments and deep analysis, switch on Extended Thinking mode and let it reason step by step instead of rushing to an answer.</p>
+
+<h2 class="ja">【書き方編】「AIっぽさ」と無駄なトークンを削ぎ落とす</h2>
+<h2 class="en">[Writing] Shaving Off the “AI Smell” and Wasted Tokens</h2>
+<p class="ja">出力の質とコストパフォーマンスを高めるのが、次の4つのテクニックだ。</p>
+<p class="en">The next four techniques raise output quality and cost performance.</p>
+<p class="ja"><strong>(6) スタイル・クローニング</strong> ― 自分の文章サンプルを3〜5本渡し、単なる文体ではなく、文章の「パターン」を分析させる。これによって、いかにも「AIっぽい」文章ではなく、自分らしい言葉で書かせることができる。</p>
+<p class="en"><strong>(6) Style cloning</strong> — Hand over three to five samples of your writing and have it analyze not just the surface style but the patterns of your prose. The result reads like you, not like generic AI.</p>
+<p class="ja"><strong>(9) ClaudeにClaudeへのプロンプトを書かせる</strong> ― あまり活用されていない、強力な手法のひとつである。どんな指示を出せば良い結果が得られるのか。著者によれば、それを最もよく知っているのは、ほかならぬClaude自身なのだ。</p>
+<p class="en"><strong>(9) Let Claude write the prompts for Claude</strong> — One of the most underused, powerful techniques. Who knows best what instructions produce good results? According to the author, Claude itself.</p>
+<p class="ja"><strong>(10) 出力の長さを指定する</strong> ― デフォルトのClaudeは、放っておくと必要以上に長く語りがちだ。あらかじめ出力の長さを指定しておけば、大半のタスクでトークンを40〜60%削減できると著者は述べている。</p>
+<p class="en"><strong>(10) Specify the output length</strong> — Left alone, Claude talks longer than needed. Specifying length up front can cut tokens by 40–60% on most tasks, the author says.</p>
+<p class="ja"><strong>(11) 前置きを消す</strong> ― 「いい質問ですね」という相槌、頼んでもいない前置き、内容の繰り返し、そして「まとめると」という締めの要約。これらは、カスタム指示であらかじめ止めてしまおう。丁寧な挨拶を交わすために、トークンを消費する必要はないのだ。</p>
+<p class="en"><strong>(11) Delete the preamble</strong> — The “great question!” nod, the unrequested preamble, the repetition, the closing summary — stop them all in advance via custom instructions. There is no need to spend tokens on polite greetings.</p>
+
+<h2 class="ja">【実践プロンプト編】日常と仕事を丸ごとアップデートする</h2>
+<h2 class="en">[Practice] Upgrading Everyday Life and Work Wholesale</h2>
+<p class="ja">残りの5ステップは、日常や仕事ですぐに使える具体的な実践例である。</p>
+<p class="en">The remaining five steps are concrete practices you can use in daily life and work right away.</p>
+<p class="ja"><strong>(14) アナロジーで理解する</strong> ― 平易な比喩で説明できなければ理解が浅い、という「ファインマン法」を活用する。投資から量子物理、APIの仕組みまで、幅広いテーマに応用できる。</p>
+<p class="en"><strong>(14) Understand through analogy</strong> — Use the Feynman technique: if you cannot explain it with a plain analogy, your understanding is shallow. It applies from investing to quantum physics to how APIs work.</p>
+<p class="ja"><strong>(15) 自分の旅行スタイルに合わせた旅行計画</strong> ― 日付と場所だけを投げるのではなく、旅のペース、予算、何を大切にするかといった具体的な情報を渡す。そうすることで、本当に自分の旅行スタイルに合った計画になる。</p>
+<p class="en"><strong>(15) Travel plans fitted to your travel style</strong> — Do not just throw dates and a place. Give your pace, budget, and what you value, and the plan becomes one that actually fits how you travel.</p>
+<p class="ja"><strong>(16) 月次支出分析</strong> ― ざっくりした推定ではなく、実際のデータを渡す。生の数字をもとに分析させれば、「お金がどこへ行き、何をすべきか」が明確に浮かび上がる。</p>
+<p class="en"><strong>(16) Monthly spending analysis</strong> — Hand over real data, not rough estimates. Analyzed from raw numbers, “where the money goes and what to do about it” comes into sharp focus.</p>
+<p class="ja"><strong>(17) 個人的な思考パートナー</strong> ― こちらを評価せず、適切な問いを投げかけ、自分のagenda（思惑）を押し付けてこない相手として活用する。これはセラピーではなく、外部の視点を借りた「構造化された自己省察」である。</p>
+<p class="en"><strong>(17) A personal thinking partner</strong> — Use it as someone who does not judge you, asks the right questions, and never pushes its own agenda. Not therapy — structured self-reflection with a borrowed outside perspective.</p>
+<p class="ja"><strong>(18) ビジネスアイデアのストレステスト</strong> ― 自分のアイデアに惚れ込む前に、無慈悲な第一フィルターにかける。目的は、アイデアを殺すことではない。時間とお金をつぎ込んでから後悔する前に、本当の問題点を見つけることだ。</p>
+<p class="en"><strong>(18) Stress-test your business ideas</strong> — Before falling in love with your idea, run it through a merciless first filter. The goal is not to kill the idea, but to find the real problems before you pour time and money in and regret it.</p>
+
+<h2 class="ja">自動販売機ではなく、パートナーとして</h2>
+<h2 class="en">Not a Vending Machine — a Partner</h2>
+<p class="ja">最後に、Kopadze氏はこう締めくくっている。Claudeはあなたより賢いわけではない。ただ、無限の忍耐と、広い知識と、別の角度から考える能力を持っているだけだ。だからこそ、最も大きな成果を出すのは、「一番良い質問を思いつく人」ではない。「自分を理解するようセットアップし、本物の文脈を与え、自動販売機ではなくパートナーとして使う人」なのだ。</p>
+<p class="en">Kopadze closes like this. Claude is not smarter than you. It simply has infinite patience, broad knowledge, and the ability to think from another angle. That is why the biggest results do not go to “the person who thinks of the best question,” but to the person who sets it up to understand them, gives it real context, and uses it as a partner rather than a vending machine.</p>
+<p class="ja">質問を入れて、答えを取り出す。それだけでは、せっかくの思考パートナーを自動販売機として使っているようなものである。一度しっかりセットアップすれば、その後の働き方は大きく変わるだろう。まずは今日、いつもの通常チャットを閉じ、新しいProjectを一つ作るところから始めてみてはどうだろうか。「いい質問ですね！」の向こう側にある、残り90%の世界をのぞくために。</p>
+<p class="en">Insert a question, extract an answer — that is using a thinking partner as a vending machine. Set it up properly once, and everything after changes. Start today: close the usual chat and create one new Project. It is time to peek at the other 90% that lies beyond “Great question!”</p>
+<div class="callout">
+<p class="ttl ja">✒️ 編集部の一行まとめ</p>
+<p class="ttl en">✒️ The Editors’ One-Liner</p>
+<p class="ja">90%は奥にあるのではなく、「毎朝はじめまして」の手前に埋もれていただけでした。</p>
+<p class="en">The 90% was never hidden deep inside — it was buried under “nice to meet you, every morning.”</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Anatoli Kopadze氏のX記事「How to Actually Use Claude. 18 steps that unlock 100% of its potential」（status/2054568935274549597、約2,120万回表示・8,300いいね・30,000ブックマーク）</li>
+<li>当ブログ関連記事： <a href="../critical-thinking-agents/">Blog 024「レビューを『希望』にしない技術」</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../critical-thinking-agents/">レビューを「希望」にしない技術</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../critical-thinking-agents/">Not Turning Review into Hope</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
