@@ -5,59 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SaaSは「王様の食器」から「アルミホイル」へ ― ソフトウェアは終わるのか | TTJ Blog</title>
 <meta name="description" content="「ソフトウェアというカテゴリはほぼ終わりだ」Andrew Wilkinsonの挑発的な論考を、Stack OverflowやCheggの実データで検証しながらユーモアたっぷりに解説します。">
-<style>
-:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F}
-*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
-header{background:var(--navy);color:#F5F1E3;padding:56px 20px 44px}
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
 header .wrap,main .wrap{max-width:820px;margin:0 auto}
-.eyebrow{color:var(--gold);font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px}
-h1{font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.35;margin:0 0 14px}
-.sub{color:#C7D2E2;font-size:.98rem;margin:0}
-.meta{margin-top:18px;font-size:.82rem;color:#8CA3C4;font-family:monospace}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
 main{padding:36px 20px 60px}
 h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
-h3{font-size:1.08rem;margin:26px 0 8px;color:var(--navy)}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
 p{margin:10px 0}
 .lead{font-size:1.06rem}
 .callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
 .callout.red{border-left-color:var(--red)}
 .callout.green{border-left-color:var(--green)}
-.callout .ttl{font-weight:700;color:var(--navy);margin:0 0 6px}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
 figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
 figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#D81B8C;--hdr2:#FF7A18;--hdr3:#0E9594}
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
 .stat{background:var(--navy);color:#F5F1E3;border-radius:12px;padding:16px;text-align:center}
 .stat .n{font-size:1.6rem;font-weight:800;color:var(--gold-l)}
 .stat .l{font-size:.8rem;color:#C7D2E2}
-table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
-th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}
-th{background:var(--navy);color:#F5F1E3}
-.src{font-size:.85rem;color:var(--mut)}
-a{color:#7a5d00}
-footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
-footer .wrap{max-width:820px;margin:0 auto}
-footer a{color:var(--gold-l)}
 .pill{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:1px 12px;font-size:.78rem;font-weight:700;margin-right:6px}
 </style>
 </head>
-<body>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
 <header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 002 · SOFTWARE &amp; BUSINESS</p>
-<h1>SaaSは「王様の食器」から<br>「アルミホイル」へ</h1>
-<p class="sub">― AIラボがあなたのミルクシェイクを飲み干す日 ―</p>
-<p class="meta">元ネタ: Andrew Wilkinson の論考（ソフトウェアビジネスの終焉）／ 膨らまし: Gemini 4 Neon ／ 事実検証: 編集部（2026-12-01）</p>
+<h1 class="ja">SaaSは「王様の食器」から<br>「アルミホイル」へ</h1>
+<h1 class="en">SaaS: From the King’s Tableware to Aluminum Foil</h1>
+<p class="sub ja">― AIラボがあなたのミルクシェイクを飲み干す日 ―</p>
+<p class="sub en">— The Day the AI Labs Drink Your Milkshake</p>
+<p class="meta ja">元ネタ: Andrew Wilkinson の論考（ソフトウェアビジネスの終焉）／ ／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Source: Andrew Wilkinson’s essay on the end of the software business / Fact-check: the editors (2026-12-01). Figures contain Japanese labels; captions are translated.</p>
 </div></header>
 <main><div class="wrap">
+<figure class="hero"><img src="img/hero.webp" alt="金の王様の食器がアルミホイルの皿へ変身していくカラフルなイラスト"></figure>
 
-<p class="lead">19世紀、アルミニウムは金より高かった。伝えられるところでは、フランス皇帝ナポレオン3世は最上級の客にだけアルミ製のカトラリーを出させ、それ以外の客は「仕方なく」金の食器で食べたという。この金属の運命を変えたのは1886年、安く精錬する方法（Hall–Héroult法）の発明で、価格は約200分の1に落ちた。そしていま私たちは、その金属をちぎってサンドイッチを包み、ゴミ箱に捨てている。</p>
-<p>20年間ソフトウェア会社を買い続けてきた投資家 Andrew Wilkinson は言った。「ソフトウェアに、まったく同じことが起きている」。これはその大胆な論考を、実データで検証しながら読む記事である。結論を先に言うと――<strong>彼の数字は、だいたい本当だった。むしろ控えめなくらいだ。</strong></p>
+<p class="lead ja">19世紀、アルミニウムは金より高かった。伝えられるところでは、フランス皇帝ナポレオン3世は最上級の客にだけアルミ製のカトラリーを出させ、それ以外の客は「仕方なく」金の食器で食べたという。この金属の運命を変えたのは1886年、安く精錬する方法（Hall–Héroult法）の発明で、価格は約200分の1に落ちた。そしていま私たちは、その金属をちぎってサンドイッチを包み、ゴミ箱に捨てている。</p>
+<p class="lead en">In the 19th century, aluminum was worth more than gold. As the story goes, Napoleon III served his most honored guests with aluminum cutlery, while everyone else had to make do with gold. What changed the metal’s fate was an 1886 invention — the Hall–Héroult process — which cut its price to roughly 1/200th. Today we tear that same metal off a roll, wrap a sandwich in it, and throw it away.</p>
+<p class="ja">20年間ソフトウェア会社を買い続けてきた投資家 Andrew Wilkinson は言った。「ソフトウェアに、まったく同じことが起きている」。これはその大胆な論考を、実データで検証しながら読む記事である。結論を先に言うと――<strong>彼の数字は、だいたい本当だった。むしろ控えめなくらいだ。</strong></p>
+<p class="en">Andrew Wilkinson, an investor who has spent twenty years buying software companies, says the exact same thing is now happening to software. This article reads his bold argument against the actual data. Spoiler: <strong>his numbers were mostly true — if anything, understated.</strong></p>
 
-<h2>「ソフトウェアが世界を食う」→「AIがソフトウェアを食う」</h2>
-<p>2011年、Marc Andreessen は「ソフトウェアが世界を食う」と書いた。その通りになった。SaaS（月額課金ソフト）は高い利益率、解約されにくさ、予測可能なキャッシュフローを兼ね備え、「地球上で最高のビジネスモデル」と呼ばれた。ところが今度は OpenAI、Anthropic、Google というAIラボが、そのソフトウェア自体を食べ始めた。投資家 Brad Gerstner の物差しはシンプルだ。<strong>「モデルが賢くなるほど良くなるビジネスを所有したい」</strong>。ソフトウェア業界の95%を見回して、それに当てはまる会社がどれだけあるか――という問いである。</p>
-<p>Wilkinson の比喩は辛辣だ。「私たちは肖像画家の群れで、カメラが登場したところだ」。肖像画は消えなかった。ただ、王侯貴族の注文で富を築く仕事ではなくなった。</p>
+<h2 class="ja">「ソフトウェアが世界を食う」→「AIがソフトウェアを食う」</h2>
+<h2 class="en">“Software Eats the World” → “AI Eats Software”</h2>
+<p class="ja">2011年、Marc Andreessen は「ソフトウェアが世界を食う」と書いた。その通りになった。SaaS（月額課金ソフト）は高い利益率、解約されにくさ、予測可能なキャッシュフローを兼ね備え、「地球上で最高のビジネスモデル」と呼ばれた。ところが今度は OpenAI、Anthropic、Google というAIラボが、そのソフトウェア自体を食べ始めた。投資家 Brad Gerstner の物差しはシンプルだ。<strong>「モデルが賢くなるほど良くなるビジネスを所有したい」</strong>。ソフトウェア業界の95%を見回して、それに当てはまる会社がどれだけあるか――という問いである。</p>
+<p class="en">In 2011, Marc Andreessen wrote that software is eating the world. He was right. SaaS — subscription software — combined fat margins, low churn, and predictable cash flow, and was crowned “the best business model on Earth.” Now the AI labs — OpenAI, Anthropic, Google — have started eating the software itself. Investor Brad Gerstner’s yardstick is simple: <strong>“I want to own businesses that get better as the models get smarter.”</strong> Look across 95% of the software industry and ask how many qualify.</p>
+<p class="ja">Wilkinson の比喩は辛辣だ。「私たちは肖像画家の群れで、カメラが登場したところだ」。肖像画は消えなかった。ただ、王侯貴族の注文で富を築く仕事ではなくなった。</p>
+<p class="en">Wilkinson’s metaphor is cutting: “We are a guild of portrait painters, and the camera just showed up.” Portrait painting didn’t disappear. It just stopped being a way to get rich on commissions from royalty.</p>
 
-<h2>検証①：Stack Overflow の質問は、本当に99%減ったのか</h2>
+<h2 class="ja">検証①：Stack Overflow の質問は、本当に99%減ったのか</h2>
+<h2 class="en">Check #1: Did Stack Overflow Questions Really Fall 99%?</h2>
 <figure>
 <svg viewBox="0 0 760 250" role="img" aria-label="Stack Overflow月間質問数の推移棒グラフ。2014年ピーク20万件超から2026年969件へ">
 <rect width="760" height="250" fill="#0B1F3A" rx="8"/>
@@ -68,31 +105,44 @@ footer a{color:var(--gold-l)}
 <rect x="30" y="172" width="47" height="30" fill="#C9A227" opacity=".55"/><text x="87" y="193" fill="#F5F1E3" font-size="13">5,072</text><text x="150" y="193" fill="#C7D2E2" font-size="12">2025年9月</text>
 <rect x="30" y="202" width="22" height="22" fill="#B3402A"/><text x="62" y="219" fill="#F2C4B8" font-size="13">969（2026年9月）</text>
 </g></svg>
-<figcaption>図1：月間質問数の崩壊。棒の長さは平方根スケール（実数比では最後の棒はほぼ見えない）。</figcaption>
+<figcaption class="ja">図1：月間質問数の崩壊。棒の長さは平方根スケール（実数比では最後の棒はほぼ見えない）。</figcaption>
+<figcaption class="en">Figure 1: The collapse of monthly questions. Bars use a square-root scale — at true scale, the last bar would be nearly invisible.</figcaption>
 </figure>
-<p>本当だった。ピークの月20万件超から、2026年9月には<strong>月969件</strong>。開発者はターミナルを離れず、AIに聞くようになった。ただし編集部の留保が1つある。減少は ChatGPT 以前、2014年頃から始まっていた。AIは犯人というより、坂道に置かれた車を思い切り押した存在だ。それでも「99%減」という見出しは、盛ってはいなかった。</p>
+<p class="ja">本当だった。ピークの月20万件超から、2026年9月には<strong>月969件</strong>。開発者はターミナルを離れず、AIに聞くようになった。ただし編集部の留保が1つある。減少は ChatGPT 以前、2014年頃から始まっていた。AIは犯人というより、坂道に置かれた車を思い切り押した存在だ。それでも「99%減」という見出しは、盛ってはいなかった。</p>
+<p class="en">It was true. From a peak of over 200,000 questions a month down to <strong>969 in September 2026</strong>. Developers stopped leaving the terminal and started asking AI. One editorial caveat: the decline began around 2014, before ChatGPT. AI is less the culprit than the one who gave the car on the hill a mighty push. Still, the “down 99%” headline was not exaggerated.</p>
 
-<h2>検証②：Chegg と「2,850億ドル消失事件」</h2>
+<h2 class="ja">検証②：Chegg と「2,850億ドル消失事件」</h2>
+<h2 class="en">Check #2: Chegg and the “$285 Billion Vanishing”</h2>
 <div class="stat-grid">
-<div class="stat"><div class="n">約140億$</div><div class="l">Chegg ピーク時価総額（2021年）</div></div>
-<div class="stat"><div class="n">約0.58億$</div><div class="l">Chegg 時価総額（2026-11-30）= −99.6%</div></div>
-<div class="stat"><div class="n">−48%</div><div class="l">2023年5月、ChatGPTの影響を認めた日の株価下落（1日）</div></div>
-<div class="stat"><div class="n">2,850億$</div><div class="l">2026年2月、Claude Cowork 発表後に消えた時価総額（Bloomberg）</div></div>
+<div class="stat"><div class="n">≈$14B</div><div class="l"><span class="ja">Chegg ピーク時価総額（2021年）</span><span class="en">Chegg peak market cap (2021)</span></div></div>
+<div class="stat"><div class="n">≈$58M</div><div class="l"><span class="ja">Chegg 時価総額（2026-11-30）= −99.6%</span><span class="en">Chegg market cap (Nov 30, 2026) = −99.6%</span></div></div>
+<div class="stat"><div class="n">−48%</div><div class="l"><span class="ja">2023年5月、ChatGPTの影響を認めた日の株価下落（1日）</span><span class="en">One-day stock drop, May 2023, the day it admitted ChatGPT’s impact</span></div></div>
+<div class="stat"><div class="n">$285B</div><div class="l"><span class="ja">2026年2月、Claude Cowork 発表後に消えた時価総額（Bloomberg）</span><span class="en">Market value erased after the Claude Cowork launch, Feb 2026 (Bloomberg)</span></div></div>
 </div>
-<p>宿題支援の Chegg は「ChatGPTが存在理由を丸ごと吸収した」教科書的な事例だ。2025年10月には残った従業員の約45%の削減まで発表している。そして2026年1月30日、Anthropic が業務用プラグイン11本を公開すると、数日でソフトウェア等の時価総額 約2,850億ドルが蒸発し、市場はこれを「SaaSpocalypse（SaaSの黙示録）」と呼び始めた。プラグインごときで、である。いや、だからこそ怖いのだ。</p>
+<p class="ja">宿題支援の Chegg は「ChatGPTが存在理由を丸ごと吸収した」教科書的な事例だ。2025年10月には残った従業員の約45%の削減まで発表している。そして2026年1月30日、Anthropic が業務用プラグイン11本を公開すると、数日でソフトウェア等の時価総額 約2,850億ドルが蒸発し、市場はこれを「SaaSpocalypse（SaaSの黙示録）」と呼び始めた。プラグインごときで、である。いや、だからこそ怖いのだ。</p>
+<p class="en">Homework-helper Chegg is the textbook case of “ChatGPT absorbed its entire reason to exist.” In October 2025 it announced cutting about 45% of its remaining workforce. Then, on January 30, 2026, Anthropic released eleven work plugins — and within days roughly $285 billion of software market value evaporated. Markets dubbed it the “SaaSpocalypse.” Over mere plugins. Or rather: that’s exactly what makes it frightening.</p>
 
-<h2>検証③：「Adobeを10日でクローン」は本当か</h2>
+<h2 class="ja">検証③：「Adobeを10日でクローン」は本当か</h2>
+<h2 class="en">Check #3: Was Adobe Really Cloned in 10 Days?</h2>
 <div class="callout">
-<p class="ttl">🧐 結論：本当。ただし「60%再現」には大きな注釈が要る</p>
-<p>エンジニア Brandon Thomas が Claude Opus 5.5 を使い、約10日で Adobe 主要7アプリのクリーンルーム実装「ArtCraft」を Rust で作り、2026年10月に公開した。旗艦の PhotoCraft は GitHub スター約43,000を集めた。ここまでは事実。</p>
-<p>ただし2026年11月時点で「実用レベルは7本中2本、残りは初期アルファ／開発中」。PhotoCraft 自身の評価でも「プロの日常業務の25〜35%」程度で、第三者（SIG）のコード分析では保守性・構造のスコアが低かった。つまり――<strong>「作れた」ことと「使える」ことの間には、深い溝がある。</strong>その溝の名前を知っているだろうか。姉妹記事で扱った「理解負債」である。10日で生まれた120万行超のコードを、誰が理解し、誰が直すのか。Wilkinson の未来予測と Osmani の警告は、ここで握手する。</p>
-<p style="margin-bottom:0">→ 姉妹記事：<a href="../cognitive-surrender/">「LGTM」と打つ指だけが鍛えられていく</a></p>
+<p class="ttl ja">🧐 結論：本当。ただし「60%再現」には大きな注釈が要る</p>
+<p class="ttl en">🧐 Verdict: True — but “60% reproduced” needs a large asterisk</p>
+<p class="ja">エンジニア Brandon Thomas が Claude Opus 5.5 を使い、約10日で Adobe 主要7アプリのクリーンルーム実装「ArtCraft」を Rust で作り、2026年10月に公開した。旗艦の PhotoCraft は GitHub スター約43,000を集めた。ここまでは事実。</p>
+<p class="en">Engineer Brandon Thomas used Claude Opus 5.5 to build “ArtCraft,” a clean-room reimplementation of seven major Adobe apps in Rust, in about ten days, releasing it in October 2026. Its flagship, PhotoCraft, gathered roughly 43,000 GitHub stars. So far, all fact.</p>
+<p class="ja">ただし2026年11月時点で「実用レベルは7本中2本、残りは初期アルファ／開発中」。PhotoCraft 自身の評価でも「プロの日常業務の25〜35%」程度で、第三者（SIG）のコード分析では保守性・構造のスコアが低かった。つまり――<strong>「作れた」ことと「使える」ことの間には、深い溝がある。</strong>その溝の名前を知っているだろうか。姉妹記事で扱った「理解負債」である。10日で生まれた120万行超のコードを、誰が理解し、誰が直すのか。Wilkinson の未来予測と Osmani の警告は、ここで握手する。</p>
+<p class="en">But as of November 2026, only two of the seven apps were at a usable level; the rest were early alpha or in development. PhotoCraft’s own assessment puts it at “25–35% of a professional’s daily work,” and third-party code analysis (SIG) scored its maintainability and structure poorly. In short: <strong>there is a deep trench between “it was built” and “it is usable.”</strong> You know the trench’s name — it’s the “comprehension debt” from our sister article. Who understands, and who will fix, 1.2 million lines of code born in ten days? Here, Wilkinson’s forecast and Osmani’s warning shake hands.</p>
+<p class="ja" style="margin-bottom:0">→ 姉妹記事：<a href="../cognitive-surrender/">「LGTM」と打つ指だけが鍛えられていく</a></p>
+<p class="en" style="margin-bottom:0">→ Sister article: <a href="../cognitive-surrender/">Only the Finger That Types “LGTM” Is Getting Stronger</a></p>
 </div>
 
-<h2>堀が消える3つの仕組み</h2>
-<h3>1. 「焦点」が堀でなくなる</h3>
-<p>小さな会社が大企業から身を守る盾は「大企業は小さなニッチに集中できない」ことだった。だがエンジニアやPMが「希少な人材」ではなく「電気代で増やせる計算資源」になったら、盾は消える。1万のニッチに、1万の自律チームを一夜で立てられる側に、機会費用という概念はない。</p>
-<h3>2. 席単位価格の崩壊</h3>
+<h2 class="ja">堀が消える3つの仕組み</h2>
+<h2 class="en">Three Mechanisms That Drain the Moat</h2>
+<h3 class="ja">1. 「焦点」が堀でなくなる</h3>
+<h3 class="en">1. “Focus” Stops Being a Moat</h3>
+<p class="ja">小さな会社が大企業から身を守る盾は「大企業は小さなニッチに集中できない」ことだった。だがエンジニアやPMが「希少な人材」ではなく「電気代で増やせる計算資源」になったら、盾は消える。1万のニッチに、1万の自律チームを一夜で立てられる側に、機会費用という概念はない。</p>
+<p class="en">The small company’s shield was that giants can’t focus on tiny niches. But once engineers and PMs stop being scarce humans and become compute you can scale with an electricity bill, the shield vanishes. A player who can field ten thousand autonomous teams against ten thousand niches overnight has no opportunity cost.</p>
+<h3 class="ja">2. 席単位価格の崩壊</h3>
+<h3 class="en">2. The Collapse of Per-Seat Pricing</h3>
 <figure>
 <svg viewBox="0 0 760 220" role="img" aria-label="席単位価格の崩壊ビフォーアフター。人間10席から、人間1人とエージェントへ">
 <rect width="760" height="220" fill="#0B1F3A" rx="8"/>
@@ -108,22 +158,28 @@ footer a{color:var(--gold-l)}
 <text x="30" y="180" fill="#8CA3C4">遊園地の入場券モデル：1体が10人分働けば、チケットは1枚しか売れない</text>
 <text x="30" y="202" fill="#8CA3C4">しかもAIは綺麗な管理画面（UI）を必要としない ― 画面作り自体も仕事を失う</text>
 </g></svg>
-<figcaption>図2：席（シート）単位価格の崩壊。解約されなくても、席が減れば売上は減る。</figcaption>
+<figcaption class="ja">図2：席（シート）単位価格の崩壊。解約されなくても、席が減れば売上は減る。</figcaption>
+<figcaption class="en">Figure 2: The collapse of per-seat pricing. Even without churn, fewer seats means less revenue.</figcaption>
 </figure>
-<h3>3. 堀の正体は「面倒くささ」だった</h3>
-<p>20年間、SaaSを守ってきた堀の正体はコードではなかった。データ移行の面倒、覚え直しの面倒――つまりスイッチングコストという城壁だ。だがAIが移行も再生成もやってくれるなら、城壁は飛行機で飛び越えられる。しかもAIラボは「プロンプトの窓」そのものを所有している。顧客があなたを探しに出かける前に、玄関先で顧客を迎えてしまうのだ。巨大なストローで、隣の油田からミルクシェイクを飲むように。</p>
+<h3 class="ja">3. 堀の正体は「面倒くささ」だった</h3>
+<h3 class="en">3. The Moat Was “Hassle” All Along</h3>
+<p class="ja">20年間、SaaSを守ってきた堀の正体はコードではなかった。データ移行の面倒、覚え直しの面倒――つまりスイッチングコストという城壁だ。だがAIが移行も再生成もやってくれるなら、城壁は飛行機で飛び越えられる。しかもAIラボは「プロンプトの窓」そのものを所有している。顧客があなたを探しに出かける前に、玄関先で顧客を迎えてしまうのだ。巨大なストローで、隣の油田からミルクシェイクを飲むように。</p>
+<p class="en">For twenty years, the moat protecting SaaS was never the code. It was hassle — painful data migration, painful relearning: switching costs as castle walls. But if AI handles both migration and regeneration, the walls can simply be flown over. Worse, the AI labs own the prompt window itself: they greet your customer at the front door before the customer ever sets out to find you. Like drinking your milkshake from the neighboring oil field with a giant straw.</p>
 
-<h2>では、何が生き残るのか（編集部の独自マップ）</h2>
+<h2 class="ja">では、何が生き残るのか（編集部の独自マップ）</h2>
+<h2 class="en">So What Survives? (The Editors’ Own Map)</h2>
 <table>
-<tr><th>飲まれやすい</th><th>残りやすい</th></tr>
-<tr><td>単機能ツール（要約、変換、Q&amp;A、定型生成）</td><td>独自データ・独自ネットワークを持つ事業</td></tr>
-<tr><td>「画面の綺麗さ」が価値の中心のソフト</td><td>規制・コンプライアンスが参入障壁そのもの</td></tr>
-<tr><td>堀がスイッチングコストだけのサブスク</td><td>物理世界と結びついた資産・運用（現場、設備、物流）</td></tr>
-<tr><td>席数に売上が比例する価格モデル</td><td>AIゲートキーパーに依存しない流通・顧客接点</td></tr>
+<tr><th><span class="ja">飲まれやすい</span><span class="en">Easily drunk</span></th><th><span class="ja">残りやすい</span><span class="en">Likely to survive</span></th></tr>
+<tr><td><span class="ja">単機能ツール（要約、変換、Q&amp;A、定型生成）</span><span class="en">Single-feature tools (summarize, convert, Q&amp;A, template generation)</span></td><td><span class="ja">独自データ・独自ネットワークを持つ事業</span><span class="en">Businesses with proprietary data or networks</span></td></tr>
+<tr><td><span class="ja">「画面の綺麗さ」が価値の中心のソフト</span><span class="en">Software whose value is mainly a pretty interface</span></td><td><span class="ja">規制・コンプライアンスが参入障壁そのもの</span><span class="en">Where regulation and compliance are the barrier itself</span></td></tr>
+<tr><td><span class="ja">堀がスイッチングコストだけのサブスク</span><span class="en">Subscriptions whose only moat is switching costs</span></td><td><span class="ja">物理世界と結びついた資産・運用（現場、設備、物流）</span><span class="en">Assets and operations tied to the physical world (sites, equipment, logistics)</span></td></tr>
+<tr><td><span class="ja">席数に売上が比例する価格モデル</span><span class="en">Pricing models where revenue scales with seat count</span></td><td><span class="ja">AIゲートキーパーに依存しない流通・顧客接点</span><span class="en">Distribution and customer relationships independent of AI gatekeepers</span></td></tr>
 </table>
-<p>Wilkinson 自身の結論も似ている。ソフトウェアは消えない。むしろ10億倍に増える。死ぬのはマージンと堀と、それで築かれた富のほうだ、と。アルミニウム産業が19世紀より巨大になったのに「王様の食器職人」は消えたように。</p>
+<p class="ja">Wilkinson 自身の結論も似ている。ソフトウェアは消えない。むしろ10億倍に増える。死ぬのはマージンと堀と、それで築かれた富のほうだ、と。アルミニウム産業が19世紀より巨大になったのに「王様の食器職人」は消えたように。</p>
+<p class="en">Wilkinson’s own conclusion is similar. Software won’t disappear — it will multiply a billionfold. What dies is the margin, the moat, and the fortunes built on them. Just as the aluminum industry grew far larger than in the 19th century, while the craftsmen of the king’s tableware vanished.</p>
 
-<h2>まとめ：値札の貼り方を変える時代</h2>
+<h2 class="ja">まとめ：値札の貼り方を変える時代</h2>
+<h2 class="en">Conclusion: An Era of Rewriting Price Tags</h2>
 <figure>
 <svg viewBox="0 0 760 230" role="img" aria-label="ソフトウェアのアルミホイル化年表。王様の食器からSaaS全盛、そして使い捨てへ">
 <rect width="760" height="230" fill="#0B1F3A" rx="8"/>
@@ -133,21 +189,39 @@ footer a{color:var(--gold-l)}
 <circle cx="380" cy="112" r="6" fill="#EEDDA0"/><text x="330" y="90" fill="#EEDDA0" font-weight="bold">高級レストランの皿</text><text x="330" y="142" fill="#C7D2E2">SaaS全盛・席単位課金</text>
 <circle cx="700" cy="183" r="6" fill="#B3402A"/><text x="560" y="165" fill="#F2C4B8" font-weight="bold">アルミホイル</text><text x="520" y="212" fill="#C7D2E2">その場で生成して使い捨てる時代</text>
 </g></svg>
-<figcaption>図3：希少性と単価の右肩下がり。量は増える。値段は下がる。職人は消える。</figcaption>
+<figcaption class="ja">図3：希少性と単価の右肩下がり。量は増える。値段は下がる。職人は消える。</figcaption>
+<figcaption class="en">Figure 3: Scarcity and unit price in free fall. Volume rises. Prices fall. The craftsmen disappear.</figcaption>
 </figure>
-<p>「それ、プロンプト1行でよくない？」――この一言が請求書の前に置かれる時代が来ている。生き残るのは、モデルが賢くなるほど一緒に賢くなる場所に立つ者だけだ。あなたの仕事は、ストローのどちら側にあるだろうか。</p>
+<p class="ja">「それ、プロンプト1行でよくない？」――この一言が請求書の前に置かれる時代が来ている。生き残るのは、モデルが賢くなるほど一緒に賢くなる場所に立つ者だけだ。あなたの仕事は、ストローのどちら側にあるだろうか。</p>
+<p class="en">“Couldn’t that be one prompt?” — the era when this sentence lands before every invoice has arrived. The survivors will be those standing where smarter models make them smarter too. Which side of the straw is your business on?</p>
 
-<h3>出典・参考</h3>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
 <ul class="src">
-<li>Andrew Wilkinson の論考（X投稿、ユーザ提供の和訳に基づく）</li>
-<li>Stack Overflow 質問数集計（Stack Exchange API）― https://maccus.fr/en/stack-overflow-questions-chatgpt/</li>
-<li>Chegg 株価・時価総額（Finnhub、2026-11-30終値 0.5171ドル）／ 凋落の経緯 ― https://www.bankruptbyai.com/case-files/chegg-drained-moat</li>
-<li>Claude Cowork と SaaSpocalypse（DeepLearning.AI The Batch、Bloomberg報道に基づく）</li>
-<li>ArtCraft（Wikipedia）／ SIG によるコード品質分析 ― https://www.softwareimprovementgroup.com/blog/artcraft-adobe-clone-ai-code-quality/</li>
-<li>アルミニウム史（The Chemical Engineer、Hall–Héroult法と価格の下落）。ナポレオン3世のカトラリーは伝聞レベルの逸話として本文でもその旨を明記した。</li>
-<li>本記事の見出し・比喩・図解アイデアの一部は Gemini 4 Neon（Google AI Ultra）で生成し、数字と事実は上記ソースで検証のうえ編集した（2026-12-01）。</li>
+<li class="ja">Andrew Wilkinson の論考（X投稿、ユーザ提供の和訳に基づく）</li>
+<li class="en">Andrew Wilkinson’s essay (X post; based on the user-provided Japanese translation)</li>
+<li>Stack Overflow <span class="ja">質問数集計</span><span class="en">question counts</span> (Stack Exchange API) ― https://maccus.fr/en/stack-overflow-questions-chatgpt/</li>
+<li class="ja">Chegg 株価・時価総額（Finnhub、2026-11-30終値 0.5171ドル）／ 凋落の経緯 ― https://www.bankruptbyai.com/case-files/chegg-drained-moat</li>
+<li class="en">Chegg stock price and market cap (Finnhub; Nov 30, 2026 close $0.5171) / the decline — https://www.bankruptbyai.com/case-files/chegg-drained-moat</li>
+<li class="ja">Claude Cowork と SaaSpocalypse（DeepLearning.AI The Batch、Bloomberg報道に基づく）</li>
+<li class="en">Claude Cowork and the SaaSpocalypse (DeepLearning.AI The Batch, based on Bloomberg reporting)</li>
+<li>ArtCraft (Wikipedia) / SIG <span class="ja">によるコード品質分析</span><span class="en">code-quality analysis</span> ― https://www.softwareimprovementgroup.com/blog/artcraft-adobe-clone-ai-code-quality/</li>
+<li class="ja">アルミニウム史（The Chemical Engineer、Hall–Héroult法と価格の下落）。ナポレオン3世のカトラリーは伝聞レベルの逸話として本文でもその旨を明記した。</li>
+<li class="en">Aluminum history (The Chemical Engineer; the Hall–Héroult process and the price collapse). The Napoleon III cutlery story is an anecdote, as noted in the text.</li>
 </ul>
 </div></main>
-<footer><div class="wrap">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 前の記事：<a href="../cognitive-surrender/">「LGTM」と打つ指だけが鍛えられていく</a></div></footer>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 前の記事：<a href="../cognitive-surrender/">「LGTM」と打つ指だけが鍛えられていく</a></span><span class="en">TTJ Blog — <a href="../../">Back to Showcase</a> / Previous: <a href="../cognitive-surrender/">Only the Finger That Types “LGTM” Is Getting Stronger</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
 </body>
 </html>
