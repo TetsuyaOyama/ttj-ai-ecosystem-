@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「Send」だけは人間が押す“自動運転CRM”――Kylonの介入率69%→13%は、優秀な新人が育った話なのか？ | TTJ Blog 047</title>
+<meta name="description" content="オープンソースの『Self-Driving CRM』を公開したKylonが示したのは、人間の介入率が4週間で69%から13%へ下がったという現場の数字。送信ボタンは人間が握り、データは勝手に上書きせず、直されたルールは出所つきで蓄積される。エージェントの信頼性を「人手がどれだけ減ったか」で測る発想と、自己申告ゆえの留保を点検する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0C2D48;--hdr2:#0369A1;--hdr3:#F97316}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 047 · AI × WORK</p>
+<h1 class="ja">「Send」だけは人間が押す“自動運転CRM”――Kylonの介入率69%→13%は、優秀な新人が育った話なのか？</h1>
+<h1 class="en">The “Self-Driving CRM” Where Only Humans Press Send: Reading Kylon’s 69% → 13% Intervention Rate</h1>
+<p class="sub ja">― 精度ではなく「人手がどれだけ減ったか」でエージェントを測る、泥臭くて正直な指標 ―</p>
+<p class="sub en">— Measuring an agent not by accuracy, but by how much human effort it no longer needs</p>
+<p class="meta ja">出典： elvis氏のX投稿／ Kylon公式ページ「Self-Driving CRM」／ GitHubリポジトリ</p>
+<p class="meta en">Sources: elvis on X; Kylon, “Self-Driving CRM”; the GitHub repository</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">「自動運転CRM」という言葉を聞いて、少し身構えた人は多いはずだ。AIが勝手に顧客へメールを送り、勝手に商談ステータスを書き換え、気づいたら大事な取引先に謎のフォローアップが飛んでいる――そんなホラー映画のような光景が頭をよぎるからである。きっかけは、elvis氏（@omarsar0）のX投稿だった。Kylon（@kylon_ai）の発表を引用し、「人間の介入率が4週間で69%から13%に下がり、先週は305件の判断のうち人間の介入は40件だった」と紹介したことで注目を集めている。</p>
+<p class="lead en">“Self-driving CRM” sounds like a horror setup: an AI blasting emails to customers on its own, rewriting deal stages, firing mysterious follow-ups at your most important accounts. The buzz started with a post by elvis (@omarsar0) quoting Kylon (@kylon_ai): the human intervention rate fell from 69% to 13% in four weeks — last week, humans stepped in on only 40 of 305 decisions.</p>
+<p class="ja">Kylonが公開したのは、オープンソース（MITライセンス）の「Self-Driving CRM」（GitHub：github.com/KylonAI/self-driving-crm、公式ページ：kylon.link/sdcrm）。発表文にはこうある。「パイプラインを回し、フォローアップを漏らさず、チームの判断の仕方を学ぶ。あなたがSendを押すまで何も送信されない。4週間前は判断の69%に人間が介入していた。先週は13%。」読んでみると、派手な"完全放置"の夢物語ではなく、やけに現実的で、しかも設計思想が面白いプロダクトだった。</p>
+<p class="en">What Kylon released is an open-source (MIT-licensed) “Self-Driving CRM” (GitHub: github.com/KylonAI/self-driving-crm; page: kylon.link/sdcrm). Its announcement reads: “It runs your pipeline, never misses a follow-up, and learns how your team decides. Nothing goes out until you tap Send. Four weeks ago, we stepped in on 69% of decisions. Last week, 13%.” Look closer, and this is no hands-off fantasy — it is a strikingly pragmatic product with an interesting design philosophy.</p>
+<h2 class="ja">「精度」ではなく「介入率」で測るという発想の面白さ</h2>
+<h2 class="en">Measuring by Intervention Rate, Not Accuracy</h2>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="人間の介入率の変化">
+<text x="10" y="34" fill="#33415c" font-size="13.5">4週間前</text>
+<rect x="150" y="18" width="414" height="24" rx="5" fill="#F97316"/><text x="572" y="35" fill="#9A3412" font-size="14" font-weight="bold">69%</text>
+<text x="10" y="86" fill="#33415c" font-size="13.5">先週</text>
+<rect x="150" y="70" width="78" height="24" rx="5" fill="#0369A1"/><text x="236" y="87" fill="#075985" font-size="14" font-weight="bold">13%（305件中40件）</text>
+<text x="10" y="128" fill="#5a6a7d" font-size="12.5">Kylon自身の運用からの自己申告。人間が「口を出した」判断の割合</text>
+<rect x="150" y="140" width="300" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/><text x="300" y="154" text-anchor="middle" fill="#92400e" font-size="12">ただし送信（Send）は常に人間が押す</text>
+</svg>
+<figcaption class="ja">図1： 人間の介入率の変化。エージェントの成長を「人手の減り方」で測る。</figcaption>
+<figcaption class="en">Figure 1: The human intervention rate — agent growth measured by disappearing human effort.</figcaption>
+</figure>
+<p class="ja">まず注目したいのは、Kylonが前面に押し出した「69%→13%」という指標の選び方だ。AIツールの紹介では「タスク成功率」や「ベンチマークスコア」が並びがちだが、現場の人間が一番知りたいのはもっと泥臭いことである。「で、結局こっちはどれだけ手直しさせられるの？」という一点だ。「介入率」は、エージェントの信頼性を「人手がどれだけ減ったか」で測る指標といえる。4週間前は69%――つまり、3回に2回以上は人間が口を出していた状態だ。正直、最初の新人としてはまあまあ手がかかる。それが4週間後には305件中40件、13%まで減ったという。完璧なAIを最初から目指すのではなく、「最初は69%くらい人間が直すのが普通で、そこから手放せる割合を増やしていく」という前提に立っているのが妙にリアルである。</p>
+<p class="en">Start with the metric Kylon chose to headline: 69% → 13%. AI launches usually parade task success rates and benchmark scores, but what people on the ground actually want to know is grubbier: “Fine — but how much will I have to fix?” The intervention rate measures an agent’s trustworthiness by how much human effort it stops needing. Four weeks ago, 69% — humans weighed in on more than two of every three decisions, like a new hire who needs a lot of supervision. Four weeks later: 40 of 305, just 13%. Rather than promising a perfect AI from day one, Kylon assumes 69% human correction is normal at first, and the share you can let go grows from there. Unusually realistic.</p>
+<h2 class="ja">"自動運転"なのに、送信ボタンは人間が握る賢さ</h2>
+<h2 class="en">Self-Driving, Yet the Human Holds the Send Button</h2>
+<p class="ja">このCRMの設計原則は、「エージェントが準備し、名前のある人間が決める」というものだ。顧客へのメールはすべて下書きとして作成され、人間が読んでから送信する。顧客に自動で何かが送られることはない。名前に「Self-Driving（自動運転）」とついていながら、一番事故が起きやすい「送信」というアクセルだけは、頑なに人間が握り続ける設計になっている。これは臆病なのではなく、実務をよくわかっている証拠だ。営業や顧客対応の現場で一番怖いのは、AIが下書きを間違うことではなく、間違った下書きがそのまま顧客に届いてしまうことだからである。準備の泥臭い部分はエージェントに任せ、責任の所在は「名前のある人間」に残す。この線引きがあるからこそ、現場は安心して試せる。</p>
+<p class="en">The design principle: “The agent prepares, and a named person decides.” Every customer email is created as a draft; a human reads it and sends it. Nothing ever reaches a customer automatically. Despite “Self-Driving” in the name, the single most accident-prone pedal — Send — stays firmly under a human foot. That is not timidity; it is operational literacy. In sales and support, the scary failure is not the AI drafting something wrong — it is the wrong draft reaching the customer. The grubby preparation goes to the agent; accountability stays with a named human. That line is what lets a team actually try the thing.</p>
+<h2 class="ja">勝手に上書きせず、「一度だけ直す」6ステップの仕組み</h2>
+<h2 class="en">Six Steps: Never Overwrite, Correct Once</h2>
+<p class="ja">では、実際にどう動くのか。Self-Driving CRMの仕組みは6つのステップで構成されている。</p>
+<p class="en">How does it actually work? In six steps:</p>
+<ul class="compact">
+<li><span class="ja"><strong>1. 既存CRMを読み取り専用で取り込む</strong> ― HubSpot、GoHighLevel、Salesforceから読み込むが書き戻しはしない。丸ごと移行か、1時間ごとの取り込みで併走かを選べ、最初は「まず20件」で試行する</span><span class="en"><strong>1. Import the existing CRM, read-only</strong> — HubSpot, GoHighLevel or Salesforce is read, never written back. Move everything, or run side by side with hourly sync — starting with a 20-record trial</span></li>
+<li><span class="ja"><strong>2. すべてのソースが書き込む</strong> ― メール、カレンダー、予約ページ、フォーム、会議メモが入る。人はメールアドレス、会社はドメインで照合</span><span class="en"><strong>2. Every source writes in</strong> — mail, calendars, booking pages, forms and meeting notes; people matched by email, companies by domain</span></li>
+<li><span class="ja"><strong>3. 顧客ごとに1つのスレッド</strong> ― 通話後はメモとToDoを正しいレコードへ置き、フォローアップを担当者のメールボックスから下書き</span><span class="en"><strong>3. One thread per customer</strong> — after a call, notes and to-dos land on the right record, and the follow-up is drafted from the host’s mailbox</span></li>
+<li><span class="ja"><strong>4. 競合は「Review」で解決</strong> ― ソースは空欄を埋めるだけで決して上書きしない。食い違いは出所つきで保留され、レコードの所有者が決める</span><span class="en"><strong>4. Conflicts settle in Review</strong> — sources fill blanks but never overwrite; disagreements wait with their provenance, and the record’s owner decides</span></li>
+<li><span class="ja"><strong>5. 「一度だけ直す」</strong> ― スレッドで新人同僚のように指摘するとその場で直り、ルールが名前と日付つきで残る（チームルールはRoomのガイドラインへ、型はスキルへ、データルールは人間承認のCRM変更へ）</span><span class="en"><strong>5. Correct it once</strong> — point it out in the thread, as you would to a new teammate; it fixes the work and writes the rule down with your name and the date (team rules to the Room guideline, methods to a skill, data rules as human-approved CRM changes)</span></li>
+<li><span class="ja"><strong>6. 毎週月曜に「今週学んだこと」を投稿</strong> ― 新ルールと出所のスレッド、承認者を明記。誰でもルールを変更・削除できる</span><span class="en"><strong>6. A Monday learning report</strong> — each new rule with its source thread and approver; anyone can change or remove a rule</span></li>
+</ul>
+<p class="ja">このステップ5と6の組み合わせが秀逸だ。AIが勝手に賢くなってブラックボックス化するのではなく、「誰が、いつ、どのスレッドで教えたルールなのか」がすべて履歴として残る。もし変なクセがついても、月曜日の報告を見て「いや、そのルールは削除しよう」と人間が軌道修正できるわけだ。</p>
+<p class="en">Steps 5 and 6 together are the clever part. The AI does not silently grow into a black box: every rule carries who taught it, when, and in which thread. If a bad habit forms, the Monday report shows it — and a human can simply say, “delete that rule.”</p>
+<h2 class="ja">オープンソースの中身と、外部エージェントも参加できる構造</h2>
+<h2 class="en">Open Source, and Open to Outside Agents</h2>
+<p class="ja">GitHubで公開されているオープンソースの中身は、4つの「Skills」に分かれている。install-crm（セットアップ用）、crm-template-source（CRMアプリ本体のソース）、install-email（メール設定用）、crm-practice（運用ルールと自動化テンプレート）。これらはKylonのワークスペース上で動作するが、面白いのは「Claude CodeやCodexもメンバーとして参加して、同じSkillsとルールに従って動くことができる」点だ。特定のAIモデルに閉じこもるのではなく、ルールとSkillsを共通のマニュアルとして置き、外部のコーディングエージェントたちも同じチームの一員として働ける構造になっている。</p>
+<p class="en">The open-source release is four “Skills” on GitHub: install-crm (setup), crm-template-source (the CRM app itself), install-email (mail setup), and crm-practice (operating rules and automation templates). They run in a Kylon workspace — and, intriguingly, Claude Code or Codex can join as members and work under the same Skills and rules. Instead of locking into one model, the rules and Skills act as a shared manual that outside coding agents can also pick up as teammates.</p>
+<h2 class="ja">69%→13%という数字を、どう冷静に読むか</h2>
+<h2 class="en">Reading 69% → 13% Coldly</h2>
+<p class="ja">ここまで読むと、「いよいよCRMも自動運転の時代か」と盛り上がりたくなるが、ここで一度ブレーキを踏んでおきたい。「4週間で介入率が69%から13%に下がった」「先週は305件中40件だった」という数字は、あくまでKylon自身の運用からの自己申告であり、独立した第三者による検証ではない。1チームの利用実績にすぎず、305件の判断がどれくらい難しいものだったのか、その難易度の内訳も公開されていない。簡単な定型フォローばかりなら13%になるのも頷けるし、複雑な商談ばかりなら驚異的な数字だが、外からはその中身までは見えないのだ。</p>
+<p class="en">Before declaring the age of self-driving CRM, tap the brake. The 69% → 13% and “40 of 305” figures are Kylon’s own report from its own operation — not independently verified. It is one team’s usage, and the difficulty mix of those 305 decisions is undisclosed: 13% is unremarkable if the decisions were routine follow-ups, and astonishing if they were complex negotiations. From outside, we cannot see which.</p>
+<p class="ja">それでも、KylonのSelf-Driving CRMが示した設計思想には大きな価値がある。「送信ボタンは人間が握る」「データは勝手に上書きしない」「指摘されたルールは出所と承認者つきで蓄積する」。そして何より、AIの実力を「人間の介入率」という嘘のつきにくい指標で追う姿勢は、これからAIエージェントを現場に入れるすべてのチームにとって、かなり実用的なヒントになりそうだ。新人が育ったかどうかは、立派な自己評価よりも、上司が何回赤ペンを入れなくて済むようになったかで判断する。AIエージェントにも、そんな泥臭い評価方法があっていい。"自動運転"が本当に手放しで走れるようになるかどうかは、GitHubに置かれたコードと4つのSkillsを、これから世界中のチームが「まず20件」から試した先に答えが見えてくるはずである。</p>
+<p class="en">Even so, the design philosophy carries real weight: humans hold the Send button; data is never silently overwritten; every corrected rule accumulates with its source and approver. Above all, tracking an AI’s ability by the human intervention rate — a metric that is hard to fake — is a practical hint for every team about to put agents to work. You judge whether a new hire has grown not by their self-assessment, but by how often the boss no longer needs the red pen. Agents deserve the same grubby yardstick. Whether “self-driving” ever becomes truly hands-off will be answered as teams around the world try the code and the four Skills — starting, prudently, with 20 records.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">エージェントの実力は、ベンチマークではなく「上司の赤ペンの回数」で測れる。</p>
+<p class="en">An agent’s ability shows not in benchmarks, but in how rarely the boss reaches for the red pen.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>elvis氏（@omarsar0）の投稿（X、2026-12-02） <a href="https://x.com/omarsar0/status/2127818181599457741">x.com/omarsar0</a></li>
+<li>Kylon公式「Self-Driving CRM」 <a href="https://kylon.link/sdcrm">kylon.link/sdcrm</a></li>
+<li>Self-Driving CRMのソースコード（GitHub、MITライセンス） <a href="https://github.com/KylonAI/self-driving-crm">github.com/KylonAI/self-driving-crm</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../intentbench/">Blog 046「IntentBench」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../intentbench/">Blog 046: IntentBench</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
