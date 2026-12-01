@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 4 Neonの動画編集術 | TTJ Blog</title>
+<meta name="description" content="中国の独立開発者Leaf Yeah!氏の実践記事（約68.5万回表示）を解説。Gemini 4 Neonは動画を生成しない。コードで描く手と、MCPで編集ソフトを操る手、そして動画を直接読む『目』。Editroom自動編集、Vibe Motion、数字人口播のスタイル換装という3つの剪法と、眼光の時代。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B5563;--hdr2:#1F9EAD;--hdr3:#E07840}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 026 · AI VIDEO</p>
+<h1 class="ja">「あっちはアニメ映画、こっちはパワポ」問題に終止符 ― Gemini 4 Neonの「動画の目」と「10本の手」</h1>
+<h1 class="en">Theirs Looks Like an Anime Film, Mine Like Slides — Gemini 4 Neon’s “Video Eye” and Ten Hands End That Problem</h1>
+<p class="sub ja">― 動画を作らないAIが、なぜ動画を編集できるのか ―</p>
+<p class="sub en">— Why can an AI that generates no video edit video so well?</p>
+<p class="meta ja">出典： Leaf Yeah!氏のX記事「超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1」</p>
+<p class="meta en">Source: Leaf Yeah!’s X article “超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1”</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="石の上を流れる清流の写真"></figure>
+
+<p class="lead ja">同じAIを使っているはずなのに、タイムラインに流れてくる他人の動画は、まるで「アニメ映画」。一方、自分が意気込んで出力した動画は、なぜか社内会議の「PPT（スライド）」にしか見えない――。</p>
+<p class="lead en">We are supposedly using the same AI, yet other people’s videos on the timeline look like anime films, while the video I proudly render looks like slides from an internal meeting.</p>
+<p class="ja">そんな切ない疑問から始まる1本のX記事が、約68.5万回表示・4,300いいねを集め、話題になっている。書き手は、中国の独立開発者、Leaf Yeah!氏。記事のタイトルは「超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1」だ。氏はこの2週間、Gemini 4 Neonを使って数十本もの動画を編集した実践記録を、余すところなく公開した。読んでみて膝を打ったのは、そこに魔法の呪文のような長大なプロンプトが書かれていなかったことだ。代わりにあったのは、AIの「2つの手」と、何よりも「目」を活かした3つの編集術である。</p>
+<p class="en">An X article starting from that wistful question has drawn some 685,000 views and 4,300 likes. Its author is Leaf Yeah!, an independent developer in China, and the piece — “超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1” — documents two weeks of editing dozens of videos with Gemini 4 Neon. What made me slap my knee: there is no magic incantation of a mega-prompt in it. Instead, there are three editing arts built on the AI’s “two hands” — and above all, its “eye.”</p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="Neonの2つの手と3つの剪法">
+<rect width="760" height="250" fill="#08323B" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">Gemini 4 Neon ― 2つの手と1つの目</text>
+<rect x="230" y="52" width="300" height="52" rx="8" fill="#1F9EAD"/>
+<text x="380" y="76" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">目：動画を直接読む</text>
+<text x="380" y="94" text-anchor="middle" fill="#D8F2F5" font-size="12">動き・リズム・カメラワーク・意図まで理解</text>
+<rect x="26" y="122" width="330" height="52" rx="8" fill="#0B5563"/>
+<text x="191" y="146" text-anchor="middle" fill="#F5F1E3" font-size="14" font-weight="bold">手① コードで描く</text>
+<text x="191" y="164" text-anchor="middle" fill="#BFE3E8" font-size="12">HyperFramesで60fps撮影 → MP4</text>
+<rect x="404" y="122" width="330" height="52" rx="8" fill="#0B5563"/>
+<text x="569" y="146" text-anchor="middle" fill="#F5F1E3" font-size="14" font-weight="bold">手② ソフトを操作する</text>
+<text x="569" y="164" text-anchor="middle" fill="#BFE3E8" font-size="12">MCP内蔵のEditroomを直接操作</text>
+<rect x="26" y="190" width="222" height="40" rx="8" fill="#E07840"/>
+<text x="137" y="215" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">剪法1：Editroom自動編集</text>
+<rect x="269" y="190" width="222" height="40" rx="8" fill="#E07840"/>
+<text x="380" y="215" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">剪法2：Vibe Motion</text>
+<rect x="512" y="190" width="222" height="40" rx="8" fill="#E07840"/>
+<text x="623" y="215" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">剪法3：口播の作風換装</text>
+</g></svg>
+<figcaption class="ja">図1：Neonの全体像。手は2つ（描く／操作する）、真の優位は「目」。3つの剪法はこの組み合わせでできている。</figcaption>
+<figcaption class="en">Figure 1: The whole picture — two hands (draw / operate), and the real edge is the eye. The three editing arts are combinations of these.</figcaption>
+</figure>
+
+<h2 class="ja">大前提：Neonは動画を作らない。あるのは「2つの手」と「目」</h2>
+<h2 class="en">First Principle: Neon Makes No Video. It Has Two Hands and an Eye</h2>
+<p class="ja">まず、誤解を解いておこう。Gemini 4 Neon自体は、動画を1秒も生成しない。映像を生み出すのはVeoやSeedanceの仕事だ。Neonはあくまで大言語モデルであり、出力するのは「文字」と「コード」である。では、どうやって動画を編集するのか。Neonは「2つの手」を使い分ける。1つ目の手は「コードで画面を描く」こと。動效（モーショングラフィックス）や字幕、ステッカー、転場（トランジション）をウェブページとしてコードで書き、プログラムがそれを毎秒60フレームで撮影し、MP4に仕上げる。ここで使われるフレームワークが、HeyGenのオープンソース「HyperFrames」だ。2つ目の手は「編集ソフトを操作する」こと。既存の素材の取り込み、配置、カット、トランジション、書き出しといった一連の作業を、ソフト側が提供するインターフェース経由でAIが直接こなす。</p>
+<p class="en">First, a misconception to clear. Gemini 4 Neon itself generates not one second of video; making footage is the job of Veo or Seedance. Neon is a language model — its outputs are text and code. So how does it edit video? It uses two hands. The first hand draws the screen in code: motion graphics, subtitles, stickers, and transitions are written as a web page, which a program films at 60 frames per second into an MP4 — using HeyGen’s open-source HyperFrames. The second hand operates editing software directly: importing, placing, cutting, transitions, and export, all through the interface the software itself provides.</p>
+<p class="ja">そして、Neonの本当の強みは、手先よりも「目」にある。記事によれば、ClaudeやCodexといったモデルが動画を確認する際には、動画をスクリーンショットの連なりに切り分けて見ることになる。いわば、パラパラ漫画を1枚ずつ確認しながら、動きを推理するようなものだ。字幕が弾んで入ったのか、滑って入ったのか。カメラが寄ったのか、引いたのか。どの拍でカットしたのか。コマとコマの間で起きたことは、推測するしかない。一方、Gemini系は動画を直接読み取る。動作、リズム、カメラワーク、さらには「この一言に、この画面を当てている意図」まで理解できるという。編集で一番難しいのは、手を動かすことではなく、「どこがおかしいか分かること」だ。Neonは「手を動かす」と「観て直す」を、1つのモデルの中に同居させてしまったのである。なお、Gemini 4にはNeon、Carbon、Argon、Hydrogenの4モデルがある。Leaf Yeah!氏の実測では、文章はCarbon、動效はNeonが強いという。動画編集は本質的に動效の仕事であることから、氏は全編を通してNeonを使っている。</p>
+<p class="en">And Neon’s real strength is not its hands but its eye. According to the article, when models like Claude or Codex check a video, they slice it into a strip of screenshots — like flipping a flip-book page by page and inferring the motion. Did the subtitle bounce in or slide in? Did the camera push in or pull out? On which beat was the cut? What happened between frames can only be guessed. The Gemini family, by contrast, reads video directly — motion, rhythm, camera work, even the intent of “this line gets this shot.” The hardest part of editing is not moving your hands; it is knowing what looks wrong. Neon houses “move the hands” and “watch and fix” inside a single model. Gemini 4 comes in four models — Neon, Carbon, Argon, Hydrogen — and in Leaf Yeah!’s testing, Carbon is stronger for prose while Neon is stronger for motion. Since video editing is essentially motion work, he used Neon throughout.</p>
+
+<h2 class="ja">剪法1：Editroom自動編集――23MBのソフトにAIカーソルが10個舞う</h2>
+<h2 class="en">Art 1: Editroom Auto-Editing — Ten AI Cursors Dancing in a 23MB Editor</h2>
+<p class="ja">1つ目の手法は、無料・オープンソースの編集ソフト「Editroom」を使った自動編集だ。作者のrobbietilton氏は、「iMovieは使いにくく、Resolveは複雑、Premiereは重い」という理由で、このソフトを自作したという。素材庫、プレビュー、マルチトラックのタイムラインを備えながら、アプリ全体の容量はわずか23MB。Premiereの6.95GBと比べると、もはや軽自動車と大型トレーラーほどの差である。Editroomの最大の特徴は、MCPを内蔵している点だ。素材の取り込み、配置、カット、位置調整、タイトル、トランジション、書き出しなど、40を超える操作が「AI用のリモコンのボタン」として開放されている。スクリーンショットを見ながらマウス操作を真似るような、回りくどい方式ではない。そのため、操作は速く、正確だ。画面上を飛び回るカラフルなカーソルは、AIの動作を可視化したものである。Antigravityから接続し、あとは日常的な言葉（大白話）で「こう切って」と伝えればいい。</p>
+<p class="en">The first art is auto-editing with Editroom, a free, open-source editor. Its author, robbietilton, built it because “iMovie is awkward, Resolve is complex, Premiere is heavy.” It has a media library, preview, and a multi-track timeline — in a total of 23MB. Against Premiere’s 6.95GB, that is a kei car next to a semi-trailer. Editroom’s defining feature is its built-in MCP: importing, placement, cuts, position tweaks, titles, transitions, export — over 40 operations are exposed as “buttons on a remote control for AI.” No roundabout imitating mouse moves from screenshots, so it is fast and precise. The colorful cursors flying across the screen visualize the AI at work. Connect from Antigravity, then just say in plain words, “cut it like this.”</p>
+<p class="ja">実例がまた強烈だ。左右比較動画はもちろん、V1〜V4とA1〜A3の計7トラックに数十の素材を並べる数字人口播（アバターのトーク動画）では、10個のAIカーソルが同時に作業し、わずか19秒で配置を終えた。さらに、生成→マスキング→比較配置→音楽→録画まで、一度もマウスに触れずに仕上げた例もある。そして何より嬉しいのは、返ってくる成果物が「タイムライン」であることだ。気に入らなければ、人間が普通にドラッグして修正できる。もちろん、素材同士が1フレームずれるとトランジションエラーが起きる、位置パラメータはピクセルではなく比率で指定する、といった落とし穴も正直に紹介されている。著者の見立てでは、この手法はコードを書く必要がなく、本質的にはボタン操作であるため、MCPに接続できるエージェントなら理屈上はどれでも実行できる。ただし、「素材の中身を理解したうえで配置を決められる」という点に、Neonならではの強みがあるという。</p>
+<p class="en">The examples are intense. Beyond side-by-side comparison videos, a digital-human talk video with dozens of assets across seven tracks (V1–V4, A1–A3) was laid out by ten AI cursors working simultaneously — in 19 seconds. Another case ran generation → masking → comparison layout → music → recording without a human touching the mouse once. Best of all, what comes back is a timeline: if you dislike something, drag it yourself. The pitfalls are listed honestly, too — assets off by a single frame cause transition errors, and positions are specified as ratios, not pixels. In the author’s view, since this art needs no code and is essentially button-pressing, any MCP-capable agent could do it in principle. Neon’s edge is deciding placement while understanding what the footage actually contains.</p>
+
+<h2 class="ja">剪法2：Vibe Motion――メモリ8GBの限界を「数式」でかわすAIの機転</h2>
+<h2 class="en">Art 2: Vibe Motion — Dodging an 8GB Memory Limit with Math</h2>
+<p class="ja">2つ目は「Vibe Motion」。いわば、Vibe Codingのモーショングラフィックス版である。欲しい効果を言葉で伝え、コードはすべてAIに書かせる。実例では、たった一言の方向指示だけで、22秒の動画に20種類ものスタイルの動效を詰め込んでみせた。画面の描き方には、「2Dキャンバス」「ウェブ要素」「3D」「シェーダー」の4種類がある。ここで、面白いことが起きた。20種類の動效が並ぶ画面には、プリズムや地球、ガラス片など、どう見ても3Dにしか見えない要素があった。ところが、蓋を開けてみると、すべて2Dキャンバス上に数式で描かれたものだったのである。理由は、作業していたPCのメモリが8GBしかなかったからだ。本物の3Dを多用すれば処理が破綻することを見越し、AIが自ら描画方法を切り替えていたという。空気を読むにもほどがある。</p>
+<p class="en">The second art is “Vibe Motion” — Vibe Coding’s motion-graphics sibling. You describe the effect you want; the AI writes all the code. In the example, a single sentence of direction packed 20 styles of motion into a 22-second video. Screens can be drawn four ways: 2D canvas, web elements, 3D, and shaders. Then something funny happened. Among the 20 effects were prisms, a globe, and glass shards that looked unmistakably 3D — yet under the hood, every one was drawn with formulas on a 2D canvas. Why? The work PC had only 8GB of memory. Foreseeing that heavy real 3D would break the render, the AI switched its own drawing method. There are limits to reading the room.</p>
+<p class="ja">さらに実践的なのが、「自己検品」だ。著者はAntigravity CLIで作業し、完成後にAI自身へスクリーンショットで検査させた。するとAIは、「文字の衝突」「マウスカーソルの残留」「空白の格子」という3つの欠陥を自ら発見し、修正した。プロンプトの最後に、「完成したらまず自分でスクショ検査して」と一言添えるのがコツだという。作りっぱなしにせず、自分で出来栄えを確認させる。そこまで含めて、編集作業なのである。</p>
+<p class="en">Even more practical is “self-inspection.” Working in Antigravity CLI, the author had the AI screenshot-check its own finished work — and it found and fixed three defects itself: colliding text, a leftover mouse cursor, and an empty grid cell. The trick is adding one line at the end of the prompt: “When you finish, screenshot-inspect it yourself first.” Not fire-and-forget, but making it verify its own work — that, too, is part of editing.</p>
+
+<h2 class="ja">剪法3：数字人口播のスタイル換装――1週間のルール作りが「観せるだけ」に</h2>
+<h2 class="en">Art 3: Restyling a Talking Avatar — a Week of Rules Becomes “Just Show It”</h2>
+<p class="ja">3つ目は、アバターのトーク動画（数字人口播）の編集スタイルを、丸ごと着せ替える手法だ。以前、Leaf Yeah!氏はAIに1つの編集スタイルを教えるため、オープンソースの編集パイプライン「SeeCut」を1週間かけて自作した。どの台詞にどのカードを当てるか、すべてルール化したのである。出来は良かったが、当然ながら、作れるのは1つのスタイルだけだった。そこで今回は、手編集で商業案件を受けるほどの品質を持つクリエイターの動画を、ルールを一切書かずにNeonへ渡してみた。するとNeonは、参考動画を観るだけで、自力でスタイルの規則を抽出したのだ。</p>
+<p class="en">The third art re-skins the entire editing style of a talking-avatar video. Previously, Leaf Yeah! spent a week building an open-source pipeline, SeeCut, to teach an AI a single style — every rule of which card goes with which line, written out by hand. It worked well, but of course it could only ever produce that one style. This time, he handed Neon a video by a creator good enough to take commercial hand-editing jobs — with zero rules written. Just by watching, Neon extracted the style rules itself:</p>
+<ul class="compact">
+<li><span class="ja">色は3色だけ</span><span class="en">Only three colors</span></li>
+<li><span class="ja">皮肉な台詞には「黄底＋新聞網点コラージュ」</span><span class="en">Sarcastic lines get “yellow background + newspaper halftone collage”</span></li>
+<li><span class="ja">対比には「紺底＋斜め2画面＋中央にVS」</span><span class="en">Contrasts get “navy background + diagonal split screen + VS in the center”</span></li>
+<li><span class="ja">章切り替えは「全面赤底＋巨大数字」</span><span class="en">Chapter breaks get “full red background + giant numerals”</span></li>
+<li><span class="ja">人物の顔は遮らない</span><span class="en">Never cover the speaker’s face</span></li>
+</ul>
+<p class="ja">このルールを、HeyGenで生成した18秒の数字人口播に適用した。その結果、6回の画面切り替え、字幕、ステッカー、B-roll、効果音、BGMまで、すべてAIが付けてしまった。音周りも抜かりない。発話時にBGMの音量を下げる自動ダッキングや、ラウドネス（音の大きさ）の統一までAI任せである。編集手順のコツも明快だ。まず、映像を人物（A-roll）と事物（B-roll）に分け、数秒ごとに切り替えながら、台詞のキーワードにミリ秒精度で合わせていく。ただし、いきなり動画を書き出すわけではない。先に「視覚編排表」を作り、映像の構成を表の段階で修正する。完成動画になってから直すより、圧倒的に安く済むからだ。仕上げには、各ショットのスクリーンショットで欠陥を探す。実際、この工程で「赤い印章が自分の目を覆っていた」といったミスも発見し、修正している。参考動画から編集ルールを読み取り、実際に編集し、最後に自分で検品する。かつて1週間かけてルールを作っていた作業が、「観せるだけ」に変わったのである。</p>
+<p class="en">Applied to an 18-second HeyGen-generated avatar video, the AI added everything: six screen switches, subtitles, stickers, B-roll, sound effects, and BGM. The audio is thorough too — automatic ducking under speech and loudness normalization are left to the AI. The workflow tips are crisp. Split the footage into the person (A-roll) and things (B-roll), switch every few seconds, and sync to the line’s keywords with millisecond precision. But do not render right away: first build a “visual arrangement sheet” and fix the composition at the table stage — vastly cheaper than fixing a finished video. Finally, hunt defects in screenshots of each shot; in this very step, a red stamp that was covering the speaker’s eye was caught and fixed. Read the rules from a reference video, edit, then inspect its own work — the job that once took a week of rule-writing is now just “show it.”</p>
+
+<h2 class="ja">結び：操作技術の終わりと、「眼光」の時代</h2>
+<h2 class="en">Conclusion: The End of Operating Skill, the Age of the Eye</h2>
+<p class="ja">3つの剪法に共通する考え方は、たった1つだ。「あなたが何を見せるかで、出来上がりが決まる」。プロンプトを何行もひねり出すより、良い参考動画を1本渡す方が、ずっと効果的なのだ。今や動画編集で最も価値を持つのは、編集ソフトの複雑な操作技術そのものではない。「何が良いかを知り、良い参考を見つけ、最後にもう一度観る」――つまり、眼光、目利きの力である。人間が目利きの力を発揮できれば、Neonは2つの手と1つの目を使い、19秒でタイムラインを組み上げることも、自分でスクリーンショットを撮って検品することもできる。編集ソフトの操作に四苦八苦する時間が減る一方で、人間には、何を美しいと感じ、何を良い作品と判断するのかが問われるようになる。どうやら、AIで作った自分の動画だけが社内会議のPPTに見えてしまう時代は、そろそろ終わりを迎えそうである。</p>
+<p class="en">One idea runs through all three arts: “What you show it decides what you get.” One good reference video beats lines and lines of tortured prompt. What is most valuable in video editing now is not the complex operating skill of the software itself, but the eye — knowing what is good, finding good references, and watching once more at the end. If humans bring the eye, Neon brings two hands and an eye of its own: assembling a timeline in 19 seconds, screenshot-inspecting its own work. As the hours of wrestling with software shrink, humans are asked a different question: what do you find beautiful, and what do you judge to be good? The era when only your own AI videos look like meeting slides seems, at last, to be ending.</p>
+<div class="callout">
+<p class="ttl ja">🎬 編集部の一行まとめ</p>
+<p class="ttl en">🎬 The Editors’ One-Liner</p>
+<p class="ja">手は貸してくれる時代になりました。残る人間の仕事は、目利きと「もう一度観る」ことです。</p>
+<p class="en">The hands are now rentable. What remains ours is the eye — and watching it once more.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Leaf Yeah!氏（@leaf_sanren）のX記事「超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1」（status/2127390179979850070、約68.5万回表示・4,300いいね・762ブックマーク）</li>
+<li>当ブログ関連記事： <a href="../neon-astra-orchestra/">Blog 006「部下が宇宙語を話すなら、通訳兼マネージャーを雇えばいい」</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../claude-18-steps/">「いい質問ですね！」を封印せよ</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../claude-18-steps/">Seal Away “Great Question!”</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
