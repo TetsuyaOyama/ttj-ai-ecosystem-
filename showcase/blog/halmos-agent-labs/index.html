@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ペプチド知識ゼロのエンジニア、Codexに約50回プロンプトを投げて本物の抗菌ペプチドを合成する ― Halmos Labsが見せた「ラボ版OpenRouter」の現在地 | TTJ Blog 042</title>
+<meta name="description" content="AIエージェントが実世界のラボに実験をAPI発注するHalmos Labs。ペプチド設計の知識がないエンジニアがCodexで40候補を作り、実ラボで合成・測定したら大腸菌に5件ヒット、黄色ブドウ球菌は0件。繰り返し実験は約48時間。そして公式ブログ自身が明記する正直な限界まで点検する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#3B0A1E;--hdr2:#9D174D;--hdr3:#0D9488}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 042 · AI × SCIENCE</p>
+<h1 class="ja">ペプチド知識ゼロのエンジニア、Codexに約50回プロンプトを投げて本物の抗菌ペプチドを合成する ― Halmos Labsが見せた「ラボ版OpenRouter」の現在地</h1>
+<h1 class="en">An Engineer with Zero Peptide Knowledge Prompted Codex ~50 Times and Synthesized Real Antibacterial Peptides — Halmos Labs and the “OpenRouter for Labs”</h1>
+<p class="sub ja">― 「あとは誰かラボでやっておいて」の終焉。AIエージェントが実世界の試験管をAPIで叩き始めた話 ―</p>
+<p class="sub en">— The end of “someone go run that in a lab, please”: AI agents start calling real test tubes via API</p>
+<p class="meta ja">出典： ismael.氏のX投稿／ Halmos Labs公式サイト・公式ブログ（2026-11-30）</p>
+<p class="meta en">Sources: ismael. on X; Halmos Labs official site and blog (Nov 30, 2026)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">これまでのAIエージェントは、優秀だが少しだけズルい存在だった。論文を読み込み、仮説を立て、見事な実験計画書を書き上げるところまではやってくれる。だが最後には決まってこう言うのだ。「というわけで、あとは誰かラボに行って実験しておいてください」。いわゆるAI Scientistの世界は、良くも悪くも「頭の中」で完結していた。コードは動くし、シミュレーションも回る。けれど、本物の試験管は1ミリも動かない。</p>
+<p class="lead en">Until now, AI agents have been brilliant but slightly lazy. They read the papers, form hypotheses and write beautiful experiment plans — and then, invariably: “So, could someone go run that in a lab?” The world of the AI Scientist was complete inside its own head. Code ran, simulations spun, but no real test tube ever moved a millimeter.</p>
+<p class="ja">この「口だけ達者なAI」に、物理世界の手足を生やそうとしている会社がある。Halmos Labsだ。きっかけは、ismael.（@n0tisma）氏によるXの投稿だった。同氏はHalmosの仕組みを「ラボ版OpenRouter」と表現している。</p>
+<p class="en">One company is giving this all-talk AI a pair of hands in the physical world: Halmos Labs. The trail starts with a post by ismael. (@n0tisma) on X, who described Halmos as an “OpenRouter for laboratories.”</p>
+<h2 class="ja">仮説からデータまで「数か月」を「数日」へ</h2>
+<h2 class="en">From Hypothesis to Data: Months into Days</h2>
+<p class="ja">Halmos Labsの公式サイトを開くと、「The Execution Infrastructure for Autonomous Science（自律的科学のための実行インフラ）」という見出しが掲げられている。目標は「あらゆるエージェントが地球上のあらゆるバイオラボにアクセスできる」ことだ。背景にある課題認識は極めて現実的である。創薬のボトルネックは実験そのものにある。反復サイクルには数か月かかり、人間が「価値あり」と判断した一部のアイデアしか検証されない。その結果、ほとんどのアイデアは未検証のまま、知見が失われてしまう。</p>
+<p class="en">Halmos Labs’ site leads with “The Execution Infrastructure for Autonomous Science.” The goal: let any agent access any bio lab on Earth. The problem statement is bluntly realistic. Drug discovery’s bottleneck is the experiment itself: iteration cycles take months, only ideas humans judge worthwhile ever get tested, and most ideas — and the knowledge they might have produced — are simply lost.</p>
+<p class="ja">そこでHalmosが用意したのが、「Physical Validation」という製品だ。一言でいえば「実ラボで任意の実験を実行する1つのAPI」である。流れはシンプルに3ステップだ。</p>
+<p class="en">Their product is “Physical Validation” — in one phrase, a single API to run any experiment in real labs. The flow is three simple steps:</p>
+<ul class="compact">
+<li><span class="ja">エージェントが提案書（proposal）を書き、実験を依頼する</span><span class="en">The agent writes a proposal and requests the experiment</span></li>
+<li><span class="ja">最適なラボへ振り分けられ、科学者やロボットが実験を実行する</span><span class="en">The request is routed to the best-fit lab, where scientists or robots run it</span></li>
+<li><span class="ja">結果が構造化された機械可読な形でエージェントへ返る</span><span class="en">Results return to the agent as structured, machine-readable data</span></li>
+</ul>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="lab in the loop">
+<rect x="15" y="45" width="170" height="80" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="100" y="78" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">AIエージェント</text>
+<text x="100" y="102" text-anchor="middle" fill="#1e3a8a" font-size="12">提案書→実験を依頼</text>
+<path d="M190 85 L258 85" stroke="#9D174D" stroke-width="4" marker-end="url(#arw3)"/>
+<defs><marker id="arw3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#9D174D"/></marker></defs>
+<rect x="265" y="45" width="170" height="80" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="350" y="78" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">実ラボ</text>
+<text x="350" y="102" text-anchor="middle" fill="#92400e" font-size="12">合成・精製・測定</text>
+<path d="M440 85 L508 85" stroke="#9D174D" stroke-width="4" marker-end="url(#arw3)"/>
+<rect x="515" y="45" width="115" height="80" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+<text x="572" y="78" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">構造化データ</text>
+<text x="572" y="102" text-anchor="middle" fill="#14532d" font-size="12">次の仮説へ</text>
+<text x="320" y="155" text-anchor="middle" fill="#5a6a7d" font-size="12.5">lab in the loop： 繰り返し実験は約48時間（手作業では1〜2週間）</text>
+</svg>
+<figcaption class="ja">図1： Halmosの閉ループ。エージェントの提案が実ラボで実行され、データとして戻ってくる。</figcaption>
+<figcaption class="en">Figure 1: The Halmos closed loop — an agent’s proposal is executed in a real lab and returns as data.</figcaption>
+</figure>
+<p class="ja">返ってきたデータを受けてエージェントが次の仮説へ進む、いわゆる「lab in the loop」の閉ループである。Halmosによれば、手作業では1〜2週間かかる繰り返し実験が、この仕組みでは約48時間で回るという。公式サイトの表現を借りれば、「仮説からデータまで数か月ではなく数日で」。ただし、ここで「SF的な完全自律ラボ」を想像すると少し違う。Halmosの仕組みは100%自律ではなく、不確実性が高い場面では人間の専門家が介入する。自動運転でいえば、完全無人ではなく、ベテランが助手席に座っているような設計だ。ちなみにチームを率いるのは、MITで「科学的発見におけるLLMの失敗」に関する研究を発表したCEOのMattias Akke氏と、元Danske BankクオンツのCTO Linus von Ekensteen Löfgren氏らだ。Y Combinator等の支援を受けている。なお、設立年・所在地・調達額は公式サイトに記載がない。</p>
+<p class="en">The agent takes the returned data and moves to its next hypothesis — a closed “lab in the loop.” According to Halmos, a repeat experiment that takes one to two weeks by hand turns around in about 48 hours; in the site’s words, “hypotheses to data in days, not months.” But don’t picture a fully autonomous sci-fi lab: the system is not 100% autonomous, and human experts step in where uncertainty is high — less a driverless car than a veteran instructor in the passenger seat. The team is led by CEO Mattias Akke, who published research at MIT on LLM failures in scientific discovery, and CTO Linus von Ekensteen Löfgren, a former Danske Bank quant, backed by Y Combinator and others. The site lists no founding year, headquarters, or funding amount.</p>
+<h2 class="ja">ペプチド知識ゼロのエンジニアが、Codexで本物の分子を合成した</h2>
+<h2 class="en">Zero Peptide Knowledge, One Coding Agent, Real Molecules</h2>
+<p class="ja">「理屈はわかった。で、本当に動くのか？」という疑問に対し、Halmos Labsは2026年11月30日の公式ブログで強烈な実例を公開した。主役は、ペプチド設計の専門知識を持たないソフトウェアエンジニア。使った道具は、標準的なコーディングエージェントであるCodexだ。バイオ専用の超特化AIではなく、普段コードを書いているあのCodexである。</p>
+<p class="en">“Fine theory — does it actually work?” On November 30, 2026, Halmos answered with a striking case study on its official blog. The protagonist: a software engineer with no peptide-design expertise. The tool: Codex, a standard coding agent — not some bio-specialized super-AI, but the same Codex people write software with.</p>
+<p class="ja">タイムラインを追ってみよう。2026年10月24日、エンジニアはCodexに生成パイプラインの実装を指示した。組まれたパイプラインはなかなかに本格的だ。文献調査から始まり、配列キュレーション、タンパク質言語モデルESM2によるAMP生成、物理化学的特性・AMP活性・毒性予測によるフィルタリング、細菌膜中での分子動力学シミュレーション、そして順位付け出力までが組み込まれている。もちろん、ボタンを1回押してコーヒーを飲んでいたら終わったわけではない。人間オペレーターは、処理の継続やトラブルシューティング、ラボとの調整のために約50プロンプトを投じている。全自動というより、Codexを相棒にして泥臭く回したプロジェクトである。</p>
+<p class="en">The timeline: on October 24, 2026, the engineer instructed Codex to implement a generative pipeline — and the pipeline was serious: literature survey, sequence curation, AMP generation with the ESM2 protein language model, filtering by physicochemical properties, predicted AMP activity and toxicity, molecular-dynamics simulation in bacterial membranes, and ranked output. It was not one button-press and a coffee, though: the human operator logged roughly 50 prompts for continuation, troubleshooting and lab coordination. Less “fully automatic,” more a gritty project run with Codex as a partner.</p>
+<p class="ja">こうして11月2日、大腸菌（E. coli）向けと黄色ブドウ球菌（S. aureus）向けに各20件、計40ペプチドの候補が確定した。ここからがHalmosの本領発揮である。候補は「Physical Validation」経由で依頼され、ペプチドが合成・精製され、最小発育阻止濃度（MIC）が測定された。そして11月18〜20日、40件のうち32ペプチドについて測定結果が返却された。画面の中の文字列だった配列が、本当に合成され、本物の菌に当てられ、数値になって戻ってきたのだ。</p>
+<p class="en">On November 2, the panel was fixed: 40 peptide candidates, 20 aimed at E. coli and 20 at S. aureus. Then Halmos did its part: the candidates were ordered through Physical Validation, the peptides were synthesized and purified, and minimum inhibitory concentrations (MIC) were measured. On November 18–20, results came back for 32 of the 40. Sequences that had been strings on a screen had been physically made, exposed to real bacteria, and returned as numbers.</p>
+<h2 class="ja">結果発表：大腸菌に5ヒット、黄色ブドウ球菌は0勝</h2>
+<h2 class="en">The Results: Five Hits on E. coli, Zero on S. aureus</h2>
+<p class="ja">気になる結果はどうだったか。測定値が返った32件のうち、活性フラグが立ったのは5件だった。内訳はすべて大腸菌向けの候補で、番号はHL04、HL17、HL19、HL22、HL38。なかでも最良の成績を収めたHL38は、3日間のMICが16、16、8 µg/mLだった。一方で、黄色ブドウ球菌向けは活性0件。さらに、発注した40件のうち残り8件は測定値の返却なしという結果に終わっている。専門知識ゼロのエンジニアがCodexで5件のヒットを出したのは驚きだが、現実のバイオはそう甘くない。この「当たったところもあれば、まったく当たらなかったところもある」という生々しさこそ、シミュレーションではなく実ラボで測った証拠だろう。</p>
+<p class="en">Of the 32 peptides with returned measurements, five carried an activity flag — all of them E. coli candidates: HL04, HL17, HL19, HL22 and HL38. The best, HL38, posted MICs of 16, 16 and 8 µg/mL across three days. The S. aureus candidates scored zero. And 8 of the 40 orders never returned a measurement at all. A non-expert extracting five hits with a coding agent is remarkable — and real biology is not kind. That rawness, hits here and total misses there, is itself the signature of a real lab measurement rather than a simulation.</p>
+<h2 class="ja">浮かれすぎないための「正直すぎる限界」</h2>
+<h2 class="en">The Almost Embarrassingly Honest Limitations</h2>
+<p class="ja">この公式ブログで好感が持てるのは、成果を盛らずに限界をはっきり明記している点だ。記事自身が挙げている注意点は主に4つある。</p>
+<p class="en">What earns trust in this blog post is that it states its limits as clearly as its results. Four caveats, in its own telling:</p>
+<ul class="compact">
+<li><span class="ja">比較パネルがない： 他の手法と並べて比べていないため、Codexが他手法より優れているとは示せない</span><span class="en">No comparison panel: with no head-to-head against other methods, it cannot show Codex is better than alternatives</span></li>
+<li><span class="ja">対象はMSSAである： 今回試験した黄色ブドウ球菌はメチシリン感受性株（MSSA）であり、薬剤耐性菌として知られるMRSAではない</span><span class="en">The target was MSSA: the S. aureus strain tested was methicillin-susceptible, not the drug-resistant MRSA</span></li>
+<li><span class="ja">自律性の統制評価ではない： 人間オペレーターによる繰り返しのプロンプトと調整を含んでいる</span><span class="en">Not a controlled autonomy evaluation: the run includes repeated prompting and steering by the human operator</span></li>
+<li><span class="ja">治療法の確立ではない： MRSAへの治療法を確立するものではない</span><span class="en">Not a therapy: this does not establish a treatment for MRSA</span></li>
+</ul>
+<p class="ja">「AIが難病の新薬を完全自律で発見！」といった派手な見出しを打ちたくなる誘惑をぐっと堪え、「これはあくまで、専門外の人間がCodexと実ラボAPIをつないで実際に合成・測定まで回した記録であり、限界はここまでだ」と正直に線を引いている。むしろ、この正直さがあるからこそ、5件のヒットという数字が信用できる。</p>
+<p class="en">It resists the temptation of the “AI autonomously discovers a cure!” headline and draws an honest line: this is a record of a non-specialist wiring Codex to a real-lab API and actually synthesizing and measuring — and here is exactly where its limits lie. Paradoxically, that honesty is what makes the five hits believable.</p>
+<h2 class="ja">ボトルネックは「考える」ことから「試す」ことへ</h2>
+<h2 class="en">The Bottleneck Moves from Thinking to Testing</h2>
+<p class="ja">今回の出来事が示しているのは、AIが万能の科学者になったという話ではない。黄色ブドウ球菌には1件も当たらなかったし、人間が約50プロンプトも手を動かしている。それでも、これまでのAI Scientistとは決定的に景色が違う。頭の中で仮説をこねくり回す段階を超え、API経由で本物の試験管が動き、ペプチドが合成され、大腸菌へのMICという物理世界のデータが返ってきた。しかも繰り返し実験は約48時間という速度で回る。専門知識ゼロのエンジニアがCodexで候補を40個ひねり出せる時代になった今、もはや仮説を思いつくこと自体は希少ではなくなりつつある。科学と創薬のボトルネックは、間違いなく「考える」ことから「試す」ことへ移った。これまで試験管の手前で仕事を終えていたAIが、いよいよ試験管の向こう側からデータを持ち帰るようになったのである。</p>
+<p class="en">This is not a story about AI becoming an omnipotent scientist. S. aureus went scoreless, and a human still fired off some 50 prompts. And yet the landscape is decisively different from the AI Scientist era: beyond kneading hypotheses in its head, the agent moved real test tubes through an API, peptides were synthesized, and physical-world data — MIC values against E. coli — came back, with repeat experiments turning in about 48 hours. When a non-expert can spin up 40 candidates with Codex, having a hypothesis is no longer the scarce resource. The bottleneck of science and drug discovery has shifted, unmistakably, from thinking to testing. The AI that used to finish its job on this side of the test tube has started bringing data back from the other side.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">仮説は安くなった。次に値段がつくのは「実ラボで試す速度」だ。</p>
+<p class="en">Hypotheses got cheap. The next scarce thing is the speed of testing them in real labs.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>ismael.氏（@n0tisma）の投稿（X、2026-12-01） <a href="https://x.com/n0tisma/status/2127558053881057571">x.com/n0tisma</a></li>
+<li>Halmos Labs 公式サイト <a href="https://halmoslabs.com/">halmoslabs.com</a></li>
+<li>Halmos Labs 公式ブログ「I’m a software engineer. I used Codex to help explore potential antibacterial peptides.」（2026-11-30） <a href="https://halmoslabs.com/posts/physical-validation/">halmoslabs.com</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../colab-hidden-perk/">Blog 041「Colab隠れ特典」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../colab-hidden-perk/">Blog 041: Colab’s Hidden Perk</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
