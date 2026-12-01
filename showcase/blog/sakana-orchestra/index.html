@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「フグ」が指揮を執り、「サワラ」がゼロから育つ？ | TTJ Blog</title>
+<meta name="description" content="東京のAIスタートアップSakana AIが企業向けAPIプラットフォームを正式提供。複数AIを束ねる指揮者モデル「Fugu」で一社依存を回避し、出汁から取る国産モデル「Sawara」で二刀流へ。管理機能・OpenAI互換・料金非公開の注意点まで解説します。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B3B5E;--hdr2:#1F7A8C;--hdr3:#E8A13A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 016 · JAPAN AI</p>
+<h1 class="ja">「フグ」が指揮を執り、「サワラ」がゼロから育つ？ ― 東京のAIスタートアップ・Sakana AIが放つ「一社依存からの脱出劇」</h1>
+<h1 class="en">A Pufferfish Conducts, a Spanish Mackerel Grows From Scratch? Sakana AI’s Escape From Single-Vendor Dependence</h1>
+<p class="sub ja">― 1匹の巨大魚ではなく、群れの知恵で荒波を乗りこなす ―</p>
+<p class="sub en">— Not one giant fish, but the wisdom of the school, riding out the rough seas</p>
+<p class="meta ja">元ネタ: Sakana AI 公式発表（2026-10-26／10-28）と @SakanaAILabs の正式提供発表（2026-12-01）／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Sources: Sakana AI’s official announcements (Oct 26 / Oct 28, 2026) and the @SakanaAILabs launch post (Dec 1, 2026) / Fact-check: the editors (2026-12-01)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="青い海中を群れで泳ぐ小魚の写真"></figure>
+
+<p class="lead ja">AI業界のニュースを追いかけていると、ときどき「ここは鮮魚店か？」と目を疑う瞬間がある。「Fugu（フグ）」「Namazu（ナマズ）」、そして「Sawara（サワラ）」。旬の魚が並ぶお品書きのようだが、これは東京を拠点とするAIスタートアップ・Sakana AIが手がけるモデルたちの名前である。</p>
+<p class="lead en">Follow AI news long enough and you will occasionally wonder if you have wandered into a fish market. “Fugu” (pufferfish), “Namazu” (catfish), and “Sawara” (Spanish mackerel). It reads like a seasonal menu — but these are the names of AI models from Sakana AI, a Tokyo-based startup.</p>
+<p class="ja">元Google BrainのDavid Ha氏がCEOを務める同社の社名は、文字通り「魚の群れ」に由来する。AIの世界では、「とにかく大きくて強い1匹の巨大魚（単体の超巨大モデル）を作る」のが王道とされてきた。そんな中、Sakana AIはあえて「群れの知恵」で勝負する異色の存在だ。同社は2026年の秋から冬にかけて、立て続けに大きな手を打った。10月28日に企業向けプラットフォーム「Sakana API Platform」のアーリーアクセスを公式発表し、12月1日にはX（@SakanaAILabs）で正式提供の開始を宣言。それに先立つ10月26日には、新たな自社開発モデルシリーズ「Sakana Sawara（仮称）」の計画も発表している。魚の名前が並ぶこの2つの動き。実は、企業のAI活用における切実な悩みに対する、極めて現実的な回答になっているのだ。</p>
+<p class="en">Led by CEO David Ha, formerly of Google Brain, the company’s name literally evokes a school of fish. The AI world’s royal road has been building one enormous, mighty fish — a single gigantic model. Sakana AI deliberately bets instead on the wisdom of the school. This autumn into winter, it made a series of big moves: on October 28 it officially announced early access to its enterprise “Sakana API Platform”; on December 1 it declared the platform’s formal launch on X (@SakanaAILabs); and just before, on October 26, it unveiled plans for a new in-house model series, “Sakana Sawara” (tentative name). Behind the fishy names sit two very pragmatic answers to a pressing corporate worry.</p>
+<figure>
+<svg viewBox="0 0 760 260" role="img" aria-label="Sakana AIの二本柱ロードマップ図">
+<rect width="760" height="260" fill="#14202E" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">Sakana AI の二本柱（2026年10月〜2027年春）</text>
+<rect x="26" y="52" width="708" height="84" rx="10" fill="#0B3B5E"/>
+<text x="44" y="76" fill="#A8D8EA" font-size="13" font-weight="bold">柱1：編成と企業基盤（API Platform × Fugu）</text>
+<text x="44" y="100" fill="#E9EFF8" font-size="12.5">10/28 アーリーアクセス開始 → 12/1 正式提供（Fugu／Fugu Ultra）→ Namazu・Fugu Max は順次提供</text>
+<text x="44" y="122" fill="#9DB2CC" font-size="12">OpenAI互換API＋組織管理・監査ログ・予算上限・請求書払い・学習利用なし</text>
+<rect x="26" y="150" width="708" height="84" rx="10" fill="#14402E"/>
+<text x="44" y="174" fill="#A8D98A" font-size="13" font-weight="bold">柱2：自社事前学習モデル（Sawara）</text>
+<text x="44" y="198" fill="#E9EFF8" font-size="12.5">10/26 発表 → 2026年12月 Sawara Small（仮称）の事前学習開始 → 2027年春 ウェイト公開予定</text>
+<text x="44" y="220" fill="#9DB2CC" font-size="12">その先に Sawara Large（仮称）も計画中</text>
+</g></svg>
+<figcaption class="ja">図1：他社のAIを束ねる「編成」の柱と、ゼロから育てる「自前」の柱。二刀流の全体像。</figcaption>
+<figcaption class="en">Figure 1: Two pillars — orchestrating others’ AI, and growing its own from zero.</figcaption>
+</figure>
+
+<h2 class="ja">「コンセントを差し替えるだけ」で情シスが泣いて喜ぶAPI基盤</h2>
+<h2 class="en">An API Platform IT Departments Will Weep With Joy Over — “Just Swap the Plug”</h2>
+<p class="ja">まず注目したいのが、12月1日に正式提供が始まった「Sakana API Platform」だ。AIを業務に組み込んでいるエンジニアにとって、新しいプラットフォームへの乗り換えは、胃が痛くなる作業である。しかし、Sakana AIはこの基盤を「OpenAI互換のAPI」として設計した。既存システムの大がかりな改修を避け、接続先の差し替えを中心に移行できる仕組みだ。家電のコンセントを、別の電源タップに挿し替えるようなものである。さらに、企業の情報システム部門や法務担当者が「そうそう、これが欲しかったんだよ！」と膝を打ちそうな管理機能も揃っている。</p>
+<p class="en">Start with the Sakana API Platform, formally launched on December 1. For engineers embedding AI into business systems, switching platforms is normally stomach-churning work. Sakana designed this one as an OpenAI-compatible API: avoid the big rewiring, migrate mainly by swapping the endpoint — like moving a plug to a different power strip. And it packs the management features that make corporate IT and legal teams slap their knees in recognition:</p>
+<ul class="compact">
+<li class="ja">組織・ワークスペース単位の管理と、メンバーおよびAPIキーの一元管理</li>
+<li class="en">Organization and workspace management, with members and API keys administered centrally</li>
+<li class="ja">誰が何を触れるかを決めるロールベースのアクセス制御</li>
+<li class="en">Role-based access control deciding who can touch what</li>
+<li class="ja">監査のときに慌てずに済むCSVで出力できる監査ログ</li>
+<li class="en">Audit logs exportable as CSV, so audits stop being fire drills</li>
+<li class="ja">気づいたら請求額が青天井になる恐怖を防ぐ予算上限の設定</li>
+<li class="en">Budget caps against the horror of a runaway bill</li>
+<li class="ja">日本企業の経理が愛してやまない請求書払い</li>
+<li class="en">Invoice-based billing, beloved of Japanese accounting departments</li>
+<li class="ja">企業向け契約であるMSA（基本契約書）/DPA（データ処理契約）への対応</li>
+<li class="en">Enterprise paperwork covered: MSA and DPA agreements</li>
+<li class="ja">そして何より重要な、入力データをモデルの学習に使わないことの明記</li>
+<li class="en">And most importantly, a written promise that customer inputs are not used for training</li>
+</ul>
+<p class="ja">「すごいAIを作りました！」と技術力を誇るだけでなく、「これで社内の稟議（りんぎ）を通してください」と言わんばかりの気配りである。実務の現場をよく理解した布陣と言っていい。</p>
+<p class="en">Not just “look at our technology,” but “here, take this and get it through your internal approval process.” A lineup that understands how enterprises actually work.</p>
+
+<h2 class="ja">「Fugu」という指揮者モデル ― なぜ「一社依存」は危ないのか</h2>
+<h2 class="en">Fugu the Conductor — Why Single-Vendor Dependence Is Dangerous</h2>
+<p class="ja">このプラットフォームで最初に提供されるのが「Fugu」と「Fugu Ultra」だ。日本語特化の「Namazu」や、さらに上位の「Fugu Max」も順次提供予定となっている。ここで面白いのが、「Fugu」の正体である。Fuguは単体の巨大AIではない。専門用語では「オーケストレーション基盤モデル」と呼ばれる。噛み砕いて言えば、複数のフロンティアモデル（各社の最先端AI）を、課題に応じて編成・指揮する「指揮者」だ。オーケストラを想像してほしい。指揮者は自分でバイオリンを弾いたり、トランペットを吹いたりするわけではない。曲の展開に合わせて奏者に合図を送り、それぞれの力を引き出すのが仕事である。Fuguも同様に、国際会議ICLR 2026に採択された基盤研究「Trinity」と「Conductor」をベースに、各社の最先端AIを裏側で巧みに束ねる。特に「Fugu Ultra」は、品質を最優先したい難しい課題向けに仕立てられている。</p>
+<p class="en">First to arrive on the platform are Fugu and Fugu Ultra, with the Japanese-specialized Namazu and the higher-tier Fugu Max to follow. Fugu itself is the interesting beast: it is not a single giant AI. In technical terms it is an “orchestration foundation model” — in plain words, a conductor that assembles and directs multiple frontier models (each company’s cutting-edge AI) according to the task. Picture an orchestra: the conductor plays neither violin nor trumpet, but cues each player as the music unfolds and draws out the best performance. Fugu likewise orchestrates the frontier models behind the scenes, built on the research “Trinity” and “Conductor,” accepted at the international conference ICLR 2026. Fugu Ultra is tuned for difficult tasks where quality comes first.</p>
+<p class="ja">では、なぜわざわざ「指揮者」を挟むのか。Sakana AIの資料では、Fuguを「特定のAIベンダーの提供が止まるような事態への備え」、すなわち一社依存を回避するための仕組みとして位置づけている。これは決して絵空事ではない。実際、2026年6月には、米国の輸出管理命令を受けてAnthropicの最上位モデル2種への一般アクセスが停止した事例があると、複数のメディアが指摘している。自社の業務システムを特定の1社に頼り切っていたら、ある日突然、「今日から使えません」と梯子を外されるリスクがあるのだ。卵をひとつのカゴに盛らない。複数の最先端AIを指揮者の下で切り替え、編成できるようにしておく。Fuguの設計思想は、AI時代の現実的なリスクヘッジそのものである。</p>
+<p class="en">Why insert a conductor at all? Sakana’s materials position Fugu as insurance against the day a specific AI vendor’s service stops — an escape from single-vendor dependence. This is no thought experiment: in June 2026, under a U.S. export-control order, public access to Anthropic’s two most capable models was halted, as multiple outlets reported. If your business systems lean entirely on one vendor, the ladder can be pulled away overnight: “not available from today.” Do not put all the eggs in one basket; keep several frontier AIs switchable and arrangeable under a conductor. Fugu’s design philosophy is a pragmatic hedge for the AI era.</p>
+
+<h2 class="ja">正直な注意点：料金は「時価（非公開）」で審査制</h2>
+<h2 class="en">The Honest Caveat: Pricing Is “Market Price” (Undisclosed), With Screening</h2>
+<p class="ja">ここまで読むと、「今すぐ試してみよう！」と思うかもしれない。しかし、あらかじめ知っておきたい注意点がある。Sakana API Platformの料金は非公開なのだ。しかも、クレジットカードを登録すれば誰でもすぐに使えるわけではない。申し込み後に審査があり、準備が整った企業から順に案内される仕組みで、料金や条件もその際に個別に提示される。例えるなら、メニューに値段が書いていない「回らない寿司屋」である。入り口で案内を待ち、席についてから条件をすり合わせるスタイルだ。個人開発者が週末の趣味でサクッと触るというより、本格的な導入を検討する企業向けの仕立てである。このハードルは、あらかじめ頭に入れておきたい。</p>
+<p class="en">Tempted to try it right now? One caveat first: the platform’s pricing is not published. Nor can anyone start instantly with a credit card — there is an application and a review, companies are onboarded in order as capacity allows, and pricing and terms are shared individually at that point. Think of a high-end sushi counter with no prices on the menu: you wait to be seated, then discuss terms. It is tailored to companies seriously deploying AI, not to a hobbyist’s weekend experiment. Know the hurdle before you leap.</p>
+
+<h2 class="ja">もう一つの柱「Sawara」 ― 出汁から自分で取る国産モデル</h2>
+<h2 class="en">The Second Pillar, “Sawara” — A Homegrown Model, Stock From Scratch</h2>
+<p class="ja">他社の最先端AIを束ねる「指揮者」に加え、Sakana AIはもう一つの大きな柱を打ち立てようとしている。それが、2026年10月26日、東京・一橋講堂のシンポジウムで秋葉拓哉チーフサイエンティストが発表したモデルシリーズ「Sakana Sawara（仮称）」である。これまでの同社モデル（Namazuなど）は、すでに公開されているオープンモデルを土台に、追加学習（事後学習）で調整する手法で作られてきた。料理で言えば、市販の良質なベーススープに独自のスパイスを加え、絶品に仕上げるアプローチだ。対して「Sawara」は、モデルの基礎能力そのものを作る「事前学習」から自社で手がける。いよいよ、出汁（だし）を取るところから自前で始めるわけである。</p>
+<p class="en">Alongside the conductor of others’ AI, Sakana is raising a second pillar: the “Sakana Sawara” model series (tentative name), announced by Chief Scientist Takuya Akiba at a symposium at Hitotsubashi Hall, Tokyo, on October 26, 2026. Previous Sakana models such as Namazu were built by post-training — fine-tuning already-public open models. In cooking terms: taking a good commercial soup base and finishing it with your own spices. Sawara, by contrast, starts from pretraining — the stage that creates a model’s foundational abilities. The stock itself, made from scratch, in-house.</p>
+<p class="ja">最初のモデルとなる「Sawara Small（仮称）」は、2026年12月に事前学習を開始する。順調に進めば、2027年春にはウェイト（学習済みモデルの重みデータ）を公開する予定だという。さらに大きな「Sawara Large」も計画中とのことだ。他社モデルを束ねる指揮者（Fugu）と、一から自前で育てるモデル（Sawara）。この二刀流が揃うことで、Sakana AIの戦略はぐっと厚みを増す。</p>
+<p class="en">The first model, “Sawara Small” (tentative), begins pretraining in December 2026; if all goes well, its weights — the trained model’s parameter data — will be released in spring 2027. A larger “Sawara Large” is also planned. A conductor that orchestrates others’ models (Fugu), and a model raised from zero at home (Sawara): with both blades drawn, Sakana’s strategy gains real depth.</p>
+
+<h2 class="ja">「最強の1体」競争の先にある、「編成と備え」の時代</h2>
+<h2 class="en">Beyond the “Single Strongest” Race: the Era of Orchestration and Preparedness</h2>
+<p class="ja">これまでAI開発の世界では、どちらがより巨大なモデルを作れるかという「単体の力比べ」が主役だった。しかし、企業がAIをビジネスのインフラとして使い始めると、性能の高さと同じくらい、「止まらないこと」「管理できること」「特定の1社に振り回されないこと」が重要になる。複数の最先端AIを束ね、一社依存のリスクを抑える「Fugu」。企業導入の実務的なハードルを下げる「Sakana API Platform」。そして、ゼロからモデルの基礎を築く「Sawara」。Sakana AIが提示しているのは、巨大モデル競争とは別軸にある、「編成と備え」の競争である。1匹の巨大魚にすべてを託すのではなく、群れの知恵で荒波を乗りこなす。鮮魚店のような名前で思わず笑わせてくれるが、その戦略は驚くほど冷静で、現実的だ。</p>
+<p class="en">AI development has starred a simple contest: who can build the bigger model. But once companies run AI as business infrastructure, “it does not stop,” “it can be governed,” and “no single vendor can jerk us around” matter as much as raw performance. Fugu, orchestrating many frontier AIs to tame single-vendor risk. The Sakana API Platform, lowering the practical hurdles of enterprise adoption. And Sawara, building the foundation from zero. Sakana’s contest runs on a different axis from the giant-model race: orchestration and preparedness. Not entrusting everything to one giant fish, but riding the rough seas with the wisdom of the school. The fish-market names make you smile; the strategy underneath is strikingly calm and realistic.</p>
+<div class="callout">
+<p class="ttl ja">🐟 編集部の一行まとめ</p>
+<p class="ttl en">🐟 The Editors’ One-Liner</p>
+<p class="ja">最強の1匹を追う時代に、「群れ」と「出汁から自前」で勝負する会社が東京にいました。</p>
+<p class="en">In the age of chasing the single strongest fish, a Tokyo company is betting on the school — and on making its own stock from scratch.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Sakana AI 公式発表「Sakana API Platform、アーリーアクセスプログラムを開始」（2026-10-28、sakana.ai）／ @SakanaAILabs の正式提供発表（2026-12-01、Minutes of AI 経由で確認）</li>
+<li>Sakana Sawara 発表（2026-10-26、一橋講堂シンポジウム）／ Impress Watch（2026-10-28）ほか複数メディアの解説</li>
+<li>関連：Blog 006「部下が宇宙語を話すなら、通訳兼マネージャーを雇えばいい」（AIの役割分担＝オーケストレーションの話）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../free-ai-school/">AI会社が84時間かけて「うちの子の限界」を無料で教えてくれるらしい</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../free-ai-school/">An AI Company Will Spend 84 Hours Teaching You Its Own Product’s Limits — for Free</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
