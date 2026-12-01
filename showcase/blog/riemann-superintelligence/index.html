@@ -4,148 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1,700万行の証明を、まだ誰も読んでいない ― 超知能は「配管」で止まるのか | TTJ Blog</title>
-<meta name="description" content="リーマン予想の証明発表を受けてMetaのAI責任者Alexandr Wangが書いた「超知能が到来しつつある」を、証明の検証状況まで含めてファクトチェックしながらユーモアたっぷりに解説します。">
-<style>
-:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F}
-*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
-header{background:var(--navy);color:#F5F1E3;padding:56px 20px 44px}
+<meta name="description" content="Alexandr Wangの「超知能が到来しつつある」を、リーマン予想証明の検証済み事実で裏取りしながら読む。検証できることと理解できることの乖離、AI研究の自動化、社会へのハンドオーバー論。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
 header .wrap,main .wrap{max-width:820px;margin:0 auto}
-.eyebrow{color:var(--gold);font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px}
-h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px}
-.sub{color:#C7D2E2;font-size:.98rem;margin:0}
-.meta{margin-top:18px;font-size:.82rem;color:#8CA3C4;font-family:monospace}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
 main{padding:36px 20px 60px}
 h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
-h3{font-size:1.08rem;margin:26px 0 8px;color:var(--navy)}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
 p{margin:10px 0}
 .lead{font-size:1.06rem}
 .callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
 .callout.red{border-left-color:var(--red)}
 .callout.green{border-left-color:var(--green)}
-.callout .ttl{font-weight:700;color:var(--navy);margin:0 0 6px}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
 figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
 figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
 figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
 table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
 th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
 th{background:var(--navy);color:#F5F1E3}
 .ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
+ul.compact li{margin:4px 0}
 .src{font-size:.85rem;color:var(--mut)}
-a{color:#7a5d00}
+a{color:var(--link)}
 footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
 footer .wrap{max-width:820px;margin:0 auto}
 footer a{color:var(--gold-l)}
+.langbar{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#2B2A6E;--hdr2:#E85D9E;--hdr3:#F5B942}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--navy);color:#F5F1E3;border-radius:12px;padding:16px;text-align:center}
+.stat .n{font-size:1.6rem;font-weight:800;color:var(--gold-l)}
+.stat .l{font-size:.8rem;color:#C7D2E2}
 </style>
 </head>
-<body>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
 <header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 003 · SUPERINTELLIGENCE</p>
-<h1>1,700万行の証明を、<br>まだ誰も読んでいない</h1>
-<p class="sub">― 超知能は「配管」で止まるのか：Alexandr Wang の警告を読む ―</p>
-<p class="meta">元ネタ: Alexandr Wang（Meta AI責任者）の論考「Superintelligence is Arriving」（2026-11-22）／ 膨らまし: Gemini 4 Neon ／ 事実検証: 編集部（2026-12-01）</p>
+<h1 class="ja">1,700万行の証明を、<br>まだ誰も読んでいない</h1>
+<h1 class="en">A 17-Million-Line Proof That Nobody Has Read Yet</h1>
+<p class="sub ja">― 超知能は「配管」で止まるのか ―</p>
+<p class="sub en">— Will Superintelligence Stall at the “Plumbing”?</p>
+<p class="meta ja">元ネタ: Alexandr Wang の投稿「超知能が到来しつつある」（2026-11-22）／ ／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Source: Alexandr Wang’s post “Superintelligence is arriving” (2026-11-22) / Fact-check: the editors (2026-12-01). Figures contain Japanese labels; captions are translated.</p>
 </div></header>
 <main><div class="wrap">
+<figure class="hero"><img src="img/hero.webp" alt="素数の丘の上に虹色のゼロが直線状に並ぶカラフルなイラスト"></figure>
 
-<p class="lead">2026年11月20日、数学界に激震が走った。Anthropic の数学者 Levent Alpöge が、AI「Claude」と共に、167年間解けなかったリーマン予想の証明を発見したと発表したのだ。ただしその証明、人間の言葉では書かれていない。証明検証言語 Lean による<strong>約1,700万行のコード</strong>である。読める人間は、まだ一人もいない。</p>
-<p>その2日後、Meta のAI責任者 Alexandr Wang が書いた。「超知能が到来しつつある。これから1年間に人類がどう行動するかが、未来を決める」。大げさなポエムか、それとも本気の警告か。証明の検証状況まで含めて、笑いながら、しかし容赦なくファクトチェックしていく。</p>
+<p class="lead ja">2026年11月20日、数学界に激震が走った。Anthropic の研究者 Levent Alpöge が、AI「Claude」と共に、166年間未解決だったリーマン予想の証明を発表したのだ。翌21日、Lean の検証コミュニティは「証明は正しいと完全に確信している」と表明した。ところが――その証明を理解している人間は、まだ一人もいない。</p>
+<p class="lead en">On November 20, 2026, mathematics was rocked. Anthropic researcher Levent Alpöge announced — together with the AI “Claude” — a proof of the Riemann hypothesis, unsolved for 166 years. The next day, the Lean verification community declared itself “completely confident the proof is correct.” And yet — not a single human understands that proof. Not yet.</p>
+<p class="ja">Meta の Chief AI Officer、Alexandr Wang は11月22日、この出来事を起点に「超知能が到来しつつある」と題する長文を投稿した。本記事は彼の主張を、検証済みの事実と並べて読む。結論を先に言えば、彼の描く未来図の急所は「知能」ではなく、もっと泥臭い場所にある。</p>
+<p class="en">On November 22, Meta’s Chief AI Officer Alexandr Wang built a long post on this event, titled “Superintelligence is arriving.” This article reads his argument alongside the verified facts. Spoiler: the bottleneck in his future is not “intelligence” at all — it is somewhere much more mundane.</p>
 
-<figure>
-<svg viewBox="0 0 760 190" role="img" aria-label="1859年のリーマン予想提唱から2026年11月の証明発表とWang投稿までの年表">
-<rect width="760" height="190" fill="#0B1F3A" rx="8"/>
-<line x1="30" y1="95" x2="730" y2="95" stroke="#C9A227" stroke-width="3"/>
-<g font-family="sans-serif" font-size="12">
-<circle cx="70" cy="95" r="7" fill="#EEDDA0"/><text x="70" y="60" fill="#EEDDA0" text-anchor="middle" font-weight="bold">1859</text><text x="70" y="130" fill="#C7D2E2" text-anchor="middle">リーマン予想</text><text x="70" y="148" fill="#C7D2E2" text-anchor="middle">提唱</text>
-<circle cx="250" cy="95" r="7" fill="#EEDDA0"/><text x="250" y="60" fill="#EEDDA0" text-anchor="middle" font-weight="bold">2024-12</text><text x="250" y="130" fill="#C7D2E2" text-anchor="middle">o3 が AIME 96.7%</text><text x="250" y="148" fill="#C7D2E2" text-anchor="middle">「全部変わる」の予感</text>
-<circle cx="440" cy="95" r="7" fill="#EEDDA0"/><text x="440" y="60" fill="#EEDDA0" text-anchor="middle" font-weight="bold">2026-11-20</text><text x="440" y="130" fill="#C7D2E2" text-anchor="middle">Alpöge + Claude</text><text x="440" y="148" fill="#C7D2E2" text-anchor="middle">証明を発表</text>
-<circle cx="590" cy="95" r="7" fill="#EEDDA0"/><text x="590" y="60" fill="#EEDDA0" text-anchor="middle" font-weight="bold">11-21</text><text x="590" y="130" fill="#C7D2E2" text-anchor="middle">Lean / Mathlib が</text><text x="590" y="148" fill="#C7D2E2" text-anchor="middle">「正しいと確信」</text>
-<circle cx="700" cy="95" r="7" fill="#B3402A"/><text x="700" y="60" fill="#F2C4B8" text-anchor="middle" font-weight="bold">11-22</text><text x="700" y="130" fill="#F2C4B8" text-anchor="middle">Wang 投稿</text>
-</g></svg>
-<figcaption>図1：167年の沈黙が、わずか2年で破られた――ように見える年表。詳細は下のファクトチェックで。</figcaption>
-</figure>
-
-<h2>まず事件を整理する：何が起きたのか</h2>
-<p>リーマン予想は1859年に提唱され、素数の分布に関する数学最大の未解決問題として、 Clay 数学研究所のミレニアム懸賞問題（賞金100万ドル）にも選ばれてきた。Alpöge の証明は2026年10月6日から11月16日にかけて開発され、Lean のコード約1,700万行・17万5千ファイルとして公開された。一般化リーマン予想（Dirichlet L関数版）までカバーすると主張されている。</p>
-<p>そして発表の数時間後、Stanford の Ravi Vakil が「人間だけで書かれた」競合する証明（Alessandro Masullo による）まで緊急発表した。167年間誰も解けなかった問題に、同じ日に2つの証明が名乗りを上げるという、数学史でも前代未聞のドラマである。どちらが本物か、両方か――決着はまだ先だ。</p>
-
-<h2>Wang の主張：壁は「知能」から「配管」へ移った</h2>
-<p>Wang の論法はこうだ。前哨戦は2024年12月だった。OpenAI の o3 が、高校数学コンテスト AIME で <strong>96.7%（30問中29問正解）</strong>を叩き出した（前モデル o1 は83.3%、GPT-4o は約12%）。AIME の難問は、日常のエンジニアリングやビジネス課題より知的に難しい。つまり「生の知能」は、とっくに足りていたのではないか。そして今回、その遥か上の頂――リーマン予想――にまでAIが届いた。</p>
-<p>ならば残るボトルネックは何か。Wang の答えは、地味だ。</p>
-<figure>
-<svg viewBox="0 0 760 250" role="img" aria-label="知能の壁が突破され、ドメイン知識・配管・実験の3つの関門が残る図">
-<rect width="760" height="250" fill="#0B1F3A" rx="8"/>
-<g font-family="sans-serif">
-<rect x="30" y="60" width="180" height="120" rx="10" fill="#14305A" stroke="#B3402A" stroke-width="2"/>
-<text x="120" y="100" fill="#F2C4B8" text-anchor="middle" font-weight="bold" font-size="15">知能の壁</text>
-<text x="120" y="126" fill="#C7D2E2" text-anchor="middle" font-size="12">AIME 96.7% →</text>
-<text x="120" y="146" fill="#C7D2E2" text-anchor="middle" font-size="12">リーマン予想で突破？</text>
-<path d="M215 120 H265" stroke="#C9A227" stroke-width="3"/><path d="M255 112 L267 120 L255 128" fill="none" stroke="#C9A227" stroke-width="3"/>
-<rect x="280" y="30" width="200" height="52" rx="10" fill="#14305A" stroke="#C9A227"/><text x="380" y="62" fill="#EEDDA0" text-anchor="middle" font-size="13.5">関門1：ドメイン知識・文脈</text>
-<rect x="280" y="99" width="200" height="52" rx="10" fill="#14305A" stroke="#C9A227"/><text x="380" y="131" fill="#EEDDA0" text-anchor="middle" font-size="13.5">関門2：配管（実装の基盤）</text>
-<rect x="280" y="168" width="200" height="52" rx="10" fill="#14305A" stroke="#C9A227"/><text x="380" y="200" fill="#EEDDA0" text-anchor="middle" font-size="13.5">関門3：実験とフィードバック</text>
-<text x="530" y="110" fill="#C7D2E2" font-size="12.5">天才建築家が設計図を</text>
-<text x="530" y="132" fill="#C7D2E2" font-size="12.5">一瞬で描いても、現場で</text>
-<text x="530" y="154" fill="#C7D2E2" font-size="12.5">地面を掘って水道管を</text>
-<text x="530" y="176" fill="#C7D2E2" font-size="12.5">つながなければ、水は</text>
-<text x="530" y="198" fill="#EEDDA0" font-size="12.5">一滴も出ない。</text>
-</g></svg>
-<figcaption>図2：ボトルネックの移行。賢さの競争は終わり、泥臭い接続工事の競争が始まる。</figcaption>
-</figure>
-<p>特に効いてくるのが AI 研究そのものだ、と Wang は言う。AI研究の知的難易度はリーマン予想よりずっと低いはずだから、AIがAI研究を自動化し、自分で自分を改良する「再帰的自己改善」が始まる。走りながら自分のエンジンを改造するF1マシンである。生物学も、兵器も、経済学も、同じ加速に巻き込まれる。</p>
-
-<h2>ファクトチェック：証明は「確定」したのか</h2>
+<h2 class="ja">まず事実：リーマン予想「証明」の中身</h2>
+<h2 class="en">First, the Facts: What the Riemann “Proof” Actually Is</h2>
 <table>
-<tr><th>項目</th><th>状況（2026-12-01 編集部確認）</th></tr>
-<tr><td>Lean による機械検証</td><td><span class="ok">かなり進んでいる。</span>Lean FRO と Mathlib Initiative が11月21日に「証明は正しいと完全に確信している」と表明。Sutherland らの独立チェックでも大半が検証済み（11月22日時点で2件のテストが実行中）。</td></tr>
-<tr><td>人間による理解</td><td><span class="warn">まだゼロに近い。</span>数学者 Daniel Litt のまとめが秀逸だ。「Lean 証明はほぼ間違いなく正しい。そして、まだ誰も理解していない」。正しさの「認証」と「理解」が分離した、史上初の事件である。</td></tr>
-<tr><td>Clay 研究所の扱い</td><td><span class="mid">未解決のまま。</span>11月22日時点の報道では、ミレニアム問題のリストから外れていない。賞金100万ドルの行方は未定。</td></tr>
-<tr><td>検証された範囲</td><td><span class="mid">見出しより狭い。</span>検証が進んでいるのは Dirichlet L関数に対する一般化リーマン予想で、「一般化リーマン予想」全体ではない、という精密な指摘（Moritz の論考 “Certified Before Understood”）がある。</td></tr>
-<tr><td>「散文なら25万ページ」</td><td><span class="warn">冗談でした。</span>Alpöge 本人が11月23日に「あの数字はジョーク」と訂正。まじめに引用した記事が世界中に広まった後で。……本記事の Blog 001 の教訓（鵜呑みにするな）が、ここでも発動した。</td></tr>
-<tr><td>タイミングへの目線</td><td>発表は Anthropic の上場（11月19日）の翌日。本人は「皮肉な見方があることは承知しているが、それは誤りだ」と文書で述べている。Granville は公開された説明文書を「判読しにくい」と批判した。</td></tr>
+<tr><th><span class="ja">項目</span><span class="en">Item</span></th><th><span class="ja">内容（編集部確認）</span><span class="en">Details (editor-verified)</span></th></tr>
+<tr><td><span class="ja">誰が・いつ</span><span class="en">Who / when</span></td><td><span class="ja">Levent Alpöge（Anthropic）が Claude と共同で 2026-11-20 に発表。開発期間は 10月6日〜11月16日。</span><span class="en">Levent Alpöge (Anthropic), with Claude, announced November 20, 2026. Development ran October 6 – November 16.</span></td></tr>
+<tr><td><span class="ja">規模</span><span class="en">Scale</span></td><td><span class="ja">Lean 形式証明は約1,700万行・175,187ファイル。Dirichlet L関数に対する一般化リーマン予想も含むと主張。</span><span class="en">The Lean formal proof runs to about 17 million lines across 175,187 files, and claims to include the generalized Riemann hypothesis for Dirichlet L-functions.</span></td></tr>
+<tr><td><span class="ja">検証の状態</span><span class="en">Verification status</span></td><td><span class="ja">Lean FRO と Mathlib Initiative が「完全に確信」と表明（11-21）。大半は機械検証済み。ただし Clay 研究所の未解決リストからはまだ外れていない。</span><span class="en">Lean FRO and the Mathlib Initiative expressed complete confidence (Nov 21); most of the proof is machine-verified. The Clay Institute still lists the problem as unsolved.</span></td></tr>
+<tr><td><span class="ja">人間の理解</span><span class="en">Human understanding</span></td><td><span class="ja">追いついていない。「散文に直すと25万ページ超」という本人の発言は、後に本人が「冗談だった」と訂正。Andrew Granville は公開文書を「garbled（判読困難）」と批判した。</span><span class="en">Not there. The author’s “over 250,000 pages in prose” remark was later retracted by him as a joke. Andrew Granville criticized the public write-up as “garbled.”</span></td></tr>
+<tr><td><span class="ja">同じ日の競争者</span><span class="en">A rival, same day</span></td><td><span class="ja">Ravi Vakil 経由で、Alessandro Masullo（Stanford）の「人間だけによる」競合証明も出現した。</span><span class="en">Via Ravi Vakil, a competing human-only proof attempt by Alessandro Masullo (Stanford) also surfaced.</span></td></tr>
 </table>
-<p>要するに、Wang の「転機だ」という直感には強い根拠がある一方、「証明が確定し、超知能が来た」と短絡するのは早い。機械が「正しい」と言い、人間は「なぜかはまだ分からない」と言う――この奇妙な中間状態こそが、2026年11月の正確な現在地だ。</p>
-
-<h2>反論も聞こう：「証明」と「発明」は違う</h2>
 <div class="callout">
-<p class="ttl">🗣 NYU の Andrew Gordon Wilson の反論（要旨）</p>
-<p style="margin:0">「既存の予想を証明することと、微積分や一般相対性理論、量子力学を“発明”することは違う。創造性、センス、直観こそが違いを生む」。Wang の「人類史上最大の知的達成」という評価そのものへの異議である。検証可能な問題を解く力と、問題そのものを生み出す力は別物――この反論は、Wang の「残るのは配管だけ」という図式にも刺さる。新しい枠組みを発明する力は、「知能」側にまだ残っているかもしれない。</p>
+<p class="ttl ja">🧭 編集部の読み方：「検証済み」と「理解済み」は別の国</p>
+<p class="ttl en">🧭 The Editors’ Reading: “Verified” and “Understood” Are Different Countries</p>
+<p class="ja">Elan Moritz の論考「Certified Before Understood」が核心を突いている。今回 Lean が保証した範囲は Dirichlet L関数の GRH であり、「一般化リーマン予想」全体より狭い。そして何より、機械が「正しい」と言えることと、人間が「なぜ正しいか」を掴むことの間には、深い溝がある。証明は「認証（certified）」されたが、まだ「理解（understood）」されていない。これが2026年11月の正確な現在地だ。</p>
+<p class="en">Elan Moritz’s essay “Certified Before Understood” nails it. What Lean actually guarantees — the GRH for Dirichlet L-functions — is narrower than “the generalized Riemann hypothesis” as a whole. More importantly, there is a deep trench between a machine saying “this is correct” and a human grasping “why it is correct.” The proof has been certified, but not yet understood. That is the precise state of play in November 2026.</p>
 </div>
 
-<h2>Wang の本当の主張：「引き継ぐな」</h2>
-<p>面白いのは、Wang の結論が「だから急げ」ではないことだ。彼が批判するのは、業界に蔓延する「ASIは不可避、あとは安全にやるだけ」という怠惰な思考である。<strong>社会をAIに「引き継ぐ（handover）」な。全ての人間の主体性（agency）が高まる未来を、意図して設計せよ</strong>――これが結論だ。</p>
-<figure>
-<svg viewBox="0 0 760 240" role="img" aria-label="引き継ぎと主体性、2つの未来の分岐図">
-<rect width="760" height="240" fill="#0B1F3A" rx="8"/>
-<g font-family="sans-serif">
-<path d="M60 120 H300" stroke="#C9A227" stroke-width="3"/>
-<path d="M300 120 C380 120 380 60 470 60 M300 120 C380 120 380 180 470 180" fill="none" stroke="#C9A227" stroke-width="3"/>
-<rect x="480" y="30" width="250" height="60" rx="10" fill="#5A1F14" stroke="#B3402A"/>
-<text x="605" y="56" fill="#F2C4B8" text-anchor="middle" font-weight="bold" font-size="13.5">引き継ぎ（Handover）</text>
-<text x="605" y="78" fill="#C7D2E2" text-anchor="middle" font-size="12">優秀な執事に鍵と通帳を渡し、主人は居候に</text>
-<rect x="480" y="150" width="250" height="60" rx="10" fill="#14305A" stroke="#2E7D4F" stroke-width="2"/>
-<text x="605" y="176" fill="#DFF3E4" text-anchor="middle" font-weight="bold" font-size="13.5">主体性（Agency）</text>
-<text x="605" y="198" fill="#C7D2E2" text-anchor="middle" font-size="12">AIはパワードスーツ。着るのは人間、進むのも人間</text>
-<text x="60" y="100" fill="#EEDDA0" font-size="13">いま、ここ</text>
-<text x="60" y="160" fill="#8CA3C4" font-size="12">分岐は「これから1年」の選択で決まる、とWang</text>
-</g></svg>
-<figcaption>図3：2つの未来。性能の競争の先にあるのは、設計思想の競争である。</figcaption>
-</figure>
-<p>これは Blog 001 で扱った「認知的降伏」と、ぴったり重なる。個人がエージェントの出力を無批判に承認するのが認知的降伏なら、社会が判断そのものをAIへ引き継ぐのは、その文明スケール版だ。逆も真なりで、降伏しない個人の集まりだけが、「引き継がない社会」を作れる。</p>
+<h2 class="ja">Wang の主張：変化はここから始まる</h2>
+<h2 class="en">Wang’s Argument: Change Starts Here</h2>
+<p class="ja">Wang の読みはこうだ。リーマン予想のような「知能の壁」が崩れ始めた以上、残るギャップは知能そのものではない。それは<strong>領域知識、実世界の「配管（plumbing）」、そして実験の回し方</strong>だ、という。AI が研究自体を自動化し始めれば、改善が改善を呼ぶ再帰的自己改善のループに入る。だからこそ彼は、社会の側が AI に「引き継ぎ（handover）」をしてはならない、と強く警告する。運転席を明け渡すな、というわけだ。</p>
+<p class="en">Wang’s reading goes like this. Now that “walls of intelligence” like the Riemann hypothesis are starting to crack, the remaining gap is not intelligence itself. It is <strong>domain knowledge, real-world “plumbing,” and how experiments get run</strong>. Once AI begins automating research itself, improvement calls forth improvement — a recursive self-improvement loop. Which is why he warns so strongly: society must not perform a “handover” to AI. Do not vacate the driver’s seat.</p>
+<p class="ja">比喩で言えばこうなる。超知能は「頭のいい新人」が無限に増えるようなものだが、その新人が働くには、実験室の鍵、水道、電気、発注書のフォーマット――つまり配管が要る。頭脳の増産は指数関数的でも、配管工事は線形にしか進まない。ボトルネックは移動するのであって、消えるのではない。</p>
+<p class="en">In metaphor: superintelligence is like hiring an unlimited number of brilliant new researchers — but each of them still needs lab keys, water, electricity, and purchase-order forms. Plumbing. Brains can scale exponentially; plumbing work only scales linearly. The bottleneck moves; it does not disappear.</p>
 
-<h2>まとめ：証明は終わった。読解はこれからだ</h2>
-<p>167年越しの証明は、機械によって「正しい」と認証され、人間による「理解」はこれから始まる。Wang の言う通りなら、勝負は知能から、配管・実験・そして「どんな未来を意図するか」へ移った。1,700万行の証明書を前にして人類に残された仕事は、意外なほど人間的だ。読むこと、疑うこと、そして引き継がないこと。</p>
-<p>なお最後に、正直な留保を。Wang は Meta の超知能部門の責任者であり、この文章は中立な観測記録ではなく、立場のある主張だ。だからこそ面白いし、だからこそ本記事は彼の言う「転機」を、検証状況つきでお渡しした。判断は――もちろん、読者の主体性に委ねる。</p>
+<h2 class="ja">反論も置いておく：予想の証明は「発明」ではない</h2>
+<h2 class="en">The Counterargument: Proving a Conjecture Is Not Inventing Calculus</h2>
+<p class="ja">NYU の Andrew Gordon Wilson は11月23日、冷静な反論を投稿した。既存の予想を証明することは、微積分や相対論を「発明」することとは違う、という指摘だ。予想の証明は、答えの存在が既に強く疑われている問いへの到達であり、問いの立て方そのものを変えるブレークスルーとは性質が異なる。また AI の進歩の物差しとして o3 の例も引ける。2024年12月の o3 は AIME 2024 で 96.7% を記録し（o1 は 83.3%、GPT-4o は約12〜13%）、FrontierMath では 2% から 25.2% へ跳ねた。確かに急峻だが、「跳ねた先に何があるか」は依然として測り方次第である。</p>
+<p class="en">NYU’s Andrew Gordon Wilson posted a calm rebuttal on November 23: proving an existing conjecture is not the same as inventing calculus or relativity. A proof reaches a destination whose existence was already strongly suspected; it does not change the questions themselves. The yardsticks deserve care, too. OpenAI’s o3 (December 2024) scored 96.7% on AIME 2024 (o1: 83.3%; GPT-4o: ~12–13%) and jumped from 2% to 25.2% on FrontierMath. Steep, certainly — but what lies beyond the jump still depends on how you measure.</p>
 
-<h3>出典・参考</h3>
+<h2 class="ja">まとめ：運転席と配管</h2>
+<h2 class="en">Conclusion: The Driver’s Seat and the Plumbing</h2>
+<ul class="compact">
+<li class="ja">リーマン予想の証明は「機械検証済み・人間の理解は未達」という、史上初の種類の出来事として起きた。</li>
+<li class="en">The Riemann proof happened as a first-of-its-kind event: machine-verified, humanly not yet understood.</li>
+<li class="ja">Wang の急所は知能ではなく配管と引き継ぎ。ボトルネックは頭脳から実装へ移動する。</li>
+<li class="en">Wang’s crux is not intelligence but plumbing and the handover. The bottleneck shifts from brains to implementation.</li>
+<li class="ja">反論（予想の証明 ≠ 発明）も成立する。だからこそ「認証されたが理解されていない」という現在地の言い方が一番正確だ。</li>
+<li class="en">The counterargument (proving ≠ inventing) also stands. Which is why “certified but not understood” is the most accurate description of where we are.</li>
+</ul>
+<p class="ja">姉妹記事 Blog 001 の言葉を借りれば、これは人類規模の「認知的降伏」テストでもある。証明を「分かったこと」にせず、検証と理解の距離を正直に測り続ける側にいたい。</p>
+<p class="en">In the language of our sister article, Blog 001, this is also a species-scale test of cognitive surrender. The task is not to file the proof under “understood,” but to keep honestly measuring the distance between verification and understanding.</p>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
 <ul class="src">
-<li>Alexandr Wang の論考（X投稿、2026-11-22、ユーザ提供の原文・和訳に基づく）</li>
-<li>Wikipedia, “Proof of the Riemann hypothesis”（Alpöge の証明、Lean検証の経緯）</li>
-<li>Nature, “Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis”, 2026-11</li>
-<li>Phys.org, “The sacred object in mathematics: The Riemann hypothesis, AI and a proof no human can read”, 2026-11-23</li>
-<li>Elan Moritz, “Certified Before Understood”, 2026-11（検証範囲と認証／理解の分離について）</li>
-<li>o3 の AIME 2024 スコア 96.7%（OpenAI 発表、2024-12-20）</li>
-<li>本記事の見出し・比喩・図解アイデアの一部は Gemini 4 Neon（Google AI Ultra）で生成し、数字と事実は上記ソースで検証のうえ編集した（2026-12-01）。</li>
+<li class="ja">Alexandr Wang の投稿「超知能が到来しつつある」（2026-11-22、ユーザ提供の原文・和訳に基づく）</li>
+<li class="en">Alexandr Wang, “Superintelligence is arriving” (2026-11-22; based on the user-provided original and translation)</li>
+<li class="ja">Levent Alpöge らのリーマン予想証明と Lean 検証に関する報道・一次情報（Anthropic、Lean FRO、Mathlib Initiative、2026-11-20〜23）</li>
+<li class="en">Reporting and primary sources on the Alpöge et al. Riemann proof and Lean verification (Anthropic, Lean FRO, Mathlib Initiative, Nov 20–23, 2026)</li>
+<li>Elan Moritz, “Certified Before Understood” (2026-11)</li>
+<li class="ja">Andrew Gordon Wilson の反論投稿（2026-11-23）／ OpenAI o3 発表資料（2024-12-20）</li>
+<li class="en">Andrew Gordon Wilson’s rebuttal post (2026-11-23) / OpenAI’s o3 announcement materials (2024-12-20)</li>
 </ul>
 </div></main>
-<footer><div class="wrap">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 関連：<a href="../cognitive-surrender/">認知的降伏しないための生存マニュアル</a>・<a href="../software-foil/">ソフトウェアはアルミホイルになる</a></div></footer>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../../">Showcase に戻る</a> ／ 次の記事：<a href="../rsa-2048-rumor/">RSA-2048の噂を因数分解する</a></span><span class="en">TTJ Blog — <a href="../../">Back to Showcase</a> / Next: <a href="../rsa-2048-rumor/">Factoring the RSA-2048 Rumor</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
 </body>
 </html>
