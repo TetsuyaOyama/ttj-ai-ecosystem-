@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「デカいモデルが偉い」時代、終了のお知らせ？ ― CellGemmaがGPU 1枚でがん研究を加速する | TTJ Blog 031</title>
+<meta name="description" content="Google DeepMindのオープン基盤モデルCellGemmaを解説。昨年の6分の1サイズ（実効約45億パラメータ）でGPU 1枚で動き、ヒト遺伝子約2万×低分子化合物1.5万の100万回超シミュレーションからGPNMBを増やす候補薬を絞り込み、甲状腺がん細胞株とCAR-T細胞でラボ検証までつなげた話。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#083344;--hdr2:#0E7490;--hdr3:#D97742}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 031 · AI × MEDICINE</p>
+<h1 class="ja">「デカいモデルが偉い」時代、終了のお知らせ？ GPU 1枚でがん細胞を丸裸にするGoogle DeepMindの『CellGemma』がヤバい</h1>
+<h1 class="en">The “Bigger Model Wins” Era Is Over? CellGemma Strips Cancer Cells Bare on a Single GPU</h1>
+<p class="sub ja">― 6分の1サイズのオープンモデルが、100万回の仮想実験で「ステルスがん細胞」への目印を見つけた ―</p>
+<p class="sub en">— A one-sixth-size open model ran a million virtual experiments to put a target back on stealth cancer cells</p>
+<p class="meta ja">出典： サンダー・ピチャイ氏とデミス・ハサビス氏のX投稿（2026-12-02）／ Google公式ブログ「CellGemma: Predicting cell responses to help accelerate cancer research」（2026-12-01）</p>
+<p class="meta en">Sources: X posts by Sundar Pichai and Demis Hassabis (Dec 2, 2026); Google’s official blog post “CellGemma: Predicting cell responses to help accelerate cancer research” (Dec 1, 2026)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">2026年12月1日、AI界隈とバイオ界隈の両方が「ちょっと待って、それ本当？」と二度見するような発表がありました。Google DeepMindが、新しいオープン基盤モデル「CellGemma」を公開したのです。しかも、サンダー・ピチャイCEOとデミス・ハサビス氏が揃ってXで発表するという力の入れよう。</p>
+<p class="lead en">On December 1, 2026, both the AI world and the biotech world did a double take. Google DeepMind released a new open foundation model, CellGemma — announced on X by CEO Sundar Pichai and Demis Hassabis themselves.</p>
+<p class="ja">「どうせまた、スーパーコンピュータを何台も繋がないと動かない巨大モデルでしょ？」と思ったあなた。残念ながら（あるいは幸いなことに）、その予想は外れています。今回の主役であるCellGemmaは、ワークステーションのGPU 1枚でローカル実行できるサイズ。それでいて、ヒトの細胞が薬などの治療候補にどう反応するかを予測し、がん研究を加速させるために生まれた、本気のプロ仕様モデルです。しかも、ウェイトはApache 2.0で公開済み。太っ腹にもほどがあります。</p>
+<p class="en">“Another giant model that needs a warehouse of supercomputers, right?” Wrong — happily. CellGemma runs locally on a single workstation GPU, yet it is a serious professional model built to predict how human cells respond to candidate treatments and to accelerate cancer research. And its weights are already public under Apache 2.0. Generous is an understatement.</p>
+<p class="ja">一体、何が起きているのでしょうか。この「小さくてヤバいAI」の正体を、じっくり解剖していきましょう。</p>
+<p class="en">So what exactly is going on? Let us dissect this small but formidable AI.</p>
+
+<h2 class="ja">1. 何が起きたのか：細胞の“リアクション芸”を予測するAI</h2>
+<h2 class="en">1. What Happened: An AI That Predicts How Cells React</h2>
+<p class="ja">がん研究や創薬の世界で難しいのは、「この薬を細胞に入れたら、一体どう反応するのか？」を確かめる作業です。細胞という生き物は、引っ越し先や隣人の顔ぶれ次第で態度をコロコロ変える、気難しい住人のようなもの。実際に試してみるまで、大人しく従うのか、それとも逆ギレして暴走するのか分かりません。</p>
+<p class="en">The hard part of cancer research and drug discovery is finding out how a cell will react when you give it a drug. A cell is like a temperamental tenant who changes attitude depending on the neighbourhood and the neighbours — you never know whether it will comply quietly or throw a tantrum until you try.</p>
+<p class="ja">CellGemmaは、そんなヒト細胞のリアクションを事前に予測するためのオープン基盤モデルです。特徴的なのは、予測できる介入（＝細胞へのちょっかいのかけ方）の幅広さ。以下の4種類をまとめて扱えます。</p>
+<p class="en">CellGemma is an open foundation model that predicts those reactions in advance. Its striking feature is the breadth of interventions — ways of poking a cell — that it handles in one model:</p>
+<ul class="compact">
+<li><span class="ja"><strong>低分子薬</strong>（いわゆる一般的なお薬）</span><span class="en"><strong>Small-molecule drugs</strong> (ordinary medicines)</span></li>
+<li><span class="ja"><strong>サイトカイン</strong>（免疫細胞同士がやり取りするシグナル）</span><span class="en"><strong>Cytokines</strong> (signals immune cells exchange with each other)</span></li>
+<li><span class="ja"><strong>CRISPRによる遺伝子への介入</strong>（遺伝子をいじって反応を見る手法）</span><span class="en"><strong>CRISPR genetic perturbations</strong> (editing genes to watch the response)</span></li>
+<li><span class="ja"><strong>患者腫瘍データ由来の実治療</strong></span><span class="en"><strong>Real-world treatments</strong> drawn from patient tumour data</span></li>
+</ul>
+<p class="ja">さらに注目すべきは、遺伝子変化の組み合わせも同時にモデル化できる点です。「この遺伝子がこう変わっていて、そこにこの薬を入れたらどうなる？」そんな複雑な掛け算まで、AIの中でシミュレーションできてしまうのです。</p>
+<p class="en">Even better, it can model combinations of genetic changes at once. “This gene changed like this — now what happens if we add this drug?” Even that kind of compound question can be simulated inside the AI.</p>
+
+<h2 class="ja">2. なぜ「小さいモデル」で勝負できるのか？</h2>
+<h2 class="en">2. Why a “Small” Model Can Compete</h2>
+<p class="ja">最近のAIニュースを眺めていると、「パラメータ数は大きければ大きいほど偉い」という風潮があります。しかしCellGemmaは、その流れに逆らうようなダイエットに成功しました。ベースとなるのはGemma 4 E4Bアーキテクチャで、実効約45億パラメータ。Google DeepMindがイェール大学と共同で昨年発表した27Bモデル「Cell2Sentence-Scale」の後継にあたり、サイズは昨年の約6分の1です。</p>
+<p class="en">AI news lately worships parameter counts — bigger is better. CellGemma went on a diet instead. Built on the Gemma 4 E4B architecture with roughly 4.5 billion effective parameters, it succeeds last year’s 27B Cell2Sentence-Scale model (built with Yale University) at about one-sixth the size.</p>
+<p class="ja">「6分の1に縮んだら、頭も悪くなったんじゃ……」と疑いたくなるところですが、学習データは5億6,400万を超える細胞状態という圧倒的なボリューム。小柄な体格に、膨大な細胞の挙動パターンをみっちり詰め込んでいます。気になる性能は、学習に使用していないデータによるテストで、真の生物学的シグナルを48.9%回収。単純な統計平均（ベースライン）の32.7%と比較すると、約50%多く真のシグナルを捉えたことになります。「だいたい平均するとこんな反応でしょ」と答える占い師と、細胞ごとのクセを見抜こうとするプロファイラーの違い、といったところでしょうか。</p>
+<p class="en">“One-sixth the size — one-sixth the brains?” Not so: it was trained on more than 564 million cell states, an enormous volume of cellular behaviour packed into a small frame. On held-out test data it recovered 48.9% of true biological signal, versus 32.7% for a simple statistical-average baseline — about 50% more signal captured. The difference between a fortune-teller answering “about average, probably” and a profiler who reads each cell’s quirks.</p>
+<p class="ja">そして何より重要なのが、ワークステーションのGPU 1枚でローカル実行でき、ウェイトがApache 2.0で公開されていることです。巨大なクラウド環境を持たない大学の研究室やバイオ系チームでも、手元のマシンで、自分たちの研究テーマに合わせた細胞シミュレーションを実行できるようになったのです。</p>
+<p class="en">Most important of all: it runs locally on one workstation GPU, and the weights are open under Apache 2.0. University labs and biotech teams without giant cloud budgets can now run cell simulations for their own research questions on the machine under their desk.</p>
+
+<h2 class="ja">3. 100万回の仮想実験と、ラボでの「ステルス解除」作戦</h2>
+<h2 class="en">3. A Million Virtual Experiments, Then a “Stealth-Off” Operation in the Lab</h2>
+<p class="ja">「でも、AIの予測なんて机上の空論でしょ？」そう疑うのは、健全な科学リテラシーというものです。Google DeepMind側もそのツッコミは百も承知だったようで、ペンシルベニア大学などの学術パートナーと組み、大規模な検証を行いました。取り組んだのは、「ヒト遺伝子 約2万 × 低分子化合物 1.5万」という組み合わせによる、100万回超のシミュレーションです。現実のラボで試験管を振っていたら、予算も時間も人生も、いくつあっても足りません。</p>
+<p class="en">“AI predictions are just armchair theory, surely?” — a healthy scientific instinct. DeepMind clearly expected the jab, and teamed up with academic partners including the University of Pennsylvania for a massive check: over one million simulations spanning roughly 20,000 human genes and 15,000 small-molecule compounds. Shaking that many test tubes in a real lab would take more budgets, time, and lifetimes than anyone has.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="100万回超の仮想実験ファネル">
+<rect width="760" height="300" fill="#0A2530" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">100万回超の仮想実験： 絞り込みのじょうご</text>
+<rect x="90" y="56" width="580" height="44" rx="8" fill="#155E75"/>
+<text x="380" y="84" fill="#F5F1E3" font-size="14" text-anchor="middle">ヒト遺伝子 約2万 × 低分子化合物 1.5万</text>
+<path d="M380 100 V118" stroke="#E8B34B" stroke-width="3"/><path d="M370 110 L380 124 L390 110" fill="#E8B34B"/>
+<rect x="150" y="126" width="460" height="44" rx="8" fill="#0E7490"/>
+<text x="380" y="154" fill="#F5F1E3" font-size="14" text-anchor="middle">CellGemma で 100万回超のシミュレーション</text>
+<path d="M380 170 V188" stroke="#E8B34B" stroke-width="3"/><path d="M370 180 L380 194 L390 180" fill="#E8B34B"/>
+<rect x="210" y="196" width="340" height="44" rx="8" fill="#B4532A"/>
+<text x="380" y="224" fill="#F5F1E3" font-size="14" text-anchor="middle">優先候補： GPNMBを増やす薬（NVP-BHG712等）</text>
+<path d="M380 240 V258" stroke="#E8B34B" stroke-width="3"/><path d="M370 250 L380 264 L390 250" fill="#E8B34B"/>
+<text x="380" y="288" fill="#7FD1C0" font-size="13" font-weight="bold" text-anchor="middle">ラボ検証： 甲状腺がん細胞株でGPNMB増加 → CAR-T細胞が排除に成功</text>
+</g></svg>
+<figcaption class="ja">図1： 100万回超のシミュレーションから優先候補を絞り込み、現実のラボ検証までつなげた流れ。</figcaption>
+<figcaption class="en">Figure 1: From over a million simulations to a shortlist of candidate drugs — and then to real lab validation.</figcaption>
+</figure>
+<p class="ja">この仮想実験で探したのは、「腫瘍細胞の表面にある抗原『GPNMB』を増やす候補薬」でした。なぜ、そんな薬を探す必要があったのでしょうか。がん治療には「CAR-T細胞」という、がん細胞を狙い撃ちにする強力な免疫細胞を使うアプローチがあります。ところが、がん細胞の表面に目印となる抗原（ここではGPNMB）が少ないと、せっかくのCAR-T細胞も標的を見つけられず、空振りしてしまいます。</p>
+<p class="en">The virtual screen hunted for drugs that increase GPNMB, an antigen on the tumour cell surface. Why? CAR T therapy uses engineered immune cells that snipe cancer cells — but if the target marker on the surface is scarce, the CAR T cells cannot find their enemy and swing at air.</p>
+<p class="ja">そこでCellGemmaの出番です。「敵がステルス迷彩を着て隠れているなら、別の薬で無理やり蛍光ベスト（GPNMB）を着せてから、CAR-T細胞に狙撃させればいいじゃないか」。この作戦を実現するため、100万回超のシミュレーションから有望な薬を絞り込みました。そして、いよいよ現実のラボでの検証です。CellGemmaが弾き出した優先候補（NVP-BHG712等）を甲状腺がん細胞株に試したところ、予測通り、細胞表面のGPNMB発現が増加しました。さらに、前処理を施した腫瘍細胞にヒトGPNMB CAR-T細胞を作用させると、見事に腫瘍細胞が排除されたのです。</p>
+<p class="en">Enter CellGemma. “If the enemy hides in stealth camouflage, force it into a fluorescent vest — more GPNMB — and then let the CAR T snipers fire.” The million-plus simulations narrowed the field to promising candidates. Then came the real lab: the prioritised compounds (NVP-BHG712 among them) were applied to thyroid cancer cell lines, and, as predicted, surface GPNMB increased. When human GPNMB CAR T cells were then introduced, the pre-treated tumour cells were eliminated.</p>
+<p class="ja">CAR-T細胞単独では排除できなかったというから、まさにAIが見つけ出した「前処理のひと手間」が勝負を分けた形です。仮想空間での100万回超の実験が、現実のシャーレの中で結果につながった瞬間でした。</p>
+<p class="en">CAR T cells alone had failed to eliminate them — the AI-found “one extra step” of pre-treatment made the difference. A million virtual experiments, cashed out in a real petri dish.</p>
+
+<h2 class="ja">4. 注意点と今後の展望：まだ「ゴール」ではない</h2>
+<h2 class="en">4. Caveats and Outlook: Not the Finish Line Yet</h2>
+<p class="ja">ここまで読むと「がん治療の完全勝利だ！」とテンションが上がりそうですが、科学の世界で大切なのは、できていることと、まだできていないことの線引きです。今回の検証は、あくまでラボの細胞株レベルの話であり、実際の患者さんに対する効果はまだ確立していません。シャーレの中でうまくいった作戦が、複雑な人体でも同じように安全かつ効果的に働くのか。それは、これから長い検証プロセスを経て確かめる必要があります。</p>
+<p class="en">Tempting as it is to declare total victory over cancer, science demands a line between what is shown and what is not. This validation happened in lab cell lines; efficacy in actual patients is not yet established. Whether a trick that works in a dish works safely inside a complex human body must be proven through a long validation process.</p>
+<p class="ja">それでも、今回のCellGemmaの発表が持つインパクトは大きいでしょう。</p>
+<p class="en">Even so, the impact of this release is large:</p>
+<ul class="compact">
+<li><span class="ja"><strong>小型化と実用性</strong>： 昨年の約6分の1（実効約45億パラメータ）まで小型化し、GPU 1枚でローカル実行できる</span><span class="en"><strong>Smaller and practical</strong>: one-sixth of last year’s size (~4.5B effective parameters), running locally on a single GPU</span></li>
+<li><span class="ja"><strong>研究環境の開放</strong>： Apache 2.0でのオープン公開により、世界中の研究者が利用できる</span><span class="en"><strong>Open to everyone</strong>: Apache 2.0 weights any researcher in the world can use today</span></li>
+<li><span class="ja"><strong>仮想実験から実証へ</strong>： 100万回超の仮想実験から有望な候補（NVP-BHG712等）を見つけ出し、ラボでの検証につなげた</span><span class="en"><strong>From virtual to verified</strong>: a million-plus simulations produced candidates (such as NVP-BHG712) that held up in the lab</span></li>
+</ul>
+<p class="ja">「巨大なAIをテック大手が独占して研究する」フェーズから、「軽量で高精度なオープンモデルを、世界中の研究者が自分のデスクのGPUで回し、実験の当たりをつける」フェーズへ。CellGemmaが変えようとしているのは、単なるAIモデルのサイズではありません。がん研究のワークフローそのものです。もちろん、GPU 1枚でがん治療が完結するわけではありません。しかし、そのGPU 1枚が、現実のラボで次に何を試すべきかを教えてくれる。モデルは約6分の1に縮みましたが、研究の可能性まで縮んだわけではないのです。</p>
+<p class="en">The phase of “giant AI monopolised by tech giants” is giving way to “lightweight, accurate open models that researchers everywhere run on the GPU on their desk to aim their experiments.” What CellGemma changes is not just a model’s size — it is the workflow of cancer research itself. One GPU will not cure cancer on its own. But that one GPU can now tell a real lab what to try next. The model shrank to a sixth; the possibilities did not.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">モデルは6分の1に縮んだ。でも、研究の「当たりの付け方」は、むしろ大きくなった。</p>
+<p class="en">The model shrank to one-sixth. The researcher’s aim got bigger.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Google公式ブログ「CellGemma: Predicting cell responses to help accelerate cancer research」（Google DeepMind、Shekoofeh Azizi氏、2026-12-01） <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">blog.google</a></li>
+<li>サンダー・ピチャイ氏（@sundarpichai）のX投稿（2026-12-02、約47万回表示） <a href="https://x.com/sundarpichai/status/2127810568619012413">x.com/sundarpichai</a></li>
+<li>デミス・ハサビス氏（@demishassabis）のX投稿（2026-12-02） <a href="https://x.com/demishassabis/status/2127850794989109276">x.com/demishassabis</a> ／ Google Gemma公式（@googlegemma）の発表投稿 <a href="https://x.com/googlegemma/status/2127811367784915213">x.com/googlegemma</a></li>
+<li>報道による裏取り： SiliconANGLE、The Deep View、unite.ai の各記事（2026-12-01）。性能数値（48.9% vs 32.7%）はプレプリント報道に基づく</li>
+<li>当ブログ関連記事： <a href="../sakana-orchestra/">Blog 015「サカナAI」</a>（生物に学ぶAI）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../be-more-ambitious/">Blog 030「もっと野心的になれ」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../be-more-ambitious/">Blog 030: Be More Ambitious</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
