@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ソフトウェアは世界を食べた。今、飢え死にしつつある | TTJ Blog</title>
+<meta name="description" content="Andrew Wilkinson氏の長編X記事『Software Ate the World. Now It's Starving to Death.』（Blog 002のアルミホイル論の大幅拡張・続編）を解説。死ぬのはソフトではなくマージンと堀。Adobe旗艦7アプリを10日でクローンした男、Excel再構築が2031年に8秒になる外挿、焦点と座席課金の死、高級アルミ皿の職人の運命。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#2F2A32;--hdr2:#5E4A6B;--hdr3:#E8A13A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 029 · SOFTWARE</p>
+<h1 class="ja">「ソフトウェアは世界を食べた。今、飢え死にしつつある」 ― 20年間SaaSで飯を食ってきた男が鳴らす、アルミホイルとボロいフォード・トーラスの挽歌</h1>
+<h1 class="en">“Software Ate the World. Now It’s Starving to Death” — A Requiem from the Man Who Ate SaaS for Twenty Years</h1>
+<p class="sub ja">― 死ぬのはソフトウェアではない。マージンと堀と、作り手の財産だ ―</p>
+<p class="sub en">— What dies is not software. It is margins, moats, and the makers’ fortunes</p>
+<p class="meta ja">出典： Andrew Wilkinson氏（@awilkinson）のX記事「Software Ate the World. Now It's Starving to Death.」（当ブログ Blog 002 の続編）</p>
+<p class="meta en">Source: Andrew Wilkinson’s (@awilkinson) X essay “Software Ate the World. Now It’s Starving to Death.” — the sequel to our Blog 002</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="秋のブドウ畑と夕景の写真"></figure>
+
+<p class="lead ja">かつてシリコンバレーで最も有名な予言といえば、「ソフトウェアは世界を食べる（Software is eating the world）」だった。世界中のあらゆる産業がソフトウェアに置き換わり、コードを書く者たちが富を独占する。そんな黄金時代が、永遠に続くかのように見えた。ところが最近、X（旧Twitter）に投下された1本の長文記事が、テック業界の胃袋をキリキリと痛ませている。タイトルは『Software Ate the World. Now It's Starving to Death.（ソフトウェアは世界を食べた。今、飢え死にしつつある）』。投稿は約75.5万回表示され、2,300件のいいねと、4,800件ものブックマークを集めた。いいねの倍以上もブックマークされているあたり、読者の「笑えないけど、とりあえず保存して震えよう」という切実な心理が透けて見える。</p>
+<p class="lead en">Silicon Valley’s most famous prophecy used to be “software is eating the world.” Every industry replaced by software, riches monopolised by those who write code — a golden age that looked eternal. Then a long essay landed on X and started gnawing at the industry’s stomach: “Software Ate the World. Now It’s Starving to Death.” Some 755,000 views, 2,300 likes, and 4,800 bookmarks — more than double the likes. You can feel the readers’ mindset: “not funny, but I’ll save it and tremble later.”</p>
+<p class="ja">書いたのは、Tiny共同創業者のAndrew Wilkinson氏（@awilkinson）だ。実はこの記事、以前当ブログの「Blog 002（アルミホイル論）」で紹介した短い投稿とは別物で、同じ論を大幅に拡張した長編の続編にあたる。この警告がタチの悪い――もとい、無視できない――理由は、同氏がAIを売りたい側のポジショントークをしているわけではない点にある。同氏は過去20年間、「儲かる地味なソフトウェア企業を買って放置し、複利で育てる」という仕事で飯を食ってきた、バリバリの当事者なのだ。その当事者が、こう言い切った。「ソフトウェアはカテゴリとして基本的に終わった。我々は肖像画家の集まりで、カメラが登場してしまった」。肖像画家たちが「いや、油絵ならではの温かみが……」と議論している横で、カメラがシャッターを切っているようなものである。</p>
+<p class="en">The author is Andrew Wilkinson (@awilkinson), co-founder of Tiny. This essay is not the short post behind our Blog 002 (the aluminium-foil theory) — it is a greatly expanded long-form sequel to the same argument. What makes the warning hard to dismiss is that Wilkinson is not selling AI. For twenty years he has made his living buying profitable, boring software companies, leaving them alone, and letting them compound. And this insider says it flatly: “Software is basically over as a category. We’re a guild of portrait painters, and the camera just showed up.” It is the sound of a camera shutter clicking while the portrait painters debate the warmth of oils.</p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="堀が蒸発する3ステップ">
+<rect width="760" height="250" fill="#241E2A" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">「堀」が蒸発する3ステップ（同氏の描く未来）</text>
+<rect x="26" y="56" width="216" height="120" rx="8" fill="#3B2A3A"/>
+<text x="40" y="84" fill="#E8A13A" font-size="13" font-weight="bold">① これまで</text>
+<text x="40" y="110" fill="#F5F1E3" font-size="13">ユーザー → 検索・比較</text>
+<text x="40" y="132" fill="#F5F1E3" font-size="13">→ SaaS契約</text>
+<text x="40" y="158" fill="#C9B8D9" font-size="12">高い移行コストとロックインが堀</text>
+<rect x="272" y="56" width="216" height="120" rx="8" fill="#4A3560"/>
+<text x="286" y="84" fill="#E8A13A" font-size="13" font-weight="bold">② 3年間の橋</text>
+<text x="286" y="110" fill="#F5F1E3" font-size="13">ユーザー → AI製クローン</text>
+<text x="286" y="132" fill="#F5F1E3" font-size="13">（オープンソース）</text>
+<text x="286" y="158" fill="#C9B8D9" font-size="12">DL・移行・学習の摩擦が残る</text>
+<rect x="518" y="56" width="216" height="120" rx="8" fill="#5E4A6B"/>
+<text x="532" y="84" fill="#E8A13A" font-size="13" font-weight="bold">③ 絶滅イベント</text>
+<text x="532" y="110" fill="#F5F1E3" font-size="13">ユーザー → プロンプト</text>
+<text x="532" y="132" fill="#F5F1E3" font-size="13">意図を横取りし、その場で生成</text>
+<text x="532" y="158" fill="#C9B8D9" font-size="12">乗り換えすら起きない</text>
+<text x="26" y="212" fill="#9DB2CC" font-size="12">Excel再構築の外挿（同氏）： 2027年 7時間 → 2028年 57分 → 2029年 8分 → 2030年 1分 → 2031年 8秒</text>
+</g></svg>
+<figcaption class="ja">図1：堀の蒸発3段階。クローンはまだ「橋」。本命はプロンプトボックスが意図を上流で横取りすること。</figcaption>
+<figcaption class="en">Figure 1: Three stages of moat evaporation. Clones are only a bridge; the extinction event is the prompt box intercepting intent upstream.</figcaption>
+</figure>
+
+<h2 class="ja">死ぬのはソフトではない。マージンと「プライベートジェット」だ</h2>
+<h2 class="en">What Dies Is Not Software — It’s Margins and Private Jets</h2>
+<p class="ja">Wilkinson氏はまず、投資家Brad Gerstner氏の有名な物差しを持ち出す。「モデルが賢くなるほど良くなるビジネスを所有せよ」。この基準でソフトウェア業界を見渡したとき、同氏によれば「95%を見渡しても、モデルが賢くなって良くなるものはほとんど思いつかない」という。むしろ、モデルが賢くなるほど、自分たちの商売が削られていくビジネスばかりだ。ただし、ここで誤解してはいけない。ソフトウェアという存在そのものが消滅する、と言っているわけではない。同氏によれば、「死ぬのはソフトウェアそのものではない。マージンと堀と、作り手の財産だ」。分かりやすいのが、レコード店の例えである。音楽ストリーミングの普及後も、レコード店は地球上から完全に消えたわけではない。今でも街角にはレコード店がある。しかし、1995年にプライベートジェットを飛ばしていた大手レコードチェーンのオーナーは、今やボロいフォード・トーラスに乗っているのだという。産業は残る。だが、かつてそこにあった「旨味」と「富」は消え去る。実際、同氏が列挙する「破壊の跡」は、なかなかに凄惨である。</p>
+<p class="en">Wilkinson starts with investor Brad Gerstner’s famous yardstick: “Own businesses that get better as models get smarter.” Surveying software by that standard, he says that across 95% of it he can barely think of anything that improves as models improve — most of it gets shaved away instead. But do not misread him: he is not saying software itself disappears. “It’s not software that dies. It’s the margins, the moats, and the fortunes of the people who made it.” The record-store analogy makes it vivid. Streaming did not erase record stores from the earth — they still exist on street corners. But the chain owner who flew a private jet in 1995 now drives a beat-up Ford Taurus. The industry remains; the gravy and the wealth do not. And the trail of destruction he lists is grim:</p>
+<ul class="compact">
+<li><span class="ja"><strong>Stack Overflow</strong>： 月間質問数がピークの20万超から約1,400へ、99%減</span><span class="en"><strong>Stack Overflow</strong>: monthly questions down 99%, from a peak above 200,000 to about 1,400</span></li>
+<li><span class="ja"><strong>Chegg</strong>： ChatGPTに存在理由を吸収され、従業員の3分の2を解雇。時価総額140億ドルの99%を失った</span><span class="en"><strong>Chegg</strong>: its reason to exist absorbed by ChatGPT; two-thirds of staff laid off; 99% of a $14B market cap gone</span></li>
+<li><span class="ja"><strong>SaaS市場全体</strong>： Anthropicの「Claude Cowork」と11のプラグイン発表により、SaaSの時価総額2,850億ドルが48時間で蒸発したとされる</span><span class="en"><strong>The SaaS market</strong>: Anthropic’s “Claude Cowork” and 11 plugins reportedly evaporated $285B of SaaS market value in 48 hours</span></li>
+<li><span class="ja"><strong>AIネイティブ勢の脱落</strong>： 評価額15億ドルだったJasperはChatGPT CanvasとClaude Projectsによって骨抜きにされ、Notion MailはAIメールアプリを静かに閉鎖。TomeもClaude ArtifactsとChatGPTのインライン生成を受けてプレゼンアプリを閉鎖した</span><span class="en"><strong>Even the AI natives fell</strong>: Jasper ($1.5B valuation) gutted by ChatGPT Canvas and Claude Projects; Notion Mail quietly shut its AI mail app; Tome closed its presentation app after Claude Artifacts and ChatGPT’s inline generation</span></li>
+</ul>
+<p class="ja">「AIを使えば大丈夫」と胸を張っていたAIラッパー企業すら、モデル本体のアップデートという津波に飲み込まれているのである。</p>
+<p class="en">Even the AI-wrapper companies that puffed their chests — “we use AI, we’re safe” — are being swallowed by the tsunami of the base models’ own updates.</p>
+
+<h2 class="ja">Adobe帝国の60%を10日で再現した男と、「8秒のExcel」</h2>
+<h2 class="en">The Man Who Rebuilt 60% of Adobe’s Empire in 10 Days — and the 8-Second Excel</h2>
+<p class="ja">「そうは言っても、長年の歴史を持つ巨大ソフトウェアの牙城は崩せないだろう」と思いたくなる。だが、同氏が紹介する事例は、その希望をあっさり粉砕する。Brandon Thomasというエンジニアが、Claudeを使い、Adobeの旗艦7アプリ（Photoshop＝PhotoCraft、Premiere、After Effects、Illustrator、Lightroom、InDesign、Acrobat）のクリーンルーム・オープンソース・Rust製クローン「ArtCraft」を、わずか約10日で構築したのだという。しかもPhotoCraftは、レイヤー付きの.psdファイルを開けるだけでなく、AIエージェントがアプリ全体を駆動できるよう、配線まで済んでいる。これに対し、ネット上では「ブラシが重い！ まだPhotoshopの60%くらいだ！」というツッコミも飛んだらしい。しかし、Wilkinson氏はバッサリ切り捨てる。「論点が違う。AIサブスク1つで、1人の男がAdobe帝国の60%を10日で再現したのだ」。</p>
+<p class="en">You want to believe the fortresses of giant, decades-old software are safe. Wilkinson’s example crushes that hope. An engineer named Brandon Thomas used Claude to build “ArtCraft” — clean-room, open-source, Rust clones of Adobe’s seven flagship apps (Photoshop as PhotoCraft, Premiere, After Effects, Illustrator, Lightroom, InDesign, Acrobat) — in about ten days. PhotoCraft even opens layered .psd files and is wired so AI agents can drive the whole application. The internet’s retort: “The brush is heavy! It’s only 60% of Photoshop!” Wilkinson’s dismissal: “That’s not the point. One man, with one AI subscription, reproduced 60% of Adobe’s empire in ten days.”</p>
+<p class="ja">さらに恐ろしいのは、こうしたオープンソースのクローンですら、同氏に言わせれば「3年間の橋」にすぎないという点だ。クローンにはまだ、「ダウンロードして、データを移行して、使い方を覚える」という摩擦が残っている。本当の絶滅イベントは、「乗り換えすら起きない」ことだという。ChatGPTやClaudeがユーザーの意図を上流で横取りし、必要なツールそのものを、その場で生成してしまうからだ。同氏の外挿試算によれば、Excelの再構築にかかる時間は、次のように縮まっていくという。</p>
+<p class="en">More frightening still: in Wilkinson’s telling, even these open-source clones are only “a three-year bridge.” Clones still carry friction — download, migrate, learn. The real extinction event is that no switch happens at all: ChatGPT and Claude intercept the user’s intent upstream and generate the tool itself, on the spot. His extrapolation for rebuilding Excel:</p>
+<ul class="compact">
+<li><span class="ja">2027年：7時間</span><span class="en">2027: 7 hours</span></li>
+<li><span class="ja">2028年：57分</span><span class="en">2028: 57 minutes</span></li>
+<li><span class="ja">2029年：8分</span><span class="en">2029: 8 minutes</span></li>
+<li><span class="ja">2030年：1分</span><span class="en">2030: 1 minute</span></li>
+<li><span class="ja">2031年：8秒</span><span class="en">2031: 8 seconds</span></li>
+</ul>
+<p class="ja">もはや、カップ麺が出来上がるのを待つほどの時間すら必要ない。「競合に乗り換えるのではない。プロンプトボックスから出ることすらない」という未来である。</p>
+<p class="en">Soon you won’t even wait as long as instant noodles take. “You don’t switch to a competitor. You never leave the prompt box.”</p>
+
+<h2 class="ja">「焦点」の死と、「眼球1つ月100ドル」の終焉</h2>
+<h2 class="en">The Death of Focus — and of “$100 a Month per Eyeball”</h2>
+<p class="ja">これまで、小さなソフトウェア会社が生き残るための最大の防御策は「焦点（フォーカス）」だった。「大企業はこんな小さなニッチ市場にわざわざリソースを割けない」という理屈である。しかし今や、プログラマもPMもデザイナーも、「希少な人頭」から「無限のバックグラウンド計算」へと変わり、機会費用という概念が消えつつある。同氏の言葉を借りれば、こうなる。「昨日のChatGPTは最良のCRMを推薦した。明日のChatGPTはあなたの事業にぴったりのCRMを構築し、30秒でデータを移し、数分の一のコストで運用する」。そして、トドメを刺すのが「座席課金（Per Seat）」の死である。20年間、B2Bソフトは「人間の眼球1つにつき月100ドル」というビジネスモデルで稼いできた。しかし、マネージャー1人とAIエージェント5体が30人分の仕事をこなすようになれば、会社との契約自体は残っても、29席分は容赦なく解約される。そもそも同氏によれば、大半の企業向けソフトは「SQLの上にメニューとボタンを並べた迷路」にすぎない。人間が作業のループから外れ、AIエージェントが直接データを扱うようになれば、「UI」の90%は不要になるという。私たちが毎日せっせとクリックしている無数のボタンは、人間という不器用な生き物のための補助輪だったのである。</p>
+<p class="en">Small software companies survived on one great defence: focus — “big companies can’t be bothered with a niche this small.” But programmers, PMs and designers have turned from scarce heads into infinite background compute, and opportunity cost is evaporating. In his words: “Yesterday ChatGPT recommended the best CRM. Tomorrow ChatGPT builds the CRM that fits your business, migrates your data in thirty seconds, and runs it for a fraction of the cost.” Then comes the coup de grâce: the death of per-seat pricing. For twenty years B2B software earned “$100 a month per human eyeball.” If one manager plus five AI agents do the work of thirty people, the contract may survive — but 29 seats get cancelled without mercy. And most enterprise software, he argues, is just a maze of menus and buttons laid over SQL; once humans leave the loop and agents touch the data directly, 90% of the “UI” is unnecessary. The countless buttons we click every day were training wheels for an awkward species: us.</p>
+
+<h2 class="ja">高級アルミ皿の職人は全員消えた</h2>
+<h2 class="en">Every Craftsman of the King’s Aluminium Plates Is Gone</h2>
+<p class="ja">ここで、Blog 002の元ネタでもある「アルミの喩え」の完全版が登場する。200年前、アルミニウムは世界で最も希少で貴重な金属の1つだった。王様は最高級の「アルミの皿」で国賓をもてなし、格下の客には、より安かった「金の皿」を出したという。ところが、化学者がボーキサイトから安くアルミを抽出する方法を見つけた瞬間、世界は一変した。今の私たちは、アルミホイルをビリッとちぎり、残り物のサンドイッチを包んでゴミ箱に捨てる。現在の世界のアルミ産業は、1800年代より無限に大きい。しかし、王様のために高級アルミ皿を作っていた職人は全員消えた。今儲かっているのは、安い電力と巨大な産業規模を持つ者だけだ。Wilkinson氏が描くソフトウェア産業の未来も、これと同じである。20年間、SaaSを守ってきた「堀」は、コードの素晴らしさではなかった。乗り換えコスト、汚いデータ移行の手間、ロックイン。つまり、「消費者の怠惰さ」によって機能していただけだという。AIが製品をその場で再構築し、データ移行まで自動化してしまえば、その堀は蒸発する。ソフトウェア事業は、薄利で無限の競争が続く「eコマース」のようになるのだ。しかも、最上流のプロンプトボックスを握るAIラボは、顧客がソフトウェアを探し始める前に、すでにその顧客を奪っている。同氏は、記事をこう締めくくる。「ソフトウェアは消えない。10年後には今の10億倍のソフトウェアがある。しかしそれはeコマースとアルミホイルになる」「奴らはあなたのミルクシェイクを飲む。全部飲み干そうとしている」。ソフトウェアの量が爆発的に増えることと、ソフトウェア企業が豊かになることは、必ずしも同じではない。アルミホイルに包まれたサンドイッチをかじりながら、自分のビジネスが「高級アルミ皿」ではないか、一度じっくり点検してみる時期が来ているのかもしれない。</p>
+<p class="en">Here arrives the full version of the aluminium parable behind Blog 002. Two hundred years ago, aluminium was among the rarest, most precious metals on earth: kings served state guests on aluminium plates, while lesser guests got (cheaper) gold. Then chemists found how to extract it cheaply from bauxite, and the world flipped. Today we tear off aluminium foil, wrap leftover sandwiches, and throw it away. The world’s aluminium industry is infinitely larger than in the 1800s — yet every craftsman who made fine aluminium plates for kings is gone. Only those with cheap power and enormous industrial scale make money now. Wilkinson’s software future is the same shape. For twenty years, SaaS’s moat was never the quality of its code: it was switching costs, dirty data migrations, and lock-in — in short, it worked because customers were lazy. When AI rebuilds products on the spot and automates the migration too, the moat evaporates, and software becomes e-commerce: thin margins, infinite competition. Worse, the AI labs holding the prompt box at the very top of the funnel take the customer before the customer even starts looking. He closes: “Software doesn’t disappear. In ten years there will be a billion times more of it. It will just be e-commerce and aluminium foil.” “They are drinking your milkshake. All of it.” An explosion in the amount of software is not the same as software companies getting rich. Biting into a foil-wrapped sandwich, it may be time to check whether your own business is a fine aluminium plate.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">ソフトウェアは増える。儲けは減る。王の皿を作る職人か、電力と規模を持つ工場か――自分の居場所を確認する一篇。</p>
+<p class="en">Software will multiply; profits will thin. Are you the craftsman of the king’s plates — or the factory with cheap power and scale?</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Andrew Wilkinson氏（@awilkinson）のX記事「Software Ate the World. Now It's Starving to Death.」（status/2127434438682542350、約75.5万回表示・2,300いいね・4,800ブックマーク）。本文中の各社の被害状況・試算は同氏の記述に基づく</li>
+<li>当ブログ関連記事： <a href="../software-foil/">Blog 002「SaaSは『王様の食器』から『アルミホイル』へ」</a>（本稿はその長編続編の解説）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../learn-by-correction/">「恥をかいた回数」を数える最速学習法</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../learn-by-correction/">Count Embarrassments, Not Hours</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
