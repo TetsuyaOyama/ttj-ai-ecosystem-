@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「AIが暗号を破った！」とネットが震えた1週間 ― 銀河級アルゴリズムと格子暗号 | TTJ Blog</title>
+<meta name="description" content="Anthropic の未公開Claudeが格子暗号の理論論文4本を発表。ML-KEM／ML-DSAへの量子アルゴリズムは「銀河級」に非実用的で、CIRGは「2の1000乗回の量子演算でも足りない」と評価。噂と事実を分けて解説します。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout.red{border-left-color:var(--red)}
+.callout.green{border-left-color:var(--green)}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#14402E;--hdr2:#2E7D5B;--hdr3:#C9A227}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 009 · AI × CRYPTOGRAPHY</p>
+<h1 class="ja">「AIが暗号を破った！」とネットが震えた1週間</h1>
+<h1 class="en">The Week the Internet Shook: “AI Broke Encryption!”</h1>
+<p class="sub ja">― 蓋を開けたら、解読に「銀河級」の根気が必要な283ページの論文だった ―</p>
+<p class="sub en">— Inside the Box: a 283-Page Paper Whose Attack Needs “Galactic” Patience</p>
+<p class="meta ja">元ネタ: Anthropic 公式発表（2026-11-30）と CIRG（暗号専門家21人）の初期評価 ／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Sources: Anthropic’s official announcement (Nov 30, 2026) and the CIRG panel’s initial assessment / Fact-check: the editors (2026-12-01)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="森に差し込む木漏れ日の写真"></figure>
+
+<p class="lead ja">2026年11月後半、インターネットの片隅——とりわけセキュリティやAIに関心の高い人たちのタイムライン——が、妙なざわつきに包まれた。「どうやらAIが、現代の暗号を破ってしまったらしい」。そんな不穏な噂が、約1週間にわたって駆け巡ったのである。</p>
+<p class="lead en">In late November 2026, a corner of the internet — especially the timelines of security and AI watchers — grew uneasy. “Apparently, an AI has broken modern encryption.” The rumor ran for about a week.</p>
+<p class="ja">「暗号が破られた」と聞けば、誰だって落ち着かない。ネットバンキングのパスワードを今すぐ変えるべきか。それとも、いっそタンス預金に切り替えるべきか。そんな根拠のない焦りが広がりかけた11月30日、ついに噂の震源地である Anthropic が口を開いた。公開されたのは、格子暗号に関する4本の理論論文。そして、この数学的発見を成し遂げたのは、<strong>未公開の社内研究版 Claude モデル</strong>だった。</p>
+<p class="en">“Encryption is broken” unsettles anyone. Change your banking password now? Switch to cash under the mattress? As that groundless anxiety spread, on November 30 the rumor’s source — Anthropic — finally spoke. It released four theoretical papers on lattice cryptography. And the discovery behind them was made by <strong>an unreleased, internal research version of Claude</strong>.</p>
+<p class="ja">結論から先に言おう。今回の発見によって、あなたのクレジットカード情報や秘密のメッセージが危険にさらされたわけではない。ただし、「なんだ、大したニュースじゃない」とブラウザを閉じるのは少し早い。今回の出来事は、私たちが想像していたよりもずっと奇妙で、笑ってしまうほど壮大な「未来の予告編」だったのだ。</p>
+<p class="en">The conclusion first: this discovery does not put your credit card or your private messages in danger. But closing the tab with “much ado about nothing” would be too hasty. The episode is stranger than we imagined — a trailer for the future, at a scale that makes you laugh.</p>
+
+<h2 class="ja">283ページの「鈍器」が示した、理論上の抜け道</h2>
+<h2 class="en">A 283-Page Blunt Instrument Points at a Theoretical Loophole</h2>
+<p class="ja">Anthropic が公開した4本のうち、主役となる論文は、なんと283ページに及ぶ大作である。印刷すれば、ちょっとした鈍器として使えそうな厚さだ。この論文が標的にしたのは、「ML-KEM（FIPS 203）」と「ML-DSA（FIPS 204）」という2つの次世代暗号標準の数学的基盤に関わる「Module-LWE」系の問題だ。名前はやたらと仰々しいが、この2つは、将来強力な量子コンピュータが登場しても破られにくいよう設計された「ポスト量子暗号」の代表格である。</p>
+<p class="en">Of the four papers, the star runs to 283 pages — thick enough, printed, to serve as a blunt instrument. Its target: the Module-LWE family of problems underpinning two next-generation standards, ML-KEM (FIPS 203) and ML-DSA (FIPS 204). Behind the grandiose names, these are the flagship “post-quantum” schemes, designed to resist even powerful future quantum computers.</p>
+<p class="ja">この強固な守りに対し、社内研究版 Claude は「準多項式時間」で解くことができる、新しい量子アルゴリズムを提示した。専門用語を噛み砕けば、これまで「解くのに絶望的なほど時間がかかる」と考えられていた難問に対して、理論上、劇的なショートカットとなり得る道筋を見つけてしまったのである。これだけを聞けば、公開前に「AIが暗号を破った！」という噂が一人歩きしたのも無理はない。しかし、数学の世界には「理論上は解ける」と「現実に解ける」の間に、とてつもなく深い溝がある。</p>
+<p class="en">Against that fortress, the internal Claude proposed a new quantum algorithm that solves the problem in “quasi-polynomial time.” In plain words: for a puzzle long considered hopelessly slow to solve, it found a path that could, in theory, be a dramatic shortcut. Hearing only this, the pre-release rumor writes itself. But in mathematics, between “solvable in theory” and “solvable in reality” yawns an enormous gulf.</p>
+
+<h2 class="ja">あまりにも「銀河級」すぎる計算コスト</h2>
+<h2 class="en">A Computational Cost Too “Galactic” to Use</h2>
+<p class="ja">今回のアルゴリズムには、暗号学者たちが苦笑いしながら使う、ある形容詞がぴったり当てはまる。「銀河級（galactic）」に非実用的、というものだ。たとえるなら、AIが「徒歩よりもはるかに速く移動できるワープ装置の設計図」を発明したようなものである。理論上は、確かに画期的なショートカットだ。ところが、起動に必要な燃料を計算してみると、銀河系を丸ごと燃やしてもまったく足りない。そんなオチである。</p>
+<p class="en">Cryptographers have a wry adjective for results like this: “galactic” — as in, galactic-scale impractical. Imagine an AI inventing the blueprint for a warp drive, vastly faster than walking. A genuine shortcut, in theory. Then you compute the fuel needed to switch it on, and burning the entire Milky Way would not be enough. That is the punchline.</p>
+<p class="ja">実際、今回の論文を評価した外部の暗号専門家21人からなるグループ「CIRG」は、きわめて明快な見解を示している。曰く、<strong>「2の1000乗回の量子演算をもってしても、最小の標準パラメータである ML-KEM-512 や ML-DSA-44 には遠く及ばない」</strong>。「2の1000乗」という数字は、人間の直感を軽々と超越している。1秒間に1回サイコロを振り、宇宙が終わるまで続けても、まだ準備運動すら終わっていないような途方もない回数だ。しかも、標準パラメータの下では、既存の最良の攻撃手法と比べても桁違いに計算コストが高い。つまり、実世界の暗号を破る道具としては、今のところまったく使い物にならないのである。</p>
+<p class="en">The CIRG panel — 21 outside cryptographers convened to assess the work — was blunt: <strong>even 2^1000 quantum operations would fall far short against the smallest standardized parameters, ML-KEM-512 and ML-DSA-44</strong>. Two to the thousandth power defeats human intuition: roll a die once a second until the universe ends and you have not finished the warm-up. Worse, at standard parameters the new method costs orders of magnitude more than the best attacks already known. As a tool against real-world encryption, it is, for now, entirely unusable.</p>
+<p class="ja">さらに面白いことに、同時に公開された残り3本の論文は、別の種類の格子暗号である「非構造格子」に対する信頼を、むしろ高める内容だった。AIが「こっちの鍵には銀河級の抜け道があるよ」と指摘する一方で、「あっちの鍵はやっぱり頑丈だね」と太鼓判を押してみせた格好だ。</p>
+<p class="en">The twist: the other three papers actually raise confidence in a different family, unstructured lattices. The AI pointed at one key and said “there is a galactic loophole here,” while stamping the other “still solid.”</p>
+<figure>
+<svg viewBox="0 0 760 230" role="img" aria-label="11月16日の事前共有から11月30日の公開までのタイムライン図">
+<rect width="760" height="230" fill="#0C241A" rx="8"/>
+<g font-family="sans-serif">
+<rect x="26" y="70" width="200" height="88" rx="10" fill="#14305A" stroke="#3E7CB1" stroke-width="2"/><text x="126" y="100" fill="#DCE9F7" text-anchor="middle" font-size="14.5" font-weight="bold">11月16日</text><text x="126" y="124" fill="#C7D2E2" text-anchor="middle" font-size="11.5">外部の暗号研究者と</text><text x="126" y="142" fill="#C7D2E2" text-anchor="middle" font-size="11.5">米政府へ事前共有（裏側）</text>
+<path d="M226 114 H300" stroke="#C9A227" stroke-width="4"/><path d="M292 104 L306 114 L292 124 Z" fill="#C9A227"/>
+<rect x="308" y="70" width="144" height="88" rx="10" fill="#4A1410" stroke="#B3402A" stroke-width="2"/><text x="380" y="100" fill="#F2C4B8" text-anchor="middle" font-size="14.5" font-weight="bold">公開前1週間</text><text x="380" y="124" fill="#C7D2E2" text-anchor="middle" font-size="11.5">「AIが暗号を</text><text x="380" y="142" fill="#C7D2E2" text-anchor="middle" font-size="11.5">破った？」と噂が拡散</text>
+<path d="M452 114 H526" stroke="#C9A227" stroke-width="4"/><path d="M518 104 L532 114 L518 124 Z" fill="#C9A227"/>
+<rect x="534" y="70" width="200" height="88" rx="10" fill="#1E3A12" stroke="#7BA23F" stroke-width="2"/><text x="634" y="100" fill="#DFF3E4" text-anchor="middle" font-size="14.5" font-weight="bold">11月30日</text><text x="634" y="124" fill="#C7D2E2" text-anchor="middle" font-size="11.5">論文4本＋Lean 4検証を</text><text x="634" y="142" fill="#C7D2E2" text-anchor="middle" font-size="11.5">GitHubで公開（種明かし）</text>
+<text x="380" y="196" fill="#8CA3C4" text-anchor="middle" font-size="12">表のパニックと、裏の冷静な精査は、同時に進んでいた</text>
+</g></svg>
+<figcaption class="ja">図1：公開までの2週間。噂が走る表側と、専門家が精査する裏側。</figcaption>
+<figcaption class="en">Figure 1: The two weeks before release — public panic on the surface, quiet expert review underneath.</figcaption>
+</figure>
+
+<h2 class="ja">忖度ゼロの採点官「Lean 4」と、抜かりない事前根回し</h2>
+<h2 class="en">Lean 4, the Grader That Never Flatters — and Careful Groundwork</h2>
+<p class="ja">「どうせAIがそれっぽい数式を並べて、知ったかぶり（ハルシネーション）をしているだけでは？」そう疑う人もいるだろう。283ページもの難解な数学論文をAIが書いたと言われれば、まずはそこを疑うのが健全な態度である。しかし、Anthropic はそこにも抜かりがなかった。論文とともに、プログラミング言語兼・定理証明支援系である「Lean 4」を用いた、主要命題132件の形式検証を GitHub でまるごと公開したのだ。</p>
+<p class="en">“Surely the AI just strung together plausible-looking formulas — a hallucination?” A fair suspicion: when told an AI wrote 283 pages of hard mathematics, doubt is the healthy response. Anthropic had an answer ready. Alongside the papers, it published a full formal verification in Lean 4 — a programming language and proof assistant — covering 132 main statements, all on GitHub.</p>
+<p class="ja">Lean 4 は、言わば「絶対に忖度しない、世界一融通の利かない数学の採点官」である。AIが書いた証明に論理の飛躍やごまかしがあり、証明が成立していなければ、容赦なくエラーを吐く。その厳しいチェックを主要命題132件についてクリアしたうえで公開したのだから、単なる「AIの妄想」とは一線を画す数学的成果である。また、パニックを防ぐための段取りも丁寧だった。Anthropic は公開の2週間前、11月16日の時点で、外部の暗号研究者と米政府に内容を事前共有していた。ネット上で「暗号が破られたのではないか」と噂が飛び交っていた1週間。その裏側では、すでに専門家たちが冷静に論文を精査し、「これは銀河級だから落ち着いていい」と確認作業を進めていたわけだ。</p>
+<p class="en">Lean 4 is the world’s most inflexible mathematics grader — it never flatters. If a proof has a logical leap or a gap, it spits out an error, however confident the formulas look. Passing that check on 132 main statements separates this from “AI fantasy.” The choreography was equally careful: two weeks before release, on November 16, Anthropic had already shared the results with outside cryptographers and the US government. During the very week the rumors flew, experts were calmly verifying the papers and confirming: it is galactic — everyone can relax.</p>
+
+<h2 class="ja">私たちが今やるべきことは「いつも通り」の備え</h2>
+<h2 class="en">What To Do: The Usual, Sensible Preparations</h2>
+<p class="ja">では、このニュースを受けて、一般のユーザーや企業のエンジニアは何をすべきなのか。Anthropic 自身の推奨は、拍子抜けするほど王道で堅実だ。</p>
+<p class="en">So what should users and engineers actually do? Anthropic’s own recommendations are almost anticlimactically orthodox:</p>
+<ul class="compact">
+<li class="ja">ポスト量子暗号への移行を、これまで通り続けること</li>
+<li class="en">Keep migrating to post-quantum cryptography, as planned</li>
+<li class="ja">従来の暗号とポスト量子暗号を組み合わせる「ハイブリッド構成」を採用すること</li>
+<li class="en">Use hybrid setups that combine classical and post-quantum schemes</li>
+<li class="ja">いざという時に暗号方式を素早く切り替えられる設計（暗号アジリティ）にしておくこと</li>
+<li class="en">Build for crypto-agility — the ability to swap algorithms quickly if one is ever found wanting</li>
+</ul>
+<p class="ja">玄関のドアに「昔ながらの頑丈な鍵」と「最新のスマートロック」を両方取り付ける。そして、万が一どちらかに弱点が見つかっても、ドアノブごと数分で交換できるようにしておく。今回の件で慌てて鍵を捨てる必要はない。ただし、いつでも鍵を付け替えられる柔軟さは持っておこう、という現実的なアドバイスである。</p>
+<p class="en">Fit your front door with both a sturdy old lock and a new smart lock — and make sure the whole knob can be swapped in minutes if either proves weak. No need to throw your keys away in a panic; just keep the flexibility to change them.</p>
+<p class="ja">こうして振り返ると、11月末の騒動は「ネットの噂が先走り、蓋を開けてみれば銀河級に非実用的な理論だった」という、少し笑える幕切れとなった。それでも、このニュースが持つ本当の意味は決して軽くない。今回の発見で、実世界の暗号が破られたわけではない。だが、人間でも一生をかけて挑むような暗号理論の最前線で、未公開のAIモデルが283ページに及ぶ論文にまとめられるほどの数学的発見を成し遂げ、それを形式検証付きで突きつけてくる時代が、すでに幕を開けてしまったのである。</p>
+<p class="en">In hindsight, the late-November fuss ended with a chuckle: the rumor outran a theory that turned out to be galactically impractical. Yet the real meaning is anything but light. No real-world encryption fell. But the era has opened in which an unreleased AI model makes a genuine mathematical discovery at the frontier of cryptographic theory — the kind humans spend lifetimes on — and presents it, formally verified, in 283 pages.</p>
+<p class="ja">今日は「銀河級」で済んだその抜け道が、いつか現実的なサイズに縮まる日は来るのだろうか。それとも、AIがさらに強固な新しい鍵を発明してくれるのだろうか。いずれにせよ、数学の世界で最も手強い同僚——あるいはライバル——が、すでに研究室の席に着き始めていることだけは、間違いなさそうだ。</p>
+<p class="en">Will today’s galactic loophole someday shrink to practical size? Or will AI invent stronger keys instead? Either way, the toughest colleague — or rival — mathematics has ever had has already taken a seat in the lab.</p>
+<div class="callout">
+<p class="ttl ja">🌌 編集部の一行まとめ</p>
+<p class="ttl en">🌌 The Editors’ One-Liner</p>
+<p class="ja">暗号は今日も無事。ただし「AIが数学の発見者になる」という未来のほうが、暗号そのものより先に到着してしまった。</p>
+<p class="en">Encryption is safe today. What arrived ahead of schedule is the future in which AI is the one making the mathematical discoveries.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Anthropic 公式Xスレッド「lattice cryptography papers」（2026-11-30）および GitHub formal-math リポジトリ</li>
+<li>Cryptography Incident Review Group（CIRG）初期評価（2026-11-30）</li>
+<li>The Hacker News, “Anthropic AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical”（2026）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../code-review-spellcheck/">コードレビューは「門番」から「スペルチェック」になった</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../code-review-spellcheck/">Code Review Became a Spellchecker</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
