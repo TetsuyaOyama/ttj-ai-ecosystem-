@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIは「知識豊富だが経験不足の新人」です ― IPA×AISI『AI利用者のためのセキュリティ豆知識』を笑いながら読む | TTJ Blog 032</title>
+<meta name="description" content="IPAとAIセーフティ・インスティテュートの公式資料『AI利用者のためのセキュリティ豆知識』を解説。IPA『情報セキュリティ10大脅威 2026』でAIリスクが組織向け3位にランクインした背景、生成AIを『知識豊富だが経験不足の新人』と捉える基礎知識4項目、クラウドAI・AIブラウザ・RAG・フェイク対策など、ここから始める対策5つを笑いながら読む。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1A2E05;--hdr2:#4D7C0F;--hdr3:#D97706}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 031 · AI × MEDICINE</p>
+<h1 class="ja">「デカいモデルが偉い」時代、終了のお知らせ？ GPU 1枚でがん細胞を丸裸にするGoogle DeepMindの『CellGemma』がヤバい</h1>
+<h1 class="en">The “Bigger Model Wins” Era Is Over? CellGemma Strips Cancer Cells Bare on a Single GPU</h1>
+<p class="sub ja">― 6分の1サイズのオープンモデルが、100万回の仮想実験で「ステルスがん細胞」への目印を見つけた ―</p>
+<p class="sub en">— A one-sixth-size open model ran a million virtual experiments to put a target back on stealth cancer cells</p>
+<p class="meta ja">出典： サンダー・ピチャイ氏とデミス・ハサビス氏のX投稿（2026-12-02）／ Google公式ブログ「CellGemma: Predicting cell responses to help accelerate cancer research」（2026-12-01）</p>
+<p class="meta en">Sources: X posts by Sundar Pichai and Demis Hassabis (Dec 2, 2026); Google’s official blog post “CellGemma: Predicting cell responses to help accelerate cancer research” (Dec 1, 2026)</p>
+</div></header>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 032 · AI × SECURITY</p>
+<h1 class="ja">生成AIは「知識豊富だが経験不足の新人」です。IPA×AISI『AI利用者のためのセキュリティ豆知識』を笑いながら読む</h1>
+<h1 class="en">Generative AI Is a “Knowledgeable but Inexperienced New Hire”: Reading the IPA × AISI Security Tips with a Smile</h1>
+<p class="sub ja">― IPA「情報セキュリティ10大脅威 2026」でAIリスクが3位に。国の公式スライドが教える、笑えて役立つ対策5カ条 ―</p>
+<p class="sub en">— AI risk ranked No. 3 in the IPA’s Top 10 Threats 2026. Five practical, smile-inducing rules from an official slide deck</p>
+<p class="meta ja">出典： IPA（独立行政法人情報処理推進機構）×AIセーフティ・インスティテュート「AI利用者のためのセキュリティ豆知識」／ Japan AISI（@japan_aisi）のX投稿</p>
+<p class="meta en">Sources: “AI Security Tips for Users” by the IPA and the AI Safety Institute (AISI); the Japan AISI (@japan_aisi) post on X</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">「社員がAIを使い始めたけど、セキュリティ研修の資料を作る時間がない！」そんな全国の情報システム担当者や管理職の悲鳴が聞こえたのかどうかは定かではないが、実にタイムリーな資料が公開された。</p>
+<p class="lead en">“Our staff started using AI, but nobody has time to build security training materials!” Whether or not the cries of IT managers across the country were actually heard, a remarkably timely document has appeared.</p>
+<p class="ja">発行元は、IPA（独立行政法人情報処理推進機構）セキュリティセンターと、AIセーフティ・インスティテュート（AISI）。タイトルは『AI利用者のためのセキュリティ豆知識』である。Japan AISI（@japan_aisi）もXで紹介しているこの資料は、AIやセキュリティの基本を理解したい利用者に向けて、最低限実施すべき対策をスライド形式で分かりやすくまとめたものだ。しかも「社内研修にそのまま使える」という親切設計である。</p>
+<p class="en">It comes from the IPA (Information-technology Promotion Agency) Security Center and the AI Safety Institute (AISI): “AI Security Tips for Users,” introduced on X by Japan AISI (@japan_aisi). Aimed at users who want the basics of AI and security, it distils the minimum countermeasures into friendly slides — designed, thoughtfully, to be used as-is for in-house training.</p>
+<p class="ja">なぜ今、国を挙げてこうした「豆知識」を配り始めたのか。背景には、2026年1月に公開されたIPA「情報セキュリティ10大脅威 2026」において、「AIの利用をめぐるサイバーリスク」が組織向け脅威の第3位にランクインしたことがある。</p>
+<p class="en">Why would the government start handing out “tips” like this now? Because in the IPA’s “Top 10 Information Security Threats 2026” (published January 2026), “cyber risks surrounding the use of AI” ranked No. 3 among organisational threats.</p>
+<p class="ja">3位である。表彰台だ。ランサムウェアや標的型攻撃といったセキュリティ界の常連スターに混じり、AIリスクが堂々と銅メダルを獲得してしまったのである。「うちはまだ様子見だから」と、呑気に構えていられる順位ではない。</p>
+<p class="en">Third place. A podium finish. Mixed in with the security world’s perennial stars — ransomware, targeted attacks — AI risk has claimed the bronze medal. This is no longer a ranking you can wave off with “we’re still watching and waiting.”</p>
+<p class="ja">とはいえ、セキュリティの公式文書と聞けば、分厚く難解な専門書を想像して身構える人も多いだろう。しかし、この資料は注意書きに「厳密性より分かりやすさを重視」と明記されているだけあって、表現が妙に人間味にあふれている。今回は、その中身を正確さは保ちつつ、少し笑いながら紐解いていこう。</p>
+<p class="en">Official security documents usually mean thick, forbidding tomes. This one, however, declares up front that it values clarity over strictness — and its phrasing is oddly human. Let us unpack it, accurately, but with a smile.</p>
+<h2 class="ja">まずは基本の4項目。生成AIの正体は「経験不足の新人」</h2>
+<h2 class="en">First, the Four Basics: Generative AI Is an “Inexperienced New Hire”</h2>
+<p class="ja">資料では、まず「AIの基礎知識」を4つの項目に整理している。1つ目は、「AIにはいろいろな種類があり、種類ごとにできること・セキュリティ課題・対策が違う」こと。ひとまとめに「AI」と呼びがちだが、画像認識とチャットAIでは、仕組みもリスクも異なる。</p>
+<p class="en">The deck starts with four items of “AI basics.” First: AI comes in many kinds, and what each can do — and its security issues and countermeasures — differs by kind. We lump them all together as “AI,” but image recognition and chat AI differ in both mechanism and risk.</p>
+<p class="ja">2つ目は、「今の汎用AIの代表は生成AIとその仲間」であること。私たちが普段「AI」と聞いて思い浮かべるものの多くは、ここに含まれる。そして3つ目が、この資料のハイライトとも言える名表現だ。生成AIは「知識豊富だが経験不足の新人」だというのである。</p>
+<p class="en">Second: today’s representative general-purpose AI is generative AI and its kin — most of what we picture when we hear “AI.” And third comes the deck’s signature line: generative AI is “a new hire who is knowledgeable but inexperienced.”</p>
+<p class="ja">これが実に言い得て妙だ。とにかく物知りで、何を聞いても即座にそれらしい文章を返してくる。しかし、ときには平然と出鱈目な回答（ハルシネーション）をする。しかも資料は、「ハルシネーションを完全に防ぐ方法はまだ分かっていない」と言い切っている。つまり、どれほど優秀に見えても、「知らないことを聞かれると、堂々と嘘をつくクセが抜けない新人」として付き合う必要があるのだ。新人に仕事を丸投げし、ノーチェックで客先に提出する上司がいたら大問題である。ところが、相手が生成AIになると、私たちはついそれをやってしまう。</p>
+<p class="en">It is a perfect description. Encyclopaedic, instantly producing plausible text for any question — yet sometimes calmly returning nonsense (hallucinations). And the deck states plainly that no method is yet known to prevent hallucinations completely. However brilliant it looks, you must treat it as a rookie who, asked something unknown, lies with total confidence. A boss who handed a new hire’s work to a client unchecked would be in serious trouble — yet with generative AI, we do it all the time.</p>
+<p class="ja">4つ目は「RAG（検索拡張生成）」についてだ。RAGとは、生成AIが検索によって知識を補う仕組みで、社内情報に即した回答を得られるようになる。先ほどの新人に例えるなら、「社内のマニュアルや過去資料が詰まった本棚を見に行ってから答えてくれる」状態である。実に頼もしい。ただし、その本棚にも、後述する大きな落とし穴がある。</p>
+<p class="en">Fourth: RAG (retrieval-augmented generation) — generative AI topping up its knowledge by search, so answers can draw on internal company information. In rookie terms: the new hire who goes and checks the shelf of manuals and past documents before answering. Very reassuring — except that the shelf, too, hides a pitfall, as we will see.</p>
+<h2 class="ja">ここから始めるAIセキュリティ対策5選</h2>
+<h2 class="en">Five Starter Countermeasures for AI Security</h2>
+<p class="ja">基礎を押さえたところで、本題の「ここから始めるAIセキュリティ対策」5つを見ていこう。どれも「言われてみれば当たり前」なのに、現場ではうっかり見落としがちなことばかりだ。</p>
+<p class="en">Basics covered, on to the five “start here” countermeasures. Every one is obvious once stated — and every one is easily overlooked in practice.</p>
+<h3 class="ja">① クラウドAIに営業秘密は教えない</h3>
+<h3 class="en">1. Never Tell Cloud AI Your Trade Secrets</h3>
+<p class="ja">ネット経由のクラウド型チャットAIに入力した営業秘密は、運営企業に渡る。資料では、LayerX Security社によるAIツールへの情報漏洩実態調査にも言及している。便利なチャット欄を前にすると、つい「この新製品の開発計画、いい感じに要約して」と貼り付けたくなる。しかし、それは社外の窓口に向かって、営業秘密を大声で読み上げているようなものだ。秘密は秘密のまま。安易にクラウドの向こう側へ投げ込んではいけない。</p>
+<p class="en">Trade secrets typed into a cloud chat AI over the internet are handed to the operating company. The deck even cites a LayerX Security survey on information leakage into AI tools. Faced with that convenient chat box, the urge to paste — “summarise this new product plan nicely” — is strong. But that is like reading your secrets aloud at an outside counter. Secrets stay secret: do not toss them casually into the cloud.</p>
+<h3 class="ja">② AIブラウザは社内用と社外用を分ける</h3>
+<h3 class="en">2. Keep Separate AI Browsers for Internal and External Use</h3>
+<p class="ja">最近増えているチャットAI内蔵ブラウザ、いわゆる「AIブラウザ」を利用する際の注意点である。ここで登場するのが、「間接プロンプトインジェクション」というリスクだ。外部のWebサイトに仕込まれた悪意ある指示をAIが読み込み、意図しない操作をさせられる攻撃である。英Alan Turing Instituteは、これを「生成AI最大のセキュリティ欠陥」とまで指摘している。資料が示す対策はシンプルだ。社内用と社外用でブラウザを分けること。外を歩き回った靴のまま、社内の大事な部屋に土足で上がり込まないのと同じである。</p>
+<p class="en">A caution for the increasingly common “AI browsers” with chat AI built in. The risk is indirect prompt injection: malicious instructions planted on external websites get read by the AI, which is then made to perform unintended actions. The UK’s Alan Turing Institute has called indirect prompt injection “the greatest security flaw of generative AI.” The deck’s countermeasure is simple: use separate browsers for internal and external work — the same reason you do not march into an important room wearing shoes that have walked the streets.</p>
+<h3 class="ja">③ RAG使用時は「混ぜるな危険」にご用心</h3>
+<h3 class="en">3. With RAG, Beware “Do Not Mix”</h3>
+<p class="ja">社内情報を検索して答えてくれるRAGは便利だが、検索対象に含めるデータの範囲は、セキュリティも考慮して決めなければならない。たとえば、一般社員向けのチャットボットが参照するデータに、機密性の高い人事情報や役員会議の資料がうっかり混ざっていたらどうなるか。まさに、洗剤のボトルに書かれた「混ぜるな危険」である。知識豊富な新人だからといって、見せてはいけない本棚の鍵まで渡してはいけないのだ。</p>
+<p class="en">RAG, which searches internal information to answer, is convenient — but the range of data it may search must be decided with security in mind. What if the data behind a general staff chatbot accidentally included sensitive HR files or board materials? It is the detergent bottle’s warning: “Do not mix.” However knowledgeable the rookie, you do not hand over the key to the shelf they must never see.</p>
+<h3 class="ja">④ 外見では詐欺師を見破れないと心得る</h3>
+<h3 class="en">4. Accept That You Cannot Spot a Fraudster by Looks</h3>
+<p class="ja">生成AIの進化により、音声や映像のフェイクは精巧になる一方だ。画面越しに上司の顔が見え、聞き慣れた声が聞こえたとしても、それだけで本物とは限らない。資料が勧めるのは、「フェイク対策は二重三重の確認」という、極めて泥臭い王道である。怪しい指示が来たら、別の連絡手段で本人に確認する。「見た目で判断しない」という道徳の教科書のような教えが、今や最先端のAIセキュリティ対策になっている。</p>
+<p class="en">As generative AI advances, fake audio and video grow ever more convincing. Seeing your boss’s face and hearing the familiar voice through a screen no longer proves it is really them. The deck’s prescription is the resolutely unglamorous classic: verify twice and three times over. If an instruction smells off, confirm through a different channel. “Don’t judge by appearances” — a schoolbook moral — is now cutting-edge AI security.</p>
+<h3 class="ja">⑤ AI仕込みのサイバー攻撃も撃退法は従来通り</h3>
+<h3 class="en">5. Even AI-Driven Cyberattacks Are Repelled the Conventional Way</h3>
+<p class="ja">「AIを使ったサイバー攻撃」と聞くと、SF映画に登場する未知の超兵器を想像して、絶望したくなるかもしれない。しかし資料によれば、現時点でAIが突くのは、XSS（CWE-79）、境界外書き込み（CWE-787）、SQLインジェクション（CWE-89）など、既知の典型的な脆弱性が中心だという。攻撃側がAIという最新装備をまとっていても、狙っているのは昔ながらの「鍵のかけ忘れ」なのだ。</p>
+<p class="en">“AI-powered cyberattack” conjures an unknown superweapon from a sci-fi film. But according to the deck, what AI currently exploits is mostly the known, classic vulnerabilities — XSS (CWE-79), out-of-bounds write (CWE-787), SQL injection (CWE-89). The attacker may wear the newest gear; the target is still the same old unlocked door.</p>
+<figure>
+<svg viewBox="0 0 760 320" role="img" aria-label="AIセキュリティ対策5選">
+<rect width="760" height="320" fill="#14240A" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="36" fill="#F5F1E3" font-size="15" font-weight="bold">ここから始めるAIセキュリティ対策 5選（IPA×AISI資料より）</text>
+<rect x="40" y="56" width="680" height="42" rx="8" fill="#365314"/>
+<text x="60" y="83" fill="#F5F1E3" font-size="14">① クラウドAIに営業秘密は教えない ― 入力した秘密は運営企業に渡る</text>
+<rect x="40" y="106" width="680" height="42" rx="8" fill="#3F6212"/>
+<text x="60" y="133" fill="#F5F1E3" font-size="14">② AIブラウザは社内用と社外用を分ける ― 間接プロンプトインジェクション対策</text>
+<rect x="40" y="156" width="680" height="42" rx="8" fill="#4D7C0F"/>
+<text x="60" y="183" fill="#F5F1E3" font-size="14">③ RAGは「混ぜるな危険」 ― 検索対象のデータ範囲をセキュリティで線引き</text>
+<rect x="40" y="206" width="680" height="42" rx="8" fill="#65A30D"/>
+<text x="60" y="233" fill="#F5F1E3" font-size="14">④ 外見では詐欺師を見破れない ― フェイク対策は二重三重の確認</text>
+<rect x="40" y="256" width="680" height="42" rx="8" fill="#B45309"/>
+<text x="60" y="283" fill="#F5F1E3" font-size="14">⑤ AIの攻撃も撃退法は従来通り ― XSS／境界外書き込み／SQLインジェクション</text>
+</g></svg>
+<figcaption class="ja">図1： 資料が示す「ここから始めるAIセキュリティ対策」5つ。</figcaption>
+<figcaption class="en">Figure 1: The five “start here” AI security countermeasures from the deck.</figcaption>
+</figure>
+<h2 class="ja">「撃退法は従来通り」が意味する、安心と油断の境界線</h2>
+<h2 class="en">What “The Old Defences Still Work” Really Means: Relief, and Its Boundary</h2>
+<p class="ja">5つ目の対策を読んで、「なんだ、結局は従来のセキュリティ対策をしっかりやればいいのか」と、少しホッとした人もいるだろう。実際、それは大きな安心材料である。未知の魔法に対抗するため、新しい魔法を開発する必要はない。脆弱性の修正や、基本的な防御の積み重ねが引き続き有効なのだ。</p>
+<p class="en">Reading the fifth item, many will sigh: “So the conventional defences, done properly, are enough.” And that is genuinely reassuring. No new magic is needed to fight unknown magic; patching vulnerabilities and stacking basic defences still works.</p>
+<p class="ja">ただし、ここには油断してはいけない境界線がある。「撃退法は従来通り」ということは、裏を返せば「これまでサボっていた基本対策のツケが、AIによって一気に回収される」ということでもある。XSSやSQLインジェクションといった典型的な脆弱性を放置していれば、AIを味方につけた攻撃者にあっさり突かれかねない。安心できるのは、あくまで「従来通りの対策をちゃんとやっている組織」だけなのだ。</p>
+<p class="en">But there is a boundary where relief must stop. “The old defences work” also means “the bill for every basic defence you skipped now comes due, collected by AI.” Leave classic holes like XSS or SQL injection unpatched, and an AI-assisted attacker will walk through them. The reassurance applies only to organisations actually doing the conventional things properly.</p>
+<p class="ja">さらに、資料の注意書きには、重要なことが記されている。「AIの状況は流動的で数カ月で事情が変わりうる」「一般的な状況を想定したもので、あらゆる状況にあてはまるものではない」。だからこそ、この資料自体も「今後も継続更新予定」とされている。</p>
+<p class="en">The deck’s own notes add two more cautions: the AI situation is fluid and can change within months, and the material assumes general situations — it does not cover everything. That is precisely why the deck itself is slated for continuing updates.</p>
+<p class="ja">今日覚えた豆知識が、数カ月後には古くなっているかもしれない。それでも、まずはこのスライドを社内研修で開き、「AIは経験不足の新人だからね」と笑いながら、基本の5カ条を共有するところから始めてみてはどうだろうか。知識豊富な新人には、活躍してもらえばいい。ただし、営業秘密も、本棚の鍵も、判断のすべても預けてしまわないことだ。完璧な要塞を築く前に、まずは玄関の鍵を閉める。AI時代のセキュリティも、案外そんな地道な一歩から始まるのである。</p>
+<p class="en">Today’s tips may be stale in a few months. Even so, start by opening these slides at your next training session and sharing the five basics with a laugh: “AI is an inexperienced new hire.” Let the knowledgeable rookie shine — just do not hand over the trade secrets, the shelf key, or all of your judgement. Before building a perfect fortress, lock the front door. Security in the AI era, too, begins with that humble step.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">AIは「知識豊富だが経験不足の新人」。活躍してもらえばいい。ただし、営業秘密と本棚の鍵は預けないこと。</p>
+<p class="en">AI is a knowledgeable but inexperienced new hire. Let it shine — just never hand it the trade secrets or the shelf key.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>IPA×AIセーフティ・インスティテュート「AI利用者のためのセキュリティ豆知識」（公開版スライド） <a href="https://www.ipa.go.jp/digital/ai/security/rcu1hd0000009h9u-att/1-1.pdf">ipa.go.jp（PDF）</a></li>
+<li>Japan AISI（@japan_aisi）の紹介投稿（X） <a href="https://x.com/japan_aisi/status/2127326783833841998">x.com/japan_aisi</a></li>
+<li>日本商工会議所 Assist Biz 解説記事 <a href="https://ab.jcci.or.jp/article/125814/">ab.jcci.or.jp</a></li>
+<li>IPA「情報セキュリティ10大脅威 2026」（2026年1月公開、「AIの利用をめぐるサイバーリスク」が組織向け第3位）</li>
+<li>当ブログ関連記事： <a href="../rsa-2048-rumor/">Blog 024「暗号の噂と検証」</a>（AIと暗号・セキュリティの話題）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../cellgemma-cancer/">Blog 031「CellGemma」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../cellgemma-cancer/">Blog 031: CellGemma</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+
+</body>
+</html>
