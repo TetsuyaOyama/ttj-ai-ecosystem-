@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「食洗機の扉を閉められてもキレない」350億パラメータの聖人――Emboの巨大ロボット脳『Cortex』と、Dreamerの生みの親が選んだ「動画から学ぶ」道 | TTJ Blog 045</title>
+<meta name="description" content="Dreamerの生みの親Danijar Hafner率いるEmboが、35Bパラメータのヒューマノイド脳『Cortex』を発表。インターネット動画でゼロから事前学習し、40超の家事スキルを1モデルで実行。実世界のタスク成功率が学習計算量に対してべき則で伸びるという「身体のスケーリング則」と、クラウド30Hz＋System 0の分業、そして自社テスト環境限定という留保を点検する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#2A1503;--hdr2:#B45309;--hdr3:#0E7490}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 045 · AI × ROBOTICS</p>
+<h1 class="ja">「食洗機の扉を閉められてもキレない」350億パラメータの聖人――Emboの巨大ロボット脳『Cortex』と、Dreamerの生みの親が選んだ「動画から学ぶ」道</h1>
+<h1 class="en">The Saint with 35 Billion Parameters That Never Gets Mad When You Shut the Dishwasher: Embo’s Cortex and the Dreamer Creator’s “Learn from Video” Bet</h1>
+<p class="sub ja">― ロボットの脳は言語モデルより約1000倍小さかった。その格差を、計算量で殴りに来た ―</p>
+<p class="sub en">— Robot brains were ~1,000× smaller than language models. Embo came to close the gap with compute</p>
+<p class="meta ja">出典： Danijar Hafner氏のX投稿／ Embo公式発表「Introducing Cortex」</p>
+<p class="meta en">Sources: Danijar Hafner on X; Embo, “Introducing Cortex”</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">想像してみてほしい。あなたが真面目に食器を片付けている最中、誰かが横から食洗機の扉をパタンと閉め、おまけに腕をグイッと押してくる。私なら3秒で作業を放棄して「自分でやれ」と言い放つ自信がある。ところが、そんな意地悪をされても一切キレず、倒れたボトルを黙々と拾い直し、成功するまで淡々とやり直すヒューマノイドが現れた。しかも、発表動画はすべて「完全自律・リアルタイム・無編集」だという。</p>
+<p class="lead en">Picture it: you are earnestly clearing the dishes when someone slams the dishwasher door shut and shoves your arm for good measure. I would quit in three seconds. Yet here is a humanoid that never gets mad — it quietly picks up the fallen bottle and retries until it succeeds. And all the announcement videos are, the company stresses, fully autonomous, real-time, and uncut.</p>
+<p class="ja">2026年12月1日、Danijar Hafner氏（@danijar）がXにこう投稿した。「Cortex is the world's largest humanoid brain（Cortexは世界最大のヒューマノイドの脳だ）。It controls humanoids to perform long-horizon tasks through motor actions（モーター動作を通じてヒューマノイドに長時間タスクを実行させる）」。投稿主のDanijar Hafner氏は、世界モデル「Dreamer」シリーズの研究者として知られる人物（元Google DeepMind、UC Berkeley）であり、彼がCEOを務めるのがEmbo（EmboAI）だ。2026年11月にステルス状態を脱したばかりだが、a16z主導で1億1,000万ドルのシード資金調達を発表し、Khosla Ventures、DST Global、NVentures（NVIDIA）なども名を連ねる。チームはDeepMind、Meta Superintelligence Labs、NVIDIA Cosmos、UC Berkeley、MITなどの出身者で構成され、70,000 GPU規模のマルチモーダル学習基盤の構築経験をうたう。要するに、「計算資源の扱い方を熟知したガチ勢」の集団である。彼らが今回お披露目した『Cortex』は、単なる器用なロボットのデモではない。「言語モデルで起きたスケーリング則が、ついに身体（ロボット）にも来た」と宣言する、かなり野心的な一手だ。</p>
+<p class="en">On December 1, 2026, Danijar Hafner (@danijar) posted: “Cortex is the world's largest humanoid brain. It controls humanoids to perform long-horizon tasks through motor actions.” Hafner is known for the Dreamer series of world-model agents (formerly Google DeepMind and UC Berkeley), and he is CEO of Embo (EmboAI). The company emerged from stealth in November 2026 announcing a $110 million seed round led by a16z, joined by Khosla Ventures, DST Global, NVentures (NVIDIA) and others. The team hails from DeepMind, Meta Superintelligence Labs, NVIDIA Cosmos, UC Berkeley and MIT, and claims experience building multimodal training infrastructure at the 70,000-GPU scale — people who know exactly how to wield compute. And Cortex is not just a dexterous robot demo. It is an ambitious declaration: the scaling laws that transformed language models have now arrived for bodies.</p>
+<h2 class="ja">ロボットの脳は「1000倍小さかった」という現実</h2>
+<h2 class="en">Robot Brains Were 1,000× Smaller</h2>
+<p class="ja">Emboが突きつける問題意識は明快だ。現在のロボットモデルは、最も高性能な言語モデルと比べて約1000倍も小さい。言語モデルが巨大な頭脳で流暢な文章を紡いでいる横で、ロボットは例えるなら電卓レベルの脳みそで家事に挑んでいたようなものだ。では、そのまま言語モデルをロボットに積めばいいのかというと、そうはいかない。言語モデルはストリーミング動画入力と高頻度のモーター出力を扱えないからだ。物理世界で動くには、物理世界向けの新しいアーキテクチャとスケーリング則が必要になる。そこでEmboが作ったのが、単一の統合型マルチモーダルTransformerである『Cortex』だ。パラメータ数は35B（350億）のdenseモデル。同社はこれを「これまでで最大のヒューマノイドの脳」と主張する。</p>
+<p class="en">Embo’s framing is blunt: today’s robot models are roughly 1,000 times smaller than the most capable language models. While language models compose fluent prose with enormous brains, robots have been attempting housework with something like a calculator for a brain. Why not just install a language model? Because language models cannot handle streaming video input and high-frequency motor output. The physical world needs its own architectures and its own scaling laws. Embo’s answer is Cortex: a single unified multimodal transformer with 35 billion dense parameters — “the largest humanoid brain to date,” the company claims.</p>
+<p class="ja">そして何より興味深いのがスケーリングの結果だ。40を超えるタスクの平均成功率は、学習計算量（FLOPs）に対してべき則に従い、その関係は計算量400倍の範囲で成立したという。最大モデルが35BのCortexである。ここが重要だ。計算量を増やして下がったのは、机上の「学習損失」ではない。「実世界のタスク成功率」そのものが、計算量から予測可能に伸びたという主張なのだ。テストの模擬スコアではなく、皿洗いの実戦成績がそのまま計算量に比例して上がっていく。もしこれが広く成り立つなら、ロボット開発の景色は一変する。</p>
+<p class="en">The most interesting result is the scaling. Across more than 40 tasks, the average success rate follows a power law in training compute (FLOPs), holding over a 400× range of compute budgets, with the 35B Cortex as the largest model. Note what improved: not the training loss on a desk-bound metric, but real-world task success itself, rising predictably with compute. Not mock-exam scores — actual dishwashing performance, scaling with FLOPs. If that holds broadly, the landscape of robot development changes completely.</p>
+<h2 class="ja">「インターネット動画でゼロから学ぶ」という発想</h2>
+<h2 class="en">Learning from Internet Video, From Scratch</h2>
+<p class="ja">もう一つの大きな転換点が学習方法だ。Cortexは、インターネット動画とその他のデータでゼロから事前学習され、その後に自社のヒューマノイド実機群のデータで事後学習を行っている。ロボットに何かを覚えさせようとすると、人間が手取り足取りデモを見せるアプローチに頼りがちだ。しかし人間のデモには限界がある。そこでまずはインターネット上の膨大な動画から物理世界の動きや文脈を丸ごと吸収し、最後に自社ロボットの身体に合わせて仕上げる。動画を見まくって動きのイメージを掴んでから実技に入る、現代っ子のような学習法である。</p>
+<p class="en">The second big shift is how it learns. Cortex is pretrained from scratch on internet video and other data, then post-trained on data from Embo’s own fleet of humanoid robots. Teaching robots usually means hand-held human demonstrations — which do not scale. Instead, Cortex first absorbs the motions and context of the physical world from vast amounts of video, and only then is fitted to the company’s own robot bodies. Like a modern kid who watches endless videos to build an image of the skill before ever trying it in person.</p>
+<p class="ja">この学習を経たCortexは、1つのモデルで40以上の基礎スキル（戸棚を開ける、ボウルを取る、食洗機ラックを引き出すなど）をこなす。さらに歩行と複数の物体操作を組み合わせ、分単位の長いタスク列を完全自律でやり遂げる。たとえば「戸棚からボウルを取り、テーブルに置き、食洗機へ入れて、出して、戸棚に戻す」という一連の流れや、「ハタキを取って棚を掃除する」「冷蔵庫からボトルを出して戻す」といった作業だ。スループットも凄まじく、大半のタスクで1時間あたり100回超の完了（失敗試行にかかる時間を含む）を記録し、一部のタスクでは最大で1時間あたり700回、成功率100%を叩き出している。1時間で700回となると、もはや人間が勝てる気はしない。しかも頑健だ。掴み損ねたらリトライし、倒れたボトルは拾い直す。冒頭で触れた「作業中に食洗機の扉を閉められる」「腕を押される」といった外部からの妨害に対しても、そうした摂動では学習していないにもかかわらず、成功するまで試し続ける。メンタルの強さだけ見ても見習いたいレベルである。</p>
+<p class="en">The result: a single model performing more than 40 foundational skills — opening cabinets, picking up bowls, pulling out dishwasher racks — and chaining locomotion with multiple object interactions into minute-long, fully autonomous task sequences: take a bowl from the cabinet, place it on the table, load it into the dishwasher, unload it, and put it back; fetch a duster and clean a shelf; take a bottle from the fridge and return it. Throughput is startling: over 100 completions per hour on most tasks (including time spent on failed attempts), and up to 700 per hour at 100% success on some. Seven hundred an hour is beyond human contest. And it is robust: missed grasps are retried, fallen bottles are picked up, and the disturbances from the opening — a dishwasher door shut mid-task, an arm being pushed — are recovered from, despite never having been trained on such perturbations. It simply keeps trying until it succeeds. A temperament worth imitating.</p>
+<h2 class="ja">クラウド30Hzの「頭脳」と、足元の「System 0」の分業</h2>
+<h2 class="en">A Cloud Brain at 30 Hz, Reflexes Onboard</h2>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="CortexとSystem 0の分業">
+<rect x="10" y="55" width="130" height="60" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="75" y="80" text-anchor="middle" fill="#1e3a8a" font-size="12.5">生ピクセル</text>
+<text x="75" y="99" text-anchor="middle" fill="#1e3a8a" font-size="12.5">＋機体センサー</text>
+<path d="M145 85 L205 85" stroke="#B45309" stroke-width="3.5" marker-end="url(#arw6)"/>
+<defs><marker id="arw6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#B45309"/></marker></defs>
+<rect x="212" y="40" width="190" height="90" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="307" y="70" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Cortex（クラウド）</text>
+<text x="307" y="92" text-anchor="middle" fill="#92400e" font-size="11.5">35B Transformer</text>
+<text x="307" y="110" text-anchor="middle" fill="#92400e" font-size="11.5">30Hzで姿勢を出力</text>
+<path d="M407 85 L467 85" stroke="#B45309" stroke-width="3.5" marker-end="url(#arw6)"/>
+<rect x="474" y="40" width="155" height="90" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+<text x="551" y="70" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">System 0（実機）</text>
+<text x="551" y="92" text-anchor="middle" fill="#14532d" font-size="11.5">常時バランス制御</text>
+<text x="551" y="110" text-anchor="middle" fill="#14532d" font-size="11.5">→ ヒューマノイドが動く</text>
+<text x="320" y="155" text-anchor="middle" fill="#5a6a7d" font-size="12">頭脳はクラウド、反射は足元 ― 巨大モデルと身体制御の分業</text>
+</svg>
+<figcaption class="ja">図1： CortexとSystem 0の分業。クラウドの巨大モデルが姿勢を決め、実機側がバランスを担う。</figcaption>
+<figcaption class="en">Figure 1: The Cortex / System 0 split — the cloud giant decides poses; the onboard controller keeps balance.</figcaption>
+</figure>
+<p class="ja">35Bもの巨大モデルをどうやってリアルタイムに動かしているのか。ここには見事な分業がある。Cortexはカスタムなスパースアテンションと単一ステップ生成を組み合わせることで、クラウド上で30Hzのリアルタイム推論を行う。生ピクセルと機体センサーの入力を受け取り、次の姿勢（pose）を出力する。いわば、1秒間に30回も的確な指示を飛ばす「クラウド上の司令室」だ。一方、その姿勢を受け取るのが、常時バランスを取る「System 0」コントローラである。司令室が「次はボウルを掴む姿勢をとれ」と指示を出し、足元のSystem 0が「了解、こけないようにバランスはこっちで取っておく」と脊髄反射のように支え続ける。頭脳と反射を切り分けたことで、巨大なモデルと滑らかな身体制御を両立させているわけだ。</p>
+<p class="en">How do you run a 35B model in real time? With an elegant division of labor. Using custom sparse attention and single-step generation, Cortex performs inference in the cloud at 30 Hz: it takes raw pixels and onboard sensor data and outputs the next pose — a command room in the cloud issuing precise instructions thirty times a second. Receiving those poses is the “System 0” controller, which maintains balance at all times. The command room says “take the pose to grasp the bowl”; System 0 replies, spinal-reflex style, “roger — balance is on me.” By splitting brain from reflex, Embo gets a giant model and smooth physical control at once.</p>
+<h2 class="ja">ただし、今はまだ「自社テスト環境の中だけの話」</h2>
+<h2 class="en">For Now, Only Inside Embo’s Own Test Home</h2>
+<p class="ja">ここまで読むと「明日から我が家の食洗機を任せたい」と思えてくるが、ここで一度深呼吸して現実を確認しておく必要がある。今回の華々しい結果は、すべてEmboの物理テスト環境――つまり「小さな家庭を模した空間」でのものだ。未知の家庭や工場への汎化はまだ証明されていない。どれだけモデルルームで完璧にボウルを片付けられても、散らかり放題の我が家や、予測不能な工場の現場で同じように動けるかは別問題である。同社自身も「次の焦点は多様な場面と物体へのスケール」だとしている。さらに、使用ハードウェア、価格、提供時期はすべて未公表。モデルの重みの公開も、技術論文も、APIも現時点ではない。私たちが今目にしているのは、あくまでEmboが自社の庭で披露した圧巻のデモンストレーションと主張である。</p>
+<p class="en">Tempting as it is to hand over your dishwasher tomorrow, take a breath. Every one of these results comes from Embo’s physical test environment — a space modeled on a small home. Generalization to unfamiliar homes and factories is unproven: flawless bowl-handling in a model room says little about your gloriously messy kitchen or an unpredictable factory floor. Embo itself says the next focus is scaling to diverse scenes and objects. The hardware, price, and availability are all undisclosed; there are no open weights, no technical paper, and no API yet. What we are seeing is a spectacular demonstration on the company’s own turf, and the company’s claims.</p>
+<p class="ja">それでも、「ロボットの脳も計算量で素直に賢くなる」というスケーリングの兆しと、インターネット動画から学ぶ道筋が示された意味は大きい。学習計算量400倍の範囲で確認されたべき則、35Bの巨大な頭脳、動画による事前学習、そしてクラウド30Hzの推論とSystem 0による身体制御。これらの組み合わせが、未知の環境でも通用するのかが、次の注目点になる。今はまだモデルルーム限定の聖人だが、この350億パラメータの頭脳が未知の部屋へ一歩踏み出し、そこでも食洗機の扉を閉められてキレずに仕事を続けられるなら、本当に時代が動くのかもしれない。</p>
+<p class="en">Still, the signs matter: a power law verified across a 400× compute range, a 35B brain, video-first pretraining, cloud inference at 30 Hz with System 0 handling the body. Whether this combination works in unfamiliar environments is the next thing to watch. For now the saint is confined to the model room — but if this 35-billion-parameter brain steps into an unknown home and keeps working, unruffled, even when someone shuts the dishwasher on it, an era may truly have turned.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">言語モデルの成功法則――大きくすれば賢くなる――が、ついに身体を持った。</p>
+<p class="en">The language-model recipe — bigger means smarter — has finally grown a body.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Danijar Hafner氏（@danijar）の投稿（X、2026-12-01） <a href="https://x.com/danijar/status/2127454824325410938">x.com/danijar</a></li>
+<li>Embo公式発表「Introducing Cortex」 <a href="https://embo.com/cortex">embo.com/cortex</a></li>
+<li>Emboのステルス脱却と1億1,000万ドルシード調達の報道 <a href="https://www.nextunicorn.ventures/embo-110m-seed-a16z-robot-world-models/">nextunicorn.ventures</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../digital-prostate-model/">Blog 044「デジタル前立腺モデル」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../digital-prostate-model/">Blog 044: Digital Prostate Model</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
