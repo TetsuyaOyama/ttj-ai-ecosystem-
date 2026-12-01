@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反重力に飛ばされたのはアカウントではなく誤解だった | TTJ Blog</title>
+<meta name="description" content="「Antigravityを使ったらGoogleアカウントが消えた」という投稿が378万回拡散。真相は誤解だったが、開発者の不安を受けてGoogleは3日で利用規約を改定した。「アカウント全体には影響しない」明記と、ハーネスOK／トークンNGの線引きを解説します。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout.red{border-left-color:var(--red)}
+.callout.green{border-left-color:var(--green)}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:.93rem;margin:16px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#F5F1E3}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--red);font-weight:700}.mid{color:#9a7b00;font-weight:700}
+body[data-theme="dark"] .ok{color:#5FC98B}body[data-theme="dark"] .warn{color:#F08A76}body[data-theme="dark"] .mid{color:#E3C766}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#3E6B1E;--hdr2:#7BA23F;--hdr3:#E8A13A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 013 · DEVELOPER TOOLS</p>
+<h1 class="ja">反重力に飛ばされたのはアカウントではなく誤解だった ― 378万回バズった騒動と、Googleが3日で書き換えた「規約の境界線」</h1>
+<h1 class="en">What Antigravity Blew Away Wasn’t an Account — It Was a Misunderstanding: the 3.78-Million-View Scare and the Terms Google Rewrote in Three Days</h1>
+<p class="sub ja">― 「本体を通せばOK、鍵だけ抜くのはNG」。柵と母屋の話 ―</p>
+<p class="sub en">— “Through the product: fine. Extracting just the key: banned.” A story of fences and main houses</p>
+<p class="meta ja">元ネタ: @itsnoahd の投稿（2026-11-29）と Antigravity 利用規約の更新（2026-12-01、Varun Mohan 氏発表）／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta en">Sources: the post by @itsnoahd (Nov 29, 2026) and the Antigravity terms update (Dec 1, 2026, announced by Varun Mohan) / Fact-check: the editors (2026-12-01)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="草原の白い柵と開いた門の写真"></figure>
+
+<p class="lead ja">スマホの写真、大事な仕事のメール、何年分もの連絡先。現代人の人生の半分くらいは、Googleアカウントという名の巨大な金庫に入っていると言っても過言ではありません。もしある日突然、新しい開発ツールをちょっと試しただけで、その金庫ごと没収されたらどうしますか。想像しただけで胃がキュッとなりますよね。</p>
+<p class="lead en">Photos on your phone, important work email, years of contacts — half of a modern life sits in a giant vault called a Google account. What if trying a new developer tool one day got the whole vault confiscated? Just imagining it makes your stomach clench.</p>
+<p class="ja">2026年11月末、まさにそんな悪夢が起きたかのような騒動が、X（旧Twitter）を駆け巡りました。発端はひとつの投稿。結末は、Googleがわずか3日で利用規約を書き換えるというスピード展開でした。今回は、開発者たちを震え上がらせた「Antigravity（アンチグラビティ）」騒動のてんまつと、新たに引かれた「OKとNGの境界線」を、専門用語をできるだけ噛み砕きながら振り返ってみましょう。</p>
+<p class="en">In late November 2026, a scare that looked exactly like that nightmare raced across X. It began with a single post — and ended with Google rewriting its terms of service in just three days. Here is the full story of the “Antigravity” panic that rattled developers, and the new line drawn between OK and NG, with the jargon chewed into small pieces.</p>
+
+<h2 class="ja">犯人は「反重力」ではなかった</h2>
+<h2 class="en">The Culprit Wasn’t “Antigravity”</h2>
+<p class="ja">時計の針を2026年11月29日、日本時間の午前8時8分に戻します。クラウド基盤を提供するRailwayのサポートエンジニア、Noah氏（X: @itsnoahd）が「Googleアカウントが無効になった」と投稿しました。当初、同氏はその原因がGoogleの開発ツール「Antigravity（略称：agy）」の利用にあると述べていました。この投稿は瞬く間に拡散され、約378万回も表示されました。開発者たちに衝撃が走ったのも無理はありません。なにしろ、開発ツールを使っただけでGoogleアカウント全体が吹き飛ぶかもしれない、という話なのですから。</p>
+<p class="en">Rewind to 8:08 a.m. JST on November 29, 2026. Noah (@itsnoahd), a support engineer at the cloud platform Railway, posted that his Google account had been disabled — and initially said the cause was his use of Google’s developer tool “Antigravity” (agy). The post spread instantly, reaching about 3.78 million views. No wonder developers were shocked: the story was that merely using a dev tool might blow away your entire Google account.</p>
+<p class="ja">騒ぎの最中、お絵かきツール「tldraw」を手がけるSteve Ruiz氏は「Geminiのサブスクを使うのが本当に怖い」と投稿しました。メールも写真も詰まったGoogleアカウントを丸ごと失うのではないか。そんな不安が、開発者コミュニティにじわじわと広がっていきました。ところが、事態は意外な方向へ転がります。最初の投稿から約16時間半後の11月30日午前0時35分、Noah氏が続報を投稿しました。アカウントは無事に復旧したとのこと。肝心の原因については、「長期間使っていなかったアカウントでギフトの試用を開始したことが、不正利用の検知にかかったように見える」とし、Antigravity製品の利用が直接の原因ではないと訂正したのです。</p>
+<p class="en">Mid-uproar, Steve Ruiz of the drawing tool tldraw posted that he was “genuinely scared” to use a Gemini subscription. Losing the whole Google account — mail, photos, everything — was the fear spreading through the developer community. Then the story turned. About sixteen and a half hours after the first post, at 12:35 a.m. on November 30, Noah posted an update: the account had been restored. And the cause, he corrected, appeared to be starting a gift trial on a long-dormant account, which tripped fraud detection — not the use of Antigravity itself.</p>
+<p class="ja">Google側もすかさず火消しに動きました。Google DeepMindでAntigravityを開発するVarun Mohan氏は、アカウントの停止は長期未使用と試用の開始に関係しており、Antigravityの利用が原因ではないと説明。さらに、Geminiなどを担当するLogan Kilpatrick氏も「Antigravityを使ったことでGoogleアカウントが停止されることはない」と明言しました。つまり、反重力（Antigravity）が吹き飛ばしたのはアカウントではなく、ちょっとしたタイミングの悪さから生まれた誤解だったわけです。めでたし、めでたし……と、普通ならここで話は終わります。</p>
+<p class="en">Google moved quickly to put out the fire. Varun Mohan, who builds Antigravity at Google DeepMind, explained that the suspension was related to the long dormancy and the trial start — not to using Antigravity. Logan Kilpatrick, who looks after Gemini and related products, stated flatly that no Google account gets suspended for using Antigravity. In short, what Antigravity blew away was not an account but a misunderstanding born of bad timing. Happy ending… normally, the story would stop here.</p>
+
+<h2 class="ja">なぜ開発者たちはそこまで震えたのか</h2>
+<h2 class="en">Why Developers Were So Shaken Anyway</h2>
+<p class="ja">騒動が収束しかけても、開発者たちの胸にはモヤモヤが残りました。「今回は誤解だったとして、じゃあ本当に規約違反をしたら、結局Googleアカウントごと消されるんじゃないの？」実は、この不安にはもっともな理由がありました。11月30日時点の旧規約では、第三者のソフトやツールを使ったAntigravityへのアクセスは規約違反とされ、AntigravityやGemini CLIのアカウント停止・終了の理由になり得ると定められていたのです。ファミレスのドリンクバーでルールを破ったら、自宅の鍵まで没収されるかもしれない。そんな「どこまで罰せられるのかわからない怖さ」が、今回の騒動で一気に表面化したのでした。</p>
+<p class="en">Even as the fuss subsided, a nagging doubt remained: “Fine, this time was a misunderstanding — but if I actually broke the terms, would my whole Google account be deleted?” The anxiety had solid grounds. Under the old terms (as of November 30), accessing Antigravity through third-party software or tools was a terms violation and could be grounds for suspending or terminating Antigravity or Gemini CLI accounts. Like breaking a rule at a family restaurant’s drink bar and having your house keys confiscated: the fear of not knowing how far the punishment reaches surfaced all at once.</p>
+
+<h2 class="ja">12月1日、規約が「大人」になった</h2>
+<h2 class="en">On December 1, the Terms Grew Up</h2>
+<p class="ja">ここでGoogleが見せた対応は、驚くほど素早いものでした。初投稿からわずか3日目の2026年12月1日、日本時間の正午。Varun Mohan氏が「Antigravityの利用規約を更新した」とXに投稿したのです。大きな変更点は2つあります。</p>
+<p class="en">Google’s response was remarkably fast. On December 1, 2026 — just the third day after the first post — at noon JST, Varun Mohan posted on X that Antigravity’s terms had been updated. Two changes matter most.</p>
+<p class="ja">1つ目は、「規約に違反しても、Googleアカウント全体には影響しない」と明記されたことです。違反があればAntigravityへのアクセスが停止されることはありますが、利用再開に向けた申し立ての手段が用意されており、Googleアカウントのほかの部分には影響しません。庭の物置でボヤを出しても、メールや写真が詰まった母屋まで焼き払われることはない。その安心感が、ようやく規約の文面になったのです。</p>
+<p class="en">First: the terms now state explicitly that a violation “does not affect your entire Google account.” Access to Antigravity may be suspended, but an appeals process exists to restore it, and the rest of the account is untouched. A small fire in the garden shed no longer burns down the main house full of mail and photos. That reassurance finally made it into writing.</p>
+<p class="ja">2つ目は、「改変していないAntigravityのハーネス（エージェントを動かす実行環境）を、対応した方法で使うことを認める」と明記されたことです。旧規約では「第三者のソフトやツール経由のアクセス」が広く禁止されているとも読めましたが、新規約では具体的な利用方法が示されました。</p>
+<p class="en">Second: the terms now explicitly allow using the unmodified Antigravity “harness” (the runtime that drives the agent) in supported ways. The old text could be read as broadly banning access via third-party tools; the new text lists concrete, permitted uses:</p>
+<ul class="compact">
+<li class="ja">ACP（Agent Client Protocol）を使って、他社のUI（操作画面）から利用する</li>
+<li class="en">Using it from another company’s UI via ACP (Agent Client Protocol)</li>
+<li class="ja">ほかのハーネスから、ツールやサブエージェントとして呼び出す</li>
+<li class="en">Calling it as a tool or sub-agent from another harness</li>
+<li class="ja">Antigravity CLIをヘッドレスモード（画面なしで裏側から操作するモード）で動かす</li>
+<li class="en">Running the Antigravity CLI in headless mode</li>
+<li class="ja">カスタムエージェントやMCPサーバー、スキル、フックなどで設定する</li>
+<li class="en">Configuring it with custom agents, MCP servers, skills, hooks, and the like</li>
+</ul>
+<p class="ja">開発者が大好きな「自分の使いやすい道具と組み合わせる楽しみ」に、公式がお墨付きを与えた形です。</p>
+<p class="en">The joy of combining a tool with your own favorite tools — officially blessed.</p>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="AntigravityのOKな使い方とNGな使い方の対比図">
+<rect width="760" height="270" fill="#14202E" rx="8"/>
+<g font-family="sans-serif">
+<rect x="26" y="26" width="344" height="218" rx="10" fill="#1E3A12" stroke="#7BA23F" stroke-width="2"/>
+<text x="46" y="56" fill="#DFF3E4" font-size="15" font-weight="bold">○ 本体（ハーネス）を通す</text>
+<text x="46" y="88" fill="#C7D2E2" font-size="12.5">・他社のUIからACP経由で使う</text>
+<text x="46" y="114" fill="#C7D2E2" font-size="12.5">・他ハーネスからツール／サブエージェントとして呼ぶ</text>
+<text x="46" y="140" fill="#C7D2E2" font-size="12.5">・CLIをヘッドレスモードで動かす</text>
+<text x="46" y="166" fill="#C7D2E2" font-size="12.5">・カスタムエージェント・MCP・スキル等で設定</text>
+<text x="46" y="204" fill="#A8D98A" font-size="12">違反しても止まるのはAntigravityだけ。</text>
+<text x="46" y="224" fill="#A8D98A" font-size="12">申し立ての手段あり。母屋（メール・写真）は無傷</text>
+<rect x="390" y="26" width="344" height="218" rx="10" fill="#4A1410" stroke="#B3402A" stroke-width="2"/>
+<text x="410" y="56" fill="#F2C4B8" font-size="15" font-weight="bold">× 鍵だけ抜く・環境をいじる</text>
+<text x="410" y="88" fill="#C7D2E2" font-size="12.5">・OAuthトークン等を公式環境の外のソフトで直接使う</text>
+<text x="410" y="114" fill="#C7D2E2" font-size="12.5">・実行環境を改変・迂回する</text>
+<text x="410" y="140" fill="#C7D2E2" font-size="12.5">・ハーネスを単なるモデルの中継役にする</text>
+<text x="410" y="166" fill="#C7D2E2" font-size="12.5">・個人の利用枠を複数人で共有・転売する</text>
+<text x="410" y="204" fill="#F08A76" font-size="12">線引きは「鍵（トークン）の抜き出し」が境目。</text>
+<text x="410" y="224" fill="#F08A76" font-size="12">本体を通す連携は、公式にお墨付き</text>
+</g></svg>
+<figcaption class="ja">図1：新規約の線引き。「本体を通す」連携は明示的にOK、「鍵だけ抜く」使い方はNG。</figcaption>
+<figcaption class="en">Figure 1: The new line. Integrations that go through the product itself are explicitly OK; extracting just the key is not.</figcaption>
+</figure>
+
+<h2 class="ja">結局、どこまでがOKで、どこからがNG？</h2>
+<h2 class="en">So Where Exactly Is the Line?</h2>
+<p class="ja">もちろん、「何でもあり」になったわけではありません。新規約では、禁止事項も具体的になりました。大きく分けると、次の3つです。Antigravityが発行したOAuthトークンなどの認証情報を、公式の実行環境の外にあるサードパーティーのソフトで直接使うこと。実行環境を改変・迂回したり、ハーネスを外部のエージェントのための単なるモデルの中継役にしたりすること。個人の利用枠を複数人で共有・転売すること。</p>
+<p class="en">Of course, it is not “anything goes.” The new terms also made the prohibitions concrete — three of them: using credentials such as Antigravity-issued OAuth tokens directly in third-party software outside the official runtime; modifying or circumventing the runtime, or turning the harness into a mere model relay for external agents; and sharing or reselling a personal usage quota among multiple people.</p>
+<p class="ja">少し専門的な言葉が並びましたが、基本的な線引きはシンプルです。「Antigravity本体を対応した方法で使うのはOK。ログインの鍵（トークン）だけを抜き出して、ほかで使うのはNG」。たとえるなら、ホテルのラウンジで自分のパソコンを広げて仕事をするのは歓迎されますが、ルームキーを勝手に複製して外に持ち出すのは出禁、ということです。腕利きのシェフがいるキッチンを借りて、コンロの火だけ自分の屋台に引いていくのもダメ。食べ放題のバイキングで、1人分の料金で友達全員分のタッパーに料理を詰めて持ち帰る（利用枠の共有・転売）のも、当然アウトです。こうして並べてみると、「そりゃそうだよね」と納得できるルールばかりです。</p>
+<p class="en">The jargon aside, the line itself is simple: “Using Antigravity itself in supported ways is OK; extracting just the login key (the token) to use elsewhere is NG.” Working on your laptop in the hotel lounge is welcome; copying the room key and taking it outside gets you banned. Borrowing a master chef’s kitchen just to siphon the stove’s flame to your own food stall is out. So is packing takeaway containers for all your friends on one all-you-can-eat ticket (sharing or reselling a quota). Lined up like this, every rule earns a “well, obviously.”</p>
+
+<h2 class="ja">3日間のドタバタが残したもの</h2>
+<h2 class="en">What the Three-Day Fuss Left Behind</h2>
+<p class="ja">今回の騒動は、ひとつの勘違いから始まりました。しかし、その投稿が約378万回も表示されたことで、「ツールひとつで人生のデータまで人質に取られるのではないか」という開発者たちの切実な不安が可視化され、結果として利用規約の境界線が明確になりました。誤解から始まった騒ぎが、より安心して開発ツールを使うためのルールを生んだのですから、結果オーライと言えるかもしれません。柵の内側で何かが起きても、家全体は燃えない。その当たり前を規約に書くまで、3日かかりました。</p>
+<p class="en">The whole affair began with one misunderstanding. But because that post was seen some 3.78 million times, developers’ very real fear — that a single tool could hold a life’s data hostage — became visible, and the boundary in the terms grew clear as a result. A fuss born of a misunderstanding produced rules that make developer tools safer to use; call it a happy accident. Whatever happens inside the fence, the whole house does not burn down. Writing that obvious fact into the terms took three days.</p>
+<div class="callout">
+<p class="ttl ja">🚪 編集部の一行まとめ</p>
+<p class="ttl en">🚪 The Editors’ One-Liner</p>
+<p class="ja">犯人は誤解、でも不安は本物だった。本体を通せばOK、鍵だけ抜くのはNG――3日で引かれた、開発者のための柵。</p>
+<p class="en">The culprit was a misunderstanding, but the fear was real. Through the product: OK; just the key: NG — a fence for developers, built in three days.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Noah 氏（@itsnoahd）のX投稿（2026-11-29）と訂正（2026-11-30）／ Varun Mohan 氏（@_mohansolo）・Logan Kilpatrick 氏（@OfficialLoganK）のX投稿</li>
+<li>Antigravity 利用規約の更新（2026-12-01発表）／ AB通信・markenote（2026-11-30）、すまほん!!（2026-12-01）の報道</li>
+<li>関連：Blog 006「部下が宇宙語を話すなら、通訳兼マネージャーを雇えばいい」（ハーネスとモデルの分業の話）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../rsi-engine/">英国が「砂に線を引く」横で、Google DeepMindはもうAIに実験を任せていた</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../rsi-engine/">While Britain Drew Its Line in the Sand, DeepMind Was Already Letting AI Run the Experiments</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
