@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レビューを「希望」にしない技術 | TTJ Blog</title>
+<meta name="description" content="Addy Osmani氏の1,140万回表示の長文記事「エージェントが仕事をする時代の批判的思考」を解説。認知的オフロード→deferral→認知的降伏のスペクトラム、認知の負債、新しい自問リスト、検証ループと「緑のチェック」の罠、レビュー・ギャップとインテント負債、監督のパラドックスと説明責任。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#2E4A1F;--hdr2:#5E7D2E;--hdr3:#C9A227}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 024 · AI DEV</p>
+<h1 class="ja">AIに「認知的降伏」していませんか？ 1,140万回読まれたAddy Osmani氏の記事に学ぶ、レビューを「希望」にしない技術</h1>
+<h1 class="en">Have You “Cognitively Surrendered” to AI? Lessons from Addy Osmani’s 11.4-Million-View Article on Not Turning Review into Hope</h1>
+<p class="sub ja">― 任せる技術が進むほど、「何を任せないか」の判断力が要る ―</p>
+<p class="sub en">— The better we get at delegating, the more judgment we need about what not to delegate</p>
+<p class="meta ja">出典： Addy Osmani氏のX記事「Critical thinking when agents do the work」（2026年）</p>
+<p class="meta en">Source: Addy Osmani’s X article “Critical thinking when agents do the work” (2026)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="朝の森で枝にとまるフクロウの写真"></figure>
+
+<p class="lead ja">かつて、私たちが何かに疑問を持ち、答えにたどり着くまでには、ちょっとした「思考の空間」があった。ウンウン唸りながら調べ、考える時間である。ところが今、その空間は数秒に縮まった。しかも厄介なことに、AIモデルはどんどん賢くなっている。昔のような分かりやすい大嘘や明白なエラーは減り、返ってくる答えは「よく書けていて、ほぼ正しい」。人間というのは現金なもので、体裁の整った、それらしい答えを前にすると、二度見する気力をあっさり失う。エージェントを何体並列で走らせても、最終的に出力を確認する自分の目は一対しかない。それなのに、ワークフローがあまりに快適なものだから、警戒心はとろけるように緩んでいく。</p>
+<p class="lead en">There used to be a small “space for thinking” between a question and its answer — the time spent groaning, searching, and mulling. That space has shrunk to seconds. Worse, the models keep getting smarter: the obvious lies and plain errors are rarer, and what comes back is well written and mostly correct. And humans are simple creatures — faced with a tidy, plausible answer, we promptly lose the will to look twice. Run as many agents in parallel as you like; the eyes that finally check the output are still just one pair. And because the workflow is so comfortable, vigilance melts away.</p>
+<p class="ja">そんな現代の悩みに真正面から切り込んだのが、Addy Osmani氏の記事「Critical thinking when agents do the work（エージェントが仕事をする時代の批判的思考）」だ。Xで約1,140万回表示、35,000いいね、89,000ブックマークという、驚異的な反響を呼んでいる。興味深いのは、著者自身がエージェント型ワークフローの支持者であり、「AIを使うのを減らせ」とは一言も言っていない点だ。問いかけは、ただひとつ。何でもエージェントに任せられる世界で、どうやって批判的思考を保つのか。</p>
+<p class="en">Taking this modern unease head-on is Addy Osmani’s article “Critical thinking when agents do the work” — some 11.4 million views, 35,000 likes, and 89,000 bookmarks on X. Notably, Osmani is himself a fan of agentic workflows; nowhere does he say “use AI less.” The question is singular: in a world where anything can be offloaded to an agent, how do you keep your critical thinking?</p>
+
+<h2 class="ja">気づいたら降伏している？「認知の負債」とその救済</h2>
+<h2 class="en">Surrendering Before You Notice? “Cognitive Debt” — and Its Remedy</h2>
+<p class="ja">Osmani氏は、AIとの付き合い方を3段階のスペクトラムで整理している。上は「認知的オフロード」――作業を委任しても、結果の所有権は自分が保つ状態。中は「deferral（判断の委ね）」――ツールの出力がそのまま自分の新しい入力となり、結果を「仮説」として扱わなくなる状態。下は「認知的降伏」――AIの出力をいつの間にか自分の考えとして受け入れ、チェックの必要すら感じなくなる状態だ。怖いのは、この移行が実に静かに進むことだ。前回しっかり読んだから、今回は流し読み。その次は骨格だけ確認し、気づけば「この一行、どういう意味？」と聞かれても答えられない。</p>
+<p class="en">Osmani organizes our relationship with AI as a three-step spectrum. At the top, cognitive offloading — you delegate the work but keep ownership of the result. In the middle, deferral — the tool’s output becomes your new input, and the result stops being treated as a hypothesis. At the bottom, cognitive surrender — the AI’s output quietly becomes your own thinking, and you no longer feel any need to check it. The frightening part is how silently the slide happens: you read the last one carefully, so you skim this one; next time you check only the skeleton; and one day someone asks “what does this line mean?” and you cannot answer.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="思考のスペクトラム">
+<rect width="760" height="300" fill="#22331A" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">思考のスペクトラム ― 降伏は静かに進む</text>
+<rect x="26" y="56" width="480" height="62" rx="8" fill="#3E5E1E"/>
+<text x="42" y="82" fill="#F5F1E3" font-size="14" font-weight="bold">上：認知的オフロード</text>
+<text x="42" y="104" fill="#D8E4C0" font-size="12">委任しても、結果の所有権は自分が保つ</text>
+<rect x="90" y="130" width="480" height="62" rx="8" fill="#7A6A1E"/>
+<text x="106" y="156" fill="#F5F1E3" font-size="14" font-weight="bold">中：deferral（判断の委ね）</text>
+<text x="106" y="178" fill="#EDE3BC" font-size="12">出力がそのまま次の入力に。結果は「仮説」ではなくなる</text>
+<rect x="154" y="204" width="480" height="62" rx="8" fill="#8C3B22"/>
+<text x="170" y="230" fill="#F5F1E3" font-size="14" font-weight="bold">下：認知的降伏</text>
+<text x="170" y="252" fill="#F0D3C6" font-size="12">チェックの必要を感じない。一行を説明できない</text>
+<text x="530" y="104" fill="#9DB2CC" font-size="12">流し読み →</text>
+<text x="594" y="178" fill="#9DB2CC" font-size="12">骨格だけ →</text>
+<text x="658" y="252" fill="#9DB2CC" font-size="12">説明不能</text>
+</g></svg>
+<figcaption class="ja">図1：オフロードから降伏へ。各ステップは少しずつで、どれも「まあ合理的」に見えるから気づかれにくい。</figcaption>
+<figcaption class="en">Figure 1: From offloading to surrender. Each step is small and looks reasonable — which is why nobody notices.</figcaption>
+</figure>
+<p class="ja">こうした降伏が積み重なった先に待っているのが、「認知の負債」である。テストはすべて通っている。コードも美しい。しかし、いざ変更しようとした瞬間、システムのメンタルモデル（仕組みについての理解）が誰の頭にも存在しないことが発覚する。開発者にとっては、ホラー映画より背筋が凍る瞬間だ。ただし、希望もある。Anthropicのエンジニアは、「理解はオンデマンドで再構築する」という。必要なときに、必要な部分をAIに説明させればいい。システム全体の構造を、常に頭の中に保持しておく必要はないのだ。大切なのは、「自分が何を知らないか」を知っていることである。もちろん、あらゆる判断に全力投球する必要もない。評価の近いホテルを選ぶような「賭け金が低い判断」は、全面委任でオーケーだ。しかし、投資、子どものキャリア助言、何を作るか、そして出荷して安全かどうかは、自分で考えるべき領域である。エージェントの助けを借りても説明できない答えは、すでに判断の所有権を譲ってしまったサインなのだ。</p>
+<p class="en">What accumulates at the end of this slide is “cognitive debt.” The tests all pass; the code is beautiful. Then, the moment you try to change something, it turns out the system’s mental model exists in nobody’s head — a moment colder than any horror film, for a developer. There is hope, though. Anthropic’s engineers “rebuild understanding on demand”: when you need a part, have the AI explain that slice. You need not hold the whole system in your head at all times. What matters is knowing what you don’t have. Nor must every judgment be all-out: low-stakes calls, like picking between similarly rated hotels, can be delegated entirely. But investing, advising your kids on careers, deciding what to build, and whether it is safe to ship are yours to think through. An answer you cannot explain — even with your agent’s help — is a sign you have already ceded ownership.</p>
+
+<h2 class="ja">脳みそを錆びさせない「新しい自問リスト」</h2>
+<h2 class="en">A New Self-Question List to Keep the Brain from Rusting</h2>
+<p class="ja">では、具体的にどうすれば思考力を保てるのか。記事では、6つの新しい自問リストが提案されている。</p>
+<p class="en">So how, concretely, do you keep thinking? The article proposes six new questions to ask yourself.</p>
+<ul class="compact">
+<li><span class="ja"><strong>聞く前に仮説を立てたか？</strong> ― 下手な予想でもいい。一度よく書けた答えを読んでしまうと、ほかの可能性を想像しにくくなるからだ。</span><span class="en"><strong>Did I form a hypothesis before asking?</strong> — A bad guess is fine. Once you read a well-written answer, other possibilities become hard to imagine.</span></li>
+<li><span class="ja"><strong>考える手伝いか、考えること自体の肩代わりか？</strong> ― まずは、その違いを自覚することが大切だ。</span><span class="en"><strong>Am I asking it to help me think, or to think instead of me?</strong> — Either is fine, as long as you know which.</span></li>
+<li><span class="ja"><strong>これが間違いなら、何が真実のはずか？</strong> ― モデルの自己申告を信じるより、実際に実行できるテストで確かめる。</span><span class="en"><strong>What would have to be true for this to be wrong?</strong> — Then go check. A test you can run beats a model’s self-reported confidence.</span></li>
+<li><span class="ja"><strong>別の角度の反論を聞いたか？</strong> ― 複数のモデルに反対側の立場を論じさせるのも有効だ。</span><span class="en"><strong>Have I heard the counter-argument from another angle?</strong> — Having several models argue the opposite side works well.</span></li>
+<li><span class="ja"><strong>保守する人の前で、これに賭けられるか？</strong></span><span class="en"><strong>Would I bet on this in front of the person who has to maintain it?</strong></span></li>
+<li><span class="ja"><strong>自分がもう練習していないことは何か？</strong></span><span class="en"><strong>What am I no longer practicing?</strong> — Letting some skills go is fine, if it is intentional.</span></li>
+</ul>
+<p class="ja">どれも耳が痛い。特に「聞く前に下手な予想を立てる」という習慣は、今すぐ始められる、格好の脳みその筋トレになりそうだ。</p>
+<p class="en">Every one of them stings a little. The “make a rough prediction before you ask” habit, especially, is brain training you can start today.</p>
+
+<h2 class="ja">検証ループと「緑のチェック」の罠</h2>
+<h2 class="en">Verification Loops and the Trap of the Green Check</h2>
+<p class="ja">エージェント時代の仕事は、「全行を自分の目で読む」ことから、「検証ループを設計し、証拠をレビューする」ことへと移りつつある。Boris Cherny氏のいう「検証ループ」のように、エージェントにE2Eテスト、プロパティテスト、実アプリ操作といった検証手段を与えれば、人間が確認する前に「変更→検証→再試行」のループを自動で回せる。……と、ここで安心すると落とし穴にはまる。実は、「検証」そのものについても認知的降伏は起こり得るのだ。いつの間にか、「証拠はあるか？」という問いが、「チェックは緑か？」にすり替わってしまう。もしテストが、実装した機能と同じ誤った前提に基づいて書かれていれば、テストは涼しい顔をして緑のまま通過する。緑のチェックが証明するのは、たった1つの性質だけだ。だからこそ、「検証済み」の定義は事前に決めておく必要がある。完了の印は、テスト合格、スクリーンショット、ログといった具体的な証拠だ。完了通知が来たら、AIの流暢な要約を読む前に、まず「実行コマンドとその出力」を確認する。さらに、新しい文脈を与えたサブエージェントに批評させる仕組みを、検証ループに組み込むのも有効だ。最後に「何か見落とした？」と聞くだけでも、大抵2〜3件は返ってくるものだ。</p>
+<p class="en">The work is shifting from “read every line yourself” to “design verification loops and review the evidence.” Give an agent the means to verify — end-to-end tests, property tests, real app interaction — and, as in Boris Cherny’s “verification loops,” it can run change → verify → retry before you ever look. But relax here and you fall into the trap: verification itself can be surrendered. “Is there evidence for my conclusion?” quietly becomes “Did the check turn green?” If a test is written with the same mistaken assumption as the feature, it passes, serenely green. A green check proves exactly one property. So define “verified” upfront — afterwards you will rationalize any outcome. The finish line should be something tangible: a passing test, a screenshot, a log or trace. And when a completion notice arrives, read the executed command and its output before the summary. Baking self-critique into the loop — a subagent in a fresh context reviewing the work — helps too; ask “Did I miss anything?” at the end, and two or three more things usually come back.</p>
+<p class="ja">600行のプルリクエスト（PR）を前にすると、人間はどうしても構造だけを見て承認したくなる。しかし、境界の順序変更やデフォルト値の反転といった地雷は、たいていその真ん中に潜んでいる。「チェックが何を見逃すか言えないなら、クイック承認ではなく本物のレビューを頼め」という経験則は重い。エージェントに「下した決定と前提の一覧」を出させ、ランダムに選んだ行について、自分にクイズを出すくらいがちょうどいいのである。</p>
+<p class="en">Faced with a 600-line pull request, anyone is tempted to check the structure and approve. But the mines — a subtle ordering change at a transaction boundary, a flipped default on an edge case — hide in the middle. The rule of thumb carries weight: if you can’t say what the checks would miss, ask for a real review rather than a quick approval. Have the agent list the decisions and assumptions it made, then quiz yourself: pick a few lines at random and explain them.</p>
+
+<h2 class="ja">それはレビューではなく「希望」である</h2>
+<h2 class="en">That Is Not Review. That Is Hope.</h2>
+<p class="ja">エージェントの生産力が上がると、次にぶつかるのが「量の問題」、すなわちレビュー・ギャップだ。エージェントが生成する量と、自分の名前を出して責任を持てる量との差である。完成品が自分の確認できる速度を超えて積み上がっているなら、セッションを増やす前に、チェックを厳しくするか、生成の速度を落とすべきだ。記事の言葉を借りれば、こうなる。「裏付けられる以上のものを生んでいるなら、それはレビューではなく希望である」。耳が痛いどころか、もはや貫通している。そして、問題は出力側だけではない。入力側にも「インテント負債」という罠がある。以前なら、曖昧な依頼をすれば、人間が「これ、どういう意味？」と突っ込んでくれた。ところがエージェントは、足りない部分を自ら補い、それらしい完成品を返してくる。依頼の背後にある意図、制約、理由。その欠落は、他人には直せない。対策は、自分の言葉で依頼ブリーフ（対象、範囲外、完了の定義）を書くことだ。2回目の修正でも狙いに届かなければ、微調整をやめて最初から書き直す。エージェントに「分からない点をインタビューして」と頼むのも有効である。プロンプトは、自分の理解を映す鏡だ。良いプロンプトを書くこと自体が、批判的思考の実践なのである。</p>
+<p class="en">As agent output grows, you hit the problem of volume: the review gap — the distance between what your agents generate and what you would feel comfortable putting your name on. If finished work piles up faster than you can get through it, another session won’t help; tighten the checks, or slow down. In the article’s words: “When you’re producing more than you can stand behind, you’re no longer reviewing. You’re hoping.” It doesn’t just sting; it goes straight through. And the problem is not only on the output side. On the input side lurks “intent debt.” A vague request used to draw a human’s challenge — “wait, what do you actually mean?” — and you would realize you hadn’t figured it out. An agent fills in what you left out and hands back something that looks done. The missing intent, constraints, and rationale behind a request are a debt nobody else can fix for you. The countermeasure: write your own request brief, in your own words — audience, out-of-scope items, definition of done. If the second round of corrections hasn’t got you there, stop tweaking and rewrite the prompt. You can even have the agent interview you about what it doesn’t understand. Your prompt is a reflection of your understanding of the problem; good prompting is itself a critical-thinking skill.</p>
+
+<h2 class="ja">監督のパラドックスと、手放せない説明責任</h2>
+<h2 class="en">The Paradox of Supervision, and Accountability You Cannot Offload</h2>
+<p class="ja">「でも、モデルがもっと賢くなれば、こんな苦労は不要になるのでは？」誰もが一度は抱く疑問だろう。確かに、ミスの検出はエージェントに任せてもよい。しかし最後には、必ず誰かが出荷物に責任を持つ必要がある。Anthropic自身の研究が示す「監督のパラドックス」は、その矛盾を象徴している。Claudeを正しく監督するためには、AIの過剰使用によって衰えてしまうかもしれない「コーディングスキルそのもの」が必要になるというのである。何を作るのか。なぜそれに価値があるのか。誰に影響し、何を犠牲にするのか。こうした問いの答えまで、モデルに委ねることはできない。仕事も監査もオフロードできる。しかし、説明責任だけはオフロードできないのだ。整った体裁と自信満々な口調は、もはや品質を保証するものではない。「自分の名前で出せないものは出さない」という原則を守り、期待する水準に届かなかった理由は、設定やテストに記録して再発を防ぐ。そして、練習をやめたスキルは、思ったよりも速く消えていく。週に1回は、エージェントなしで本物の作業を1つこなす。月に1回は「やめたこと」を書き出し、意識的に手放すものを決める。「AIがなかったら、どれだけ迷子になるか」は、今も確かな物差しである。何より、チェックには工数がかかる。最初から作業計画に組み込んでおきたい。最後に、明日からの自分を助けるチェックリストを置いておこう。</p>
+<p class="en">“But once the models get smarter, won’t all this effort become unnecessary?” Everyone wonders it once. Detection, yes, can be pushed increasingly to agents. But at the end of the day, someone is responsible for what ships. Anthropic’s own research names the paradox of supervision: supervising Claude requires the very coding skills that may atrophy from AI overuse. What are you building, why is it worth it, who does it impact, and what are you willing to sacrifice? Those questions remain yours. You may offload the work and much of the auditing — but not the accountability. And polished formatting is no longer a signal of quality: if you wouldn’t put your name on it, it doesn’t go out; when something misses your bar, note why in shared config, a hook, or a test, so it doesn’t happen again. Skills you stop exercising go away, faster than you’d guess: once a week, do one real thing without an agent; once a month, write down what you’ve stopped doing and decide which of those you are okay not doing. “How lost would you be if AI didn’t exist?” remains a valid measure. And checking the machine properly is real work — schedule it as a line item, or it won’t get done. Finally, a checklist to leave with tomorrow’s you.</p>
+<ul class="compact">
+<li><span class="ja">自分のスペクトラム上の位置に正直でいる</span><span class="en">Be honest about your place on the spectrum</span></li>
+<li><span class="ja">説明できなければ、それは降伏</span><span class="en">If you can’t explain it, you’ve surrendered it</span></li>
+<li><span class="ja">聞く前に仮説を立てる</span><span class="en">Have a hypothesis before you ask</span></li>
+<li><span class="ja">緑のチェックは1つのことしか証明しない</span><span class="en">A green check means one thing — what did it check, and what did it not?</span></li>
+<li><span class="ja">要約の前に証拠を見る</span><span class="en">Look for evidence before the summary</span></li>
+<li><span class="ja">エージェントの決定を読む</span><span class="en">Read what the agent decided for you</span></li>
+<li><span class="ja">プロンプトを磨く</span><span class="en">Craft your prompt</span></li>
+<li><span class="ja">自分の名前を出せないものは出さない</span><span class="en">If you wouldn’t put your name on it, it doesn’t go out</span></li>
+</ul>
+<p class="ja">独立して考え、良い問いを立て、結果に責任を持つ。これは、当ブログの「Blog 001」から続けて追いかけているテーマにも通じる。エージェントが仕事を引き受けてくれる時代に、いかに人間の思考力を手放さずにいられるか。AIに任せる技術が進歩するほど、人間には、何を任せないかを判断する力が求められる。エージェント全盛の時代だからこそ、人間の「考える手触り」をどう残すかが、これからの一番面白い勝負どころになりそうだ。</p>
+<p class="en">Think independently. Ask better questions. Take responsibility for the outcome. This connects to a theme this blog has followed since Blog 001: in an age when agents happily take the work, how do we not let go of our own thinking? The better the technology for delegating gets, the more we need the judgment of what not to delegate. Preserving the “handfeel” of human thought in the age of agents may be the most interesting contest ahead.</p>
+<div class="callout">
+<p class="ttl ja">🦉 編集部の一行まとめ</p>
+<p class="ttl en">🦉 The Editors’ One-Liner</p>
+<p class="ja">目は一対しか増やせない。だから増やすのは、見るための仕組み（検証ループ）の方です。</p>
+<p class="en">You cannot grow a second pair of eyes. So grow the machinery for seeing — verification loops — instead.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Addy Osmani氏（@addyosmani）のX記事「Critical thinking when agents do the work」（status/2117512471930167377、約1,140万回表示・35,000いいね・89,000ブックマーク）</li>
+<li>当ブログ関連記事： <a href="../cognitive-surrender/">Blog 001「『LGTM』と打つ指だけが鍛えられていく」</a> ／ <a href="../claude-ship-crew/">Blog 023「3人のAI乗組員『Claude Ship』」</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../claude-ship-crew/">3人のAI乗組員『Claude Ship』</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../claude-ship-crew/">Claude Ship’s Three-Agent Crew</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
