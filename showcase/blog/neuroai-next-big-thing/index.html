@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「NeuroAIこそ次の大物！！！」と叫ぶ怪しいX投稿を掘ってみたら、裏にBengioやLeCunらのガチ論文が埋まっていた件 | TTJ Blog 039</title>
+<meta name="description" content="「NeuroAI is the next big thing!!!」という短い煽り投稿の裏取り記事。実体はZador、Bengio、LeCun、Sejnowskiらが署名した2023年のNature Communicationsマニフェストと、NSFワークショップ論文が描く研究プログラムだった。身体化チューリングテスト、AIの3つの能力ギャップと脳の5つの原理、カーネギーメロン大学の動きから現在地を点検する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1E1B4B;--hdr2:#6D28D9;--hdr3:#0284C7}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 039 · AI × NEUROSCIENCE</p>
+<h1 class="ja">「NeuroAIこそ次の大物！！！」と叫ぶ怪しいX投稿を掘ってみたら、裏にBengioやLeCunらのガチ論文が埋まっていた件</h1>
+<h1 class="en">We Dug Into a Shouty “NeuroAI Is the Next Big Thing!!!” Post — and Found a Manifesto Signed by Bengio, LeCun and Half the Field</h1>
+<p class="sub ja">― ビックリマーク3つの裏に、5億年分のロードマップがあった ―</p>
+<p class="sub en">— Behind three exclamation marks: a roadmap 500 million years in the making</p>
+<p class="meta ja">出典： BioAI Neural Network氏のX投稿／ Nature Communications 14:1597（2023）／ arXiv:2604.18637／ カーネギーメロン大学（2026-08-24）</p>
+<p class="meta en">Sources: BioAI Neural Network on X; Nature Communications 14:1597 (2023); arXiv:2604.18637; Carnegie Mellon University (Aug 24, 2026)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">Xのタイムラインを眺めていると、ときどき「〇〇こそ次の大物！！！」と、ビックリマークを3つ並べて叫ぶだけの、妙にテンションの高い投稿が流れてくる。BioAI Neural Network（@bioai_neuralnet）による「NeuroAI is the next big thing in AI and Neuroscience!!!」という短い投稿も、正直なところ、パッと見は典型的なハイプ（誇大宣伝）だった。投稿単体では中身が薄い。「はいはい、また新しいバズワードね」と鼻で笑いながらスルーしても、誰も責めないだろう。</p>
+<p class="lead en">Scroll X for a while and you will meet the genre: a post that does nothing but shout “X is the next big thing!!!” with three exclamation marks and maximum tension. BioAI Neural Network’s (@bioai_neuralnet) short post — “NeuroAI is the next big thing in AI and Neuroscience!!!” — looked, frankly, like textbook hype. Read on its own, it is thin. Nobody would blame you for smirking “sure, another buzzword” and scrolling on.</p>
+<p class="ja">ところが、念のため「このNeuroAIって本当に実体があるのか？」と裏を取ってみると、思わぬ展開になった。怪しい健康食品のチラシをめくったら、裏面に一流の研究者たちが連名で書いた本格的な医学論文がびっしり印刷されていたような衝撃である。結論から言えば、あの短い煽り投稿の背景には、神経科学とAIの重鎮たちによるマニフェストと、公的機関を巻き込んだ長期の研究プログラムが実在していた。</p>
+<p class="en">But when we fact-checked it — does this “NeuroAI” thing actually exist? — the story flipped. It was like turning over a dubious health-food flyer and finding a serious paper, co-signed by top researchers, printed on the back. Behind that short, shouty post stood a manifesto signed in earnest by heavyweights of neuroscience and AI, and a long-term research program with public institutions involved.</p>
+<h2 class="ja">原点は2023年、錚々たるメンバーによるマニフェスト</h2>
+<h2 class="en">The Origin: A 2023 Manifesto with a Stunning Author List</h2>
+<p class="ja">そもそもNeuroAIとは何か。定義は明快だ。神経科学とAIの「双方向の研究プログラム」である。重要なのは、この「双方向」という点だ。AIを神経科学の道具やモデルとして使うだけでなく、生物学的知能を研究し、そこから計算原理を取り出してAIそのものを前進させる。いわば、脳とAIが互いの設計図を交換し合う、双方向の貿易ルートである。</p>
+<p class="en">So what is NeuroAI? The definition is clean: a two-way research program between neuroscience and AI. The “two-way” part is the point. It is not only using AI as a tool or model for neuroscience; it is also studying biological intelligence, extracting its computational principles, and using them to advance AI itself — a two-way trade route on which brains and AI exchange blueprints.</p>
+<p class="ja">その原点となったのが、2023年にNature Communications（14:1597）に掲載されたマニフェスト論文「Catalyzing next-generation Artificial Intelligence through NeuroAI」だ。著者リストを見てほしい。Zador、Escola、Richards、Ölveczky、Bengio、Boahen、Botvinick、Chklovskii、Churchland、Clopath、DiCarlo、Ganguli、Hawkins、Körding、Koulakov、LeCun、Lillicrap、Marblestone、Olshausen、Pouget、Savin、Sejnowski、Simoncelli、Solla、Sussillo、Tolias、Tsaoら。AIと神経科学の両分野を知る人なら、思わず背筋が伸びるような顔ぶれである。Xの軽い煽り投稿とは、重みがまるで違う。</p>
+<p class="en">Its origin is the 2023 manifesto “Catalyzing next-generation Artificial Intelligence through NeuroAI,” published in Nature Communications (14:1597). Just read the author list: Zador, Escola, Richards, Ölveczky, Bengio, Boahen, Botvinick, Chklovskii, Churchland, Clopath, DiCarlo, Ganguli, Hawkins, Körding, Koulakov, LeCun, Lillicrap, Marblestone, Olshausen, Pouget, Savin, Sejnowski, Simoncelli, Solla, Sussillo, Tolias, Tsao, and more. Anyone who knows either field will sit up straight. This is a different weight class from a breezy X post.</p>
+<p class="ja">彼らのマニフェストは、歴史の棚卸しであると同時に、未来への宣言でもある。神経科学は長らくAIの進歩を支える本質的な駆動力であり、現在のAI革命の種も、「脳がどう計算するか」を理解しようとした研究者たちが数十年前に蒔いたものだという。だからこそ、神経計算への理解がさらに深まれば、知能を構成する根本的な要素が明らかになり、次のAI革命を触媒する。それが、彼らの見立てである。</p>
+<p class="en">The manifesto is both an inventory of history and a declaration about the future. Neuroscience, it argues, has long been an essential driver of AI progress — the seeds of today’s AI revolution were planted decades ago by researchers trying to understand how brains compute. Deepen our understanding of neural computation, and the fundamental ingredients of intelligence will come into view, catalyzing the next AI revolution. That is their bet.</p>
+<h2 class="ja">人間ごっこより「5億年分の動物スキル」を――身体化チューリングテスト</h2>
+<h2 class="en">Skip the Human Act — Test “500 Million Years of Animal Skill”: The Embodied Turing Test</h2>
+<p class="ja">このマニフェストで特に面白いのが、中核に据えられた「身体化チューリングテスト（embodied Turing test）」という考え方だ。AIの動物モデルが、実在の動物並みの技能で感覚運動世界と相互作用できるかを問うテストである。これまでのAI評価は、ゲームや言語のような「人間特有の能力」に焦点が当たりがちだった。しかしNeuroAIのマニフェストは、そこから「5億年以上の進化で全動物が共有する能力」へと焦点を移す。</p>
+<p class="en">The manifesto’s most striking idea sits at its core: the “embodied Turing test.” It asks whether an AI animal model can interact with the sensorimotor world at skill levels akin to its living counterpart. AI evaluation has traditionally fixated on distinctively human abilities — games, language. The manifesto shifts the focus to the abilities all animals share, inherited from more than 500 million years of evolution.</p>
+<p class="ja">考えてみれば、少し笑えてくる構図だ。今のAIは、高級レストランのテーブルマナー（言語やゲーム）ばかり必死に練習しているのに、歩く、見る、環境に合わせて動くといった、動物なら当たり前にこなす5億年分の基礎体力をすっ飛ばしているようなものだ。マニフェストは、この身体化チューリングテストに合格するモデルを作ることを、次世代AIへのロードマップとして位置づけている。</p>
+<p class="en">Put that way, the picture is almost comic: today’s AI has drilled the table manners of a fine restaurant — language, games — while skipping the basic physical fitness every animal takes for granted: walking, seeing, moving in tune with the environment, the inheritance of 500 million years. The manifesto makes building models that pass the embodied Turing test the roadmap to next-generation AI.</p>
+<h2 class="ja">AIの3つの弱点、脳は全部解いている</h2>
+<h2 class="en">AI’s Three Weaknesses — the Brain Has Solved Them All</h2>
+<p class="ja">「理念はわかったけれど、今のAIの何がそんなに問題なのか？」この疑問にさらに踏み込んだのが、NSF（米国立科学財団）のワークショップ論文「NeuroAI and Beyond」だ。2025年8月にNSFが招集したワークショップに基づき、Zador、Fellous、Sejnowskiら31名がまとめたもので、arXiv:2604.18637（最新稿は2026年9月30日）として公開されている。同論文は、現在のAIが抱える根本的な能力ギャップを3つ挙げている。</p>
+<p class="en">“Fine philosophy — but what exactly is wrong with today’s AI?” The NSF workshop paper “NeuroAI and Beyond” goes one level deeper. Based on a workshop convened by the US National Science Foundation in August 2025 and written by Zador, Fellous, Sejnowski and 28 others (arXiv:2604.18637; latest version September 30, 2026), it names three fundamental capability gaps in current AI:</p>
+<ul class="compact">
+<li><span class="ja">物理世界と堅牢に相互作用できない</span><span class="en">It cannot interact robustly with the physical world</span></li>
+<li><span class="ja">学習が不十分で、脆いシステムになる</span><span class="en">Its learning is inadequate, producing brittle systems</span></li>
+<li><span class="ja">エネルギーとデータの非効率が持続不可能である</span><span class="en">Its energy and data inefficiency is unsustainable</span></li>
+</ul>
+<p class="ja">物理世界では転びやすく、ちょっとしたことで崩れ、しかもエネルギーとデータを大量に食う。現代AIの弱点をここまで身も蓋もなく並べられると、ぐうの音も出ない。興味深いのは、これらの弱点に対し、神経科学の側がすでに具体的な解決原理の候補を持っていることだ。同論文が挙げる神経科学の原理は、次の5つである。</p>
+<p class="en">Clumsy in the physical world, quick to break, and guzzling energy and data — laid out this bluntly, there is not much to argue with. The fascinating part: for each weakness, neuroscience already holds candidate principles. The paper lists five:</p>
+<ul class="compact">
+<li><span class="ja">身体と制御系の共設計</span><span class="en">Co-design of body and controller</span></li>
+<li><span class="ja">相互作用を通じた予測</span><span class="en">Prediction through interaction</span></li>
+<li><span class="ja">神経修飾制御を伴う多スケール学習</span><span class="en">Multi-scale learning with neuromodulatory control</span></li>
+<li><span class="ja">階層型分散アーキテクチャ</span><span class="en">Hierarchical distributed architectures</span></li>
+<li><span class="ja">疎なイベント駆動計算</span><span class="en">Sparse, event-driven computation</span></li>
+</ul>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="AIの弱点と脳の原理">
+<rect x="20" y="30" width="270" height="170" rx="10" fill="#FDF2F2" stroke="#B3402A" stroke-width="2"/>
+<text x="155" y="58" text-anchor="middle" fill="#B3402A" font-size="15" font-weight="bold">今のAIの弱点（3つ）</text>
+<text x="38" y="92" fill="#7c2d12" font-size="13.5">① 物理世界で転びやすい</text>
+<text x="38" y="122" fill="#7c2d12" font-size="13.5">② 学習が脆い</text>
+<text x="38" y="152" fill="#7c2d12" font-size="13.5">③ 電力とデータを大量消費</text>
+<text x="38" y="182" fill="#7c2d12" font-size="13.5">→ 持続不可能</text>
+<path d="M298 115 L342 115" stroke="#6D28D9" stroke-width="4" marker-end="url(#arw)"/>
+<defs><marker id="arw" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#6D28D9"/></marker></defs>
+<rect x="350" y="30" width="270" height="170" rx="10" fill="#EFFAF4" stroke="#2E7D4F" stroke-width="2"/>
+<text x="485" y="58" text-anchor="middle" fill="#2E7D4F" font-size="15" font-weight="bold">脳の原理（5つ）</text>
+<text x="368" y="88" fill="#14532d" font-size="13.5">身体と制御系の共設計</text>
+<text x="368" y="114" fill="#14532d" font-size="13.5">相互作用を通じた予測</text>
+<text x="368" y="140" fill="#14532d" font-size="13.5">神経修飾つき多スケール学習</text>
+<text x="368" y="166" fill="#14532d" font-size="13.5">階層型分散アーキテクチャ</text>
+<text x="368" y="192" fill="#14532d" font-size="13.5">疎なイベント駆動計算</text>
+<text x="320" y="232" text-anchor="middle" fill="#5a6a7d" font-size="13">長期目標： 1キロワット未満のAIスーパーコンピュータ</text>
+</svg>
+<figcaption class="ja">図1： NSFワークショップ論文の構図。今のAIの3つの能力ギャップに対し、神経科学は5つの原理で応える。</figcaption>
+<figcaption class="en">Figure 1: The NSF paper’s framing — three capability gaps in today’s AI, answered by five principles from neuroscience.</figcaption>
+</figure>
+<p class="ja">つまり、今のAIが苦戦している3つの宿題に対して、生物の脳はすでに別の解き方を持っているわけだ。同論文は短期・中期・長期のロードマップを描いており、長期の到達点には「1キロワット未満のAIスーパーコンピュータ」や「発達的に自己組織化するアーキテクチャ」まで含まれている。1キロワット未満のAIスーパーコンピュータと聞くと、一瞬、またXの煽り投稿に戻ったかのような気もする。しかし、これは31名の研究者がNSFのワークショップを経て、真剣に掲げた長期目標なのである。</p>
+<p class="en">In other words, for the three homework problems today’s AI is failing, the biological brain already has alternative solutions. The paper lays out near-, mid- and long-term roadmaps; the long-term goals include a “sub-kilowatt AI supercomputer” and developmentally self-organizing architectures. “Sub-kilowatt supercomputer” sounds, for a second, like another shouty X post — except this one was set down in earnest by 31 researchers out of an NSF workshop.</p>
+<h2 class="ja">大学も本気――カーネギーメロン大学の現在地</h2>
+<h2 class="en">Universities Are Serious Too — Carnegie Mellon</h2>
+<p class="ja">この動きは、論文の中だけにとどまらない。大学側も明確に舵を切り始めている。カーネギーメロン大学は2026年8月24日、NeuroAIを前進させると発表した。同大学のNeuroscience Institute所長であるDavid Badre氏は、NeuroAIについて「国の研究優先事項になりつつある」「連邦資金の優先順位とも一致」と発言している。現場の研究もすでに動いている。たとえばMaggie Henderson助教らは、fMRIデータとAIモデルを使い、ヒト視覚野の応答を予測する研究を行っている。同時に、大学側は「NeuroAIはAIを神経科学の道具として使う以上のもので、双方向の交換が本質」と釘を刺している。ここでも、2023年のマニフェストから一貫した「双方向性」が強調されているのだ。</p>
+<p class="en">The movement is not confined to papers; universities are visibly changing course. On August 24, 2026, Carnegie Mellon University announced it is building on its strengths to advance NeuroAI. David Badre, director of its Neuroscience Institute, called NeuroAI an emerging national research priority that aligns closely with federal funding priorities. Lab-level work is already running: assistant professor Maggie Henderson’s team, for instance, uses fMRI data and AI models to predict responses in the human visual cortex. And the university pointedly adds that NeuroAI is more than using AI as a tool for neuroscience — the two-way exchange is the essence. The same “two-way” refrain, consistent since the 2023 manifesto.</p>
+<h2 class="ja">冷静な現在地：製品ではなく「研究プログラム」</h2>
+<h2 class="en">The Sober Present: A Research Program, Not a Product</h2>
+<p class="ja">ここまで掘り下げてみると、最初のX投稿に対する見方も少し変わってくる。@bioai_neuralnetの投稿自体は中身が薄く、ハイプっぽさ全開だった。しかし、その背景にあるNeuroAIという概念は、決して空っぽのバズワードではなかった。ただし、ここで舞い上がって「来月には脳みたいな省エネAI製品が発売される！」と期待するのは早計である。NSFワークショップ論文の結論が冷静に示している通り、NeuroAIは、現在のAIの限界を克服する可能性を秘めると同時に、生物の神経計算への理解を深める長期的な営みだ。</p>
+<p class="en">After digging this far, the original post looks different. @bioai_neuralnet’s post itself was thin and hype turned up to eleven — but the concept behind it was no empty buzzword. Still, getting carried away (“next month: brain-like, energy-sipping AI products!”) would be premature. As the NSF paper’s conclusion calmly puts it, NeuroAI is a long-term endeavor that might overcome current AI’s limits while also deepening our understanding of biological neural computation.</p>
+<p class="ja">その実現には、新世代の「両分野に通じた研究者」の育成が欠かせない。さらに、学際訓練、ハードウェアアクセス、コミュニティ標準、倫理といった制度条件の整備も必要になる。要するに、NeuroAIは今すぐ買える「製品」ではなく、腰を据えて進める「研究プログラム」である。だからこそ、私たちが次に注目すべきなのは、Xでビックリマークが何個並んでいるかではない。カーネギーメロン大学の発言にもあったような「連邦資金の流れ」と、神経科学とAIの両方を自在に行き来できる「人材がどう育っていくか」だ。そうした地味で着実な動きこそが、NeuroAIの実力を測る一番の物差しになる。ビックリマーク3つの投稿から始まった今回の調査だが、どうやら本当に注目すべき大物は、その奥で静かに進んでいる研究の方だったようである。</p>
+<p class="en">Realizing it requires training a new generation of researchers fluent in both fields, plus the institutional conditions to support them: interdisciplinary training, hardware access, community standards and ethics. In short, NeuroAI is not a product you can buy next quarter; it is a research program to be pursued with patience. Which means the thing to watch is not how many exclamation marks a post has, but — as Carnegie Mellon’s remarks suggest — the flow of federal funding, and how people who can move freely between neuroscience and AI are being trained. Those quiet, steady movements are the best gauge of this “next big thing.” Our investigation began with a three-exclamation-mark post; the real big thing, it turns out, is the research quietly advancing behind it.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">ビックリマークの数ではなく、連邦資金と人材の流れを見る。それがこの「大物」の実力を測る物差し。</p>
+<p class="en">Don’t count exclamation marks; watch the funding and the people. That is how you measure this “next big thing.”</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>BioAI Neural Network氏（@bioai_neuralnet）の投稿（X、2026-12-01） <a href="https://x.com/bioai_neuralnet/status/2127792761105518880">x.com/bioai_neuralnet</a></li>
+<li>Zador, Bengio, LeCun, Sejnowskiら「Catalyzing next-generation Artificial Intelligence through NeuroAI」Nature Communications 14:1597（2023） <a href="https://www.nature.com/articles/s41467-023-37180-x.pdf">nature.com</a></li>
+<li>Zador, Fellous, Sejnowskiら「NeuroAI and Beyond」arXiv:2604.18637（NSFワークショップ、2025-08） <a href="https://arxiv.org/abs/2604.18637v1">arxiv.org</a></li>
+<li>カーネギーメロン大学「CMU Builds on Its Strengths to Advance NeuroAI」（2026-08-24） <a href="https://www.cmu.edu/dietrich/psychology/news/2026/neuroai-jenelle-feather.html">cmu.edu</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../isomorphic-drug-design/">Blog 038「Isomorphic LabsのAI創薬」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../isomorphic-drug-design/">Blog 038: Isomorphic Labs</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
