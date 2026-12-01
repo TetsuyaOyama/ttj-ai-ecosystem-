@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月14,500円払ってチャットだけ？Google AIプランの"隠れ特典"Colabを掘ったら、VRAM 96GBと321Bモデルの沼だった | TTJ Blog 041</title>
+<meta name="description" content="Google AIプランに毎月付いてくるColabコンピュートユニット（CU）は、使わなければ90日で消える。AI Ultra 5xなら月1,000CU、G4ランタイム（VRAM 96GB）換算で月約99時間（実測値ベース）。公式CLIとMCPサーバー、321Bモデルを回す猛者の実例、割り当て保証なし等の注意点まで、隠れ特典の実態を掘る。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#052E16;--hdr2:#15803D;--hdr3:#F59E0B}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 041 · AI × PRACTICAL</p>
+<h1 class="ja">月14,500円払ってチャットだけ？Google AIプランの"隠れ特典"Colabを掘ったら、VRAM 96GBと321Bモデルの沼だった</h1>
+<h1 class="en">Paying ¥14,500 a Month Just to Chat? Digging Into Google AI Plans’ Hidden Colab Perk — a VRAM-96GB, 321B-Model Rabbit Hole</h1>
+<p class="sub ja">― 90日で消えるGPU権利、公式MCP、そして猛者のランチャー ―</p>
+<p class="sub en">— GPU credits that expire in 90 days, an official MCP server, and one very serious launcher</p>
+<p class="meta ja">出典： Voxyz AI氏のX投稿／ Google開発者ブログ（2026-09-22）／ ユーザー実測レポート（2026-11-09）ほか</p>
+<p class="meta en">Sources: Voxyz AI on X; Google Developers Blog (Sep 22, 2026); user measurement reports (Nov 9, 2026), and others</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">Google AI Ultraに月14,500円を払っている私だが、つい先日まで、とんでもないことを見落としていた。きっかけは、Voxyz AI（@voxyz_ai）氏のX投稿だ。「Google AI ProにはColabのプレミアム特典が含まれている」という趣旨の投稿を見て、手が止まった。……えっ、マジで？</p>
+<p class="lead en">I pay ¥14,500 a month for Google AI Ultra — and until the other day, I had been missing something enormous. The trigger was a post by Voxyz AI (@voxyz_ai): Google AI Pro, it said, includes premium Colab perks. My scrolling thumb stopped. …Wait, seriously?</p>
+<p class="ja">調べてみると、Googleは2026年9月22日の開発者ブログで、AIプランへのColabプレミアム特典の追加を堂々と発表していた。つまり私は、毎月1,000コンピュートユニット（CU）相当のGPU利用権を、知らないうちに手にしていたのである。しかも、使わなければ90日で消えてしまう。今回は、Google AIプラン契約者が見落としがちな「月額に眠るGPU権利」の正体から、ブラウザ不要でAIエージェントからColabを叩く公式ツール群、さらには321Bモデルを爆速で回す猛者の実例まで掘り下げていこう。</p>
+<p class="en">A quick check confirmed it: on September 22, 2026, Google’s developer blog had openly announced premium Colab perks for its AI plans. Which means I had been holding GPU rights worth 1,000 compute units (CU) a month without knowing it — rights that vanish after 90 days if unused. This article digs into that “GPU entitlement sleeping inside your subscription,” the official tools that let AI agents drive Colab without a browser, and the power user who ran a 321B model on it.</p>
+<h2 class="ja">月額プランに眠る「コンピュートユニット」と「Cloudクレジット」</h2>
+<h2 class="en">Compute Units and Cloud Credits, Sleeping in Your Plan</h2>
+<p class="ja">2026年9月22日の発表によると、各Google AIプランに毎月付与されるColabコンピュートユニット（CU）と、別途付いてくるGoogle Cloudクレジットは以下の通りだ。</p>
+<p class="en">Per the September 22, 2026 announcement, each Google AI plan includes the following monthly Colab compute units (CU), plus separate Google Cloud credits:</p>
+<ul class="compact">
+<li><span class="ja">AI Plus： 50 CU（クレジットの記載なし）</span><span class="en">AI Plus: 50 CU (no credit listed)</span></li>
+<li><span class="ja">AI Pro： 200 CU ／ Google Cloudクレジット 10ドル</span><span class="en">AI Pro: 200 CU / $10 in Google Cloud credits</span></li>
+<li><span class="ja">AI Ultra 5x： 1,000 CU ／ 40ドル</span><span class="en">AI Ultra 5x: 1,000 CU / $40</span></li>
+<li><span class="ja">AI Ultra 20x： 2,000 CU ／ 100ドル</span><span class="en">AI Ultra 20x: 2,000 CU / $100</span></li>
+</ul>
+<p class="ja">スポーツカーを借りているのに、エアコンだけ付けて駐車場で涼んでいるような使い方をしていた身としては、この一覧を見るだけで目が覚める。ColabのCUだけでなく、Google Cloudクレジットまで付いてくるのだから、放置している場合ではない。では、このCUでどれほどのGPUを、何時間動かせるのか。</p>
+<p class="en">As someone who had been renting a sports car only to sit in the parking lot enjoying the air conditioning, this list alone was a wake-up call. Not just Colab CU — Google Cloud credits too. No more leaving them idle. So: how much GPU, for how long, does a CU buy?</p>
+<h2 class="ja">VRAM 96GBの「G4」はどれくらい動く？（※消費レートは実測値・変動あり）</h2>
+<h2 class="en">How Long Does the VRAM-96GB “G4” Run? (Rates Are Measured, and They Move)</h2>
+<p class="ja">注目したいのが、2026年3月25日にColabへ追加されたG4ランタイムだ。搭載されているのは、NVIDIA RTX PRO 6000 Blackwell Server Edition。VRAM 96GB、48コア、RAM 176GBという、まさに怪物級のスペックである。ただし、ここで重要な前提がある。ColabのGPU消費レートはGoogle非公表であり、以下の数字はすべてユーザーによる実測値で、変動するものだ。実際、2026年10月末以降にはレート上昇の報告もある。その前提を踏まえ、2026年11月9日のユーザー実測値を見てみよう。</p>
+<p class="en">The runtime to watch is G4, added to Colab on March 25, 2026: an NVIDIA RTX PRO 6000 Blackwell Server Edition with 96GB of VRAM, 48 cores and 176GB of RAM — a genuine monster. One crucial caveat first: Google does not publish Colab’s GPU consumption rates. Every number below is a user measurement, and rates fluctuate; increases have been reported since late October 2026. With that said, the November 9, 2026 measurements:</p>
+<ul class="compact">
+<li><span class="ja">G4（VRAM 96GB）： 約10.05 CU/時</span><span class="en">G4 (96GB VRAM): ~10.05 CU/hour</span></li>
+<li><span class="ja">H100： 約18 CU/時</span><span class="en">H100: ~18 CU/hour</span></li>
+<li><span class="ja">A100 40GB： 約5.3〜5.4 CU/時</span><span class="en">A100 40GB: ~5.3–5.4 CU/hour</span></li>
+</ul>
+<p class="ja">G4の「約10.05 CU/時」という実測値で単純換算すると、各プランの毎月のCUで動かせる時間の目安は、次のようになる。</p>
+<p class="en">Converting at G4’s measured ~10.05 CU/hour, each plan’s monthly CU buys roughly:</p>
+<ul class="compact">
+<li><span class="ja">AI Pro（200 CU）： 月 約20時間</span><span class="en">AI Pro (200 CU): ~20 hours/month</span></li>
+<li><span class="ja">AI Ultra 5x（1,000 CU）： 月 約99時間</span><span class="en">AI Ultra 5x (1,000 CU): ~99 hours/month</span></li>
+<li><span class="ja">AI Ultra 20x（2,000 CU）： 月 約199時間</span><span class="en">AI Ultra 20x (2,000 CU): ~199 hours/month</span></li>
+</ul>
+<p class="ja">月99時間である。1日3時間以上、VRAM 96GBの環境を回してもお釣りが来る計算だ。もちろん、消費レートは非公表で変動するため、あくまで実測値に基づく目安である。</p>
+<p class="en">Ninety-nine hours a month. You could run a 96GB-VRAM environment for over three hours a day and still have change left over — remembering, of course, that these are estimates based on unpublished, fluctuating measured rates.</p>
+<h2 class="ja">ブラウザを捨てよ、CLIとMCPでエージェントから叩け</h2>
+<h2 class="en">Ditch the Browser: Drive It from Agents via CLI and MCP</h2>
+<p class="ja">「でも、Colabってブラウザでノートブックをポチポチするやつでしょ？」と思った人は、少し認識をアップデートする必要がある。現在のColab周辺には、開発者やAIエージェント向けの公式ツールが揃っている。</p>
+<p class="en">“But isn’t Colab that thing where you click around notebooks in a browser?” If that’s your image, it needs an update. Colab now has an official toolchain for developers and AI agents:</p>
+<ul class="compact">
+<li><span class="ja">google-colab-cli： 2026年6月に登場した公式CLI（Linux/macOSのみ対応）</span><span class="en">google-colab-cli: the official CLI, launched June 2026 (Linux/macOS only)</span></li>
+<li><span class="ja">公式MCPサーバー「colab-mcp」： ローカルのClaude CodeやGemini CLIから接続可能</span><span class="en">The official MCP server “colab-mcp”: connect from local Claude Code or Gemini CLI</span></li>
+<li><span class="ja">VS Code拡張： 使い慣れたエディタからそのまま接続</span><span class="en">A VS Code extension: connect from your usual editor</span></li>
+<li><span class="ja">Antigravity内のColabスキル： Antigravity上からもスキルとして利用可能</span><span class="en">A Colab skill inside Antigravity</span></li>
+</ul>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="エージェントからColabへの接続">
+<rect x="15" y="45" width="180" height="80" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="105" y="78" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">手元のPC</text>
+<text x="105" y="102" text-anchor="middle" fill="#1e3a8a" font-size="12">Claude Code／Gemini CLI</text>
+<path d="M200 85 L268 85" stroke="#15803D" stroke-width="4" marker-end="url(#arw2)"/>
+<defs><marker id="arw2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#15803D"/></marker></defs>
+<rect x="275" y="45" width="170" height="80" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="360" y="78" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">公式ツール</text>
+<text x="360" y="102" text-anchor="middle" fill="#92400e" font-size="12">colab-mcp／CLI</text>
+<path d="M450 85 L518 85" stroke="#15803D" stroke-width="4" marker-end="url(#arw2)"/>
+<rect x="525" y="45" width="105" height="80" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+<text x="577" y="78" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Colab G4</text>
+<text x="577" y="102" text-anchor="middle" fill="#14532d" font-size="12">VRAM 96GB</text>
+<text x="320" y="155" text-anchor="middle" fill="#5a6a7d" font-size="12.5">ブラウザを開かず、エージェントの指示でGPUが回る</text>
+</svg>
+<figcaption class="ja">図1： ローカルのAIエージェントから公式MCPサーバー経由でColabのGPUを叩く構成。</figcaption>
+<figcaption class="en">Figure 1: A local AI agent driving Colab’s GPUs through the official MCP server — no browser required.</figcaption>
+</figure>
+<p class="ja">特に熱いのが、公式MCPサーバー「colab-mcp」の存在だ。手元のローカル環境にいるClaude CodeやGemini CLIから、ColabのGPUパワーを直接呼び出せる。自分の机から一歩も動かず、裏庭にある大型発電所のスイッチをAIに押させるような感覚である。</p>
+<p class="en">The hottest piece is the official MCP server, colab-mcp. From Claude Code or Gemini CLI on your own machine, you can call Colab’s GPU power directly — like having an AI flip the switch of the power plant in your backyard without leaving your desk.</p>
+<h2 class="ja">321Bモデルを約102 tok/sで回す猛者まで現れた</h2>
+<h2 class="en">Then Someone Ran a 321B Model at ~102 tok/s</h2>
+<p class="ja">「VRAM 96GBのG4が使えるなら、でかいローカルモデルを動かしてしまえばいいのでは？」そう考えた猛者が、本当にやってのけた。2026年11月26日に話題になった、Alexey Fateev氏のランチャーだ。この実例では、ColabのG4ランタイム上で321B（3210億パラメータ）モデルを約102 tok/sで動作させ、さらにSSHトンネル経由でOpenAI／Anthropic互換エンドポイントを開設したという。つまり、Colab上で巨大モデルを動かしながら、手元の環境からAPIとして利用できてしまうのだ。</p>
+<p class="en">“If I have a 96GB G4, why not just run a huge local model on it?” Someone thought exactly that — and did it. Alexey Fateev’s launcher, which made waves on November 26, 2026, ran a 321B (321-billion-parameter) model on a Colab G4 runtime at about 102 tokens per second, and exposed OpenAI/Anthropic-compatible endpoints through an SSH tunnel. In other words: a giant model running on Colab, usable as an API from your own machine.</p>
+<h2 class="ja">浮かれる前に知っておくべき5つの現実</h2>
+<h2 class="en">Five Realities to Know Before You Get Carried Away</h2>
+<p class="ja">ここまで読むと「今すぐG4で最強環境を作るぞ！」と鼻息が荒くなるが、Colabには明確な制約と罠がある。浮かれる前に、以下の5点は押さえておきたい。</p>
+<p class="en">By now you may be breathing hard about building the ultimate G4 setup — but Colab has clear limits and traps. Five things to know first:</p>
+<ul class="compact">
+<li><span class="ja">① GPU割り当ては保証されない： 混雑時には希望より小さいGPUが割り当てられるか、最悪の場合、割り当て自体がない。予約不可の人気ラーメン屋のようなもので、行ってみたら満席という日もある</span><span class="en">1. GPU allocation is not guaranteed: at busy times you may get a smaller GPU — or none at all. Like a no-reservations ramen shop, some days it’s simply full</span></li>
+<li><span class="ja">② アイドル状態でもCUは消費される： ランタイムを接続したまま放置すると、誰も乗っていないのにメーターが回り続けるタクシーのように、CUが静かに溶けていく。使い終わったら切断するのが鉄則だ</span><span class="en">2. CU burn even while idle: leave a runtime connected and units melt away like a taxi meter running with no passenger. Disconnect when done — non-negotiable</span></li>
+<li><span class="ja">③ ランタイムの上限とバックグラウンド実行の違い： AI Proのランタイムは最大12時間で、ブラウザ依存となる。一方、バックグラウンド実行24時間はUltraの特典だ</span><span class="en">3. Runtime caps differ: AI Pro runtimes max out at 12 hours and are browser-dependent; 24-hour background execution is an Ultra perk</span></li>
+<li><span class="ja">④ G4やH100の対象プランは情報が割れている： 2026年8月にPro+限定化の報道があった一方で、AI Proでの実測報告も存在する。自分のプランで利用できるかどうかは、実際に画面を開いて確認するしかない</span><span class="en">4. Which plans get G4/H100 is disputed: August 2026 reports said Pro+ only, yet AI Pro users have reported access. The only way to know is to open the screen and check your own plan</span></li>
+<li><span class="ja">⑤ CUは90日で失効する： 使わなければ消える。貯め込んで年末に一気に使う、というわけにはいかない</span><span class="en">5. CU expire after 90 days: unused units disappear. You cannot hoard them for a year-end spree</span></li>
+</ul>
+<h2 class="ja">まずは自分の残高を確認しよう</h2>
+<h2 class="en">First, Check Your Own Balance</h2>
+<p class="ja">Google AIプランを契約しているなら、まずはColabを開き、自分のコンピュートユニット残高と、利用可能なランタイムを確認してみてほしい。チャットだけで満足していた月額料金の裏側で、90日のカウントダウンを刻みながら、GPU利用権が眠っているかもしれない。せっかくスポーツカーを借りているのだ。駐車場で涼んでいるだけでは、あまりにももったいない。GPU利用権が消えてしまう前に、一度、そのエンジンを始動させてみる価値は十分にある。</p>
+<p class="en">If you subscribe to a Google AI plan, open Colab now and check your compute-unit balance and which runtimes you can actually use. Behind the monthly fee you’ve been spending on chat alone, GPU rights may be sleeping under a 90-day countdown. You’re renting the sports car — sitting in the parking lot with the A/C on is a waste. Before those rights expire, it’s well worth turning the key once.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">月額に眠るGPU権利は90日で消える。まず残高確認、それが最初の一歩。</p>
+<p class="en">GPU rights sleeping in your subscription expire in 90 days. Checking your balance is step one.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Voxyz AI氏（@voxyz_ai）の投稿（X、2026-11-30） <a href="https://x.com/voxyz_ai/status/2127432479715758283">x.com/voxyz_ai</a></li>
+<li>Google開発者ブログ： AIプランへのColabプレミアム特典の追加（2026-09-22）</li>
+<li>ユーザー実測レポート： Colab GPU消費レート（2026-11-09）／ Alexey Fateev氏のランチャー（2026-11-26）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../sakana-ai-fugu/">Blog 040「Sakana AI」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../sakana-ai-fugu/">Blog 040: Sakana AI</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
