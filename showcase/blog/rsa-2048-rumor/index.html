@@ -70,7 +70,7 @@ td .en,li .en{margin-top:6px}
 <h1 class="en">“I Heard It From a Few People” Won’t End the World</h1>
 <p class="sub ja">― 「AIがRSA-2048を破った」噂を、冷静に因数分解してみた ―</p>
 <p class="sub en">— Factoring the “AI Broke RSA-2048” Rumor, Calmly</p>
-<p class="meta ja">元ネタ: Franz Bruckhoff の投稿群と一連の報道（2026-11）／ ／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta ja">元ネタ: Franz Bruckhoff の投稿群と一連の報道（2026-11）／ ／ 事実検証: 編集部（2026-12-01）／ 追記: 2026-12-02</p>
 <p class="meta en">Source material: Franz Bruckhoff’s posts and subsequent reporting (Nov 2026) / Expansion ideas: Gemini 4 Neon / Fact-check: the editors (2026-12-01). Note: text inside figures is in Japanese; captions are translated.</p>
 </div></header>
 <main><div class="wrap">
@@ -203,6 +203,17 @@ td .en,li .en{margin-top:6px}
 <p class="ja">なお TTJ 本サイトの第22章「暗号の噂と検証 ― RSA-2048は破られたのか」でも同じ事件を扱っている。本記事はその速報・読み物版という位置づけだ。</p>
 <p class="en">Chapter 22 of the main TTJ site, “The Cryptography Rumor, Verified — Was RSA-2048 Really Broken?”, covers the same episode; this article is its fast, readable companion.</p>
 
+<h2 class="ja">追記（2026-12-02）：「爆弾」の正体は、やっぱり格子だった</h2>
+<h2 class="en">Update (Dec 2, 2026): The “Bomb” Was, Indeed, Lattices</h2>
+<p class="ja">本記事の公開翌日、事態が動いた。12月1日、Anthropicが格子暗号に関する理論論文4本を正式に公開したのである。場所は同社のGitHub上の formal-math リポジトリで、Lean 4による機械検証済みの証明（主要命題132件）までセットになっている。本記事が「そもそも『Anthropicの成果』は格子（lattice）の話かもしれない」と仕分けていた通り、噂の「爆弾」の正体はRSAの因数分解ではなく、格子だった。</p>
+<p class="en">The day after this article was published, the story moved. On December 1, Anthropic formally released four theoretical papers on lattice cryptography, hosted in its formal-math repository on GitHub together with machine-checked Lean 4 proofs covering 132 main statements. Just as this article had sorted it — “the Anthropic result may be about lattices, not RSA” — the rumored “bomb” turned out to be lattices, not factoring.</p>
+<p class="ja">主論文（283ページ）が報告したのは、未公開のClaudeモデルが発見したという量子アルゴリズムである。ポスト量子暗号の標準 ML-KEM（FIPS 203）と ML-DSA（FIPS 204）の土台にあるモジュール格子問題（Ring-LWE、Module-LWEの一部）を、準多項式時間で解く。鍵サイズが大きくなる極限では、従来知られていた方法より速い。</p>
+<p class="en">The lead paper (283 pages) reports a quantum algorithm, discovered by an unreleased Claude model, that solves certain module-lattice problems (versions of Ring-LWE and Module-LWE) underlying the post-quantum standards ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in quasi-polynomial time — asymptotically faster than previously known methods as key sizes grow.</p>
+<p class="ja">ただし、ここからが大事な留保である。その高速化が効くのは「現実に使われるよりはるかに大きな鍵サイズ」でのみ。標準パラメータ（ML-KEM-512、ML-DSA-44）に適用すると、既知の最良の攻撃よりも桁違いに多くの計算が必要になる。独立レビュー組織CIRG（暗号学者21人）は同時公開した初期評価で、その計算規模を「galactic（銀河級）」と表現し、「今日の実用的脅威はない」と結論づけた。残り3本の論文はむしろ逆方向で、構造を持たない格子への信頼を高める内容であり、古典（非量子）攻撃の改良は報告されていない。暗号メディア The Block の見出しは「完全な肩透かし（a complete nothingburger）」だった。</p>
+<p class="en">Now the crucial caveat. The speedup only appears at key sizes far larger than anyone uses. Applied to the standardized parameters (ML-KEM-512, ML-DSA-44), the method needs vastly more computation than the best previously known attacks. The independent Cryptography Incident Review Group (CIRG, 21 cryptographers), in an initial assessment published alongside, called that scale “galactic” and concluded there is no practical threat today. The other three papers point the other way, raising confidence in unstructured lattices, and no improvement in classical attacks was reported. The Block’s headline: “a complete nothingburger.”</p>
+<p class="ja">伏線の回収もあった。Anthropicは11月16日にCIRGメンバーへ結果の草稿を共有し、約2週間の評価期間を置いていた。本記事で触れた「11月16〜17日にMITで開かれた Lattice Frontier Workshop」と日付が符合する。つまり、11月下旬の騒動は、この論文公開に向けた水面下の動きが漏れ伝わり、伝言ゲームで「RSA崩壊」に化けたものだった可能性が高い。Anthropic自身の推奨は冷静で、「ポスト量子暗号への移行は継続を。ハイブリッド構成と、方式を素早く切り替えられる俊敏性（crypto-agility）を」というもの。本記事の結論――対策は噂と切り離して淡々と――と、そのまま重なる。</p>
+<p class="en">There was even a payoff to an earlier thread: Anthropic had shared draft results with CIRG members on November 16, allowing roughly two weeks of evaluation — matching the dates of the MIT Lattice Frontier Workshop (Nov 16–17) mentioned above. The late-November uproar now looks like under-the-radar preparations for this release, leaked and telephone-gamed into “RSA has fallen.” Anthropic’s own recommendation is calm: keep transitioning to post-quantum cryptography, with hybrid setups and crypto-agility — exactly this article’s conclusion that countermeasures should proceed steadily, rumor or no rumor.</p>
+
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources &amp; References</h3>
 <ul class="src">
@@ -224,6 +235,10 @@ td .en,li .en{margin-top:6px}
 <li class="en">SOCRadar / KuCoin News / Asia Daily and others (CIRG formation, expert reactions, status as of Nov 30, 2026)</li>
 <li class="ja">The Guardian（2026-11-28、Bailey 総裁の言及を含む報道）</li>
 <li class="en">The Guardian (Nov 28, 2026, including Governor Bailey’s remarks)</li>
+<li class="ja">Anthropic公式X発表（2026-12-01、格子暗号の理論論文4本の公開） <a href="https://x.com/AnthropicAI/status/2127469905637421415">x.com/AnthropicAI</a>／ ErickSky氏の引用投稿 <a href="https://x.com/ericksky/status/2127538685193199917">x.com/ericksky</a></li>
+<li class="en">Anthropic’s official X announcement (Dec 1, 2026, releasing four theoretical papers on lattice cryptography); ErickSky’s quote post</li>
+<li class="ja">The Block／Crypto Briefing／Quantum Computing Report／Security Affairs の各報道（2026-12-01、CIRGの初期評価・「galactic」評価を含む）</li>
+<li class="en">Reporting by The Block, Crypto Briefing, Quantum Computing Report and Security Affairs (Dec 1, 2026, including CIRG’s initial assessment and the “galactic” characterization)</li>
 </ul>
 </div></main>
 <footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../neon-astra-orchestra/">「部下が宇宙語を話すなら、通訳兼マネージャーを雇えばいい ― Neon司令塔×Astra実行部隊」</a> ／ 次の記事：<a href="../code-review-spellcheck/">「コードレビューは「門番」から「スペルチェック」になった ― 6層防御とAI陪審員」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../neon-astra-orchestra/">The Neon–Astra Orchestra</a> / Next: <a href="../code-review-spellcheck/">Code Review as Spellcheck</a></span></div></footer>
