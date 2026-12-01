@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「小さな用事地獄」を終わらせる3人の乗組員 | TTJ Blog</title>
+<meta name="description" content="Addy Osmani氏の実践ガイドが伝える新製品「Claude Ship」。PR後の後追い作業（CI失敗・レビューコメント・コンフリクト）を引き受ける3つのエージェント、/shipの7日間見守りと安全設計、「2回繰り返したらルール化」の文化、そして責任は呼んだ人間に残るという原則を解説します。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1F4E79;--hdr2:#2E7D8C;--hdr3:#E8A13A}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 023 · AI DEV</p>
+<h1 class="ja">PRを出した瞬間に始まる「小さな用事地獄」を終わらせる？ 3人のAI乗組員『Claude Ship』が優秀すぎる件（ただしノートPCは閉じるな）</h1>
+<h1 class="en">Ending the “Death by a Thousand Tiny Tasks” After Every PR? Claude Ship’s Three-Agent Crew Is Excellent (Just Don’t Close Your Laptop)</h1>
+<p class="sub ja">― 雑務はエージェントに、判断と責任は人間に ―</p>
+<p class="sub en">— Chores to the agents; judgment and responsibility stay human</p>
+<p class="meta ja">出典： Addy Osmani氏のX記事「A practical guide to shipping with Claude Code」（2026年）</p>
+<p class="meta en">Source: Addy Osmani’s X article “A practical guide to shipping with Claude Code” (2026)</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="夜明けの港と灯台の写真"></figure>
+
+<p class="lead ja">プルリクエスト（PR）の「Create」ボタンを押した瞬間、開発者の脳内にはささやかな達成感が広がる。だが、その平和はだいたい数分で終わる。鳴り響くCIの失敗通知。飛んでくる6件のレビューコメント。そして、いつの間にか発生しているマージのコンフリクト。ひとつひとつは大したことのない「小さな用事」だ。しかし、この波状攻撃が、開発者の集中力を確実に削り取っていく。次の大きなタスクに取り掛かろうとするたびに引き戻され、気づけば一日が終わっている。そんな経験に心当たりのある人は多いだろう。この開発現場のリアルな悩みに切り込んだのが、Addy Osmani氏がXに投稿した記事「A practical guide to shipping with Claude Code（Claude Codeで出荷する実践ガイド）」である。約85.7万回表示、2,800いいねを集めたこのガイドは、Claude Codeチームでの実体験をもとに書かれており、新製品「Claude Ship」のローンチを伝えている。Claude Codeチームでは、PRを出した後の面倒な「後追い作業」をエージェントに任せているという。著者が少し席を外し、戻ってくる頃には、PRがすでに一度更新されているという具合だ。とはいえ、人間が仕事を丸投げして隠居するわけではない。人間はあくまで「プロセスの設計者」であり続ける。何を作るか、どう作るか、そして何を基準にマージするかを決めるのは人間だ。では、その後追い作業を引き受けるClaude Shipとは何者なのか。その正体は、明確な役割分担を持つ3人の乗組員（エージェント）である。</p>
+<p class="lead en">The moment you press “Create” on a pull request, a small sense of achievement spreads — and lasts a few minutes. Then come the CI failure notifications, six review comments, and a merge conflict that appeared from nowhere. Each is a tiny task; together, their wave attack reliably shreds your focus, and the day ends before your next real task begins. Addy Osmani’s X article “A practical guide to shipping with Claude Code” (about 857,000 views, 2,800 likes), written from experience on the Claude Code team, takes on exactly this pain — and announces a new product, Claude Ship. On that team, agents handle the follow-up work after a PR: step away for a bit, and by the time you return the PR has already been updated once. Humans do not retire, though. The human remains the architect of the process — deciding what to build, how to build it, and what bar a change must clear to merge. So who takes the chores? Three crew members with sharply divided roles.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="Claude Shipの3人の乗組員">
+<rect width="760" height="300" fill="#16283C" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">Claude Ship ― 3人の乗組員と、船長である人間</text>
+<rect x="26" y="56" width="224" height="140" rx="8" fill="#1E3A52"/>
+<text x="42" y="86" fill="#E8A13A" font-size="14" font-weight="bold">Code Review（GA）</text>
+<text x="42" y="112" fill="#F5F1E3" font-size="12.5">複数の観点で深掘りレビュー</text>
+<text x="42" y="136" fill="#9DB2CC" font-size="12">指摘を敵対的に検証し分類</text>
+<text x="42" y="160" fill="#9DB2CC" font-size="12">＝ 自問自答する検品係</text>
+<rect x="268" y="56" width="224" height="140" rx="8" fill="#1E3A52"/>
+<text x="284" y="86" fill="#E8A13A" font-size="14" font-weight="bold">PR Steward（ベータ）</text>
+<text x="284" y="112" fill="#F5F1E3" font-size="12.5">PRをグリーンに保つ番人</text>
+<text x="284" y="136" fill="#9DB2CC" font-size="12">CI・コンフリクト・コメント対応</text>
+<text x="284" y="160" fill="#9DB2CC" font-size="12">ただし承認とマージはしない</text>
+<rect x="510" y="56" width="224" height="140" rx="8" fill="#1E3A52"/>
+<text x="526" y="86" fill="#E8A13A" font-size="14" font-weight="bold">Claude Approvals（ベータ）</text>
+<text x="526" y="112" fill="#F5F1E3" font-size="12.5">ポリシーファイルで承認判定</text>
+<text x="526" y="136" fill="#9DB2CC" font-size="12">定型は自動承認、重要案件は人間へ</text>
+<text x="526" y="160" fill="#9DB2CC" font-size="12">＝ 賢くなったCODEOWNERS</text>
+<text x="26" y="232" fill="#F5F1E3" font-size="13">人間：プロセスの設計者 ― 何を作るか、どう作るか、マージの基準を決める。責任は呼んだ人が負う。</text>
+<text x="26" y="262" fill="#9DB2CC" font-size="11.5">安全装置：直接マージ・force push不可／ルールファイルは触らない／同じ問題へのプッシュは3回まで／見守りは自分のマシンで動く。</text>
+</g></svg>
+<figcaption class="ja">図1：Claude Shipの役割分担。乗組員は優秀だが、船の行き先と責任は船長（人間）のもの。</figcaption>
+<figcaption class="en">Figure 1: Claude Ship’s division of labor. The crew is excellent — but the destination and the responsibility belong to the captain.</figcaption>
+</figure>
+
+<h2 class="ja">3人の乗組員：検品係、番人、そして「賢くなったハンコ係」</h2>
+<h2 class="en">Three Crew Members: Inspector, Steward, and a Smarter Stamp</h2>
+<p class="ja">1人目は、すでに一般提供が始まっている Code Review だ。単一の視点でコードをざっと眺めるのではなく、複数の観点から掘り下げてレビューする。さらに、見つけた指摘を「本当に妥当か？」と敵対的に検証し、分類したうえでPRに投稿する。人間で言えば、指摘コメントを書き込む前に、徹底的に自問自答してくれるストイックな検品係である。2人目は、ベータ版の PR Steward。PRをグリーン（正常な状態）に保つ「番人」だ。失敗したCIの修正、コンフリクトの解消、レビューコメントへの対応といった雑務を黙々とこなす。しかも几帳面なことに、プッシュするたびに「何を変更し、どう取り消すか」をコメントに残してくれる。ただし、承認とマージだけは行わない。あくまでPRを整えることに徹する、実にわきまえた仕事ぶりである。3人目は、同じくベータ版の Claude Approvals。チームがリポジトリ内のファイルに記述した承認ポリシーを適用するエージェントで、いわば「賢くなったCODEOWNERSファイル」のような存在だ。定型的な変更であればClaudeが承認し、重要な案件については、きちんと人間の承認を求める。</p>
+<p class="en">First, Code Review, now generally available. It does not skim code from a single viewpoint; it reviews in depth through multiple lenses, then adversarially verifies its own findings — “is this actually valid?” — classifies them, and posts to the PR: a stoic inspector who debates himself thoroughly before writing a single comment. Second, PR Steward (beta), the keeper who holds a PR green: fixing failed CI, resolving conflicts, answering review comments — and, fastidiously, commenting after every push with what it changed and how to undo it. But it never approves and never merges; it only keeps the PR tidy, a properly restrained professional. Third, Claude Approvals (beta), which applies the approval policy the team writes in a file in the repository — a CODEOWNERS file that got smart. Routine changes it approves itself; important ones it properly routes to a human.</p>
+
+<h2 class="ja">今日から試せる /ship と、妙に現実的な安全設計</h2>
+<h2 class="en">Try /ship Today — and Its Oddly Realistic Safety Design</h2>
+<p class="ja">「チーム全体で導入するのは、まだ先かな」と思った人も安心してほしい。個人で今日から試せるのが、最新のClaude Codeに同梱されている /ship コマンドだ。管理者による有効化を待つ必要はない。/ship を実行すると、まだPRがなければ、コミットからプッシュ、PR作成、コードレビューまでを一気にこなす。その後は最大7日間にわたってPRを見守り、失敗したチェックやコンフリクト、コメントに対応しながら、マージされるかクローズされるまで付き添ってくれる。なお、プッシュ前には、ブランチを単体でチェックする /code-review の利用が推奨されている。レビューの深さ（effort）は low から max まで選択できる（ultra はクラウド実行で別課金の場合がある）。すでに存在するPRの見守りだけを頼みたい場合には、/steward コマンドも用意されている。ここで、少しクスッとする現実的な制約がある。見守り機能は、自分のマシンと自分のクォータ（利用枠）を使って動く。つまり、ノートPCをパタンと閉じれば、見守りも止まる。さらに現時点では、Windowsでは見守りは始まらない。クラウドの彼方で全自動稼働する魔法の箱ではなく、あなたのデスクの上で一緒に働く相棒なのだ。だからこそ、安全設計も徹底している。ClaudeはPRをマージしないよう指示されており、無人ターンでは git や gh コマンドも制限されるため、直接マージや force push はできない。また、ルールを定めるファイル（CLAUDE.md、REVIEW.md、.claude/ 配下など）は、見守りのコミット対象から除外されている。エージェントが勝手に自分のルールを書き換えるという、SF映画的な展開も防いでいるわけだ。秀逸なのが「3回ルール」である。同一の問題に対するプッシュは最大3回まで。それでも直らなければ、素直に著者へエスカレーションする。「同じチェックが3回失敗したら、そもそもアプローチが間違っている」という、人間にも耳が痛いほど真っ当な考え方だ。もうひとつ、セキュリティ上の重要な注意点がある。見守り機能は、必ず「信頼できるリポジトリ」でのみ使うこと。ベースブランチに変更を加えられる人は、見守り中にあなたのマシン上でコマンドを実行できてしまうためだ。</p>
+<p class="en">If team rollout feels distant, relax: you can try it personally, today, with the /ship command bundled in the latest Claude Code — no admin enablement needed. Run it, and if there is no PR yet it commits, pushes, creates the PR, and reviews it in one go; then it watches the PR for up to seven days, handling failed checks, conflicts, and comments until merge or close. Before pushing, reviewing the branch alone with /code-review is recommended; its depth (effort) runs from low to max (ultra runs in the cloud and may be billed separately). For watching an existing PR only, there is /steward. Now the slightly funny, realistic constraint: the watch runs on your machine, on your quota. Close your laptop with a snap, and the watch stops. On Windows, at present, the watch does not even start. Not a magic box running fully automatically in the far cloud — a partner working on your desk. Hence the thorough safety design. Claude is instructed never to merge the PR, and in unattended turns its git and gh commands are restricted, so no direct merges or force pushes. Files that define the rules (CLAUDE.md, REVIEW.md, anything under .claude/) are excluded from the watch’s commits — no sci-fi scene of an agent rewriting its own rules. The gem is the “three strikes” rule: at most three pushes for the same problem; if it still is not fixed, escalate honestly to the author — on the sound, slightly painful logic that if the same check fails three times, the approach itself is probably wrong. One more security note: use the watch only in repositories you trust, because anyone who can land changes on the base branch could end up running commands on your machine during the watch.</p>
+
+<h2 class="ja">「繰り返しをファイルに書く」文化と、2回ルール</h2>
+<h2 class="en">The “Write Down What Repeats” Culture and the Two-Times Rule</h2>
+<p class="ja">エージェントを賢く育てる仕組みも、驚くほど地に足がついている。基本は「繰り返しをファイルに書く」という文化だ。たとえば、コードレビューで何度も同じ指摘が出るなら、それを CLAUDE.md や REVIEW.md にルールとして記述する。ただし、思いついたことを片っ端から書き込んではいけない。チームの原則は、「少なくとも2つのPRで繰り返されたパターンだけをルール候補にし、追加は人間が承認する」というものだ。しかも、ルールは増やすだけでなく、「消すこと」も必要だという。同じように、繰り返し発生するセットアップ手順は verify スキルに、PRの保守作業は steward ルールへと落とし込んでいく。同じ注意を何度も口頭で伝えるより、ルールとして書き残す。ただし、思いつきで社内規則を増やし続けない。AIの育て方というより、なかなか優秀なチーム運営の話である。</p>
+<p class="en">How the agents get smarter is strikingly down-to-earth: a culture of writing down what repeats, into files. If the same review comment keeps recurring, write it as a rule in CLAUDE.md or REVIEW.md. But do not scribble down every passing thought. The team’s principle: only patterns repeated on at least two PRs become rule candidates, and a human approves adding them. Rules must also be deleted when they stop earning their keep. Likewise, repeated setup steps become a verify skill, and repeated PR maintenance becomes steward rules. Rather than repeating the same correction aloud forever, leave it written — without inflating the rulebook on whims. Less “how to raise an AI,” more “how to run a good team.”</p>
+
+<h2 class="ja">チーム展開は小さく、そして observe から</h2>
+<h2 class="en">Roll Out Small — and Start in Observe Mode</h2>
+<p class="ja">いざチームへ展開するときも、大風呂敷を広げる必要はない。管理者に頼むのは、「1つのリポジトリ、数人の志願者、限られた試行時間」だけだ。承認ポリシーは .claude/approvals.yml に記述する。必要な承認人数を示す seats では、著者自身も1席を取ることができる。複数のルールが該当した場合は、最も厳しいものが優先される仕組みである。導入のコツは、いきなり本番稼働させないことだ。まずは、判定だけを出して実際には承認しない observeモード で動かす。誤判定がないかをじっくり観察し、それから本運用へ移行する。本運用に入れば、Claudeの承認はGitHub上で「本物の承認」としてカウントされるようになる。いきなりハンコを預けるのではなく、まずはハンコを押すべき場面を正しく判断できるか、見極めるわけだ。</p>
+<p class="en">Rolling out to a team needs no grand launch either. What you ask the admins for is just “one repository, a few volunteers, a limited trial period.” The approval policy lives in .claude/approvals.yml; seats is the number of approvals required, and the author can hold one of them. When several rules match, the strictest wins. The trick is not to go live at once: run first in observe mode, where verdicts are printed but nothing is approved, watch carefully for wrong calls, and only then enforce. Once enforced, Claude’s approvals count as real approvals on GitHub. You do not hand over the stamp on day one — you first check whether it judges the right moments to stamp.</p>
+
+<h2 class="ja">責任だけは、呼んだ人間に残る</h2>
+<h2 class="en">Responsibility Stays With the Human Who Called the Agent</h2>
+<p class="ja">これだけ優秀な3人の乗組員が揃っても、最後に残る原則はいたってシンプルである。Claude Codeチームでは、「エージェントを呼んだ人が、その変更の責任者」と定めている。AIが書いたコードであろうと、自分でキーボードを叩いて書いたコードであろうと、責任はまったく同じなのだ。Osmani氏の記事は、今日から実践できるチェックリストで締めくくられている。今日：現在のブランチで /code-review を試す。次のPR：/ship を試す。金曜までに：最も繰り返したルールを小さなPRでファイル化し、チームに共有する。PRを出した後の「小さな用事」に集中力を奪われる日々から抜け出す第一歩は、意外なほど軽い。雑務はエージェントに任せ、判断と責任は人間が引き受ける。それがClaude Shipの描く開発現場である。まずは今日、いつものブランチで /code-review を叩いてみてはどうだろうか。ただし、/ship で見守りを始めたら、くれぐれもノートPCのフタは閉じないように。</p>
+<p class="en">With a crew this capable, the final principle is simple. On the Claude Code team, the person who called the agent is responsible for the change — exactly as if they had typed it themselves. Osmani closes with a checklist you can act on today: Today — run /code-review on your current branch. Next PR — try /ship. By Friday — take the rule you repeated most, file it in a small PR, and share it with the team. The first step out of focus shredded by tiny tasks is surprisingly light: chores to the agents, judgment and responsibility to the humans — that is the development floor Claude Ship sketches. Why not start today with /code-review on your usual branch? Just, once the watch begins, whatever you do — do not close the laptop lid.</p>
+<div class="callout">
+<p class="ttl ja">⚓ 編集部の一行まとめ</p>
+<p class="ttl en">⚓ The Editors’ One-Liner</p>
+<p class="ja">優秀な乗組員を雇っても、船長の責任は軽くならない。軽くなるのは、雑務だけです。</p>
+<p class="en">Hiring an excellent crew does not lighten the captain’s responsibility — only the chores.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Addy Osmani氏（@addyosmani）のX記事「A practical guide to shipping with Claude Code」（status/2125492213903978917、約85.7万回表示）</li>
+<li>当ブログ関連記事： <a href="../code-review-spellcheck/">Blog 008「コードレビューは『門番』から『スペルチェック』になった」</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../three-worlds-pnp/">「知りたいし、知りたくない」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../three-worlds-pnp/">“I Want to Know, and I Don’t”</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+
+</body>
+</html>
