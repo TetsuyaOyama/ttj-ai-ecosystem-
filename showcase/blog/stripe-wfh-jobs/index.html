@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新卒の仕事を奪ったのはAIか、在宅勤務か ― Stripeの経済学者が突きつけた「もう1人の容疑者」 | TTJ Blog 050</title>
+<meta name="description" content="米国の若年大卒者の雇用率は88%まで低下。犯人はAIか？ Stripe EconomicsのErnie TedeschiがCPSデータで検証すると、低下の56〜88%を説明したのはAI曝露ではなく在宅勤務の普及だった。AI曝露は統計的にゼロと区別できず。ただし著者自身の留保と反対側の研究も含めて正直に読み解く。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0F2A1D;--hdr2:#166534;--hdr3:#38BDF8}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 050 · AI × SOCIETY</p>
+<h1 class="ja">新卒の仕事を奪ったのはAIか、在宅勤務か ― Stripeの経済学者が突きつけた「もう1人の容疑者」</h1>
+<h1 class="en">Who Took the New Grads’ Jobs — AI, or Working from Home? Stripe’s Economist Names a Second Suspect</h1>
+<p class="sub ja">― 犯人は一番目立つやつとは限らない。データが指さしたのは自宅のデスクだった ―</p>
+<p class="sub en">— The loudest suspect is not always the culprit. The data pointed at the desk at home</p>
+<p class="meta ja">出典： Stripe Economics「AI, work from home, and the young-graduate job market」（Ernie Tedeschi、2026-11-12）／ MTSのX投稿</p>
+<p class="meta en">Sources: Stripe Economics, “AI, work from home, and the young-graduate job market” (Ernie Tedeschi, Nov 12, 2026); MTS on X</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">「新卒の採用が冷え込んでいるのは、AIが若手の仕事を奪っているからだ」。テック業界でも経済ニュースでも、この物語はすっかり定着した感がある。生成AIがコードも文章もこなす時代になれば、経験の浅い若年大卒者から先に仕事が減っていく――直感的にも、これほど筋の通った説明はない。ところが2026年11月12日、Stripe Economicsが公開した分析レポート「AI, work from home, and the young-graduate job market」は、その定番の物語に冷や水を浴びせた。著者はStripeの首席エコノミスト、Ernie Tedeschi氏である。Xやポッドキャストでも大きな話題を呼んだこの分析が突きつけたのは、「新卒の雇用低迷の主因は、AIよりリモートワークとの相関が強い」という意外な見立てだった。誰もがAIという「一番目立つ容疑者」ばかりを追いかけているあいだに、私たちが日常的に受け入れてきた「在宅勤務」という働き方が、もう1人の容疑者としてデータの中に浮かび上がっていたのである。</p>
+<p class="lead en">“New-grad hiring is frozen because AI is taking young people’s jobs.” In tech and in economic news alike, the story has hardened into common sense: once generative AI can write code and prose, the least experienced workers lose work first. It feels airtight. On November 12, 2026, though, Stripe Economics published an analysis — “AI, work from home, and the young-graduate job market,” by Stripe chief economist Ernie Tedeschi — that poured cold water on the standard narrative. Widely discussed on X and in podcasts, it argued that the slump in young-graduate employment correlates more strongly with remote work than with AI. While everyone interrogated the loudest suspect, the way of working we had all quietly adopted — working from home — surfaced in the data as a second suspect.</p>
+<h2 class="ja">若年大卒者の雇用は本当に弱い。だが「AI単独説」にはほころびがある</h2>
+<h2 class="en">Young-Graduate Employment Really Is Weak — but the AI-Only Story Has a Crack</h2>
+<p class="ja">まずは足元の事実を確認しておこう。米国の若年大卒者（22〜26歳で学士号を持ち、就学中でなく障害のない層）の雇用環境は、たしかに冴えない。2026年9月時点の雇用率は88%。3年前より1ポイント低く、パンデミック直前と比べても約1.5ポイント低い水準にとどまっている。失業率はパンデミック前の約4%から、2025年末には6%近くまで上昇した（足元では沈静化しつつある）。さらに、失業中の若年大卒者が次の仕事を見つけるまでの典型的な求職期間は12週間に達し、数年前より約3分の1も長くなっている。数字だけを見れば、「AIショックが新卒を直撃している」と言いたくなるのも無理はない。実際、若年大卒者はもともとAI曝露の高い仕事に就いている割合が高い。産業のAI導入率の平均を見ると、大卒者は27.9%であるのに対し、非大卒者は18.5%にとどまる。</p>
+<p class="en">First, the facts on the ground. The employment situation of young US graduates — aged 22 to 26, holding exactly a bachelor’s degree, not enrolled in school, without a disability — is genuinely soggy. Their employment rate in September 2026 was 88%: a full point below three years earlier and about 1.5 points below the immediate pre-pandemic level. Their unemployment rate climbed from around 4% before the pandemic to close to 6% at the end of 2025, though it now appears to be cooling. And those out of work are searching longer: the typical unemployed young graduate has been looking for 12 weeks, about a third longer than a few years ago. Numbers like these make “AI shock” an tempting headline — especially since young graduates do sit in more AI-exposed work: the average industry AI adoption rate is 27.9% for graduates versus 18.5% for non-graduates.</p>
+<p class="ja">しかし、ここで「AI単独説」に小さなほころびが生じる。データを広げると、大卒ではない若年層の雇用も2023年以降に下がっており、2019年12月と比べると大卒者よりわずかに大きく落ち込んでいるのだ。一方で、30〜49歳の中堅層に目を転じると、こちらは学位の有無にかかわらず、パンデミック前の水準に完全回復している。もしAIだけが犯人なら、なぜAI曝露の相対的に低い非大卒の若者まで同じように苦戦しているのか。そしてなぜ、同じ仕事をしているはずの30〜49歳の中堅層は無傷なのか。この違和感こそが、Tedeschi氏の分析の出発点になっている。</p>
+<p class="en">But widen the lens and the AI-only story cracks. Employment among young people without degrees has also fallen since 2023 — and since December 2019 it has fallen slightly more than graduate employment. Meanwhile, mid-career workers aged 30 to 49 have fully recovered to pre-pandemic levels, with little difference between those with and without a degree. If AI alone were the culprit, why are less-exposed young non-graduates struggling just as much? And why are 30-to-49-year-olds in the same economy untouched? That discomfort is where Tedeschi’s analysis begins.</p>
+<h2 class="ja">データが示した対比：リモートワークは低下の56〜88%を説明、AIは「統計的にゼロ」</h2>
+<h2 class="en">The Contrast in the Data: Remote Work Explains 56–88% of the Decline; AI Is “Statistically Zero”</h2>
+<figure>
+<svg viewBox="0 0 640 168" role="img" aria-label="雇用低下の説明力の比較">
+<text x="10" y="30" fill="#33415c" font-size="13">若年大卒の雇用低下（フルタイム換算）</text>
+<rect x="270" y="16" width="300" height="20" rx="5" fill="#94A3B8"/><text x="578" y="31" fill="#475569" font-size="13.5" font-weight="bold">−1.23pt</text>
+<text x="10" y="72" fill="#33415c" font-size="13">うち在宅勤務で説明できる分</text>
+<rect x="270" y="58" width="264" height="20" rx="5" fill="#166534"/><text x="542" y="73" fill="#14532D" font-size="13.5" font-weight="bold">56〜88%</text>
+<text x="10" y="114" fill="#33415c" font-size="13">AI曝露との関係</text>
+<rect x="270" y="100" width="14" height="20" rx="5" fill="#38BDF8"/><text x="292" y="115" fill="#0369A1" font-size="13">統計的にゼロと区別できず</text>
+<text x="10" y="148" fill="#5a6a7d" font-size="12.5">在宅勤務普及率が10pt高い職業ほど、若年大卒の雇用の伸びは中堅層より3.9〜6.6pt遅い</text>
+</svg>
+<figcaption class="ja">図1： 低下の「説明力」の対比。棒の長さは概念図。在宅勤務は単純な雇用率では97〜153%を説明する。</figcaption>
+<figcaption class="en">Figure 1: Explaining the decline. Bar lengths are schematic. On the plain employment rate, WFH accounts for 97–153%.</figcaption>
+</figure>
+<p class="ja">Tedeschi氏は米国の家計調査（CPS）のデータを用い、2023年と2026年9月までの12か月間を比較した。若年大卒者の雇用の伸びを、30〜49歳の中堅層という対照群と引き比べる手法だ。雇用の指標としては、週の労働時間をフルタイム換算したものを本命に据え、単純な雇用率でも同じ傾向が出るかを確認している。そこで浮かび上がった結果は、かなり鮮明だった。</p>
+<p class="en">Using Current Population Survey data, Tedeschi compared 2023 with the twelve months ending September 2026, measuring young graduates’ employment growth against a control group of 30-to-49-year-olds. The preferred measure converts weekly hours into full-time equivalents; a plain employment rate was checked alongside. The results were strikingly clear:</p>
+<ul class="compact">
+<li><span class="ja"><strong>リモートワークの影響</strong> ― 職業のリモートワーク（在宅勤務）普及率が10ポイント高いごとに、若年大卒者の雇用の伸びは中堅層より3.9〜6.6ポイント遅かった（統計的に意味のある関係）</span><span class="en"><strong>The remote-work effect</strong> — each additional 10 points of occupational WFH adoption was associated with young-graduate employment growing 3.9 to 6.6 points more slowly than mid-career employment (statistically significant)</span></li>
+<li><span class="ja"><strong>説明力の大きさ</strong> ― 会計的な分解では、フルタイム換算の雇用が1.23ポイント低下したうち、56〜88%をリモートワークで説明できる。単純な雇用率では97〜153%となり、低下分のすべて以上を説明する計算になる</span><span class="en"><strong>Its size</strong> — as an accounting exercise, WFH explains 56–88% of the 1.23-point fall in full-time-equivalent employment; on the plain employment rate, 97–153% — all of the decline and more</span></li>
+<li><span class="ja"><strong>AI曝露度（Yale Budget Labの指標）</strong> ― 関係はマイナス方向だがずっと浅く、統計的にはゼロと区別できなかった</span><span class="en"><strong>AI exposure (Yale Budget Lab index)</strong> — negative, but much shallower, and statistically indistinguishable from zero</span></li>
+<li><span class="ja"><strong>産業ごとのAI導入率（国勢調査局の調査、2026年上半期）</strong> ― 関係はわずかにプラスで、やはり統計的に意味のある差ではなかった</span><span class="en"><strong>Industry AI adoption (Census Bureau survey, first half of 2026)</strong> — slightly positive, and likewise not significant</span></li>
+<li><span class="ja"><strong>同時投入の結果</strong> ― 両方を同じモデルに入れても、リモートワークは統計的に有意なままで、AIは有意ではなかった</span><span class="en"><strong>Both together</strong> — with both in the same model, WFH remained significant and AI did not</span></li>
+</ul>
+<p class="ja">さらに興味深いのは、この結果がStripe独自のデータでも裏づけられている点だ。通勤圏ごとに「リモートワーク関連の支出（事務用品・家具・電子機器の対GDP比）」の伸びを調べたところ、その伸びが大きい地域ほど、2023年から2024年にかけての22〜29歳の雇用の落ち込みが大きかった。両者の相関係数は−0.353。マクロの家計調査だけでなく、地域の決済・消費データからも同じ方向性が示されたことになる。</p>
+<p class="en">Stripe’s own data points the same way. Across commuting zones, places where remote-work-related spending — office supplies, furniture and electronics as a share of GDP — grew fastest saw the largest declines in employment among 22-to-29-year-olds from 2023 to 2024, with a correlation of −0.353. The household survey and the payments data tell the same story from opposite ends.</p>
+<h2 class="ja">なぜ在宅勤務は若手に不利なのか――そして避けられないトレードオフ</h2>
+<h2 class="en">Why Remote Work Disadvantages the Young — and the Trade-off Nobody Escapes</h2>
+<p class="ja">では、なぜ在宅勤務が普及すると、若年大卒者の雇用が伸び悩むのだろうか。背景にあるのは、職場における「学びのコスト」と「採用の合理性」の変化だ。対面で学ぶ機会や、人が物理的に集まることによる利益が薄れた職場では、未経験の若手をゼロから育てるハードルが一気に上がる。オフィスに物理的に近いことが若手エンジニアへのフィードバックを増やすという研究もあるように、隣に座って仕事を見て覚えるような環境が失われると、雇用主はどうしても「すでに自走できる年長者・経験者」を雇いやすくなる。しかし、誰もが最初から経験者であるわけではない。だからといって、「今すぐ在宅勤務をやめて全員出社に戻すべきだ」という単純な話ではない。ここには、見過ごせないトレードオフが存在する。在宅勤務は、障害のある人や高年齢層の雇用を大きく助ける面がある。先行研究でも、リモートワークが身体障害のある米国人のフルタイム雇用を増やしたことが示されている。誰かにとっての「キャリアの扉を開く仕組み」が、別の誰かにとっては「最初の扉を重くする仕組み」として働いてしまう――それが、リモートワークという社会変化の複雑な現実なのだ。</p>
+<p class="en">Why would remote work hurt the young? The mechanism runs through the cost of learning and the logic of hiring. In workplaces where in-person learning and the benefits of physical proximity have thinned out, training an inexperienced hire from zero becomes much more expensive. Research finds that physical proximity to the office increases the feedback younger engineers receive; lose the desk next door where you learn by watching, and employers rationally prefer people who can already run on their own. Yet nobody starts out experienced. And the answer is not “abolish remote work tomorrow.” The trade-off is real: remote work substantially helps disabled and older workers — prior research shows it increased full-time employment among physically disabled Americans. A mechanism that opens career doors for some can make the very first door heavier for others. That is the complicated reality of this social change.</p>
+<h2 class="ja">「犯人確定」は早計。冷静な留保と、注目度の偏り</h2>
+<h2 class="en">Too Soon to Convict: Honest Caveats, and a Skew in Attention</h2>
+<p class="ja">ここで強調しておきたいのは、著者であるTedeschi氏自身が、この結果を極めて慎重に扱っていることだ。まず、このモデルは因果関係を証明するものではなく、あくまで「示唆的」なものにとどまる。そもそもAI曝露度が高い職業と、テレワークが可能な職業は強く相関しており、両者の影響を切り分けるのは容易ではない。金利の上昇や、過去の採用急増の反動など、今回のモデルでは検証していない要因も存在する。さらに、反対側の証拠を提示する研究もある。たとえばTucker（2026）やOrr・Tucker・Warren（2026）といった査読前のワーキングペーパーでは、AI曝露の高い若年層や専攻で採用が急に減ったという報告が出ている。曝露度が高い専攻ではChatGPT登場後に最初の雇用の確率が相対的に5ポイント下がり、給与データでは最も曝露の高い職業で雇用が傾向より19%低い、といった結果だ。Tedeschi氏自身も、AIの影響はまだ初期段階であり、開かれた目で見るべきだと述べている。インターネットの普及が旅行代理店に与えた影響のように、AIの本格的なインパクトは次の景気後退のタイミングで一気に表れる可能性もあるという。今回の分析でAIの影響が統計的に有意ではなかったからといって、AIの影響そのものが存在しないとは言い切れないのである。</p>
+<p class="en">It matters that Tedeschi himself handles these results with great care. The model is, in his words, suggestive rather than truly causal. AI exposure and teleworkability are highly correlated across occupations, which makes them genuinely hard to disentangle; interest rates and the hangover from past hiring surges were not tested here. And there is evidence on the other side: working papers by Tucker (2026) and by Orr, Tucker and Warren (2026) report sharp hiring declines among the most AI-exposed young workers and majors — in the most exposed majors, the probability of a first job fell by a relative 5 points after ChatGPT, and payroll data show employment 19% below trend in the most exposed occupations. Tedeschi also notes that AI’s effects may simply not have arrived yet: like the internet’s effect on travel agents, they might surface all at once in the next recession. “Not statistically significant here” is not “does not exist.”</p>
+<p class="ja">それでもなお、Tedeschi氏がポッドキャストで語った次の言葉は重い。「在宅勤務は過去5〜10年で最も過小評価された社会変化だと思う。AIと同じくらい重視して考えるべきだ」「毎週出てくるAIの論文の数は、在宅勤務の論文の数の少なくとも10倍だ」。私たちは、派手で分かりやすい技術革新には過剰なほど注目する一方で、働き方の構造変化がもたらす静かな副作用には、驚くほど無頓着だったのかもしれない。</p>
+<p class="en">Even so, Tedeschi’s podcast remarks carry weight: “Work from home, I think, is the most underrated social change of the last five to ten years. It should be on par with AI in terms of how we’re thinking.” And: “The number of AI papers is at least ten times the number of work-from-home papers coming out every week.” We lavish attention on the loud, legible technology — and stay oddly incurious about the quiet side effects of how work itself changed.</p>
+<h2 class="ja">犯人探しを超えて：「若手の育つ場所」をどう設計し直すか</h2>
+<h2 class="en">Beyond the Whodunit: Redesigning Where Young People Grow</h2>
+<p class="ja">新卒の雇用低迷をめぐる議論は、「AIか、在宅勤務か」という二者択一の犯人探しに落とし込むべきではない。実際には、リモートワークによる育成コストの上昇、AIによる業務の変化、そして金利や採用サイクルの波が複雑に絡み合っている可能性が高いからだ。ただ、Stripeの分析が突きつけた問いは、テクノロジー企業やマネジャーにとって極めて実践的である。在宅勤務という働き方が、障害のある人や高年齢層を含む多くの労働者に恩恵をもたらしている以上、時計の針を完全にパンデミック前へ戻すことは現実的ではない。だとすれば、私たちが向き合うべきなのは「AIをどう規制するか」だけではない。物理的なオフィスが自然発生的に担っていた「徒弟制的な学び」や「日常的なフィードバック」を、リモートワークが当たり前の時代に合わせてどう意図的に設計し直すのか。即戦力ばかりを求め、即戦力が育つ場所をなくしてしまっては、いずれ矛盾が生じる。若手が最初の一歩を踏み出し、経験者へと育っていくための「新しい足場」をつくれるかどうかが、これからの組織の競争力を静かに左右していくはずだ。</p>
+<p class="en">The debate should not collapse into a binary whodunit — AI or remote work. In reality, the rising cost of training remotely, AI’s reshaping of tasks, and the waves of interest rates and hiring cycles are probably entangled. But the question Stripe’s analysis poses to tech companies and managers is intensely practical. Remote work benefits too many people — disabled and older workers included — to rewind the clock to before the pandemic. So the task is not only “how do we govern AI?” It is: how do we deliberately redesign what the physical office used to provide for free — apprenticeship-style learning, everyday feedback — for an era when remote work is normal? Demand only ready-made talent while dismantling the places where talent is made, and the contradiction eventually bills you. Whether organizations can build new scaffolding for a young person’s first step may quietly decide their competitiveness.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">即戦力を求めるだけでは、即戦力は育たない。犯人探しの先にあるのは「育つ場所」の設計だ。</p>
+<p class="en">Demanding ready-made talent does not grow it. Past the whodunit lies a design problem: where the young get to grow.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Ernie Tedeschi「AI, work from home, and the young-graduate job market」（Stripe Economics、2026-11-12） <a href="https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate">stripeeconomics.com</a></li>
+<li>MTS（@MTSlive）の投稿（Tedeschi氏のポッドキャスト発言の引用、X、2026-12-01） <a href="https://x.com/MTSlive/status/2127606969292980306">x.com/MTSlive</a></li>
+<li>Ernie Tedeschi氏のLinkedIn投稿（分析の要約） <a href="https://www.linkedin.com/posts/ernie-tedeschi-74ba48b_ai-work-from-home-and-the-young-graduate-activity-7526993349875081216-Q797">linkedin.com</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../scaledown-cdm/">Blog 049「ScaleDown」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../scaledown-cdm/">Blog 049: ScaleDown</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
