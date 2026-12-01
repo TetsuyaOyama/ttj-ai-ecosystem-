@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「最新クローズドモデルには及ばないが、近い」――Amazon初のオープンウェイト『Ergo』は、626GBの質量で米国製AIの“穴”を埋めに来た | TTJ Blog 035</title>
+<meta name="description" content="Amazon初の自社開発オープンウェイトモデル『Ergo』を解説。総パラメータ1.1兆・トークンあたり55BアクティブのMoE、DeepSWE 74.2%、最小ダウンロード626GB、Bedrockでは入力1ドル／出力3ドル。DeSantis氏の「及ばないが、近い」という正直さと、米国製オープンモデルの穴を埋める戦略を読む。ベンチマークはAmazon公表値で独立検証はこれから。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#131921;--hdr2:#232F3E;--hdr3:#FF9900}
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 035 · AI × OPEN MODELS</p>
+<h1 class="ja">「最新クローズドモデルには及ばないが、近い」――Amazon初のオープンウェイト『Ergo』は、626GBの質量で米国製AIの“穴”を埋めに来た</h1>
+<h1 class="en">“Not Quite as Good as the Latest Closed Models, But Close” — Amazon’s First Open-Weights Model Ergo Arrives With 626 GB of Mass to Fill America’s Open-AI Gap</h1>
+<p class="sub ja">― 1.1兆パラメータ、でも実際に働くのは55B。「お持ち帰り自由」の代償は626GBだった ―</p>
+<p class="sub en">— 1.1 trillion parameters, but only 55B actually work. The price of “free to take home” is 626 GB</p>
+<p class="meta ja">出典： Amazon-FMR/Ergo モデルカード（Hugging Face）／ Reuters・TechCrunch・VentureBeat（2026-12-01）／ Jeff Bezos氏のXスレッド</p>
+<p class="meta en">Sources: Amazon-FMR/Ergo model card (Hugging Face); Reuters, TechCrunch, VentureBeat (Dec 1, 2026); Jeff Bezos’s thread on X</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">2026年12月1日、ラスベガスで開催されたAWS re:Inventで、Amazonが初の自社開発オープンウェイトモデル「Ergo」を発表した。開発を担ったのはAmazon Frontier Model Research（FMR）。重みはすでにHugging Face（Amazon-FMR/Ergo）で公開されている。</p>
+<p class="lead en">On December 1, 2026, at AWS re:Invent in Las Vegas, Amazon announced Ergo — its first in-house open-weights model, built by Amazon Frontier Model Research (FMR). The weights are already public on Hugging Face (Amazon-FMR/Ergo).</p>
+<p class="ja">創業者のJeff BezosはXで、こう景気よく宣言した。「ファインチューンしろ、改変しろ、商用製品に組み込め。自前ハードウェアでもBedrockでも動かせる」。いかにも頼もしい号令である。しかし、さっそくHugging Faceのページを開いた開発者の多くは、画面の前で少し真顔になったはずだ。理由はシンプル。ファイルサイズである。</p>
+<p class="en">Founder Jeff Bezos declared on X: “Fine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock.” A rousing call — but many developers who rushed to the Hugging Face page likely went a little pale. The reason is simple: the file size.</p>
+<h2 class="ja">1.1兆パラメータなのに動くのは55B？ 省エネすぎる「専門家会議」の仕組み</h2>
+<h2 class="en">1.1 Trillion Parameters, Only 55B at Work? The Frugal “Council of Experts”</h2>
+<p class="ja">まずはErgoの中身から見ていこう。Ergoはテキストのみに対応するMoE（Mixture of Experts）トランスフォーマーだ。コンテキスト長は100万トークン、最大出力は128Kトークン、知識カットオフは2026年6月となっている。目を引くのは、「総パラメータ1.1兆、トークンあたり55Bアクティブ」という仕様である。1.1兆という途方もない規模を持ちながら、実際に1トークンを生成するときに稼働するのは、そのうち55Bだけだという。</p>
+<p class="en">Ergo is a text-only mixture-of-experts transformer: a 1M-token context window, up to 128K output tokens, and a June 2026 knowledge cutoff. The eye-catching spec is “1.1 trillion parameters in total, 55 billion active per token.” Despite its enormous scale, only 55B of it actually works when generating each token.</p>
+<p class="ja">素人目には「残りの95%はサボっているのか？」と思いたくなるが、これがMoEの賢いところだ。Ergoの内部には、256のルーテッド専門家と1つの共有専門家が用意されている。処理に応じて、256人の専門家から最も適した8人だけが呼び出され、常駐の1人とともに仕事をする仕組みだ。いわば、256人の専門医を抱える巨大な総合病院である。風邪を引いた患者が来るたびに、脳外科医から整形外科医まで256人全員が診察室に押し寄せては、大渋滞が起きる。受付の常駐スタッフ（共有専門家）と、その症状に適した8人だけを呼び出せばいい。1.1兆パラメータ分の知識の引き出しを持ちながら、実際に動員するパラメータは55Bに抑える。実に合理的な専門家会議である。</p>
+<p class="en">“Is the other 95% slacking off?” That is exactly MoE’s cleverness. Inside Ergo sit 256 routed experts plus one shared expert; for each task, only the eight best-suited experts are called in, working alongside the always-on shared one. Think of a giant hospital with 256 specialists: if every doctor rushed the exam room for each cold, chaos. Instead, the receptionist (the shared expert) plus the right eight specialists handle it — keeping 1.1 trillion parameters’ worth of knowledge drawers while mobilizing only 55B. A very rational council of experts.</p>
+<h2 class="ja">最小626GBという「お持ち帰り自由」のハードル</h2>
+<h2 class="en">“Free to Take Home” — If You Can Carry 626 GB</h2>
+<p class="ja">設計は実にスマートだが、重みを自前ハードウェアで動かそうとすると、物理の壁が立ちはだかる。Hugging Faceで公開されたダウンロードサイズは、MXFP4版が626GB、MXFP8版が1.17TB、BF16版が2.22TB。一番スリムなMXFP4版ですら626GBである。「お持ち帰り自由です」と言われても、軽トラックではなく、引っ越し業者を呼ばなければ運べない家具のような貫禄だ。手元のノートPCのストレージ残量をそっと確認し、そのままブラウザのタブを閉じた人がいても無理はない。</p>
+<p class="en">The design is smart, but running the weights on your own hardware hits a physical wall. The downloads on Hugging Face: 626 GB for MXFP4, 1.17 TB for MXFP8, 2.22 TB for BF16. Even the slimmest build is 626 GB — “free to take home,” yes, but this is furniture you need a moving company for, not a pickup truck. Nobody would blame you for quietly checking your laptop’s free space and closing the tab.</p>
+<figure>
+<svg viewBox="0 0 760 230" role="img" aria-label="ダウンロードサイズ比較">
+<rect width="760" height="230" fill="#131921" rx="8"/>
+<g font-family="sans-serif">
+<text x="26" y="34" fill="#F5F1E3" font-size="15" font-weight="bold">Ergoの重み、ダウンロードサイズ</text>
+<text x="26" y="66" fill="#9DB2CC" font-size="13">MXFP4版</text>
+<rect x="150" y="52" width="181" height="18" fill="#FF9900"/><text x="342" y="67" fill="#F5F1E3" font-size="13">626 GB</text>
+<text x="26" y="104" fill="#9DB2CC" font-size="13">MXFP8版</text>
+<rect x="150" y="90" width="338" height="18" fill="#E88B00"/><text x="499" y="105" fill="#F5F1E3" font-size="13">1.17 TB</text>
+<text x="26" y="142" fill="#9DB2CC" font-size="13">BF16版</text>
+<rect x="150" y="128" width="560" height="18" fill="#B96A00"/><text x="600" y="122" fill="#F5F1E3" font-size="13">2.22 TB</text>
+<text x="26" y="180" fill="#9DB2CC" font-size="13">参考：ノートPCのSSD（512GB）の線 →</text>
+<line x1="279" y1="46" x2="279" y2="152" stroke="#7FD1C0" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="600" y="122" fill="#F5F1E3" font-size="13"></text>
+<text x="380" y="208" fill="#FDE68A" font-size="13" text-anchor="middle">一番軽い版でも、ノートPCのSSD（512GB）には入りきらない</text>
+</g></svg>
+<figcaption class="ja">図1： Ergoのダウンロードサイズ3種。最小のMXFP4版（626GB）でも一般的なノートPCのSSD容量を超える。</figcaption>
+<figcaption class="en">Figure 1: Ergo’s three download sizes — even the smallest (626 GB) exceeds a typical laptop SSD.</figcaption>
+</figure>
+<p class="ja">もちろん、これは個人のノートPCで遊ぶためではなく、本格的なサーバー環境で動かすためのモデルだ。推論基盤のSGLangやvLLMが初日から対応しているほか、開発環境のKiroにも搭載され、Claude Code、Codex、OpenCodeといったツールとも連携できる。ライセンスは「Amazon Ergo Open-Weights License」。条件はあるものの、実行、ファインチューン、改変、再配布、商用製品への組み込みが可能とされている。</p>
+<p class="en">Of course, this is a model for serious server environments, not for playing on a personal laptop. The inference stacks SGLang and vLLM support it from day one; it ships in the Kiro development environment and works with Claude Code, Codex and OpenCode. The license is the Amazon Ergo Open-Weights License — conditions apply, but running, fine-tuning, modifying, redistributing and building it into commercial products are all permitted.</p>
+<h2 class="ja">「及ばないが、近い」――AI業界で久々に聞いた清々しい正直さ</h2>
+<h2 class="en">“Not Quite as Good, But Close” — Refreshing Honesty, Rare in AI</h2>
+<p class="ja">今回の発表で、個人的に一番好感を持ったのは、Amazonの正直な姿勢だ。AIモデルの新発表といえば、グラフの縦軸を巧みに調整して「最強」をアピールするのが、お決まりの光景になっている。ところがAWSのDeSantis氏は、Ergoについて「最新のクローズドモデルには及ばないが、近い」とあっさり認めた。さらに、Amazon自身のモデルカードにも、「初回試行の正確さでは最強のクローズドモデルに劣る」と明記されている。弱点を隠さず、先に伝えてくれるのは、現場でツールを選ぶエンジニアにとって実にありがたい。最初から「一発目の完璧さでは最強クローズドに譲るが、近い水準にある」と分かっていれば、用途に応じて冷静に組み込めるからだ。</p>
+<p class="en">What won me over most was Amazon’s honesty. New-model launches usually mean carefully cropped chart axes and cries of “the strongest ever.” Instead, AWS’s Peter DeSantis flatly admitted Ergo is “not quite as good as the latest generation of closed-weight models, but it’s close.” Amazon’s own model card even states that it trails the strongest closed models on first-attempt accuracy. For engineers choosing tools, weaknesses disclosed up front are a gift: knowing exactly where it stands lets you adopt it with clear eyes.</p>
+<p class="ja">Amazonが公表したベンチマーク結果を見ると、その「近さ」の輪郭が見えてくる。</p>
+<p class="en">Amazon’s published benchmarks sketch the outline of that “close”:</p>
+<ul class="compact">
+<li><span class="ja"><strong>DeepSWE： 74.2%</strong>（同公表資料での比較対象： Kimi K3.1 Proは77.9%、Claude Opus 5.5は71.3%）</span><span class="en"><strong>DeepSWE: 74.2%</strong> (in Amazon’s comparison: Kimi K3.1 Pro 77.9%, Claude Opus 5.5 71.3%)</span></li>
+<li><span class="ja"><strong>FrontierSWE v2： 31.5%</strong></span><span class="en"><strong>FrontierSWE v2: 31.5%</strong></span></li>
+<li><span class="ja"><strong>Terminal-Bench 4.0： 46.2%</strong></span><span class="en"><strong>Terminal-Bench 4.0: 46.2%</strong></span></li>
+<li><span class="ja"><strong>FMR-Bench AI SWE（自社評価）: 65.4%</strong></span><span class="en"><strong>FMR-Bench AI SWE (Amazon’s internal benchmark): 65.4%</strong></span></li>
+</ul>
+<p class="ja">Amazonは「コーディング系7ベンチマークで米国のオープンモデル中ベスト」と主張している。ただし、ここで冷静な留保をひとつ入れておきたい。これらはすべてAmazonによる公表値であり、第三者による独立検証はこれからだ。実際の現場でどれほど戦えるのかは、今後の検証結果を待つ必要がある。</p>
+<p class="en">Amazon claims the best results among U.S. open models across seven coding benchmarks. One cool-headed caveat, though: every number here is Amazon-published, and independent third-party verification is still to come. How it truly performs in the field awaits those results.</p>
+<h2 class="ja">なぜAmazonはオープンウェイトを出したのか</h2>
+<h2 class="en">Why Did Amazon Go Open-Weights at All?</h2>
+<p class="ja">では、なぜAmazonはこのタイミングでErgoを世に出したのか。チップ部門のDiamant氏は、その背景をこう説明している。「Amazonほどの評判を持つ米国企業で、オープンウェイトモデルを提供するところがない。その穴を埋めることにした」。背景にあるのは、中国勢のオープンモデルへの対抗だ。企業によっては、コンプライアンスや調達の観点から「信頼できる米国企業のオープンモデル」を必要としているケースがある。Ergoは、そこにぽっかり空いた“穴”を埋めに来たわけだ。</p>
+<p class="en">Why now? Ron Diamant of Amazon’s chips division explained: there was no American company with Amazon’s reputation providing an open-weights model — “so we decided to plug that hole.” Behind it lies competition with Chinese open models; some enterprises, for compliance and procurement reasons, need an open model from a trusted U.S. provider. Ergo aims squarely at that gaping hole.</p>
+<p class="ja">そして、ビジネスとしての本丸も透けて見える。626GB〜2.22TBの重みを自前で抱えるのが大変なユーザーには、Amazon Bedrockが用意されている。価格は、入力100万トークンあたり1ドル、出力3ドル。ゼロデータ保持（プロンプトや出力を保存せず、学習にも使わない）をうたっており、自社チップTrainium3上では毎秒400超トークンで動作する。さらに、新しいTrainium3SRによるTurboモードでは、最大毎秒2,200トークンに達するという（こちらは限定プレビューで価格未発表）。おまけにBezosは、先のX投稿で次世代チップ「Trainium4」についても、計算10倍・メモリ帯域5倍・容量2倍で2027年予定だと、しっかり予告している。</p>
+<p class="en">And the business endgame is visible. For anyone daunted by hosting 626 GB–2.22 TB themselves, there is Amazon Bedrock: $1 per million input tokens, $3 per million output, zero data retention (prompts and outputs are neither stored nor trained on), running at over 400 tokens per second on Amazon’s Trainium3 chips. A new Trainium3SR-based Turbo mode reaches up to 2,200 tokens per second (limited preview, pricing unannounced). Bezos also teased Trainium4 in the same thread — 10× the compute, 5× the memory bandwidth, 2× the capacity, due in 2027.</p>
+<p class="ja">オープンウェイトで開発者の信頼を獲得し、エコシステムを取り込みながら、自社のクラウドと半導体へつなげていく。「自前で626GBを回すのは大変でしょ？ ならTrainium搭載のBedrockで安く速くどうぞ」。そんなAmazonの微笑みが見えてくるようだ。モデルの性能については控えめな言葉を選びながら、ビジネス戦略には抜け目がない。実にAmazonらしい一手である。米国製オープンウェイトモデルの“穴”を、この626GBの巨体がどこまで埋められるのか。まずは、独立検証の続報を楽しみに待ちたいところだ。</p>
+<p class="en">Win developers’ trust with open weights, gather the ecosystem, and route it toward Amazon’s cloud and silicon: “Hosting 626 GB yourself is a pain, isn’t it? Then run it cheap and fast on Bedrock with Trainium.” One can almost see the smile. Modest words about the model; a flawless business strategy. A very Amazon move. How far this 626 GB giant fills the U.S. open-model hole — let us await the independent verification with interest.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">「及ばないが、近い」と弱点を先に言う正直さと、626GBの重さをBedrockへ誘う抜け目のなさ。Amazonらしい一手だ。</p>
+<p class="en">Honest about its limits (“not quite as good, but close”), flawless in funneling 626 GB of weight toward Bedrock — a very Amazon move.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Amazon-FMR/Ergo モデルカード（Hugging Face） <a href="https://huggingface.co/Amazon-FMR/Ergo">huggingface.co/Amazon-FMR/Ergo</a></li>
+<li>Reuters「Amazon unveils new open-weight AI model, faster chip at annual conference」（2026-12-01） <a href="https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/">reuters.com</a></li>
+<li>TechCrunch「Amazon releases its first open-weight model, Ergo」（2026-12-01） <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">techcrunch.com</a></li>
+<li>VentureBeat「Amazon debuts open weights AI model Ergo」（2026-12-01） <a href="https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips">venturebeat.com</a></li>
+<li>Jeff Bezos氏（@JeffBezos）の発表スレッド（X、2026-12-01）／ 紹介投稿： IterIntellectus氏、Cinna Davis氏、Bull Theory氏（X、2026-12-02）</li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../grok-bot-feature/">Blog 034「Grok Bot特集」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../grok-bot-feature/">Blog 034: Grok Bot</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
