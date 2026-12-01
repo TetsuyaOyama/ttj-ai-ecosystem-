@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>77億ドル集めて臨床試験ゼロ。それでもIsomorphic Labsが「実世界で実験するな」と強気な理由 | TTJ Blog 038</title>
+<meta name="description" content="AI創薬のIsomorphic Labsを特集。PresidentのMax Jaderberg氏が語る「ラットの毒性予測は約30%」「実験精度の点線を超えれば実験は学習から検証になる」「モデルもトークンも売らない」という設計転換と、Lilly・Novartis・J&Jとの提携、累計約77億ドルの調達、そして臨床試験はまだゼロという現在地を点検する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#04211F;--hdr2:#0F766E;--hdr3:#65A30D}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 038 · AI × DRUG DISCOVERY</p>
+<h1 class="ja">77億ドル集めて臨床試験ゼロ。それでもIsomorphic Labsが「実世界で実験するな」と強気な理由</h1>
+<h1 class="en">$7.7 Billion Raised, Zero Clinical Trials — Why Isomorphic Labs Still Insists: Don’t Experiment in the Real World</h1>
+<p class="sub ja">― ラットの予測は3割しか当たらない。だから薬はコンピュータの中で設計する ―</p>
+<p class="sub en">— Rat tests predict human toxicity only about 30% of the time. So design the drug inside the computer.</p>
+<p class="meta ja">出典： ポッドキャスト『No Priors』（2026-11-12、Max Jaderberg氏出演）／ Isomorphic Labs公式X／ Reuters（2026-11-17）ほか</p>
+<p class="meta en">Sources: the No Priors podcast (Nov 12, 2026, featuring Max Jaderberg); Isomorphic Labs on X; Reuters (Nov 17, 2026), and others</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">薬を1つ作るのに約15年、約15億ドル。こう聞くと、もはや新薬開発というより「超高額な長期ガチャ」である。しかも厄介なことに、このガチャは年々渋くなっている。2026年11月12日に公開されたポッドキャスト『No Priors』（ホスト：Sarah Guo、Elad Gil）に出演したIsomorphic LabsのPresident、Max Jaderberg氏は、創薬の現状をバッサリ斬った。科学文献は10〜20倍に増えたのに、承認される薬の数はほぼ横ばい。経験的な試行錯誤で採れる「低いところの果実」は、すでに採り尽くされつつあるというのだ。</p>
+<p class="lead en">One drug takes about 15 years and roughly $1.5 billion. At that price, drug development sounds less like engineering and more like an ultra-expensive, decades-long gacha pull — one that keeps getting stingier. On the No Priors podcast (released November 12, 2026; hosts Sarah Guo and Elad Gil), Max Jaderberg, President of Isomorphic Labs, cut straight to it: the scientific literature has grown 10 to 20 times over, yet the number of approved drugs is roughly flat. The low-hanging fruit reachable by empirical trial and error, he argues, has largely been picked.</p>
+<p class="ja">そんな行き詰まりを正面からひっくり返そうとしているのが、2021年にGoogle DeepMindからスピンアウトした、ロンドン拠点のAI創薬企業Isomorphic Labsである。創業者・CEOはDemis Hassabis氏。2026年11月の報道では、Hassabis氏はDeepMindの責任者を退き、Isomorphicに専念したとされる。本気度が違う。では、彼らは創薬の何を変えようとしているのか。そして、累計約77億ドルという天文学的な資金を集めながら、2026年11月時点でヒト臨床試験に入った候補が「まだゼロ」という現在地を、どう見ればいいのだろうか。</p>
+<p class="en">Trying to overturn that stagnation head-on is Isomorphic Labs, the London-based AI drug-discovery company spun out of Google DeepMind in 2021. Its founder and CEO is Demis Hassabis; November 2026 reports say he has stepped down from leading DeepMind to focus full-time on Isomorphic. That is commitment. So what exactly are they trying to change — and how should we read the fact that, despite raising a cumulative $7.7 billion, the number of candidates in human clinical trials as of November 2026 is still zero?</p>
+<h2 class="ja">ボトルネックは「本物の原子」にある</h2>
+<h2 class="en">The Bottleneck Is Real Atoms</h2>
+<p class="ja">Jaderberg氏が指摘する創薬の最大のボトルネックは、驚くほどシンプルだ。「本物の原子を合成し、本物のアッセイで試す」こと自体に、時間もお金もかかるのである。実世界で分子を合成し、試験管や生き物で試し、ダメならまた作り直す。この経験的な試行錯誤から脱却するため、Isomorphic Labsが掲げる北極星は明快だ。</p>
+<p class="en">The biggest bottleneck in drug discovery, Jaderberg says, is almost embarrassingly simple: synthesizing real atoms and testing them in real assays takes the time and the money. Make a molecule in the physical world, test it in a tube or an animal, watch it fail, start over. To escape that empirical loop, Isomorphic’s north star is crisp:</p>
+<p class="ja">「創薬・薬物設計・疾患生物学の理解を全部コンピュータの上に持ってくる」（Jaderberg氏）</p>
+<p class="en">“Bring all of that drug discovery work, all of that drug design work, understanding of disease biology, onto a computer.” (Jaderberg)</p>
+<p class="ja">お手本は、結晶構造解析に数か月〜数年かかっていたタンパク質の構造を、計算によって予測するAlphaFoldである。そして、同社の開発現場には面白い仕組みがある。社内のリーダーボードに、「実験精度（experimental accuracy）」という点線が引かれているのだ。ここが、創薬の設計思想を転換するうえでの肝である。AIの予測精度がこの点線に達していないうちは、物理実験は「失敗から学ぶための作業」だ。しかし、予測精度が点線を超えれば、物理実験の役割は「学習」から「検証」へと変わる。フライトシミュレーターで操縦をマスターし、最後に確認のため実機を飛ばすようなものである。実世界で試行錯誤を繰り返すのではなく、コンピュータの中で設計を終わらせる。そのための自社エンジンが「IsoDDE」だ。</p>
+<p class="en">The template is AlphaFold, which replaced months-to-years of crystallography with computed protein-structure predictions. Inside Isomorphic, the idea is made visible: on the company’s internal model leaderboards, a dotted line marks “experimental accuracy.” This is the hinge of the whole philosophy. Below that line, a physical experiment is how you learn from failure. Above it, the experiment’s role flips from learning to verification — like mastering a flight simulator, then taking the real aircraft up only to confirm. Instead of iterating in the physical world, you finish the design inside the computer. The in-house engine built for this is called IsoDDE.</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="実験精度の点線">
+<rect x="70" y="30" width="520" height="220" fill="none" stroke="#9DB2CC" stroke-width="1.5"/>
+<line x1="70" y1="110" x2="590" y2="110" stroke="#B3402A" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M70 235 C 220 225, 330 175, 430 118 C 490 84, 545 55, 590 42" fill="none" stroke="#0F766E" stroke-width="4"/>
+<circle cx="430" cy="118" r="7" fill="#B3402A"/>
+<text x="80" y="100" fill="#B3402A" font-size="15" font-weight="bold">実験精度の点線</text>
+<text x="80" y="225" fill="#5a6a7d" font-size="14">点線の下： 実験＝学習（試行錯誤）</text>
+<text x="330" y="60" fill="#0F766E" font-size="14" font-weight="bold">点線の上： 実験＝検証（答え合わせ）</text>
+<text x="300" y="282" fill="#5a6a7d" font-size="13">モデルの進化・自社データ生成 →</text>
+<text x="18" y="150" fill="#5a6a7d" font-size="13" transform="rotate(-90 18 150)">予測精度</text>
+</svg>
+<figcaption class="ja">図1： 「実験精度」の点線。予測がこの線を超えた瞬間、物理実験の役割は「学習」から「検証」へ切り替わる、というのがIsomorphic Labsの設計転換の核心。</figcaption>
+<figcaption class="en">Figure 1: The “experimental accuracy” line. The moment predictions cross it, the physical experiment’s job flips from learning to verification — the core of Isomorphic’s design philosophy.</figcaption>
+</figure>
+<h2 class="ja">ラットの予想は3割しか当たらない</h2>
+<h2 class="en">Rat Predictions Are Right Only 30% of the Time</h2>
+<p class="ja">「そうは言っても、生き物の体は複雑だろう」とツッコミたくなる。特に大きな壁が「毒性」である。ところがJaderberg氏によれば、従来の創薬で頼りにしてきたラットでの毒性試験は、ヒトの臨床毒性の予測精度が約30%しかないという。3回に2回は外れる天気予報を頼りに、傘を持たずに出かけるようなものだ。これでは臨床試験でつまずくのも無理はない。</p>
+<p class="en">“But living bodies are complicated,” you want to object — and toxicity is the biggest wall of all. Yet according to Jaderberg, the rat toxicity studies the industry has long relied on predict human clinical toxicity with only about 30% accuracy. That is like heading out without an umbrella on the word of a forecast that is wrong two times out of three. Small wonder candidates stumble in clinical trials.</p>
+<p class="ja">そこで同社が目指すのが、ラット任せからの脱却である。in vitro評価、オルガノイド、臓器チップ、合成ヒト組織といった手法にAI予測を組み合わせ、ヒトの毒性を直接モデル化しようとしている。もっとも、Jaderberg氏自身も「ヒト臨床データ自体が有限で、データは薄い」と冷静に認めている。AIという魔法の杖を振れば、すべてが解決するわけではないのだ。だからこそ、彼らはデータ生成にも本気で取り組んでいる。自社でデータを生成しており、Jaderberg氏は「本当に驚くようなデータ・スケーリング則が見えている」と語る。モデルは自社製、実験データの生成ではCRO等と広く提携するという分業体制だ。さらに、社内の採用比率は「AI研究者5：ドメイン専門家1」ほどだという。従来の製薬会社から見れば、ほとんど宇宙人のような組織構成である。</p>
+<p class="en">So the goal is to stop outsourcing judgment to rats: combine in vitro assays, organoids, organs-on-chips and synthetic human tissues with AI prediction, and model human toxicity directly. Jaderberg is candid about the catch, though — human clinical data is finite, and the data is thin. There is no magic wand. Which is why the company generates its own data: Jaderberg says they are seeing “really, really amazing data scaling laws” as a result. Models are built in-house; experimental data generation is partnered broadly with CROs and others. Even the hiring is inverted: roughly five AI researchers for every one domain expert — an org chart that, to a traditional pharma company, must look alien.</p>
+<p class="ja">Jaderberg氏は、今後5年で予測生物学と、精密で低毒性な分子設計に大きな進歩が起きると見ている。精密な分子設計が可能になれば、多剤併用療法の安全性も高められるという。</p>
+<p class="en">Jaderberg expects major progress over the next five years in predictive biology and in precise, less toxic molecule design — and notes that more precise molecules could also make multi-drug combinations safer.</p>
+<h2 class="ja">「トークンは売らない。薬を作る」</h2>
+<h2 class="en">“We Don’t Sell Tokens. We Make Medicines.”</h2>
+<p class="ja">AI企業といえば、モデルをAPIで提供したり、企業にライセンス供与したりして稼ぐのが王道に見える。しかしIsomorphic Labsは、この定石を真っ向から否定する。</p>
+<p class="en">For an AI company, the obvious money is in APIs and licenses. Isomorphic Labs rejects that playbook outright:</p>
+<p class="ja">「モデルは売らない。ライセンスもしない。トークンも売らない。社内で使って薬を作る」（Jaderberg氏）</p>
+<p class="en">“We don’t sell the model, we don’t license out the model, we don’t sell tokens in that way. We use it internally to make medicines.” (Jaderberg)</p>
+<p class="ja">最強のレシピ本を売るのではなく、自分でレストランを開き、料理を直接提供するスタイルだ。エンジンは疾患・標的・モダリティを問わない設計で、ビジネスは2トラックで展開する。1つ目は、自社プログラム（重点はがん・免疫・炎症）。2つ目は、大手製薬との提携である。相手が10〜20年手こずってきた難問を持ち込んでもらう形だ。すでに、名だたる大手が列をなしている。</p>
+<p class="en">Not selling the world’s best recipe book, but opening the restaurant and serving the food yourself. The engine is designed to be agnostic to disease area, target class and modality, and the business runs on two tracks: wholly owned programs (focused on oncology, immunology and inflammation), and partnerships in which pharma companies bring the problems they have struggled with for 10 or 20 years. The queue is already illustrious:</p>
+<ul class="compact">
+<li><span class="ja">Eli Lilly（2024年1月）： 前払い4,500万ドル、マイルストーン最大17億ドル</span><span class="en">Eli Lilly (January 2024): $45M upfront, up to $1.7B in milestones</span></li>
+<li><span class="ja">Novartis（2024年1月）： 前払い3,750万ドル＋研究費、マイルストーン最大12億ドル（3標的）。2025年2月には最大3プログラム追加で拡大</span><span class="en">Novartis (January 2024): $37.5M upfront plus research funding, up to $1.2B in milestones across three targets; expanded in February 2025 with up to three more programs</span></li>
+<li><span class="ja">Johnson &amp; Johnson（2026年1月）： 複数標的（条件非開示）</span><span class="en">Johnson &amp; Johnson (January 2026): multiple targets, terms undisclosed</span></li>
+</ul>
+<p class="ja">そして、資金調達の勢いは、もはや笑うしかないレベルに達している。2025年3月： 初の外部調達で6億ドル。2026年5月： シリーズBで21億ドル。2026年11月17日： シリーズCで50億ドル。開示済みの外部調達は、累計約77億ドルにのぼる。評価額は非開示だが、Bloombergは約500億ドルでの調達を目指したと報じている。</p>
+<p class="en">And the fundraising is, frankly, at laugh-out-loud scale. March 2025: a first external round of $600 million. May 2026: a $2.1 billion Series B. November 17, 2026: a $5 billion Series C. Disclosed outside capital now totals about $7.7 billion. The valuation is undisclosed, though Bloomberg reported the company had been seeking a raise at around a $50 billion valuation.</p>
+<h2 class="ja">77億ドル集めても、臨床試験はまだゼロ</h2>
+<h2 class="en">$7.7 Billion Raised — Clinical Trials Still Zero</h2>
+<p class="ja">ここまで読むと、まるで創薬の未来がすでに約束されたかのように思えてくる。しかし、ここで冷静に現在地を確認しておきたい。同社は、自社のがん・免疫プログラムと提携先で「良好な前臨床結果」を発表している。しかし、2026年11月時点で、ヒト臨床試験に入った候補はまだゼロである。Hassabis氏は2026年1月のダボス会議で「2026年末までに初の臨床試験」と発言していた。また、シリーズCのコメントでも、こう述べている。</p>
+<p class="en">By this point the future of drug discovery can feel pre-ordained. Time for a cold look at the present. The company reports positive preclinical results in its internal oncology and immunology programs and with partners. But as of November 2026, the number of candidates that have entered human clinical trials is still zero. Hassabis had said at Davos in January 2026 that the first clinical trials were expected by the end of 2026, and his Series C statement strikes the same note:</p>
+<p class="ja">「基盤生物学モデルの構築、疾患の体系的理解の深化、最初の治療プログラムの臨床試験への推進を加速し、患者への具体的なインパクトを届ける」（Hassabis氏）</p>
+<p class="en">“This round enables us to accelerate our progress: building foundational biology models, deepening our systemic disease understanding, and driving our first therapeutic programs towards clinical trials to deliver tangible impact for patients.” (Hassabis)</p>
+<p class="ja">77億ドルを集め、世界最高峰のAI研究者を揃え、大手製薬から難問を引き受け、Hassabis氏まで専念する体制を整えた。それでも、薬の本当の勝負は、「ヒトの体に入れて効くのか、安全なのか」という臨床試験のリングの上にある。「実世界で実験するな、コンピュータで設計せよ」という大転換は、創薬の歴史を書き換えるほどのポテンシャルを秘めている。物理実験を、試行錯誤の手段から、計算による設計を確かめる手段へと変える。その思想は、実に野心的だ。ただし、77億ドル分の期待が本物かどうかを証明する最初のゴングは、まだ鳴っていない。勝負は、まさにこれからである。</p>
+<p class="en">$7.7 billion raised, world-class AI researchers assembled, the hardest problems in pharma taken on, and Hassabis himself all-in. And still, the real contest for any drug is fought in one ring: does it work, safely, inside a human body? “Don’t experiment in the real world; design in the computer” could genuinely rewrite the history of drug discovery — turning the physical experiment from a tool of trial-and-error into a check on a computed design. It is a deeply ambitious idea. But the opening bell that will prove whether $7.7 billion of expectation is real has not yet rung. The match is still to come.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">77億ドルのオーケストラとホールは用意できた。あとは最初の一音――臨床試験のゴングを待つばかり。</p>
+<p class="en">The $7.7 billion orchestra and hall are ready. All that remains is the first note — the opening bell of a clinical trial.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Isomorphic Labs公式X（No Priors出演告知、2026-12-01） <a href="https://x.com/isomorphiclabs/status/2127823704461635784">x.com/isomorphiclabs</a></li>
+<li>No Priors「Powering AI-Driven Drug Discovery with President of Isomorphic Labs Max Jaderberg」（2026-11-12）の内容整理 <a href="https://www.teahose.com/podcast/No%20Priors/Powering%20AI-Driven%20Drug%20Discovery%20with%20President%20of%20Isomorphic%20Labs%20Max%20Jaderberg">teahose.com</a></li>
+<li>Reuters「AI drug developer Isomorphic raises $5 billion in Series C round」（2026-11-17） <a href="https://947thebeast.com/2026/11/17/ai-drug-developer-isomorphic-raises-5-billion-in-series-c-round/">947thebeast.com</a></li>
+<li>Isomorphic Labsの資金調達・提携・臨床状況の整理（Presenc AI、2026） <a href="https://presenc.ai/research/isomorphic-labs-funding-and-clinical-trial-status-2026">presenc.ai</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../abundance-end-of-consumption/">Blog 037「お金の終わり会議」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../abundance-end-of-consumption/">Blog 037: The End of Money</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
