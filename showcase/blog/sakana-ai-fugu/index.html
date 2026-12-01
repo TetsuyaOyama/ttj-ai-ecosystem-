@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「GAになった」は早とちり？ 東京のAI企業Sakana AI、フグとナマズとカジキを従えて企業市場へ（ただし料金は時価） | TTJ Blog 040</title>
+<meta name="description" content="Sakana AI初登場。Xで「GA」と流れた企業向けAPIプラットフォームの実体は、申込制・審査ありのアーリーアクセスだった。魚群＝集合知の世界観、モデルを「交配」させる進化路線、モデルではなく「編成」を売るFugu、麻布台ヒルズに集まった豪華な布陣と資金から、東京発AI企業の位置付けと現在地を点検する。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#062A3A;--hdr2:#0E7490;--hdr3:#F59E0B}
+
+</style>
+</head>
+<body data-mode="ja" data-theme="light">
+<div class="langbar"><span class="lbl">LANG</span>
+<button type="button" data-set="ja" class="on">日本語</button>
+<button type="button" data-set="both">併記 JA+EN</button>
+<button type="button" data-set="en">English</button>
+<span class="sep"></span>
+<button type="button" id="themeBtn">🌙 ダーク</button>
+</div>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 040 · AI × JAPAN STARTUP</p>
+<h1 class="ja">「GAになった」は早とちり？ 東京のAI企業Sakana AI、フグとナマズとカジキを従えて企業市場へ（ただし料金は時価）</h1>
+<h1 class="en">“GA? Not So Fast” — Tokyo’s Sakana AI Brings Its Pufferfish, Catfish and Marlin to the Enterprise Market (Price: Market Rate)</h1>
+<p class="sub ja">― モデルを「交配」させ、「編成」を売る。魚群の逆張り戦略を点検する ―</p>
+<p class="sub en">— Crossbreeding models and selling the ensemble: a check-up on the school-of-fish contrarians</p>
+<p class="meta ja">出典： sota omusan（大村壮太）氏のX投稿／ Sakana AI公式発表（2026-10-28）／ Impress Watch</p>
+<p class="meta en">Sources: sota omusan on X; Sakana AI official announcement (Oct 28, 2026); Impress Watch</p>
+</div></header>
+<main><div class="wrap">
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+
+<p class="lead ja">「Sakana AIのエンタープライズ向けAPIプラットフォームが『GA』になった」――。きっかけは、sota omusan（大村壮太）氏のX投稿だった。タイムラインに流れてきたこのニュースを見て、「おっ、ついに誰でもクレジットカードを切って使えるようになったのか」と前のめりになった人も多いはずだ。</p>
+<p class="lead en">“Sakana AI’s enterprise API platform has gone GA” — so ran a post by sota omusan on X. Plenty of readers must have leaned in: “Finally, anyone can swipe a credit card and start using it?”</p>
+<p class="ja">しかし、2026年10月28日のSakana AI公式発表を確認すると、少し事情が違う。発表されたのは「Sakana API Platform」と、そのアーリーアクセスプログラムの開始である。申込制で審査があり、料金と条件は個別案内だ。つまり、誰でも今すぐポチッと始められる状態ではなく、どちらかといえば「一見さんお断り、まずはお問い合わせから」の段階である。SNSでの「GA」という威勢のいい言葉と、公式発表の「審査制・料金非公開のアーリーアクセス」という現実。この微妙な食い違いが、本ブログ初登場となる東京のAI企業・Sakana AIへの期待の高さと、その現在地を実によく表している。</p>
+<p class="en">But the official announcement of October 28, 2026 tells a slightly different story. What launched was the “Sakana API Platform” and its early-access program — application-based, with screening, and pricing and terms provided individually. In other words, not “click and go,” but closer to “no walk-ins; please inquire first.” The gap between the swaggering word “GA” on social media and the reality of a screened, price-undisclosed early access captures both the height of expectations for this Tokyo AI company — making its first appearance on this blog — and where it actually stands today.</p>
+<h2 class="ja">麻布台ヒルズに集結した「まったくゆるくない魚群」</h2>
+<h2 class="en">A School of Fish in Azabudai Hills — Anything but Relaxed</h2>
+<p class="ja">Sakana AI株式会社は2023年7月設立。拠点は東京の麻布台ヒルズだ。社名はひらがな読みの「さかな」で、ロゴは小さな魚が集まった魚群。商品名も「Fugu（フグ）」「Namazu（ナマズ）」「Marlin（カジキ）」と、字面だけ見れば高級鮮魚店のようである。しかし、創業メンバーと出資元の顔ぶれは、まったくゆるくない。創業者は3人。CEOのDavid Ha氏は元Google Brain東京の研究リーダーにして、元Goldman Sachsのマネージングディレクター。CTOのLlion Jones氏は、現代のAIブームの引き金となったTransformer論文「Attention Is All You Need」の共著者。共同創業者の伊藤錬氏は、元外交官でメルカリ出身。さらに2026年9月には、AI研究の重鎮であるJürgen Schmidhuber氏が最高科学責任者として加わっている。</p>
+<p class="en">Sakana AI was founded in July 2023 and is based in Azabudai Hills, Tokyo. The name reads “sakana” — fish — and the logo is a school of small fish. The product names — Fugu (pufferfish), Namazu (catfish), Marlin — read like the menu of a high-end seafood shop. The founders and backers, however, are anything but relaxed. The three founders: CEO David Ha, formerly a research leader at Google Brain Tokyo and a managing director at Goldman Sachs; CTO Llion Jones, co-author of “Attention Is All You Need,” the Transformer paper that triggered the modern AI boom; and co-founder Ren Ito, a former diplomat who came via Mercari. In September 2026, AI heavyweight Jürgen Schmidhuber joined as chief scientist.</p>
+<p class="ja">この布陣に、日米の資本が雪崩れ込んだ。</p>
+<p class="en">Capital from Japan and the US poured into this lineup:</p>
+<ul class="compact">
+<li><span class="ja">シード（2024年1月）： 3,000万ドル（Lux Capital、Khosla Ventures）</span><span class="en">Seed (Jan 2024): $30M (Lux Capital, Khosla Ventures)</span></li>
+<li><span class="ja">シリーズA（2024年9月）： 約2億ドル・約300億円、評価額約15億ドル（三菱UFJ・三井住友・みずほ・伊藤忠・KDDI・野村・Nvidia等）</span><span class="en">Series A (Sep 2024): ~$200M (~¥30B) at a ~$1.5B valuation (MUFG, SMBC, Mizuho, Itochu, KDDI, Nomura, Nvidia, and others)</span></li>
+<li><span class="ja">シリーズB（2025年11月）： 200億円・約1.35億ドル、評価額26.5億ドル</span><span class="en">Series B (Nov 2025): ¥20B (~$135M) at a $2.65B valuation</span></li>
+<li><span class="ja">2026年1月にGoogleが出資、2026年上半期に310億円を追加調達</span><span class="en">Google invested in January 2026; a further ¥31B was raised in the first half of 2026</span></li>
+</ul>
+<p class="ja">もはや「日本の有望スタートアップ」という枠を超えた、豪華すぎる「いけす」である。</p>
+<p class="en">This has outgrown the frame of “promising Japanese startup.” It is, frankly, an overstocked fish tank.</p>
+<h2 class="ja">「巨大な単一モデル」への逆張り――進化と交配の路線</h2>
+<h2 class="en">Betting Against the Giant Single Model: Evolution and Crossbreeding</h2>
+<p class="ja">巨大モデル一本槍で突き進む米国勢と、Sakana AIは何が違うのか。答えは、社名とロゴに表れている。彼らが研究の柱に据えるのは、AIの「進化」と「集合知」だ。自然界から着想を得て、1頭の巨大なクジラを作るのではなく、小さな魚たちが群れをなして賢く動くようなアプローチを掲げている。その象徴が、2024年に発表した「Evolutionary Model Merge」である。大規模な計算資源を投じてゼロから巨大モデルを訓練するのではなく、既存のモデル同士を「交配」させ、新しいモデルを生み出す手法だ。計算資源の物量戦を正面から受けて立つのではなく、進化の仕組みで出し抜こうという発想である。</p>
+<p class="en">How does Sakana AI differ from the US giants charging ahead with ever-larger single models? The answer is in the name and the logo. Its research pillars are AI “evolution” and “collective intelligence,” inspired by nature: not building one giant whale, but a school of small fish moving smartly together. The emblem is the 2024 “Evolutionary Model Merge” — instead of spending massive compute to train a giant model from scratch, it “crossbreeds” existing models to produce new ones. Rather than meeting the compute arms race head-on, it tries to outwit it with evolution.</p>
+<p class="ja">研究の看板はほかにもある。科学研究の全工程を自動化しようという「The AI Scientist」（2024年発表、2026年3月にはNatureに論文掲載）や、「Continuous Thought Machines」（2025年）など、ユニークなテーマが並ぶ。もちろん、順風満帆ばかりではない。2025年2月の「AI CUDA Engineer」では、一部撤回もあった。派手な研究成果だけでなく、こうした試行錯誤や修正も経ながら、研究を積み上げているのが実態だ。</p>
+<p class="en">There are other flagships: “The AI Scientist” (2024), an attempt to automate the entire scientific research process, published in Nature in March 2026; and “Continuous Thought Machines” (2025). It has not all been smooth sailing — the February 2025 “AI CUDA Engineer” saw a partial retraction. Behind the flashy results lies a record of trial, error and correction.</p>
+<h2 class="ja">モデルではなく「編成」を売る――逆転の商品「Fugu」</h2>
+<h2 class="en">Selling the Ensemble, Not the Model: The Fugu Reversal</h2>
+<p class="ja">こうした「魚群＝集合知」の思想を、もっとも分かりやすく製品に落とし込んだのが、2026年6月22日に発表された「Fugu」である。Fuguの面白いところは、単一のAIモデルではないという点だ。ICLR 2026に採択された基盤研究「Trinity」と「Conductor」をベースに、複数のフロンティアモデルを編成する「オーケストレーション基盤モデル」として設計されている。顧客のワークロードに応じて、最適なモデルの組み合わせを自動で構成する仕組みだ。ラインナップは、標準の「Fugu」、難問・品質優先の「Fugu Ultra」、そして2026年9月11日に発表されたコストと性能のバランス型「Fugu Max」の3つである。自前で最強の単一モデルを作って勝つのではなく、「どのモデルをどう組み合わせれば一番賢いか」という司令塔の座を取りにいく。実に鮮やかな逆転の発想だ。</p>
+<p class="en">The product that most clearly embodies the school-of-fish philosophy is “Fugu,” announced on June 22, 2026. The interesting thing about Fugu is that it is not a single AI model. Built on the ICLR 2026-accepted research “Trinity” and “Conductor,” it is an orchestration foundation model that assembles multiple frontier models, automatically composing the best combination for each customer workload. The lineup has three tiers: standard Fugu; Fugu Ultra for hard problems and quality; and Fugu Max (September 11, 2026), balancing cost and performance. Instead of winning by building the strongest single model, Sakana aims for the conductor’s podium — deciding which models, combined how, are smartest. A neat reversal.</p>
+<figure>
+<svg viewBox="0 0 640 240" role="img" aria-label="単一モデルとFuguの比較">
+<rect x="20" y="30" width="270" height="150" rx="10" fill="#FDF2F2" stroke="#B3402A" stroke-width="2"/>
+<text x="155" y="58" text-anchor="middle" fill="#B3402A" font-size="15" font-weight="bold">単一モデル依存</text>
+<circle cx="155" cy="112" r="34" fill="#E8A598"/>
+<text x="155" y="118" text-anchor="middle" fill="#7c2d12" font-size="13">巨大モデル</text>
+<text x="155" y="168" text-anchor="middle" fill="#7c2d12" font-size="12.5">止まれば業務も止まる</text>
+<rect x="350" y="30" width="270" height="150" rx="10" fill="#EFFAF4" stroke="#2E7D4F" stroke-width="2"/>
+<text x="485" y="58" text-anchor="middle" fill="#2E7D4F" font-size="15" font-weight="bold">Fugu（編成）</text>
+<circle cx="420" cy="98" r="16" fill="#7FB8D8"/><circle cx="470" cy="88" r="16" fill="#F2C063"/><circle cx="520" cy="98" r="16" fill="#9CCB8F"/><circle cx="445" cy="128" r="16" fill="#C4A6E0"/><circle cx="500" cy="128" r="16" fill="#E8A598"/>
+<text x="485" y="168" text-anchor="middle" fill="#14532d" font-size="12.5">課題ごとに最適な組み合わせへ</text>
+<text x="320" y="222" text-anchor="middle" fill="#5a6a7d" font-size="13">「最強の1体」ではなく「最適な編成」を売る</text>
+</svg>
+<figcaption class="ja">図1： 単一の巨大モデルに全てを委ねる方式と、複数のフロンティアモデルを編成するFuguの対比。</figcaption>
+<figcaption class="en">Figure 1: Betting everything on one giant model, versus Fugu’s orchestration of multiple frontier models.</figcaption>
+</figure>
+<p class="ja">報道によれば、Fuguは「単一ベンダー依存への備え」として売り込まれており、発表資料ではAnthropicのサービス停止のような事態を、Fuguが回避すべきリスクの例として挙げていたという。企業のシステム担当者からすれば、特定のAIベンダー1社に命運を握られるのは胃が痛い。「止まったら別のモデルへ、タスクに応じて最適なモデルへ」という提案は、企業の現実的なツボを突いている。このほかにも、日本の文脈に馴染んだ知能を導入しやすい価格で提供するとしている日本語特化LLM「Namazu」や、2026年6月発表の自律型リサーチエージェント「Sakana Marlin」など、魚類図鑑さながらに製品群を広げている。</p>
+<p class="en">According to reports, Fugu is pitched as insurance against single-vendor dependence; its launch materials reportedly cited an outage like Anthropic’s as exactly the kind of risk it is meant to avoid. For corporate IT departments, having your fate held by one AI vendor is stomach-churning. “If one stops, switch; for each task, the best model” hits a very practical nerve. The school keeps growing, field-guide style: “Namazu,” a Japanese-specialized LLM promising intelligence attuned to Japanese context at an accessible price, and “Sakana Marlin,” an autonomous research agent announced in June 2026.</p>
+<h2 class="ja">エンタープライズ仕様の「Sakana API Platform」、ただし勝負はこれから</h2>
+<h2 class="en">The Enterprise-Grade “Sakana API Platform” — but the Real Contest Starts Now</h2>
+<p class="ja">そして2026年10月28日に発表されたのが、これらの製品を企業向けに提供する窓口「Sakana API Platform」だ。中身を見ると、日本企業をはじめとするエンタープライズ勢が欲しがる要素を、きっちり押さえている。</p>
+<p class="en">And on October 28, 2026 came the storefront for all of this: the Sakana API Platform. Its contents tick, precisely, the boxes enterprise customers — Japanese ones included — ask for:</p>
+<ul class="compact">
+<li><span class="ja">OpenAI互換APIによる、接続先を変更するだけの既存アプリからの移行</span><span class="en">An OpenAI-compatible API — migrate existing apps by changing the endpoint</span></li>
+<li><span class="ja">組織・ワークスペース単位の管理とメンバー権限</span><span class="en">Organization- and workspace-level management with member permissions</span></li>
+<li><span class="ja">APIキーと利用量の管理、予算上限の設定</span><span class="en">API-key and usage management, with budget caps</span></li>
+<li><span class="ja">CSV出力可能な監査ログ</span><span class="en">Audit logs exportable as CSV</span></li>
+<li><span class="ja">請求書払い、入力データを学習に使わない方針、MSA・DPA対応</span><span class="en">Invoice billing, a no-training-on-your-inputs policy, and MSA/DPA support</span></li>
+</ul>
+<p class="ja">法務部や情報システム部が、チェックリスト片手に頷くような仕様である。当初の提供モデルはFuguとFugu Ultra。NamazuとFugu Maxは順次提供予定となっている。ただし、冒頭の話に戻ろう。華々しい資金調達、企業のツボを押さえたエンタープライズ機能、そして「単一モデルではなく編成で戦う」という鮮やかなコンセプト。材料は揃っている。しかし、現時点のSakana API Platformは、あくまで申込制・審査ありのアーリーアクセスであり、料金も非公開の個別案内だ。「魚群のように賢く」という美しい思想と、Fuguという逆張りの武器が、実際の企業の現場でコストに見合う価値を生み出せるのか。価格も実戦での評価も、これから見えてくる段階である。豪華な魚群は揃った。企業向けのメニューも用意された。ただし、お値段はまだ時価である。華麗な泳ぎを見せるのは、まだ序章。本当の勝負は、まさにこれからだ。</p>
+<p class="en">The kind of spec sheet that makes legal and IT departments nod along with their checklists. The initial models are Fugu and Fugu Ultra; Namazu and Fugu Max will follow. But back to where we started. The dazzling fundraising, the enterprise features that hit the right nerves, the vivid concept of fighting with ensembles rather than a single model — the ingredients are all here. Yet today’s Sakana API Platform remains application-only, screened early access, with pricing undisclosed and quoted individually. Whether the beautiful “smart like a school of fish” philosophy and the contrarian Fugu weapon can deliver value worth their cost in real corporate settings — on price and in battle — is only now becoming testable. The gorgeous school has assembled, and the enterprise menu is ready. The price, however, is still “market rate.” The elegant swimming is just the prologue; the real contest starts now.</p>
+<div class="callout">
+<p class="ttl ja">📚 編集部の一行まとめ</p>
+<p class="ttl en">📚 The Editors’ One-Liner</p>
+<p class="ja">GAではなくアーリーアクセス、価格は時価。思想と布陣は本物でも、勝負はこれから。</p>
+<p class="en">Not GA but early access, priced at market rate. The philosophy and the lineup are real — the contest is still to come.</p>
+</div>
+
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>sota omusan（大村壮太）氏（@sota_omusan）の投稿（X、2026-12-01） <a href="https://x.com/sota_omusan/status/2127656937882001746">x.com/sota_omusan</a></li>
+<li>Sakana AI「Sakana API Platform」アーリーアクセス（2026-10-28） <a href="https://sakana.ai/api-platform-earlyaccess/">sakana.ai</a></li>
+<li>Impress Watch「Sakana AI、企業向けAPIプラットフォームを発表」（2026-10-28） <a href="https://ai.watch.impress.co.jp/docs/news/2153231.html">impress.co.jp</a></li>
+</ul>
+</div></main>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../neuroai-next-big-thing/">Blog 039「NeuroAI」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../neuroai-next-big-thing/">Blog 039: NeuroAI</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
+
+</body>
+</html>
