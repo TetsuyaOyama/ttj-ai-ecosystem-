@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ロボットを売るな、自分で働かせろ――「金の卵を産むガチョウ」を他人に売ってはいけない理由 | TTJ Blog 060</title>
+<meta name="description" content="投資家Jeson LeeのX長文「Don't Sell the Robot.」を読み解く。次の10年の勝者はロボットを売る会社ではなく、ロボット隊を自ら運用する会社だ。第1波はタスクの自動化、第2波は事業の再発明。AmazonのKiva買収、Waymo、Zipline、Hadrianの先行例と、農業という反例まで。">
+<meta property="og:title" content="ロボットを売るな、自分で働かせろ――「金の卵を産むガチョウ」を他人に売ってはいけない理由 | TTJ Blog 060">
+<meta property="og:description" content="投資家Jeson LeeのX長文「Don't Sell the Robot.」を読み解く。次の10年の勝者はロボットを売る会社ではなく、ロボット隊を自ら運用する会社だ。第1波はタスクの自動化、第2波は事業の再発明。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/dont-sell-the-robot/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B1F3A;--hdr2:#1D4E6B;--hdr3:#F97316}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 060 · ROBOTICS × BUSINESS</p>
+<h1><span class="ja">ロボットを売るな、自分で働かせろ――「金の卵を産むガチョウ」を他人に売ってはいけない理由</span><span class="en">Don't Sell the Robot, Put It to Work Yourself — Why You Never Sell the Goose That Lays the Golden Eggs</span></h1>
+<p class="sub"><span class="ja">投資家Jeson Leeが2026年12月2日に投稿したXの長文記事「Don't Sell the Robot.」をもとに、ロボティクスに来る「第2波」——事業の再発明——を読み解く。関連記事： Blog 035・Blog 056。</span><span class="en">Based on investor Jeson Lee's long-form article "Don't Sell the Robot.," posted on X on December 2, 2026, this piece reads the "second wave" coming to robotics: the reinvention of the business itself. Related: Blog 035 and Blog 056.</span></p>
+<p class="meta"><span class="ja">2026年12月3日</span><span class="en">December 3, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">投資家Jeson Leeの主張は過激だ。「次の10年で最大のロボティクス企業は、ロボットを売らない」。勝者はロボットメーカーではなく、ロボット隊を自ら運用して業界を作り直す運営者になる。2008年のアプリ競争でUberが勝ったのと同じ構図で、ロボティクスにも「第2波」が来るという。</p>
+<p class="lead en">Investor Jeson Lee's claim is radical: "The biggest robotics companies of the next decade will not sell robots." The winners will not be robot makers, but operators who run robot fleets and rebuild entire industries — the same pattern by which Uber, not the taxi companies' apps, won the smartphone era.</p>
+<p class="ja">「すごいロボットを作りました！ 御社に売ります！」</p>
+<p class="en">"We built an amazing robot! Please buy it for your company!"</p>
+<p class="ja">一見すると、これほど真っ当なビジネスはない。しかし投資家のJeson Lee（@thejesonlee）は、2026年12月2日に投稿したXの長文記事「Don't Sell the Robot.」で、この常識に冷や水を浴びせた。「次の10年で最大のロボティクス企業は、ロボットを売らない」というのである。</p>
+<p class="en">At first glance, there could be no sounder business. But investor Jeson Lee (@thejesonlee), in a long-form article titled "Don't Sell the Robot." posted on X on December 2, 2026, threw cold water on this common sense. His claim is simple and radical: "The biggest robotics companies of the next decade will not sell robots."</p>
+<p class="ja">最初に公正を期しておくと、Leeは純粋な第三者の評論家ではない。記事の中で、自身の投資先であるGuild Robotics（2026年設立、サンフランシスコ拠点の倉庫・貨物向けロボット企業）の存在をきちんと開示している。ポジショントークの側面があることは頭に置いておくべきだ。</p>
+<p class="en">To be fair from the outset, Lee is not a neutral third-party commentator. In the article, he properly discloses that Guild Robotics (founded in 2026, a San Francisco-based robotics company for warehouses and freight) is one of his own investments. It is worth keeping in mind that there is an element of talking his own book.</p>
+<p class="ja">だが、それを差し引いても彼のロジックは切れ味が鋭い。過去のテクノロジー史と照らし合わせると、「ああ、またあのパターンか」と膝を打ちたくなる説得力がある。</p>
+<p class="en">Even discounting that, his logic is remarkably sharp. Set against the history of technology, it carries a persuasiveness that makes you slap your knee and think, "Ah, that pattern again."</p>
+<h2 class="ja">第1波はタスクを自動化し、第2波は事業を再発明する</h2>
+<h2 class="en">The First Wave Automates Tasks; the Second Wave Reinvents Businesses</h2>
+<p class="ja">Leeの議論の核は、2008年頃のスマートフォン・アプリ競争にある。当時、「既存の活動をちょっと便利にするアプリ」が世に溢れた。タクシー会社はこぞって自社の配車アプリを作り、飲食店も予約や注文のアプリを出した。これが「第1波（タスクの効率化）」だ。</p>
+<p class="en">The core of Lee's argument lies in the smartphone app race of around 2008. The world was flooded with "apps that make an existing activity a little more convenient." Taxi companies rushed to build their own dispatch apps, and restaurants put out reservation and ordering apps. That was the "first wave (the streamlining of tasks)."</p>
+<p class="ja">では、最後に笑ったのは誰か。タクシー会社のアプリではない。スマホを前提に事業そのものをゼロから作り直したUberとDoorDashだった。2026年12月1〜2日時点で、2社の時価総額は合計約2,080億ドル（Uber約1,345億ドル、DoorDash約738億ドル）。記事の「合わせて約2,000億ドル」という表現は概ね正確だ。</p>
+<p class="en">So who had the last laugh? Not the taxi companies' apps. It was Uber and DoorDash, which rebuilt the business itself from scratch on the assumption of the smartphone. As of December 1–2, 2026, the two companies' combined market capitalization stands at roughly $208 billion (Uber about $134.5 billion, DoorDash about $73.8 billion). Lee's phrasing in the article, "roughly $200 billion combined," is broadly accurate.</p>
+<p class="ja">ロボティクスでも同じことが起きる、とLeeは言う。第1波は「人間の作業を自動化するロボットを作って売る」フェーズ。だがロボットを他社に売ると、自動化が生む莫大な経済的アップサイドを運営者と分け合うハメになる。金の卵を産むガチョウを育てたのに、卵1パック分の値段で他人に譲るようなものだ。</p>
+<p class="en">The same thing will happen in robotics, Lee says. The first wave is the phase of "building robots that automate human work, and selling them." But sell a robot to another company, and you end up splitting the enormous economic upside created by automation with the operator who uses it. It is like raising a goose that lays golden eggs, then handing it over to someone else for the price of a single carton of eggs.</p>
+<p class="ja">だからこそ第2波の勝者は、ロボット隊を自ら運用してサービスを届ける「ロボティクス・ネイティブな運営者」になる。すでに先行例は揃っている。</p>
+<p class="en">That is why the winners of the second wave will not be robot makers, but "robotics-native operators" who run fleets of robots themselves to deliver services. The precedents are already lined up.</p>
+<p class="ja">AmazonとKiva Systems：2001年に破綻したオンライン食料品Webvan出身のMick Mountzが創業したKivaは、商品棚を作業員のもとへ運ぶロボットを開発した（Webvanは1注文あたり30ドル超の倉庫コストがかかり、事業が成り立つ水準の10〜15ドルに遠く及ばなかったという）。Staples、Gap、Walgreensといった大手にロボットを売っていたが、2012年3月にAmazonが約7億7,500万ドルで買収し、外販をピタリと止めた。年間約1億ドルの製品ビジネスより、自社倉庫の自動化独占を選んだわけだ。</p>
+<p class="en">Amazon and Kiva Systems: Kiva, founded by Mick Mountz — a veteran of Webvan, the online grocer that went bankrupt in 2001 — developed robots that carry product shelves to workers. (Webvan's warehouse cost ran to more than $30 per order, far from the $10–15 range at which the business could have worked, according to the article.) Kiva sold its robots to major retailers such as Staples, Gap, and Walgreens, but in March 2012 Amazon acquired it for about $775 million and shut down external sales entirely. Rather than keep a product business of about $100 million a year, Amazon chose a monopoly on automating its own warehouses.</p>
+<p class="ja">Waymo：自動運転技術をタクシー会社にライセンスせず、自ら配車サービスを運行して運賃を丸ごと取る。2026年3月には週50万回の有料ライドを達成したと公表している。</p>
+<p class="en">Waymo: rather than licensing its self-driving technology to taxi companies, it operates its own ride-hailing service and takes the entire fare. In March 2026, it announced that it had reached 500,000 paid rides per week.</p>
+<p class="ja">Zipline：配送ドローンを設計・製造するだけでなく、配送サービス自体を運営する。2026年7月14日には累計250万回超の商用配送を公表した。</p>
+<p class="en">Zipline: it not only designs and manufactures delivery drones, it operates the delivery service itself. On July 14, 2026, it announced more than 2.5 million commercial deliveries in total.</p>
+<p class="ja">Hadrian：機械工場向けの自動化ソフトを売る道もあったが、自ら自動化工場を建てて航空・防衛部品を「完成品」として売る道を選んだ。2026年8月6日には評価額78.7億ドルで13.7億ドルのシリーズD調達（TechCrunch報道）を果たしている。</p>
+<p class="en">Hadrian: it could have sold automation software for machine shops, but instead chose to build its own automated factories and sell aerospace and defense parts as "finished products." On August 6, 2026, it raised a $1.37 billion Series D at a $7.87 billion valuation (as reported by TechCrunch).</p>
+<p class="ja">どの企業も、「すごい道具を売る人」ではなく「すごい道具を使って業界を乗っ取る人」になっている。</p>
+<p class="en">Every one of these companies has become not "someone who sells a great tool," but "someone who uses a great tool to take over an industry."</p>
+<figure>
+<svg viewBox="0 0 760 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="First wave versus second wave two-by-two matrix">
+<g font-family="sans-serif">
+<rect x="166" y="8" width="285" height="42" fill="#1D4E6B"/>
+<text x="308" y="28" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">第1波：タスクの自動化</text>
+<text x="308" y="43" font-size="9" fill="#CFE3EE" text-anchor="middle">Wave 1: Automating the task</text>
+<rect x="459" y="8" width="293" height="42" fill="#F97316"/>
+<text x="605" y="28" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">第2波：事業の再発明</text>
+<text x="605" y="43" font-size="9" fill="#FFE8D6" text-anchor="middle">Wave 2: Reinventing the business</text>
+<rect x="8" y="58" width="150" height="100" fill="#EFEAE0"/>
+<text x="83" y="102" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">スマホ時代</text>
+<text x="83" y="120" font-size="10.5" fill="#5A6A7D" text-anchor="middle">（2008〜）</text>
+<text x="83" y="138" font-size="9" fill="#5A6A7D" text-anchor="middle">Smartphone era</text>
+<rect x="166" y="58" width="285" height="100" fill="#DCE6EC"/>
+<text x="308" y="102" font-size="14" font-weight="bold" fill="#1C2733" text-anchor="middle">タクシー会社の配車アプリ</text>
+<text x="308" y="122" font-size="9.5" fill="#5A6A7D" text-anchor="middle">Taxi companies' own dispatch apps</text>
+<rect x="459" y="58" width="293" height="100" fill="#FDEBD7"/>
+<text x="605" y="102" font-size="14" font-weight="bold" fill="#1C2733" text-anchor="middle">Uber・DoorDash（約2,080億ドル）</text>
+<text x="605" y="122" font-size="9.5" fill="#5A6A7D" text-anchor="middle">Uber &amp; DoorDash (~$208 billion combined)</text>
+<rect x="8" y="166" width="150" height="100" fill="#EFEAE0"/>
+<text x="83" y="204" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">ロボティクス時代</text>
+<text x="83" y="222" font-size="10.5" fill="#5A6A7D" text-anchor="middle">（現在〜）</text>
+<text x="83" y="240" font-size="9" fill="#5A6A7D" text-anchor="middle">Robotics era</text>
+<rect x="166" y="166" width="285" height="100" fill="#DCE6EC"/>
+<text x="308" y="210" font-size="14" font-weight="bold" fill="#1C2733" text-anchor="middle">ロボットを作って売る</text>
+<text x="308" y="230" font-size="9.5" fill="#5A6A7D" text-anchor="middle">Build robots and sell them</text>
+<rect x="459" y="166" width="293" height="100" fill="#FDEBD7"/>
+<text x="605" y="204" font-size="12.5" font-weight="bold" fill="#1C2733" text-anchor="middle">Amazon（Kiva）・Waymo</text>
+<text x="605" y="224" font-size="12.5" font-weight="bold" fill="#1C2733" text-anchor="middle">Zipline・Hadrian</text>
+<text x="605" y="242" font-size="9.5" fill="#5A6A7D" text-anchor="middle">Operators, not sellers</text>
+<text x="8" y="290" font-size="11" fill="#5A6A7D">第1波は既存の仕事を「便利」にし、第2波は事業そのものを「作り直す」。</text>
+</g></svg>
+<figcaption><span class="ja">図1：第1波は既存の仕事を便利にし、第2波は事業そのものを作り直す。勝者はいつも第2波にいる</span><span class="en">Figure 1: The first wave makes existing work more convenient; the second wave reinvents the business itself. The winners are always in the second wave.</span></figcaption>
+</figure>
+<h2 class="ja">「掃除が2倍速いロボ」が儲からないワケ――運営レバレッジと展開の複利</h2>
+<h2 class="en">Why a "Twice-as-Fast Cleaning Robot" Doesn't Make Money — Operating Leverage and the Compounding of Deployment</h2>
+<p class="ja">「ロボット導入のメリットって、要するに人件費の削減でしょ？」と思ったなら、そこが落とし穴だ。Leeによれば、本当の機会は人件費削減ではなく「運営レバレッジ」にある。</p>
+<p class="en">"But isn't the benefit of introducing robots basically just cutting labor costs?" If that is what you thought, that is exactly the trap. According to Lee, the real opportunity lies not in labor-cost savings but in "operating leverage."</p>
+<p class="ja">象徴的なのが、貨物を積み替える中継倉庫「地域のクロスドック」だ。建物・ドック・トラックという重い固定費を抱えながら、その稼働は人間の労働力と営業時間に縛られている。夜は建物もトラックもただの「高い箱」として眠っているのだ。ここをロボット中心に設計し直せば24時間稼働が可能になり、同じ建物でより多くの貨物を捌ける。固定費が薄まることで、「安く・良く・速く」が同時に成立する。</p>
+<p class="en">The emblematic example is the "regional cross-dock," a transfer warehouse where freight is reloaded. These facilities carry heavy fixed costs — buildings, docks, and trucks — yet their utilization is bound by human labor and business hours. At night, the buildings and trucks simply sleep as "expensive boxes." Redesign such a facility around robots and it can run 24 hours a day, moving more freight through the same building. As the fixed costs are spread thinner, "cheaper, better, and faster" can all be true at once.</p>
+<p class="ja">では、どんな業界でもロボット運営者になれば勝てるのか。そう甘くはない。Leeは狙える業界の4条件を挙げている。</p>
+<p class="en">So can you win in any industry by becoming a robot operator? It is not that easy. Lee lists four conditions for an industry to be worth targeting.</p>
+<ul class="compact">
+<li><span class="ja">労働が主制約であること（人手不足で仕事を断っている、人件費が原価の大半を占める）</span><span class="en">Labor is the binding constraint (turning down work for lack of hands; labor makes up most of the cost)</span></li>
+<li><span class="ja">業界が細分化していること（数千の小規模事業者がひしめき、支配的な既存勢力がいない）</span><span class="en">The industry is fragmented (thousands of small operators crowd in, with no dominant incumbent)</span></li>
+<li><span class="ja">既存事業者が新技術の導入に遅いこと</span><span class="en">Incumbents are slow to adopt new technology</span></li>
+<li><span class="ja">スループット制約があること（処理量を増やせばそのまま売上に直結する）</span><span class="en">There is a throughput constraint (handling more volume translates directly into more revenue)</span></li>
+</ul>
+<p class="ja">ここで笑える反例として登場するのが「オフィス清掃」だ。人間より2倍速くオフィスをピカピカにするロボットを開発したとしよう。素晴らしい技術だが、売上は2倍にならない。オフィスは夜に1回掃除すれば十分であり、「2倍速いから今夜は2回掃除して！」と言うクライアントはいないからだ。スループット制約がない業界では、運営レバレッジが効かない。</p>
+<p class="en">Here a counter-example appears that makes you grin: office cleaning. Suppose you develop a robot that polishes an office spotless twice as fast as a human. Wonderful technology — but your revenue does not double. An office only needs cleaning once a night, and no client will say, "You're twice as fast, so clean it twice tonight!" In an industry with no throughput constraint, operating leverage does not work.</p>
+<p class="ja">一方、4条件を満たす業界で数千台のロボットを実顧客の現場に展開すると、強烈な「展開（デプロイ）の複利」が働き始める。現実の現場は予測不能な環境と例外ケースの連続だ。ロボットが止まり、人間が介入し、そこから学ぶループを回し続けることで、顧客関係・地理的密度・運用ノウハウが積み上がる。将来、基盤モデルやハードウェア自体が汎用化しても、この泥臭い運用ネットワークだけは一夜にして複製できない「堀」になる。</p>
+<p class="en">On the other hand, deploy thousands of robots at real customer sites in an industry that meets all four conditions, and a powerful "compounding of deployment" begins to work. Real-world sites are an endless stream of unpredictable environments and edge cases. By keeping the loop turning — the robot stops, a human intervenes, the system learns — customer relationships, geographic density, and operational know-how pile up. Even if foundation models and robot hardware themselves become commodities in the future, this gritty operational network is a "moat" that cannot be replicated overnight.</p>
+<figure>
+<svg viewBox="0 0 760 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-dock operating leverage 24-hour timeline">
+<g font-family="sans-serif">
+<text x="8" y="30" font-size="12.5" font-weight="bold" fill="#1C2733">人間中心の倉庫</text>
+<text x="8" y="46" font-size="9.5" fill="#5A6A7D">Human-centered warehouse</text>
+<rect x="186" y="14" width="180" height="34" fill="#C9CDD4"/>
+<rect x="366" y="14" width="270" height="34" fill="#1D4E6B"/>
+<rect x="636" y="14" width="90" height="34" fill="#C9CDD4"/>
+<text x="501" y="36" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">日中だけ稼働</text>
+<text x="276" y="36" font-size="10" fill="#5A6A7D" text-anchor="middle">眠る</text>
+<text x="681" y="36" font-size="10" fill="#5A6A7D" text-anchor="middle">眠る</text>
+<text x="8" y="66" font-size="10.5" fill="#5A6A7D">夜は建物・トラックが眠り、固定費が遊ぶ</text>
+<text x="8" y="112" font-size="12.5" font-weight="bold" fill="#1C2733">ロボット中心の倉庫</text>
+<text x="8" y="128" font-size="9.5" fill="#5A6A7D">Robot-centered warehouse</text>
+<rect x="186" y="96" width="540" height="34" fill="#F97316"/>
+<text x="456" y="118" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">24時間稼働：同じ固定費で処理量が増える</text>
+<text x="8" y="148" font-size="10.5" fill="#5A6A7D">「安く・良く・速く」が同時に立つ</text>
+<line x1="186" y1="146" x2="726" y2="146" stroke="#5A6A7D" stroke-width="1"/>
+<text x="186" y="164" font-size="10" fill="#5A6A7D" text-anchor="middle">0時</text>
+<text x="321" y="164" font-size="10" fill="#5A6A7D" text-anchor="middle">6時</text>
+<text x="456" y="164" font-size="10" fill="#5A6A7D" text-anchor="middle">12時</text>
+<text x="591" y="164" font-size="10" fill="#5A6A7D" text-anchor="middle">18時</text>
+<text x="726" y="164" font-size="10" fill="#5A6A7D" text-anchor="middle">24時</text>
+<text x="8" y="196" font-size="11" fill="#5A6A7D">労働の制約が外れた瞬間、眠っていた固定費が働き始める。</text>
+<text x="8" y="214" font-size="9.5" fill="#5A6A7D">The moment labor stops being the constraint, the fixed assets start working around the clock.</text>
+</g></svg>
+<figcaption><span class="ja">図2：運営レバレッジ。労働の制約が外れると、眠っていた固定費が働き始める</span><span class="en">Figure 2: Operating leverage. Once labor stops being the constraint, the fixed assets that slept at night start working.</span></figcaption>
+</figure>
+<h2 class="ja">ただし「農業」は別腹――万能薬ではないという誠実な留保</h2>
+<h2 class="en">But Agriculture Is a Different Stomach — An Honest Caveat: This Is No Panacea</h2>
+<p class="ja">ここまで読むと「よし、全ロボティクス企業は今すぐ自社運営に切り替えろ！」と叫びたくなるが、Leeは後半で冷静にブレーキを踏む。すべてのロボティクス企業がサービス化すべきではない、と明言しているのだ。</p>
+<p class="en">Having read this far, you may want to shout, "Right — every robotics company should switch to operating its own services, now!" But in the second half, Lee calmly steps on the brake. Not every robotics company should become a service, he states plainly.</p>
+<p class="ja">代表例が農業である。ロボットで収穫コストを下げられても、農場の経済は土地、天候、商品価格といった「ロボットの制御外の要因」に支配されている。どれだけ優秀な収穫ロボットを並べても、台風を追い払うボタンは付いていない。こうした業界では、自ら農場を運営するより、生産者に技術を供給する側に回る方が価値を取りやすいという。</p>
+<p class="en">The representative example is agriculture. Even if robots slash harvesting costs, a farm's economics are governed by factors outside the robot's control — land, weather, and commodity prices. No matter how excellent the harvesting robots you line up, none of them comes with a button that drives away typhoons. In industries like this, it is easier to capture value by supplying technology to producers than by becoming a farm operator yourself.</p>
+<p class="ja">さらに運営者モデルには最大のリスクがある。「経済性が合う前に拠点を増やしてしまうこと」だ。工場や倉庫、車両を抱える資本集約的なビジネスで、単位あたりの採算が合わないまま拡大すれば派手に自爆する。そのためLeeは、投資家として以下の5つの指標を厳しく見ているという。</p>
+<p class="en">The operator model also carries a greatest risk: "expanding your footprint before the economics work." In a capital-intensive business that holds factories, warehouses, and vehicles, expanding while the per-unit economics do not add up means blowing up, spectacularly. That is why Lee, as an investor, says he looks hard at the following five metrics.</p>
+<ul class="compact">
+<li><span class="ja">完了ジョブあたりコスト</span><span class="en">Cost per completed job</span></li>
+<li><span class="ja">スループット（処理量）</span><span class="en">Throughput (volume processed)</span></li>
+<li><span class="ja">稼働率</span><span class="en">Utilization rate</span></li>
+<li><span class="ja">介入率（人間がどれだけ手助けする必要があるか）</span><span class="en">Intervention rate (how much human help is needed)</span></li>
+<li><span class="ja">顧客維持率</span><span class="en">Customer retention rate</span></li>
+</ul>
+<p class="ja">投資先（Guild Robotics）の宣伝で終わらせず、自モデルの弱点や破綻条件まできっちり書き切っている点に、この記事の誠実さと凄みがある。</p>
+<p class="en">That he does not end with an advertisement for his portfolio company (Guild Robotics), but writes out his own model's weaknesses and failure conditions in full — that is where this article's honesty and force lie.</p>
+<p class="ja">Leeは記事をこう締めくくる。将来、最も価値あるロボティクス企業は、ロボティクス企業というより「まったく新しい産業の運営者」に見えるだろう、と。次世代の創業者が問うべきは「どの作業を自動化できるか」ではない。「その作業が人手に依存しなくなったとき、どの業界を丸ごと作り直せるか」なのである。</p>
+<p class="en">Lee closes the article like this. In the future, he says, the most valuable robotics companies will look less like robotics companies and more like "operators of entirely new industries." What the next generation of founders should ask is not "which tasks can be automated?" but "when this task no longer depends on human hands, which industry can be rebuilt from the ground up?"</p>
+<p class="ja">もし明日、やけに配送が速くて安い謎の物流会社を見かけたら、その裏には「ロボットを売るのをやめた」次世代の巨人が潜んでいるのかもしれない。</p>
+<p class="en">If tomorrow you come across a mysterious logistics company whose deliveries are oddly fast and cheap, behind it may lurk a next-generation giant that "stopped selling robots."</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> ロボットを売ると、未来の分け前も一緒に売ってしまう。第2波の勝者は「作る人」ではなく「運営する人」だ。</span><span class="en"><strong>Editor's One-Liner:</strong> Sell the robot and you sell your share of the future with it. The second wave belongs not to the makers, but to the operators.</span></div>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources &amp; References</h3>
+<ul class="src">
+<li><span class="ja">Jeson Lee「Don't Sell the Robot.」（X Article、2026年12月2日）</span><span class="en">Jeson Lee, "Don't Sell the Robot." (X Article, December 2, 2026)</span> <a href="https://x.com/thejesonlee/status/2127850175280615562">x.com/thejesonlee/status/2127850175280615562</a></li>
+<li><span class="ja">Amazon.com to Acquire Kiva Systems, Inc.（Amazon公式発表、2012年3月19日）</span><span class="en">Amazon.com to Acquire Kiva Systems, Inc. (Amazon press release, March 19, 2012)</span> <a href="https://press.aboutamazon.com/2012/3/amazon-com-to-acquire-kiva-systems-inc">press.aboutamazon.com/2012/3/amazon-com-to-acquire-kiva-systems-inc</a></li>
+<li><span class="ja">Waymo's skyrocketing ridership, in one chart（TechCrunch、2026年3月27日）</span><span class="en">Waymo's skyrocketing ridership, in one chart (TechCrunch, March 27, 2026)</span> <a href="https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/">techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/</a></li>
+<li><span class="ja">Hadrian raises $1.37B（TechCrunch、2026年8月6日）</span><span class="en">Hadrian raises $1.37B (TechCrunch, August 6, 2026)</span> <a href="https://techcrunch.com/2026/08/06/defense-tech-hadrian-raises-1.37b-at-8b-valuation/">techcrunch.com/2026/08/06/defense-tech-hadrian-raises-1.37b-at-8b-valuation/</a></li>
+<li>当ブログ関連記事： <a href="../amazon-ergo/">Blog 035「「最新クローズドモデルには及ばないが、近い」――Amazon初のオープンウェイト『Ergo』は、626GBの質量で米国製AIの“穴”を埋めに来た」</a></li>
+<li>当ブログ関連記事： <a href="../everyone-a-founder/">Blog 056「「内面を変えよ」の次は「構造で殴れ」――150万回読まれたAI時代の『全員創業者』論をファクトチェックしてみたら」</a></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 060 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../anfinsenbench-folding/">Blog 059「『折る』のは満点、『読む』ので赤点」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../anfinsenbench-folding/">Blog 059 "Perfect at Folding, Failing at Reading"</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
