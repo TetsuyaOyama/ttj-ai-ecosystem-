@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「折る」のは満点、「読む」ので赤点——GPT-6.2 Astra、生物学という3つ目の道場破り | TTJ Blog 059</title>
+<meta name="description" content="Ligo Biosciencesの新ベンチマーク「AnfinsenBench」が示したのは、汎用AIエージェントGPT-6.2 Astraの意外な弱点だった。正解の接触マップではTMスコア0.98、自力解読では0.62。専門モデルの牙城は「折る力」ではなく「読む力」にあった。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#07332C;--hdr2:#0E6B5C;--hdr3:#E8B33D}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 059 · AI × BIOLOGY</p>
+<h1><span class="ja">「折る」のは満点、「読む」ので赤点——GPT-6.2 Astra、生物学という3つ目の道場破り</span><span class="en">Perfect at Folding, Failing at Reading — GPT-6.2 Astra's Third Dojo Raid, This Time on Biology</span></h1>
+<p class="sub"><span class="ja">Ligo Biosciencesが2026年12月2日に発表したベンチマーク「AnfinsenBench」をもとに、汎用AIエージェントがタンパク質折りたたみで暴いた「ボトルネックの住所」を読み解く。関連記事： Blog 052・Blog 058。</span><span class="en">Based on the "AnfinsenBench" benchmark announced by Ligo Biosciences on December 2, 2026, this article reads the "address of the bottleneck" that a general-purpose AI agent exposed in protein folding. Related: Blog 052 and Blog 058.</span></p>
+<p class="meta"><span class="ja">2026年12月3日</span><span class="en">December 3, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">サイバー、物理学に続く3つ目の道場破りは生物学だった。正解の地図を渡せばTMスコア0.98、しかし自力で読むと0.62。専門モデルの牙城は「折る力」ではなく「読む力」にあった。</p>
+<p class="lead en">After cyber and physics, the third dojo raid is biology. Handed the answer map, Astra scores 0.98; reading on its own, it drops to 0.62. The fortress of specialist models was never the folding — it was the reading.</p>
+<h2 class="ja">第1節：何が起きたか——「解かれたはずの問題」に汎用AIが挑む</h2>
+<h2 class="en">Section 1: What Happened — A General-Purpose AI Challenges a "Solved" Problem</h2>
+<p class="ja">サイバーセキュリティの現場に踏み込み（Blog 052）、物理学の未証明公式に挑んだ（Blog 058）汎用AIエージェント「GPT-6.2 Astra」が、またしても専門家の庭先に土足で上がり込んできた。3つ目の戦場は生物学、それも「タンパク質の折りたたみ予測」という専門AIの金字塔である。</p>
+<p class="en">Having barged into the cybersecurity front lines (Blog 052) and taken on an unproven formula in physics (Blog 058), the general-purpose AI agent GPT-6.2 Astra has once again come stomping, uninvited, into the experts' garden. The third battlefield is biology — and not just anywhere in biology, but protein structure prediction, the very pinnacle of specialist AI.</p>
+<p class="ja">事の発端は2026年12月2日。酵素設計を本業とするスタートアップ、Ligo Biosciences（YC Summer 2024採択）がXスレッドで新ベンチマーク「AnfinsenBench」を発表した。最初に釘を刺しておくと、現時点で査読論文はなく、これから挙げる数字はすべてLigo社の自己申告だ。その前提を頭の片隅に置いたうえで、同社が掲げた仮説を見てほしい。</p>
+<p class="en">It began on December 2, 2026, when Ligo Biosciences (Y Combinator Summer 2024), a startup whose day job is enzyme design, announced a new benchmark called "AnfinsenBench" in a thread on X. Let me drive in a nail first: there is no peer-reviewed paper yet, and every number that follows is Ligo's own self-report. Keep that caveat in a corner of your mind as we look at the hypothesis the company put forward.</p>
+<p class="ja">「汎用AIエージェントは、数か月以内にAlphaFold 2/3水準の精度に到達する」</p>
+<p class="en">"General-purpose AI agents will reach AlphaFold 2/3-level accuracy within months."</p>
+<p class="ja">ずいぶんと景気のいい話である。タンパク質の折りたたみとは、アミノ酸の配列情報から立体構造を予測する問題だ。1973年にノーベル化学賞を受賞したアンフィンセンの熱力学仮説——「アミノ酸配列が天然の立体構造を決める」——に端を発し、ベンチマーク名も彼へのオマージュになっている。2020年のCASP14でAlphaFold2が高精度を実証した際、科学界では「ついに解かれた問題」とまで言われた。</p>
+<p class="en">Quite the bullish claim. Protein folding is the problem of predicting a protein's three-dimensional structure from its amino-acid sequence. It traces back to Anfinsen's thermodynamic hypothesis — "the amino-acid sequence determines the native three-dimensional structure" — for which Anfinsen received the Nobel Prize in Chemistry in 1973, and the benchmark's name is an homage to him. When AlphaFold2 demonstrated its accuracy at CASP14 in 2020, the scientific world went so far as to call the problem "solved."</p>
+<p class="ja">すでに専用の超エリートAIが王座に君臨している分野に、「いや、汎用エージェントでも数か月で追いつきますよ」とLigo社が挑戦状を叩きつけた格好だ。同社は前月の2026年11月にも、OpenAIと共同でウェットラボの実データから作ったベンチマーク「BioBasicsBench」（100タスク、Ligo社らの発表によればGPT-6 Astraが66.7%）を公開している。生物学の現場を汎用AIで測ることに、並々ならぬ執念を燃やしているらしい。</p>
+<p class="en">In other words, into a field where a dedicated, ultra-elite AI already sits on the throne, Ligo has thrown down a gauntlet: "Actually, a general-purpose agent will catch up within months." Nor is this the company's first move — just last month, in November 2026, it released "BioBasicsBench" together with OpenAI, a benchmark built from real wet-lab data (100 tasks; according to Ligo and its partners, GPT-6 Astra scored 66.7%). The company seems fiercely determined to measure the biological front line with general-purpose AI.</p>
+<p class="ja">AnfinsenBenchの設計は実に合理的だ。ブラックボックスのまま採点するのではなく、AlphaFoldの工程に沿って3つに分解して測る。①MSA（多重配列アラインメント）から接触マップを作る工程、②接触マップから全原子構造を組み立てる工程、③MSAから構造までを一気通貫で解くエンドツーエンドの工程である。Ligo社の発表によれば、全体で730タスク・340系を収録する。</p>
+<p class="en">The design of AnfinsenBench is thoroughly sensible. Rather than scoring folding as a black box, it decomposes the task into three stages along AlphaFold's own pipeline: (1) building a contact map from an MSA (multiple sequence alignment); (2) assembling an all-atom structure from a contact map; and (3) going from MSA to structure in one end-to-end pass. According to Ligo, the benchmark contains 730 tasks across 340 systems in total.</p>
+<p class="ja">エージェントに課されたルールも容赦ない。インターネット接続なし、事前学習済みの構造モデルなし、複合体における鎖間の接触情報も与えられない。参考書もスマホも没収され、丸腰で試験会場に放り込まれた状態である。</p>
+<p class="en">And the rules imposed on the agent are merciless. No internet connection, no pretrained structure models, and no inter-chain contact information for complexes. It is as if the student had their reference books and smartphone confiscated and was thrown into the exam hall empty-handed.</p>
+<h2 class="ja">第2節：ボトルネックは「読む力」だった——0.98と0.62の奇妙な落差</h2>
+<h2 class="en">Section 2: The Bottleneck Was Reading — The Strange Gap Between 0.98 and 0.62</h2>
+<p class="ja">丸腰のGPT-6.2 Astraをこの試験に放り込んだ結果、Ligo社の発表から浮かび上がったのは直感を裏切る事実だった。ボトルネックは「タンパク質を立体に折る力」ではなく、「アラインメントを読む力」だったのである。</p>
+<p class="en">When the empty-handed GPT-6.2 Astra was thrown into this exam, what emerged from Ligo's announcement was a fact that defies most people's intuition. The bottleneck was not "the power to fold a protein into three dimensions" — it was "the power to read the alignment."</p>
+<p class="ja">同社の発表によれば、正解の接触マップを与えた場合、GPT-6.2 Astraは2026年の新規モノマー（単量体）で平均TMスコア0.98を叩き出した。TMスコアは1が完全一致、0.5超で概ね同じ折りたたみとみなされる指標だ。0.98といえば、ほぼ満点である。専用の構造予測モデルを持たない汎用AIが、接触情報さえ渡されれば立体構造を極限まで正確に組み上げてしまったことになる。</p>
+<p class="en">According to the company, when given the correct contact map, GPT-6.2 Astra posted a mean TM-score of 0.98 on new monomers (single chains) from 2026. The TM-score is an index where 1 means a perfect match and anything above 0.5 counts as roughly the same fold. A score of 0.98 is, in effect, a perfect paper. A general-purpose AI with no dedicated structure-prediction model, handed nothing more than contact information, assembled three-dimensional structures with near-limit accuracy.</p>
+<p class="ja">ところが、アラインメントから自力で接触情報を読み取る段になると様子が一変する。平均TMスコアは0.62まで急落し、成功は50件中36件にとどまった。IKEAの家具にたとえるなら、パーツの接合位置が完璧に書かれた説明書を渡せば職人並みに組み上げるのに、外国語の暗号めいた説明書を自力で解読させると急にネジが余り始めるようなものだ。手先は器用だが、読解で盛大につまずいている。</p>
+<p class="en">But when it came to reading the contact information out of the alignment by itself, the picture changed completely. The mean TM-score plunged to 0.62, and successes stopped at 36 of 50. In IKEA-furniture terms: hand it an instruction manual with every joint position perfectly drawn and it assembles like a master craftsman — but make it decipher a manual written in a foreign, cipher-like language on its own, and the screws start piling up. The hands are dexterous; the reading is where it stumbles, spectacularly.</p>
+<figure>
+<svg viewBox="0 0 760 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AnfinsenBench three stages and the score cliff">
+<g font-family="sans-serif">
+<rect x="6" y="12" width="232" height="56" fill="#07332C"/>
+<text x="122" y="37" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">① MSA → 接触マップ</text>
+<text x="122" y="55" font-size="9.5" fill="#CFE8DF" text-anchor="middle">MSA → Contact map</text>
+<text x="250" y="48" font-size="16" fill="#5A6A7D" text-anchor="middle">▶</text>
+<rect x="264" y="12" width="232" height="56" fill="#0E6B5C"/>
+<text x="380" y="37" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">② 接触マップ → 全原子構造</text>
+<text x="380" y="55" font-size="9.5" fill="#D9F2E7" text-anchor="middle">Contact map → All-atom structure</text>
+<text x="508" y="48" font-size="16" fill="#5A6A7D" text-anchor="middle">▶</text>
+<rect x="522" y="12" width="232" height="56" fill="#7A4D12"/>
+<text x="638" y="37" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">③ MSA → 構造（エンドツーエンド）</text>
+<text x="638" y="55" font-size="9.5" fill="#F5E3BC" text-anchor="middle">MSA → Structure, end-to-end</text>
+<text x="6" y="106" font-size="12.5" font-weight="bold" fill="#1C2733">② 正解の接触マップを与えた場合</text>
+<text x="6" y="121" font-size="9.5" fill="#5A6A7D">With the correct contact map</text>
+<rect x="6" y="128" width="549" height="30" fill="#2E7D4F"/>
+<text x="563" y="150" font-size="16" font-weight="bold" fill="#1C2733">TM 0.98</text>
+<text x="6" y="190" font-size="12.5" font-weight="bold" fill="#1C2733">③ アラインメントから自力で解読した場合</text>
+<text x="6" y="205" font-size="9.5" fill="#5A6A7D">Reading the alignment on its own</text>
+<rect x="6" y="212" width="347" height="30" fill="#B3402A"/>
+<text x="361" y="234" font-size="16" font-weight="bold" fill="#1C2733">TM 0.62（50件中36件成功）</text>
+<line x1="286" y1="122" x2="286" y2="248" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="292" y="262" font-size="10.5" fill="#7A5D00">0.5 ＝ 概ね同じ折りたたみとみなす目安</text>
+<text x="292" y="276" font-size="9" fill="#5A6A7D">0.5 = the rough threshold for "the same fold"</text>
+<text x="6" y="292" font-size="11" fill="#5A6A7D">「折る」工程はほぼ満点。しかし自力の「読む」工程で崖を落ちる。</text>
+</g></svg>
+<figcaption><span class="ja">図1： AnfinsenBenchの3工程と「スコアの崖」。正解の接触マップを与えればTMスコア0.98、自力で読むと0.62へ落ちる（いずれもLigo社の発表による）。</span><span class="en">Figure 1: AnfinsenBench's three stages and the "score cliff." Handed the correct contact map, the TM-score is 0.98; reading on its own, it falls to 0.62 (all figures as announced by Ligo).</span></figcaption>
+</figure>
+<p class="ja">ここで意地悪な読者なら、当然こう疑うだろう。「どうせ学習データに含まれていたPDB（タンパク質構造データベース）を暗記しているだけでは？」と。</p>
+<p class="en">At this point, a reader with a mischievous streak will naturally suspect: "Isn't it just memorizing the PDB (the Protein Data Bank) that happened to be in its training data?"</p>
+<p class="ja">Ligo社もそのツッコミは織り込み済みだった。同社が発表した検証結果が面白い。アラインメントの深さが2,000配列以上ある場合、通常の2026年モノマーでは35件中32件、既知のタンパク質と似ていない低相同の配列でも14件中10件に成功した。一方で、500配列未満になると通常群も低相同群もそろって30件中0件と全滅したという。</p>
+<p class="en">Ligo had that retort priced in, and the verification results the company published are fascinating. When the alignment depth was 2,000 sequences or more, the agent succeeded on 32 of 35 cases among typical monomers from 2026, and even on 10 of 14 low-homology sequences — ones unlike any known protein. Yet when the depth fell below 500 sequences, both the typical group and the low-homology group were wiped out together: 0 of 30.</p>
+<figure>
+<svg viewBox="0 0 760 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-by-two matrix of alignment depth versus sequence novelty">
+<g font-family="sans-serif">
+<rect x="196" y="8" width="272" height="42" fill="#07332C"/>
+<text x="332" y="28" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">深さ 2,000配列以上</text>
+<text x="332" y="43" font-size="9" fill="#CFE8DF" text-anchor="middle">Depth ≥ 2,000 sequences</text>
+<rect x="476" y="8" width="272" height="42" fill="#07332C"/>
+<text x="612" y="28" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">深さ 500配列未満</text>
+<text x="612" y="43" font-size="9" fill="#CFE8DF" text-anchor="middle">Depth &lt; 500 sequences</text>
+<rect x="8" y="58" width="180" height="66" fill="#EFEAE0"/>
+<text x="98" y="88" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">通常モノマー</text>
+<text x="98" y="106" font-size="9.5" fill="#5A6A7D" text-anchor="middle">Typical monomers</text>
+<rect x="196" y="58" width="272" height="66" fill="#2E7D4F"/>
+<text x="332" y="102" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">32/35</text>
+<rect x="476" y="58" width="272" height="66" fill="#B3402A"/>
+<text x="612" y="102" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">0/30</text>
+<rect x="8" y="132" width="180" height="66" fill="#EFEAE0"/>
+<text x="98" y="162" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">低相同</text>
+<text x="98" y="180" font-size="9.5" fill="#5A6A7D" text-anchor="middle">Low homology</text>
+<rect x="196" y="132" width="272" height="66" fill="#2E7D4F"/>
+<text x="332" y="176" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">10/14</text>
+<rect x="476" y="132" width="272" height="66" fill="#B3402A"/>
+<text x="612" y="176" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">0/30</text>
+<text x="8" y="224" font-size="11" fill="#5A6A7D">深さがすべてを分ける。浅いアラインメントでは、新規性によらず全滅する。</text>
+<text x="8" y="240" font-size="9.5" fill="#5A6A7D">Depth decides everything: with a shallow alignment, novelty makes no difference — everything fails.</text>
+</g></svg>
+<figcaption><span class="ja">図2： 「暗記では？」を検証する2×2。アラインメントが深ければ初見の配列でも解け、浅ければ全滅する——暗記説では説明しにくい「深さへの依存」（Ligo社の発表による）。</span><span class="en">Figure 2: The 2×2 that tests the memorization hypothesis. Deep alignments solve even unseen sequences; shallow ones wipe out entirely — a "dependence on depth" that memorization alone cannot explain (as announced by Ligo).</span></figcaption>
+</figure>
+<p class="ja">単なる丸暗記なら、アラインメントが浅かろうが深かろうが覚えているものは当てられるはずだ。低相同でも2,000配列以上あれば解け、500配列未満になった瞬間に30件中0件へ叩き落とされるこの「深さへの依存」は、AlphaFold自身の挙動とよく似ている。暗記説だけでは説明しにくい。</p>
+<p class="en">If it were simple memorization, shallow or deep alignments should make no difference — what is memorized can be recited either way. This "dependence on depth" — low-homology problems solvable at 2,000 sequences or more, then crashing to 0 of 30 the moment depth drops below 500 — closely resembles AlphaFold's own behavior. Memorization alone struggles to explain it.</p>
+<p class="ja">さらに興味深いのは、エージェントの粘り強さだ。Ligo社の発表によれば、Astraは93%のタスクで初回の構造を自分で修正・改善し、平均報酬を0.22から0.45へと倍以上に引き上げた。初回は赤点スレスレの答案を出しながら、自分で赤ペンを入れて書き直す受験生である。</p>
+<p class="en">Even more interesting is the agent's tenacity. According to Ligo, Astra revised and improved its own first structure on 93% of tasks, more than doubling its mean reward from 0.22 to 0.45. It is like an exam candidate who first hands in a paper on the verge of failing, then takes a red pen to it and rewrites it themselves.</p>
+<p class="ja">しかも、各ランの推論過程は自然言語で読める。ある複合体について、Astra自身は「接触情報から各鎖を折り、形と化学的性質でドッキングした」と説明したという。中身の見えない専用モデルとは違い、AIが自分の思考を言葉で語ってくれるのは、科学の道具として妙にそそるポイントだ。</p>
+<p class="en">Moreover, each run's reasoning process can be read in natural language. Of one complex, Astra itself explained that it had folded each chain from the contact information and docked them by shape and chemistry. Unlike a dedicated model whose insides you cannot see, an AI that narrates its own thinking in words is a strangely enticing quality in a scientific instrument.</p>
+<h2 class="ja">第3節：それでも残る留保と、それでも面白い理由</h2>
+<h2 class="en">Section 3: The Caveats That Remain — and Why It Is Fascinating Anyway</h2>
+<p class="ja">ここまで読んで「いよいよAlphaFoldも引退か」と早合点するのは禁物だ。冷静に留保条件を並べてみよう。</p>
+<p class="en">Having read this far, it would be hasty to conclude that AlphaFold's retirement is at hand. Let us line up the caveats calmly.</p>
+<p class="ja">第一に、査読論文はまだなく、すべての数値はLigo社のXスレッドによる自己申告である。ベンチマークを作った当事者が「汎用AIは数か月で追いつく」と仮説を掲げている以上、第三者の追試が済むまで数字は割り引いて見るのが科学の作法だ。</p>
+<p class="en">First, there is still no peer-reviewed paper, and every number is a self-report from Ligo's thread on X. When the party that built the benchmark is the one proposing the hypothesis that "general-purpose AI will catch up within months," scientific manners dictate discounting the numbers until third-party replication is done.</p>
+<p class="ja">第二に、弱点ははっきり残っている。Ligo社の発表でも、複数の鎖が絡み合う複合体は難しく、抗体と核酸はほぼ未解決のままだとされている。単量体で0.98を出したからといって、生物学の難問がすべて片付いたわけではない。</p>
+<p class="en">Second, the weaknesses clearly remain. Even by Ligo's own account, complexes of multiple intertwined chains are hard, and antibodies and nucleic acids remain almost entirely unsolved. Posting 0.98 on monomers does not mean biology's hard problems are all cleared away.</p>
+<p class="ja">それでも今回の発表が抜群に面白いのは、「専門モデルの牙城は、実は『折る力』ではなく『入力の解読力』にあった」という構図をくっきりと浮かび上がらせた点にある。立体構造を組み立てる推論そのものは、すでに汎用AIが自然言語ベースで肉薄できるところまで来ている。壁になっているのは、膨大な配列データであるMSAから意味を読み取る入力側の処理だ。ボトルネックの正体がわかれば、次にどこを攻めればいいかも見えてくる。</p>
+<p class="en">And yet, what makes this announcement so compelling is how sharply it brings one structure into relief: "the fortress of specialist models was guarded not by folding power, but by the power to decode the input." The inference that assembles three-dimensional structures itself is something general-purpose AI, working in natural language, has already come within striking distance of. The wall stands on the input side — the processing that reads meaning out of the vast sequence data of an MSA. Once you know where the bottleneck lives, you also know where to attack next.</p>
+<p class="ja">サイバーセキュリティ、物理学、そして生物学。GPT-6.2 Astraが専門領域の道場破りを重ねるたびに、「ここは専用モデルにしかできない」と思われていた聖域の境界線が少しずつ書き換わっていく。まだ査読前の速報段階とはいえ、数か月後にAlphaFoldの玉座の隣に、自然言語でブツブツ独り言を言いながらタンパク質を折る汎用AIが座っている光景は、もう冗談だけでは済まされなくなりつつある。</p>
+<p class="en">Cybersecurity, physics, and now biology. Each time GPT-6.2 Astra raids another specialist dojo, the border of the sanctuary that "only a dedicated model could enter" is redrawn a little further. It is still a pre-peer-review flash report — and yet the sight of a general-purpose AI, muttering to itself in natural language as it folds proteins, seated beside AlphaFold's throne a few months from now is becoming hard to dismiss as a mere joke.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> 専門モデルの牙城は「折る力」ではなく「読む力」にあった。3度目の道場破りは、壁の住所を特定した。</span><span class="en"><strong>The one-line takeaway:</strong> The specialist fortress was guarded not by folding power but by reading power. The third raid found the wall's address.</span></div>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li><span class="ja">Ligo Biosciences のX発表スレッド（2026年12月2日）</span><span class="en">Ligo Biosciences, announcement thread on X (December 2, 2026)</span> <a href="https://x.com/ligobiosciences/status/2127938209149792312">x.com/ligobiosciences/status/2127938209149792312</a></li>
+<li>当ブログ関連記事： <a href="../gpt-62-cyber/">Blog 052「GPT-6.2 Cyber ― OpenAIが「最強のサイバーモデル」と一緒に、守る側へ2,500万ドル配った日」</a></li>
+<li>当ブログ関連記事： <a href="../ai-physics-openrsi/">Blog 058「AIが物理学の69年モノをLeanで証明——ただし査読はまだゼロ、人間は「Assisted by」に降格」</a></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 059 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../ai-physics-openrsi/">Blog 058「AIが物理学の69年モノをLeanで証明——ただし査読はまだゼロ、人間は「Assisted by」に降格」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../ai-physics-openrsi/">Blog 058 "AI Proves a 69-Year-Old Physics Formula in Lean — With Zero Peer Reviews So Far, and Humans Demoted to "Assisted by""</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
