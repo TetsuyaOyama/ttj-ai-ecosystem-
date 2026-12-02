@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自炊すらしない人類が、月10ドル浮かすために自作アプリを保守するわけがない——Dan Koe「毎朝1時間」論と三部作の完結 | TTJ Blog 057</title>
+<meta name="description" content="Dan Koe「毎朝1時間のディープワーク」論を、Blog 007（内面）・056（構造）に続く三部作の完結編として読み解く。忙しさは人類史30万年のバグだった。">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1E1B4B;--hdr2:#3730A3;--hdr3:#F59E0B}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 057 · AI × WORK</p>
+<h1><span class="ja">自炊すらしない人類が、月10ドル浮かすために自作アプリを保守するわけがない——Dan Koe「毎朝1時間」論と三部作の完結</span><span class="en">People Who Don't Even Cook Won't Maintain a Self-Made App to Save $10 a Month — Dan Koe's "One Hour Every Morning" and the Finale of the Trilogy</span></h1>
+<p class="sub"><span class="ja">Dan Koeの長文エッセイ「The deep work routine that changed my life (1 hour every morning)」（2026年11月26日、Xで表示176万回・ブックマーク2.4万）をもとに、Blog 007・056と続く三部作の完結編として読み解く。後半のツール販促は扱わず、主張の核だけを取り上げる。関連記事： Blog 007・Blog 056。</span><span class="en">Based on Dan Koe's long essay "The deep work routine that changed my life (1 hour every morning)" (posted November 26, 2026; viewed 1.76 million times on X, with 24,000 bookmarks), this article reads it as the finale of a trilogy that runs through Blog 007 and Blog 056. The tool promotions in its second half are set aside; only the core of the argument is taken up. Related: Blog 007 and Blog 056.</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">Blog 007で「内面を変えよ」、Blog 056で「構造で殴れ」と来て、完結編の答えは拍子抜けするほど小さい——毎朝1時間。Dan Koeが176万回読まれたエッセイで説くのは、忙しさという人類史30万年のバグを外し、「得意な1つ」に絞って、その1時間を回し続けることです。</p>
+<p class="lead en">After Blog 007's "change your identity" and Blog 056's "hit it with structure," the finale's answer is almost anticlimactically small: one hour every morning. In his 1.76-million-view essay, Dan Koe argues for removing a 300,000-year bug called busyness, narrowing to the one thing you are best at, and running that single hour, every day.</p>
+<p class="ja">「最近、本当に忙しくてさ」</p>
+<p class="en">"I've just been so busy lately."</p>
+<p class="ja">このセリフが「デキる人間の証」として通用した時代は、どうやら賞味期限を迎えつつあるらしい。</p>
+<p class="en">The era when that line passed as proof of a capable person seems to be reaching its expiration date.</p>
+<p class="ja">2026年11月26日、Xに投稿されたDan Koeの長文エッセイ『The deep work routine that changed my life (1 hour every morning)』は、表示176万回・ブックマーク2.4万という反響を集めた。主張の核はシンプルだ。「忙しさは歴史的に低ステータスの印だった。9-to-5の雇用は人類史の中の200年の例外にすぎない。AI時代に差を生むのは労働時間ではなくレバレッジで、毎朝1時間だけ『自分の人生の仕事』に使う習慣が人生を変える」。</p>
+<p class="en">Dan Koe's long essay "The deep work routine that changed my life (1 hour every morning)," posted to X on November 26, 2026, drew 1.76 million views and 24,000 bookmarks. Its core claim is simple: "Busyness was, historically, a mark of low status. The 9-to-5 job is a mere 200-year exception in human history. In the AI era, what makes the difference is not hours worked but leverage — and the habit of spending just one hour every morning on 'your life's work' changes your life."</p>
+<p class="ja">当ブログ（TTJブログ）の読者なら、ここでピンとくるはずだ。私たちはすでに、Dan Koeの「アイデンティティを変えよ」という内面論を扱ったBlog 007と、Hussain Ibarraの「構造で殴れ（全員創業者論）」を扱ったBlog 056を読んできた。本記事は、その三部作の完結編「実践・時間編」である。</p>
+<p class="en">Readers of this blog (the TTJ Blog) will feel a click here. We have already covered Dan Koe's philosophy of the interior — "change your identity" — in Blog 007, and Hussain Ibarra's "hit it with structure" (the "everyone a founder" thesis) in Blog 056. This article is the trilogy's finale: the practice-and-time installment.</p>
+<p class="ja">Blog 007が内面を書き換えるOS、Blog 056がゲームの盤面を理解するハードウェアだとすれば、最新鋭のOSとハードウェアを揃えても、プログラムを実行しなければ何も起きない。そこで登場するのが、毎朝1時間という「ランタイム」だ。</p>
+<p class="en">If Blog 007 was the OS that rewrites the interior, and Blog 056 the hardware — understanding the board on which the game is played — then even with the latest OS and hardware in place, nothing happens until you run a program. Enter the "runtime": one hour every morning.</p>
+<h2 class="ja">「忙しさが勲章」は、人類史30万年の中のバグだった</h2>
+<h2 class="en">"Busy Is a Badge" Was a Bug in 300,000 Years of Human History</h2>
+<p class="ja">エッセイの冒頭で著者が持ち出すのは、古代の哲学者たちの冷ややかな視線だ。</p>
+<p class="en">The essay opens with the cool, appraising gaze of the ancient philosophers.</p>
+<p class="ja">著者の提示によれば、アリストテレスは「我々は余暇のために働く」と述べ、セネカは『人生の短さについて』の中で、忙しい人々は自分の人生を生きていないと厳しく批判した。歴史の大半において、時間に追われ他人の都合で動き続けることは、「自由がない人」の印だった。</p>
+<p class="en">As the author presents them, Aristotle said "we work in order to have leisure," and Seneca, in "On the Shortness of Life," sharply criticized busy people for not living their own lives. Through most of history, being chased by time and constantly moving at the convenience of others was, if anything, the mark of a person without freedom.</p>
+<p class="ja">「忙しさが勲章」になったのは、せいぜいここ100年ほどの話にすぎない。ホモ・サピエンスの歴史は約30万年あるのに対し、産業革命以降に賃労働や9-to-5の雇用が一般化したのは、たったの約200年だ。</p>
+<p class="en">"Busyness as a badge of honor" is, at most, a story of the last hundred years or so. The history of Homo sapiens runs to roughly 300,000 years; against that, wage labor and the 9-to-5 job became widespread only after the Industrial Revolution — a mere 200 years.</p>
+<figure>
+<svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of 300,000 years of human history">
+<g font-family="sans-serif">
+<text x="722" y="14" font-size="11" font-weight="bold" fill="#B3402A" text-anchor="middle">今ここ</text>
+<path d="M716 18 h12 l-6 10 z" fill="#B3402A"/>
+<rect x="30" y="34" width="682" height="42" fill="#3730A3"/>
+<rect x="712" y="34" width="18" height="42" fill="#B3402A"/>
+<text x="371" y="54" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">自営・工芸の時代（約30万年）</text>
+<text x="371" y="70" font-size="9.5" fill="#C7D2FE" text-anchor="middle">The age of self-employment and craft — about 300,000 years</text>
+<path d="M716 76 v24 M728 76 v24" stroke="#9AA5B1" stroke-width="1.5"/>
+<rect x="380" y="100" width="350" height="92" fill="#FDF3E3" stroke="#E5D9C5"/>
+<text x="396" y="122" font-size="11" font-weight="bold" fill="#5A6A7D">右端の拡大（Zoom: the right-hand tip）</text>
+<rect x="396" y="132" width="150" height="16" fill="#F59E0B"/>
+<text x="554" y="145" font-size="12.5" fill="#1C2733">賃労働・工場モデル（約200年）</text>
+<rect x="396" y="156" width="75" height="16" fill="#B3402A"/>
+<text x="479" y="169" font-size="12.5" fill="#1C2733">忙しさ＝勲章（約100年）</text>
+<text x="30" y="212" font-size="9.5" fill="#5A6A7D">※帯の右端は拡大して表示。200年は30万年の0.1%未満。</text>
+<text x="30" y="226" font-size="9.5" fill="#5A6A7D">The tip is magnified: 200 years is under 0.1% of 300,000 years.</text>
+</g></svg>
+<figcaption><span class="ja">図1： 人類史30万年に対して、雇用は約200年、「忙しさが勲章」は約100年の異常値。</span><span class="en">Figure 1: Against 300,000 years of human history, employment is about 200 years old, and "busy as a badge of honor" is a roughly 100-year anomaly.</span></figcaption>
+</figure>
+<p class="ja">著者は現代の学校と会社を「工場モデル」と呼ぶ。ベルで始業と終業を告げられ、年齢でバッチ分けされ、点数で品質管理される仕組みだ。産業化以前、仕事とは自分の工芸と作品を持つことだったのに、私たちはこの200年で、ベルに合わせて動く「人間製造ライン」に慣らされてしまった。</p>
+<p class="en">The author calls today's schools and companies the "factory model": bells announce when work starts and ends, people are batched by age, and quality is controlled by scores. Before industrialization, work meant having a craft and a body of work of your own — yet over these 200 years we have been trained into a "human production line" that moves to the bell.</p>
+<p class="ja">そして著者は、ステータスの再逆転を予測する。一日中画面に張り付いてAIとメッセージをやり取りし続ける姿が、むしろ低ステータスに見られる時代が来る、という見立てだ。</p>
+<p class="en">And the author predicts that the status order will flip once more: an era is coming, he suggests, in which spending the whole day glued to a screen, trading messages with an AI, will itself come to look like low status.</p>
+<p class="ja">「AIを使いこなしている俺」のつもりが、いつの間にかAIのチャット欄に24時間拘束される新時代の工場労働者になっているとしたら、なかなか笑えない皮肉である。</p>
+<p class="en">If, meaning to be "someone who has mastered AI," you have actually become a factory worker of a new age, manacled to an AI chat box 24 hours a day — that is an irony that is hard to laugh at.</p>
+<h2 class="ja">Blog 056「全員創業者論」への、痛快なツッコミと修正</h2>
+<h2 class="en">A Delightful Correction to Blog 056's "Everyone a Founder"</h2>
+<p class="ja">本記事で最も面白いのは、このエッセイがBlog 056で扱った「全員創業者」というビジョンに対する、著者なりの応答・修正として読める点だ。</p>
+<p class="en">The most interesting thing about this essay is that it can be read as the author's own answer to — and correction of — the "everyone a founder" vision we took up in Blog 056.</p>
+<p class="ja">AIの進化によって、「これからは誰でもアプリやサービスを自分で作れる」という言説が飛び交っている。しかし著者はこれを真っ向から切り捨て、「AIで全員が何でも作れる」は最大の注意散漫トラップだと主張する。理由は身も蓋もなく現実的だ。「月10ドルの節約のために、自作ソフトを保守する人はいない（そもそも自炊すらしない人が多い）」。</p>
+<p class="en">With the advance of AI, talk that "from now on, anyone can build their own apps and services" is everywhere. The author cuts it down head-on, arguing that "everyone can build anything with AI" is the biggest distraction trap of all. His reason is bluntly realistic: "Nobody maintains self-made software to save $10 a month (plenty of people don't even cook for themselves)."</p>
+<p class="ja">この指摘には思わず吹き出してしまう。たしかに、スーパーで総菜を買って済ませる私たちが、自分の使うツールを毎回ゼロから設計し、バグを直し、アップデートを続けるわけがない。そんなことをしていたら、「何でも作れる」ことが「何も終わらない」ことになってしまう。</p>
+<p class="en">You cannot help but laugh at this. True enough: those of us who settle our meals with ready-made dishes from the supermarket are hardly going to design every tool we use from zero, fix its bugs, and keep it updated forever. Do that, and "being able to build anything" turns into "never finishing anything."</p>
+<p class="ja">著者が描く未来は、全員が何でも自作する自給自足の世界ではない。「全員が一番得意な1つに没頭し、互いに買い合う世界」だ。</p>
+<p class="en">The future the author pictures is not a self-sufficient world in which everyone makes everything for themselves. It is "a world in which everyone immerses themselves in the one thing they are best at, and buys from each other."</p>
+<p class="ja">Blog 056で検証した通り、Anthropic CEOのAmodeiは「AIは今後1〜5年で初級ホワイトカラー職の半分を消しうる」と警告しており、2026年半ばの実データでも、AIに触れる職種の22〜25歳の雇用に約19%のギャップが出ている。</p>
+<p class="en">As we verified in Blog 056, Anthropic CEO Amodei has warned that "AI could wipe out half of entry-level white-collar jobs in the next one to five years" — and in the actual data as of mid-2026, an employment gap of about 19% has already appeared among 22- to 25-year-olds in AI-exposed occupations.</p>
+<p class="ja">だからこそ、何でも屋になってAIと戯れるのではなく、自分の得意な1点に絞る必要がある。著者は「収入を労働時間に固定するのが従業員マインドの致命傷」だと断じ、差を生むのはレバレッジだと言い切る。抜け出し方はシンプルに2つだけだという。</p>
+<p class="en">That is precisely why, instead of becoming a jack-of-all-trades playing around with AI, you need to narrow yourself to the single point you are best at. The author declares that "fixing your income to your working hours is the fatal flaw of the employee mindset," and insists that what makes the difference is leverage. The way out, he says, is a simple two:</p>
+<ul class="compact">
+<li><span class="ja">本当の問題を解くプロダクト（価値）</span><span class="en">A product that solves a real problem (value)</span></li>
+<li><span class="ja">SNSで届けること（露出）</span><span class="en">Getting it in front of people on social media (reach)</span></li>
+</ul>
+<p class="ja">「全員創業者」とは、全員が何でも作ることではない。1つの価値に絞り、それを届ける側に回ることなのだ。</p>
+<p class="en">"Everyone a founder" does not mean everyone building everything. It means narrowing down to a single value, and moving over to the side that delivers it.</p>
+<h2 class="ja">毎朝1時間、365時間の「ランタイム」を回す</h2>
+<h2 class="en">Running the "Runtime": One Hour Every Morning, 365 Hours a Year</h2>
+<p class="ja">では、OS（007）とハードウェア（056）を理解した私たちが、明日からどう動けばいいのか。著者が提案するのは、ミニマルな実践プロトコルだ。</p>
+<p class="en">So — having understood the OS (007) and the hardware (056) — what do we actually do, starting tomorrow? What the author proposes is a minimal practice protocol.</p>
+<figure>
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The trilogy architecture stack">
+<g font-family="sans-serif">
+<rect x="170" y="12" width="420" height="40" fill="#1E1B4B"/>
+<text x="380" y="31" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">出力： 1日1時間 × 365日 ＝ 365時間</text>
+<text x="380" y="46" font-size="9.5" fill="#EDE9FE" text-anchor="middle">Output: 1 hour a day × 365 days = 365 hours</text>
+<rect x="170" y="60" width="420" height="44" fill="#F59E0B"/>
+<text x="380" y="82" font-size="13.5" font-weight="bold" fill="#1C2733" text-anchor="middle">Blog 057 ― 毎朝1時間（ランタイム）</text>
+<text x="380" y="98" font-size="9.5" fill="#1C2733" text-anchor="middle">Blog 057: One hour every morning (runtime)</text>
+<rect x="170" y="112" width="420" height="44" fill="#3730A3"/>
+<text x="380" y="134" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Blog 007 ― 内面（OS）</text>
+<text x="380" y="150" font-size="9.5" fill="#C7D2FE" text-anchor="middle">Blog 007: The interior (OS)</text>
+<rect x="170" y="164" width="420" height="44" fill="#1E1B4B"/>
+<text x="380" y="186" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Blog 056 ― 構造（ハードウェア）</text>
+<text x="380" y="202" font-size="9.5" fill="#EDE9FE" text-anchor="middle">Blog 056: Structure (hardware)</text>
+</g></svg>
+<figcaption><span class="ja">図2： 三部作のアーキテクチャ。OSとハードウェアの上に、毎朝1時間のランタイムが乗り、365時間を出力する。</span><span class="en">Figure 2: The trilogy's architecture. On top of the OS and the hardware sits the runtime — one hour every morning — outputting 365 hours.</span></figcaption>
+</figure>
+<ul class="compact">
+<li><span class="ja">1日1時間</span><span class="en">One hour a day</span></li>
+<li><span class="ja">1つの意味あるプロジェクト</span><span class="en">One meaningful project</span></li>
+<li><span class="ja">1つのビジョン</span><span class="en">One vision</span></li>
+</ul>
+<p class="ja">これだけである。1日1時間と聞くと拍子抜けするかもしれないが、1年続ければ365時間になる。</p>
+<p class="en">That is all. One hour a day may sound anticlimactic, but keep it going for a year and it adds up to 365 hours.</p>
+<p class="ja">やることも迷わない。著者のルールは明快だ。「プロダクトがなければ、その1時間で作る。すでにあれば、コンテンツを書く」。先ほどの「価値」と「露出」のどちらかに全振りする仕組みである。</p>
+<p class="en">Nor is there any room to hesitate over what to do. The author's rule is clear: "If you don't have a product, build one during that hour. If you already have one, write content." It is a mechanism for going all-in on one of the two — "value" or "reach."</p>
+<p class="ja">作業を始める前には、自分へこう問いかける。</p>
+<p class="en">Before you start the work, you ask yourself this:</p>
+<p class="ja">「今日1つだけやるなら、目標にいちばん近づくのは何か」</p>
+<p class="en">"If I could do only one thing today, what would move me furthest toward my goal?"</p>
+<p class="ja">そして、その1時間が終われば「その日は勝ち」と判定する。</p>
+<p class="en">And when that hour is over, you judge the day a win.</p>
+<p class="ja">この設計がうまいのは、完璧主義と長時間労働の呪いを同時に解除している点だ。「休日に8時間まとめてやろう」と意気込む人ほど、たいてい動画を見て1日を溶かす。だが、朝一番に1時間だけ自分のプロジェクトを進めれば、その日の「勝ち」はもう確定している。</p>
+<p class="en">The cleverness of this design is that it releases you from the curse of perfectionism and the curse of long hours at the same time. The people who resolve to "put in a solid eight hours on my day off" are usually the ones who end up melting the day away on videos. But if you move your own project forward for just one hour, first thing in the morning, the day's "win" is already locked in.</p>
+<p class="ja">著者はエッセイの中で、こう言い放っている。</p>
+<p class="en">In the essay, the author fires off this line:</p>
+<p class="ja">「他人の夢を作るために8時間使えるなら、自分の夢のために1時間使えるはずだ」</p>
+<p class="en">"If you can spend 8 hours building someone else's dream, you can spend 1 hour building your own."</p>
+<p class="ja">ぐうの音も出ない正論である。</p>
+<p class="en">An argument so airtight it leaves you speechless.</p>
+<p class="ja">アリストテレスの時代から30万年近い人類史を眺めてみれば、私たちが「忙しい」と嘆きながら画面に張り付いている時間など、ほんの一瞬のバグにすぎない。明日の朝、通知を開く前のたった1時間だけ、自分のランタイムを回してみる。</p>
+<p class="en">If you look across the nearly 300,000 years of human history stretching back to the age of Aristotle, the time we spend glued to our screens, lamenting how busy we are, is nothing more than a momentary bug. Tomorrow morning, for just one hour before you open your notifications, try running your own runtime.</p>
+<p class="ja">その小さな1時間の積み重ねだけが、AI時代の「画面張り付き競争」から静かに降りるための、いちばん現実的な出口なのかもしれない。</p>
+<p class="en">And perhaps that steady accumulation of small single hours is the most realistic exit there is — the quiet way to step down from the AI era's "glued-to-the-screen race."</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> OSとハードウェアを揃えたら、あとは毎朝スイッチを入れるだけだった。1日1時間、1年で365時間。</span><span class="en"><strong>The one-line takeaway:</strong> Once the OS and the hardware are in place, all that remains is switching it on every morning. One hour a day; 365 hours a year.</span></div>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources</h3>
+<ul class="src">
+<li>Dan Koe「The deep work routine that changed my life (1 hour every morning)」（X、2026年11月26日） <a href="https://x.com/thedankoe/status/2125643815122002300">x.com/thedankoe/status/2125643815122002300</a></li>
+<li>セネカ『人生の短さについて』／アリストテレス『政治学』『ニコマコス倫理学』（古典の引用はエッセイ内での提示として）</li>
+<li>当ブログ Blog 056（Amodei発言の原本確認と、22〜25歳の雇用ギャップ約19%の検証）</li>
+<li>当ブログ関連記事： <a href="../anti-vision/">Blog 007「新年の抱負はだいたい燃えるゴミ ― アンチビジョンという名の劇薬」</a></li>
+<li>当ブログ関連記事： <a href="../everyone-a-founder/">Blog 056「「内面を変えよ」の次は「構造で殴れ」――150万回読まれたAI時代の『全員創業者』論をファクトチェックしてみたら」</a></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 057 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../everyone-a-founder/">Blog 056「『内面を変えよ』の次は『構造で殴れ』」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../everyone-a-founder/">Blog 056 "After 'Change Your Identity' Comes 'Hit It With Structure'"</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
