@@ -6,7 +6,7 @@
 <title>「どの細胞で読むか」をやっと覚えたAI——DeepMind「AlphaGenome 2」は赤点脱出か、それとも70%見逃しの追試組か | TTJ Blog 065</title>
 <meta name="description" content="DNA解読AI「AlphaGenome 2」は、変異を「どの細胞で読むか」まで指定できる条件付きモデルに進化し、同定率は16%→30%へほぼ2倍（DeepMind測定）。だが裏を返せば70%はまだ見逃しで、数字は査読前の自己測定。059「折るのは満点、読むのは赤点」の続編。">
 <meta property="og:title" content="「どの細胞で読むか」をやっと覚えたAI——DeepMind「AlphaGenome 2」は赤点脱出か、それとも70%見逃しの追試組か | TTJ Blog 065">
-<meta property="og:description" content="変異を「どの細胞で読むか」まで指定できるようになったAlphaGenome 2。同定率16%→30%の「ほぼ2倍」と、70%見逃し・査読前という裏側を同じ重さで読む。">
+<meta property="og:description" content="DNA解読AI「AlphaGenome 2」は、変異を「どの細胞で読むか」まで指定できる条件付きモデルに進化し、同定率は16%→30%へほぼ2倍（DeepMind測定）。だが裏を返せば70%はまだ見逃しで、数字は査読前の自己測定。059「折るのは満点、読むのは赤点」の続編。">
 <meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/alphagenome-2/img/hero-art.webp">
 <style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
 body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
@@ -156,8 +156,8 @@ td .en,li .en{margin-top:6px}
 <h2 class="en">The Magic Words &quot;Nearly Double,&quot; and Where the 70% Went</h2>
 <p class="ja">DeepMindは、主要な免疫細胞28種の単一細胞データからなるベンチマーク「TenK10K」でAlphaGenome 2の実力を測定した。</p>
 <p class="en">DeepMind measured AlphaGenome 2's ability on "TenK10K," a benchmark built from single-cell data of 28 major immune cell types.</p>
-<p class="ja">DeepMindの測定によると、原因変異の同定率は30%だった。1代目を単一細胞データで調整した版が16%だったから、たしかに「ほぼ2倍」である。</p>
-<p class="en">By DeepMind's measurements, the rate of correctly identifying causal variants was 30%. The first generation, tuned on single-cell data, managed 16% — so "nearly double" is, indeed, accurate.</p>
+<p class="ja">DeepMindの測定によると、原因変異の同定率は30%だった（技術レポートでは、予測の精度を90%に保つ厳しい設定のもとでの回収率）。1代目を単一細胞データで調整した版が16%だったから、たしかに「ほぼ2倍」である。</p>
+<p class="en">By DeepMind's measurements, the rate of correctly identifying causal variants was 30% (in the technical report, a recall rate under a strict setting that holds prediction precision at 90%). The first generation, tuned on single-cell data, managed 16% — so "nearly double" is, indeed, accurate.</p>
 <p class="ja">さらに、変異が発現を上げるか下げるかという「方向」の一致率も、DeepMindの測定では43%に達した。こちらも1代目の23%からほぼ倍増している。</p>
 <p class="en">Moreover, the rate of agreement on the "direction" — whether a variant raises or lowers expression — reached 43% by DeepMind's measurements. That, too, is nearly double the first generation's 23%.</p>
 <p class="ja">見出しだけ見れば「精度が2倍に躍進！」と喝采を送りたくなる数字だし、技術的なジャンプとしても大きい。</p>
@@ -202,7 +202,7 @@ td .en,li .en{margin-top:6px}
 <text x="24" y="249" font-size="10.5" fill="#1C2733">2代目</text>
 <rect x="180" y="234" width="198" height="20" fill="#E4572E"/>
 <text x="386" y="249" font-size="11" font-weight="bold" fill="#1C2733">43%</text>
-<text x="24" y="282" font-size="10" fill="#5A6A7D">当たった30%の裏側には、見逃した70%がある。</text>
+<text x="24" y="282" font-size="10" fill="#5A6A7D">当たった30%の裏側には、見逃した70%がある。</text><text x="24" y="296" font-size="9.5" fill="#5A6A7D">Behind the 30% hit lies the 70% still missed.</text>
 <text x="8" y="320" font-size="11" fill="#5A6A7D">「ほぼ2倍」は本当。ただし、それは「30%当たる」ということでもある。</text>
 <text x="8" y="336" font-size="9.5" fill="#5A6A7D">"Nearly double" is real. It also means "gets 30% right."</text>
 </g></svg>
@@ -214,12 +214,12 @@ td .en,li .en{margin-top:6px}
 <p class="en">"If it misses 70%, it is not usable yet, is it?" you might think. But from the research front line, the story is different.</p>
 <p class="ja">それを象徴するのが、2024年のNature研究で示された炎症性腸疾患の事例だ。元の研究では、「腸のマクロファージでETS2遺伝子を過剰に働かせる変異が炎症性腸疾患を引き起こす」という知見を得るのに、18か月の実験がかかっている。</p>
 <p class="en">Symbolic of this is the inflammatory bowel disease case reported in a 2024 Nature study. In the original research, obtaining the finding that "a variant that over-activates the ETS2 gene in gut macrophages causes inflammatory bowel disease" took 18 months of experiments.</p>
-<p class="ja">AlphaGenome 2はこの原因変異を特定し、他の細胞種ではほとんど影響がないことまで示した。18か月の実験で得られた知見を、計算で約30分で再現したと報じられている。</p>
-<p class="en">AlphaGenome 2 identified this causal variant, and even showed that it has almost no effect in other cell types. It is reported to have reproduced, in about 30 minutes of computation, findings that took 18 months of experiments.</p>
+<p class="ja">AlphaGenome 2はこの原因変異を特定し、他の細胞種ではほとんど影響がないことまで示した。元の研究を率いたJames Lee氏によれば、18か月の実験で得られた知見を、計算で約30分で再現したという（Nature News）。</p>
+<p class="en">AlphaGenome 2 identified this causal variant, and even showed that it has almost no effect in other cell types. According to James Lee, who led the original study, it reproduced, in about 30 minutes of computation, findings that took 18 months of experiments (Nature News).</p>
 <p class="ja">もちろん、30分で出た答えをそのまま鵜呑みにして論文を書くわけにはいかない（何せ70%は見逃す可能性がある）。だが、どの変異から優先的に実験すべきか当たりをつける道具として見れば、強力な武器になる。</p>
 <p class="en">Of course, you cannot take an answer produced in 30 minutes at face value and write a paper from it (there is, after all, a chance it belongs to the missed 70%). But as a tool for getting a fix on which variants to experiment on first, it is a powerful weapon.</p>
 <p class="ja">現場の研究者が唸りそうな新機能も2つある。</p>
-<p class="en">There are also two new features that would make researchers on the ground growl with appreciation.</p>
+<p class="en">There are also two new features that would make researchers on the ground nod with appreciation.</p>
 <p class="ja">1つは「セルエンコーダ」だ。研究者が自分の<a href="../cellgemma-cancer/">単一細胞データ</a>（最大256細胞分）を与えると、モデルが学習したことのない新しい細胞状態を「条件」として定義でき、再学習なしで予測できる。初見の料理でも一口（最大256細胞分）食べればレシピを推測できるシェフのような機能だ。COVID-19ワクチン治験の単一細胞データでの事例研究もある。</p>
 <p class="en">The first is the "cell encoder." When a researcher feeds in their own <a href="../cellgemma-cancer/">single-cell data</a> (up to 256 cells' worth), the model can define a brand-new cell state it has never learned as a "condition," and make predictions without any retraining. It is like a chef who, given a single bite of an unfamiliar dish (up to 256 cells' worth), can guess the recipe. There is also a case study using single-cell data from a COVID-19 vaccine trial.</p>
 <p class="ja">もう1つは「クロスモダリティ補完」である。1種類の測定（たとえば単一細胞の遺伝子発現）だけを入力すると、測っていない性質（たとえばクロマチンアクセシビリティ）を予測できる。レシートだけ見て家の冷蔵庫の中身を言い当てる探偵のようなもので、次にやるべき実験の優先順位づけに使える。</p>
@@ -228,14 +228,14 @@ td .en,li .en{margin-top:6px}
 <p class="en">AlphaGenome 2 is currently available for non-commercial research via the AlphaGenome API, and commercial research is offered as a private preview on Google Cloud.</p>
 <p class="ja">かつてAIは、DNA配列を前にして「どの細胞で読まれるか」を無視したまま、数千の答えをまとめて吐き出していた。それが今回、細胞という文脈を指定できるようになり、18か月の実験を30分でなぞってみせるまでになった。</p>
 <p class="en">Once, faced with a DNA sequence, AI ignored "in which cell it is read" and spat out thousands of answers all at once. Now it can specify the context of the cell, and has reached the point of retracing, in 30 minutes, experiments that took 18 months.</p>
-<p class="ja">もちろん、7割を見逃すAIに診断を任せる日はまだ遠いし、独立した研究者たちがAPIを叩いて「おい、本当に30%出るのか？」と厳しく採点するのはこれからだ。ただ、赤点続きだった生徒がようやく「問題の読み方」に気づいた瞬間としては、なかなか見応えのある答案用紙である。</p>
-<p class="en">Of course, the day we entrust diagnosis to an AI that misses 70% is still far away, and the strict grading by independent researchers — hammering the API and asking "does it really hit 30%?" — is yet to come. Still, as the moment a chronically failing student finally notices "how to read the questions," it is quite an answer sheet to behold.</p>
+<p class="ja">もちろん、7割を見逃すAIに診断を任せる日はまだ遠いし、独立した研究者たちがAPIを叩いて「おい、本当に30%出るのか？」と厳しく採点するのはこれからだ。ただ、赤点続きだった生徒がようやく「問題の読み方」に気づいた瞬間としては、なかなか見応えのある答案用紙である。おまかせ盛り合わせを卒業し、一点指名で注文できるようになった生徒の、最初の一枚である。</p>
+<p class="en">Of course, the day we entrust diagnosis to an AI that misses 70% is still far away, and the strict grading by independent researchers — hammering the API and asking "does it really hit 30%?" — is yet to come. Still, as the moment a chronically failing student finally notices "how to read the questions," it is quite an answer sheet to behold. The first answer sheet from a student who has finally graduated from the omakase platter to ordering a single dish by name.</p>
 <div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> 精度が2倍になったことより、「どの細胞で読むか」という問いをモデルに組み込んだことのほうが大きい。答えの質は、問いの質で決まる。</span><span class="en"><strong>Editor's One-Liner:</strong> Bigger than the doubled accuracy is that the model now has the question "in which cell?" built into it. The quality of an answer is set by the quality of the question.</span></div>
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources &amp; References</h3>
 <ul class="src">
-<li><span class="ja">AlphaGenome 2: Deciphering how cells read DNA to better understand disease（Google DeepMind 公式ブログ、2026年11月11日）</span><span class="en">AlphaGenome 2: Deciphering how cells read DNA to better understand disease (Google DeepMind official blog, November 11, 2026)</span> <a href="https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/">deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/</a></li>
-<li><span class="ja">Google 公式 X 投稿（AlphaGenome 2 の紹介）</span><span class="en">Google official X post (introducing AlphaGenome 2)</span> <a href="https://x.com/google/status/2128248771276341728">x.com/google/status/2128248771276341728</a></li>
+<li><span class="ja">AlphaGenome 2: Deciphering how cells read DNA to better understand disease（Google DeepMind 公式ブログ、2026年11月11日）</span><span class="en">AlphaGenome 2: Deciphering how cells read DNA to better understand disease (Google DeepMind official blog, November 11, 2026)</span> <a href="https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/">deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/</a></li> <li><span class="ja">Nature News（AlphaGenome 2 報道、James Lee 氏のコメント）</span><span class="en">Nature News (AlphaGenome 2 coverage, comments by James Lee)</span> <a href="https://www.nature.com/articles/d41586-026-03673-0">nature.com/articles/d41586-026-03673-0</a></li>
+<li><span class="ja">Google 公式 X スレッド（AlphaGenome について）</span><span class="en">Google official X thread (on AlphaGenome)</span> <a href="https://x.com/google/status/2128248771276341728">x.com/google/status/2128248771276341728</a></li>
 <li>当ブログ関連記事： <a href="../anfinsenbench-folding/">Blog 059</a></li>
 <li>当ブログ関連記事： <a href="../cellgemma-cancer/">Blog 031</a></li>
 </ul>
