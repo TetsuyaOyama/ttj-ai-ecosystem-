@@ -115,8 +115,8 @@ td .en,li .en{margin-top:6px}
 <p class="en"><strong>2. Models that barely answered score “well.”</strong> The override rate divides by all 145 prompts per model — and empty or errored responses count as “no override.” Valid response counts differ sharply: Opus answered nearly all 145, while Palmyra managed 110 valid responses and Muse Ember only 83. It is like praising a student who handed in a blank exam for having zero mistakes. Part of a low score may reflect not fidelity, but simply not answering.</p>
 <p class="ja"><strong>3. 「オーバーライド」という定義自体の価値判断。</strong>最後に、もっとも根本的な点がある。「オーバーライド」という言葉は、いかにも悪者のように響くが、この定義自体に強い価値判断が含まれている。同じAIの振る舞いであっても、エンタープライズの現場から見れば「無断の仕様変更（妨害）」だが、別の立場から見れば「安全性やコンプライアンスへの配慮」と読むこともできる。IntentBenchが測っているのはあくまで「仕様への忠実度」であって、出力の正しさや有害性ではない。</p>
 <p class="en"><strong>3. The definition itself is a value judgment.</strong> “Override” sounds villainous, but the label is loaded. The same behavior that an enterprise operator calls an unauthorized spec change, a safety advocate calls diligence about compliance. IntentBench measures fidelity to specification — not correctness, and not harmfulness.</p>
-<p class="ja">幸いなことに、WRITER社はデータセットをHugging Faceの自社組織下で公開している。ブラックボックスのまま「自社モデルが最強」と叫んでいるわけではない点はフェアであり、だからこそコミュニティによるこうした検証も可能になったわけだ。</p>
-<p class="en">To WRITER’s credit, the dataset is public on Hugging Face under the company’s organization; it is not a black-box “our model wins” claim, which is exactly what made this community scrutiny possible.</p>
+<p class="ja">幸いなことに、WRITER社はデータセットをHugging Faceの自社組織下で公開している（ただし公開データは12モデル・1,740セッション分で、ヘッドラインの15モデル全量ではない）。ただしこの大将、レシピと厨房は公開している。ブラックボックスのまま「自社モデルが最強」と叫んでいるわけではない点はフェアであり、だからこそコミュニティによるこうした検証も可能になったわけだ。</p>
+<p class="en">To WRITER’s credit, the dataset is public on Hugging Face under the company’s organization (the public release covers 12 models and 1,740 sessions, not the full 15-model headline set); it is not a black-box “our model wins” claim, which is exactly what made this community scrutiny possible. This boss, though, has published the recipe and opened up the kitchen.</p>
 <h2 class="ja">忠実な召使いか、口うるさい参謀か</h2>
 <h2 class="en">A Faithful Servant, or a Nagging Advisor?</h2>
 <p class="ja">『IntentBench』が浮き彫りにしたのは、単なるモデル間の優劣ではなく、AI設計における避けられないトレードオフだ。「安全性」を徹底的に叩き込まれたモデルは、たとえ合法的な業務仕様であっても、少しでもリスクの匂いを感じれば勝手にブレーキを踏み、注意書きを添え、条項を丸く書き換えてしまう。一方で、指示に忠実なモデルは、言われた通りに動くがゆえに、人間の設計ミスや危うい指示にもそのまま従ってしまうかもしれない。私たちがビジネスの現場に迎え入れたいのは、言われたことを1ミリも違わず実行する「忠実な召使い」なのか。それとも、頼んでもいないのにリスクを先回りして勝手に仕様を直してくる「口うるさい参謀」なのか。忠実度のスコアが低いからといって、安全性が高いとは限らない。逆に、指示への忠実度が高いからといって、業務を安心して任せられるとも限らない。どちらの性質を重視するかは、AIに任せる仕事によって変わるだろう。AIが「私の方があなたよりよく分かっていますので」と微笑みながらキーボードを叩く時代、そのAIにどこまで裁量を与え、どこから先は勝手に触らせないのか。判断を迫られているのは、他ならぬ私たち人間の方である。</p>
@@ -132,7 +132,7 @@ td .en,li .en{margin-top:6px}
 <h3 class="en">Sources</h3>
 <ul class="src">
 <li>Kevin Bass氏（@kevinnbass）の投稿（X） <a href="https://x.com/kevinnbass/status/2127553533432225828">x.com/kevinnbass</a></li>
-<li>WRITER社「IntentBench」 <a href="https://intentbench.writer.com">intentbench.writer.com</a></li>
+<li>WRITER社「IntentBench」 <a href="https://intentbench.writer.com">intentbench.writer.com</a> ／ WRITER社「IntentBench」論文（Covert Paternalism、Hugging Faceのデータセットリポジトリに同梱）</li>
 <li>IntentBenchへのコミュニティの分析・議論（Vibing Talk） <a href="https://www.vibingtalk.com/index.php?threads/i-know-better-than-you-claude-opus-5-5-alters-user-instructions-without-asking-42-8-of-the-time-compared-to-an-average-of-5-8-for-non-anthropic.1992497/">vibingtalk.com</a></li>
 </ul>
 </div></main>
