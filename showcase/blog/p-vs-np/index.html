@@ -70,14 +70,14 @@ td .en,li .en{margin-top:6px}
 <h1 class="en">You Can’t Solve the Sudoku.<br>But Grading It Takes One Second</h1>
 <p class="sub ja">― P対NP問題の超入門と、暗号の未来 ―</p>
 <p class="sub en">— A Beginner’s Guide to P vs NP, and the Future of Cryptography</p>
-<p class="meta ja">元ネタ: P対NPと暗号を解説する一般向け記事（ユーザ提供）／ ／ 事実検証: 編集部（2026-12-01）／ 挿絵: ユーザ提供の生成イラスト4点</p>
+<p class="meta ja">元ネタ: P対NPと暗号を解説する一般向け記事（ユーザ提供）／ 事実検証: 編集部（2026-12-01）／ 挿絵: ユーザ提供の生成イラスト4点</p>
 <p class="meta en">Source: a general-audience explainer on P vs NP and cryptography (user-provided) / Fact-check: the editors (2026-12-01) / Illustrations: four user-provided generated images. Figure labels are in Japanese; captions are translated.</p>
 </div></header>
 <main><div class="wrap">
 <figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
 
 
-<p class="lead ja">2026年11月23日、数学界で変なことが起きた。Anthropic と OpenAI が、同じ日に、同じ未解決問題「VP ≠ VNP」の証明を発表したのだ。しかも翌日には「あるラボが因数分解を多項式時間で解いたらしい」という噂まで飛び出した（Blog 024 で扱った RSA 騒動の震源のひとつである）。</p>
+<p class="lead ja">2026年11月23日、数学界で変なことが起きた。Anthropic と OpenAI が、同じ日に、同じ未解決問題「VP ≠ VNP」の証明を発表したのだ（しかも両方とも、Lean による形式証明つきで）。しかも翌日には「あるラボが因数分解を多項式時間で解いたらしい」という噂まで飛び出した（<a href="../rsa-2048-rumor/">Blog 024</a> で扱った RSA 騒動の震源のひとつである）。</p>
 <p class="lead en">On November 23, 2026, something odd happened in mathematics. Anthropic and OpenAI announced proofs of the same open problem — “VP ≠ VNP” — on the same day. The next day, a rumor spread that some lab had solved factoring in polynomial time (one of the epicenters of the RSA commotion covered in Blog 024).</p>
 <p class="ja">でも待ってほしい。VP とか NP とか、多項式とか――そもそも何の話なのか。安心してほしい。この記事は電話帳と数独だけで最後まで行く。ついでに「何が本当で、何が噂で、私たちのパスワードはどうなるのか」まで、きっちり線を引く。</p>
 <p class="en">But wait. VP? NP? Polynomials? What is any of this about? Relax — this article gets all the way through using only a phone book and a Sudoku. Along the way we will draw firm lines: what is true, what is rumor, and what happens to our passwords.</p>
@@ -129,7 +129,7 @@ td .en,li .en{margin-top:6px}
 <svg viewBox="0 0 760 300" role="img" aria-label="NPの中でのP、NP完全、因数分解の位置を示すベン図">
 <rect width="760" height="300" fill="#0B1F3A" rx="8"/>
 <g font-family="sans-serif">
-<ellipse cx="330" cy="150" rx="290" ry="125" fill="#14305A" stroke="#C9A227" stroke-width="2"/>
+<ellipse cx="330" cy="150" rx="310" ry="125" fill="#14305A" stroke="#C9A227" stroke-width="2"/>
 <text x="90" y="55" fill="#EEDDA0" font-size="16" font-weight="bold">NP（答え合わせは速い）</text>
 <ellipse cx="215" cy="175" rx="120" ry="75" fill="#0B1F3A" stroke="#2E7D4F" stroke-width="2"/>
 <text x="215" y="160" fill="#DFF3E4" text-anchor="middle" font-size="14" font-weight="bold">P</text>
@@ -158,29 +158,29 @@ td .en,li .en{margin-top:6px}
 <tr><td><span class="ja">検証の状態</span><span class="en">Verification status</span></td><td><span class="ja"><span class="mid">機械検証済み、人間の精査はこれから。</span>Anthropic 自身が「人間の数学者はまだ証明をチェックしていない」と明記。Lean が確認できるのは「定義から証明が従うこと」までで、「その定義が Valiant の元々の予想を正しく写しているか」は人間が読むしかない。</span><span class="en"><span class="mid">Machine-checked; human scrutiny is still to come.</span> Anthropic itself states that human mathematicians have not yet checked the proofs. Lean can confirm “the proof follows from the definitions” — whether those definitions faithfully encode Valiant’s original conjecture is something only humans can read.</span></td></tr>
 <tr><td><span class="ja">同じ週の噂</span><span class="en">The same week’s rumor</span></td><td><span class="ja"><span class="warn">「Factoring in P」は未確認。</span>11月24日、Aaronson がブログのコメントで「一方または両方のラボが因数分解の多項式時間解法を持っているという噂をたくさん聞いた。どれほど信じていいか分からない」と書いたことが震源。論文も素数も出ていない（詳細は Blog 024）。</span><span class="en"><span class="warn">“Factoring in P” remains unconfirmed.</span> The epicenter was Aaronson’s November 24 blog comment: he had heard many rumors that one or both labs had a polynomial-time factoring method, and did not know how much to believe them. No paper, no primes (see Blog 024).</span></td></tr>
 </table>
-<p class="ja">つまり2026年11月下旬は、「確認済みの歴史的快挙（VP≠VNP、ただし別館）」と「未確認のヤバい噂（Factoring in P、本丸の隣の金庫の話）」が同じ週に重なった、情報の交通渋滞だったわけだ。</p>
-<p class="en">In short, late November 2026 was an information traffic jam: a confirmed historic achievement (VP ≠ VNP — an annex, but a real one) colliding in the same week with an unconfirmed, scary rumor (Factoring in P — about the vault next to the main castle).</p>
+<p class="ja">つまり2026年11月下旬は、「確認済みの歴史的快挙（VP≠VNP、ただし別館）」と「未確認のヤバい噂（Factoring in P、本丸の隣の金庫の話）」が同じ週に重なった、情報の交通渋滞だったわけだ。しかも全員が「道が開通した！」とクラクションを鳴らしながら、同じ交差点で止まっていたのである。</p>
+<p class="en">In short, late November 2026 was an information traffic jam: a confirmed historic achievement (VP ≠ VNP — an annex, but a real one) colliding in the same week with an unconfirmed, scary rumor (Factoring in P — about the vault next to the main castle). Worse yet, everyone was stuck at the exact same intersection, honking their horns and shouting that the road had just opened.</p>
 
 <h2 class="ja">「多項式時間＝速い」の落とし穴</h2>
 <h2 class="en">The Trap Inside “Polynomial Time = Fast”</h2>
 <p class="ja">仮に因数分解が P に入っても、即座に RSA が破れるとは限らない。多項式時間というのは「n の固定乗」のことだが、その指数や定数が巨大なら、現実の鍵サイズでは総当たりより遅いことさえある。「徒歩で行ける距離です」と言われて歩道が地球100周分あったら、実用とは呼ばないだろう。</p>
 <p class="en">Even if factoring entered P, RSA would not necessarily fall overnight. “Polynomial time” means a fixed power of n — but with a huge exponent or constant, it can be slower than brute force at real-world key sizes. If someone says “it’s walkable” and the sidewalk wraps around the Earth a hundred times, you would not call it practical.</p>
-<p class="ja">実例がある。素数判定は2002年の AKS アルゴリズムで「P に入った」（多項式時間で決定的に判定できる）と証明され、大ニュースになった。しかし現場では、その後も高速な確率的判定法が使われ続けた。理論の金メダルと現場の実用品は、しばしば別物なのだ。同じ週に Google の AI（Cogentic）が出した因数分解の論文も、計算量の形こそ GNFS と同じだが定数は105（GNFS は約1.923）と巨大で、「厳密に証明できたが、実用では従来法より遅い」という代物だった。</p>
-<p class="en">There is a precedent. Primality testing “entered P” in 2002 with the AKS algorithm — deterministic polynomial time, big news. Yet in practice, fast probabilistic tests kept being used. Theory’s gold medal and the field’s workhorse are often different things. The same week, Google’s AI (Cogentic) published a factoring result with the same complexity shape as GNFS but a constant of 105 (GNFS: about 1.923) — rigorously proven, and slower than the conventional method in practice.</p>
+<p class="ja">実例がある。素数判定は2002年の AKS アルゴリズムで「P に入った」（多項式時間で決定的に判定できる）と証明され、大ニュースになった。しかし現場では、その後も高速な確率的判定法が使われ続けた。理論の金メダルと現場の実用品は、しばしば別物なのだ。せっかく中ボスを倒して手に入れたのに、重すぎて実戦では倉庫にしまわれているようなものだ。同じ週に Google の AI（Cogentic）が出した因数分解の論文も、計算量の形こそ GNFS と同じだが定数は105（GNFS は約1.923）と巨大で、「厳密に証明できたが、実用では従来法より遅い」という代物だった。1.923と105。同じ「徒歩圏内」の顔をして並べるには、さすがに無理がある。</p>
+<p class="en">There is a precedent. Primality testing “entered P” in 2002 with the AKS algorithm — deterministic polynomial time, big news. Yet in practice, fast probabilistic tests kept being used. Theory’s gold medal and the field’s workhorse are often different things. It is like defeating a mid-boss for a prized reward, only to leave it in storage because it is too heavy for actual combat. The same week, Google’s AI (Cogentic) published a factoring result with the same complexity shape as GNFS but a constant of 105 (GNFS: about 1.923) — rigorously proven, and slower than the conventional method in practice. 1.923 versus 105. Putting those two side by side and calling both "within walking distance" is quite a stretch.</p>
 
 <h2 class="ja">まとめ：ラスボスは健在、金庫の点検は続けよう</h2>
 <h2 class="en">Conclusion: The Final Boss Lives; Keep Inspecting the Vault</h2>
 <ul class="compact">
 <li class="ja">P は「解くのが速い」、NP は「確かめるのが速い」。暗号はこの非対称の上に建っている。</li>
 <li class="en">P is “fast to solve,” NP is “fast to check.” Cryptography is built on this asymmetry.</li>
-<li class="ja">VP≠VNP の同日証明は本物の快挙だが、P対NP 本体（本丸）は未解決のまま。懸賞金100万ドルも無事（？）である。</li>
-<li class="en">The same-day VP ≠ VNP proofs are a genuine achievement, but P vs NP itself — the main castle — remains unsolved. The million-dollar prize is safe (?), too.</li>
+<li class="ja">VP≠VNP の同日証明は本物の快挙だが（人間の精査はこれから）、P対NP 本体（本丸）は未解決のまま。懸賞金100万ドルも無事（？）である。</li>
+<li class="en">The same-day VP ≠ VNP proofs are a genuine achievement (human review still to come), but P vs NP itself — the main castle — remains unsolved. The million-dollar prize is safe (?), too.</li>
 <li class="ja">因数分解は NP の中でも特殊な「中ボス」。だから「Factoring in P」の噂は、P対NPとは切り離して、RSA への直接攻撃として評価すべき話だった。</li>
 <li class="en">Factoring is a special “mid-boss” inside NP. So the “Factoring in P” rumor should be judged separately from P vs NP — as a direct attack on RSA.</li>
 <li class="ja">「多項式時間」の一言で慌てない。指数と定数と、検証可能な証拠（素数）を見る。それが Blog 005・004 から続く、この一週間シリーズの共通の教訓である。</li>
-<li class="en">Don’t panic at the words “polynomial time.” Look at the exponent, the constant, and verifiable evidence (the primes). That is the shared lesson of this week’s series, from Blogs 003 and 004 onward.</li>
+<li class="en">Don’t panic at the words “polynomial time.” Look at the exponent, the constant, and verifiable evidence (the primes). That is the shared lesson of this week’s series, from Blogs 005 and 004 onward.</li>
 </ul>
-<p class="ja">もっと深く知りたい人には、元ネタが紹介していた makingsoftware.com の暗号・時間計算量・量子コンピューティングの章が良い入口になる。</p>
+<p class="ja">まずは深呼吸して、目の前のそれが本当に「電話帳」になったのか、1秒だけ答え合わせしてみよう。</p> <p class="en">Take a deep breath first, and spend just one second checking whether it has truly become a "phone book" yet.</p> <p class="ja">もっと深く知りたい人には、元ネタが紹介していた makingsoftware.com の暗号・時間計算量・量子コンピューティングの章が良い入口になる。</p>
 <p class="en">For readers who want to go deeper, the source article pointed to makingsoftware.com — its chapters on cryptography, time complexity, and quantum computing are a good entry point.</p>
 
 <h3 class="ja">出典・参考</h3>
