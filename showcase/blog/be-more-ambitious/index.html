@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>「もっと野心的になれ」は根性論じゃなかった ― Felix Riesebergの野心チュートリアルと /sharpen | TTJ Blog 030</title>
-<meta name="description" content="AnthropicでClaudeを率いるFelix Rieseberg氏のチュートリアル『How to be more ambitious』を解説。野心の4種類（Speed／Altitude／Depth／Range）、200ミリ秒の法則、外部の判定者、そして締めのメタプロンプトがGitHub cursor/pluginsのpstackで /sharpen スキルになった話。">
+<meta name="description" content="AnthropicでClaude.aiやClaude Code Desktopを率いるエンジニアリングリード、Felix Rieseberg氏のチュートリアル『How to be more ambitious』を解説。野心の4種類（Speed／Altitude／Depth／Range）、200ミリ秒の法則、外部の判定者、そして締めのメタプロンプトがGitHub cursor/pluginsのpstackで /sharpen スキルになった話。">
 <style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
 body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
 *{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
@@ -73,8 +73,8 @@ td .en,li .en{margin-top:6px}
 <p class="lead en">People in AI keep saying it: “Be more ambitious when you use AI.” Sure — but how, exactly? Should we start typing “achieve world peace” into the prompt box tomorrow? Probably not.</p>
 <p class="ja">そんなモヤモヤに真正面から答えるチュートリアルが、2026年10月に公開され、話題になっている。書いたのはFelix Rieseberg氏（@felixrieseberg）。Electronの共同メンテナであり、AnthropicでClaude.ai、Cowork、Claude Code Desktopを率いるエンジニアリングリードだ。</p>
 <p class="en">A tutorial published in October 2026 answers that frustration head-on. Its author is Felix Rieseberg (@felixrieseberg) — co-maintainer of Electron and the engineering lead at Anthropic who runs Claude.ai, Cowork, and Claude Code Desktop.</p>
-<p class="ja">2026年10月14日のX投稿で、同氏はこう告知した。「AIを使うとき『もっと野心的になれ（be more ambitious）』と我々はよく言うが、それに従うのは難しい。だからチュートリアルを書いた」。この投稿は、約190万回表示、いいね約2.3万、ブックマーク約3.7万という凄まじい反響を呼んだ。さらに、Md Ismail Šojal氏（@0x0sojalsec）がこれを引用し、「Anthropic's lead engineer btw.（ちなみにAnthropicのリードエンジニアだ）」と紹介したことで、拡散に拍車がかかった。</p>
-<p class="en">Announcing it on X on October 14, 2026, he wrote that “be more ambitious” is advice everyone gives but nobody can follow — so he wrote the tutorial. The post drew roughly 1.9 million views, some 23,000 likes, and about 37,000 bookmarks. Md Ismail Šojal (@0x0sojalsec) then quote-posted it — “Anthropic's lead engineer btw.” — and the spread accelerated.</p>
+<p class="ja">2026年10月14日（日本時間）のX投稿で、同氏はこう告知した。「AIを使うとき『もっと野心的になれ（be more ambitious）』と我々はよく言うが、それに従うのは難しい。だからチュートリアルを書いた」。この投稿は、約190万回表示、いいね約2.3万、ブックマーク約3.7万という凄まじい反響を呼んだ（数値は編集部の確認時点のもの）。さらに11月29日には、Md Ismail Šojal氏（@0x0sojalsec）がこれを引用し、「Anthropic's lead engineer btw.（ちなみにAnthropicのリードエンジニアだ）」と紹介したことで、拡散に拍車がかかった。</p>
+<p class="en">Announcing it on X on October 14, 2026 (Japan time; October 13 in US time zones), he wrote that “be more ambitious” is advice everyone gives but nobody can follow — so he wrote the tutorial. The post drew roughly 1.9 million views, some 23,000 likes, and about 37,000 bookmarks (figures as of the editors’ check). On November 29, Md Ismail Šojal (@0x0sojalsec) quote-posted it — “Anthropic's lead engineer btw.” — and the spread accelerated again.</p>
 <p class="ja">2026年10月13日にfelixrieseberg.comで公開されたチュートリアル『How to be more ambitious: A tutorial for humans with models』は、特定のAI製品に限定されない、モデル非依存の助言として書かれている。読んでみると、「うわ、自分、AIに雑用しかさせてなかったわ……」と心地よく殴られる名著だった。</p>
 <p class="en">Published on felixrieseberg.com on October 13, the tutorial “How to be more ambitious: A tutorial for humans with models” is deliberately model-agnostic — advice for humans with any model. Reading it feels like a pleasant punch: “wait, I’ve only been giving AI the chores…”</p>
 <h2 class="ja">「速さ」はもう卒業。野心には4種類ある</h2>
@@ -145,12 +145,12 @@ td .en,li .en{margin-top:6px}
 <p class="en">Perhaps the golden rule: “Don’t let the model judge itself.” A test where the student writes the answers and awards itself 100 points proves nothing. Ideally, the judge is a tool the model can run — one that returns feedback immediately.</p>
 <h2 class="ja">明日から使えるメタプロンプトと、Cursorの /sharpen スキル</h2>
 <h2 class="en">A Meta-Prompt You Can Use Tomorrow — and Cursor’s /sharpen Skill</h2>
-<p class="ja">「理屈はわかったけど、毎回そこまで頭を回すのは大変だよ」という人もいるだろう。そんな人のために、Rieseberg氏はDepth節の締めくくりで、自身が実際に使っているメタプロンプトを公開している。</p>
-<p class="en">“Fine in theory, but who has the headspace every time?” For exactly that reader, Rieseberg closes the Depth section by publishing the meta-prompt he actually uses:</p>
+<p class="ja">さあ、白衣を脱がせる番だ――/sharpenは、その白衣の下に本当に頼れる中身があるかどうかを、4つの質問で確かめる合図だ。「理屈はわかったけど、毎回そこまで頭を回すのは大変だよ」という人もいるだろう。そんな人のために、Rieseberg氏はDepth節の締めくくりで、自身が実際に使っているメタプロンプトを公開している。</p>
+<p class="en">Now it’s time to take off the white coat — /sharpen is the cue to check, with four questions, whether there is really something reliable underneath it. “Fine in theory, but who has the headspace every time?” For exactly that reader, Rieseberg closes the Depth section by publishing the meta-prompt he actually uses:</p>
 <div class="callout">
 <p class="ttl ja">Felix氏のメタプロンプト（Depth節の締め）</p>
 <p class="ttl en">Felix’s meta-prompt (closing the Depth section)</p>
-<p class="ja">「このタスクの、より深い版が欲しい。より大きな版ではなく。書き直す前に4つ答えてほしい： (1)この分野の一流の専門家なら、ここで何をするか。私が頼んでいないことで (2)彼らが始めるのは、私のためにすでに消化されたものではなく、どんな最も生の素材か (3)彼らが使う具体的な手法と道具は何か (4)あなたでも私でもない何が、結果が正しいことを示すか。そのうえで、私のプロンプトをまさにそれを求めるものに書き直してほしい」</p>
+<p class="ja">「このタスクの、より深い版が欲しい。より大きな版ではなく。書き直す前に4つ答えてほしい： (1)この分野の一流の専門家なら、ここで何をするか。私が頼んでいないことまで含めて。(2)彼らが始める最も生の素材は何か。私のためにすでに消化されたものではなく。(3)彼らが使う具体的な手法と道具は何か。(4)あなたでも私でもない何が、結果が正しいことを示すか。そのうえで、私のプロンプトをまさにそれを求めるものに書き直してほしい」</p>
 <p class="en">“I’d like a deeper version of this task. Not a bigger one. Before you rewrite it, answer four things: (1) What would a top expert in this field do here — that I haven’t asked for? (2) What is the rawest material they would start from, not something already digested for me? (3) What specific methods and tools would they use? (4) What — neither you nor I — would show that the result is right? Then rewrite my prompt to ask for exactly that.”</p>
 </div>
 <p class="ja">「より大きな版ではなく、より深い版（deeper, not bigger）」。ここが重要だ。量を増やすのではなく、解像度を高め、問題の本質に迫るのである。</p>
@@ -161,14 +161,18 @@ td .en,li .en{margin-top:6px}
 <p class="en">The delightful detail: disable-model-invocation: true. The model may not invoke it on its own — it fires only when a human deliberately types /sharpen. The skill version adds one more instruction to the rewritten prompt: choices an experiment can settle should be prototyped, observed, and recommended on that basis; choices of product and taste that no experiment can settle stay with the human. Verification delegated to AI; decisions and taste kept by humans. A masterful line to draw.</p>
 <p class="ja">この pstack は、poteto氏（@poteto）の個人スキル集だ。本人の自己紹介では、Meta、Netflix、Cursor で数百万行規模のコードに携わり、Reactコアチームで React Compiler の構築・保守を手伝っている。その信条は「速く行きたいなら、まず深く行け」。pstack はコードの量を最大化するためではなく、書く量を減らして質を上げるためのものだという。Felix氏の Depth が、そのまま道具の哲学になっているわけだ。</p>
 <p class="en">pstack is the personal skill stack of poteto (@poteto), who — by his own bio — has worked on millions of lines of code at Meta, Netflix, and Cursor, and helps build and maintain React Compiler with the React core team. His creed: “If you want to go fast, go deep first.” pstack exists not to maximise the amount of code, but to write less of it, better. Felix’s Depth, turned into a toolmaker’s philosophy.</p>
+<h2 class="ja">Range（範囲）：専門外の分野から「クルー」を連れてくる</h2>
+<h2 class="en">Range: Bring in a Crew from Other Fields</h2>
+<p class="ja">最後の Range は、仕事を複数の分野の目で見ることだ。原典で Rieseberg 氏は、同僚の Alex Albert 氏が Blender で室内デザインを描くのを見て、ゲームを作った経験がありながら自分のホームページに3Dを使う発想がなかった、と振り返っている。技法は2つある。1つ目は「名詞を動詞に置き換える」。四半期レビューは「資料」という名詞ではなく、「忙しい人々に因果関係の物語を信じてもらい、不確実な中で30分で決断してもらうこと」という動詞で捉え直すと、持ち込むべき分野が見えてくる（原案は Tom Kelley らの『The Art of Innovation』）。2つ目は「クルーを編成する」。資料づくりなら、分析者・ジャーナリスト・編集者に加え、空売り屋と法廷会計士を「レッドチーム」として連れてくるような顔ぶれだ。ただし、モデルに空売り屋の文体を真似させるのではない。空売り屋がポジションを調べるために実際に「すること」をさせる。役になりきるだけのロールプレイは、成果を上げずに会話だけを奇妙にする、と氏は釘を刺している。</p>
+<p class="en">Range means looking at the work through the eyes of several fields. Rieseberg recalls watching his colleague Alex Albert render interior designs in Blender — and realising that, despite having made video games, he had never thought of using 3D for his own homepage. Two techniques: first, replace nouns with verbs. A quarterly review is not a “deck” (a noun) but “getting busy people to believe a story about cause and effect, and to decide under uncertainty, in 30 minutes” (verbs) — reframe it that way and the fields worth importing come into view (the trick is from The Art of Innovation by Tom Kelley and Jonathan Littman). Second, assemble the crew: for a deck, an analyst, a journalist and an editor, plus a short seller and a forensic accountant as a red team. But do not ask the model to write like a short seller — ask it to do what a short seller does to research a position. Pure role play, he warns, makes the transcript weirder without improving the outcome.</p>
 <h2 class="ja">野心を支えるのは、結局「失敗してもいい」という許可</h2>
 <h2 class="en">What Underwrites Ambition Is Permission to Fail</h2>
 <p class="ja">チュートリアルの結びで、Rieseberg氏は、野心を支えるのは「自己効力感」だと語っている。それは、可能だと信じられること。他の誰かが成功するのを見たこと。そして、失敗してもいいと自分に許すことだ。</p>
 <p class="en">The tutorial closes on what sustains ambition: self-efficacy. Believing it is possible. Having seen someone else succeed. And giving yourself permission to fail.</p>
 <p class="ja">AI相手に「200ミリ秒にしろ」とか「四半期資料より優れた仕組みを作れ」と無茶振りするのは、最初は少し気恥ずかしい。うまくいかず、妙な出力が返ってくることもあるだろう。しかし、そこで「まあ失敗してもいいか」と笑えるかどうかが、単なる「時短ツールユーザー」と「野心的な使い手」の分かれ目になる。</p>
 <p class="en">Demanding “200 milliseconds” or “a better system than the quarterly deck” from an AI feels embarrassing at first, and sometimes the output will be strange. Whether you can laugh and say “failure is allowed” is the dividing line between a mere time-saving tool user and an ambitious one.</p>
-<p class="ja">……と、ここまで偉そうに解説してきたわけだが、実はこのブログ部屋自体、速さではなく、高度・深さ・範囲を意識して作られている。次にAIへ仕事を頼むとき、いつもの依頼をそのまま投げる前に、考えてみてほしい。もっと高いところから見られないか。もっと深く掘れないか。もっと広い分野の知識を持ち込めないか。Markdownの表を頼むのは、それからでも遅くない。ちょっとだけ、/sharpen の精神を思い出してみよう。</p>
-<p class="en">And — after all this lecturing — a confession: this very blog room is built with altitude, depth, and range in mind, not speed. Next time you hand AI a job, pause before sending the usual request. Can I see it from higher up? Dig deeper? Bring in a wider field? The Markdown table can wait. Remember the spirit of /sharpen.</p>
+<p class="ja">……と、ここまで偉そうに解説してきたわけだが、実はこのブログ部屋自体、速さではなく、高度・深さ・範囲を意識して作られている。――木の話をしていたはずが、気づけば森の話になっていた。次にAIへ仕事を頼むとき、いつもの依頼をそのまま投げる前に、考えてみてほしい。もっと高いところから見られないか。もっと深く掘れないか。もっと広い分野の知識を持ち込めないか。Markdownの表を頼むのは、それからでも遅くない。ちょっとだけ、/sharpen の精神を思い出してみよう。</p>
+<p class="en">And — after all this lecturing — a confession: this very blog room is built with altitude, depth, and range in mind, not speed. — I thought I was talking about a tree, but before I knew it, I was talking about the forest. Next time you hand AI a job, pause before sending the usual request. Can I see it from higher up? Dig deeper? Bring in a wider field? The Markdown table can wait. Remember the spirit of /sharpen.</p>
 <div class="callout">
 <p class="ttl ja">📚 編集部の一行まとめ</p>
 <p class="ttl en">📚 The Editors’ One-Liner</p>
@@ -180,7 +184,7 @@ td .en,li .en{margin-top:6px}
 <h3 class="en">Sources</h3>
 <ul class="src">
 <li>Felix Rieseberg氏（@felixrieseberg）のチュートリアル「How to be more ambitious: A tutorial for humans with models」（felixrieseberg.com、2026-10-13公開） <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">felixrieseberg.com</a></li>
-<li>同氏のX投稿（2026-10-14、約190万回表示・いいね約2.3万・ブックマーク約3.7万）と、それを引用紹介した Md Ismail Šojal氏（@0x0sojalsec）の投稿 <a href="https://x.com/0x0sojalsec/status/2127121086882218023">x.com/0x0sojalsec</a></li>
+<li>同氏のX投稿（2026-10-14、約190万回表示・いいね約2.3万・ブックマーク約3.7万）／ それを引用紹介した Md Ismail Šojal氏（@0x0sojalsec）の投稿（2026-11-29）<a href="https://x.com/0x0sojalsec/status/2127121086882218023">x.com/0x0sojalsec</a></li>
 <li>GitHub「cursor/plugins」リポジトリ： poteto氏（@poteto）のスキル集 pstack の <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md">pstack/skills/sharpen/SKILL.md</a> と pstack の README（poteto氏の経歴・信条は同READMEの自己紹介に基づく）。Claude Code からも導入可能</li>
 <li>当ブログ関連記事： <a href="../critical-thinking-agents/">Blog 004「『考えないAI』を作る技術」</a>（外部の判定者）、<a href="../claude-18-steps/">Blog 014「Claudeを『18ステップ』で飼いならす」</a>（プロンプト術）</li>
 </ul>
