@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「見積もりを30で割れ」——あなたの野心が、エージェントのボトルネックだ | TTJ Blog 063</title>
+<meta name="description" content="AIエージェントの性能不足ではない。頼む側の野心が小さいのだ。元Googleで現AnthropicのAddy Osmaniが突きつけるのは、人間とモデルの両方が「見積もり」で控えめになる二重のブレーキ。そして生産が爆発した時代の本当のボトルネックは、「作る」ことから「検証」へ移った。">
+<meta property="og:title" content="「見積もりを30で割れ」——あなたの野心が、エージェントのボトルネックだ | TTJ Blog 063">
+<meta property="og:description" content="頼む側の野心が小さいのだ。Addy Osmaniが突きつける二重のブレーキと、「作る」から「検証」へ移ったボトルネックを、見積もりを30で割る演習とテストファネルで読み解く。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/ambition-bottleneck/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B2545;--hdr2:#14508C;--hdr3:#F5B301}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 063 · AMBITION × VERIFICATION</p>
+<h1><span class="ja">「見積もりを30で割れ」——あなたの野心が、エージェントのボトルネックだ</span><span class="en">&quot;Divide Your Estimate by 30&quot;: Your Ambition Is Your Agent's Bottleneck</span></h1>
+<p class="sub"><span class="ja">元Googleで現AnthropicのAddy Osmaniの長文エッセイ「Your Ambition is your Agent's Bottleneck」を読み解く。Paul Davidのダイナモ論、Astro Tellerの「10倍は10%より易しい」、Ronny Kohaviの実験の内訳から、「頼み方の野心」と検証の時代を考える。関連記事： Blog 030・Blog 056。</span><span class="en">A close reading of 'Your Ambition is your Agent's Bottleneck,' the long essay by Addy Osmani — formerly of Google, now at Anthropic. Through Paul David's dynamo thesis, Astro Teller's "10x is easier than 10 percent," and Ronny Kohavi's experiment breakdown, it considers the ambition of the ask — and the age of verification. Related: Blog 030 and Blog 056.</span></p>
+<p class="meta"><span class="ja">2026年12月3日</span><span class="en">December 3, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">AIエージェントの性能不足ではない。頼む側の野心が小さいのだ。元Googleで現AnthropicのAddy Osmaniが突きつけるのは、人間とモデルの両方が「見積もり」で控えめになる二重のブレーキ。そして生産が爆発した時代の本当のボトルネックは、「作る」ことから「検証」へ移った。</p>
+<p class="lead en">It is not that the agent is not good enough. It is that the asking is too small. Addy Osmani — formerly of Google, now at Anthropic — points to a double brake: humans estimate modestly, and models, trained on human text, recite that modesty back. And in an age of exploding production, the real bottleneck has moved from making to verifying.</p>
+<p class="ja">AIエージェントに仕事を頼むとき、あなたは今、何をお願いしているだろうか。</p>
+<p class="en">When you ask an AI agent to do a job, what are you actually asking for right now?</p>
+<p class="ja">「この関数のリファクタリングをお願い」「簡単なテストをいくつか書いて」「このエラーログを要約して」——。人間がやっても15分で終わる、小さくて無難な雑用ばかりではないだろうか。心当たりがあるなら、少し背筋を伸ばしてほしい。あなたは今、F1マシンで近所のコンビニへ牛乳を買いに行っているかもしれない。</p>
+<p class="en">"Please refactor this function." "Write a few simple tests." "Summarize this error log." — Aren't they all small, safe chores that a human could finish in 15 minutes anyway? If that rings a bell, sit up a little straighter. Right now, you may be driving an F1 machine to the neighborhood convenience store to buy milk.</p>
+<p class="ja">元GoogleのエンジニアであるAddy Osmaniは、エッセイ「Your Ambition is your Agent's Bottleneck（あなたの野心が、あなたのエージェントのボトルネックだ）」の中で、この現状にメスを入れている。Addyは2012年にGoogleへ入社し、14年超にわたって在籍。Chromeの開発者体験を率い、最終役職はGoogle Cloud AIのDirectorを務めた人物だ。2026年9月にAnthropicへ移籍し、現在はClaude Codeに携わっている。</p>
+<p class="en">Addy Osmani, formerly an engineer at Google, cuts into exactly this state of affairs in his essay "Your Ambition is your Agent's Bottleneck." Addy joined Google in 2012 and stayed for more than 14 years. He led developer experience for Chrome, and his final role was Director of Google Cloud AI. In September 2026 he moved to Anthropic, where he now works on Claude Code.</p>
+<p class="ja">開発者体験とAIの最前線を知り尽くしたAddyはこう言う。今日のAIモデルでは、あなたが思い描く目標の「10〜100倍野心的な版」のほうが、むしろ達成可能なことが多い、と。</p>
+<p class="en">Addy, who knows developer experience and the AI frontier inside out, says this: with today's AI models, a version of your goal that is 10 to 100 times more ambitious is, more often than not, the one that is actually achievable.</p>
+<p class="ja">なぜ私たちは控えめな頼み方をしてしまうのか。Addyの分析によれば、制約は二重になっている。利用者である人間自身の見積もりと、AIモデル自身の見積もりだ。AIモデルは人間が書いたテキストから「仕事にかかる時間の記憶」を学習しているため、人間の控えめさをそのまま復唱してしまう。人間が遠慮し、AIもそれをオウム返しにするという、世にも平和で生産性の低い共犯関係ができあがっているのだ。</p>
+<p class="en">Why do we ask for so little? In Addy's analysis, the constraint is double: the human user's own estimate, and the AI model's own estimate. Because AI models learn "memories of how long work takes" from text written by humans, they simply recite human modesty back at us. The human holds back, and the AI parrots it — a perfectly peaceful, perfectly unproductive partnership in crime.</p>
+<p class="ja">だからAddyは、利用者とモデルの両方の見積もりを超えて頼む必要がある、と説く。彼の助言はシンプルで、少し笑えるほど大胆だ。「エージェントを超知能だと思って課題を渡せ」。</p>
+<p class="en">That is why, Addy argues, you have to ask beyond both estimates — yours and the model's. His advice is simple, and bold enough to make you laugh: "Hand the agent its assignment as if it were a superintelligence."</p>
+<p class="ja">小さく無難なタスクばかりを繰り返すと、半年後には「小物用」という評価が固定されてしまう——Addyはそんなパターンを紹介している。超知能に付箋貼りばかりさせて「こいつは付箋貼りしかできない」と結論づける上司。心当たりがないとは言い切れないのが痛いところである。</p>
+<p class="en">Keep handing it nothing but small, safe tasks, and within six months its reputation is fixed as "only good for the little stuff" — Addy describes exactly this pattern. A boss who makes a superintelligence do nothing but stick on sticky notes, then concludes, "This one can only do sticky notes." The painful part is that none of us can quite say it doesn't ring a bell.</p>
+<h2 class="ja">蒸気機関のレイアウトのまま、モーターを積んでいないか</h2>
+<h2 class="en">Still Running a Steam-Era Layout with an Electric Motor?</h2>
+<p class="ja">「今のやり方で少しずつ速くなれば十分じゃないか」と思う人もいるだろう。だが、歴史はその楽観論を鼻で笑う。</p>
+<p class="en">Some may think, "Isn't it enough to just get a little faster, the way we already work?" History, however, snorts at that optimism.</p>
+<p class="ja">Addyが引き合いに出すのは、経済学者Paul Davidが1990年にAmerican Economic Reviewへ発表した論文「The Dynamo and the Computer」だ。1900年ごろ、米国の工場は蒸気機関を電動モーターに切り替え始めた。ところが、生産性はまったく上がらなかった。</p>
+<p class="en">Addy's Exhibit A is "The Dynamo and the Computer," a paper the economist Paul David published in the American Economic Review in 1990. Around 1900, American factories began replacing steam engines with electric motors. And yet productivity did not rise at all.</p>
+<p class="ja">理由は単純で、工場のレイアウトが蒸気時代のままだったからだ。蒸気機関の時代、工場は中央の動力源からシャフトとベルトで各機械を回していた。工場主たちは、中央の蒸気機関を電動モーターにすげ替えただけで満足してしまったのである。</p>
+<p class="en">The reason was simple: the factory layout was still the steam-era layout. In the age of steam, factories drove every machine from a central power source, through shafts and belts. The factory owners were content merely to swap the central steam engine for an electric motor.</p>
+<p class="ja">生産性が跳ね上がったのは1920年代になってからだ。各機械に個別のモーターを取り付け、工程に合わせて工場そのものを再設計したことで、初めて電力の真価が発揮された。1899年時点で電動モーターは駆動力の5%未満にすぎず、最初の発電所ができた1882年から生産性への反映まで約40年もかかったのである。</p>
+<p class="en">Productivity only leapt in the 1920s. Once each machine got its own individual motor and the factory itself was redesigned around the process, the true value of electricity finally showed itself. As of 1899, electric motors accounted for less than 5% of drive power, and from the first power station in 1882 it took some 40 years before electricity showed up in productivity.</p>
+<figure>
+<svg viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Steam-era layout versus redesigned factory">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="364" height="288" fill="#EFEAE0"/>
+<text x="24" y="36" font-size="13" font-weight="bold" fill="#1C2733">蒸気時代のレイアウト</text>
+<text x="24" y="52" font-size="9.5" fill="#5A6A7D">Steam-era layout: swap the power source only</text>
+<text x="190" y="74" font-size="11" fill="#1C2733" text-anchor="middle">中央の動力源をモーターに替えただけ</text>
+<circle cx="190" cy="104" r="24" fill="#14508C"/>
+<circle cx="190" cy="104" r="9" fill="#F5B301"/>
+<line x1="40" y1="140" x2="340" y2="140" stroke="#1C2733" stroke-width="3"/>
+<circle cx="70" cy="140" r="6" fill="#1C2733"/>
+<circle cx="190" cy="140" r="6" fill="#1C2733"/>
+<circle cx="310" cy="140" r="6" fill="#1C2733"/>
+<line x1="70" y1="140" x2="70" y2="196" stroke="#1C2733" stroke-width="2"/>
+<line x1="190" y1="140" x2="190" y2="196" stroke="#1C2733" stroke-width="2"/>
+<line x1="310" y1="140" x2="310" y2="196" stroke="#1C2733" stroke-width="2"/>
+<text x="190" y="162" font-size="10" fill="#5A6A7D" text-anchor="middle">シャフトとベルトで各機械へ</text>
+<rect x="32" y="196" width="76" height="44" fill="#FFFFFF" stroke="#5A6A7D"/>
+<rect x="152" y="196" width="76" height="44" fill="#FFFFFF" stroke="#5A6A7D"/>
+<rect x="272" y="196" width="76" height="44" fill="#FFFFFF" stroke="#5A6A7D"/>
+<text x="70" y="223" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">機械</text>
+<text x="190" y="223" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">機械</text>
+<text x="310" y="223" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">機械</text>
+<text x="24" y="266" font-size="11.5" font-weight="bold" fill="#B3402A">生産性は上がらなかった</text>
+<text x="24" y="282" font-size="9.5" fill="#5A6A7D">Productivity did not rise</text>
+<rect x="388" y="8" width="364" height="288" fill="#EAF0F7"/>
+<text x="404" y="36" font-size="13" font-weight="bold" fill="#1C2733">再設計：機械ごとにモーター</text>
+<text x="404" y="52" font-size="9.5" fill="#5A6A7D">Redesigned: a motor on every machine</text>
+<circle cx="446" cy="102" r="11" fill="#F5B301" stroke="#1C2733"/>
+<circle cx="578" cy="102" r="11" fill="#F5B301" stroke="#1C2733"/>
+<circle cx="710" cy="102" r="11" fill="#F5B301" stroke="#1C2733"/>
+<rect x="404" y="120" width="84" height="56" fill="#FFFFFF" stroke="#14508C" stroke-width="2"/>
+<rect x="536" y="120" width="84" height="56" fill="#FFFFFF" stroke="#14508C" stroke-width="2"/>
+<rect x="668" y="120" width="84" height="56" fill="#FFFFFF" stroke="#14508C" stroke-width="2"/>
+<text x="446" y="153" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">機械</text>
+<text x="578" y="153" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">機械</text>
+<text x="710" y="153" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">機械</text>
+<line x1="490" y1="148" x2="528" y2="148" stroke="#14508C" stroke-width="2"/>
+<polygon points="528,143 536,148 528,153" fill="#14508C"/>
+<line x1="622" y1="148" x2="660" y2="148" stroke="#14508C" stroke-width="2"/>
+<polygon points="660,143 668,148 660,153" fill="#14508C"/>
+<text x="404" y="206" font-size="11" fill="#1C2733">各機械に個別モーターを取り付け、</text>
+<text x="404" y="224" font-size="11" fill="#1C2733">工程に合わせて工場そのものを再設計</text>
+<text x="404" y="266" font-size="11.5" font-weight="bold" fill="#2E7D4F">1920年代に生産性が跳ねた</text>
+<text x="404" y="282" font-size="9.5" fill="#5A6A7D">Productivity leapt in the 1920s</text>
+<text x="8" y="320" font-size="11" fill="#5A6A7D">動力源だけ替えても、レイアウトが旧時代のままでは何も変わらない。</text>
+<text x="8" y="336" font-size="9.5" fill="#5A6A7D">Swap the power source alone, and with the layout stuck in the old era, nothing changes.</text>
+</g></svg>
+<figcaption><span class="ja">図1：モーターに替えただけの工場と、工程ごと再設計した工場</span><span class="en">Figure 1: A factory that merely swapped in a motor, versus one redesigned around the process.</span></figcaption>
+</figure>
+<p class="ja">Addyの読みは鋭い。現代の開発チームは今、AIエージェントに対して同じことをしている、と彼は言う。計画も機能も従来のまま、「これで3倍速くなるはずだ」とだけ期待しているのだ。</p>
+<p class="en">Addy's reading is sharp. Today's development teams, he says, are doing exactly the same thing to AI agents: plans and features unchanged from before, with the sole expectation that "this should make us three times faster."</p>
+<p class="ja">ここで、Alphabetのムーンショット工場「X」の責任者であるAstro Tellerの言葉が効いてくる。「10X can be easier than 10 percent（10倍は10%より易しい）」。10%の改善は既存の枠組みの中で汗をかく話だが、10倍となると枠組みそのものを変えざるを得なくなる。</p>
+<p class="en">This is where the words of Astro Teller, who leads X, Alphabet's moonshot factory, land with force: "10X can be easier than 10 percent." A 10 percent improvement is a matter of sweating inside the existing framework; a 10x improvement leaves you no choice but to change the framework itself.</p>
+<p class="ja">では、AIエージェントに対する野心をどう広げればいいのか。Addyは、Felix Riesebergの「野心の4軸」を土台にしている。</p>
+<p class="en">So how do you widen your ambition toward AI agents? Addy builds on Felix Rieseberg's "four axes of ambition."</p>
+<ul class="compact">
+<li><span class="ja">Speed（速さ）</span><span class="en">Speed</span></li>
+<li><span class="ja">Altitude（高さ：タスクではなく成果を頼む）</span><span class="en">Altitude (height: ask for outcomes, not tasks)</span></li>
+<li><span class="ja">Depth（深さ：その分野のトップ専門家の水準で）</span><span class="en">Depth (depth: at the level of the field's top experts)</span></li>
+<li><span class="ja">Range（範囲：普段は手を出さない分野まで）</span><span class="en">Range (range: into fields you would normally never touch)</span></li>
+</ul>
+<p class="ja">Addyはこれを「2倍／5倍／10倍／100倍」という倍率に翻訳し、倍率ごとに別のボトルネックで壊れると説く。2倍側がSpeedに対応し、100倍側がRangeに対応する。「ちょっと速くする（2倍）」だけでは、蒸気機関のベルトを少し速く回しているだけなのだ。</p>
+<p class="en">Addy translates these into multipliers — 2x, 5x, 10x, 100x — and argues that each multiplier breaks at a different bottleneck. The 2x end corresponds to Speed; the 100x end to Range. Merely "going a little faster (2x)" is just spinning the steam engine's belt a bit quicker.</p>
+<p class="ja">「速度のために設計された」実例として、Addyはエンパイア・ステート・ビルを挙げている。1930年3月17日に着工し、構造が完成したのは1931年4月11日。わずか410日で、予定より12日早かった。1931年5月1日には開業している。既存のやり方を急いだのではなく、速度を前提に設計し直した結果だ。</p>
+<p class="en">As an example of something "designed for speed," Addy cites the Empire State Building. Construction began on March 17, 1930, and the structure was completed on April 11, 1931 — just 410 days, 12 days ahead of schedule. It opened on May 1, 1931. That was not the result of hurrying the old way of working; it was the result of redesigning from the premise of speed.</p>
+<p class="ja">これを現代の開発現場に落とすため、Addyは「見積もりを30で割る」という演習を提案している。たとえばSSO（シングルサインオン）導入の見積もりを30で割ってみると、本当の制約が浮かび上がる。足を引っ張っていたのは実装作業ではなく、セキュリティレビューと顧客側IT管理者との調整だったのだ。</p>
+<p class="en">To bring this down to the modern development floor, Addy proposes an exercise: "divide your estimate by 30." Take the estimate for introducing SSO (single sign-on) and divide it by 30, and the real constraint floats to the surface. What had been holding things back was not the implementation work — it was the security review and the coordination with the customer's IT administrators.</p>
+<p class="ja">「バックログの上位50件を1か月で出すとしたらどうするか？」という問いも、チームの前提を揺さぶる。そしてAddyは、会議室で時間をつぶす私たちに痛快な一言を放つ。「作る時間より会議の時間が長いなら、その会議をするな」。ぐうの音も出ない正論である。</p>
+<p class="en">"What would it take to ship the top 50 items in the backlog in one month?" — that question likewise shakes a team's assumptions. And to those of us idling away time in meeting rooms, Addy fires off a delightful line: "If the meeting takes longer than building it would, don't have the meeting." An argument so right you cannot make a sound.</p>
+<h2 class="ja">スロップが1,000倍安くなった世界の、本当のボトルネック</h2>
+<h2 class="en">The Real Bottleneck in a World Where Slop Got 1,000x Cheaper</h2>
+<p class="ja">「よし、今日からAIエージェントに100倍の野心でコードを書かせまくろう！」と意気込んだ人は、少し待ってほしい。アクセルをベタ踏みした先には別の壁がある。</p>
+<p class="en">If you are now fired up — "Right, from today I'll have AI agents write code with 100x ambition!" — hold on a moment. Floor the accelerator, and there is another wall waiting ahead.</p>
+<p class="ja">Addyはこう言う。ボトルネックは「生産」から「検証」へ移った、と。</p>
+<p class="en">Addy puts it this way: the bottleneck has moved from "production" to "verification."</p>
+<p class="ja">AIエージェントによって、コードや機能を生み出すコストは劇的に下がった。だが同時に、出来の悪い生成物（スロップ）も2年前より1,000倍安く作れるようになったとAddyは主張する。生産力が爆発すれば、ゴミも同じ速度で増えるのだ。</p>
+<p class="en">AI agents have driven the cost of producing code and features down dramatically. But at the same time, Addy argues, badly made output — slop — has become 1,000 times cheaper to produce than it was two years ago. When production explodes, the garbage grows at the same speed.</p>
+<p class="ja">ここでAddyが持ち出す「印刷機の比喩」が秀逸だ。印刷機の発明後、本は劇的に安くなった。しかし、まったく同じ速さで「デタラメ」も安くなった。編集者、信頼できる出版社、査読付き学術誌といった「検証の基盤」ができるまでには、数世紀もの時間がかかったのである。</p>
+<p class="en">Here Addy brings out his superb "printing press analogy." After the invention of the printing press, books became dramatically cheaper. But "nonsense" became cheaper at exactly the same speed. It took centuries before a "verification infrastructure" — editors, trustworthy publishers, peer-reviewed journals — came into being.</p>
+<p class="ja">今の私たちが直面しているのは、まさに印刷機直後のカオスだ。だからこそAddyは、目標は「10倍の生産」ではなく「10倍の検証済み生産」でなければならないと強調する。</p>
+<p class="en">What we face today is precisely the chaos right after the printing press. That is why Addy insists the goal must not be "10x production" but "10x verified production."</p>
+<p class="ja">Addyの言う「検証」は3つのことに整理される。</p>
+<p class="en">Addy's "verification" comes down to three things.</p>
+<ul class="compact">
+<li><span class="ja">成果物が正しいか確かめること</span><span class="en">Checking that the output is correct</span></li>
+<li><span class="ja">出す価値があるか決めること</span><span class="en">Deciding whether it is worth shipping</span></li>
+<li><span class="ja">ダメなら殺すこと</span><span class="en">Killing it if it is no good</span></li>
+</ul>
+<p class="ja">特に3つ目が重要だ。人間が1か月かけて書いたコードには愛着が湧くし、「せっかく作ったんだから」とリリースしたくなる。だが、エージェントが数時間で作ったプロトタイプに未練を抱く必要はない。検証とは、作ったものを愛でることではなく、容赦なく間引くことなのである。</p>
+<p class="en">The third is especially important. Code a human spent a month writing inspires attachment; you want to release it because "we went to all that trouble." But there is no need to cling to a prototype an agent made in a few hours. Verification is not cherishing what you made — it is thinning it out without mercy.</p>
+<h2 class="ja">金曜日に胸を張れる機能は何本か</h2>
+<h2 class="en">How Many Features Could You Ship with Pride on Friday?</h2>
+<p class="ja">では、実際にどうやって検証を回すのか。Addyが示す実務のフレームワークが「テストファネル」だ。</p>
+<p class="en">So how do you actually run verification in practice? The practical framework Addy offers is the "test funnel."</p>
+<p class="ja">まず、実プロトタイプを10本つくる。会議室のホワイトボードではなく、動くものを10本だ。次に、自分たちで使う（ドッグフード）段階で半分を殺す。生き残ったものを5人のユーザーテストにかけ、フェイクドアや小規模コホートで反応を見て、最後にA/Bテストへ進む。</p>
+<p class="en">First, build 10 real prototypes — not whiteboard sketches in a meeting room, but 10 working things. Next, at the stage of using them yourselves (dogfooding), kill half of them. Put the survivors through a five-person user test, gauge reactions with fake doors and small cohorts, and finally advance to A/B testing.</p>
+<figure>
+<svg viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The test funnel and Kohavi's breakdown">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="470" height="288" fill="#EFEAE0"/>
+<text x="24" y="36" font-size="13" font-weight="bold" fill="#1C2733">テストファネル</text>
+<text x="24" y="52" font-size="9.5" fill="#5A6A7D">The test funnel: build many, kill most</text>
+<rect x="28" y="64" width="430" height="30" fill="#14508C"/>
+<text x="243" y="84" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">実プロトタイプ 10本</text>
+<rect x="67" y="101" width="352" height="30" fill="#14508C" opacity="0.88"/>
+<text x="243" y="121" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ドッグフードで半分を殺す → 5本</text>
+<rect x="99" y="138" width="288" height="30" fill="#14508C" opacity="0.76"/>
+<text x="243" y="158" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5人ユーザーテスト</text>
+<rect x="127" y="175" width="232" height="30" fill="#14508C" opacity="0.64"/>
+<text x="243" y="195" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">フェイクドア／小規模コホート</text>
+<rect x="152" y="212" width="182" height="30" fill="#14508C" opacity="0.52"/>
+<text x="243" y="232" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">A/Bテスト</text>
+<rect x="143" y="249" width="200" height="32" fill="#F5B301"/>
+<text x="243" y="270" font-size="11.5" font-weight="bold" fill="#0B2545" text-anchor="middle">金曜日に出せる本番機能</text>
+<rect x="494" y="8" width="258" height="288" fill="#F3E9E9"/>
+<text x="510" y="36" font-size="13" font-weight="bold" fill="#1C2733">Kohaviの内訳</text>
+<text x="510" y="52" font-size="9.5" fill="#5A6A7D">Kohavi's breakdown of ideas</text>
+<rect x="510" y="64" width="226" height="30" fill="#2E7D4F"/>
+<text x="623" y="84" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">改善 3分の1</text>
+<rect x="510" y="101" width="226" height="30" fill="#8A8F98"/>
+<text x="623" y="121" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">横ばい 3分の1</text>
+<rect x="510" y="138" width="226" height="30" fill="#B3402A"/>
+<text x="623" y="158" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">悪化 3分の1</text>
+<text x="510" y="196" font-size="11" fill="#1C2733">Amazonでは実験の半分が</text>
+<text x="510" y="212" font-size="11" fill="#1C2733">改善を示せなかった</text>
+<text x="510" y="234" font-size="9.5" fill="#5A6A7D">At Amazon, half of all experiments</text>
+<text x="510" y="248" font-size="9.5" fill="#5A6A7D">showed no improvement</text>
+<text x="8" y="320" font-size="11" fill="#5A6A7D">作る速さより、殺す仕組みが本当の速度を決める。</text>
+<text x="8" y="336" font-size="9.5" fill="#5A6A7D">The machinery for killing — not building speed — sets your real speed.</text>
+</g></svg>
+<figcaption><span class="ja">図2：テストファネルと、Kohaviの「3分の2はハズレ」という内訳</span><span class="en">Figure 2: The test funnel, and Kohavi's breakdown — two-thirds of ideas miss.</span></figcaption>
+</figure>
+<p class="ja">「半分も殺すなんてもったいない」と思うかもしれない。だが、実験プラットフォームの専門家であるRonny Kohaviの数字を見れば、半分残るほうが楽観的なくらいだとわかる。</p>
+<p class="en">"Killing half of them — what a waste," you may think. But look at the numbers from Ronny Kohavi, an expert on experimentation platforms, and you will see that having half survive is, if anything, the optimistic case.</p>
+<p class="ja">Ronny Kohaviによれば、Amazonでは実験の半分が改善を示せなかった。一般論としては、アイデアの3分の2は狙った指標を改善しないという。内訳は、3分の1が改善、3分の1が横ばい、残りの3分の1が悪化である。人間が自信満々で思いついたアイデアですら、3回に2回はハズレなのだ。AIエージェントが猛スピードで機能を量産しても、的中率が魔法のように上がるわけではない。</p>
+<p class="en">According to Ronny Kohavi, at Amazon, half of all experiments showed no improvement. As a general rule, two-thirds of ideas do not improve the metric they target. The breakdown: one-third improve, one-third stay flat, and the remaining one-third make things worse. Even ideas humans come up with, full of confidence, miss two times out of three. AI agents mass-producing features at tremendous speed does not magically raise the hit rate.</p>
+<p class="ja">だからこそ、大量に作り、大量に殺し、本当に価値のあるものだけを高速に見つけ出す仕組みが不可欠になる。蒸気機関の発想で「1本の機能を完璧に計画して3倍速く作る」のではなく、10本つくって5本を即座に葬り去る工場へと、開発のやり方そのものを再設計するのだ。</p>
+<p class="en">That is exactly why a mechanism for making in volume, killing in volume, and rapidly finding the few things of real value becomes indispensable. Not the steam-era mindset of "plan one feature perfectly and build it three times faster," but a redesign of development itself into a factory that builds 10 and immediately buries 5.</p>
+<p class="ja">Addyは最後に、こんな問いかけを突きつけている。</p>
+<p class="en">Finally, Addy confronts us with this question.</p>
+<p class="ja">「エージェントが尤もらしい機能を50本書いたとして、金曜日に本番へ出して『これが私の製品です』と言えるのは何本か。50本ではない。それがあなたの本当の速度だ」</p>
+<p class="en">"Suppose an agent writes 50 plausible features. How many of them could you ship to production on Friday and say, 'This is my product'? Not 50. That number is your real speed."</p>
+<p class="ja">月曜日にAIへ雑用を頼む前に、金曜日の自分を想像してみてほしい。胸を張って世に出せるその数字こそが、あなたの野心の現在地である。</p>
+<p class="en">Before you hand the AI a chore on Monday, picture yourself on Friday. That number — the ones you can proudly release into the world — is exactly where your ambition stands today.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> ボトルネックはモデルの頭の中じゃない。頼む側の見積もりと、金曜日に胸を張って出せる本数の中にある。</span><span class="en"><strong>Editor's One-Liner:</strong> The bottleneck is not inside the model. It lives in your estimate — and in how many of those fifty features you would proudly ship on Friday.</span></div>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources &amp; References</h3>
+<ul class="src">
+<li><span class="ja">Your Ambition is your Agent's Bottleneck（Addy Osmani、X Article）</span><span class="en">Your Ambition is your Agent's Bottleneck (Addy Osmani, X Article)</span> <a href="https://x.com/addyosmani/status/2128026328871952420">x.com/addyosmani/status/2128026328871952420</a></li>
+<li><span class="ja">The Dynamo and the Computer（Paul A. David、American Economic Review 80(2), 1990）</span><span class="en">The Dynamo and the Computer (Paul A. David, American Economic Review 80(2), 1990)</span></li>
+<li><span class="ja">We choose to go to the moon: Lessons from X（Astro Teller、Google公式ブログ、2019）</span><span class="en">We choose to go to the moon: Lessons from X (Astro Teller, official Google blog, 2019)</span></li>
+<li><span class="ja">Ronny Kohaviの講演資料（Amazonでは実験の半分が改善を示せなかった）</span><span class="en">Talk materials by Ronny Kohavi (at Amazon, half of all experiments showed no improvement)</span></li>
+<li><span class="ja">How to be more ambitious: A tutorial for humans with models（Felix Rieseberg、2026年10月13日）</span><span class="en">How to be more ambitious: A tutorial for humans with models (Felix Rieseberg, October 13, 2026)</span></li>
+<li>当ブログ関連記事： <a href="../be-more-ambitious/">Blog 030「「もっと野心的になれ」は根性論じゃなかった ― Felix Riesebergの野心チュートリアルと /sharpen」</a></li>
+<li>当ブログ関連記事： <a href="../everyone-a-founder/">Blog 056「「内面を変えよ」の次は「構造で殴れ」――150万回読まれたAI時代の『全員創業者』論をファクトチェックしてみたら」</a></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 063 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../design-the-brakes/">Blog 062「今後18か月が世紀を決める」のに、AI安全性の成績表は最高でも『C+』</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../design-the-brakes/">Blog 062 "The Next 18 Months Will Decide the Century" — Yet AI Safety's Best Grade Is a C+</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
