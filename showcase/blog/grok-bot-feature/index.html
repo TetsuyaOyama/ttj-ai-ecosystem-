@@ -71,12 +71,12 @@ td .en,li .en{margin-top:6px}
 
 <p class="lead ja">もしあなたの部下が、1日に285回も「メール来てますか？」「まだですね、異常なしです！」と報告しに来たらどうだろう。真面目なのは認めるが、さすがに仕事にならない。しかも、報告のたびに給料（トークン）が発生するとなれば、経理担当者は頭を抱えるはずだ。</p>
 <p class="lead en">Imagine an employee who checks in 285 times a day: “Any new mail?” “Nothing yet, all clear!” Diligent, sure — but unworkable. And if every check-in costs salary (tokens), accounting would clutch its head.</p>
-<p class="ja">これまでの「自律型AIエージェント」の多くは、実はこれに似た働き方をしていた。決まった時刻にアプリを巡回し、「新しい仕事はあるかな？」と確認し続ける方式である。そんな「真面目すぎる空振り問題」に対し、実に割り切った解決策を提示したのがGrok Botだ。2026年12月1〜2日にかけてGrok Bot公式アカウント（@bot）が発表した内容と、実践者のガイドをもとに、その特徴や他のAIとの位置付け、そして「できないこと」までを冷静に整理してみよう。</p>
-<p class="en">Many “autonomous AI agents” have worked exactly like that: patrolling apps on a schedule, asking “anything new?” over and over. Grok Bot offers a bluntly simple answer to this over-earnest empty-check problem. Drawing on the official @bot announcements of December 1–2, 2026 and a practitioner’s guide, let us sort out what it does, where it sits among AI agents, and what it cannot do.</p>
+<p class="ja">これまでの「自律型AIエージェント」の多くは、実はこれに似た働き方をしていた。決まった時刻にアプリを巡回し、「新しい仕事はあるかな？」と確認し続ける方式である。そんな「真面目すぎる空振り問題」に対し、実に割り切った解決策を提示したのが、xAIのエージェント「Grok Bot」だ。2026年12月1〜2日にかけてGrok Bot公式アカウント（@bot）が発表した内容と、実践者のガイドをもとに、その特徴や他のAIとの位置付け、そして「できないこと」までを冷静に整理してみよう。</p>
+<p class="en">Many “autonomous AI agents” have worked exactly like that: patrolling apps on a schedule, asking “anything new?” over and over. Grok Bot, xAI’s agent, offers a bluntly simple answer to this over-earnest empty-check problem. Drawing on the official @bot announcements of December 1–2, 2026 and a practitioner’s guide, let us sort out what it does, where it sits among AI agents, and what it cannot do.</p>
 <h2 class="ja">「仕事があるときだけ起きる」という潔い仕組み</h2>
 <h2 class="en">The Clean Idea: Wake Only When There Is Work</h2>
-<p class="ja">Grok Bot公式アカウント（@bot）は2026年12月1〜2日、その動作原理について次のように発表している。「Grok Botはイベントが起きた瞬間に動く。見込み客から返信が来た、請求書が支払われた、チームメイトからSlackが来た――その瞬間にBotが作業を始める。アプリをスケジュールで巡回確認する方式ではない」。この投稿は457,233回表示、4,914いいね、1,655ブックマークと、大きな反響を呼んだ。</p>
-<p class="en">The official account (@bot) explained the principle on December 1–2: “Grok Bot acts as soon as an event happens. A prospect replies, an invoice gets paid, a teammate Slacks you — and Bot starts work right away, instead of checking your apps on a schedule.” The post drew 457,233 views, 4,914 likes and 1,655 bookmarks.</p>
+<p class="ja">Grok Bot公式アカウント（@bot）は2026年12月1日（日本時間では2日未明）、その動作原理について次のように発表している。「Grok Botはイベントが起きた瞬間に動く。見込み客から返信が来た、請求書が支払われた、チームメイトからSlackが来た――その瞬間にBotが作業を始める。アプリをスケジュールで巡回確認する方式ではない」。この投稿は457,233回表示、4,914いいね、1,655ブックマークと、大きな反響を呼んだ（数値は編集部の確認時点のもの）。</p>
+<p class="en">The official account (@bot) explained the principle on December 1, 2026 (early on December 2, Japan time): “Grok Bot acts as soon as an event happens. A prospect replies, an invoice gets paid, a teammate Slacks you — and Bot starts work right away, instead of checking your apps on a schedule.” The post drew 457,233 views, 4,914 likes and 1,655 bookmarks (figures as of the editors’ check).</p>
 <p class="ja">仕組み自体はシンプルだ。5分おきに郵便受けをのぞきに行くのではなく、玄関のチャイムが鳴ったときだけ立ち上がる。つまり、「イベント駆動型」である。</p>
 <p class="en">The mechanism is simple. Instead of peeking into the mailbox every five minutes, you stand up only when the doorbell rings. In a word: event-driven.</p>
 <p class="ja">これが実務でどれほどの差を生むのか。公式の続報で明かされた具体例が強烈だ。「Botは仕事があるときにだけ目覚めるので、トークン消費が少ない。たとえば当社の人事受付ルーチンは、1日285回のチェックから、新着メールが来たときの12回の実行になり、トークン使用量が94%削減された」。1日285回のチェックが、12回の実行に。トークン使用量は94%削減された。従来と比べ、273回分もの確認作業が不要になった計算だ。</p>
@@ -101,10 +101,10 @@ td .en,li .en{margin-top:6px}
 </figure>
 <p class="ja">人間でいえば、普段はこたつで寝ているのに、大事な通知音には0.1秒で反応し、きっちり仕事を片付けるタイプである。ズボラに見えるかもしれないが、コスト効率という点では、究極の合理主義だ。</p>
 <p class="en">In human terms: the type who naps under the kotatsu all day yet reacts to the one important notification sound in 0.1 seconds and finishes the job properly. It may look lazy; in cost efficiency, it is the ultimate rationalism.</p>
-<h2 class="ja">実践者はどう使っているのか？「90%自動化」の中身</h2>
-<h2 class="en">How a Practitioner Uses It: Inside the “90% Automation” Claim</h2>
-<p class="ja">実際のユーザーは、Grok Botをどう活用しているのだろうか。注目したいのが、Brandon Chin氏（@BentoBoiNFT）が2026年12月1日に公開したX Article『How I Got 1M+ Impressions on X Using Grok Bot (Full Guide)』だ。こちらも36,506回表示、535ブックマークと、高い関心を集めている。</p>
-<p class="en">How do real users put it to work? Brandon Chin (@BentoBoiNFT) published an X Article on December 1, “How I Got 1M+ Impressions on X Using Grok Bot (Full Guide)” — itself drawing 36,506 views and 535 bookmarks.</p>
+<h2 class="ja">実践者はどう使っているのか？「90%自動化」の主張と、その留保</h2>
+<h2 class="en">How a Practitioner Uses It: The “90% Automation” Claim — and Its Caveats</h2>
+<p class="ja">実際のユーザーは、Grok Botをどう活用しているのだろうか。注目したいのが、Brandon Chin氏（@BentoBoiNFT）が2026年12月1日に公開したX Article『How I Got 1M+ Impressions on X Using Grok Bot (Full Guide)』だ。こちらも36,506回表示、535ブックマークと、高い関心を集めている（編集部確認時点）。</p>
+<p class="en">How do real users put it to work? Brandon Chin (@BentoBoiNFT) published an X Article on December 1, “How I Got 1M+ Impressions on X Using Grok Bot (Full Guide)” — itself drawing 36,506 views and 535 bookmarks (as of the editors’ check).</p>
 <p class="ja">記事の導入部によると、同氏はX投稿歴5年以上でありながら、コンテンツ調査はどうしても「ゴミの中を何時間もスクロールする」作業になりがちだったという。そこでGrok Botをセットアップし、アイデアの発見と「自分の声でのツイート下書き作成」を任せることで、Xコンテンツの90%を自動化したと主張している。ちなみに、著者自身の返信投稿もGrok Botで作っているとのこと（"Yes all grok bot"）。徹底している。</p>
 <p class="en">In the introduction, Chin — posting on X for over five years — says content research still tended to become hours of scrolling through trash. So he built a Grok Bot setup that finds ideas and drafts tweets in his own voice, claiming it automates 90% of his X content. Even his replies are made with Grok Bot (“Yes all grok bot”). Thorough, indeed.</p>
 <p class="ja">ただし、ここで「なるほど、Grok Botを入れればX運用が90%自動化されて100万インプレッション取れるのか！」と鵜呑みにするのは早計だ。あくまで著者本人の主張であり、もともとのアカウント運用歴（5年以上）やセットアップの工夫など、前提条件も大きい。むしろ注目すべきは、「完全放置で勝手に投稿させる」のではなく、「アイデア発見と下書き作成」を任せる設計になっている点だ。ここに、Grok Botの現実的な使いどころを考えるうえでの重要なヒントがある。</p>
@@ -130,8 +130,8 @@ td .en,li .en{margin-top:6px}
 <p class="en"><strong>2. It pairs with humans rather than replacing them.</strong> Even in Chin’s guide, what is delegated is idea-finding and drafting. The design philosophy visible here is not “hand everything over,” but “let the bot draft; let the human confirm and decide.” For outward-facing posts or customer replies, where mistakes are costly, keeping a human final check is the realistic setup.</p>
 <h2 class="ja">「働きすぎないAI」という選択肢</h2>
 <h2 class="en">The Option of an AI That Doesn’t Overwork</h2>
-<p class="ja">「1日285回のチェックが12回になり、トークンが94%減った」という数字は、AIエージェントの進化における興味深い方向性を示している。「どれだけ賢く長時間動くか」だけでなく、「どれだけ無駄に動かず、必要な瞬間だけ正確に働くか」という方向だ。もちろん、魔法のように何でも自動で片付けてくれるわけではない。トリガーの設定もアプリ接続も必要だし、人間によるチェックも手放せない。それでも、空振り確認でトークンを溶かし続ける毎日に疲れているなら、この省エネな相棒は、一度試してみる価値がありそうだ。</p>
-<p class="en">“285 checks became 12 runs, tokens down 94%” points to an interesting direction in agent evolution: not only “how smartly and how long can it run,” but “how little it moves — and how precisely it works at the moment that matters.” It is no magic wand: triggers and app connections must be set up, and human checks remain. Still, if you are tired of melting tokens on empty checks, this energy-saving partner may be worth a try.</p>
+<p class="ja">「1日285回のチェックが12回になり、トークンが94%減った」という数字は、AIエージェントの進化における興味深い方向性を示している。「どれだけ賢く長時間動くか」だけでなく、「どれだけ無駄に動かず、必要な瞬間だけ正確に働くか」という方向だ。もちろん、魔法のように何でも自動で片付けてくれるわけではない。トリガーの設定もアプリ接続も必要だし、人間によるチェックも手放せない。それでも、空振り確認でトークンを溶かし続ける毎日に疲れているなら、この省エネな相棒は、一度試してみる価値がありそうだ。なお、この仕組みは2026年11月30日付の公式Changelog（バージョン1.4.0）に掲載され、12月1日から段階的に提供が始まったものだ。給料は、仕事をした分だけ払えばいい。呼び鈴が鳴った瞬間、番犬は寝ていたのではなく、ずっと耳を澄ませていたのだと分かる。</p>
+<p class="en">“285 checks became 12 runs, tokens down 94%” points to an interesting direction in agent evolution: not only “how smartly and how long can it run,” but “how little it moves — and how precisely it works at the moment that matters.” The feature appeared in the official changelog as version 1.4.0 (dated November 30, 2026) and began rolling out gradually on December 1. It is no magic wand: triggers and app connections must be set up, and human checks remain. Still, if you are tired of melting tokens on empty checks, this energy-saving partner may be worth a try. You only need to pay for the work actually done. The moment the doorbell rings, you realize the watchdog wasn’t asleep at all — it had been listening all along.</p>
 <p class="ja">AIの優秀さは、稼働時間の長さだけでは測れない。仕事がなければ寝ている。必要な瞬間に起きて、きっちり仕事をする。どうやらAIの世界でも、働きすぎないことが、優秀さのひとつになりつつあるようだ。</p>
 <p class="en">An AI’s excellence is not measured by hours awake. No work? It sleeps. The moment comes? It rises and delivers. In the AI world, too, not overworking is becoming a form of excellence.</p>
 <div class="callout">
@@ -144,7 +144,7 @@ td .en,li .en{margin-top:6px}
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources</h3>
 <ul class="src">
-<li>Grok Bot公式アカウント（@bot）の発表投稿（X、2026-12-01〜02） <a href="https://x.com/bot/status/2127825509849743636">x.com/bot</a></li>
+<li>Grok Bot公式アカウント（@bot）の発表投稿（X、2026-12-01） <a href="https://x.com/bot/status/2127825509849743636">x.com/bot</a> ／ 同・続報（人事受付ルーチンの具体例、285回→12回・94%削減） <a href="https://x.com/bot/status/2127825511091179534">x.com/bot</a></li>
 <li>Brandon Chin氏（@BentoBoiNFT）「How I Got 1M+ Impressions on X Using Grok Bot (Full Guide)」（X Article、2026-12-01） <a href="https://x.com/bentoboinft/status/2127550304225001555">x.com/bentoboinft</a></li>
 </ul>
 </div></main>
