@@ -70,15 +70,15 @@ td .en,li .en{margin-top:6px}
 <h1 class="en">“I Heard It From a Few People” Won’t End the World</h1>
 <p class="sub ja">― 「AIがRSA-2048を破った」噂を、冷静に因数分解してみた ―</p>
 <p class="sub en">— Factoring the “AI Broke RSA-2048” Rumor, Calmly</p>
-<p class="meta ja">元ネタ: Franz Bruckhoff の投稿群と一連の報道（2026-11）／ ／ 事実検証: 編集部（2026-12-01）／ 追記: 2026-12-02</p>
-<p class="meta en">Source material: Franz Bruckhoff’s posts and subsequent reporting (Nov 2026) / Expansion ideas: Gemini 4 Neon / Fact-check: the editors (2026-12-01). Note: text inside figures is in Japanese; captions are translated.</p>
+<p class="meta ja">元ネタ: Franz Bruckhoff の投稿群と一連の報道（2026-11）／ 事実検証: 編集部（2026-12-01）／ 追記: 2026-12-02</p>
+<p class="meta en">Source material: Franz Bruckhoff’s posts and subsequent reporting (Nov 2026) / Fact-check: the editors (2026-12-01). Note: text inside figures is in Japanese; captions are translated.</p>
 </div></header>
 <main><div class="wrap">
 <figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
 
 
 <p class="lead ja">2026年11月末、Xのタイムラインがざわついた。「フロンティアAIラボのひとつが、2048ビットRSAを破ったらしい」。銀行もウォレットもパスワード金庫も守る現代の錠前が、AIに開けられた――という噂だ。Elon Musk まで「何人かから聞いた」と反応し、火に油が注がれた。</p>
-<p class="lead en">In late November 2026, X lit up: “One of the frontier AI labs has apparently cracked 2048-bit RSA.” The lock that guards bank accounts, wallets and password vaults, picked by an AI — that was the rumor. Elon Musk poured fuel on it with a four-word reply: “Heard this from a few people.”</p>
+<p class="lead en">In late November 2026, X lit up: “One of the frontier AI labs has apparently cracked 2048-bit RSA.” The lock that guards bank accounts, wallets and password vaults, picked by an AI — that was the rumor. Elon Musk poured fuel on it with a seven-word reply: “I’ve heard this from a few people.”</p>
 <p class="ja">だが、暗号の世界には美しいルールがある。<strong>因数分解は、証明が一瞬で終わる</strong>。破ったのなら、2つの素数を並べて見せればいい。掛け算すれば誰でも1秒で確かめられる。金庫を破ったと自慢するなら、中身を見せれば済む話だ。では、その素数はどこにあるのか。答え：<strong>どこにもない</strong>。公開された証拠は、2026年12月1日現在、ゼロである。</p>
 <p class="en">But cryptography has a beautiful rule: <strong>factoring is self-verifying</strong>. If you broke it, just show the two prime factors. Anyone can multiply them and check in one second. If you boast about cracking the vault, show what was inside. So where are the primes? Answer: <strong>nowhere</strong>. As of December 1, 2026, the published evidence is exactly zero.</p>
 
@@ -174,19 +174,19 @@ td .en,li .en{margin-top:6px}
 <ul class="compact">
 <li><div class="ja"><strong>暗号学者21人が CIRG を結成（11月29日）。</strong>Dan Boneh（Stanford）、Matthew Green（Johns Hopkins）、Yael Tauman Kalai、Vinod Vaikuntanathan（いずれもMIT）らが名を連ねる独立レビュー組織「Cryptography Incident Review Group」が公開された。目的は、暗号解読の進展が出たときに「どう開示し、影響を受ける側へどう伝え、どう備えるか」を助言すること。ただし最初の公式声明は11月30日時点で「近日公開（forthcoming）」のままで、まだ出ていない。Weis がリンクを共有したことで「Anthropic の発表だ」と誤読が広がり、本人が「独立組織であり、発表ではない」と火消しに回った。</div>
 <div class="en"><strong>21 cryptographers form CIRG (Nov 29).</strong> The independent Cryptography Incident Review Group — including Dan Boneh (Stanford), Matthew Green (Johns Hopkins), and Yael Tauman Kalai and Vinod Vaikuntanathan (MIT) — went public. Its job: advise on how future cryptanalytic advances should be disclosed, communicated to those affected, and prepared for. Its first statement, however, was still listed as “forthcoming” on November 30. Because Weis shared the link, many misread it as an Anthropic announcement; he had to clarify that CIRG is independent and his post was not an announcement.</div></li>
-<li><div class="ja"><strong>当事者周辺から否定寄りの声。</strong>MIT の Vaikuntanathan はオンラインの主張について「一部は誇張、一部は誤り」という趣旨の見解を示したと報じられている。Coinbase や Blockstream の Adam Back からも「差し迫った脅威は観測されていない」という趣旨の反応があった。</div>
-<div class="en"><strong>Pushback from people close to the field.</strong> MIT’s Vaikuntanathan was reported describing the online claims as partly exaggerated and partly wrong. Coinbase and Blockstream’s Adam Back likewise indicated that no immediate threat to crypto security had been observed.</div></li>
+<li><div class="ja"><strong>当事者周辺から否定寄りの声。</strong>MIT の Vaikuntanathan はオンラインの主張について「一部は誇張、一部は誤り」という趣旨の見解を示したと報じられている。Coinbase は11月28日の声明で「主要ブロックチェーンの署名方式への実用的な攻撃は示されていない」とし、Blockstream の Adam Back は、必要になれば Bitcoin は別の署名方式へ移行できると述べた。</div>
+<div class="en"><strong>Pushback from people close to the field.</strong> MIT’s Vaikuntanathan was reported describing the online claims as partly exaggerated and partly wrong. Coinbase said in a November 28 statement that no practical attack had been demonstrated against the signature systems used by major blockchains, while Blockstream’s Adam Back noted that Bitcoin could adopt alternative signature schemes if it ever needed to.</div></li>
 <li><div class="ja"><strong>セキュリティ研究者 Marcus Hutchins の冷や水。</strong>「現行最速の因数分解手法でも、地球上の全GPUを使っても RSA-2048 を1つ割るのに数千年かかるだろう」という趣旨で、無責任な主張だと批判した。</div>
 <div class="en"><strong>Cold water from Marcus Hutchins.</strong> The security researcher argued that even with the fastest current factoring method, all the GPUs on Earth would probably need thousands of years to crack a single RSA-2048 key — and called claims like this irresponsible.</div></li>
 <li><div class="ja"><strong>金融当局まで届いた。</strong>英 Guardian（11月28日）は、イングランド銀行の Andrew Bailey 総裁がこの暗号突破への懸念に言及したことまで報じた。噂がテック界の内輪話を超えた証拠である。</div>
 <div class="en"><strong>It reached financial authorities.</strong> The Guardian (Nov 28) reported that Bank of England Governor Andrew Bailey had addressed fears about the alleged breakthrough — proof the rumor had escaped the tech bubble.</div></li>
-<li><div class="ja"><strong>「11月30日にラボが発表する」という予告は、実現しなかった。</strong>11月30日時点で、Anthropic・OpenAI・Google のいずれからも声明はなく、NIST・CISA など当局の注意喚起も、主要クラウドや認証局による緊急の鍵ローテーションも確認されていない。</div>
-<div class="en"><strong>The predicted November 30 lab announcement never came.</strong> As of November 30, there was no statement from Anthropic, OpenAI or Google, no advisory from NIST or CISA, and no emergency key rotation by major clouds or certificate authorities.</div></li>
+<li><div class="ja"><strong>Aaronson が11月30日のブログで示唆した「本日中にラボが発表する」という予告は、日本時間の11月30日中には実現しなかった（発表は12月1日未明にずれ込んだ。追記参照）。</strong>11月30日時点で、Anthropic・OpenAI・Google のいずれからも声明はなく、NIST・CISA など当局の注意喚起も、主要クラウドや認証局による緊急の鍵ローテーションも確認されていない。</div>
+<div class="en"><strong>The November 30 lab announcement Aaronson had hinted at in his blog that day did not arrive within November 30, Japan time (it slipped to the early hours of December 1 — see the update below).</strong> As of November 30, there was no statement from Anthropic, OpenAI or Google, no advisory from NIST or CISA, and no emergency key rotation by major clouds or certificate authorities.</div></li>
 <li><div class="ja"><strong>そもそも「Anthropic の成果」は格子（lattice）の話かもしれない。</strong>11月16〜17日に MIT で開かれた非公開の Lattice Frontier Workshop のプログラムには「Anthropic の成果を理解する」という枠があり、11月29日に「Discussion」と改名された、という報告がある。格子はポスト量子暗号の基盤技術の系統であり、RSA の因数分解とは別物だ。噂の「爆弾」の正体が、そもそも RSA ですらない可能性が残る。</div>
 <div class="en"><strong>The “Anthropic result” may be about lattices, not RSA.</strong> A closed Lattice Frontier Workshop at MIT (Nov 16–17) reportedly had a program slot titled “Understanding the Anthropic results,” renamed to “Discussion” on November 29. Lattices are the family behind the new post-quantum standards — a different world from RSA factoring. The rumored “bombshell” may not be about RSA at all.</div></li>
 </ul>
-<p class="ja">なお、AIによる暗号解読の「本物の進展」もちゃんと存在する。Anthropic は2026年7月、署名方式の候補 HAWK や、ラウンド数を減らした AES-128 への攻撃を公表している。いずれも実運用システムへの実害はないが、「AIが暗号解読の研究速度を上げている」こと自体は事実だ。噂は誇張でも、方向感まで否定する必要はない。</p>
-<p class="en">Genuine AI cryptanalysis progress exists, too. In July 2026, Anthropic published attacks on the HAWK signature candidate and on reduced-round AES-128. Neither harms deployed systems, but “AI is speeding up cryptanalysis research” is simply true. The rumor is exaggerated; the direction of travel is not imaginary.</p>
+<p class="ja">なお、AIによる暗号解読の「本物の進展」もちゃんと存在する。Anthropic は2026年7月、署名方式の候補 HAWK や、ラウンド数を減らした AES-128 への攻撃を公表している。いずれも実運用システムへの実害はないが、「AIが暗号解読の研究速度を上げている」こと自体は事実だ。噂は誇張でも、方向感まで否定する必要はない。気づけばこの噂、伝言ゲームのルールを律儀に守ったまま世界を一周してしまったわけですが、せめてここを読んだあなたの手元では「元のメモ」に戻しておきましょう。</p>
+<p class="en">Genuine AI cryptanalysis progress exists, too. In July 2026, Anthropic published attacks on the HAWK signature candidate and on reduced-round AES-128. Neither harms deployed systems, but “AI is speeding up cryptanalysis research” is simply true. The rumor is exaggerated; the direction of travel is not imaginary. Somehow, this rumor managed to circle the globe while faithfully playing by the rules of Telephone — so let’s at least restore the original message before it leaves your screen.</p>
 
 <h2 class="ja">まとめ：噂は因数分解できなかったが、教訓は残った</h2>
 <h2 class="en">Conclusion: The Rumor Didn’t Factor, but the Lessons Did</h2>
@@ -197,33 +197,33 @@ td .en,li .en{margin-top:6px}
 <div class="en">What really happened is AI-assisted <strong>acceleration of a classical method</strong> (GPU porting) and new records. Between here and 2048 there is still a ~35-billion-fold cliff.</div></li>
 <li><div class="ja">専門家の慎重な発言が伝言ゲームで「崩壊確定」に化ける過程こそ、この事件のいちばんの教材。Blog 029 の「認知的降伏」を、情報の受け手としてやらかさないことが大事だ。</div>
 <div class="en">How a careful expert statement mutated, telephone-game style, into “collapse confirmed” is the best lesson of the episode. Blog 029’s “cognitive surrender” applies to readers of news, too.</div></li>
-<li><div class="ja">そして対策は噂と切り離して進める。暗号の棚卸しとハイブリッド移行は、NIST の時計（2030／2035）に合わせて淡々と。これが「状況認識パラメータを最大にする」という、元投稿者の最後の一文への、編集部なりの同意である。</div>
-<div class="en">And the countermeasures proceed independently of the rumor: inventory your cryptography and migrate to hybrids, steadily, on NIST’s clock (2030 / 2035). That is our editorial way of agreeing with the original poster’s closing line about setting one’s situational-awareness parameter to maximum.</div></li>
+<li><div class="ja">そして対策は噂と切り離して進める。暗号の棚卸しとハイブリッド移行は、NIST の時計（2030／2035）に合わせて淡々と。これが「状況認識パラメータを最大にする」という、元投稿者の最後の一文への、編集部なりの同意である。なお、編集部の状況認識パラメータも、念のためしばらく DBL_MAX に張り付けたままにしておきます。</div>
+<div class="en">And the countermeasures proceed independently of the rumor: inventory your cryptography and migrate to hybrids, steadily, on NIST’s clock (2030 / 2035). That is our editorial way of agreeing with the original poster’s closing line about setting one’s situational-awareness parameter to maximum. For the record, we’re keeping our own situational awareness parameter pinned to DBL_MAX for the foreseeable future, just in case.</div></li>
 </ul>
 <p class="ja">なお TTJ 本サイトの第22章「暗号の噂と検証 ― RSA-2048は破られたのか」でも同じ事件を扱っている。本記事はその速報・読み物版という位置づけだ。</p>
 <p class="en">Chapter 22 of the main TTJ site, “The Cryptography Rumor, Verified — Was RSA-2048 Really Broken?”, covers the same episode; this article is its fast, readable companion.</p>
 
 <h2 class="ja">追記（2026-12-02）：「爆弾」の正体は、やっぱり格子だった</h2>
 <h2 class="en">Update (Dec 2, 2026): The “Bomb” Was, Indeed, Lattices</h2>
-<p class="ja">本記事の公開翌日、事態が動いた。12月1日、Anthropicが格子暗号に関する理論論文4本を正式に公開したのである。場所は同社のGitHub上の formal-math リポジトリで、Lean 4による機械検証済みの証明（主要命題132件）までセットになっている。本記事が「そもそも『Anthropicの成果』は格子（lattice）の話かもしれない」と仕分けていた通り、噂の「爆弾」の正体はRSAの因数分解ではなく、格子だった。</p>
-<p class="en">The day after this article was published, the story moved. On December 1, Anthropic formally released four theoretical papers on lattice cryptography, hosted in its formal-math repository on GitHub together with machine-checked Lean 4 proofs covering 132 main statements. Just as this article had sorted it — “the Anthropic result may be about lattices, not RSA” — the rumored “bomb” turned out to be lattices, not factoring.</p>
+<p class="ja">本記事の公開直後、事態が動いた。12月1日未明（日本時間。米国時間では11月30日）、Anthropicが格子暗号に関する理論論文4本を正式に公開したのである。場所は同社のGitHub上の formal-math リポジトリで、Lean 4による機械検証済みの証明（主要命題132件）までセットになっている。本記事が「そもそも『Anthropicの成果』は格子（lattice）の話かもしれない」と仕分けていた通り、噂の「爆弾」の正体はRSAの因数分解ではなく、格子だった。</p>
+<p class="en">Right after this article was published, the story moved. In the early hours of December 1, Japan time (November 30 in the US), Anthropic formally released four theoretical papers on lattice cryptography, hosted in its formal-math repository on GitHub together with machine-checked Lean 4 proofs covering 132 main statements. Just as this article had sorted it — “the Anthropic result may be about lattices, not RSA” — the rumored “bomb” turned out to be lattices, not factoring.</p>
 <p class="ja">主論文（283ページ）が報告したのは、未公開のClaudeモデルが発見したという量子アルゴリズムである。ポスト量子暗号の標準 ML-KEM（FIPS 203）と ML-DSA（FIPS 204）の土台にあるモジュール格子問題（Ring-LWE、Module-LWEの一部）を、準多項式時間で解く。鍵サイズが大きくなる極限では、従来知られていた方法より速い。</p>
 <p class="en">The lead paper (283 pages) reports a quantum algorithm, discovered by an unreleased Claude model, that solves certain module-lattice problems (versions of Ring-LWE and Module-LWE) underlying the post-quantum standards ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in quasi-polynomial time — asymptotically faster than previously known methods as key sizes grow.</p>
-<p class="ja">ただし、ここからが大事な留保である。その高速化が効くのは「現実に使われるよりはるかに大きな鍵サイズ」でのみ。標準パラメータ（ML-KEM-512、ML-DSA-44）に適用すると、既知の最良の攻撃よりも桁違いに多くの計算が必要になる。独立レビュー組織CIRG（暗号学者21人）は同時公開した初期評価で、その計算規模を「galactic（銀河級）」と表現し、「今日の実用的脅威はない」と結論づけた。残り3本の論文はむしろ逆方向で、構造を持たない格子への信頼を高める内容であり、古典（非量子）攻撃の改良は報告されていない。暗号メディア The Block の見出しは「完全な肩透かし（a complete nothingburger）」だった。</p>
-<p class="en">Now the crucial caveat. The speedup only appears at key sizes far larger than anyone uses. Applied to the standardized parameters (ML-KEM-512, ML-DSA-44), the method needs vastly more computation than the best previously known attacks. The independent Cryptography Incident Review Group (CIRG, 21 cryptographers), in an initial assessment published alongside, called that scale “galactic” and concluded there is no practical threat today. The other three papers point the other way, raising confidence in unstructured lattices, and no improvement in classical attacks was reported. The Block’s headline: “a complete nothingburger.”</p>
+<p class="ja">ただし、ここからが大事な留保である。その高速化が効くのは「現実に使われるよりはるかに大きな鍵サイズ」でのみ。標準パラメータ（ML-KEM-512、ML-DSA-44）に適用すると、既知の最良の攻撃よりも桁違いに多くの計算が必要になる。独立レビュー組織CIRG（暗号学者21人）は同時公開した初期評価で、その計算規模を「galactic（銀河級）」と表現し、「今日の実用的脅威はない」と結論づけた。残り3本の論文はむしろ逆方向で、構造を持たない格子への信頼を高める内容であり、古典（非量子）攻撃の改良は報告されていない。暗号メディア The Block の見出しは「完全な肩透かし（a complete nothingburger）」だった。図2の「約1兆GPU年」という物差しをもう一度思い浮かべると、この「銀河級（galactic）」という表現、大げさどころか案外ちょうどいいサイズ感に見えてきます。</p>
+<p class="en">Now the crucial caveat. The speedup only appears at key sizes far larger than anyone uses. Applied to the standardized parameters (ML-KEM-512, ML-DSA-44), the method needs vastly more computation than the best previously known attacks. The independent Cryptography Incident Review Group (CIRG, 21 cryptographers), in an initial assessment published alongside, called that scale “galactic” and concluded there is no practical threat today. The other three papers point the other way, raising confidence in unstructured lattices, and no improvement in classical attacks was reported. The Block’s headline: “a complete nothingburger.” Looking back at the “roughly 1 trillion GPU-years” yardstick in Figure 2, calling it “galactic” doesn’t sound like hyperbole at all — it actually feels right on scale.</p>
 <p class="ja">伏線の回収もあった。Anthropicは11月16日にCIRGメンバーへ結果の草稿を共有し、約2週間の評価期間を置いていた。本記事で触れた「11月16〜17日にMITで開かれた Lattice Frontier Workshop」と日付が符合する。つまり、11月下旬の騒動は、この論文公開に向けた水面下の動きが漏れ伝わり、伝言ゲームで「RSA崩壊」に化けたものだった可能性が高い。Anthropic自身の推奨は冷静で、「ポスト量子暗号への移行は継続を。ハイブリッド構成と、方式を素早く切り替えられる俊敏性（crypto-agility）を」というもの。本記事の結論――対策は噂と切り離して淡々と――と、そのまま重なる。</p>
 <p class="en">There was even a payoff to an earlier thread: Anthropic had shared draft results with CIRG members on November 16, allowing roughly two weeks of evaluation — matching the dates of the MIT Lattice Frontier Workshop (Nov 16–17) mentioned above. The late-November uproar now looks like under-the-radar preparations for this release, leaked and telephone-gamed into “RSA has fallen.” Anthropic’s own recommendation is calm: keep transitioning to post-quantum cryptography, with hybrid setups and crypto-agility — exactly this article’s conclusion that countermeasures should proceed steadily, rumor or no rumor.</p>
 
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources &amp; References</h3>
 <ul class="src">
-<li class="ja">Franz Bruckhoff の投稿群（2026-11-26〜28、ユーザ提供の解説に基づく）および Musk の返信（11-29）</li>
+<li class="ja">Franz Bruckhoff の投稿群（2026-11-26〜28、ユーザ提供の解説に基づく）および Musk の返信（11-29、<a href="https://x.com/elonmusk/status/2127095392907248028">status/2127095392907248028</a>）</li>
 <li class="en">Franz Bruckhoff’s posts (Nov 26–28, 2026, via a user-provided summary) and Musk’s reply (Nov 29)</li>
 <li class="ja">Nature, “Has AI just cracked Internet encryption?”, 2026-11-26（噂は確認できなかったと明記）</li>
 <li class="en">Nature, “Has AI just cracked Internet encryption?”, Nov 26, 2026 (explicitly noting the rumors could not be confirmed)</li>
-<li class="ja">Scott Aaronson, Shtetl-Optimized（2026-11-25 投稿、11-27 明確化、引用に関する追記）</li>
+<li class="ja">Scott Aaronson, <a href="https://scottaaronson.blog/?p=10379">Shtetl-Optimized</a>（2026-11-25 投稿、11-27 明確化、引用に関する追記）</li>
 <li class="en">Scott Aaronson, Shtetl-Optimized (Nov 25 post; Nov 27 clarification; note on being cited)</li>
-<li class="ja">Stephen A. Weis による RSA-896 分解の公表（2026-09-19）／ Cognition による RSA-260 分解（2026-09-03）</li>
+<li class="ja">Stephen A. Weis による <a href="https://saweis.net/posts/rsa-896.html">RSA-896 分解の公表</a>（2026-09-19）／ Cognition による RSA-260 分解（2026-09-03）</li>
 <li class="en">Stephen A. Weis, RSA-896 factorization announcement (Sep 19, 2026); Cognition, RSA-260 factorization (Sep 3, 2026)</li>
 <li class="ja">PostQuantum.com による RSA-896 と計算量スケーリングの分析</li>
 <li class="en">PostQuantum.com, analysis of RSA-896 and factoring scaling</li>
@@ -237,7 +237,7 @@ td .en,li .en{margin-top:6px}
 <li class="en">The Guardian (Nov 28, 2026, including Governor Bailey’s remarks)</li>
 <li class="ja">Anthropic公式X発表（2026-12-01、格子暗号の理論論文4本の公開） <a href="https://x.com/AnthropicAI/status/2127469905637421415">x.com/AnthropicAI</a>／ ErickSky氏の引用投稿 <a href="https://x.com/ericksky/status/2127538685193199917">x.com/ericksky</a></li>
 <li class="en">Anthropic’s official X announcement (Dec 1, 2026, releasing four theoretical papers on lattice cryptography); ErickSky’s quote post</li>
-<li class="ja">The Block／Crypto Briefing／Quantum Computing Report／Security Affairs の各報道（2026-12-01、CIRGの初期評価・「galactic」評価を含む）</li>
+<li class="ja">The Block／Crypto Briefing／Quantum Computing Report／Security Affairs の各報道（2026-12-01、CIRGの初期評価・「galactic」評価を含む）／ CIRG公式声明 <a href="https://cirg.org/statements/1/">cirg.org/statements/1</a></li>
 <li class="en">Reporting by The Block, Crypto Briefing, Quantum Computing Report and Security Affairs (Dec 1, 2026, including CIRG’s initial assessment and the “galactic” characterization)</li>
 </ul>
 </div></main>
