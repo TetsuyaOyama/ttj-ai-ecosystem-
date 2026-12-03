@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「頭はいいけど、うちには置けない」と言われ続けたClaude、ついに顧客の地下室へ引っ越す——AWS AI Factoriesが壊したデータ主権の壁 | TTJ Blog 061</title>
+<meta name="description" content="Claudeが史上初めて顧客の自社データセンターで動く。AWS AI FactoriesとAWS Nitro v7の「Zero Operator Access」が壊したデータ主権の壁を、銀行の事例から病院AIへの波及、Claude Managed Agents、1,000億ドル超のAWS提携まで読み解く。">
+<meta property="og:title" content="「頭はいいけど、うちには置けない」と言われ続けたClaude、ついに顧客の地下室へ引っ越す——AWS AI Factoriesが壊したデータ主権の壁 | TTJ Blog 061">
+<meta property="og:description" content="Claudeが史上初めて顧客の自社データセンターで動く。データ主権の壁が壊れた日、最先端AIの競争軸は「賢さ」から「置き場所と管理」へ移り始めた。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/claude-on-premises/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#062A33;--hdr2:#0E5A63;--hdr3:#E8A33D}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 061 · AI INFRASTRUCTURE × SOVEREIGNTY</p>
+<h1><span class="ja">「頭はいいけど、うちには置けない」と言われ続けたClaude、ついに顧客の地下室へ引っ越す——AWS AI Factoriesが壊したデータ主権の壁</span><span class="en">&quot;Too Smart, But You Can't Keep It Here" — Claude Moves Into the Customer's Own Data Center, and the Data-Sovereignty Wall Cracks</span></h1>
+<p class="sub"><span class="ja">Anthropicが2026年12月2日にAWS re:Inventで発表した「Claude via AWS AI Factories」と「Claude Managed Agents for Amazon Bedrock」を読み解く。最先端AIの競争軸は「賢さ」から「置き場所と管理」へ移り始めた。関連記事： Blog 032・Blog 052。</span><span class="en">A close reading of "Claude via AWS AI Factories" and "Claude Managed Agents for Amazon Bedrock," announced by Anthropic at AWS re:Invent on December 2, 2026. The axis of frontier-AI competition has begun to shift from "smarts" to "placement and governance." Related: Blog 032 and Blog 052.</span></p>
+<p class="meta"><span class="ja">2026年12月3日</span><span class="en">December 3, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">最先端AIが銀行や病院で弾かれていた理由は、賢さではなく「置き場所」だった。データを自社データセンターの外に出せない組織では、Claudeはそもそも使えなかった。2026年12月2日、その壁に最初のひびが入った。AIの側が、顧客の敷地内へ引っ越してきたのである。</p>
+<p class="lead en">Frontier AI was being rejected by banks and hospitals not for its intelligence, but for its address. Organizations that cannot let their most sensitive data leave their own data centers simply could not use Claude. On December 2, 2026, that wall cracked — the AI moved into the customer's own premises.</p>
+<h2 class="ja">最先端AIが弾かれていた理由は「賢さ」ではなく「置き場所」だった</h2>
+<h2 class="en">Frontier AI Was Turned Away Not for Its Smarts, but for Its Address</h2>
+<p class="ja">もしあなたが銀行のシステム担当者で、上司から「最新のAIを使って、数百万件の取引からマネーロンダリングの兆候を見つけ出してくれ」と言われたらどうするだろうか。</p>
+<p class="en">Suppose you are in charge of systems at a bank, and your boss asks you to "use the latest AI to sniff out signs of money laundering across millions of transactions." What do you do?</p>
+<p class="ja">最新のAIモデルは十分に賢い。複雑な取引の相関分析など、喜んで引き受けてくれるはずだ。ところが、いざ導入しようとすると、法務部やコンプライアンス部門から即座に赤紙が飛んでくる。「口座記録は規制上、自社データセンターの外に出せません」。最先端AIは採用面接の筆記試験で満点を叩き出しながら、「住所がクラウドだから」という理由だけで門前払いされ続けてきた。</p>
+<p class="en">The latest AI models are plenty smart. They would happily take on something like correlation analysis across complex transactions. But the moment you try to introduce one, a rejection comes flying in from Legal and Compliance: "Account records may not leave our own data centers, per regulation." Frontier AI kept scoring full marks on the written exam at the job interview, only to be turned away at the gate for a single reason — "your address is in the cloud."</p>
+<p class="ja">2026年12月2日、AWS re:InventでAnthropicが公式ブログ「New ways to build with Claude on AWS」を公開し、この長年のすれ違いに風穴を開けた。</p>
+<p class="en">On December 2, 2026, at AWS re:Invent, Anthropic published its official blog post, "New ways to build with Claude on AWS," and opened a breach in this long-standing mismatch.</p>
+<p class="ja">目玉は2つ。ひとつはClaudeモデルを史上初めてオンプレミス（顧客の自社データセンター）で提供する「Claude via AWS AI Factories」、もうひとつは数時間単位で働き続けるエージェントをAWSが運用する「Claude Managed Agents for Amazon Bedrock」（パブリックプレビュー開始）である。</p>
+<p class="en">There are two headline announcements. One is "Claude via AWS AI Factories," offering Claude models on premises — in the customer's own data center — for the first time ever. The other is "Claude Managed Agents for Amazon Bedrock" (now in public preview), where AWS operates agents that keep working for hours on end.</p>
+<p class="ja">Anthropic自身も、公式の説明で率直に認めている。「規制とデータ主権のルールにより、最も機密性の高いデータを自社データセンターに保持しなければならない組織があり、そこではこれまでClaudeは利用できなかった」と。</p>
+<p class="en">Anthropic itself concedes the point candidly in its official explanation: under regulation and data-sovereignty rules, some organizations must keep their most sensitive data in their own data centers — and in those places, Claude simply had not been available until now.</p>
+<p class="ja">例として挙げられたのは、口座記録を自社データセンターに置くことが規制で求められる国の銀行だ。不正防止やマネーロンダリング調査のように、数百万件の取引にまたがる機密性の高い金融活動の相関分析にClaudeを使いたくても、物理的な「置き場所」が壁になっていた。</p>
+<p class="en">The example cited is a bank in a country where regulation requires account records to be kept in its own data centers. Even when such a bank wants Claude for highly sensitive correlation work spanning millions of transactions — fraud prevention, anti-money-laundering investigations — the physical "placement" stood in the way as a wall.</p>
+<p class="ja">そこで今回打ち出されたのが、データを外に出すのではなく、AI側が顧客の敷地内へ出向くという解決策である。すでにトルコの銀行Akbankとブラジルのリーガルテック企業Forlexがオンプレミス導入を表明しており、ブラジルの石油大手Petrobrasも導入を検討中だという（Amazon公式記事）。</p>
+<p class="en">So the answer offered this time is not to send the data out, but to have the AI come onto the customer's premises. Turkey's Akbank and Brazil's legal-tech firm Forlex have already announced they will adopt it on premises, and Brazil's oil giant Petrobras is also considering it (per Amazon's official article).</p>
+<p class="ja">この動きは金融や法務にとどまらない。現時点で病院の導入事例はまだ発表されていないものの、医療データは世界で最も規制の厳しいデータの一つだ。Anthropic自身も規制産業の例として「金融サービス」と並べて「ヘルスケア（医療）」を明記している。先行しているのは銀行とリーガルテックだが、電子カルテや機密性の高い臨床データを抱える病院AIへの波及は、時間の問題と見て間違いないだろう。</p>
+<p class="en">The movement does not stop with finance and law. No hospital adoption cases have been announced yet, but medical data is among the most tightly regulated data in the world. Anthropic itself explicitly names "healthcare" alongside "financial services" as examples of regulated industries. Banks and legal tech are leading the way, but the ripple reaching hospital AI — sitting on electronic health records and highly sensitive clinical data — is surely only a matter of time.</p>
+<figure>
+<svg viewBox="0 0 760 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The AI moved inside the wall">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="364" height="252" fill="#EFEAE0"/>
+<text x="24" y="36" font-size="13" font-weight="bold" fill="#1C2733">従来：Claudeは壁の外（クラウド）</text>
+<text x="24" y="52" font-size="9.5" fill="#5A6A7D">Before: Claude lived outside the wall, in the cloud</text>
+<rect x="24" y="72" width="128" height="76" fill="#FFFFFF" stroke="#C9CDD4"/>
+<text x="88" y="104" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">顧客の施設</text>
+<text x="88" y="122" font-size="9.5" fill="#5A6A7D" text-anchor="middle">機密データ</text>
+<text x="88" y="135" font-size="9" fill="#5A6A7D" text-anchor="middle">Customer site / sensitive data</text>
+<rect x="216" y="64" width="16" height="120" fill="#B3402A"/>
+<text x="224" y="202" font-size="9.5" fill="#B3402A" text-anchor="middle">規制の壁</text>
+<text x="224" y="215" font-size="8.5" fill="#5A6A7D" text-anchor="middle">The regulatory wall</text>
+<rect x="268" y="72" width="88" height="76" fill="#DCE6EC"/>
+<text x="312" y="104" font-size="11" font-weight="bold" fill="#1C2733" text-anchor="middle">クラウドの</text>
+<text x="312" y="120" font-size="11" font-weight="bold" fill="#1C2733" text-anchor="middle">Claude</text>
+<text x="312" y="135" font-size="8.5" fill="#5A6A7D" text-anchor="middle">Cloud Claude</text>
+<line x1="152" y1="98" x2="206" y2="98" stroke="#B3402A" stroke-width="2"/>
+<polygon points="206,92 216,98 206,104" fill="#B3402A"/>
+<text x="180" y="88" font-size="10" fill="#B3402A" text-anchor="middle">データ</text>
+<line x1="210" y1="128" x2="162" y2="128" stroke="#B3402A" stroke-width="2" stroke-dasharray="4 3"/>
+<polygon points="162,122 152,128 162,134" fill="#B3402A"/>
+<text x="181" y="148" font-size="9.5" fill="#B3402A" text-anchor="middle">跳ね返される</text>
+<text x="181" y="161" font-size="8.5" fill="#5A6A7D" text-anchor="middle">Bounced back</text>
+<text x="24" y="240" font-size="10.5" fill="#5A6A7D">データを外に出せない組織は、そもそも使えなかった</text>
+<rect x="388" y="8" width="364" height="252" fill="#E6F2F0"/>
+<text x="404" y="36" font-size="13" font-weight="bold" fill="#1C2733">今回：AIが壁の内側へ引っ越し</text>
+<text x="404" y="52" font-size="9.5" fill="#5A6A7D">Now: the AI moved inside the wall</text>
+<rect x="404" y="64" width="332" height="128" fill="#FFFFFF" stroke="#0E5A63" stroke-dasharray="6 4"/>
+<text x="416" y="84" font-size="10" fill="#0E5A63">顧客のデータセンター（壁の内側）</text>
+<rect x="416" y="96" width="140" height="64" fill="#DCE6EC"/>
+<text x="486" y="124" font-size="11" font-weight="bold" fill="#1C2733" text-anchor="middle">機密データ</text>
+<text x="486" y="140" font-size="9" fill="#5A6A7D" text-anchor="middle">Sensitive data</text>
+<rect x="584" y="96" width="140" height="64" fill="#0E5A63"/>
+<text x="654" y="120" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">AWS AI Factories</text>
+<text x="654" y="137" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Claude</text>
+<text x="570" y="126" font-size="16" font-weight="bold" fill="#0E5A63" text-anchor="middle">&#8596;</text>
+<text x="570" y="178" font-size="9.5" fill="#5A6A7D" text-anchor="middle">プロンプトと出力は施設内で完結</text>
+<rect x="404" y="204" width="332" height="26" fill="#E8A33D"/>
+<text x="570" y="221" font-size="10.5" font-weight="bold" fill="#1C2733" text-anchor="middle">AWS Nitro v7：AWSもAnthropicも中身を覗けない</text>
+<text x="404" y="248" font-size="10.5" fill="#5A6A7D">データを出すのではなく、AIの側が入ってきた</text>
+<text x="8" y="284" font-size="11" fill="#5A6A7D">「データをクラウドへ送る」から「AIを敷地内に迎える」へ——発想が反転した。</text>
+<text x="8" y="300" font-size="9.5" fill="#5A6A7D">From "send the data to the cloud" to "welcome the AI onto the premises" — the idea has flipped.</text>
+</g></svg>
+<figcaption><span class="ja">図1：データを外に出すのではなく、AIが壁の内側へ引っ越した</span><span class="en">Figure 1: Instead of sending the data out, the AI moved inside the wall.</span></figcaption>
+</figure>
+<h2 class="ja">「誰も覗けない金庫室」と、工場ごと借りるという正直な実態</h2>
+<h2 class="en">A Vault No One Can Peek Into — and the Honest Truth About Renting the Whole Factory</h2>
+<p class="ja">では、これまでクラウド提供を続けてきたAnthropicが、なぜここにきてオンプレミス解禁に踏み切ったのか。</p>
+<p class="en">So why did Anthropic, which had kept Claude in the cloud all along, finally decide to unlock on-premises?</p>
+<p class="ja">決め手となった技術は、AWS Nitro v7による「Zero Operator Access」だ。インフラを運用するAWSも、モデルを開発したAnthropicも、顧客のプロンプト・出力・アップロードされたファイルに一切アクセスできない隔離の仕組みである。TechCrunchの報道によれば、Amazon側はこの隔離技術こそが、Anthropicが初めてオンプレミス提供に応じた理由の一つだと説明している。</p>
+<p class="en">The enabling technology is "Zero Operator Access" delivered by AWS Nitro v7: an isolation mechanism under which neither AWS, which operates the infrastructure, nor Anthropic, which developed the model, can access the customer's prompts, outputs, or uploaded files in any way. According to TechCrunch, Amazon says this isolation technology is one of the reasons Anthropic agreed to an on-premises offering for the first time.</p>
+<p class="ja">要するに、顧客の敷地内に「運営者ですら中身を覗けない、黒塗りのマジックミラー付き金庫室」を作れるようになったわけだ。推論は完全に顧客のデータセンター内で実行され、プロンプトと出力はデフォルトでオンプレミスに留まる。利用できるモデルはClaude Opus、Claude Sonnet、Claude Haiku（なお、Claude Fableへのアクセスは地域により異なる）。</p>
+<p class="en">In other words, it is now possible to build, inside the customer's premises, a vault with blacked-out one-way mirrors that not even the operator can see through. Inference runs entirely within the customer's data center, and prompts and outputs stay on premises by default. The available models are Claude Opus, Claude Sonnet, and Claude Haiku (note that access to Claude Fable varies by geography).</p>
+<p class="ja">安全性の面でも興味深い両立が図られている。100社を超える顧客やAWSなどのクラウドパートナーと共同開発した高度な誤用検知の仕組み「Enterprise Frontier Safeguards（EFS）」は、ゼロデータ保持（ZDR）と両立する。</p>
+<p class="en">On safety, too, an interesting coexistence has been engineered. "Enterprise Frontier Safeguards (EFS)," an advanced misuse-detection framework developed jointly with more than 100 customers and cloud partners such as AWS, is compatible with zero data retention (ZDR).</p>
+<p class="ja">自動化された安全監視が「顧客が管理するインフラ上に保存されたデータ」を分析する仕組みで、AI Factoriesでも提供される予定だ。Bedrock環境でも、顧客自身のAmazon S3バケットに接続すれば、プロンプトと応答は顧客管理のストレージ内に留まり、AnthropicもAWSも顧客データを保持しない。</p>
+<p class="en">Its automated safety monitoring analyzes "data stored on infrastructure the customer controls," and it is slated to be offered in AI Factories as well. Even in a Bedrock environment, once customers connect their own Amazon S3 bucket, prompts and responses stay within storage under the customer's control, and neither Anthropic nor AWS retains customer data.</p>
+<p class="ja">……と、ここまでは夢のような話だが、ここで一つ「正直な留保」を挟んでおかなければならない。</p>
+<p class="en">…So far, so dreamlike. But at this point we have to insert one "honest caveat."</p>
+<p class="ja">「オンプレミス解禁」と聞くと、「よし、Claudeのソフトウェアを買ってきて、うちの余っているサーバーにインストールしよう！」と早合点したくなるかもしれない。しかし、The Registerが的確に指摘している通り、これは顧客が自分のハードウェアで自由にモデルを動かすソフトウェアではない。</p>
+<p class="en">Hearing "on-premises unlocked," you might be tempted to jump ahead: "Great — let's buy the Claude software and install it on that spare server we have lying around!" But as The Register pointedly observed, this is not software that customers can run freely on their own hardware.</p>
+<p class="ja">実態は、AWSが顧客の施設内に専用インフラ（AIアクセラレータのAWS TrainiumやNVIDIA GPU、高速ネットワーク、ストレージ、データベース等）を構築・運用し、顧客は「物理的な場所と電力」を提供するというマネージド基盤である。「AI工場（AI Factories）」という名前の通り、レシピだけ買って自前のキッチンで料理するのではなく、「AWSの厨房ごと自宅の庭に建てて、工場ごと借りる」イメージに近い。</p>
+<p class="en">The reality is a managed platform: AWS builds and operates dedicated infrastructure inside the customer's facility — AI accelerators such as AWS Trainium and NVIDIA GPUs, high-speed networking, storage, databases, and more — while the customer provides "the physical site and the power." True to the name "AI Factories," it is less like buying a recipe and cooking it in your own kitchen, and more like having AWS build its entire kitchen in your backyard and renting the whole factory.</p>
+<p class="ja">純粋な自前運用ではないものの、裏を返せば「最新GPUの調達から複雑なインフラ運用までAWSに丸投げしつつ、データだけは一歩も社外に出さない」という、規制産業にとっては極めて現実的な折衷案とも言える。</p>
+<p class="en">It is not pure self-hosting. But turn that around, and it is an extremely realistic compromise for regulated industries: hand everything from procuring the latest GPUs to operating complex infrastructure over to AWS, while the data never takes a single step outside the company.</p>
+<figure>
+<svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Division of responsibility in AWS AI Factories">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="364" height="40" fill="#0E5A63"/>
+<text x="190" y="34" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">顧客の担当</text>
+<rect x="388" y="8" width="364" height="40" fill="#E8A33D"/>
+<text x="570" y="34" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">AWSの担当</text>
+<rect x="8" y="58" width="364" height="38" fill="#EFEAE0"/>
+<text x="190" y="76" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">物理的な場所（施設・敷地）</text>
+<text x="190" y="90" font-size="8.5" fill="#5A6A7D" text-anchor="middle">Physical site &amp; facilities</text>
+<rect x="8" y="102" width="364" height="38" fill="#EFEAE0"/>
+<text x="190" y="120" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">電力</text>
+<text x="190" y="134" font-size="8.5" fill="#5A6A7D" text-anchor="middle">Power</text>
+<rect x="8" y="146" width="364" height="38" fill="#EFEAE0"/>
+<text x="190" y="164" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">データ（外には出ない）</text>
+<text x="190" y="178" font-size="8.5" fill="#5A6A7D" text-anchor="middle">The data (never leaves)</text>
+<rect x="388" y="58" width="364" height="38" fill="#FDF0DC"/>
+<text x="570" y="76" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">AWS Trainium・NVIDIA GPU</text>
+<text x="570" y="90" font-size="8.5" fill="#5A6A7D" text-anchor="middle">AI accelerators</text>
+<rect x="388" y="102" width="364" height="38" fill="#FDF0DC"/>
+<text x="570" y="120" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">高速ネットワーク・ストレージ・データベース</text>
+<text x="570" y="134" font-size="8.5" fill="#5A6A7D" text-anchor="middle">Networking, storage, databases</text>
+<rect x="388" y="146" width="364" height="38" fill="#FDF0DC"/>
+<text x="570" y="164" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="middle">構築から運用まで（マネージド）</text>
+<text x="570" y="178" font-size="8.5" fill="#5A6A7D" text-anchor="middle">Built and operated by AWS (managed)</text>
+<text x="8" y="208" font-size="11" fill="#5A6A7D">「全部自前」でも「全部クラウド」でもない、第三の形。</text>
+<text x="8" y="224" font-size="9.5" fill="#5A6A7D">A third form: neither "all in-house" nor "all in the cloud."</text>
+</g></svg>
+<figcaption><span class="ja">図2：『オンプレ』の実態は責任分界。場所と電力とデータは顧客、工場の構築と運用はAWS</span><span class="en">Figure 2: What 'on-premises' really means — a division of labor. Site, power and data belong to the customer; building and running the factory belongs to AWS.</span></figcaption>
+</figure>
+<h2 class="ja">「置き場所」の次に動き出す、長時間エージェントと巨額提携の行方</h2>
+<h2 class="en">What Moves Next After "Placement": Long-Running Agents and the Future of a Giant Partnership</h2>
+<p class="ja">今回の発表が面白いのは、オンプレミスでデータの置き場所の問題に踏み込むと同時に、クラウド側でもAIの「働き方」を企業仕様へ一段引き上げてきた点だ。</p>
+<p class="en">What makes this announcement so interesting is that, at the same time as it attacked the data-placement problem with on-premises, it also moved the cloud side's "way AI works" a step up to enterprise specification.</p>
+<p class="ja">同時発表された「Claude Managed Agents for Amazon Bedrock」は、数時間にわたって働き続けるエージェントの実行環境と進捗保存をAWSが運用するサービスである。企業がAIエージェントを実務に投入する際、現場が最も頭を悩ませるのは「誰が何の権限で動かしたのか」「途中で止まったらどうするのか」というガバナンス問題だ。</p>
+<p class="en">The simultaneously announced "Claude Managed Agents for Amazon Bedrock" is a service in which AWS operates the execution environment and progress persistence for agents that keep working for hours at a time. When a company deploys AI agents into real work, the problems that most trouble the people on the ground are governance problems: "Who ran it, with what authority?" and "What happens if it stops midway?"</p>
+<p class="ja">今回のサービスでは、チームが既存のAWSガバナンス——アクセス管理のIAMや、活動ログのCloudTrail——を使って、そのままエージェントを管理できる。これまで「ちょっと便利なチャット相手」だったAIが、ようやく会社の入館証とタイムカードを持って、長期プロジェクトを任せられる要員になりつつあるのだ。</p>
+<p class="en">With this service, teams can manage agents using the AWS governance they already have — IAM for access control and CloudTrail for activity logs. The AI that was once just "a handy chat partner" is finally getting a company employee badge and a time card, becoming a member of staff you can entrust with long-term projects.</p>
+<p class="ja">こうした展開の背後には、AWSとAnthropicの並々ならぬ関係がある。Anthropicは今後10年でAWSの技術に1,000億ドル超を投じることを約束しており、Amazonも2026年4月に50億ドルの追加出資を発表している（報道ベース）。</p>
+<p class="en">Behind these moves lies the extraordinary relationship between AWS and Anthropic. Anthropic has committed to spending more than $100 billion on AWS technology over the next ten years, and Amazon announced an additional $5 billion investment in April 2026 (based on press reports).</p>
+<p class="ja">この巨額のタッグが本気で狙っているのは、単なるAIのベンチマーク競争ではない。金融、法務、エネルギー、そして医療といった、これまで規制によって手が出せなかった「最も堅牢で、最も価値の高いデータ」が眠る領域の攻略だ。</p>
+<p class="en">What this massive tag team is seriously after is not a mere benchmark race in AI. It is the conquest of the fields where the "most hardened and most valuable data" sleeps — finance, law, energy, and healthcare — fields that regulation had kept out of reach.</p>
+<p class="ja">最先端AIは、もはや「どれだけ賢いか」だけで選ばれるフェーズを終えようとしている。これからは「うちの厳しいルールの中で、安全に置けるか・管理できるか」が勝負を決める。2026年12月2日は、その新しい競争の号砲が鳴った日として記憶されることになるだろう。</p>
+<p class="en">Frontier AI is about to exit the phase in which it is chosen simply by "how smart is it?" From here on, the contest will be decided by "can it be placed and managed safely under our strict rules?" December 2, 2026 will be remembered as the day the starting gun sounded for that new competition.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> 賢さの競争は終わらない。でも今回の勝負を決めたのは、賢さではなく『誰も覗けない』という約束だった。</span><span class="en"><strong>Editor's One-Liner:</strong> The race for intelligence goes on — but this round was decided not by smarts, but by a promise: no one gets to peek.</span></div>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources &amp; References</h3>
+<ul class="src">
+<li><span class="ja">New ways to build with Claude on AWS（Anthropic公式ブログ、2026年12月2日）</span><span class="en">New ways to build with Claude on AWS (Anthropic official blog, December 2, 2026)</span> <a href="https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws">claude.com/resources/articles/new-ways-to-build-with-claude-on-aws</a></li>
+<li><span class="ja">AWS and Anthropic bring Claude on-premises via AI Factories（Amazon公式、2026年12月2日）</span><span class="en">AWS and Anthropic bring Claude on-premises via AI Factories (Amazon official, December 2, 2026)</span> <a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents</a></li>
+<li><span class="ja">AWS is making Anthropic Claude available on-premises for the first time（TechCrunch、2026年12月2日）</span><span class="en">AWS is making Anthropic Claude available on-premises for the first time (TechCrunch, December 2, 2026)</span> <a href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/">techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/</a></li>
+<li><span class="ja">@claudeai の発表ポスト（X、2026年12月3日）</span><span class="en">Announcement post by @claudeai (X, December 3, 2026)</span> <a href="https://x.com/claudeai/status/2128280613883162826">x.com/claudeai/status/2128280613883162826</a></li>
+<li>当ブログ関連記事： <a href="../ai-security-mame/">Blog 032「生成AIは「知識豊富だが経験不足の新人」です。IPA×AISI『AI利用者のためのセキュリティ豆知識』を笑いながら読む」</a></li>
+<li>当ブログ関連記事： <a href="../gpt-62-cyber/">Blog 052「GPT-6.2 Cyber ― OpenAIが「最強のサイバーモデル」と一緒に、守る側へ2,500万ドル配った日」</a></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 061 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../dont-sell-the-robot/">Blog 060「ロボットを売るな、自分で働かせろ」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../dont-sell-the-robot/">Blog 060 "Don't Sell the Robot, Put It to Work Yourself"</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
