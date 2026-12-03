@@ -58,15 +58,6 @@ td .en,li .en{margin-top:6px}
 <button type="button" id="themeBtn">🌙 ダーク</button>
 </div>
 <header><div class="wrap">
-<p class="eyebrow">TTJ BLOG · 031 · AI × MEDICINE</p>
-<h1 class="ja">「デカいモデルが偉い」時代、終了のお知らせ？ GPU 1枚でがん細胞を丸裸にするGoogle DeepMindの『CellGemma』がヤバい</h1>
-<h1 class="en">The “Bigger Model Wins” Era Is Over? CellGemma Strips Cancer Cells Bare on a Single GPU</h1>
-<p class="sub ja">― 6分の1サイズのオープンモデルが、100万回の仮想実験で「ステルスがん細胞」への目印を見つけた ―</p>
-<p class="sub en">— A one-sixth-size open model ran a million virtual experiments to put a target back on stealth cancer cells</p>
-<p class="meta ja">出典： サンダー・ピチャイ氏とデミス・ハサビス氏のX投稿（2026-12-02）／ Google公式ブログ「CellGemma: Predicting cell responses to help accelerate cancer research」（2026-12-01）</p>
-<p class="meta en">Sources: X posts by Sundar Pichai and Demis Hassabis (Dec 2, 2026); Google’s official blog post “CellGemma: Predicting cell responses to help accelerate cancer research” (Dec 1, 2026)</p>
-</div></header>
-<header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 032 · AI × SECURITY</p>
 <h1 class="ja">生成AIは「知識豊富だが経験不足の新人」です。IPA×AISI『AI利用者のためのセキュリティ豆知識』を笑いながら読む</h1>
 <h1 class="en">Generative AI Is a “Knowledgeable but Inexperienced New Hire”: Reading the IPA × AISI Security Tips with a Smile</h1>
@@ -84,10 +75,10 @@ td .en,li .en{margin-top:6px}
 <p class="en">It comes from the IPA (Information-technology Promotion Agency) Security Center and the AI Safety Institute (AISI): “AI Security Tips for Users,” introduced on X by Japan AISI (@japan_aisi). Aimed at users who want the basics of AI and security, it distils the minimum countermeasures into friendly slides — designed, thoughtfully, to be used as-is for in-house training.</p>
 <p class="ja">なぜ今、国を挙げてこうした「豆知識」を配り始めたのか。背景には、2026年1月に公開されたIPA「情報セキュリティ10大脅威 2026」において、「AIの利用をめぐるサイバーリスク」が組織向け脅威の第3位にランクインしたことがある。</p>
 <p class="en">Why would the government start handing out “tips” like this now? Because in the IPA’s “Top 10 Information Security Threats 2026” (published January 2026), “cyber risks surrounding the use of AI” ranked No. 3 among organisational threats.</p>
-<p class="ja">3位である。表彰台だ。ランサムウェアや標的型攻撃といったセキュリティ界の常連スターに混じり、AIリスクが堂々と銅メダルを獲得してしまったのである。「うちはまだ様子見だから」と、呑気に構えていられる順位ではない。</p>
-<p class="en">Third place. A podium finish. Mixed in with the security world’s perennial stars — ransomware, targeted attacks — AI risk has claimed the bronze medal. This is no longer a ranking you can wave off with “we’re still watching and waiting.”</p>
-<p class="ja">とはいえ、セキュリティの公式文書と聞けば、分厚く難解な専門書を想像して身構える人も多いだろう。しかし、この資料は注意書きに「厳密性より分かりやすさを重視」と明記されているだけあって、表現が妙に人間味にあふれている。今回は、その中身を正確さは保ちつつ、少し笑いながら紐解いていこう。</p>
-<p class="en">Official security documents usually mean thick, forbidding tomes. This one, however, declares up front that it values clarity over strictness — and its phrasing is oddly human. Let us unpack it, accurately, but with a smile.</p>
+<p class="ja">3位である。表彰台だ。ランサム攻撃やサプライチェーン攻撃といったセキュリティ界の常連スターに混じり、AIリスクが堂々と銅メダルを獲得してしまったのである。「うちはまだ様子見だから」と、呑気に構えていられる順位ではない。</p>
+<p class="en">Third place. A podium finish. Mixed in with the security world’s perennial stars — ransomware attacks, supply-chain attacks — AI risk has claimed the bronze medal. This is no longer a ranking you can wave off with “we’re still watching and waiting.”</p>
+<p class="ja">とはいえ、セキュリティの公式文書と聞けば、分厚く難解な専門書を想像して身構える人も多いだろう。しかし、この資料は注意書きに「厳密性より分かりやすさを重視」と明記されているだけあって、表現が妙に人間味にあふれている。中身は、生成AIを「知識豊富だが経験不足の新人」と呼ぶような調子である。今回は、その中身を正確さは保ちつつ、少し笑いながら紐解いていこう。</p>
+<p class="en">Official security documents usually mean thick, forbidding tomes. This one, however, declares up front that it values clarity over strictness — and its phrasing is oddly human. The tone throughout is one that calls generative AI a “knowledgeable but inexperienced newcomer.” Let us unpack it, accurately, but with a smile.</p>
 <h2 class="ja">まずは基本の4項目。生成AIの正体は「経験不足の新人」</h2>
 <h2 class="en">First, the Four Basics: Generative AI Is an “Inexperienced New Hire”</h2>
 <p class="ja">資料では、まず「AIの基礎知識」を4つの項目に整理している。1つ目は、「AIにはいろいろな種類があり、種類ごとにできること・セキュリティ課題・対策が違う」こと。ひとまとめに「AI」と呼びがちだが、画像認識とチャットAIでは、仕組みもリスクも異なる。</p>
@@ -112,8 +103,8 @@ td .en,li .en{margin-top:6px}
 <p class="en">A caution for the increasingly common “AI browsers” with chat AI built in. The risk is indirect prompt injection: malicious instructions planted on external websites get read by the AI, which is then made to perform unintended actions. The UK’s Alan Turing Institute has called indirect prompt injection “the greatest security flaw of generative AI.” The deck’s countermeasure is simple: use separate browsers for internal and external work — the same reason you do not march into an important room wearing shoes that have walked the streets.</p>
 <h3 class="ja">③ RAG使用時は「混ぜるな危険」にご用心</h3>
 <h3 class="en">3. With RAG, Beware “Do Not Mix”</h3>
-<p class="ja">社内情報を検索して答えてくれるRAGは便利だが、検索対象に含めるデータの範囲は、セキュリティも考慮して決めなければならない。たとえば、一般社員向けのチャットボットが参照するデータに、機密性の高い人事情報や役員会議の資料がうっかり混ざっていたらどうなるか。まさに、洗剤のボトルに書かれた「混ぜるな危険」である。知識豊富な新人だからといって、見せてはいけない本棚の鍵まで渡してはいけないのだ。</p>
-<p class="en">RAG, which searches internal information to answer, is convenient — but the range of data it may search must be decided with security in mind. What if the data behind a general staff chatbot accidentally included sensitive HR files or board materials? It is the detergent bottle’s warning: “Do not mix.” However knowledgeable the rookie, you do not hand over the key to the shelf they must never see.</p>
+<p class="ja">社内情報を検索して答えてくれるRAGは便利だが、検索対象に含めるデータの範囲は、セキュリティも考慮して決めなければならない。たとえば、一般社員向けのチャットボットが参照するデータに、機密性の高い人事情報や役員会議の資料がうっかり混ざっていたらどうなるか。まさに、洗剤のボトルに書かれた「混ぜるな危険」である。知識豊富な新人だからといって、見せてはいけない本棚の鍵まで渡してはいけないのだ。さらに資料が警告するのは、逆方向の混入だ。外部から届いたメールなどに仕込まれた不正プロンプトまで一緒に検索して取り込むと、AIが操られて社内情報を喋らされる恐れがある。</p>
+<p class="en">RAG, which searches internal information to answer, is convenient — but the range of data it may search must be decided with security in mind. What if the data behind a general staff chatbot accidentally included sensitive HR files or board materials? It is the detergent bottle’s warning: “Do not mix.” However knowledgeable the rookie, you do not hand over the key to the shelf they must never see. The deck also warns about mixing in the other direction: if incoming external data — an email, say — carries a planted malicious prompt, the search can swallow that too, and the AI may be steered into blurting out internal information.</p>
 <h3 class="ja">④ 外見では詐欺師を見破れないと心得る</h3>
 <h3 class="en">4. Accept That You Cannot Spot a Fraudster by Looks</h3>
 <p class="ja">生成AIの進化により、音声や映像のフェイクは精巧になる一方だ。画面越しに上司の顔が見え、聞き慣れた声が聞こえたとしても、それだけで本物とは限らない。資料が勧めるのは、「フェイク対策は二重三重の確認」という、極めて泥臭い王道である。怪しい指示が来たら、別の連絡手段で本人に確認する。「見た目で判断しない」という道徳の教科書のような教えが、今や最先端のAIセキュリティ対策になっている。</p>
@@ -149,8 +140,8 @@ td .en,li .en{margin-top:6px}
 <p class="en">But there is a boundary where relief must stop. “The old defences work” also means “the bill for every basic defence you skipped now comes due, collected by AI.” Leave classic holes like XSS or SQL injection unpatched, and an AI-assisted attacker will walk through them. The reassurance applies only to organisations actually doing the conventional things properly.</p>
 <p class="ja">さらに、資料の注意書きには、重要なことが記されている。「AIの状況は流動的で数カ月で事情が変わりうる」「一般的な状況を想定したもので、あらゆる状況にあてはまるものではない」。だからこそ、この資料自体も「今後も継続更新予定」とされている。</p>
 <p class="en">The deck’s own notes add two more cautions: the AI situation is fluid and can change within months, and the material assumes general situations — it does not cover everything. That is precisely why the deck itself is slated for continuing updates.</p>
-<p class="ja">今日覚えた豆知識が、数カ月後には古くなっているかもしれない。それでも、まずはこのスライドを社内研修で開き、「AIは経験不足の新人だからね」と笑いながら、基本の5カ条を共有するところから始めてみてはどうだろうか。知識豊富な新人には、活躍してもらえばいい。ただし、営業秘密も、本棚の鍵も、判断のすべても預けてしまわないことだ。完璧な要塞を築く前に、まずは玄関の鍵を閉める。AI時代のセキュリティも、案外そんな地道な一歩から始まるのである。</p>
-<p class="en">Today’s tips may be stale in a few months. Even so, start by opening these slides at your next training session and sharing the five basics with a laugh: “AI is an inexperienced new hire.” Let the knowledgeable rookie shine — just do not hand over the trade secrets, the shelf key, or all of your judgement. Before building a perfect fortress, lock the front door. Security in the AI era, too, begins with that humble step.</p>
+<p class="ja">銅メダル級の脅威への対策は、結局「基本の金メダル級」である。今日覚えた豆知識が、数カ月後には古くなっているかもしれない。それでも、まずはこのスライドを社内研修で開き、「AIは経験不足の新人だからね」と笑いながら、基本の5カ条を共有するところから始めてみてはどうだろうか。知識豊富な新人には、活躍してもらえばいい。ただし、営業秘密も、本棚の鍵も、判断のすべても預けてしまわないことだ。完璧な要塞を築く前に、まずは玄関の鍵を閉める。AI時代のセキュリティも、案外そんな地道な一歩から始まるのである。</p>
+<p class="en">The countermeasure for a bronze-medal-level threat is, in the end, “gold-medal-level basics.” Today’s tips may be stale in a few months. Even so, start by opening these slides at your next training session and sharing the five basics with a laugh: “AI is an inexperienced new hire.” Let the knowledgeable rookie shine — just do not hand over the trade secrets, the shelf key, or all of your judgement. Before building a perfect fortress, lock the front door. Security in the AI era, too, begins with that humble step.</p>
 <div class="callout">
 <p class="ttl ja">📚 編集部の一行まとめ</p>
 <p class="ttl en">📚 The Editors’ One-Liner</p>
@@ -161,9 +152,9 @@ td .en,li .en{margin-top:6px}
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources</h3>
 <ul class="src">
-<li>IPA×AIセーフティ・インスティテュート「AI利用者のためのセキュリティ豆知識」（公開版スライド） <a href="https://www.ipa.go.jp/digital/ai/security/rcu1hd0000009h9u-att/1-1.pdf">ipa.go.jp（PDF）</a></li>
+<li>IPA×AIセーフティ・インスティテュート『AI利用者のためのセキュリティ豆知識』（公開版スライド、2026年3月版） <a href="https://www.ipa.go.jp/digital/ai/security/rcu1hd0000009h9u-att/1-1.pdf">ipa.go.jp（PDF）</a></li>
 <li>Japan AISI（@japan_aisi）の紹介投稿（X） <a href="https://x.com/japan_aisi/status/2127326783833841998">x.com/japan_aisi</a></li>
-<li>日本商工会議所 Assist Biz 解説記事 <a href="https://ab.jcci.or.jp/article/125814/">ab.jcci.or.jp</a></li>
+<li>日本商工会議所 Assist Biz 解説記事『中小企業のセキュリティー対策 vol.110 AI利用時のリスク啓発』（2026-06-04、IPA・江島将和） <a href="https://ab.jcci.or.jp/article/125814/">ab.jcci.or.jp</a></li>
 <li>IPA「情報セキュリティ10大脅威 2026」（2026年1月公開、「AIの利用をめぐるサイバーリスク」が組織向け第3位）</li>
 <li>当ブログ関連記事： <a href="../rsa-2048-rumor/">Blog 024「暗号の噂と検証」</a>（AIと暗号・セキュリティの話題）</li>
 </ul>
