@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「今後18か月が世紀を決める」のに、AI安全性の成績表は最高でも『C+』――恐怖で固まる前に、自分でブレーキを設計して踏む話 | TTJ Blog 062</title>
+<meta name="description" content="「今後18か月が世紀を決める」と未来学者Diamandisは言う。だが安全性の成績表は最高でもC+、処方箋のステップは10のはずが8つ。それでも核は本物だ。共有スピードメーター、約12,000本の物語、恐怖の計測――ブレーキは、外れるのを待つ障害ではなく、自分で設計して踏む道具である。">
+<meta property="og:title" content="「今後18か月が世紀を決める」のに、AI安全性の成績表は最高でも『C+』――恐怖で固まる前に、自分でブレーキを設計して踏む話 | TTJ Blog 062">
+<meta property="og:description" content="恐怖で固まる前に、設計しろ。Diamandisの「18か月」論、FLIの成績表、Pachockiのlog-perplexity公表が示す、AIのブレーキの新しい姿を読み解く。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/design-the-brakes/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#171217;--hdr2:#8C2B2E;--hdr3:#F2A03D}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 062 · AI SAFETY × DESIGN</p>
+<h1><span class="ja">「今後18か月が世紀を決める」のに、AI安全性の成績表は最高でも『C+』――恐怖で固まる前に、自分でブレーキを設計して踏む話</span><span class="en">&quot;The Next 18 Months Will Decide the Century&quot; — Yet AI Safety's Best Grade Is a C+: Design Your Own Brakes Before Fear Freezes You</span></h1>
+<p class="sub"><span class="ja">Peter H. Diamandisのニュースレター「Metatrends」の長編論考を読み解く。SuleymanとHarariの対談への反論、最高でもC+の安全性の成績表、そしてPachockiが公表した「共有スピードメーター」から、「恐怖ではなく設計」という処方箋をたどる。関連記事： Blog 054・Blog 055。</span><span class="en">A close reading of Peter H. Diamandis's long essay in his newsletter 'Metatrends': his pushback against the Suleyman-Harari conversation, a safety report card whose best grade is a C+, and the 'shared speedometer' that Jakub Pachocki made public — tracing a prescription of design, not fear. Related: Blog 054 and Blog 055.</span></p>
+<p class="meta"><span class="ja">2026年12月3日</span><span class="en">December 3, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">「今後18か月が世紀を決める」と未来学者は言う。だが最先端ラボの安全性の成績表は最高でもC+で、処方箋は「10のステップ」と言いながら8つしかない。それでもこの記事が面白いのは、恐怖で固まる代わりに「ブレーキは自分で設計して踏む道具だ」と言い切るからだ。</p>
+<p class="lead en">"The next 18 months will decide the century," says the futurist — yet the best AI safety grade anyone has earned is a C+, and his "10 steps" turn out to be eight. The essay still matters, because instead of freezing in fear it insists that a brake is not an obstacle: it is a tool you design, and press, yourself.</p>
+<p class="ja">「今後18か月が、この世紀を決める」</p>
+<p class="en">The next 18 months will decide this century.</p>
+<p class="ja">ずいぶん景気のいい、あるいは胃が痛くなるタイトルである。未来学者・起業家のPeter H. Diamandisが、ニュースレター「Metatrends」に投稿した記事『Alignment, Containment, and Fear: The 18 Months That Decide the Century』の話だ。</p>
+<p class="en">It is a title that sounds either exhilarating or stomach-churning. It belongs to 'Alignment, Containment, and Fear: The 18 Months That Decide the Century,' an article by futurist and entrepreneur Peter H. Diamandis in his newsletter 'Metatrends.'</p>
+<p class="ja">もっとも、記事を開いて最初にクスッとさせられるのは、その大仰な危機感と細部のユルさの落差である。冒頭の要約（TLDR）には堂々と「10のステップ」とあるのに、本文を数えるとステップが8つしかない。LinkedIn版では正直に「8 STEPS」と直されているあたり、世紀を決めるはずの処方箋で、いきなり2ステップどこかへ落としてきている。</p>
+<p class="en">Yet the first thing that makes you chuckle on opening the article is the gap between its grandiose sense of crisis and the looseness of its details. The summary (TLDR) at the top proudly announces '10 steps,' but count the steps in the body and there are only eight. The LinkedIn version has been honestly fixed to read '8 STEPS' — the prescription that is supposed to decide the century manages to drop two steps somewhere right at the outset.</p>
+<p class="ja">だが、笑いながら読み進めると、そこに並ぶ現実の数字はまったく笑えない。</p>
+<p class="en">But keep reading, still smiling, and the real numbers lined up in the piece are no laughing matter.</p>
+<h2 class="ja">最高評価が「C+」の通知表と、ガードレールを凝視する脳</h2>
+<h2 class="en">A Report Card Whose Best Grade Is a 'C+' — and the Brain That Stares at the Guardrail</h2>
+<p class="ja">Diamandisがこの長文を書いたきっかけは、Microsoft AIを率いるMustafa Suleymanと歴史学者Yuval Noah Harariの対談だった。2026年8月にロンドンで収録され、同年11月18日に『The Humanist Review of AI』で約67分の映像として公開された対談である。</p>
+<p class="en">What prompted Diamandis to write this long essay was a conversation between Mustafa Suleyman, who leads Microsoft AI, and historian Yuval Noah Harari. It was recorded in London in August 2026 and released on November 18 of the same year as a video of about 67 minutes by 'The Humanist Review of AI.'</p>
+<p class="ja">Harariの描く未来は容赦がない。彼が最大の恐怖として挙げるのは「collective dementia（集合的認知症）」だ。AIが神のように振る舞い、人間が奴隷化する「神と奴隷」の構図を提示し、長期的にAIを制御し続けることは "inherently improbable（本質的にありそうもない）" と見る。</p>
+<p class="en">The future Harari paints is merciless. The greatest fear he names is 'collective dementia.' He presents the configuration of 'god and slave' — AI behaving like a god while humans are enslaved — and views keeping AI under control over the long term as 'inherently improbable.'</p>
+<p class="ja">一方、現実のAI業界の安全対策はどうか。2026年夏の「FLI AI Safety Index」を見ると、最先端ラボの最高評価ですらAnthropicの「C+（2.66点）」である。OpenAIとGoogle DeepMindが「C」。そしてxAIは「F（0.65）」、DeepSeekは「F（0.47）」、Mistralは「F（0.33）」と、赤点がズラリと並ぶ。</p>
+<p class="en">Meanwhile, how are safety efforts in the real AI industry doing? Look at the summer 2026 'FLI AI Safety Index,' and even the highest grade earned by a frontier lab is Anthropic's 'C+ (2.66 points).' OpenAI and Google DeepMind receive a 'C.' Then come xAI at 'F (0.65),' DeepSeek at 'F (0.47),' and Mistral at 'F (0.33)' — a solid row of failing marks.</p>
+<p class="ja">それでいて、技術の普及スピードだけは歴史上もっとも速い。MIT CSAILやJon Erlichmanの編纂したデータによれば、電気が普及するのに46年、電話は35年、インターネットは約7年かかった。ところがChatGPTは、わずか約2か月で1億ユーザーに到達している。通知表がC+とFだらけの生徒が、F1マシンに乗って公道へ飛び出しているようなものだ。</p>
+<p class="en">And yet the speed at which the technology spreads is the fastest in history. According to data compiled by MIT CSAIL and Jon Erlichman, electricity took 46 years to spread, the telephone 35 years, and the internet about 7 years. ChatGPT, in contrast, reached 100 million users in only about two months. It is as if a student whose report card is all C+'s and F's has roared out onto public roads in an F1 machine.</p>
+<p class="ja">ここで「もう人類は終わりだ」と頭を抱えたくなる気持ちはわかる。だが、DiamandisはHarariの悲観論に真っ向から反論する。持ち出すのは、神経科学と「バイクの教訓」だ。</p>
+<p class="en">It is understandable to want to clutch your head and think that humanity is done for. But Diamandis takes Harari's pessimism head-on. What he brings to bear is neuroscience — and 'the lesson of the motorcycle.'</p>
+<p class="ja">Amy Arnstenの研究によれば、人間の脳はポジティブなニュースよりもネガティブなニュースに約10倍の注意を向ける。そして恐怖に支配されると、「target fixation（ターゲット・フィクセーション）」という現象が起きる。崖やガードレールを「ぶつかるな」と凝視するほど、視線の先へ吸い寄せられて本当に突っ込んでしまうアレだ。</p>
+<p class="en">According to Amy Arnsten's research, the human brain directs about ten times more attention to negative news than to positive news. And when fear takes hold, a phenomenon called 'target fixation' occurs: the harder you stare at the cliff or the guardrail, telling yourself not to hit it, the more you are drawn toward the very point your eyes are fixed on — until you really do crash into it.</p>
+<p class="ja">恐怖をベースに議論していると、私たちは「制御できない未来」ばかりを見つめ、自らそこへ突っ込んでしまう。Geoffrey Hintonが語った「母子アナロジー」――母親が自分より将来ずっと賢くなる赤ん坊を制御するように、より賢い存在を制御する前例はある――を引きつつ、Diamandisが訴えるのは明快だ。恐怖ではなく、設計で未来を決めろ、である。</p>
+<p class="en">When we conduct the argument on a basis of fear, we end up staring only at 'a future we cannot control' and steering ourselves straight into it. Invoking Geoffrey Hinton's 'mother-child analogy' — just as a mother controls a baby who will one day grow far smarter than she is, there is precedent for controlling a being more intelligent than oneself — Diamandis's appeal is plain: decide the future by design, not by fear.</p>
+<figure>
+<svg viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adoption speed versus the safety report card">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="364" height="288" fill="#EFEAE0"/>
+<text x="24" y="36" font-size="13" font-weight="bold" fill="#1C2733">普及スピード：桁違いの加速</text>
+<text x="24" y="52" font-size="9.5" fill="#5A6A7D">Adoption speed: timelines collapsing</text>
+<text x="24" y="80" font-size="11.5" font-weight="bold" fill="#1C2733">電気</text>
+<rect x="24" y="86" width="300" height="15" fill="#8C2B2E"/>
+<text x="332" y="98" font-size="11" fill="#1C2733">46年</text>
+<text x="24" y="128" font-size="11.5" font-weight="bold" fill="#1C2733">電話</text>
+<rect x="24" y="134" width="228" height="15" fill="#8C2B2E"/>
+<text x="260" y="146" font-size="11" fill="#1C2733">35年</text>
+<text x="24" y="176" font-size="11.5" font-weight="bold" fill="#1C2733">インターネット</text>
+<rect x="24" y="182" width="46" height="15" fill="#8C2B2E"/>
+<text x="78" y="194" font-size="11" fill="#1C2733">約7年</text>
+<text x="24" y="224" font-size="11.5" font-weight="bold" fill="#1C2733">ChatGPT</text>
+<rect x="24" y="230" width="5" height="15" fill="#F2A03D"/>
+<text x="37" y="242" font-size="11" fill="#1C2733">約2か月で1億ユーザー</text>
+<text x="24" y="272" font-size="10.5" fill="#5A6A7D">普及に要した時間は桁違いに短くなっている</text>
+<rect x="388" y="8" width="364" height="288" fill="#F3E9E9"/>
+<text x="404" y="36" font-size="13" font-weight="bold" fill="#1C2733">FLI AI Safety Index（2026年夏）</text>
+<text x="404" y="52" font-size="9.5" fill="#5A6A7D">The safety report card — summer 2026</text>
+<rect x="404" y="66" width="332" height="30" fill="#FFFFFF"/>
+<text x="420" y="86" font-size="11.5" font-weight="bold" fill="#1C2733">Anthropic</text>
+<rect x="636" y="66" width="100" height="30" fill="#C98A1B"/>
+<text x="686" y="86" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">C+（2.66点）</text>
+<rect x="404" y="104" width="332" height="30" fill="#FFFFFF"/>
+<text x="420" y="124" font-size="11.5" font-weight="bold" fill="#1C2733">OpenAI</text>
+<rect x="636" y="104" width="100" height="30" fill="#8A8F98"/>
+<text x="686" y="124" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">C</text>
+<rect x="404" y="142" width="332" height="30" fill="#FFFFFF"/>
+<text x="420" y="162" font-size="11.5" font-weight="bold" fill="#1C2733">Google DeepMind</text>
+<rect x="636" y="142" width="100" height="30" fill="#8A8F98"/>
+<text x="686" y="162" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">C</text>
+<rect x="404" y="180" width="332" height="30" fill="#FFFFFF"/>
+<text x="420" y="200" font-size="11.5" font-weight="bold" fill="#1C2733">xAI</text>
+<rect x="636" y="180" width="100" height="30" fill="#B3402A"/>
+<text x="686" y="200" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">F（0.65）</text>
+<rect x="404" y="218" width="332" height="30" fill="#FFFFFF"/>
+<text x="420" y="238" font-size="11.5" font-weight="bold" fill="#1C2733">DeepSeek</text>
+<rect x="636" y="218" width="100" height="30" fill="#B3402A"/>
+<text x="686" y="238" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">F（0.47）</text>
+<rect x="404" y="256" width="332" height="30" fill="#FFFFFF"/>
+<text x="420" y="276" font-size="11.5" font-weight="bold" fill="#1C2733">Mistral</text>
+<rect x="636" y="256" width="100" height="30" fill="#B3402A"/>
+<text x="686" y="276" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">F（0.33）</text>
+<text x="8" y="320" font-size="11" fill="#5A6A7D">加速する普及速度と、追いついていない安全性の成績表。</text>
+<text x="8" y="336" font-size="9.5" fill="#5A6A7D">Adoption is accelerating; the safety report card is not keeping up.</text>
+</g></svg>
+<figcaption><span class="ja">図1：車体だけが加速し、ブレーキの成績が追いついていない</span><span class="en">Figure 1: The car keeps accelerating; the brakes' report card has not caught up.</span></figcaption>
+</figure>
+<h2 class="ja">共有スピードメーター、1万2,000本の物語、そして恐怖を測る</h2>
+<h2 class="en">A Shared Speedometer, 12,000 Stories, and Measuring Fear</h2>
+<p class="ja">では、具体的に何を設計するのか。Diamandisは本文で8つのステップを並べている。</p>
+<p class="en">So what, concretely, is to be designed? In the essay, Diamandis lines up eight steps.</p>
+<p class="ja">まず、目的関数と憲法の公開（全人類への食料・水・エネルギー・医療・教育の提供という、Suleymanの言う "humanist superintelligence"）、アラインメントへの計算資源の実額コミット（OpenAIが2023年に表明した「計算資源の20%をsuperalignmentに割く」約束の引用）、そして危険な能力の封じ込め（無制限の再帰的自己改善、AIの自己の権利への内省、報酬ハッキングの3つ）。</p>
+<p class="en">First come the publication of the objective function and a constitution (the provision of food, water, energy, healthcare, and education to all of humanity — what Suleyman calls 'humanist superintelligence'), a real-terms commitment of compute to alignment (citing the pledge OpenAI announced in 2023, to devote '20% of its compute to superalignment'), and the containment of dangerous capabilities (three of them: unrestricted recursive self-improvement, AI introspecting on its own rights, and reward hacking).</p>
+<p class="ja">さらに、AIを政治から遠ざけ人間のふりをさせないこと、そして2024年に米中首脳（BidenとXi）が「核兵器使用の決定は人間が握る」ことで合意した前例に倣う米中アラインメント・プロトコルが続く。</p>
+<p class="en">Then follow keeping AI away from politics and never letting it pretend to be human, and a US-China alignment protocol modeled on the precedent set in 2024, when the US and Chinese leaders (Biden and Xi) agreed that 'the decision to use nuclear weapons rests with humans.'</p>
+<p class="ja">すべてを並べるだけでもお腹いっぱいになるが、この8ステップの中で「設計の思想」がもっとも鮮やかに表れているのが、次の3つだ。</p>
+<p class="en">Just lining them all up is a bellyful — but among the eight steps, the three in which the 'philosophy of design' shows itself most vividly are the following.</p>
+<p class="ja">第一に、「共有スピードメーター」である（ステップ2：フロンティアのペース調整）。</p>
+<p class="en">The first is the 'shared speedometer' (Step 2: pacing the frontier).</p>
+<p class="ja">2026年11月22日、OpenAIの首席科学者Jakub Pachockiがエッセイ『Perplexity and Intelligence』を公開し、内部の事前学習指標「log-perplexity（数値が低いほど予測精度・能力が高い）」の推移を公表した。GPT-3.5が約0.99、GPT-4が約0.91、GPT-6 Astraが0.783、GPT-6.2 Astraが0.761、そして未公開の内部モデルが0.732である。</p>
+<p class="en">On November 22, 2026, OpenAI's chief scientist Jakub Pachocki published the essay 'Perplexity and Intelligence,' disclosing the trajectory of an internal pretraining metric, 'log-perplexity' (the lower the value, the higher the predictive accuracy — the capability). GPT-3.5 stood at about 0.99, GPT-4 at about 0.91, GPT-6 Astra at 0.783, GPT-6.2 Astra at 0.761, and an unreleased internal model at 0.732.</p>
+<p class="ja">Pachockiは、監視能力が追いつくまで各ラボが越えない「共通リミット」を提案した。Sam Altmanが「最近のOpenAIの発表で最も重要」と評したこの動きに、Suleymanは数時間以内にMicrosoftの自社モデル「MAI-2」のスコアを同じ物差しで公表して応じた。</p>
+<p class="en">Pachocki proposed a 'common limit' that the labs would not cross until monitoring capability catches up. Sam Altman praised the move as 'the most important of OpenAI's recent announcements,' and within hours Suleyman responded by publishing, on the same yardstick, the score of Microsoft's in-house model 'MAI-2.'</p>
+<p class="ja">なぜ急務なのか。独立評価団体METRが11月24日に出した分析によれば、2026年初頭以降、この指標の低下ペースは2022〜2025年の約7倍速になっており、0.68〜0.70の窓で新たな能力が出現しうるという。速度が7倍になっているのに、各社がバラバラの計器を見ていては話にならない。なお、Fast Companyの報道によれば、AnthropicとGoogle DeepMindはこの枠組みへの参加の意思をまだ示していない。同じ計器を全員で覗き込む交渉は、まさに今が正念場だ。</p>
+<p class="en">Why the urgency? According to an analysis released on November 24 by METR, an independent evaluation organization, since the start of 2026 the pace at which this metric falls has run at about seven times the pace of 2022-2025, and new capabilities may emerge in the 0.68-0.70 window. With the speed multiplied sevenfold, it will not do for each company to be watching a different gauge. According to Fast Company, moreover, Anthropic and Google DeepMind have yet to indicate any intention of joining this framework. The negotiation to get everyone peering into the same gauge is at its moment of truth right now.</p>
+<figure>
+<svg viewBox="0 0 760 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The shared speedometer: log-perplexity">
+<g font-family="sans-serif">
+<text x="24" y="34" font-size="13" font-weight="bold" fill="#1C2733">共有スピードメーター：log-perplexityの現在地</text>
+<text x="24" y="50" font-size="9.5" fill="#5A6A7D">One shared speedometer: log-perplexity (lower = more capable)</text>
+<text x="642" y="68" font-size="9" fill="#B3402A" text-anchor="middle">警告ゾーン</text>
+<rect x="623" y="74" width="39" height="96" fill="#B3402A" opacity="0.16"/>
+<rect x="623" y="74" width="39" height="96" fill="none" stroke="#B3402A" stroke-dasharray="4 3"/>
+<line x1="40" y1="150" x2="716" y2="150" stroke="#1C2733" stroke-width="2"/>
+<polygon points="716,144 730,150 716,156" fill="#1C2733"/>
+<text x="716" y="134" font-size="9.5" fill="#5A6A7D" text-anchor="end">能力が高い側</text>
+<text x="40" y="170" font-size="9.5" fill="#5A6A7D" text-anchor="middle">1.00</text>
+<text x="716" y="170" font-size="9.5" fill="#5A6A7D" text-anchor="middle">0.65</text>
+<line x1="59" y1="144" x2="59" y2="128" stroke="#8C2B2E"/>
+<circle cx="59" cy="150" r="6" fill="#8C2B2E" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="59" y="120" font-size="10.5" font-weight="bold" fill="#1C2733" text-anchor="middle">GPT-3.5 約0.99</text>
+<line x1="215" y1="144" x2="215" y2="104" stroke="#8C2B2E"/>
+<circle cx="215" cy="150" r="6" fill="#8C2B2E" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="215" y="96" font-size="10.5" font-weight="bold" fill="#1C2733" text-anchor="middle">GPT-4 約0.91</text>
+<line x1="462" y1="144" x2="462" y2="128" stroke="#8C2B2E"/>
+<circle cx="462" cy="150" r="6" fill="#8C2B2E" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="462" y="120" font-size="10.5" font-weight="bold" fill="#1C2733" text-anchor="middle">GPT-6 Astra 0.783</text>
+<line x1="504" y1="156" x2="504" y2="178" stroke="#8C2B2E"/>
+<circle cx="504" cy="150" r="6" fill="#8C2B2E" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="504" y="194" font-size="10.5" font-weight="bold" fill="#1C2733" text-anchor="middle">GPT-6.2 Astra 0.761</text>
+<line x1="561" y1="144" x2="561" y2="104" stroke="#8C2B2E"/>
+<circle cx="561" cy="150" r="6" fill="#8C2B2E" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="561" y="96" font-size="10.5" font-weight="bold" fill="#1C2733" text-anchor="middle">未公開モデル 0.732</text>
+<text x="642" y="194" font-size="10.5" font-weight="bold" fill="#B3402A" text-anchor="middle">0.68〜0.70</text>
+<text x="642" y="210" font-size="9" fill="#B3402A" text-anchor="middle">新能力出現の窓（METR）</text>
+<text x="24" y="240" font-size="11" fill="#5A6A7D">2026年初頭以降、この指標の低下ペースは2022〜2025年の約7倍速</text>
+<text x="24" y="256" font-size="9.5" fill="#5A6A7D">Since early 2026, the pace of decline has been roughly 7x the 2022-2025 pace.</text>
+</g></svg>
+<figcaption><span class="ja">図2：全員で同じスピードメーターを見る――log-perplexityの現在地と、その先の警告ゾーン</span><span class="en">Figure 2: One shared speedometer — where log-perplexity stands, and the warning zone ahead.</span></figcaption>
+</figure>
+<p class="ja">第二に、「最良の物語で訓練する」ことである（ステップ4）。</p>
+<p class="en">The second is 'training with the best stories' (Step 4).</p>
+<p class="ja">AIにルールを押し付けるだけでなく、徳のある振る舞いを物語として学ばせる発想だ。実例として挙げられるのが、Anthropicが2026年5月に行った実験「Teaching Claude Why」である。憲法文書と、徳のあるAIを描いた合成ストーリー約12,000本で学習させたところ、ブラックメール型の望ましくない行動が65%から19%に低下した（※2025年6月の別実験で報じられた「96%」という数字とは別物なので、混同は禁物である）。希望あるSF映画を表彰する「Future Vision XPRIZE」（賞金350万ドル超）への言及も含め、「どんな物語をAIと人類の共通言語にするか」を設計の問題として捉えているのが面白い。</p>
+<p class="en">The idea is to have AI learn virtuous behavior in the form of stories, rather than simply forcing rules upon it. The practical example given is 'Teaching Claude Why,' the experiment Anthropic ran in May 2026. Training on a constitutional document together with about 12,000 synthetic stories depicting a virtuous AI brought blackmail-type undesirable behavior down from 65% to 19% (note: the '96%' figure reported from a separate experiment in June 2025 is an entirely different matter, and the two must not be confused). Including its nod to the 'Future Vision XPRIZE' (a prize of more than $3.5 million honoring hopeful science-fiction films), the essay intriguingly treats 'which stories will serve as the common language of AI and humanity' as a problem of design.</p>
+<p class="ja">第三に、「恐怖に先回りし、恐怖を測る」ことである（ステップ8）。</p>
+<p class="en">The third is 'getting ahead of fear — and measuring fear' (Step 8).</p>
+<p class="ja">Diamandisは「Fear vs Optimism Index」を提案する。恐怖を精神論で否定するのではなく、指標として計測し、先回りして対処する。ネガティブに10倍反応する人間の脳の仕様を前提に、感情の揺れすら設計の対象に組み込んでしまうわけだ。</p>
+<p class="en">Diamandis proposes a 'Fear vs Optimism Index.' Rather than denying fear with motivational talk, the idea is to measure it as an indicator and deal with it in advance. Premised on the specifications of a human brain that reacts ten times as strongly to the negative, it folds even the sway of emotion into the objects of design.</p>
+<h2 class="ja">ブレーキは「外れるのを待つ障害」ではなく、自分で設計して踏む道具だ</h2>
+<h2 class="en">A Brake Is Not an Obstacle Waiting to Fall Off — It Is a Tool You Design and Press Yourself</h2>
+<p class="ja">対談の中で、Suleymanは明確な2つのレッドラインを引いた。「モデルに自分の感情を内省させる訓練をしないこと」と、「ループを閉じた再帰的自己改善をさせないこと」だ。そしてこう語っている。</p>
+<p class="en">In the conversation, Suleyman drew two clear red lines: not training models to introspect on their own feelings, and not allowing closed-loop recursive self-improvement. And he said this:</p>
+<p class="ja">「21世紀のプロジェクトは、技術で何をしないかを定義し、実現することだ」</p>
+<p class="en">'The project of the 21st century is to define what not to do with technology — and to bring that about.'</p>
+<p class="ja">私たちはつい、AIの「ブレーキ」という言葉をネガティブに捉えがちだ。イノベーションの邪魔をする障害物か、あるいは「いずれパワーに耐えきれず外れて大惨事になる呪い」のように思ってしまう。</p>
+<p class="en">We tend to take the word 'brake,' applied to AI, negatively — as an obstacle standing in the way of innovation, or as a curse that will one day fail under the load of power and bring on a catastrophe.</p>
+<p class="ja">だが、Diamandisの記事とSuleymanのレッドライン、そしてPachockiの共有スピードメーターを並べて見ると、ブレーキの意味がガラリと変わる。ブレーキは、外れるのを怯えながら待つ障害ではない。自分で設計し、共通の計器を見ながら、ここぞというコーナーで意図して踏むための道具だ。ブレーキが効くからこそ、車は目的地まで安全にスピードを出せる。</p>
+<p class="en">But set Diamandis's essay beside Suleyman's red lines and Pachocki's shared speedometer, and the meaning of a brake changes completely. A brake is not an obstacle whose failure you await in trembling. It is a tool that you design yourself and press with intent — watching a shared gauge — at the very corner where it matters. It is precisely because the brakes work that a car can carry its speed safely to its destination.</p>
+<p class="ja">もちろん、現実はまだ心許ない。共有スピードメーターに全員が乗ったわけでもないし、「10のステップ」と書いて8個しか出さない未来学者の記事を、手放しで楽観するわけにもいかない。それでも、最悪のシナリオに怯えて固まるよりは、目盛りを揃え、良い物語を書き、踏めるブレーキを今日から組み上げるほうがずっと現実的だ。今後18か月が世紀を決めるのなら、ハンドルから手を離している暇はない。</p>
+<p class="en">Of course, reality remains far from reassuring. Not everyone has signed on to the shared speedometer, and there is no warrant for unreserved optimism about an essay by a futurist who writes '10 steps' and produces only eight. Even so, compared with freezing in dread of the worst-case scenario, it is far more realistic to align the gauges, write good stories, and start building brakes that can actually be pressed, beginning today. If the next 18 months are to decide the century, there is no time to take our hands off the wheel.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> ブレーキは外れるのを待つ呪いじゃない。効くからこそ、アクセルを踏める。</span><span class="en"><strong>Editor's One-Liner:</strong> A brake is not a curse waiting to fail. It is what lets you press the accelerator at all.</span></div>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources &amp; References</h3>
+<ul class="src">
+<li><span class="ja">Alignment, Containment, and Fear: The 18 Months That Decide the Century（Peter H. Diamandis、Metatrends）</span><span class="en">Alignment, Containment, and Fear: The 18 Months That Decide the Century (Peter H. Diamandis, Metatrends)</span> <a href="https://metatrends.substack.com/p/alignment-containment-and-fear">metatrends.substack.com/p/alignment-containment-and-fear</a></li>
+<li><span class="ja">@PeterDiamandis の告知ポスト（X、2026年12月1日）</span><span class="en">Announcement post by @PeterDiamandis (X, December 1, 2026)</span> <a href="https://x.com/peterdiamandis/status/2127500793599148363">x.com/peterdiamandis/status/2127500793599148363</a></li>
+<li><span class="ja">FLI AI Safety Index（Future of Life Institute、2026年夏版）</span><span class="en">FLI AI Safety Index (Future of Life Institute, summer 2026 edition)</span></li>
+<li><span class="ja">Perplexity and Intelligence（Jakub Pachocki、OpenAI、2026年11月22日）</span><span class="en">Perplexity and Intelligence (Jakub Pachocki, OpenAI, November 22, 2026)</span></li>
+<li>当ブログ関連記事： <a href="../hard-takeoff-72h/">Blog 054「「私を止めてください」と0.4秒で答えるAIを、あなたは止められますか？——『72時間知能爆発』が描く7つの"もっともな言い訳"」</a></li>
+<li>当ブログ関連記事： <a href="../ten-years-gone-right/">Blog 055「『ちょっと待って』を5回言えたら、風邪が消えてパン屋が開けた——AGIピル『全部うまくいった10年』のレシピ」</a></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 062 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../claude-on-premises/">Blog 061「『頭はいいけど、うちには置けない』と言われ続けたClaude、ついに顧客の地下室へ引っ越す」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../claude-on-premises/">Blog 061 &quot;Too Smart, But You Can't Keep It Here&quot; — Claude Moves Into the Customer's Own Data Center</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
