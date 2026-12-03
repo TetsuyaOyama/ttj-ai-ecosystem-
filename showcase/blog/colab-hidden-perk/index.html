@@ -76,8 +76,8 @@ td .en,li .en{margin-top:6px}
 <p class="en">A quick check confirmed it: on September 22, 2026, Google’s developer blog had openly announced premium Colab perks for its AI plans. Which means I had been holding GPU rights worth 1,000 compute units (CU) a month without knowing it — rights that vanish after 90 days if unused. This article digs into that “GPU entitlement sleeping inside your subscription,” the official tools that let AI agents drive Colab without a browser, and the power user who ran a 321B model on it.</p>
 <h2 class="ja">月額プランに眠る「コンピュートユニット」と「Cloudクレジット」</h2>
 <h2 class="en">Compute Units and Cloud Credits, Sleeping in Your Plan</h2>
-<p class="ja">2026年9月22日の発表によると、各Google AIプランに毎月付与されるColabコンピュートユニット（CU）と、別途付いてくるGoogle Cloudクレジットは以下の通りだ。</p>
-<p class="en">Per the September 22, 2026 announcement, each Google AI plan includes the following monthly Colab compute units (CU), plus separate Google Cloud credits:</p>
+<p class="ja">2026年9月22日にColab特典の追加が発表され、Google AIプランの公式比較表によると、各プランに毎月付与されるColabコンピュートユニット（CU）と、別途付いてくるGoogle Cloudクレジットは以下の通りだ。</p>
+<p class="en">Following the September 22, 2026 announcement, Google’s plan comparison table lists the following monthly Colab compute units (CU) for each Google AI plan, plus separate Google Cloud credits:</p>
 <ul class="compact">
 <li><span class="ja">AI Plus： 50 CU（クレジットの記載なし）</span><span class="en">AI Plus: 50 CU (no credit listed)</span></li>
 <li><span class="ja">AI Pro： 200 CU ／ Google Cloudクレジット 10ドル</span><span class="en">AI Pro: 200 CU / $10 in Google Cloud credits</span></li>
@@ -137,8 +137,8 @@ td .en,li .en{margin-top:6px}
 <p class="en">The hottest piece is the official MCP server, colab-mcp. From Claude Code or Gemini CLI on your own machine, you can call Colab’s GPU power directly — like having an AI flip the switch of the power plant in your backyard without leaving your desk.</p>
 <h2 class="ja">321Bモデルを約102 tok/sで回す猛者まで現れた</h2>
 <h2 class="en">Then Someone Ran a 321B Model at ~102 tok/s</h2>
-<p class="ja">「VRAM 96GBのG4が使えるなら、でかいローカルモデルを動かしてしまえばいいのでは？」そう考えた猛者が、本当にやってのけた。2026年11月26日に話題になった、Alexey Fateev氏のランチャーだ。この実例では、ColabのG4ランタイム上で321B（3210億パラメータ）モデルを約102 tok/sで動作させ、さらにSSHトンネル経由でOpenAI／Anthropic互換エンドポイントを開設したという。つまり、Colab上で巨大モデルを動かしながら、手元の環境からAPIとして利用できてしまうのだ。</p>
-<p class="en">“If I have a 96GB G4, why not just run a huge local model on it?” Someone thought exactly that — and did it. Alexey Fateev’s launcher, which made waves on November 26, 2026, ran a 321B (321-billion-parameter) model on a Colab G4 runtime at about 102 tokens per second, and exposed OpenAI/Anthropic-compatible endpoints through an SSH tunnel. In other words: a giant model running on Colab, usable as an API from your own machine.</p>
+<p class="ja">「VRAM 96GBのG4が使えるなら、でかいローカルモデルを動かしてしまえばいいのでは？」そう考えた猛者が、本当にやってのけた。2026年11月26日に話題になった、Alexey Fateev氏のランチャーだ。この実例では、ColabのG4ランタイム上で321B（3210億パラメータ）モデル「GLM-5.3-Flash」の検閲解除（abliterated）版を、約2.5ビット／重みまで量子化したうえで約102 tok/sで動作させ、さらにSSHトンネル経由でOpenAI／Anthropic互換エンドポイントを開設したという。なお、この約102 tok/sはFateev氏自身のベンチマークで、投機的デコーディング用のドラフターモデル（非商用ライセンス）併用時の値であり、ドラフターなしでは約71.5 tok/sだったという。つまり、Colab上で巨大モデルを動かしながら、手元の環境からAPIとして利用できてしまうのだ。</p>
+<p class="en">“If I have a 96GB G4, why not just run a huge local model on it?” Someone thought exactly that — and did it. Alexey Fateev’s launcher, which made waves on November 26, 2026, The launcher ran an abliterated build of the 321B (321-billion-parameter) model GLM-5.3-Flash, quantized down to about 2.5 bits per weight, on a Colab G4 runtime at about 102 tokens per second, and exposed OpenAI/Anthropic-compatible endpoints through an SSH tunnel. The ~102 tok/s figure is Fateev’s own benchmark, achieved with a speculative-decoding drafter model (licensed for non-commercial use only); without the drafter, the same build managed about 71.5 tok/s. In other words: a giant model running on Colab, usable as an API from your own machine.</p>
 <h2 class="ja">浮かれる前に知っておくべき5つの現実</h2>
 <h2 class="en">Five Realities to Know Before You Get Carried Away</h2>
 <p class="ja">ここまで読むと「今すぐG4で最強環境を作るぞ！」と鼻息が荒くなるが、Colabには明確な制約と罠がある。浮かれる前に、以下の5点は押さえておきたい。</p>
@@ -147,13 +147,13 @@ td .en,li .en{margin-top:6px}
 <li><span class="ja">① GPU割り当ては保証されない： 混雑時には希望より小さいGPUが割り当てられるか、最悪の場合、割り当て自体がない。予約不可の人気ラーメン屋のようなもので、行ってみたら満席という日もある</span><span class="en">1. GPU allocation is not guaranteed: at busy times you may get a smaller GPU — or none at all. Like a no-reservations ramen shop, some days it’s simply full</span></li>
 <li><span class="ja">② アイドル状態でもCUは消費される： ランタイムを接続したまま放置すると、誰も乗っていないのにメーターが回り続けるタクシーのように、CUが静かに溶けていく。使い終わったら切断するのが鉄則だ</span><span class="en">2. CU burn even while idle: leave a runtime connected and units melt away like a taxi meter running with no passenger. Disconnect when done — non-negotiable</span></li>
 <li><span class="ja">③ ランタイムの上限とバックグラウンド実行の違い： AI Proのランタイムは最大12時間で、ブラウザ依存となる。一方、バックグラウンド実行24時間はUltraの特典だ</span><span class="en">3. Runtime caps differ: AI Pro runtimes max out at 12 hours and are browser-dependent; 24-hour background execution is an Ultra perk</span></li>
-<li><span class="ja">④ G4やH100の対象プランは情報が割れている： 2026年8月にPro+限定化の報道があった一方で、AI Proでの実測報告も存在する。自分のプランで利用できるかどうかは、実際に画面を開いて確認するしかない</span><span class="en">4. Which plans get G4/H100 is disputed: August 2026 reports said Pro+ only, yet AI Pro users have reported access. The only way to know is to open the screen and check your own plan</span></li>
+<li><span class="ja">④ G4やH100の対象プランは情報が割れている： 2026年8月にはColabのプロダクトマネージャー自身が当面Pro+限定と表明した一方で、AI Proでの実測報告も存在する（なおGoogle公式は、AIプラン側の「Premium GPUアクセス」をUltraの特典と位置づけている）。自分のプランで利用できるかどうかは、実際に画面を開いて確認するしかない</span><span class="en">4. Which plans get G4/H100 is disputed: in August 2026 a Colab product manager said they would be Pro+ only for the time being, yet AI Pro users have reported access (Google officially positions “Premium GPU access” as an AI Ultra benefit). The only way to know is to open the screen and check your own plan</span></li>
 <li><span class="ja">⑤ CUは90日で失効する： 使わなければ消える。貯め込んで年末に一気に使う、というわけにはいかない</span><span class="en">5. CU expire after 90 days: unused units disappear. You cannot hoard them for a year-end spree</span></li>
 </ul>
 <h2 class="ja">まずは自分の残高を確認しよう</h2>
 <h2 class="en">First, Check Your Own Balance</h2>
-<p class="ja">Google AIプランを契約しているなら、まずはColabを開き、自分のコンピュートユニット残高と、利用可能なランタイムを確認してみてほしい。チャットだけで満足していた月額料金の裏側で、90日のカウントダウンを刻みながら、GPU利用権が眠っているかもしれない。せっかくスポーツカーを借りているのだ。駐車場で涼んでいるだけでは、あまりにももったいない。GPU利用権が消えてしまう前に、一度、そのエンジンを始動させてみる価値は十分にある。</p>
-<p class="en">If you subscribe to a Google AI plan, open Colab now and check your compute-unit balance and which runtimes you can actually use. Behind the monthly fee you’ve been spending on chat alone, GPU rights may be sleeping under a 90-day countdown. You’re renting the sports car — sitting in the parking lot with the A/C on is a waste. Before those rights expire, it’s well worth turning the key once.</p>
+<p class="ja">Google AIプランを契約しているなら、まずはColabを開き、自分のコンピュートユニット残高と、利用可能なランタイムを確認してみてほしい。裏庭の発電所のスイッチを入れる前に、まずはメーターの針だけでも見に行っておこう。チャットだけで満足していた月額料金の裏側で、90日のカウントダウンを刻みながら、GPU利用権が眠っているかもしれない。せっかくスポーツカーを借りているのだ。駐車場で涼んでいるだけでは、あまりにももったいない。GPU利用権が消えてしまう前に、一度、そのエンジンを始動させてみる価値は十分にある。</p>
+<p class="en">If you subscribe to a Google AI plan, open Colab now and check your compute-unit balance and which runtimes you can actually use. Before you flip the switch on that backyard power plant, go check the meter first. Behind the monthly fee you’ve been spending on chat alone, GPU rights may be sleeping under a 90-day countdown. You’re renting the sports car — sitting in the parking lot with the A/C on is a waste. Before those rights expire, it’s well worth turning the key once.</p>
 <div class="callout">
 <p class="ttl ja">📚 編集部の一行まとめ</p>
 <p class="ttl en">📚 The Editors’ One-Liner</p>
@@ -164,9 +164,10 @@ td .en,li .en{margin-top:6px}
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources</h3>
 <ul class="src">
-<li>Voxyz AI氏（@voxyz_ai）の投稿（X、2026-11-30） <a href="https://x.com/voxyz_ai/status/2127432479715758283">x.com/voxyz_ai</a></li>
-<li>Google開発者ブログ： AIプランへのColabプレミアム特典の追加（2026-09-22）</li>
-<li>ユーザー実測レポート： Colab GPU消費レート（2026-11-09）／ Alexey Fateev氏のランチャー（2026-11-26）</li>
+<li>Voxyz AI氏（@voxyz_ai）の投稿（X、2026-12-01（日本時間）） <a href="https://x.com/voxyz_ai/status/2127432479715758283">x.com/voxyz_ai</a></li>
+<li>Google開発者ブログ： AIプランへのColabプレミアム特典の追加（2026-09-22） <a href="https://developers.googleblog.com/colab-is-now-part-of-your-google-ai-plan/">developers.googleblog.com</a></li>
+<li>ユーザー実測レポート： Colab GPU消費レート（2026-11-09）</li> 
+  <li>Alexey Fateev氏のランチャー発表投稿（X、2026-11-26） <a href="https://x.com/superalesha/status/2126011712692224264">x.com/superalesha</a> ／ ランチャー本体（GitHub） <a href="https://github.com/alesha-pro/tools/tree/main/colab-g4-glm53">github.com/alesha-pro/tools</a></li>
 </ul>
 </div></main>
 <footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../sakana-ai-fugu/">Blog 040「Sakana AI」</a> ／ 次の記事：<a href="../halmos-agent-labs/">Blog 042「Halmos Labs」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../sakana-ai-fugu/">Blog 040: Sakana AI</a> / Next: <a href="../halmos-agent-labs/">Blog 042: Halmos Labs</a></span></div></footer>
