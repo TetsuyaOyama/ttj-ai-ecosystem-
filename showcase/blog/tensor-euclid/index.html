@@ -58,15 +58,6 @@ td .en,li .en{margin-top:6px}
 <button type="button" id="themeBtn">🌙 ダーク</button>
 </div>
 <header><div class="wrap">
-<p class="eyebrow">TTJ BLOG · 031 · AI × MEDICINE</p>
-<h1 class="ja">「デカいモデルが偉い」時代、終了のお知らせ？ GPU 1枚でがん細胞を丸裸にするGoogle DeepMindの『CellGemma』がヤバい</h1>
-<h1 class="en">The “Bigger Model Wins” Era Is Over? CellGemma Strips Cancer Cells Bare on a Single GPU</h1>
-<p class="sub ja">― 6分の1サイズのオープンモデルが、100万回の仮想実験で「ステルスがん細胞」への目印を見つけた ―</p>
-<p class="sub en">— A one-sixth-size open model ran a million virtual experiments to put a target back on stealth cancer cells</p>
-<p class="meta ja">出典： サンダー・ピチャイ氏とデミス・ハサビス氏のX投稿（2026-12-02）／ Google公式ブログ「CellGemma: Predicting cell responses to help accelerate cancer research」（2026-12-01）</p>
-<p class="meta en">Sources: X posts by Sundar Pichai and Demis Hassabis (Dec 2, 2026); Google’s official blog post “CellGemma: Predicting cell responses to help accelerate cancer research” (Dec 1, 2026)</p>
-</div></header>
-<header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 033 · AI × MATHEMATICS</p>
 <h1 class="ja">OpenAIがGitHubに数学論文9本を突然投下。「距離でテンソルに値段を付けたら未解決問題がドミノ倒しになった」件（ただし査読前）</h1>
 <h1 class="en">OpenAI Quietly Dropped Nine Math Papers on GitHub — Pricing Tensors by Distance Toppled Unsolved Problems Like Dominoes (Preprints, Though)</h1>
@@ -80,8 +71,8 @@ td .en,li .en{margin-top:6px}
 
 <p class="lead ja">2026年11月24日、OpenAIがGitHub（openai/math）に、ひっそりと、しかしとんでもないものを置いた。新しいチャット機能でも、画像生成モデルでもない。数学の原稿、9本である。</p>
 <p class="lead en">On November 24, 2026, OpenAI quietly placed something outrageous on GitHub (openai/math). Not a new chat feature, not an image model. Nine mathematics manuscripts.</p>
-<p class="ja">しかも、著者欄に個人の名前はない。名義は「OpenAI」。同社のページによれば、公開済みのモデルは使っていないという。9本は2つのグループに分かれており、そのうち7本が「ユークリッド・テンソル幾何学」のグループで、定理証明支援系Leanによる形式化まで付いている。</p>
-<p class="en">The author line carries no individual names — just “OpenAI.” According to the company’s pages, no released model was used. The nine fall into two groups; seven form the “Euclidean tensor geometry” group, complete with Lean formalizations.</p>
+<p class="ja">しかも、著者欄に個人の名前はない。名義は「OpenAI」。同社のページによれば、公開済みのモデルは使っていないという。9本は2つのグループに分かれており、そのうち7本が「ユークリッド・テンソル幾何学」のグループで、定理証明支援系Leanによる形式化まで付いている。なお、もう一方のグループ（2本）は「強多項式時間の線形計画法」がテーマで、線形計画法の強多項式時間アルゴリズム（スマイルの第9問題への回答を主張）と、単体多面体の直径に関する多項式ヒルシュ予想の反証を掲げる。こちらも負けず劣らず特大の主張だが、本記事では7本のテンソル幾何学グループを追う。</p>
+<p class="en">The author line carries no individual names — just “OpenAI.” According to the company’s pages, no released model was used. The nine fall into two groups; seven form the “Euclidean tensor geometry” group, complete with Lean formalizations. The other group (two manuscripts) tackles strongly polynomial-time linear programming, claiming a strongly polynomial algorithm for LP — an answer to Smale’s ninth problem — and a disproof of the polynomial Hirsch conjecture on the diameter of simple polytopes. No less enormous; this article follows the seven-paper tensor-geometry group.</p>
 <p class="ja">ここで、最初に一番大事なブレーキを踏んでおこう。これらはすべて査読前のプレプリントであり、証明はまだ独立に検証されていない。どれほど景気のいい主張が並んでいても、現時点では「OpenAIがそう主張する原稿を公開した」という段階である。そこを忘れると、あとで盛大に転ぶことになる。……と、冷静にシートベルトを締めたうえで中身をのぞいてみると、これがまた笑ってしまうほど野心的なのだ。</p>
 <p class="en">First, the most important brake. All of these are preprints, not yet peer-reviewed, and the proofs have not been independently verified. However spectacular the claims, the current status is: “OpenAI published manuscripts asserting this.” Forget that, and you will trip hard later. Seatbelt fastened — now let us peek inside, because the contents are ambitious to the point of comedy.</p>
 <h2 class="ja">テンソルに「距離で値段を付ける」という発想</h2>
@@ -90,8 +81,8 @@ td .en,li .en{margin-top:6px}
 <p class="en">The core paper of the seven is titled “Euclidean geometry in the asymptotic spectrum of tensors.” In replies to Ryan Yan, who shared the PDF on X, it was framed as an extension of Strassen’s 1980s asymptotic spectrum theory.</p>
 <p class="ja">名前を聞いただけで、白目をむいてブラウザを閉じたくなるかもしれない。だが、中核となるアイデアは、驚くほど絵に浮かびやすい。テンソルの添字（インデックス）を実ヒルベルト空間——要するにユークリッド的な空間——に配置し、そこにコスト（値段）を割り当てるというものだ。</p>
 <p class="en">The title alone may make you want to close the tab. But the core idea is surprisingly visual: place a tensor’s indices in a real Hilbert space — a Euclidean-style space — and assign each a cost, a price.</p>
-<p class="ja">ルールは明快である。2つの地点で共有されるビットのコストは、「ちょうどその距離」。離れているほど高くなる、まるで距離制の配送料金表だ。このコストは、シュトラッセンの「漸近スペクトル」のスペクトル点の対数をスケールしたものになっている。そして「直和なら足し算」「テンソル積なら掛け算」「局所的な線形写像では増えない」という、計算量を測る物差しとして都合のいい3つの性質を持つ。</p>
-<p class="en">The rules are crisp. A bit shared between two sites costs exactly their distance — the farther apart, the pricier, like a distance-based delivery tariff. The cost is a scaled logarithm of a spectral point of Strassen’s asymptotic spectrum, and it enjoys three properties ideal for a complexity ruler: it adds under direct sums, multiplies under tensor products, and never increases under local linear maps.</p>
+<p class="ja">ルールは明快である。2つの地点で共有されるビットのコストは、「ちょうどその距離」。離れているほど高くなる、まるで距離制の配送料金表だ。このコストは、シュトラッセンの「漸近スペクトル」のスペクトル点（不変量）の対数をスケールしたものになっている。もとの不変量のほうは、「直和なら足し算」「テンソル積なら掛け算」「局所的な線形写像では増えない」という、計算量を測る物差しとして都合のいい3つの性質を持ち、対数を取ったコストでは、テンソル積の掛け算が足し算に姿を変える。</p>
+<p class="en">The rules are crisp. A bit shared between two sites costs exactly their distance — the farther apart, the pricier, like a distance-based delivery tariff. The cost is a scaled logarithm of a spectral point of Strassen’s asymptotic spectrum. It is the underlying invariant that enjoys three properties ideal for a complexity ruler: it adds under direct sums, multiplies under tensor products, and never increases under local linear maps — and taking the logarithm turns the tensor-product multiplication into addition for the cost itself.</p>
 <p class="ja">さらに面白いのは、地点が2つより増えた場合だ。有限個の地点で共有されるビットのコストは、それらの点が作る凸包の「平均幅（mean width）」に等しい（正規化あり）。「凸包の平均幅」と言われてもピンとこない人には、もっと分かりやすい例がある。3点、つまり三角形なら、コストはその周長の半分になるのだ。テンソルだの漸近スペクトルだのと難しい顔をしておきながら、蓋を開けてみれば「距離」と「三角形の周長の半分」である。この“やけに幾何学的な物差し”を使って、応用論文たちは計算複雑性理論と組合せ論の大問題に、次々と斬り込んでいく。</p>
 <p class="en">It gets better with more sites: a bit shared among finitely many sites costs the normalized mean width of their convex hull. If “mean width of the convex hull” means nothing to you, here is the friendly version — for three sites, a triangle, the cost is half its perimeter. For all the talk of tensors and asymptotic spectra, the lid lifts to reveal “distance” and “half a triangle’s perimeter.” Armed with this oddly geometric ruler, the companion papers march on the big problems of complexity theory and combinatorics.</p>
 <h2 class="ja">応用論文6本の主張が、もはや「ラスボス福袋」</h2>
@@ -133,12 +124,12 @@ td .en,li .en{margin-top:6px}
 <h2 class="en">Still “Uninspected,” Though: Researchers React Fast — and Calmly</h2>
 <p class="ja">ここで、最初に踏んだブレーキを改めて確認しておきたい。これら9本の原稿は、すべて査読前のプレプリントであり、証明の正しさはまだ独立に検証されていない。Leanによる形式化が付いているとはいえ、数学界が「はい、これで完全解決です」と拍手喝采しているわけではない。実際、レーニ研究所の解説ノートにも、「証明の主張は独立検証されていない」と明記されている。</p>
 <p class="en">Time to press that first brake again. All nine manuscripts are preprints; the correctness of the proofs has not been independently verified. Lean formalizations exist, but mathematics is not applauding “case closed.” The Rényi Institute’s explanatory note states it plainly: the proof claims have not been independently verified.</p>
-<p class="ja">興味深いのは、数学者たちの反応の速さと冷静さのバランスだ。公開の翌日、2026年11月25日には、TUミュンヘンのSuvrit Sra氏によって、この価格定理を「条件付きで」使う続報論文が早くも登場した。そして、その論文にも、きちんとこう書かれている。「価格定理の証明自体は検証していない」と。「この新パーツ、本物かどうかはまだ検品してないけど、もし本当に動くならこういうことも言えるぞ」そうして24時間以内に次の論文を書き上げてしまうあたり、研究者のフットワークの軽さには驚かされる。一方で、何が検証済みで、何がまだ仮定にすぎないのかという線引きは、実に慎重だ。このスピード感と冷静さの同居が、なんとも味わい深い。</p>
-<p class="en">What fascinates is the balance of speed and calm. One day after release, on November 25, Suvrit Sra (TU Munich) already had a follow-up paper using the price theorem conditionally — and it, too, states properly: “we have not verified the proof of the price theorem.” “This new part is uninspected, but if it works, here is what follows” — written up within 24 hours. The footwork is astonishing; the line between what is verified and what is merely assumed, scrupulously drawn. Speed and sobriety, coexisting deliciously.</p>
+<p class="ja">興味深いのは、数学者たちの反応の速さと冷静さのバランスだ。公開の翌日、2026年11月25日には、TUミュンヘンのSuvrit Sra氏によって、この価格定理（ともう1つの外部結果）を「条件付きで」使う続報論文が早くも登場した。そして、その論文にも、きちんとこう書かれている。「価格定理の証明自体は検証していない」と。「この新パーツ、本物かどうかはまだ検品してないけど、もし本当に動くならこういうことも言えるぞ」そうして24時間以内に次の論文を書き上げてしまうあたり、研究者のフットワークの軽さには驚かされる。一方で、何が検証済みで、何がまだ仮定にすぎないのかという線引きは、実に慎重だ。このスピード感と冷静さの同居が、なんとも味わい深い。</p>
+<p class="en">What fascinates is the balance of speed and calm. One day after release, on November 25, Suvrit Sra (TU Munich) already had a follow-up paper using the price theorem — and one further external result — conditionally — and it, too, states properly: “we have not verified the proof of the price theorem.” “This new part is uninspected, but if it works, here is what follows” — written up within 24 hours. The footwork is astonishing; the line between what is verified and what is merely assumed, scrupulously drawn. Speed and sobriety, coexisting deliciously.</p>
 <h2 class="ja">いま楽しむべきは「結論」ではなく「検証のゆくえ」</h2>
 <h2 class="en">What to Enjoy Now Is Not the Conclusion, but the Verification</h2>
-<p class="ja">もし、中核となるユークリッド・テンソル幾何学の価格定理と、そこから導かれる6つの応用が独立検証をくぐり抜ければ、計算複雑性理論や組合せ論の景色は大きく変わるだろう。逆に、どこか1箇所でも致命的な穴が見つかれば、この壮大なドミノ倒しは途中で止まるかもしれない。だからこそ、いま私たちがやるべきことは、「数学の未解決問題が全部解けた！」と早合点することではない。</p>
-<p class="en">If the core price theorem and its six applications survive independent verification, the landscape of complexity theory and combinatorics changes enormously. If one fatal hole appears anywhere, the grand domino run stops midway. So the thing not to do now is jump to “every unsolved problem is solved!”</p>
+<p class="ja">もし、中核となるラスボス福袋は開けた。だが、中身の検品はこれからだ。距離制の配送料金表で届いた荷物は、どうやらどれも特大サイズだったらしい。ユークリッド・テンソル幾何学の価格定理と、そこから導かれる6つの応用が独立検証をくぐり抜ければ、計算複雑性理論や組合せ論の景色は大きく変わるだろう。逆に、どこか1箇所でも致命的な穴が見つかれば、この壮大なドミノ倒しは途中で止まるかもしれない。だからこそ、いま私たちがやるべきことは、「数学の未解決問題が全部解けた！」と早合点することではない。</p>
+<p class="en">The final-boss lucky bag is open. Now comes the quality check. Turns out the packages delivered on that distance-based shipping chart were all oversized. If the core price theorem and its six applications survive independent verification, the landscape of complexity theory and combinatorics changes enormously. If one fatal hole appears anywhere, the grand domino run stops midway. So the thing not to do now is jump to “every unsolved problem is solved!”</p>
 <p class="ja">むしろ、注目すべきはここからである。OpenAI名義・公開済みモデル不使用で出てきたこの9本は、独立検証の目にどう耐えるのか。Leanの形式化は、どこまで証明を支えきれているのか。「距離＝コスト」「三角形なら周長の半分」という美しい幾何学的アイデアは、本当にω＝9/4やVP≠VNP、さらにはヒマワリ予想まで運んでくれるのか。査読と検証という本番の試合は、まだ始まったばかりだ。ポップコーンは用意してもいいが、勝利のシャンパンを開けるのはまだ早い。この特大プレプリントのゆくえを、好奇心いっぱいに、しかし冷静な目で見守りたい。</p>
 <p class="en">The real show starts now. How will these nine — under OpenAI’s name, made without a released model — withstand independent scrutiny? How much of the proofs do the Lean formalizations actually carry? Can a beautiful geometric idea — distance equals cost, half a triangle’s perimeter — really deliver ω = 9/4, VP ≠ VNP, and the sunflower conjecture? The main event, review and verification, has only just begun. Popcorn is fine; champagne is premature. Let us watch this oversized preprint with full curiosity and cool eyes.</p>
 <div class="callout">
@@ -154,7 +145,7 @@ td .en,li .en{margin-top:6px}
 <li>OpenAI「Euclidean geometry in the asymptotic spectrum of tensors」（GitHub openai/math、2026-11-24） <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">github.com/openai/math</a></li>
 <li>原稿群の概要「Euclidean tensor geometry and its applications to complexity and combinatorics」（MathHelm、7原稿の要旨） <a href="https://mathhelm.org/t/400/euclidean-tensor-geometry-and-its-applications-to-complexity-and-combin">mathhelm.org</a></li>
 <li>レーニ研究所の解説ノート「Euclidean geometry in the asymptotic spectrum of tensors: an introduction」（「証明の主張は独立検証されていない」と明記） <a href="https://static.renyi.hu/ai-shared/daniel/tensor_geometry_explained.pdf">static.renyi.hu（PDF）</a></li>
-<li>Ryan Yan氏（@RyanYanBuilds）の共有投稿（X、2026-12-02） <a href="https://x.com/ryanyanbuilds/status/2127775405977510234">x.com/ryanyanbuilds</a></li>
+<li>Ryan Yan氏（@RyanYanBuilds）の共有投稿（X、2026-12-01） <a href="https://x.com/ryanyanbuilds/status/2127775405977510234">x.com/ryanyanbuilds</a></li>
 <li>当ブログ関連記事： <a href="../p-vs-np/">Blog 008「P対NP」</a>／ <a href="../three-worlds-pnp/">Blog 009「P≠NPの三つの世界」</a></li>
 </ul>
 </div></main>
