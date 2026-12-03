@@ -79,13 +79,13 @@ td .en,li .en{margin-top:6px}
 <text x="70" y="92" fill="#9DB2CC" font-size="13">ローンチ週</text>
 <rect x="70" y="102" width="148" height="30" fill="#5A6A7D"/>
 <text x="228" y="123" fill="#F5F1E3" font-size="14" font-weight="bold">0.8倍（ローカル優勢）</text>
-<text x="70" y="162" fill="#9DB2CC" font-size="13">DevDay以降の平均</text>
+<text x="70" y="162" fill="#9DB2CC" font-size="13">現在（発表時点）の日次平均</text>
 <rect x="70" y="172" width="684" height="30" fill="#E8A13A"/>
 <text x="70" y="152" fill="#F5F1E3" font-size="14" font-weight="bold">3.7倍（クラウド圧勝）</text>
-<text x="26" y="228" fill="#9DB2CC" font-size="11.5">出典：プロダクトマネージャー Yan Katcharovski 氏の公表値。仕事の中心は手元のPCからクラウドへ移った。</text>
+<text x="26" y="228" fill="#9DB2CC" font-size="11.5">出典：Codexチーム Yan Katcharovski 氏の公表値。仕事の中心は手元のPCからクラウドへ移った。</text>
 </g></svg>
 <figcaption class="ja">図1：ローンチ週はローカル優勢（0.8倍）だった利用比率が、DevDay以降はクラウド3.7倍へ逆転。</figcaption>
-<figcaption class="en">Figure 1: The cloud-to-local usage ratio flipped from 0.8x (local ahead) at launch week to 3.7x after DevDay.</figcaption>
+<figcaption class="en">Figure 1: The cloud-to-local usage ratio flipped from 0.8x (local ahead) at launch week to a daily average of 3.7x by the announcement.</figcaption>
 </figure>
 
 <h2 class="ja">画面を見て、押して、バグまで再現する「Browser Use / Computer Use」</h2>
@@ -99,8 +99,8 @@ td .en,li .en{margin-top:6px}
 <p class="en">Still, an AI clicking away deep inside the cloud can make humans restless — everyone wants to peek in and ask, “Is it really doing the job?” OpenAI understands this psychology well. It prepared three doors through which humans can reach the VM:</p>
 <h3 class="ja">Desktop viewer（眺める）</h3>
 <h3 class="en">Desktop viewer (watch)</h3>
-<p class="ja">エージェントがVMのデスクトップやブラウザを操作する様子を、ライブで眺められる機能だ。いわば「ガラス張りの開発室」である。AIがカーソルを動かし、画面を確認しながら作業する姿を見守ることができる。</p>
-<p class="en">Watch the agent operate the VM’s desktop and browser, live — a glass-walled development room where you can observe the AI moving its cursor and checking the screen as it works.</p>
+<p class="ja">エージェントがVMのデスクトップやブラウザを操作する様子を、ライブで眺められる機能だ。いわば「ガラス張りの開発室」である。AIがカーソルを動かし、画面を確認しながら作業する姿を見守ることができる。しかも眺めるだけではなく、「Take over」でマウスとキーボードを人間が引き継ぐこともできる。ログイン画面のような関所では、人が代わりに操作して、終わったらエージェントへ返す――そんな割り込みまで設計に入っている。</p>
+<p class="en">Watch the agent operate the VM’s desktop and browser, live — a glass-walled development room where you can observe the AI moving its cursor and checking the screen as it works. And you are not limited to watching: “Take over” hands the mouse and keyboard to you, so at checkpoints like a login screen a human can step in, then return control to the agent.</p>
 <h3 class="ja">HTTP Previews（試す）</h3>
 <h3 class="en">HTTP Previews (try)</h3>
 <p class="ja">エージェントが作ったアプリを、自分専用の非公開HTTPSリンクから、手元のブラウザでそのまま試せる。わざわざローカル環境に持ってきてビルドし直す必要はない。鍵付きの試着室に入るような感覚で、動作をチェックできるわけだ。</p>
@@ -125,8 +125,8 @@ td .en,li .en{margin-top:6px}
 
 <h2 class="ja">クラウド比率「3.7倍」の衝撃と、DevDay 2026以降の地道な底上げ</h2>
 <h2 class="en">The 3.7x Cloud Ratio — and the Quiet Groundwork Since DevDay 2026</h2>
-<p class="ja">「クラウド上でAIに作業させるって、本当にみんな使っているの？」そう懐疑的に見る人もいるかもしれない。しかし、数字はかなり雄弁である。プロダクトマネージャーのYan Katcharovski氏によると、DevDay以降、アクティブスレッドあたりの中央値トークン量の「クラウド対ローカル」比率は、平均3.7倍に達したという。ローンチ週には0.8倍、つまりローカルの方が多かったことを考えると、見事な逆転劇だ。この変化を支えているのは、単なる目新しさだけではない。DevDay 2026以降、Codex Cloudは実務で使うための足回りを着々と強化してきた。</p>
-<p class="en">“Do people actually let AI work in the cloud?” Skeptics may ask — but the numbers speak. According to product manager Yan Katcharovski, since DevDay the cloud-to-local ratio of median tokens per active thread has averaged 3.7x. In launch week it was 0.8x — local ahead. A complete reversal. And it is not novelty alone: since DevDay 2026, Codex Cloud has been steadily reinforcing the practical plumbing:</p>
+<p class="ja">「クラウド上でAIに作業させるって、本当にみんな使っているの？」そう懐疑的に見る人もいるかもしれない。しかし、数字はかなり雄弁である。CodexチームのYan Katcharovski氏（@yankatch）によると、アクティブスレッドあたりの中央値トークン量の「クラウド対ローカル」比率は、日次平均で3.7倍に達したという。ローンチ週には0.8倍、つまりローカルの方が多かったことを考えると、見事な逆転劇だ。この変化を支えているのは、単なる目新しさだけではない。DevDay 2026以降、Codex Cloudは実務で使うための足回りを着々と強化してきた。</p>
+<p class="en">“Do people actually let AI work in the cloud?” Skeptics may ask — but the numbers speak. According to Yan Katcharovski (@yankatch) of the Codex team, the cloud-to-local ratio of median tokens per active thread now averages 3.7x per day. In launch week it was 0.8x — local ahead. A complete reversal. And it is not novelty alone: since DevDay 2026, Codex Cloud has been steadily reinforcing the practical plumbing:</p>
 <ul class="compact">
 <li class="ja">SSH接続</li>
 <li class="en">SSH access</li>
@@ -136,7 +136,7 @@ td .en,li .en{margin-top:6px}
 <li class="en">Private networking via Tailscale</li>
 <li class="ja">GitHub Enterprise CloudとGitLabへの対応</li>
 <li class="en">GitHub Enterprise Cloud and GitLab support</li>
-<li class="ja">HIPAA BAA対象</li>
+<li class="ja">iOSアプリからの環境の作成・編集</li> <li class="en">Creating and editing environments from iOS</li> <li class="ja">HIPAA BAA対象</li>
 <li class="en">HIPAA BAA eligibility</li>
 </ul>
 <p class="ja">セキュリティや企業ネットワークの要件にも対応し、個人のおもちゃではなく、「会社のインフラに組み込める作業場」へと進化してきた。こうした地道な底上げが、3.7倍という数字の背景にある。</p>
@@ -144,13 +144,13 @@ td .en,li .en{margin-top:6px}
 
 <h2 class="ja">公式デモの面白さ：格闘ゲームを作って、自分で遊ぶAI</h2>
 <h2 class="en">The Official Demo: an AI That Builds a Fighting Game — Then Plays It</h2>
-<p class="ja">今回の発表で、いちばんニヤリとさせられたのが公式デモの内容だ。開発者体験担当のTony Deng氏が、Codexに「2D対戦格闘ゲームを作って」と依頼した。するとCodexは、『SALT CIRCUIT』というゲームを生成した。ここまでは、従来のAIでも見慣れた光景かもしれない。面白いのは、そのあとである。Codexはゲームを作りっぱなしにせず、ブラウザをスマホサイズで開き、自分でプレイテストまでやってのけたのだ。自分が書いたコードで動くゲームを、自分で画面を開いて遊び、出来栄えを確かめる。もはや「コード生成ツール」というより、自作ゲームのテストプレイに励むインディーゲーム開発者の振る舞いに近い。</p>
-<p class="en">The biggest grin came from the official demo. Developer-experience staffer Tony Deng asked Codex to “build me a 2D two-player fighting game.” Codex generated a game called SALT CIRCUIT — familiar enough so far. The delightful part comes next: instead of stopping at delivery, Codex opened the game in a phone-sized browser and playtested it itself. An AI opening its own creation, playing it, and checking how it turned out — less a code-generation tool, more an indie game developer absorbed in playtesting their own work.</p>
+<p class="ja">今回の発表で、いちばんニヤリとさせられたのが公式デモの内容だ。開発者体験担当のTony Deng氏が、Codexに「2D対戦格闘ゲームを作って」と依頼した。するとCodexは、『SALT CIRCUIT』というゲームを生成した。ここまでは、従来のAIでも見慣れた光景かもしれない。面白いのは、そのあとである。Codexはゲームを作りっぱなしにせず、ブラウザをスマホサイズで開き、自分でプレイテストまでやってのけたのだ。自分が書いたコードで動くゲームを、自分で画面を開いて遊び、出来栄えを確かめる。もはや「コード生成ツール」というより、自作ゲームのテストプレイに励むインディーゲーム開発者の振る舞いに近い。目隠しが外れた職人が真っ先に始めたのが、自分で作ったゲームのテストプレイだった、というのも少し面白い。こちらが布団にもぐり込んだあと、クラウドの向こうでAIが格闘ゲームに興じていると思うと、なんとも不思議な時代になったものだ。</p>
+<p class="en">The biggest grin came from the official demo. Developer-experience staffer Tony Deng asked Codex to “build me a 2D two-player fighting game.” Codex generated a game called SALT CIRCUIT — familiar enough so far. The delightful part comes next: instead of stopping at delivery, Codex opened the game in a phone-sized browser and playtested it itself. An AI opening its own creation, playing it, and checking how it turned out — less a code-generation tool, more an indie game developer absorbed in playtesting their own work. It is rather amusing that the very first thing the unblindfolded craftsperson did was playtest a game of their own making. It feels like a strange new era to think that after we crawl under the covers, an AI is over in the cloud enjoying a fighting game.</p>
 
 <h2 class="ja">注意点と、記憶に残る「2026年11月30日」</h2>
 <h2 class="en">Caveats — and the Memorable Date of November 30, 2026</h2>
-<p class="ja">もちろん、万能というわけではない。Browser Use / Computer Useは、タスクの内容やアプリのバージョン、ワークスペースの設定によっては使えない場合がある。実際に試す際には、自分の環境やタスクが対応しているかを確認しておきたい。それにしても、2026年11月30日は、開発ツール業界にとって妙に記憶に残る一日となった。OpenAIがCodex Cloudにブラウザとデスクトップの操作能力を与えた、まさにその日、人気エディタのCursorが「Grok Build」へと改名したのである（Blog 021）。ローカルのエディタが新たな看板を掲げる一方、クラウドの向こう側では、AIが自分専用の仮想マシンとブラウザを手に入れ、人間がノートPCを閉じたあとも黙々とテストプレイを続けている。開発ツールは今、「人間が握る道具」から、「AIと同僚のように共有する作業場」へと姿を変えつつある。次にあなたがノートPCのフタを閉じるとき、クラウドの向こうでは、まだ誰かが画面を見つめているかもしれない。</p>
-<p class="en">Not omnipotent, of course: Browser Use and Computer Use may be unavailable depending on the task, the app version, and workspace settings — check your own setup before relying on them. Even so, November 30, 2026 became an oddly memorable day for developer tools. On the very day OpenAI gave Codex Cloud a browser and a desktop, the popular editor Cursor renamed itself Grok Build (Blog 021). While the local editor hung a new sign, on the far side of the cloud an AI received its own virtual machine and browser, and kept playtesting quietly after its human closed the laptop. Developer tools are changing from “instruments humans grip” into “workshops shared with AI, like colleagues.” Next time you close your laptop lid, remember: beyond the cloud, someone may still be staring at a screen.</p>
+<p class="ja">もちろん、万能というわけではない。Browser Use / Computer Useは、タスクの内容やアプリのバージョン、ワークスペースの設定によっては使えない場合がある。実際に試す際には、自分の環境やタスクが対応しているかを確認しておきたい。もっとも、せっかくのガラス張りの開発室も、タスクや設定次第ではカーテンが閉まったままの日があることは頭に入れておきたい。それにしても、2026年11月30日は、開発ツール業界にとって妙に記憶に残る一日となった。OpenAIがCodex Cloudにブラウザとデスクトップの操作能力を与えた、まさにその日、人気エディタのCursorが「Grok Build」へと改名したのである（<a href="../cursor-grok-build/">Blog 021</a>）。ローカルのエディタが新たな看板を掲げる一方、クラウドの向こう側では、AIが自分専用の仮想マシンとブラウザを手に入れ、人間がノートPCを閉じたあとも黙々とテストプレイを続けている。開発ツールは今、「人間が握る道具」から、「AIと同僚のように共有する作業場」へと姿を変えつつある。合鍵まで渡した相手が、夜中に黙々と格闘ゲームのテストプレイを続けている――そう想像すると、ちょっと頼もしくも可笑しい。次にあなたがノートPCのフタを閉じるとき、クラウドの向こうでは、まだ誰かが画面を見つめているかもしれない。</p>
+<p class="en">Not omnipotent, of course: Browser Use and Computer Use may be unavailable depending on the task, the app version, and workspace settings — check your own setup before relying on them. That said, it is worth keeping in mind that even a glass-walled studio has days when the curtains stay drawn, depending on the task or settings. Even so, November 30, 2026 became an oddly memorable day for developer tools. On the very day OpenAI gave Codex Cloud a browser and a desktop, the popular editor Cursor renamed itself Grok Build (Blog 021). While the local editor hung a new sign, on the far side of the cloud an AI received its own virtual machine and browser, and kept playtesting quietly after its human closed the laptop. Developer tools are changing from “instruments humans grip” into “workshops shared with AI, like colleagues.” It is both reassuring and slightly absurd to picture the partner you handed a spare key to quietly playtesting a fighting game in the middle of the night. Next time you close your laptop lid, remember: beyond the cloud, someone may still be staring at a screen.</p>
 <div class="callout">
 <p class="ttl ja">🦫 編集部の一行まとめ</p>
 <p class="ttl en">🦫 The Editors’ One-Liner</p>
@@ -161,9 +161,9 @@ td .en,li .en{margin-top:6px}
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources</h3>
 <ul class="src">
-<li>OpenAI 開発者向け公式アカウント @OpenAIDevs の発表（2026-11-30）／ OpenAI の Codex Cloud ドキュメント（VMスペック・状態保持）</li>
+<li>OpenAI 開発者向け公式アカウント @OpenAIDevs の発表（2026-11-30、<a href="https://x.com/OpenAIDevs/status/2127535412822659537">X ポスト</a>）／ OpenAI の Codex Cloud ドキュメント（VMスペック・状態保持、<a href="https://www.codex-docs.com/en/docs/environments/cloud-environments">Cloud environments</a>）</li>
 <li>解説： AlphaSignal／ The Daily Fledgling（2026-12-01、クラウド比率3.7倍の数値）／ AI Letter ほか</li>
-<li>関連：Blog 021「さよならCursor、こんにちはGrok Build」（同じ2026年11月30日の発表）</li>
+<li>関連：<a href="../cursor-grok-build/">Blog 021「さよならCursor、こんにちはGrok Build」</a>（同じ2026年11月30日の発表）</li>
 </ul>
 </div></main>
 <footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../sakana-orchestra/">「「フグ」が指揮を執り、「サワラ」がゼロから育つ？」</a> ／ 次の記事：<a href="../real-america-civ-map/">「アメリカ合衆国を7時間・45,000行で『Civilization』に魔改造した男」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../sakana-orchestra/">The Sakana Orchestra</a> / Next: <a href="../real-america-civ-map/">Real America as a Civ Map</a></span></div></footer>
