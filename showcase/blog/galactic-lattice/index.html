@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>「AIが暗号を破った！」とネットが震えた1週間 ― 銀河級アルゴリズムと格子暗号 | TTJ Blog</title>
-<meta name="description" content="Anthropic の未公開Claudeが格子暗号の理論論文4本を発表。ML-KEM／ML-DSAへの量子アルゴリズムは「銀河級」に非実用的で、CIRGは「2の1000乗回の量子演算でも足りない」と評価。噂と事実を分けて解説します。">
+<meta name="description" content="Anthropic が格子暗号の理論論文4本を公開。発見者は未公開のClaudeモデル。ML-KEM／ML-DSAへの量子アルゴリズムは「銀河級」に非実用的で、CIRGは「2の1000乗回の量子演算でも足りない」と評価。噂と事実を分けて解説します。">
 <style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
 body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
 *{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
@@ -76,8 +76,8 @@ td .en,li .en{margin-top:6px}
 <main><div class="wrap">
 <figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
 
-<p class="lead ja">2026年11月後半、インターネットの片隅——とりわけセキュリティやAIに関心の高い人たちのタイムライン——が、妙なざわつきに包まれた。「どうやらAIが、現代の暗号を破ってしまったらしい」。そんな不穏な噂が、約1週間にわたって駆け巡ったのである。</p>
-<p class="lead en">In late November 2026, a corner of the internet — especially the timelines of security and AI watchers — grew uneasy. “Apparently, an AI has broken modern encryption.” The rumor ran for about a week.</p>
+<p class="lead ja">2026年11月後半、インターネットの片隅——とりわけセキュリティやAIに関心の高い人たちのタイムライン——が、妙なざわつきに包まれた。「どうやらAIが、現代の暗号を破ってしまったらしい」。そんな不穏な噂が、11月25日の Scott Aaronson 氏のブログを起点に、数日間にわたって駆け巡ったのである。</p>
+<p class="lead en">In late November 2026, a corner of the internet — especially the timelines of security and AI watchers — grew uneasy. “Apparently, an AI has broken modern encryption.” Ignited by Scott Aaronson’s blog post on November 25, the rumor ran for days.</p>
 <p class="ja">「暗号が破られた」と聞けば、誰だって落ち着かない。ネットバンキングのパスワードを今すぐ変えるべきか。それとも、いっそタンス預金に切り替えるべきか。そんな根拠のない焦りが広がりかけた11月30日、ついに噂の震源地である Anthropic が口を開いた。公開されたのは、格子暗号に関する4本の理論論文。そして、この数学的発見を成し遂げたのは、<strong>未公開の社内研究版 Claude モデル</strong>だった。</p>
 <p class="en">“Encryption is broken” unsettles anyone. Change your banking password now? Switch to cash under the mattress? As that groundless anxiety spread, on November 30 the rumor’s source — Anthropic — finally spoke. It released four theoretical papers on lattice cryptography. And the discovery behind them was made by <strong>an unreleased, internal research version of Claude</strong>.</p>
 <p class="ja">結論から先に言おう。今回の発見によって、あなたのクレジットカード情報や秘密のメッセージが危険にさらされたわけではない。ただし、「なんだ、大したニュースじゃない」とブラウザを閉じるのは少し早い。今回の出来事は、私たちが想像していたよりもずっと奇妙で、笑ってしまうほど壮大な「未来の予告編」だったのだ。</p>
@@ -85,8 +85,8 @@ td .en,li .en{margin-top:6px}
 
 <h2 class="ja">283ページの「鈍器」が示した、理論上の抜け道</h2>
 <h2 class="en">A 283-Page Blunt Instrument Points at a Theoretical Loophole</h2>
-<p class="ja">Anthropic が公開した4本のうち、主役となる論文は、なんと283ページに及ぶ大作である。印刷すれば、ちょっとした鈍器として使えそうな厚さだ。この論文が標的にしたのは、「ML-KEM（FIPS 203）」と「ML-DSA（FIPS 204）」という2つの次世代暗号標準の数学的基盤に関わる「Module-LWE」系の問題だ。名前はやたらと仰々しいが、この2つは、将来強力な量子コンピュータが登場しても破られにくいよう設計された「ポスト量子暗号」の代表格である。</p>
-<p class="en">Of the four papers, the star runs to 283 pages — thick enough, printed, to serve as a blunt instrument. Its target: the Module-LWE family of problems underpinning two next-generation standards, ML-KEM (FIPS 203) and ML-DSA (FIPS 204). Behind the grandiose names, these are the flagship “post-quantum” schemes, designed to resist even powerful future quantum computers.</p>
+<p class="ja">Anthropic が公開した4本のうち、主役となる論文は、なんと283ページに及ぶ大作である。その名も「Galactic quasi-polynomial quantum algorithms for integral and module lattices（銀河級の準多項式量子アルゴリズム）」。本記事で繰り返し使う「銀河級」という言葉は、この論文自身のタイトルと自己申告から来ている。印刷すれば、ちょっとした鈍器として使えそうな厚さだ。この論文が標的にしたのは、「ML-KEM（FIPS 203）」と「ML-DSA（FIPS 204）」という2つの次世代暗号標準の数学的基盤に関わる「Module-LWE」系の問題だ。名前はやたらと仰々しいが、この2つは、将来強力な量子コンピュータが登場しても破られにくいよう設計された「ポスト量子暗号」の代表格である。</p>
+<p class="en">Of the four papers, the star runs to 283 pages — thick enough, printed, to serve as a blunt instrument. Its title: “Galactic quasi-polynomial quantum algorithms for integral and module lattices.” The word “galactic,” used throughout this article, comes from the paper’s own title and its own abstract. Its target: the Module-LWE family of problems underpinning two next-generation standards, ML-KEM (FIPS 203) and ML-DSA (FIPS 204). Behind the grandiose names, these are the flagship “post-quantum” schemes, designed to resist even powerful future quantum computers.</p>
 <p class="ja">この強固な守りに対し、社内研究版 Claude は「準多項式時間」で解くことができる、新しい量子アルゴリズムを提示した。専門用語を噛み砕けば、これまで「解くのに絶望的なほど時間がかかる」と考えられていた難問に対して、理論上、劇的なショートカットとなり得る道筋を見つけてしまったのである。これだけを聞けば、公開前に「AIが暗号を破った！」という噂が一人歩きしたのも無理はない。しかし、数学の世界には「理論上は解ける」と「現実に解ける」の間に、とてつもなく深い溝がある。</p>
 <p class="en">Against that fortress, the internal Claude proposed a new quantum algorithm that solves the problem in “quasi-polynomial time.” In plain words: for a puzzle long considered hopelessly slow to solve, it found a path that could, in theory, be a dramatic shortcut. Hearing only this, the pre-release rumor writes itself. But in mathematics, between “solvable in theory” and “solvable in reality” yawns an enormous gulf.</p>
 
@@ -94,8 +94,8 @@ td .en,li .en{margin-top:6px}
 <h2 class="en">A Computational Cost Too “Galactic” to Use</h2>
 <p class="ja">今回のアルゴリズムには、暗号学者たちが苦笑いしながら使う、ある形容詞がぴったり当てはまる。「銀河級（galactic）」に非実用的、というものだ。たとえるなら、AIが「徒歩よりもはるかに速く移動できるワープ装置の設計図」を発明したようなものである。理論上は、確かに画期的なショートカットだ。ところが、起動に必要な燃料を計算してみると、銀河系を丸ごと燃やしてもまったく足りない。そんなオチである。</p>
 <p class="en">Cryptographers have a wry adjective for results like this: “galactic” — as in, galactic-scale impractical. Imagine an AI inventing the blueprint for a warp drive, vastly faster than walking. A genuine shortcut, in theory. Then you compute the fuel needed to switch it on, and burning the entire Milky Way would not be enough. That is the punchline.</p>
-<p class="ja">実際、今回の論文を評価した外部の暗号専門家21人からなるグループ「CIRG」は、きわめて明快な見解を示している。曰く、<strong>「2の1000乗回の量子演算をもってしても、最小の標準パラメータである ML-KEM-512 や ML-DSA-44 には遠く及ばない」</strong>。「2の1000乗」という数字は、人間の直感を軽々と超越している。1秒間に1回サイコロを振り、宇宙が終わるまで続けても、まだ準備運動すら終わっていないような途方もない回数だ。しかも、標準パラメータの下では、既存の最良の攻撃手法と比べても桁違いに計算コストが高い。つまり、実世界の暗号を破る道具としては、今のところまったく使い物にならないのである。</p>
-<p class="en">The CIRG panel — 21 outside cryptographers convened to assess the work — was blunt: <strong>even 2^1000 quantum operations would fall far short against the smallest standardized parameters, ML-KEM-512 and ML-DSA-44</strong>. Two to the thousandth power defeats human intuition: roll a die once a second until the universe ends and you have not finished the warm-up. Worse, at standard parameters the new method costs orders of magnitude more than the best attacks already known. As a tool against real-world encryption, it is, for now, entirely unusable.</p>
+<p class="ja">実際、今回の論文を評価した外部の暗号専門家21人からなるグループ「CIRG」は、きわめて明快な見解を示している。曰く、<strong>「攻撃者に有利な仮定を置いてもなお、2の1000乗回の量子演算では、最小の標準パラメータである ML-KEM-512 や ML-DSA-44 の解読コストには遠く及ばない」</strong>。「2の1000乗」という数字は、人間の直感を軽々と超越している。1秒間に1回サイコロを振り、宇宙が終わるまで続けても、まだ準備運動すら終わっていないような途方もない回数だ。しかも、このアルゴリズムが速くなるのは環の次数を大きくしたときで、ML-KEM や ML-DSA は次数を256に固定し、格子のランクを上げて安全性を稼ぐ設計である。効く方向と、標準が伸ばす方向が、そもそもズレている。標準パラメータの下では、既存の最良の攻撃手法と比べても桁違いに計算コストが高いのだ。つまり、実世界の暗号を破る道具としては、今のところまったく使い物にならないのである。</p>
+<p class="en">The CIRG panel — 21 outside cryptographers convened to assess the work — was blunt: <strong>even 2^1000 quantum operations would fall far below the cost of attacking the smallest standardized parameters, ML-KEM-512 and ML-DSA-44 — even under assumptions favorable to the attacker</strong>. Two to the thousandth power defeats human intuition: roll a die once a second until the universe ends and you have not finished the warm-up. The algorithm speeds up as the ring degree grows — but ML-KEM and ML-DSA hold the degree fixed at 256 and buy security by raising the lattice rank instead. The direction the attack improves in and the direction the standards scale in simply do not line up. Worse, at standard parameters the new method costs orders of magnitude more than the best attacks already known. As a tool against real-world encryption, it is, for now, entirely unusable.</p>
 <p class="ja">さらに面白いことに、同時に公開された残り3本の論文は、別の種類の格子暗号である「非構造格子」に対する信頼を、むしろ高める内容だった。AIが「こっちの鍵には銀河級の抜け道があるよ」と指摘する一方で、「あっちの鍵はやっぱり頑丈だね」と太鼓判を押してみせた格好だ。</p>
 <p class="en">The twist: the other three papers actually raise confidence in a different family, unstructured lattices. The AI pointed at one key and said “there is a galactic loophole here,” while stamping the other “still solid.”</p>
 <figure>
@@ -132,12 +132,12 @@ td .en,li .en{margin-top:6px}
 <li class="ja">いざという時に暗号方式を素早く切り替えられる設計（暗号アジリティ）にしておくこと</li>
 <li class="en">Build for crypto-agility — the ability to swap algorithms quickly if one is ever found wanting</li>
 </ul>
-<p class="ja">玄関のドアに「昔ながらの頑丈な鍵」と「最新のスマートロック」を両方取り付ける。そして、万が一どちらかに弱点が見つかっても、ドアノブごと数分で交換できるようにしておく。今回の件で慌てて鍵を捨てる必要はない。ただし、いつでも鍵を付け替えられる柔軟さは持っておこう、という現実的なアドバイスである。</p>
-<p class="en">Fit your front door with both a sturdy old lock and a new smart lock — and make sure the whole knob can be swapped in minutes if either proves weak. No need to throw your keys away in a panic; just keep the flexibility to change them.</p>
-<p class="ja">こうして振り返ると、11月末の騒動は「ネットの噂が先走り、蓋を開けてみれば銀河級に非実用的な理論だった」という、少し笑える幕切れとなった。それでも、このニュースが持つ本当の意味は決して軽くない。今回の発見で、実世界の暗号が破られたわけではない。だが、人間でも一生をかけて挑むような暗号理論の最前線で、未公開のAIモデルが283ページに及ぶ論文にまとめられるほどの数学的発見を成し遂げ、それを形式検証付きで突きつけてくる時代が、すでに幕を開けてしまったのである。</p>
-<p class="en">In hindsight, the late-November fuss ended with a chuckle: the rumor outran a theory that turned out to be galactically impractical. Yet the real meaning is anything but light. No real-world encryption fell. But the era has opened in which an unreleased AI model makes a genuine mathematical discovery at the frontier of cryptographic theory — the kind humans spend lifetimes on — and presents it, formally verified, in 283 pages.</p>
-<p class="ja">今日は「銀河級」で済んだその抜け道が、いつか現実的なサイズに縮まる日は来るのだろうか。それとも、AIがさらに強固な新しい鍵を発明してくれるのだろうか。いずれにせよ、数学の世界で最も手強い同僚——あるいはライバル——が、すでに研究室の席に着き始めていることだけは、間違いなさそうだ。</p>
-<p class="en">Will today’s galactic loophole someday shrink to practical size? Or will AI invent stronger keys instead? Either way, the toughest colleague — or rival — mathematics has ever had has already taken a seat in the lab.</p>
+<p class="ja">玄関のドアに「昔ながらの頑丈な鍵」と「最新のスマートロック」を両方取り付ける。そして、万が一どちらかに弱点が見つかっても、ドアノブごと数分で交換できるようにしておく。今回の件で慌てて鍵を捨てる必要はない。ただし、いつでも鍵を付け替えられる柔軟さは持っておこう、という現実的なアドバイスである。というわけで、タンス預金への切り替えは、今回も見送ってよさそうだ。</p>
+<p class="en">Fit your front door with both a sturdy old lock and a new smart lock — and make sure the whole knob can be swapped in minutes if either proves weak. No need to throw your keys away in a panic; just keep the flexibility to change them. So, for now, it looks like we can hold off on stuffing our cash under the mattress.</p>
+<p class="ja">こうして振り返ると、11月末の騒動は「ネットの噂が先走り、蓋を開けてみれば銀河級に非実用的な理論だった」という、少し笑える幕切れとなった。それでも、このニュースが持つ本当の意味は決して軽くない。今回の発見で、実世界の暗号が破られたわけではない。だが、人間でも一生をかけて挑むような暗号理論の最前線で、未公開のAIモデルが283ページに及ぶ論文にまとめられるほどの数学的発見を成し遂げ、それを形式検証付きで突きつけてくる時代が、すでに幕を開けてしまったのである。しかもその発見には、絶対に忖度しないあの採点官のお墨付きまで付いてきたのだ。結局のところ、その分厚い鈍器が私たちの暗号に向かって振り下ろされることはなかった。</p>
+<p class="en">In hindsight, the late-November fuss ended with a chuckle: the rumor outran a theory that turned out to be galactically impractical. Yet the real meaning is anything but light. No real-world encryption fell. But the era has opened in which an unreleased AI model makes a genuine mathematical discovery at the frontier of cryptographic theory — the kind humans spend lifetimes on — and presents it, formally verified, in 283 pages. And better yet, that discovery came with the stamp of approval from that famously uncompromising grader. In the end, that hefty blunt weapon was never swung at our encryption.</p>
+<p class="ja">今は笑い話で済む「燃料の要らないワープ」が、いつか本当に発明される日が来るかもしれない。今日は「銀河級」で済んだその抜け道が、いつか現実的なサイズに縮まる日は来るのだろうか。それとも、AIがさらに強固な新しい鍵を発明してくれるのだろうか。いずれにせよ、数学の世界で最も手強い同僚——あるいはライバル——が、すでに研究室の席に着き始めていることだけは、間違いなさそうだ。</p>
+<p class="en">What sounds like a joke today — a warp drive that needs no fuel — might actually be invented someday. Will today’s galactic loophole someday shrink to practical size? Or will AI invent stronger keys instead? Either way, the toughest colleague — or rival — mathematics has ever had has already taken a seat in the lab.</p>
 <div class="callout">
 <p class="ttl ja">🌌 編集部の一行まとめ</p>
 <p class="ttl en">🌌 The Editors’ One-Liner</p>
@@ -148,9 +148,9 @@ td .en,li .en{margin-top:6px}
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources</h3>
 <ul class="src">
-<li>Anthropic 公式Xスレッド「lattice cryptography papers」（2026-11-30）および GitHub formal-math リポジトリ</li>
-<li>Cryptography Incident Review Group（CIRG）初期評価（2026-11-30）</li>
-<li>The Hacker News, “Anthropic AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical”（2026）</li>
+<li>Anthropic 公式Xポスト（@AnthropicAI、2026-11-30）および GitHub リポジトリ <a href="https://github.com/anthropics/formal-math">anthropics/formal-math</a>（論文4本＋Lean 4 形式検証）</li>
+<li>Cryptography Incident Review Group（CIRG）初期評価（2026-11-30、<a href="https://cirg.org">cirg.org</a>）</li>
+<li>論文4本と Lean 4 形式検証の公開先: <a href="https://github.com/anthropics/formal-math">github.com/anthropics/formal-math</a></li> <li>The Hacker News, “Anthropic AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical”（2026）</li>
 </ul>
 </div></main>
 <footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../real-america-civ-map/">「アメリカ合衆国を7時間・45,000行で『Civilization』に魔改造した男」</a> ／ 次の記事：<a href="../agent-army/">「「気づけば社員よりAIの方が多かった」——参天製薬の“人口逆転”」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../real-america-civ-map/">Real America as a Civ Map</a> / Next: <a href="../agent-army/">An Army of Agents</a></span></div></footer>
