@@ -82,7 +82,7 @@ td .en,li .en{margin-top:6px}
 <h1 class="en">Only the Finger That Types “LGTM” Is Getting Stronger</h1>
 <p class="sub ja">― AIエージェント時代に「認知的降伏」しないための生存マニュアル ―</p>
 <p class="sub en">— A Survival Manual Against Cognitive Surrender in the Age of AI Agents</p>
-<p class="meta ja">元ネタ: Addy Osmani の論考（AIエージェント時代の批判的思考と責任）／ ／ 事実検証: 編集部（2026-12-01）</p>
+<p class="meta ja">元ネタ: Addy Osmani のX長文論考「Critical thinking when agents do the work」（2026-11-03）／ 事実検証: 編集部（2026-12-01）</p>
 <p class="meta en">Source: Addy Osmani’s essay on critical thinking and ownership in the agent era / Fact-check: the editors (2026-12-01). Figures contain Japanese labels; captions are translated.</p>
 </div></header>
 <main><div class="wrap">
@@ -90,8 +90,8 @@ td .en,li .en{margin-top:6px}
 
 <p class="lead ja">昨夜、AIエージェントと爆速で仕上げたコード。今朝開いた瞬間、思った。「……これ、誰が書いたんだ？」</p>
 <p class="lead en">Last night you shipped code at terrifying speed with an AI agent. This morning you open it and think: “…who wrote this?”</p>
-<p class="ja">他人じゃない。昨日の自分（と、その相棒のAI）だ。テストは緑、体裁も完璧。なのに中身を聞かれると、しどろもどろになる。Googleのエンジニア Addy Osmani は、この「速いのに、頭が空っぽ」という奇妙な感覚に名前と処方箋を与えてくれた。本記事は彼の論考を、笑いながら読めて、最後は少し背筋が伸びる形でお届けする。</p>
-<p class="en">Not a stranger — yesterday’s you (and your AI sidekick). Tests are green, formatting is perfect. But ask what the code actually does and the words won’t come. Google engineer Addy Osmani gave this strange feeling — fast, yet empty-headed — a name and a prescription. This article delivers his argument in a form you can laugh through, and sit up straighter by the end of.</p>
+<p class="ja">他人じゃない。昨日の自分（と、その相棒のAI）だ。テストは緑、体裁も完璧。なのに中身を聞かれると、しどろもどろになる。AnthropicでClaude Codeに携わるエンジニア Addy Osmani（元Google）は、この「速いのに、頭が空っぽ」という奇妙な感覚に名前と処方箋を与えてくれた。本記事は彼の論考を、笑いながら読めて、最後は少し背筋が伸びる形でお届けする。</p>
+<p class="en">Not a stranger — yesterday’s you (and your AI sidekick). Tests are green, formatting is perfect. But ask what the code actually does and the words won’t come. Addy Osmani, an engineer working on Claude Code at Anthropic (formerly of Google), gave this strange feeling — fast, yet empty-headed — a name and a prescription. This article delivers his argument in a form you can laugh through, and sit up straighter by the end of.</p>
 
 <h2 class="ja">消えた「問いと答えの間の空間」</h2>
 <h2 class="en">The Vanished Space Between Question and Answer</h2>
@@ -131,7 +131,7 @@ td .en,li .en{margin-top:6px}
 <div class="stat-grid">
 <div class="stat"><div class="n">+25pt</div><div class="l"><span class="ja">AIが正しいときの正答率上昇</span><span class="en">Accuracy gain when the AI was right</span></div></div>
 <div class="stat"><div class="n">−15pt</div><div class="l"><span class="ja">AIが間違うときの正答率低下</span><span class="en">Accuracy drop when the AI was wrong</span></div></div>
-<div class="stat"><div class="n">73%</div><div class="l"><span class="ja">AIの誤答でもそのまま採用した割合</span><span class="en">Adopted the AI’s answer even when it was wrong</span></div></div>
+<div class="stat"><div class="n">73%</div><div class="l"><span class="ja">AIが間違った試行で「降伏」（無批判な採用）と分類された割合</span><span class="en">Of trials with a wrong AI answer, the share classified as “surrender” (adopted uncritically)</span></div></div>
 <div class="stat"><div class="n">↑</div><div class="l"><span class="ja">AIが半分間違っていても自信は上昇</span><span class="en">Confidence rose even when the AI was wrong half the time</span></div></div>
 </div>
 <p class="ja">つまり「降伏」は気合いの問題ではなく、人間の標準仕様らしい。なお正直に書いておくと、この論文は査読前のプレプリント。数字は「確定した科学」ではなく「かなり本気の警告」として受け取るのが正確だ。……という留保を付けること自体が、本記事のテーマ（鵜呑みにしない）の実践である。</p>
@@ -165,8 +165,8 @@ td .en,li .en{margin-top:6px}
 <h2 class="en">Three Kinds of Debt — All on a Revolving Credit Plan</h2>
 <p class="ja"><span class="pill">認知的負債</span> 考えなかった分が溜まる。発覚は「システムを理解しているつもりで触った瞬間」。</p>
 <p class="en"><span class="pill">Cognitive debt</span> Every thought you skipped accrues. It surfaces the moment you touch a system you assumed you understood.</p>
-<p class="ja"><span class="pill">理解負債</span> コードは綺麗、テストも緑。でも変更しようとしたら「誰も分かっていない」と判明する。Margaret-Anne Storey らの言う共有理解の侵食の、コード版だ。</p>
-<p class="en"><span class="pill">Comprehension debt</span> The code is clean, the tests are green — until you try to change it and discover nobody understands it. It’s the code version of what Margaret-Anne Storey describes as the erosion of shared understanding in teams.</p>
+<p class="ja"><span class="pill">理解負債</span> コードは綺麗、テストも緑。でも変更しようとしたら「誰も分かっていない」と判明する。Jeremy Twei の造語で、認知的負債がチームでは「共有理解の侵食」として現れる（Margaret-Anne Storey）とすれば、これはそのコード版である。</p>
+<p class="en"><span class="pill">Comprehension debt</span> The code is clean, the tests are green — until you try to change it and discover nobody understands it. Comprehension debt — a term coined by Jeremy Twei. If cognitive debt shows up in teams as an erosion of shared understanding (Margaret-Anne Storey), this is its code-level counterpart.</p>
 <p class="ja"><span class="pill">意図の負債</span> 曖昧な依頼を、人間なら「それ決めてないじゃん」と突っ込んでくれた。エージェントは突っ込まない。抜けを埋めて、完成品の顔で返してくる。「さっぱりした和食」と頼んだつもりが、美味しい冷製パスタが出てきて、まあいいかで済ませるうちに目的が迷子になる、あれである。</p>
 <p class="en"><span class="pill">Intent debt</span> A human colleague would push back on a vague request: “You haven’t decided that yet.” An agent never does. It fills the gaps and returns the result wearing a finished-product face. You ordered light Japanese food; a delicious cold pasta arrives; you say “fine, whatever” — and the original purpose quietly gets lost.</p>
 <p class="ja">どれも共通点は1つ。<strong>目先のスピードという買い物ができて、請求は本番障害の日に一括で来る。</strong>リボ払いの利息は「理解」だ。</p>
@@ -174,8 +174,8 @@ td .en,li .en{margin-top:6px}
 
 <h2 class="ja">楽になったはずなのに疲れる「オーケストレーション税」</h2>
 <h2 class="en">The “Orchestration Tax”: Easier, Yet Somehow More Tiring</h2>
-<p class="ja">書く手間は減った。でも指示を出し、待ち、ズレを直し、検品する手間が増えた。この見えないコストを Osmani は「オーケストレーション税」と呼ぶ。自分が後ろ盾になれる量を超えて生産しているとき、人はレビューしているのではない。<strong>祈っている</strong>のである。600行のPRに捺すその印鑑、祈りの道具になっていないだろうか。</p>
-<p class="en">The writing got easier. But prompting, waiting, correcting drift, and inspecting all grew. Osmani calls this invisible cost the “orchestration tax.” And when you produce more than you can personally stand behind, you are no longer reviewing. <strong>You are praying.</strong> That stamp you press onto a 600-line PR — has it quietly become a prayer tool?</p>
+<p class="ja">書く手間は減った。でも指示を出し、待ち、ズレを直し、検品する手間が増えた。この見えないコストを Osmani は「オーケストレーション税」と呼ぶ。自分が後ろ盾になれる量を超えて生産しているとき、人はレビューしているのではない。<strong>「大丈夫だろう」と願っている</strong>だけである。600行のPRに捺すその印鑑、祈りの道具になっていないだろうか。検品係は、まだ1名のままである。600行の束を前にして、もはや工場長が悲鳴を上げる余裕すらない。</p>
+<p class="en">The writing got easier. But prompting, waiting, correcting drift, and inspecting all grew. Osmani calls this invisible cost the “orchestration tax.” And when you produce more than you can personally stand behind, you are no longer reviewing. <strong>You are hoping.</strong> That stamp you press onto a 600-line PR — has it quietly become a prayer tool? There is still only one inspector on the line. Faced with a 600-line stack, even the factory manager is too exhausted to scream.</p>
 
 <h2 class="ja">でも、裁判に出るのは人間である</h2>
 <h2 class="en">But It’s the Human Who Stands in Court</h2>
@@ -234,18 +234,18 @@ document.getElementById('quiz-result').textContent=((mode==='ja')?'チェック 
 
 <h2 class="ja">まとめ：責任だけは、オフロードできない</h2>
 <h2 class="en">Conclusion: Accountability Is the One Thing You Can’t Offload</h2>
-<p class="ja">仕事の多くはオフロードできる。監査だってかなり任せられる。でも<strong>説明責任だけは、どうやっても外注できない</strong>。「何を作るのか」「なぜ価値があるのか」「誰に影響するのか」「何を犠牲にしていいのか」――この4つに答えるのは、いつも人間だ。</p>
-<p class="en">Most of the work can be offloaded. Even much of the auditing can. But <strong>accountability is the one thing that cannot be outsourced</strong>. “What are we building?” “Why is it valuable?” “Who does it affect?” “What may we sacrifice?” — answering these four is always a human job.</p>
-<p class="ja">最後に Osmani の提案する、今日からできる最小の一手で締めよう。エージェントに聞く前に「こうなるだろう」と1行書き、終わった後に「これがチェックしなかったこと」を1行書く。それだけで、出力の読み方が変わる。指だけ鍛える時代は、今日で卒業だ。</p>
-<p class="en">Close with Osmani’s smallest possible move, starting today. Before asking the agent, write one line: “I think it will go like this.” After it finishes, write one line: “Here is what I did not check.” That alone changes how you read the output. The era of training only your LGTM finger ends today.</p>
+<p class="ja">仕事の多くはオフロードできる。監査だってかなり任せられる。でも<strong>説明責任だけは、どうやっても外注できない</strong>。――そして、リボ払いの請求書も。「何を作るのか」「なぜ価値があるのか」「誰に影響するのか」「何を犠牲にしていいのか」――この4つに答えるのは、いつも人間だ。</p>
+<p class="en">Most of the work can be offloaded. Even much of the auditing can. But <strong>accountability is the one thing that cannot be outsourced</strong>. — Nor the revolving-credit bill. “What are we building?” “Why is it valuable?” “Who does it affect?” “What may we sacrifice?” — answering these four is always a human job.</p>
+<p class="ja">最後に 祈りの印鑑を捺す前に、自分の手で書く。大げさな儀式はいらない。Osmani の提案する、今日からできる最小の一手で締めよう。エージェントに聞く前に「こうなるだろう」と1行書き、終わった後に「エージェントがチェックしなかったこと」を1行書く。それだけで、出力の読み方が変わる。指だけ鍛える時代は、今日で卒業だ。</p>
+<p class="en">Before reaching for that stamp of prayer, write it down yourself. No grand ritual required. Close with Osmani’s smallest possible move, starting today. Before asking the agent, write one line: “I think it will go like this.” After it finishes, write one line: “Here is what it did not check.” That alone changes how you read the output. The era of training only your LGTM finger ends today.</p>
 
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources</h3>
 <ul class="src">
-<li class="ja">Addy Osmani の論考（X長文投稿、ユーザ提供の和訳に基づく）</li>
-<li class="en">Addy Osmani’s essay (long-form X post; based on the user-provided Japanese translation)</li>
-<li>Shaw &amp; Nave, “Thinking—Fast, Slow, and Artificial”, SSRN, 2026-01-11（プレプリント / preprint）― https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646</li>
-<li>Wharton Executive Education, “Thinking Fast, Slow, Artificially: AI and Your Brain”, 2026-05</li>
+<li class="ja">Addy Osmani「Critical thinking when agents do the work」（X長文投稿、2026-11-03）― <a href="https://x.com/addyosmani/status/2117512471930167377">https://x.com/addyosmani/status/2117512471930167377</a></li>
+<li class="en">Addy Osmani, “Critical thinking when agents do the work” (long-form X post, 2026-11-03) — <a href="https://x.com/addyosmani/status/2117512471930167377">https://x.com/addyosmani/status/2117512471930167377</a></li>
+<li>Shaw &amp; Nave, “Thinking—Fast, Slow, and Artificial”, SSRN, 2026-01-11（プレプリント / preprint）― <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646</a></li>
+<li>Wharton Executive Education, “<a href="https://executiveeducation.wharton.upenn.edu/thought-leadership/wharton-at-work/2026/05/thinking-fast-slow-and-artificially/">Thinking Fast, Slow, Artificially: AI and Your Brain</a>”, 2026-05</li>
 </ul>
 </div></main>
 <footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../anti-vision/">「新年の抱負はだいたい燃えるゴミ ― アンチビジョンという名の劇薬」</a> ／ 次の記事：<a href="../be-more-ambitious/">Blog 030「もっと野心的になれ」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../anti-vision/">The Anti-Vision</a> / Next: <a href="../be-more-ambitious/">Blog 030: Be More Ambitious</a></span></div></footer>
