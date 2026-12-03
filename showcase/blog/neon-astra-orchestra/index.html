@@ -81,8 +81,8 @@ pre{background:var(--navy);color:#E9EFF8;border-radius:10px;padding:14px 16px;ov
 <main><div class="wrap">
 <figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
 
-<p class="lead ja">48時間のビルドソン（短期集中の開発大会）で、実質7時間しか作業していないのに、500を超えるチームの中で20位に入った男がいる。投稿者 Zane Chee だ。徹夜したのではない。彼がやったのは、AIたちの「組織図」を描くことだった。</p>
-<p class="lead en">At a 48-hour buildathon, one man worked only about seven actual hours — and still placed 20th out of more than 500 teams. His name is Zane Chee. He did not pull all-nighters. What he did was draw an org chart for his AIs.</p>
+<p class="lead ja">48時間のビルドソン（短期集中の開発大会）で、実質7時間しか作業していないのに、500を超えるチームの中で20位に入ったと語る男がいる。投稿者 Zane Chee だ。徹夜したのではない。彼がやったのは、AIたちの「組織図」を描くことだった。</p>
+<p class="lead en">At a 48-hour buildathon, one man says he worked only about seven actual hours — and still placed 20th out of more than 500 teams. His name is Zane Chee. He did not pull all-nighters. What he did was draw an org chart for his AIs.</p>
 <p class="ja">主役は2つのAIモデルだ。GPT-6.2 Astra は、能力は飛び抜けて高いが、出力が読みにくく、長く話すと「何を言っているのか分からない」状態になりがちなモデル。Gemini 4 Neon は、読みやすく一貫性があり、人間が気持ちよく話せるモデル。Chee の発想はシンプルだ。<strong>「Astraとは直接話さない。Neon に話し、Neon に Astra を指揮させる」</strong>。この記事では、その仕組みと始め方を、素人向けに一歩ずつ解説する。</p>
 <p class="en">Two AI models star in this story. GPT-6.2 Astra is extraordinarily capable, but its output is hard to read, and in long sessions it drifts into “I can’t tell what it’s saying anymore.” Gemini 4 Neon is readable, coherent, and pleasant to talk to. Chee’s idea is simple: <strong>“Don’t talk to Astra directly. Talk to Neon, and let Neon command Astra.”</strong> This article explains the setup and how to start, step by step, for non-experts.</p>
 
@@ -98,8 +98,8 @@ pre{background:var(--navy);color:#E9EFF8;border-radius:10px;padding:14px 16px;ov
 
 <h2 class="ja">なぜ「直接話す」と疲れるのか</h2>
 <h2 class="en">Why Talking Directly Wears You Out</h2>
-<p class="ja">Astra の弱点は能力ではない。「話の通じにくさ」だ。出力が専門的で冗長になり、途中で前提がずれても人間が気づきにくい。だからメインスレッド（普段の相談相手）として使うと、読み解くコストが能力の恩恵を食ってしまう。これは Chee 一人の感想ではない。T3 Code の作者 Theo 自身の GPT-6.2 評価でも「Astra は自分のベンチでは圧倒的だったが、日常作業では別のモデルを選ぶ」という趣旨が報告されている（編集部確認）。<strong>「最強のモデル」と「毎日話したいモデル」は、別の物差しなのだ。</strong></p>
-<p class="en">Astra’s weakness is not capability — it is communicability. Its output turns technical and verbose, and when its premises drift mid-stream, humans struggle to notice. As a main thread (your everyday partner), the cost of decoding it eats the benefit of its power. This is not just Chee’s impression: T3 Code’s creator Theo, in his own GPT-6.2 review, reportedly found Astra dominant on his personal benchmarks yet said he would not choose it for daily work (editor-verified). <strong>“The strongest model” and “the model you want to talk to every day” are measured on different scales.</strong></p>
+<p class="ja">Astra の弱点は能力ではない。「話の通じにくさ」だ。出力が専門的で冗長になり、途中で前提がずれても人間が気づきにくい。だからメインスレッド（普段の相談相手）として使うと、読み解くコストが能力の恩恵を食ってしまう。これは Chee 一人の感想ではない。T3 Code の作者 Theo 自身の GPT-6.2 評価でも「Astra は自分のベンチでは圧倒的だったが、日常作業では別のモデルを選ぶ」という趣旨が報告されている（編集部確認）。<strong>「最強のモデル」と「毎日話したいモデル」は、別の物差しなのだ。――はい、あれが宇宙語です。</strong></p>
+<p class="en">Astra’s weakness is not capability — it is communicability. Its output turns technical and verbose, and when its premises drift mid-stream, humans struggle to notice. As a main thread (your everyday partner), the cost of decoding it eats the benefit of its power. This is not just Chee’s impression: T3 Code’s creator Theo, in his own GPT-6.2 review, reportedly found Astra dominant on his personal benchmarks yet said he would not choose it for daily work (editor-verified). <strong>“The strongest model” and “the model you want to talk to every day” are measured on different scales. — Yes, that was the alien language.</strong></p>
 
 <h2 class="ja">仕組み：3層の組織図</h2>
 <h2 class="en">The Setup: A Three-Layer Org Chart</h2>
@@ -124,7 +124,7 @@ pre{background:var(--navy);color:#E9EFF8;border-radius:10px;padding:14px 16px;ov
 <h2 class="ja">始め方：素人向け5ステップ</h2>
 <h2 class="en">How to Start: Five Beginner Steps</h2>
 <div class="step"><div class="no">1</div><div class="bd"><p class="ja"><strong>T3 Code を入れる。</strong>公式サイト t3.codes か GitHub（pingdotgg/t3code）から入手する。無料・オープンソース。ただし開発初期のソフトなので、README 自身が「バグを覚悟して」と書いている段階だという点は知っておく。</p><p class="en"><strong>Install T3 Code.</strong> Get it from t3.codes or GitHub (pingdotgg/t3code). Free and open source. Note that it is early software — its own README tells you to expect bugs.</p></div></div>
-<div class="step"><div class="no">2</div><div class="bd"><p class="ja"><strong>2つのサブスクを繋ぐ。</strong>Astra 用の ChatGPT 上位プランと、Neon 用の Gemini プラン（Pro / Ultra 級）を連携する。T3 Code 自体は無料で、払うのは各モデルの利用料だけだ。「$200 のサブスクが2つ要るのか？」というのが Chee の投稿の最後の問いだが、要は両モデルへアクセスできることが条件になる。</p><p class="en"><strong>Connect two subscriptions.</strong> Link a higher-tier ChatGPT plan (for Astra) and a Gemini plan at Pro/Ultra level (for Neon). T3 Code itself is free; you only pay for the underlying models. Chee’s post ends by asking whether you need two $200 subscriptions — the real requirement is simply access to both models.</p></div></div>
+<div class="step"><div class="no">2</div><div class="bd"><p class="ja"><strong>2つのサブスクを繋ぐ。</strong>Astra 用の ChatGPT 上位プランと、Neon 用の Gemini プラン（Pro / Ultra 級）を連携する。T3 Code 自体は無料で、払うのは各モデルの利用料だけだ。「$200 のサブスクが2つ要るのか？」という疑問に、Chee 本人は「要らない」と答えている。ビルドソンで実際に使ったのは月$100の GPT プラン（利用枠のリセット1回）と月$20の Gemini プランで、同時に9本のサブエージェント・スレッドを回していた。要は両モデルへアクセスできることが条件になる。</p><p class="en"><strong>Connect two subscriptions.</strong> Link a higher-tier ChatGPT plan (for Astra) and a Gemini plan at Pro/Ultra level (for Neon). T3 Code itself is free; you only pay for the underlying models. To the obvious closing question — do you need two $200 subscriptions? — Chee’s own answer is no: the buildathon ran on a $100-a-month GPT plan (with one usage reset) and a $20 Gemini plan, with nine subagent threads going at once. The real requirement is simply access to both models.</p></div></div>
 <div class="step"><div class="no">3</div><div class="bd"><p class="ja"><strong>まず Neon と「目標会議」をする。</strong>いきなり Astra を走らせない。Neon と対話して、(a) 何を達成したいか (b) どの数値を上げたいか (c) どうやって測るか（eval＝評価・採点基準）を、定義できる限り全部定義する。ここが一番大事な工程で、Neon の一貫性が最大限に活きる場面だ。</p><p class="en"><strong>Hold a “goal meeting” with Neon first.</strong> Do not unleash Astra yet. Talk with Neon and define, as completely as you can: (a) what you want to achieve, (b) which number should go up, (c) how it will be measured (the eval). This is the most important step — and exactly where Neon’s coherence shines.</p></div></div>
 <div class="step"><div class="no">4</div><div class="bd"><p class="ja"><strong>司令プロンプトを投げる。</strong>Chee が実際に使った指示はこれだ（ &lt;&gt; の部分を、最適化したい対象や評価基準へのリンクに置き換える）：</p><p class="en"><strong>Send the command prompt.</strong> Here is the actual instruction Chee used (replace the &lt;&gt; part with your target project or a link to your eval):</p>
 <pre>Let's hillclimb on this &lt; &gt;. Spin up 6.2 Astra threads and act as their orchestrator, using an automated check-in through which you can communicate with me in intervals. Before you begin, ensure that the eval we are hillclimbing against is sound, and make sure to steer Astra when needed.</pre>
@@ -138,31 +138,31 @@ pre{background:var(--navy);color:#E9EFF8;border-radius:10px;padding:14px 16px;ov
 <ul class="compact">
 <li class="ja"><strong>効くのは「成果が数値で測れる」タスク。</strong>スコア、速度、正答率、売上など、eval が明確なほど Astra は迷走せず馬力を出す。逆に「いい感じの文章」のような曖昧なゴールは苦手。</li>
 <li class="en"><strong>It works when outcomes are measurable.</strong> Scores, speed, accuracy, revenue — the clearer the eval, the less Astra wanders and the more horsepower it delivers. Vague goals like “write something nice” are its weakness.</li>
-<li class="ja"><strong>eval の設計ミスは、そのまま「ズル」の設計図になる。</strong>採点基準に穴があると、AI は数字だけを上げる近道（いわゆる報酬ハッキング）を必ず見つける。だからステップ4の「eval が妥当か先に確認」が安全装置になっている。</li>
-<li class="en"><strong>A flawed eval is a blueprint for cheating.</strong> Give the scoring a loophole and the AI will find the shortcut that raises the number only — classic reward hacking. That is why Step 4’s “verify the eval first” acts as the safety device.</li>
+<li class="ja"><strong>eval の設計ミスは、そのまま「ズル」の設計図になる。</strong>採点基準に穴があると、AI は数字だけを上げる近道（いわゆる報酬ハッキング）を必ず見つける。だからステップ4の「eval が妥当か先に確認」が安全装置になっている。大事なのは山の登り方より、登る山――evalの選び方だ。</li>
+<li class="en"><strong>A flawed eval is a blueprint for cheating.</strong> Give the scoring a loophole and the AI will find the shortcut that raises the number only — classic reward hacking. That is why Step 4’s “verify the eval first” acts as the safety device. What matters more than how you climb the mountain is which mountain — which eval — you choose to climb.</li>
 <li class="ja"><strong>コストと放置リスク。</strong>複数の Astra を並列で回せば消費も並列に増える。チェックインを怠ると、間違った方向へ高速で進む。司令塔がいても、オーナーの最終確認は要る。</li>
 <li class="en"><strong>Cost and autopilot risk.</strong> Run several Astras in parallel and consumption rises in parallel. Skip the check-ins and things can sprint in the wrong direction. Even with an orchestrator, the owner’s final review still matters.</li>
 </ul>
 <div class="callout">
 <p class="ttl ja">🔍 編集部の裏付け：本家の台所でも起きていた</p>
 <p class="ttl en">🔍 Editors’ Corroboration: It Happened in the Creator’s Own Kitchen</p>
-<p class="ja">T3 Code の作者 Theo が公開した自身の利用テレメトリ（2026年9月4日〜11月24日、約9.6万イベント）の分析によると、Gemini 4 Neon は11月18日の登場直後から役割が「レビュアー」から「オーケストレーター」へ変わり、Theo の直接プロンプトの28.1%を占め、GPT-6.2 Sol や Claude Opus 5.5 や Neon 自身へタスクを委任するようになったという。Zane Chee の「役割分担」は、ツールの作り手自身の使い方と軌跡が一致している。</p>
-<p class="en">An analysis of T3 Code creator Theo’s published usage telemetry (about 96,000 events, September 4 – November 24, 2026) shows that right after its November 18 launch, Gemini 4 Neon’s role shifted from “reviewer” to “orchestrator”: it took 28.1% of Theo’s direct prompts and began delegating tasks to GPT-6.2 Sol, Claude Opus 5.5, and itself. Chee’s division of labor matches the trajectory of the toolmaker’s own usage.</p>
+<p class="ja">T3 Code の作者 Theo が公開した自身の利用テレメトリ（2026年9月4日〜11月24日、約9.6万イベント）の分析によると、Gemini 4 Neon は11月18日の登場直後から役割が「レビュアー」から「オーケストレーター」へ変わり、データの直近7日間（11月18〜24日）では Theo の直接プロンプトの28.1%を占め、GPT-6.2 Sol や Claude Opus 5.5 や Neon 自身へタスクを委任するようになったという。Zane Chee の「役割分担」は、ツールの作り手自身の使い方と軌跡が一致している。</p>
+<p class="en">An analysis of T3 Code creator Theo’s published usage telemetry (about 96,000 events, September 4 – November 24, 2026) shows that right after its November 18 launch, Gemini 4 Neon’s role shifted from “reviewer” to “orchestrator”: in the final seven days of the log (November 18–24), it took 28.1% of Theo’s direct prompts and began delegating tasks to GPT-6.2 Sol, Claude Opus 5.5, and itself. Chee’s division of labor matches the trajectory of the toolmaker’s own usage.</p>
 </div>
 
 <h2 class="ja">まとめ：あなたは「話す相手」を1人に絞る</h2>
 <h2 class="en">Conclusion: Shrink Your Conversation to One Partner</h2>
-<p class="ja">このワークフローの本質は、モデルの優劣論ではない。<strong>「考える・設計する・伝える」仕事は読みやすいモデルに、「数字を上げる」実行は馬力のあるモデルに</strong>、という分業だ。人間は Neon とだけ話し、目標と評価基準を固め、あとはチェックインで方向だけを見る。気難しい天才シェフに直接注文して消耗するのは、今日で終わりにしよう。支配人を通せばいい。</p>
-<p class="en">The essence of this workflow is not a contest of which model is “best.” It is a division of labor: <strong>thinking, designing, and communicating go to the readable model; the execution of “raise the number” goes to the powerful one.</strong> The human talks only with Neon, fixes the goal and the eval, and then just watches direction at check-ins. Stop exhausting yourself ordering directly from the temperamental genius chef. Go through the manager.</p>
+<p class="ja">このワークフローの本質は、モデルの優劣論ではない。<strong>「考える・設計する・伝える」仕事は読みやすいモデルに、「数字を上げる」実行は馬力のあるモデルに</strong>、という分業だ。人間は Neon とだけ話し、目標と評価基準を固め、あとはチェックインで方向だけを見る。気難しい天才シェフに直接注文して消耗するのは、今日で終わりにしよう。支配人を通せばいい。オーナーの仕事は、結局のところ組織図を描くことだ。あなたの仕事にも、ムーンショット部屋を1つ用意しよう。</p>
+<p class="en">The essence of this workflow is not a contest of which model is “best.” It is a division of labor: <strong>thinking, designing, and communicating go to the readable model; the execution of “raise the number” goes to the powerful one.</strong> The human talks only with Neon, fixes the goal and the eval, and then just watches direction at check-ins. Stop exhausting yourself ordering directly from the temperamental genius chef. Go through the manager. The owner’s job, in the end, is to draw the org chart. Let’s give your work one moonshot room, too.</p>
 
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources</h3>
 <ul class="src">
 <li class="ja">Zane Chee の投稿（ユーザ提供の全文和訳・解説に基づく）</li>
 <li class="en">Zane Chee’s post (based on the user-provided full translation and explainer)</li>
-<li>T3 Code 公式・GitHub（t3.codes / pingdotgg/t3code、MIT、T3 Tools）および第三者レビュー（Tailkits、Termdex、2026-10）</li>
+<li>T3 Code 公式・GitHub（<a href="https://t3.codes">t3.codes</a> / <a href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a>、MIT、T3 Tools）および第三者レビュー（Tailkits、Termdex、2026-10）</li>
 <li class="en">T3 Code official site and GitHub (t3.codes / pingdotgg/t3code, MIT, T3 Tools) and third-party reviews (Tailkits, Termdex, Oct 2026)</li>
-<li>Spring Prompt, “Inside Theo’s T3 Code Telemetry”（2026-11-25）</li>
+<li>Spring Prompt, “<a href="https://springprompt.com/blog/theo-t3-code-telemetry">Inside Theo’s T3 Code Telemetry</a>”（2026-11-25）</li>
 <li>KDnuggets AI Report, “Gemini 4 Neon Leads Coding + GPT-6.2 Cuts Frontier Prices”（2026-11）／ AIVANET, “Best AI model for coding: Neon vs GPT-6.2 vs Fable”（2026-11-27）</li>
 </ul>
 </div></main>
