@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「どの細胞で読むか」をやっと覚えたAI——DeepMind「AlphaGenome 2」は赤点脱出か、それとも70%見逃しの追試組か | TTJ Blog 065</title>
+<meta name="description" content="DNA解読AI「AlphaGenome 2」は、変異を「どの細胞で読むか」まで指定できる条件付きモデルに進化し、同定率は16%→30%へほぼ2倍（DeepMind測定）。だが裏を返せば70%はまだ見逃しで、数字は査読前の自己測定。059「折るのは満点、読むのは赤点」の続編。">
+<meta property="og:title" content="「どの細胞で読むか」をやっと覚えたAI——DeepMind「AlphaGenome 2」は赤点脱出か、それとも70%見逃しの追試組か | TTJ Blog 065">
+<meta property="og:description" content="変異を「どの細胞で読むか」まで指定できるようになったAlphaGenome 2。同定率16%→30%の「ほぼ2倍」と、70%見逃し・査読前という裏側を同じ重さで読む。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/alphagenome-2/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#06231F;--hdr2:#0B5563;--hdr3:#E4572E}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 065 · GENOMICS × AI</p>
+<h1><span class="ja">「どの細胞で読むか」をやっと覚えたAI——DeepMind「AlphaGenome 2」は赤点脱出か、それとも70%見逃しの追試組か</span><span class="en">The AI That Finally Learned to Ask &quot;In Which Cell?&quot;: Is DeepMind's AlphaGenome 2 Escaping the Red, or Still Missing 70%?</span></h1>
+<p class="sub"><span class="ja">Google DeepMindのDNA解読AI「AlphaGenome 2」を読む。変異の影響を「どの細胞で読むか」まで指定できる条件付きモデルへの進化で、同定率は16%から30%へ跳ね上がった（DeepMind測定）。だが70%はまだ見逃しで、数字は査読前の自己測定。その表と裏を同じ重さで解体する。関連記事： Blog 059・Blog 031。</span><span class="en">A reading of Google DeepMind's DNA-reading AI, AlphaGenome 2. Now a conditional model that can specify "in which cell" a variant is read, its identification rate jumped from 16% to 30% (DeepMind's measurements). But 70% is still missed, and the numbers are pre-peer-review self-measurements. We take apart both sides at equal weight. Related: Blog 059 and Blog 031.</span></p>
+<p class="meta"><span class="ja">2026年12月3日</span><span class="en">December 3, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">前作で「折るのは満点、読むのは赤点」と書いたAIの「読む」力に、続編が来た。2026年11月11日発表のAlphaGenome 2は、DNAの変異を「どの細胞で読むか」まで指定できる条件付きモデルに生まれ変わり、同定率は16%から30%へ跳ね上がった（DeepMind測定）。だが30%は、裏を返せば70%の見逃しでもある。</p>
+<p class="lead en">The sequel has arrived for the AI we once graded "perfect at folding, failing at reading." AlphaGenome 2, announced on November 11, 2026, has been reborn as a conditional model that can specify "in which cell" a DNA variant is read, and its identification rate jumped from 16% to 30% (DeepMind's measurements). But 30%, turned over, also means 70% still missed.</p>
+<p class="ja"><a href="../anfinsenbench-folding/">前作（Blog 059）</a>で、私は「タンパク質を『折る』のは満点だが、『読む』ので赤点」と書いた。</p>
+<p class="en">In <a href="../anfinsenbench-folding/">the previous article (Blog 059)</a>, I wrote that AI gets full marks for "folding" proteins, but a failing grade for "reading" them.</p>
+<p class="ja">あれからそう時間も経たない2026年11月11日、Google DeepMindが新しい答案用紙を持ってきた。DNA解読AI「AlphaGenome 2」である。</p>
+<p class="en">Not much time had passed when, on November 11, 2026, Google DeepMind brought in a fresh answer sheet: the DNA-reading AI "AlphaGenome 2."</p>
+<p class="ja">結論から言おう。今回のAIは、ついに「文脈を読む」ことを覚えた。生物学っぽく言えば、DNAの変異を予測するときに「どの細胞で読むか」まで指定できるようになったのだ。しかもベンチマークの成績は、1代目の調整版から「ほぼ2倍」に跳ね上がったという。</p>
+<p class="en">Let me give the conclusion first. This time, the AI has finally learned to "read the context." In more biological terms, when predicting the effect of a DNA variant, you can now specify "in which cell" it is read. And its benchmark scores, it is said, jumped to "nearly double" those of the tuned first-generation model.</p>
+<p class="ja">ついに赤点脱出か、と拍手したくなる。だが、ちょっと待ってほしい。テストの点数が16点から30点に倍増した受験生を見て、「ほぼ2倍だ！ 天才だ！」と胴上げする親はいない。残りの70点はまだ落としているのだ。</p>
+<p class="en">You want to applaud — at last, an escape from the failing grade. But hold on a moment. No parent, seeing a student whose test score doubled from 16 points to 30, hoists them onto their shoulders shouting "Nearly double! A genius!" The remaining 70 points are still being dropped.</p>
+<p class="ja">今回は、AlphaGenome 2が何をどう変えたのか、そして「ほぼ2倍」という華やかな数字の裏側に何があるのかを、浮かれすぎず、かといって斜に構えすぎず解体してみたい。</p>
+<p class="en">This time, let us take apart — without getting carried away, but without turning cynical either — what AlphaGenome 2 changed, and what lies behind the glamorous number "nearly double."</p>
+<h2 class="ja">同じ台本でも、役者が違えばセリフが違う</h2>
+<h2 class="en">Same Script, Different Actor, Different Lines</h2>
+<p class="ja">そもそも、なぜDNAを「読む」のはそんなに難しいのか。</p>
+<p class="en">First, why is "reading" DNA so difficult?</p>
+<p class="ja">ヒトDNAの「単一文字の変異」は、計算上90億通りありうる。ちょっとした間違い探しのレベルではない。しかも厄介なことに、そのほとんどはタンパク質を作る遺伝子そのものではなく、遺伝子のオン・オフを決める「制御スイッチ」の領域にある。</p>
+<p class="en">The number of possible "single-letter variants" in human DNA is, computationally, nine billion. Nine billion. That is beyond any spot-the-difference puzzle. And to make matters worse, most of them lie not in the genes that make proteins themselves, but in the "regulatory switch" regions that turn genes on and off.</p>
+<p class="ja">この制御スイッチが実に気まぐれで、効き方は細胞ごとに違う。ある変異が効くかどうかは、「どの細胞で読まれるか」で決まるのだ。同じ台本（DNA）を渡されても、演じる役者（細胞）が違えば、セリフの抑揚どころか、喋るか黙るかまで変わってしまう。</p>
+<p class="en">These regulatory switches are truly capricious, and how they work differs from cell to cell. Whether a variant has an effect is decided by "in which cell it is read." Hand the same script (DNA) to a different actor (cell), and not just the intonation of the lines changes — whether the line is spoken at all, or met with silence, changes too.</p>
+<p class="ja">ここで、2025年6月に公開され2026年1月にNature論文となった1代目AlphaGenomeを振り返ろう。1代目は、100万塩基対のDNA配列から数千の予測を「多組織まとめて」一気に出力する仕組みだった。居酒屋で席に着いた瞬間、「おまかせ盛り合わせ数千品」がドサッと運ばれてくるようなものだ。</p>
+<p class="en">Here, let us look back at the first-generation AlphaGenome, released in June 2025 and published as a Nature paper in January 2026. Given a DNA sequence of one million base pairs, the first generation spat out thousands of predictions "for many tissues, all at once." It was as if, the moment you sat down at an izakaya, the "chef's choice platter — several thousand dishes" came crashing onto your table.</p>
+<p class="ja">これはこれで凄かったが、全組織や細胞株中心のデータで訓練されていたため、近縁の細胞種を区別したり、変異が「どこで」効いているかを特定したりするのは苦手だった。</p>
+<p class="en">That was impressive in its own right, but because it was trained mainly on data from whole tissues and cell lines, it was poor at distinguishing closely related cell types, and at pinpointing "where" a variant was having its effect.</p>
+<p class="ja">そこでAlphaGenome 2は、設計を「条件付きモデル」に変えた。</p>
+<p class="en">So AlphaGenome 2 changed its design into a "conditional model."</p>
+<p class="ja">入力するのは最大100万塩基対のDNA配列だけではない。「組織・細胞種・細胞状態」という「条件」を1つ指定して一緒に入れると、その条件での予測だけをピンポイントで返す。おまかせ盛り合わせをやめ、一点指名オーダーに変えたわけだ。しかも、この「条件」はアーキテクチャの全段階に入力される。</p>
+<p class="en">You input not only a DNA sequence of up to one million base pairs. Specify one "condition" — a tissue, a cell type, a cell state — and feed it in together, and it returns predictions for that condition only, with pinpoint precision. Out with the chef's-choice platter; in with the single named order. What is more, this "condition" is fed in at every stage of the architecture.</p>
+<p class="ja">同じDNAでも、細胞が違えば読み方が違う。生物学の当たり前を、ようやくモデルの構造に組み込んだのである。</p>
+<p class="en">The same DNA is read differently by different cells. That commonplace of biology has finally been built into the structure of the model itself.</p>
+<p class="ja">学習データも凄まじい。DeepMindの発表では、68組織・1億700万件を超える単一細胞プロファイル（ヒトとマウス、バルクデータも併用）で訓練されている。予測対象も、遺伝子発現、ヒストン修飾、クロマチンアクセシビリティ、スプライシングに加え、新しく「DNAメチル化」が加わった。</p>
+<p class="en">The training data behind it is staggering, too. According to DeepMind's announcement, it was trained on more than 107 million single-cell profiles spanning 68 tissues (human and mouse, with bulk data also used). The list of what it predicts has grown as well: alongside gene expression, histone modification, chromatin accessibility, and splicing, "DNA methylation" is newly added.</p>
+<p class="ja">設計思想としては文句なしに美しい進化である。では、肝心の成績はどうだったのか。</p>
+<p class="en">As a design philosophy, it is a flawless evolution. So how did it actually score?</p>
+<figure>
+<svg viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AlphaGenome 1 versus AlphaGenome 2 design comparison">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="368" height="288" fill="#EFEAE0"/>
+<rect x="384" y="8" width="368" height="288" fill="#E3EFEA"/>
+<text x="24" y="38" font-size="13" font-weight="bold" fill="#1C2733">1代目 AlphaGenome</text>
+<text x="24" y="54" font-size="9.5" fill="#5A6A7D">AlphaGenome 1 — everything at once</text>
+<rect x="24" y="66" width="220" height="38" fill="#FFFFFF" stroke="#5A6A7D"/>
+<text x="34" y="84" font-size="11" fill="#1C2733">DNA配列（100万塩基対）</text>
+<text x="34" y="97" font-size="8.5" fill="#5A6A7D">DNA sequence (1M base pairs)</text>
+<line x1="134" y1="104" x2="134" y2="116" stroke="#1C2733" stroke-width="2"/>
+<polygon points="128,114 140,114 134,124" fill="#1C2733"/>
+<rect x="24" y="124" width="260" height="40" fill="#8A97A5"/>
+<text x="34" y="142" font-size="11.5" font-weight="bold" fill="#FFFFFF">多組織まとめて予測</text>
+<text x="34" y="156" font-size="8.5" fill="#EDF1F5">Predicts many tissues all at once</text>
+<line x1="154" y1="164" x2="154" y2="176" stroke="#1C2733" stroke-width="2"/>
+<polygon points="148,174 160,174 154,184" fill="#1C2733"/>
+<rect x="24" y="186" width="150" height="22" fill="#FFFFFF" stroke="#8A97A5"/>
+<text x="32" y="201" font-size="10.5" fill="#1C2733">組織Aの予測</text>
+<rect x="24" y="212" width="150" height="22" fill="#FFFFFF" stroke="#8A97A5"/>
+<text x="32" y="227" font-size="10.5" fill="#1C2733">組織Bの予測</text>
+<rect x="24" y="238" width="150" height="22" fill="#FFFFFF" stroke="#8A97A5"/>
+<text x="32" y="253" font-size="10.5" fill="#1C2733">細胞株の予測</text>
+<rect x="24" y="264" width="150" height="22" fill="#FFFFFF" stroke="#8A97A5"/>
+<text x="32" y="279" font-size="10.5" fill="#1C2733">…数千の予測</text>
+<text x="190" y="206" font-size="10" fill="#5A6A7D">どの細胞の答えか</text>
+<text x="190" y="222" font-size="10" fill="#5A6A7D">特定しにくい</text>
+<text x="190" y="244" font-size="8.5" fill="#5A6A7D">Hard to pinpoint</text>
+<text x="190" y="258" font-size="8.5" fill="#5A6A7D">which cell it is for</text>
+<text x="400" y="38" font-size="13" font-weight="bold" fill="#1C2733">2代目 AlphaGenome 2</text>
+<text x="400" y="54" font-size="9.5" fill="#5A6A7D">AlphaGenome 2 — one cell at a time</text>
+<rect x="400" y="66" width="212" height="38" fill="#FFFFFF" stroke="#0B5563"/>
+<text x="410" y="84" font-size="11" fill="#1C2733">DNA配列（100万塩基対）</text>
+<text x="410" y="97" font-size="8.5" fill="#5A6A7D">DNA sequence (1M base pairs)</text>
+<text x="618" y="90" font-size="14" font-weight="bold" fill="#E4572E">+</text>
+<rect x="634" y="66" width="104" height="38" fill="#E4572E"/>
+<text x="644" y="83" font-size="10.5" font-weight="bold" fill="#FFFFFF">条件</text>
+<text x="644" y="96" font-size="8.5" fill="#FFFFFF">細胞種を1つ</text>
+<line x1="500" y1="104" x2="500" y2="116" stroke="#1C2733" stroke-width="2"/>
+<polygon points="494,114 506,114 500,124" fill="#1C2733"/>
+<rect x="400" y="124" width="300" height="40" fill="#0B5563"/>
+<text x="410" y="142" font-size="11.5" font-weight="bold" fill="#FFFFFF">条件付きモデル</text>
+<text x="410" y="156" font-size="8.5" fill="#D8E8E4">Conditional model — the condition enters every stage</text>
+<line x1="550" y1="164" x2="550" y2="176" stroke="#1C2733" stroke-width="2"/>
+<polygon points="544,174 556,174 550,184" fill="#1C2733"/>
+<rect x="400" y="186" width="300" height="44" fill="#FFFFFF" stroke="#0B5563" stroke-width="2"/>
+<text x="410" y="206" font-size="12" font-weight="bold" fill="#0B5563">その細胞だけの予測</text>
+<text x="410" y="221" font-size="8.5" fill="#5A6A7D">A pinpoint prediction for that cell only</text>
+<text x="400" y="256" font-size="10" fill="#1C2733">「どの細胞で読むか」を先に聞く</text>
+<text x="400" y="272" font-size="8.5" fill="#5A6A7D">It asks "in which cell?" first</text>
+<text x="8" y="320" font-size="11" fill="#5A6A7D">1代目は「全部の答え」をまとめて返し、2代目は「その細胞の答え」だけを返す。</text>
+<text x="8" y="336" font-size="9.5" fill="#5A6A7D">Version 1 returned every answer at once; version 2 returns the answer for one specified cell.</text>
+</g></svg>
+<figcaption><span class="ja">図1：1代目と2代目の設計の違い。2代目はDNA配列に「条件」を1つ添える条件付きモデルになった</span><span class="en">Figure 1: The design difference between versions 1 and 2. Version 2 is a conditional model — one condition is attached to the DNA sequence.</span></figcaption>
+</figure>
+<h2 class="ja">「ほぼ2倍」という魔法の言葉と、70%の行方</h2>
+<h2 class="en">The Magic Words &quot;Nearly Double,&quot; and Where the 70% Went</h2>
+<p class="ja">DeepMindは、主要な免疫細胞28種の単一細胞データからなるベンチマーク「TenK10K」でAlphaGenome 2の実力を測定した。</p>
+<p class="en">DeepMind measured AlphaGenome 2's ability on "TenK10K," a benchmark built from single-cell data of 28 major immune cell types.</p>
+<p class="ja">DeepMindの測定によると、原因変異の同定率は30%だった。1代目を単一細胞データで調整した版が16%だったから、たしかに「ほぼ2倍」である。</p>
+<p class="en">By DeepMind's measurements, the rate of correctly identifying causal variants was 30%. The first generation, tuned on single-cell data, managed 16% — so "nearly double" is, indeed, accurate.</p>
+<p class="ja">さらに、変異が発現を上げるか下げるかという「方向」の一致率も、DeepMindの測定では43%に達した。こちらも1代目の23%からほぼ倍増している。</p>
+<p class="en">Moreover, the rate of agreement on the "direction" — whether a variant raises or lowers expression — reached 43% by DeepMind's measurements. That, too, is nearly double the first generation's 23%.</p>
+<p class="ja">見出しだけ見れば「精度が2倍に躍進！」と喝采を送りたくなる数字だし、技術的なジャンプとしても大きい。</p>
+<p class="en">Judging by the headlines alone, these are numbers that make you want to cheer "Accuracy leaps twofold!" — and as a technical jump, it is genuinely large.</p>
+<p class="ja">だが、ここで電卓を叩くまでもない引き算をしてみよう。原因変異の同定率が30%ということは、70%はまだ見逃しているということだ。方向の一致率が43%ということは、過半数はまだ外している。</p>
+<p class="en">But let us do a subtraction so simple it hardly needs a calculator. An identification rate of 30% means that 70% is still being missed. A direction-agreement rate of 43% means the majority is still being gotten wrong.</p>
+<p class="ja">テストで16点だった生徒が30点を取ってきたら、努力は認めるし勉強法（条件付きモデル）が正しかったこともわかる。しかし、その生徒に「明日から君にすべてを任せるよ」とは言わない。</p>
+<p class="en">When a student who scored 16 comes home with 30, you acknowledge the effort, and you can see that the study method (the conditional model) was right. But you would never say to that student, "From tomorrow, I leave everything to you."</p>
+<p class="ja">実際、DeepMind自身も改善の余地が大きいと認めている。さらに、絶対に忘れてはいけない「ただし書き」が3つある。</p>
+<p class="en">In fact, DeepMind itself admits there is much room for improvement. And there are three items of "fine print" we must never forget.</p>
+<p class="ja">1つ目。これらの数値はすべて開発元であるDeepMind自身の測定であり、独立した再現はまだない。</p>
+<p class="en">First. All of these numbers are measurements by the developer, DeepMind itself, and no independent replication exists yet.</p>
+<p class="ja">2つ目。技術レポートはまだ査読前である。</p>
+<p class="en">Second. The technical report is still before peer review.</p>
+<p class="ja">3つ目。モデルは研究用途のみであり、臨床・診断用には検証されていない。</p>
+<p class="en">Third. The model is for research use only, and has not been validated for clinical or diagnostic use.</p>
+<p class="ja">AIのニュースは「2倍になった」という光の当たる部分だけが拡大されがちだ。しかし、「30%当たるようになった」という事実と、「70%は見逃しており、査読前の自己測定である」という事実は、同じ重さで天秤に乗せなければならない。</p>
+<p class="en">AI news tends to magnify only the brightly lit part — "it doubled." But the fact that "it now gets 30% right" and the fact that "70% is missed, and the numbers are pre-peer-review self-measurements" must be placed on the scales at the same weight.</p>
+<p class="ja">赤点からは脱出しつつあるが、満点にはほど遠い。それがAlphaGenome 2の現在地である。</p>
+<p class="en">It is escaping the failing grade, but it is still far from a perfect score. That is AlphaGenome 2's honest current position.</p>
+<figure>
+<svg viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nearly double, front and back: identification 16 to 30 percent, direction 23 to 43 percent">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="288" fill="#EFEAE0"/>
+<text x="24" y="38" font-size="13" font-weight="bold" fill="#1C2733">「ほぼ2倍」の表と裏</text>
+<text x="24" y="54" font-size="9.5" fill="#5A6A7D">The front and back of "nearly double" (TenK10K, DeepMind's measurements)</text>
+<text x="24" y="86" font-size="11.5" font-weight="bold" fill="#1C2733">原因変異の同定率</text>
+<text x="180" y="86" font-size="9.5" fill="#5A6A7D">Causal-variant identification</text>
+<text x="24" y="115" font-size="10.5" fill="#1C2733">1代目（調整版）</text>
+<rect x="180" y="100" width="74" height="20" fill="#8A97A5"/>
+<text x="262" y="115" font-size="11" font-weight="bold" fill="#1C2733">16%</text>
+<text x="24" y="147" font-size="10.5" fill="#1C2733">2代目</text>
+<rect x="180" y="132" width="138" height="20" fill="#0B5563"/>
+<text x="190" y="147" font-size="11" font-weight="bold" fill="#FFFFFF">30%</text>
+<rect x="318" y="132" width="322" height="20" fill="#D9D5CC"/>
+<text x="330" y="147" font-size="10" fill="#5A6A7D">70% 見逃し / missed</text>
+<text x="24" y="188" font-size="11.5" font-weight="bold" fill="#1C2733">方向の一致率</text>
+<text x="130" y="188" font-size="9.5" fill="#5A6A7D">Direction-of-effect agreement</text>
+<text x="24" y="217" font-size="10.5" fill="#1C2733">1代目</text>
+<rect x="180" y="202" width="106" height="20" fill="#8A97A5"/>
+<text x="294" y="217" font-size="11" font-weight="bold" fill="#1C2733">23%</text>
+<text x="24" y="249" font-size="10.5" fill="#1C2733">2代目</text>
+<rect x="180" y="234" width="198" height="20" fill="#E4572E"/>
+<text x="386" y="249" font-size="11" font-weight="bold" fill="#1C2733">43%</text>
+<text x="24" y="282" font-size="10" fill="#5A6A7D">当たった30%の裏側には、見逃した70%がある。</text>
+<text x="8" y="320" font-size="11" fill="#5A6A7D">「ほぼ2倍」は本当。ただし、それは「30%当たる」ということでもある。</text>
+<text x="8" y="336" font-size="9.5" fill="#5A6A7D">"Nearly double" is real. It also means "gets 30% right."</text>
+</g></svg>
+<figcaption><span class="ja">図2：TenK10K（免疫細胞28種）での成績。同定率16%→30%、方向一致率23%→43%（いずれもDeepMindの測定値で、技術レポートは査読前）。30%の裏側の70%は、まだ見逃している変異</span><span class="en">Figure 2: Results on TenK10K (28 immune cell types): identification 16% → 30%, direction agreement 23% → 43% — all DeepMind's own measurements, from a technical report still awaiting peer review. Behind the 30% lies the 70% still missed.</span></figcaption>
+</figure>
+<h2 class="ja">それでも現場が色めき立つ「30分」と2つの新機能</h2>
+<h2 class="en">The &quot;30 Minutes&quot; That Still Makes the Lab Buzz, and Two New Features</h2>
+<p class="ja">「7割も見逃すならまだ使えないのでは」と思うかもしれない。ところが研究現場からすると、話が違ってくる。</p>
+<p class="en">"If it misses 70%, it is not usable yet, is it?" you might think. But from the research front line, the story is different.</p>
+<p class="ja">それを象徴するのが、2024年のNature研究で示された炎症性腸疾患の事例だ。元の研究では、「腸のマクロファージでETS2遺伝子を過剰に働かせる変異が炎症性腸疾患を引き起こす」という知見を得るのに、18か月の実験がかかっている。</p>
+<p class="en">Symbolic of this is the inflammatory bowel disease case reported in a 2024 Nature study. In the original research, obtaining the finding that "a variant that over-activates the ETS2 gene in gut macrophages causes inflammatory bowel disease" took 18 months of experiments.</p>
+<p class="ja">AlphaGenome 2はこの原因変異を特定し、他の細胞種ではほとんど影響がないことまで示した。18か月の実験で得られた知見を、計算で約30分で再現したと報じられている。</p>
+<p class="en">AlphaGenome 2 identified this causal variant, and even showed that it has almost no effect in other cell types. It is reported to have reproduced, in about 30 minutes of computation, findings that took 18 months of experiments.</p>
+<p class="ja">もちろん、30分で出た答えをそのまま鵜呑みにして論文を書くわけにはいかない（何せ70%は見逃す可能性がある）。だが、どの変異から優先的に実験すべきか当たりをつける道具として見れば、強力な武器になる。</p>
+<p class="en">Of course, you cannot take an answer produced in 30 minutes at face value and write a paper from it (there is, after all, a chance it belongs to the missed 70%). But as a tool for getting a fix on which variants to experiment on first, it is a powerful weapon.</p>
+<p class="ja">現場の研究者が唸りそうな新機能も2つある。</p>
+<p class="en">There are also two new features that would make researchers on the ground growl with appreciation.</p>
+<p class="ja">1つは「セルエンコーダ」だ。研究者が自分の<a href="../cellgemma-cancer/">単一細胞データ</a>（最大256細胞分）を与えると、モデルが学習したことのない新しい細胞状態を「条件」として定義でき、再学習なしで予測できる。初見の料理でも一口（最大256細胞分）食べればレシピを推測できるシェフのような機能だ。COVID-19ワクチン治験の単一細胞データでの事例研究もある。</p>
+<p class="en">The first is the "cell encoder." When a researcher feeds in their own <a href="../cellgemma-cancer/">single-cell data</a> (up to 256 cells' worth), the model can define a brand-new cell state it has never learned as a "condition," and make predictions without any retraining. It is like a chef who, given a single bite of an unfamiliar dish (up to 256 cells' worth), can guess the recipe. There is also a case study using single-cell data from a COVID-19 vaccine trial.</p>
+<p class="ja">もう1つは「クロスモダリティ補完」である。1種類の測定（たとえば単一細胞の遺伝子発現）だけを入力すると、測っていない性質（たとえばクロマチンアクセシビリティ）を予測できる。レシートだけ見て家の冷蔵庫の中身を言い当てる探偵のようなもので、次にやるべき実験の優先順位づけに使える。</p>
+<p class="en">The second is "cross-modality imputation." Feed in just one type of measurement (say, single-cell gene expression), and it predicts properties you did not measure (say, chromatin accessibility). It is like a detective who can tell you the contents of your home refrigerator just by looking at the receipt — and it can be used to prioritize which experiment to run next.</p>
+<p class="ja">現在、AlphaGenome 2はAlphaGenome API経由で非商用の研究に公開中であり、商用研究はGoogle Cloudのプライベートプレビューとして提供されている。</p>
+<p class="en">AlphaGenome 2 is currently available for non-commercial research via the AlphaGenome API, and commercial research is offered as a private preview on Google Cloud.</p>
+<p class="ja">かつてAIは、DNA配列を前にして「どの細胞で読まれるか」を無視したまま、数千の答えをまとめて吐き出していた。それが今回、細胞という文脈を指定できるようになり、18か月の実験を30分でなぞってみせるまでになった。</p>
+<p class="en">Once, faced with a DNA sequence, AI ignored "in which cell it is read" and spat out thousands of answers all at once. Now it can specify the context of the cell, and has reached the point of retracing, in 30 minutes, experiments that took 18 months.</p>
+<p class="ja">もちろん、7割を見逃すAIに診断を任せる日はまだ遠いし、独立した研究者たちがAPIを叩いて「おい、本当に30%出るのか？」と厳しく採点するのはこれからだ。ただ、赤点続きだった生徒がようやく「問題の読み方」に気づいた瞬間としては、なかなか見応えのある答案用紙である。</p>
+<p class="en">Of course, the day we entrust diagnosis to an AI that misses 70% is still far away, and the strict grading by independent researchers — hammering the API and asking "does it really hit 30%?" — is yet to come. Still, as the moment a chronically failing student finally notices "how to read the questions," it is quite an answer sheet to behold.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> 精度が2倍になったことより、「どの細胞で読むか」という問いをモデルに組み込んだことのほうが大きい。答えの質は、問いの質で決まる。</span><span class="en"><strong>Editor's One-Liner:</strong> Bigger than the doubled accuracy is that the model now has the question "in which cell?" built into it. The quality of an answer is set by the quality of the question.</span></div>
+<h3 class="ja">出典・参考</h3>
+<h3 class="en">Sources &amp; References</h3>
+<ul class="src">
+<li><span class="ja">AlphaGenome 2: Deciphering how cells read DNA to better understand disease（Google DeepMind 公式ブログ、2026年11月11日）</span><span class="en">AlphaGenome 2: Deciphering how cells read DNA to better understand disease (Google DeepMind official blog, November 11, 2026)</span> <a href="https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/">deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/</a></li>
+<li><span class="ja">Google 公式 X 投稿（AlphaGenome 2 の紹介）</span><span class="en">Google official X post (introducing AlphaGenome 2)</span> <a href="https://x.com/google/status/2128248771276341728">x.com/google/status/2128248771276341728</a></li>
+<li>当ブログ関連記事： <a href="../anfinsenbench-folding/">Blog 059</a></li>
+<li>当ブログ関連記事： <a href="../cellgemma-cancer/">Blog 031</a></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 065 explainer video (embed iframe here when published) / 難しめ記事のため解説動画の優先度高 -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../decay-is-the-default/">Blog 064「現状維持」という名の緩やかな崩壊</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../decay-is-the-default/">Blog 064 The Slow Collapse Called "Standing Still"</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
