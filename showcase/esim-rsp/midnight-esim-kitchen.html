@@ -28,11 +28,11 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 </style></head>
 <body><div class="wrap">
 <div class="kicker">MIDNIGHT eSIM KITCHEN</div>
-<h1>厨房から、路上まで。eSIMを作る・守る・つながる（約2分）</h1>
+<h1>厨房から、路上まで。eSIMを作る・守る・つながる（約2分20秒）</h1>
 <div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button></div>
 <div class="scene" id="scene">&nbsp;</div>
 <div class="cap" id="cap" aria-live="off"></div>
-<div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="120" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00 / 2:00</span><button id="fs" aria-label="全画面">⛶</button></div>
+<div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="139" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00 / 2:19</span><button id="fs" aria-label="全画面">⛶</button></div>
 <div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
 <p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
 <p class="note">画面をタップで再生・一時停止。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
@@ -88,7 +88,7 @@ function car(cx,gy,o={}){const l=o.lights??0,a=o.a??1;x.save();x.globalAlpha*=a;
   x.fillStyle='rgba(143,176,234,.22)';x.beginPath();x.moveTo(cx-62,gy-90);x.quadraticCurveTo(cx-36,gy-122,cx+6,gy-123);x.lineTo(cx+6,gy-90);x.closePath();x.fill();x.beginPath();x.moveTo(cx+16,gy-123);x.lineTo(cx+52,gy-121);x.quadraticCurveTo(cx+88,gy-114,cx+106,gy-90);x.lineTo(cx+16,gy-90);x.closePath();x.fill();
   for(const wx of[cx-92,cx+96]){circ(wx,gy-26,27,'#05080e');circ(wx,gy-26,27,'rgba(147,160,181,.8)',{stroke:1,lw:3});circ(wx,gy-26,10,'#39424f')}
   circ(cx+154,gy-56,6,l>0?GOLD2:'#39424f',l>0?{glow:GOLD2,blur:24}:{});
-  line(A[0],A[1]+6,A[0],A[1]-18,'rgba(245,241,227,.9)',3);circ(A[0],A[1]-20,4,o.sos?RED:TEAL,{glow:o.sos?RED:TEAL});
+  const ax=cx+12,ay=gy-136;line(ax,ay+6,ax,ay-18,'rgba(245,241,227,.9)',3);circ(ax,ay-20,4,o.sos?RED:TEAL,{glow:o.sos?RED:TEAL});
   x.restore();if(o.chip!==false)chip(cx+4,gy-62,34,{a:a*(o.chipA??1)})}
 function tower(px,gy,h,label,o={}){const a=o.a??1,col=o.col||TEAL,top=gy-h;x.save();x.globalAlpha*=a;x.strokeStyle='rgba(200,214,235,.85)';x.lineWidth=2.5;x.beginPath();x.moveTo(px-26,gy);x.lineTo(px,top);x.lineTo(px+26,gy);for(let i=1;i<5;i++){const yy=gy-h*i/5,ww=26*(1-i/5);x.moveTo(px-ww,yy);x.lineTo(px+ww*(1-1/(5-i+1))*0+ww,yy)}x.stroke();x.restore();
   for(const s of[-1,1])rr(px+s*14-5,top+4,10,30,3,{fill:col,a:a*(o.on??1),glow:col});circ(px,top,5,col,{glow:col,a:a*(o.on??1)});
@@ -129,8 +129,7 @@ SC.push([30,42,(u,d,t)=>{bgKitchen(.6);const py=392,px=400+520*ease(seg(u,6.4,10
   const a3=out(seg(u,.5,1.1));rr(px-36,py-12,72,50,6,{fill:'#0f2a26',stroke:TEAL,lw:2.5,a:a3,glow:TEAL});keyIcon(px-2,py+6,24,GOLD2,a3);txt('Ki',px+2,py+27,13,GOLD2,{a:a3,w:900});lockIcon(px+36,py-12,22,TEAL,seg(u,1.5,1.9));
   const items=[['③ 小箱','鍵（Ki）を暗号化',TEAL,.5],['② 封筒','ファイル全体を暗号化',GOLD,2.5],['① トンネル','通り道を暗号化（SFTP）',BLUE,4.4]];items.forEach((it,i)=>{const a=seg(u,it[3],it[3]+.5),bx=90+i*372;rr(bx,540,356,68,12,{fill:'rgba(6,12,24,.85)',stroke:it[2],lw:2.5,a});txt(it[0],bx+22,574,23,it[2],{al:'left',w:900,a});txt(it[1],bx+150,575,17,INK,{al:'left',w:700,a})})},'三品目　封をして届ける ＝ 3つの守り',1]);
 // 4 to the road
-SC.push([42,50,(u,d,t)=>{bgRoad(t);const st=seg(u,5,5.8);stage2(t,{a:1,car:{lights:seg(u,3.3,3.8),chip:false},tw:{a:st,on:st},link:false});
-  const cp=ease(seg(u,.7,3)),cy=-60+(478+60)*cp;for(let i=1;i<7;i++)chip(254,cy-i*26*(1-cp),34,{a:.12*(1-cp)*(7-i)/7,glow:false});chip(254,cy,34+30*(1-cp),{blur:28});
+SC.push([42,50,(u,d,t)=>{bgRoad(t);const st=seg(u,5,5.8);car(-240+490*out(seg(u,.4,3)),540,{lights:1});tower(T[0],540,248,'基地局（LTE）',{a:st,on:st});
   const ta=win(u,.4,4.9,.5);txt('第二部',820,210,26,GOLD,{w:700,a:ta,glow:GOLD});txt('路上へ',820,284,96,INK,{w:900,a:ta,glow:BLUE,blur:30});txt('ON THE ROAD',820,358,22,TEAL,{w:700,a:ta});
   if(st>0)waves(A,T,t,TEAL,st)},'',2]);
 // 5 attach + AKA
@@ -145,14 +144,14 @@ SC.push([64,74,(u,d,t)=>{bgRoad(t);stage2(t,{car:{lights:1},link:false});waves(A
   box(900,318,280,82,'IMS',GOLD,{sub:'通話の交換機',ly:30});box(900,430,280,82,'インターネット',TEAL,{sub:'管理サーバーへ',ly:30});
   const g1=[[300,430],[610,370],[900,359]],g2=[[300,452],[610,430],[900,471]];const p2=ease(seg(u,.5,2.2)),p1=ease(seg(u,1.6,3.3));
   path(g2,p2,'rgba(92,195,199,.28)',22);path(g2,p2,TEAL,3,{glow:TEAL});path(g1,p1,'rgba(217,184,74,.28)',22);path(g1,p1,GOLD,3,{glow:GOLD});
-  pill('データの通り道',600,470,TEAL,{a:seg(u,2,2.5),size:17});pill('通話の通り道',600,330,GOLD,{a:seg(u,3.1,3.6),size:17});
+  pill('データ用APNの道',600,474,TEAL,{a:seg(u,2,2.5),size:17});pill('通話（IMS）用APNの道',600,326,GOLD,{a:seg(u,3.1,3.6),size:17});
   packet(g1,seg(u,5,6.8),'登録します',GOLD);packet([...g1].reverse(),seg(u,7,8.6),'OK',GREEN);
   const va=seg(u,8.6,9.1);rr(150,250,220,56,28,{fill:'rgba(6,24,16,.9)',stroke:GREEN,lw:2.5,a:va,glow:GREEN});txt('VoLTE 待受OK',260,279,22,GREEN,{w:900,a:va})},'データと通話、2本の通り道',2]);
 // 7 SMS wake-up
-SC.push([74,84,(u,d,t)=>{bgRoad(t*.15);const wk=seg(u,6.6,7);stage2(t,{car:{lights:wk,a:.55+.45*wk}});waves(A,T,t,TEAL,.25+.6*wk,2);
-  box(900,318,280,82,'SMSセンター',GOLD,{ly:42});box(900,430,280,82,'管理サーバー',TEAL,{ly:42});
+SC.push([74,84,(u,d,t)=>{bgRoad(t*.15);const wk=seg(u,6.6,7);stage2(t,{car:{lights:wk,a:.55+.45*wk},link:false});waves(A,T,t,TEAL,.25+.6*wk,2);line(T[0]+6,T[1]+30,900,285,'rgba(147,160,181,.5)',3,{dash:[2,9]});
+  box(900,250,280,70,'SMSセンター',GOLD,{ly:35});box(900,346,280,70,'回線管理（CMP）',GOLD2,{ly:35});box(900,442,280,70,'管理サーバー',TEAL,{ly:35});line(1040,416,1040,442,DIM,2);line(1040,320,1040,346,DIM,2);
   if(wk<1)for(let i=0;i<3;i++){const p=((u*.4)+i/3)%1;txt('z',300+p*46,380-p*70,20+p*18,DIM,{a:(1-p)*(1-wk),w:900})}
-  const pts=[[1040,430],[1040,400],[900,359],T,A],p=seg(u,2.2,6.6);if(p>0&&p<1){const q=along(pts,ease(p));rr(q[0]-22,q[1]-15,44,30,4,{fill:'#1c2431',stroke:GOLD,lw:2.5,glow:GOLD});x.save();x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.moveTo(q[0]-22,q[1]-15);x.lineTo(q[0],q[1]+3);x.lineTo(q[0]+22,q[1]-15);x.stroke();x.restore();pill('宛先：電話番号（MSISDN）',q[0],q[1]-42,GOLD,{size:16})}
+  const pts=[[1040,442],[1040,381],[1040,320],[900,285],T,A],p=seg(u,2.2,6.6);if(p>0&&p<1){const q=along(pts,ease(p));rr(q[0]-22,q[1]-15,44,30,4,{fill:'#1c2431',stroke:GOLD,lw:2.5,glow:GOLD});x.save();x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.moveTo(q[0]-22,q[1]-15);x.lineTo(q[0],q[1]+3);x.lineTo(q[0]+22,q[1]-15);x.stroke();x.restore();{const e=ease(p);if(e<.14)pill('送信の指示（API）',q[0]-140,q[1],TEAL,{size:16});else pill('宛先：電話番号（MSISDN）',q[0]-(e<.3?170:0),q[1]-(e<.3?0:42),GOLD,{size:16})}}
   if(wk>0){const r=seg(u,6.6,8.4);circ(254,478,30+r*150,GOLD,{stroke:1,lw:3,a:(1-r)*.9,glow:GOLD});rr(160,250,190,56,28,{fill:'rgba(24,18,4,.9)',stroke:GOLD,lw:2.5,a:wk,glow:GOLD});txt('起動！',255,279,26,GOLD2,{w:900,a:wk})}},'SMSで、眠るクルマを起こす',2]);
 // 8 MQTT
 SC.push([84,96,(u,d,t)=>{bgRoad(t);stage2(t,{car:{lights:1},link:false});
@@ -185,20 +184,47 @@ const CAP=[[1.2,5.6,'深夜0時。eSIMの厨房が、静かに火を入れる。
 [6.6,11.6,'まずレシピ。プロファイルの「型」を、MNOの注文どおりに組み立てる。'],[11.9,17.5,'試食して、MNOが承認。この仕事は、最初に一度だけ。'],
 [18.6,23.6,'次は仕込み。1枚ごとに、番号と鍵（Ki）を入れていく。'],[23.9,29.5,'同じレシピなら作り直しは不要。仕込みだけで、何千枚でも。'],
 [30.6,35.8,'仕上げは三重の包み。鍵は小箱に、ファイルは封筒に、道はトンネルに。'],[36.1,41.5,'届け先はMNO。Kiは、平文のまま外に出ることがない。'],
-[43,49.5,'厨房を出たeSIMは、クルマの通信機に載る。ここからは電波の世界。'],
+[43,49.5,'準備は整った。クルマが走り出す。ここからは電波の世界。'],
 [50.5,55.8,'電源が入ると、基地局を見つけて「つなぎたい」と名乗る。'],[56.1,60.3,'ネットワークは問題を出す。eSIMは、Kiで答えを計算して返す。'],[60.6,63.6,'答えが合えば認証完了。Kiそのものは、一度も電波に乗らない。'],
-[64.5,68.8,'認証のあと、通り道が2本できる。データ用と、通話用。'],[69.1,73.5,'通話用の道でIMSに登録。これでLTEのまま通話できる。VoLTEだ。'],
-[74.5,79,'ふだんクルマは眠っている。電池を守るため、通信も最小限。'],[79.3,83.5,'用があるとき、サーバーはSMSを送って起こす。'],
+[64.5,68.8,'認証のあと、APNごとに通り道ができる。データ用と、通話用。'],[69.1,73.5,'通話用の道でIMSに登録。これでLTEのまま通話できる。VoLTEだ。'],
+[74.5,79,'ふだんクルマは眠っている。電池を守るため、通信も最小限。'],[79.3,83.5,'用があるとき、サーバーはCMPに頼み、SMSで起こす。'],
 [84.5,89.8,'起きたクルマは、データの道でサーバーへつなぐ。合言葉はMQTT。'],[90.1,95.5,'電池、ドア、位置。話題ごとに、小さく、こまめに届ける。'],
 [96.6,102.6,'事故を検知すると、自動で緊急通報。位置と車両の情報も一緒に送る。'],[103.2,107.4,'VoLTEが使えない場所では、3Gに切り替えて通話をつなぐ。'],[107.7,111.5,'これがCSフォールバック。つながることが、何より優先。']];
+
+function bgPlant(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060d1c');g.addColorStop(1,'#0a1526');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.globalAlpha=.07;x.strokeStyle='#7FA8F5';x.lineWidth=1;const o=(t*20)%64;for(let i=-64;i<=W;i+=64){x.beginPath();x.moveTo(i+o,0);x.lineTo(i+o,H);x.stroke()}for(let j=0;j<=H;j+=64){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore()}
+(function(){const SH=19;SC.forEach(s=>{if(s[0]>=42){s[0]+=SH;s[1]+=SH}});CAP.forEach(c=>{if(c[0]>=42){c[0]+=SH;c[1]+=SH}});
+SC.push([42,52,(u,d,t)=>{bgPlant(t);const X=[150,450,750,1070],Y=380;
+  const N=[['eSIMチップ','厨房から出荷'],['通信モジュール','はんだ付け'],['車載通信機','組み込み'],['クルマ','工場で搭載']];
+  N.forEach((n,i)=>{const a=seg(u,.2+i*.3,.7+i*.3);rr(X[i]-100,Y-84,200,168,16,{stroke:'rgba(127,168,245,.5)',lw:2,dash:[8,8],a,fill:'rgba(8,16,30,.55)'});txt(n[0],X[i],Y+118,22,INK,{w:900,a});txt(n[1],X[i],Y+147,15,DIM,{w:700,a});if(i<3)for(let k=0;k<3;k++)txt('›',X[i]+126+k*18,Y,30,GOLD,{a:a*(.25+.75*Math.abs(Math.sin(u*3-k*.7))),w:900})});
+  for(let i=0;i<3;i++)chip(X[0]-34+i*34,Y+48,24,{a:.45,glow:false});
+  const p1=ease(seg(u,1,2.6)),p2=ease(seg(u,4,5.4)),p3=ease(seg(u,6.8,8.2)),px=X[0]+(X[1]-X[0])*p1+(X[2]-X[1])*p2+(X[3]-X[2])*p3,mod=seg(u,2.8,3.4),tcu=seg(u,5.6,6.2);
+  x.save();x.translate(X[3],Y+58);x.scale(.6,.6);car(0,0,{chip:false,lights:seg(u,8.5,8.9)});x.restore();
+  const f=seg(u,2.8,3.5);if(f>0&&f<1){circ(X[1],Y,24+70*f,'#fff',{stroke:1,lw:3,a:1-f,glow:'#fff'});for(let i=0;i<8;i++){const an=i*.785;line(X[1]+Math.cos(an)*30*f,Y+Math.sin(an)*30*f,X[1]+Math.cos(an)*(30+40*f),Y+Math.sin(an)*(30+40*f),GOLD2,2,{a:1-f})}}
+  const f2=seg(u,5.6,6.3);if(f2>0&&f2<1)circ(X[2],Y,30+70*f2,BLUE,{stroke:1,lw:3,a:1-f2,glow:BLUE});
+  x.save();x.translate(px,Y+22*p3);const sc=1-.7*p3;x.scale(sc,sc);
+  if(tcu>0){rr(-76,-52,152,104,12,{fill:'#141d2c',stroke:BLUE,lw:3,a:tcu,glow:BLUE});line(52,-52,52,-74,'rgba(245,241,227,.9)',3,{a:tcu});circ(52,-76,4,TEAL,{a:tcu,glow:TEAL})}
+  if(mod>0){rr(-50,-36,100,72,6,{fill:'#0f3a2e',stroke:GREEN,lw:2.5,a:mod});for(let k=0;k<4;k++){circ(-36+k*24,26,3,GOLD2,{a:mod});circ(-36+k*24,-26,3,GOLD2,{a:mod})}}
+  chip(0,0,40,{blur:22});x.restore();
+  check(X[3],Y-112,34,GREEN,seg(u,8.6,9))},'出荷　チップはモジュールへ、そしてクルマへ',3]);
+SC.push([52,61,(u,d,t)=>{bgPlant(t);
+  const top=[[165,300],[165,124],[1085,124],[1085,190]];path(top,1,'rgba(127,168,245,.3)',2,{dash:[4,8]});line(260,355,380,355,'rgba(217,184,74,.35)',2,{dash:[4,8]});
+  box(70,300,190,110,'MNO',BLUE,{ly:40,sub:'データを登録',size:26});
+  rr(380,170,470,380,16,{fill:'rgba(8,16,30,.94)',stroke:GOLD,lw:3,glow:GOLD,blur:16});txt('回線管理プラットフォーム（CMP）',615,206,22,GOLD2,{w:900});line(404,232,826,232,'rgba(217,184,74,.5)',1.5);txt('回線（ICCID）',420,256,15,DIM,{al:'left',w:700});txt('状態',740,256,15,DIM,{w:700});
+  for(let i=0;i<5;i++){const y=296+i*50,a=seg(u,1.2+i*.3,1.6+i*.3),sT=u-i*.22;txt('ICCID …… 000'+(i+1),420,y,20,INK,{al:'left',w:700,a});const st=sT<3.8?['在庫',DIM]:sT<5.6?['テスト',GOLD]:['開通',GREEN];pill(st[0],740,y,st[1],{a,size:17,glow:sT>=5.6?GREEN:null})}
+  box(960,190,250,130,'コアネットワーク',BLUE,{ly:30});txt('加入者データベース',1085,252,16,INK,{w:700});const a2=seg(u,3,3.5);keyIcon(1062,288,26,GOLD2,a2);txt('Ki',1106,288,20,GOLD2,{w:900,a:a2});
+  packet([[260,355],[380,355]],seg(u,.5,1.5),'',GOLD);packet(top,seg(u,.6,3.1),'IMSI・鍵',BLUE);
+  const a3=seg(u,6,6.6);box(960,400,250,90,'管理サーバー',TEAL,{ly:45,a:a3});line(850,445,960,445,TEAL,3,{dash:[6,6],off:-u*30,a:a3});pill('API',905,416,TEAL,{a:a3,size:15})},'登録　データはネットワークとCMPへ',3]);
+SC.sort((a,b)=>a[0]-b[0]);
+CAP.push([42.6,47,'包みはデータの話。チップ本体は、通信モジュールの工場へ運ばれる。'],[47.3,51.6,'はんだ付けされ、車載通信機に組み込まれ、クルマに載る。'],[52.6,56.6,'そのころデータは、ネットワークと回線管理プラットフォーム（CMP）へ。'],[56.9,60.6,'回線の状態は、在庫からテスト、そして開通へ。操作の窓口はここ。']);
+})();
 
 function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W,H);x.fillStyle='#000';x.fillRect(0,0,W,H);
   let s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];const u=t-s[0],d=s[1]-s[0];x.save();s[2](u,d,t);x.restore();
   const DOM=window.DOMUI;if(DOM){DOM.h.textContent=s[3]||'\u00a0'}if(s[3]&&!DOM){const a=seg(u,.3,.9)*(1-seg(u,d-.5,d));line(56,44,56,72,GOLD,4,{a,glow:GOLD});txt(s[3],72,59,22,INK,{al:'left',w:700,a})}
-  if(s[4]){txt(s[4]===1?'MIDNIGHT eSIM KITCHEN':'ON THE ROAD',W-56,59,14,s[4]===1?GOLD:TEAL,{al:'right',w:700,a:.75})}
+  if(s[4]){txt([0,'MIDNIGHT eSIM KITCHEN','ON THE ROAD','FROM KITCHEN TO CAR'][s[4]],W-56,59,14,[0,GOLD,TEAL,BLUE][s[4]],{al:'right',w:700,a:.75})}
   if(DOM){const c=CAP.find(c=>t>=c[0]&&t<c[1]);const v=c?c[2]:'';if(DOM.c.textContent!==v)DOM.c.textContent=v}else for(const c of CAP){if(t>=c[0]&&t<c[1]){const a=win(t,c[0],c[1],.3);let size=28;while(tw(c[2],size,700)>980&&size>18)size--;const w=tw(c[2],size,700)+64;rr(640-w/2,630,w,62,16,{fill:'rgba(3,7,14,.78)',a});txt(c[2],640,662,size,INK,{w:700,a})}}
   const f=1-fade(u,d);if(f>0){x.fillStyle=`rgba(0,0,0,${f})`;x.fillRect(0,0,W,H)}
-  if(!DOM){x.fillStyle='rgba(217,184,74,.9)';x.fillRect(0,H-3,W*t/120,3)}}
+  if(!DOM){x.fillStyle='rgba(217,184,74,.9)';x.fillRect(0,H-3,W*t/139,3)}}
 window.render=render;window.SCENES=SC.map(s=>[s[0],s[1]]);</script><script>
 window.SND=(function(){
 const S={on:true,vo:true,ctx:null,pad:null,jv:null};
@@ -226,15 +252,15 @@ const FX={
  drop(){tone(440,.7,{to:180,vol:.1,type:'triangle'})}
 };
 const EV=[[.2,'buzz'],[.7,'buzz'],[7,'tick'],[8.05,'tick'],[9.1,'tick'],[10.15,'tick'],[11.1,'ding'],[13.3,'ok'],[14.4,'thud'],
-[31.6,'click'],[32.6,'whoosh'],[34.5,'whoosh'],[40.5,'ok'],[42.8,'down'],[45.3,'start'],[47.1,'ping'],
+[31.6,'click'],[32.6,'whoosh'],[34.5,'whoosh'],[40.5,'ok'],[42.8,'whoosh'],[45.3,'start'],[47.1,'ping'],
 [50.6,'up'],[53.3,'dn'],[58.6,'up'],[61.3,'big'],[64.6,'whoosh'],[65.7,'whoosh'],[69,'up'],[71,'dn'],[72.7,'ok'],
 [76.2,'up'],[80.6,'wake'],[84.6,'whoosh'],[87,'ping'],[90,'ping'],[93,'ping'],[96,'thud'],[96.1,'alarm'],[99.3,'up'],[103.2,'drop'],[106,'big'],[114.4,'big']];
-for(let k=0;k<11;k++)EV.push([18.05+k*1.0833,'press']);for(let k=0;k<6;k++)EV.push([86.5+k*1.66,'blip']);
-const CH=[[0,[146.8,174.6,261.6,329.6]],[42,[110,164.8,246.9,261.6]],[96,[82.4,164.8,174.6,246.9]],[112,[130.8,196,329.6,392]]];
+for(let k=0;k<11;k++)EV.push([18.05+k*1.0833,'press']);for(let k=0;k<6;k++)EV.push([86.5+k*1.66,'blip']);EV.forEach(e=>{if(e[0]>=42)e[0]+=19});EV.push([42.6,'whoosh'],[44.9,'click'],[45,'ding'],[47.7,'click'],[50.4,'whoosh'],[50.7,'ok'],[52.6,'up'],[53.3,'tick'],[53.6,'tick'],[53.9,'tick'],[54.2,'tick'],[54.5,'tick'],[55.9,'blip'],[57.7,'big'],[58.2,'up']);
+const CH=[[0,[146.8,174.6,261.6,329.6]],[61,[110,164.8,246.9,261.6]],[115,[82.4,164.8,174.6,246.9]],[131,[130.8,196,329.6,392]]];
 function chord(t){let c=CH[0][1];for(const x of CH)if(t>=x[0])c=x[1];return c}
 function padOn(t){const c=S.ctx;if(!c||S.pad)return;const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.05,c.currentTime+1.2);const os=chord(t).map((fr,i)=>{const o=c.createOscillator();o.type=i%2?'sine':'triangle';o.frequency.value=fr;o.detune.value=(i-1.5)*5;o.connect(f);o.start();return o});f.connect(g);g.connect(S.master);S.pad={g,os}}
 function padOff(){const c=S.ctx,p=S.pad;if(!c||!p)return;S.pad=null;p.g.gain.cancelScheduledValues(c.currentTime);p.g.gain.setTargetAtTime(.0001,c.currentTime,.08);p.os.forEach(o=>o.stop(c.currentTime+.6))}
-const SAY=[['VoLTE','ボルテ'],['eSIM','イーシム'],['MQTT','エムキューティーティー'],['SMS','エスエムエス'],['LTE','エルティーイー'],['IMS','アイエムエス'],['MNO','エムエヌオー'],['CS','シーエス'],['3G','スリージー'],['（Ki）',''],['Ki','ケーアイ'],['0時','れいじ'],['2本','にほん'],['1枚','いちまい'],['平文','ひらぶん'],['小箱','こばこ'],['「',''],['」','']];
+const SAY=[['（CMP）',''],['CMP','シーエムピー'],['APN','エーピーエヌ'],['VoLTE','ボルテ'],['eSIM','イーシム'],['MQTT','エムキューティーティー'],['SMS','エスエムエス'],['LTE','エルティーイー'],['IMS','アイエムエス'],['MNO','エムエヌオー'],['CS','シーエス'],['3G','スリージー'],['（Ki）',''],['Ki','ケーアイ'],['0時','れいじ'],['2本','にほん'],['1枚','いちまい'],['平文','ひらぶん'],['小箱','こばこ'],['「',''],['」','']];
 const syn=window.speechSynthesis;
 function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
 if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
@@ -247,17 +273,17 @@ return {S,hasVoice:()=>!!syn,
  seek(){hush()},
  frame(pt,t){const c=S.ctx;if(!c)return;if(S.pad){const ch=chord(t);S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4))}
   for(const e of EV)if(e[0]>pt&&e[0]<=t)FX[e[1]]();
-  const st=Math.floor(t*2);if(st!==lastStep){lastStep=st;const ch=chord(t);if(t>=96&&t<112){if(st%2===0)tone(55,.25,{to:40,vol:.16})}else if(t>1&&t<118){const n=ch[[0,2,1,3,2,1,3,2][st%8]]*2;if(st%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+  const st=Math.floor(t*2);if(st!==lastStep){lastStep=st;const ch=chord(t);if(t>=115&&t<131){if(st%2===0)tone(55,.25,{to:40,vol:.16})}else if(t>1&&t<137){const n=ch[[0,2,1,3,2,1,3,2][st%8]]*2;if(st%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
   for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2])},
  setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
  setVo(v){S.vo=v;if(!v)hush()}};
 })();
 </script>
 <script>
-(function(){const D=120,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
+(function(){const D=139,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
 let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function show(){render(Math.min(t,D-.01));bar.value=t;tm.textContent=fmt(t)+' / 2:00'}
+function show(){render(Math.min(t,D-.01));bar.value=t;tm.textContent=fmt(t)+' / 2:19'}
 function loop(now){if(!playing)return;const pt=t;t+=Math.min(.1,(now-last)/1000);last=now;SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}show();if(playing)requestAnimationFrame(loop)}
 function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing;big.textContent=t>=D?'↻':'▶'}
 function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
