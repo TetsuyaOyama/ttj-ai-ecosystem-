@@ -186,6 +186,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
 .lh-map .lm-detail{position:sticky;bottom:10px;z-index:7;}
 
 .lm-stage[data-layout="v"]{max-width:760px;margin-left:auto;margin-right:auto;}
+.lm-stage[data-layout="h"] .lm-svg{max-height:calc(100vh - 24px);}
 .lm-order-box{margin-top:18px;}
 .lh-map .lm-order-h{font-size:16px;font-weight:700;letter-spacing:.04em;color:var(--m-goldink);margin:0 0 8px;border:0;padding:0;}
 .lm-order{list-style:decimal;margin:0;padding:0 0 0 2.2em;columns:1;column-gap:32px;}
@@ -383,7 +384,7 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
 
  /* ---------- 幾何：共通のマス内レイアウト（グループごとに ラベル＋点の並び） ----------
     グループ＝ラベル（上）＋点の列。幅に収まらなければ次の行へ回す。 */
- var MH={pitch:48,chipW:42,gap:18,fs:18,rowH:96,dotY:52,lb:16,plRowH:76,pillH:34,pillPad:16,lineStep:48};
+ var MH={pitch:48,chipW:42,gap:18,fs:18,rowH:100,dotY:58,lb:16,plRowH:76,pillH:34,pillPad:16,lineStep:48};
  var MV={pitch:80,chipW:70,gap:30,fs:28,rowH:150,dotY:82,lb:27,plRowH:108,pillH:50,pillPad:22,lineStep:80};
  function flowCell(key,width,M){
   var groups=D.groups[key]||[],plan=(CELL[key]||[]).filter(function(x){return x.planned;});
@@ -405,7 +406,7 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
  }
 
  /* ---------- 幾何：横長（1920×1080） ---------- */
- var GH=null,GV=null,HEAD_TOP=178,STAGE_TOP=232,PAD_T=6,PAD_B=3,BOTTOM=1066;
+ var GH=null,GV=null,HEAD_TOP=178,STAGE_TOP=232,PAD_T=6,PAD_B=3,HH=1108,BOTTOM=HH-14;
  function geoH(){
   if(GH)return GH;
   var P={},blocks=[],cells={},i,bands={},sk=['in','pr','ad'];
@@ -516,7 +517,7 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
  }
  function bgH(C,o){
   var G=geoH(),a=[],L=C('line'),sE=G.stageEnd,B=G.bands;
-  a.push('<rect width="1920" height="1080" fill="'+C('bg')+'"/>');
+  a.push('<rect width="1920" height="'+HH+'" fill="'+C('bg')+'"/>');
   a.push('<rect x="'+COLS[3].x+'" y="'+HEAD_TOP+'" width="'+COLS[3].w+'" height="'+(sE-HEAD_TOP)+'" fill="'+C('ktint')+'"/>');
   var hl='',vl='';
   [HEAD_TOP,STAGE_TOP,B['in'][1],B.pr[1],sE].forEach(function(y){hl+='M80 '+y+'H1920';});
@@ -588,7 +589,7 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
   if(cur){
    if(isS)inner+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R+5)+'" fill="none" stroke="'+C('gold')+'" stroke-width="1.5"/>';
    else inner+='<rect x="'+(cx-hw-5)+'" y="'+(cy-hh-5)+'" width="'+(2*hw+10)+'" height="'+(2*hh+10)+'" rx="'+(V?14:10)+'" fill="none" stroke="'+C('gold')+'" stroke-width="1.5"/>';
-   var ly=cy+hh+(V?33:21);
+   var ly=cy+hh+(V?33:19);
    inner+='<text x="'+cx+'" y="'+ly+'" font-size="'+(V?28:18)+'" font-weight="700" text-anchor="middle" fill="'+C('red')+'" stroke="'+C('bg')+'" stroke-width="'+(V?6:4)+'" paint-order="stroke" stroke-linejoin="round">現在地</text>';
   }
   if(ro){
@@ -631,9 +632,9 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
  }
  var DESC='横方向は通信の流れで、車両・端末、SIM・eSIM、無線、コア網・データ、音声・SMS・緊急、事業者間・ローミング、契約・規制・案件運営の7列。縦方向は入門・実務・一人前の3段。下の帯はセキュリティ、規格の読解、演習と参照。V2X・衛星・型式認証・データ保護・折衝は今後追加予定。';
  function svgOpen(k,o){
-  var w=k==='h'?1920:VW,h=k==='h'?1080:geoV().H;
+  var w=k==='h'?1920:VW,h=k==='h'?HH:geoV().H;
   var ttl='通信の講義室とコアネットワーク講義の全89章の地図';
-  if(o.exp)return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'+FONT+'"><title>'+ttl+'</title><desc>'+DESC+'</desc>';
+  if(o.exp)return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="'+HH+'" viewBox="0 0 1920 '+HH+'" font-family="'+FONT+'"><title>'+ttl+'</title><desc>'+DESC+'</desc>';
   return '<svg id="lhMapSvg" class="lm-svg" role="group" aria-labelledby="lhMapTitle lhMapDesc" viewBox="0 0 '+w+' '+h+'" font-family="'+FONT+'"><title id="lhMapSvgTitle">'+ttl+'</title><desc id="lhMapDesc">'+DESC+'</desc>';
  }
 
@@ -860,8 +861,8 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
    var svg=exportSvg(),img=new Image();
    img.onload=function(){
     try{
-     var cv=document.createElement('canvas');cv.width=1920;cv.height=1080;
-     var cx=cv.getContext('2d');cx.drawImage(img,0,0,1920,1080);
+     var cv=document.createElement('canvas');cv.width=1920;cv.height=HH;
+     var cx=cv.getContext('2d');cx.drawImage(img,0,0,1920,HH);
      cv.toBlob(function(b){if(b){download(b,'ttj-lecture-map.png');say('PNG を保存しました。');}else say('PNG を保存できませんでした。');},'image/png');
     }catch(e){say('PNG を保存できませんでした。');}
    };
