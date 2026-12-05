@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【番外編】求人票を燃やせ、月曜から来い。「逆さまの採用」が暴く、3〜9か月かける選考の滑稽さ | TTJ Blog 071</title>
+<meta name="description" content="【番外編】Erik Torenberg（Sarah Ding Wang共著）のエッセイ『Upside-down hiring』解説。求人票（MOC）から始めて3〜9か月かける従来の採用に対し、最良の24人を先に特定し役割は後から作る「逆さまの採用」とは。Cursorの事例とTorenberg自身の留保まで。">
+<meta property="og:title" content="【番外編】求人票を燃やせ、月曜から来い。「逆さまの採用」が暴く、3〜9か月かける選考の滑稽さ | TTJ Blog 071">
+<meta property="og:description" content="【番外編】採用の原子単位は「求人」ではなく「人」だった。最良の24人を先に押さえ、役割は後から作る「逆さまの採用」を、Cursorの事例とTorenberg自身の留保とともに追う。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/upside-down-hiring/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0F2B33;--hdr2:#1D6A7A;--hdr3:#E8A33C}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 071 · 番外編</p>
+<h1><span class="ja">【番外編】求人票を燃やせ、月曜から来い。「逆さまの採用」が暴く、3〜9か月かける選考の滑稽さ</span><span class="en">[Extra] Burn the Job Description, Start on Monday — &lsquo;Upside-Down Hiring&rsquo; and the Absurdity of the 3-to-9-Month Selection Ritual</span></h1>
+<p class="sub"><span class="ja">番外編。採用の原子単位は「求人」ではなく「人」だった——最良の24人を先に押さえ、役割は後から作る。Cursorの「月曜から出社」から、Torenberg自身の留保までを追う。</span><span class="en">An extra edition. The atomic unit of hiring is not the job posting but the person — lock down the best 24 people first, and design the role later. From Cursor&rsquo;s &ldquo;start on Monday&rdquo; to Torenberg&rsquo;s own caveats.</span></p>
+<p class="meta"><span class="ja">2026年12月5日</span><span class="en">December 5, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">いつもは科学やAIの最前線を追いかけているこのブログだが、今回は趣向を変えて「番外編」をお届けしたい。テーマは採用とキャリアだ。</p>
+<p class="lead en">This blog usually chases the front lines of science and AI, but this time, for a change of pace, here is an &ldquo;extra edition.&rdquo; The theme: hiring and careers.</p>
+<p class="lead ja">AIモデルの性能が日進月歩で塗り替えられる裏側で、もっと静かで決定的な構造変化が「人間の雇い方」に起きている。きっかけは、Erik Torenberg（Sarah Ding Wangとの共著）によるエッセイ『Upside-down hiring（逆さまの採用）』だ。実に痛快で、同時に従来の採用常識に浸かった私たちの背筋を少し凍らせる内容である。</p>
+<p class="lead en">Behind the day-by-day rewriting of AI model performance, a quieter but decisive structural change is under way in how humans are hired. The trigger is Erik Torenberg&rsquo;s essay &ldquo;Upside-down Hiring&rdquo; (co-authored with Sarah Ding Wang) — a genuinely exhilarating read that also sends a small chill down the spines of those of us steeped in conventional hiring wisdom.</p>
+<h2 class="ja">3〜9か月かけて「完璧な空席」を温める儀式</h2>
+<h2 class="en">The Ritual of Keeping a &ldquo;Perfect Vacancy&rdquo; Warm for Three to Nine Months</h2>
+<p class="lead ja">まず、私たちが当たり前だと思っている「普通の採用」を思い出してみよう。</p>
+<p class="lead en">First, let us recall the &ldquo;ordinary hiring&rdquo; we all take for granted.</p>
+<p class="ja">Torenbergによれば、従来の採用は求人票——いわゆるMOC（Mission, Outcome, Competency：ミッション、成果、能力要件）——を作るところから始まる。現場と人事が知恵を絞り、求める人物像を箇条書きにし、公募を出し、書類をさばき、何段階もの面接を重ねる。結果、採用完了までに3〜9か月かかることも珍しくない。</p>
+<p class="en">According to Torenberg, conventional hiring starts with writing a job description — the so-called MOC (Mission, Outcome, Competency). The hiring team and HR pool their wisdom, bullet-point the ideal candidate profile, post the opening, sift through applications, and stack interview round upon interview round. As a result, it is not unusual for hiring to take three to nine months to complete.</p>
+<p class="ja">冷静に考えると、これはなかなかのホラーだ。半年以上かけてようやく席が埋まるころには、事業計画も競合環境も様変わりしているかもしれない。それでも企業は「まず役割を定義し、そこに当てはまる人を探す」という順番を疑わない。</p>
+<p class="en">Looked at calmly, this is something of a horror story. By the time the seat is finally filled after more than half a year, the business plan and the competitive landscape may have changed completely. Yet companies never question the order of operations: define the role first, then find a person who fits it.</p>
+<p class="ja">ここでTorenbergが突きつけるのが、文字どおりの逆転の発想である。</p>
+<p class="en">This is where Torenberg presents a literally inverted idea.</p>
+<blockquote class="ja">「知っている最良の24人を先に特定し、その人が市場に出た瞬間に即オファーし、役割は後から作る」</blockquote>
+<blockquote class="en">&ldquo;Identify the two dozen best people you know first; the moment they come onto the market, make them an offer immediately — and figure out the job for them later.&rdquo;</blockquote>
+<p class="ja">Torenbergによれば、採用の原子単位は「求人」ではなく「人」であるべきだという。空いた穴に合う部品を探すのではなく、とてつもない人間を先に確保し、その能力が最大限に活きる仕事を後から設計する。</p>
+<p class="en">According to Torenberg, the atomic unit of hiring should not be the &ldquo;job&rdquo; but the &ldquo;person.&rdquo; Rather than searching for a part that fits an empty hole, you secure an extraordinary human being first, and afterward design the work in which their abilities will shine at their fullest.</p>
+<p class="ja">机上の空論だと思うだろうか。ところが、すでにこれを実践している現場がある。Brie Wolfsonの記事『Inside Cursor』からの引用として紹介されている、Cursorの事例だ。</p>
+<p class="en">Armchair theory, you might think. In fact, there are already workplaces putting it into practice: the case of Cursor, introduced as a quotation from Brie Wolfson&rsquo;s article &ldquo;Inside Cursor.&rdquo;</p>
+<p class="ja">Cursorでは、Slackの「#hiring-ideas」チャンネルに、誰かが「この人はすごい」と思う人物の名前を投稿する。するとチーム全体がその人物に群がり、一気に口説き落とす。双方が望めば、なんと次の月曜日から勤務開始になるという。</p>
+<p class="en">At Cursor, someone posts the name of a person they think is remarkable in the Slack channel &ldquo;#hiring-ideas.&rdquo; The whole team then swarms that person and woos them all at once. And if both sides are willing, they start work the very next Monday.</p>
+<p class="ja">3〜9か月の選考プロセスと、「Slackに名前が載って月曜から出社」の落差たるや、もはや別の惑星の話に聞こえる。</p>
+<p class="en">The gap between a three-to-nine-month selection process and &ldquo;your name appears in Slack and you start on Monday&rdquo; makes it sound like a story from another planet.</p>
+<figure>
+<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="従来の採用フローと逆さまの採用フローを上下に並べて比べた反転図">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="344" fill="#EAF3F3"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#0F2B33" text-anchor="middle">採用フローは「反転」した</text>
+<defs>
+<marker id="arw1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1D6A7A"/></marker>
+</defs>
+<text x="30" y="76" font-size="14.5" font-weight="bold" fill="#5A6A7D">従来の採用（求人 → 人）</text>
+<rect x="30" y="90" width="150" height="54" rx="8" fill="#FFFFFF" stroke="#5A6A7D" stroke-width="1.5"/>
+<text x="105" y="124" font-size="13" fill="#1C2733" text-anchor="middle">求人票（MOC）</text>
+<line x1="184" y1="117" x2="208" y2="117" stroke="#1D6A7A" stroke-width="2.2" marker-end="url(#arw1)"/>
+<rect x="215" y="90" width="150" height="54" rx="8" fill="#FFFFFF" stroke="#5A6A7D" stroke-width="1.5"/>
+<text x="290" y="124" font-size="13" fill="#1C2733" text-anchor="middle">公募</text>
+<line x1="369" y1="117" x2="393" y2="117" stroke="#1D6A7A" stroke-width="2.2" marker-end="url(#arw1)"/>
+<rect x="400" y="90" width="150" height="54" rx="8" fill="#FFFFFF" stroke="#5A6A7D" stroke-width="1.5"/>
+<text x="475" y="124" font-size="13" fill="#1C2733" text-anchor="middle">選考（3〜9か月）</text>
+<line x1="554" y1="117" x2="578" y2="117" stroke="#1D6A7A" stroke-width="2.2" marker-end="url(#arw1)"/>
+<rect x="585" y="90" width="150" height="54" rx="8" fill="#FFFFFF" stroke="#5A6A7D" stroke-width="1.5"/>
+<text x="660" y="124" font-size="13" fill="#1C2733" text-anchor="middle">入社</text>
+<text x="380" y="176" font-size="12.5" fill="#5A6A7D" text-anchor="middle">役割を先に定義し、当てはまる人を探す。時間だけが溶けていく</text>
+<text x="30" y="216" font-size="14.5" font-weight="bold" fill="#0F2B33">逆さまの採用（人 → 求人）</text>
+<rect x="30" y="230" width="150" height="54" rx="8" fill="#FFFFFF" stroke="#1D6A7A" stroke-width="1.5"/>
+<text x="105" y="264" font-size="13" fill="#1C2733" text-anchor="middle">最良の24人を特定</text>
+<line x1="184" y1="257" x2="208" y2="257" stroke="#1D6A7A" stroke-width="2.2" marker-end="url(#arw1)"/>
+<rect x="215" y="230" width="150" height="54" rx="8" fill="#FFFFFF" stroke="#1D6A7A" stroke-width="1.5"/>
+<text x="290" y="257" font-size="11.5" fill="#1C2733" text-anchor="middle">市場に出た瞬間に</text>
+<text x="290" y="274" font-size="11.5" fill="#1C2733" text-anchor="middle">チームで群がる</text>
+<line x1="369" y1="257" x2="393" y2="257" stroke="#1D6A7A" stroke-width="2.2" marker-end="url(#arw1)"/>
+<rect x="400" y="230" width="150" height="54" rx="8" fill="#FFFFFF" stroke="#1D6A7A" stroke-width="1.5"/>
+<text x="475" y="257" font-size="11.5" fill="#1C2733" text-anchor="middle">即オファー</text>
+<text x="475" y="274" font-size="11.5" fill="#1C2733" text-anchor="middle">月曜から勤務開始</text>
+<line x1="554" y1="257" x2="578" y2="257" stroke="#1D6A7A" stroke-width="2.2" marker-end="url(#arw1)"/>
+<rect x="585" y="230" width="150" height="54" rx="8" fill="#E8A33C" stroke="#0F2B33" stroke-width="1.5"/>
+<text x="660" y="264" font-size="13" font-weight="bold" fill="#0F2B33" text-anchor="middle">役割は後から作る</text>
+<text x="380" y="322" font-size="12.5" font-weight="bold" fill="#0F2B33" text-anchor="middle">原子単位は「求人」ではなく「人」</text>
+</g></svg>
+<figcaption><span class="ja">図1：上段は求人票から始めて3〜9か月かける従来の流れ、下段は人を先に押さえて役割を後から作る逆さまの流れ</span><span class="en">Figure 1: Above, the conventional flow that starts from a job description and takes three to nine months; below, the upside-down flow that secures the person first and creates the role afterward</span></figcaption>
+</figure>
+<h2 class="ja">なぜ「仕事」のほうが「人」より代替可能になったのか</h2>
+<h2 class="en">Why the &ldquo;Job&rdquo; Became More Replaceable Than the &ldquo;Person&rdquo;</h2>
+<p class="ja">なぜ今、こんな「逆さまの採用」が合理性を持つのか。Torenbergは大きく2つの理由を挙げている。</p>
+<p class="en">Why does such &ldquo;upside-down hiring&rdquo; make sense now? Torenberg gives two big reasons.</p>
+<p class="ja">第1に、才能は正規分布ではなく「べき分布」に従うからだ。平均より少し優秀な人が少し高い成果を出す、という牧歌的な世界ではない。AI研究者がNBA選手並みの報酬を得る時代である。組織へのインパクトはごく少数の突出した人材に極端に集中する。Torenbergの言葉を借りれば、「仕事のほうが人より代替可能」なのだ。仕事の内容はいくらでも書き換えられるが、ゲームの流れを変える人材の代わりは効かない。</p>
+<p class="en">First, talent follows not a normal distribution but a power law. This is not the pastoral world in which slightly better people produce slightly better results. We live in an age when AI researchers are paid like NBA players, and impact on an organization is extremely concentrated in a tiny number of exceptional people. In Torenberg&rsquo;s words, &ldquo;the jobs are more interchangeable than the people are.&rdquo; A job&rsquo;s contents can be rewritten any number of ways, but there is no substitute for a person who can change the flow of the game.</p>
+<p class="ja">第2に、採用市場がかつてないほど効率化したことだ。突出したスター人材は引く手あまたで、黙っていてもあらゆる企業から声がかかる。そんな売り手市場の頂点にいる相手に対し、「弊社の選考フローに従って書類を出し、3か月かけて面接を受けてください」というのは、いささか無邪気すぎる。Torenbergによれば、候補者が会社に合わせるのではなく、会社側が候補者に合わせてプロセスを設計すべき時代になっている。</p>
+<p class="en">Second, the hiring market has become more efficient than ever. Outstanding stars are in demand everywhere, and offers reach them even if they do nothing. To someone sitting at the very top of a seller&rsquo;s market, &ldquo;please submit your documents according to our selection process and spend three months interviewing&rdquo; is a little too naive. According to Torenberg, the era has arrived in which companies must design the process around the candidate, rather than candidates fitting themselves to the company.</p>
+<h2 class="ja">尖った求人票ほど、最高の異才を弾き出す</h2>
+<h2 class="en">The Sharper the Job Description, the More It Filters Out the Finest Outliers</h2>
+<p class="ja">もちろん、言うは易く行うは難しだ。Torenberg自身も、このアプローチの難しさを冷静に指摘している。</p>
+<p class="en">Of course, it is easier said than done. Torenberg himself calmly points out the difficulties of this approach.</p>
+<p class="ja">皮肉なことに、求人票を丁寧に、尖らせて書くほど、枠に収まらない異才を取り逃がしてしまう。さらに、従来の評価基準は「定義された業務をこなせるか」を測るためのものであり、「会社全体を加速させる人」の価値をうまく測定できない。</p>
+<p class="en">Ironically, the more carefully and sharply you write a job description, the more you let slip the outliers who do not fit inside the frame. Moreover, conventional evaluation criteria are designed to measure whether someone can perform a defined job; they cannot properly measure the value of &ldquo;a person who accelerates the whole company.&rdquo;</p>
+<p class="ja">極めつけは、本当のスターはそもそも求職活動をしていないという事実だ。求人サイトを眺めて履歴書を配り歩いているわけではなく、信頼できる人脈の「裏チャンネル」でしか見つからない。</p>
+<p class="en">The clincher is that true stars are not job hunting in the first place. They are not browsing job sites and scattering r&eacute;sum&eacute;s; they can only be found through trusted &ldquo;backchannels.&rdquo;</p>
+<p class="ja">では、どうすればいいのか。Torenbergはいくつかの原則を示している。</p>
+<p class="en">So what is to be done? Torenberg offers several principles.</p>
+<p class="ja">ひとつは、「偉大さが生まれた場所」を知ることだ。優れた人材は孤立して生まれるのではなく、特定の環境から連鎖的に輩出される。たとえば、初期のDropbox出身者がのちにOpenAIやStripe、Figmaへ広がっていったように、才能の系譜を辿ることが重要になる。</p>
+<p class="en">One is to know &ldquo;where greatness was born.&rdquo; Exceptional people are not born in isolation; they emerge in chains from particular environments. Just as early Dropbox alumni later spread to companies such as OpenAI, Stripe, and Figma, it matters to trace the genealogy of talent.</p>
+<p class="ja">ただし、裏チャンネルで名前を知ることは始まりであって終わりではない。そこから先は、大学スポーツのトップリーグ（D1）における選手勧誘のように、組織の総力を挙げて口説き落とす覚悟が要る。</p>
+<p class="en">But learning a name through backchannels is the beginning, not the end. From there, you need the resolve to woo them with your organization&rsquo;s full strength, the way top-division (D1) college sports programs recruit their athletes.</p>
+<p class="ja">そして何より、速度が決定的な意味を持つ。Torenbergが強調する「Time kills deals（時間はディールを殺す）」のとおり、社内稟議や手続きでもたついている間に、スターは別の場所へさらわれていく。</p>
+<p class="en">And above all, speed is decisive. As Torenberg&rsquo;s emphatic phrase puts it — &ldquo;Time kills deals&rdquo; — while you are stuck in internal approvals and procedures, the star is whisked away somewhere else.</p>
+<h2 class="ja">編集部の一言</h2>
+<h2 class="en">A Word from the Editors</h2>
+<p class="ja">AI社会では、求人票に書ける仕事ほどAIに代替されやすく、残るのは「人ありき」の採用ではないか。<a href="../wef-jobs-2027/">WEFの最新レポート</a>でも、学位を主要な評価手段とする雇用主は23%まで減る見通しだという。肩書きや定型要件の賞味期限が縮むなかで、人間個人の輪郭そのものを見る動きは必然かもしれない。</p>
+<p class="en">In an AI society, the more a job can be written into a job description, the more replaceable it is by AI — and what remains may be &ldquo;person-first&rdquo; hiring. Even the <a href="../wef-jobs-2027/">WEF&rsquo;s latest report</a> projects that employers who use a degree as a primary screening criterion will fall to 23%. As the shelf life of titles and formulaic requirements shrinks, the move to look at the outline of the individual human being may be inevitable.</p>
+<figure>
+<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="役割の性質と企業の惹きつけ力による2×2マトリクス。逆さまの採用が効くのは価値創造かつ惹きつけ力の強い象限だけ">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="384" fill="#EAF3F3"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#0F2B33" text-anchor="middle">「逆さまの採用」が効くのは1象限だけ</text>
+<rect x="220" y="64" width="245" height="128" fill="#FFFFFF" stroke="#1D6A7A" stroke-width="1.5"/>
+<rect x="465" y="64" width="245" height="128" fill="#E8A33C" stroke="#0F2B33" stroke-width="2"/>
+<rect x="220" y="192" width="245" height="128" fill="#FFFFFF" stroke="#1D6A7A" stroke-width="1.5"/>
+<rect x="465" y="192" width="245" height="128" fill="#FFFFFF" stroke="#1D6A7A" stroke-width="1.5"/>
+<text x="342" y="120" font-size="13" fill="#1C2733" text-anchor="middle">価値創造の役割でも</text>
+<text x="342" y="144" font-size="13" fill="#1C2733" text-anchor="middle">異才は来てくれない</text>
+<text x="587" y="118" font-size="15" font-weight="bold" fill="#0F2B33" text-anchor="middle">「逆さまの採用」</text>
+<text x="587" y="142" font-size="15" font-weight="bold" fill="#0F2B33" text-anchor="middle">が効く領域</text>
+<text x="342" y="248" font-size="13" fill="#1C2733" text-anchor="middle">通常の公募採用が</text>
+<text x="342" y="272" font-size="13" fill="#1C2733" text-anchor="middle">現実解</text>
+<text x="587" y="248" font-size="13" fill="#1C2733" text-anchor="middle">定義済み役割に秀でた人</text>
+<text x="587" y="272" font-size="13" fill="#1C2733" text-anchor="middle">が正解（大企業）</text>
+<text x="208" y="132" font-size="13" fill="#0F2B33" text-anchor="end">価値創造</text>
+<text x="208" y="260" font-size="13" fill="#0F2B33" text-anchor="end">定義済み</text>
+<text x="36" y="192" font-size="13" fill="#0F2B33" text-anchor="middle" transform="rotate(-90 36 192)">役割の性質</text>
+<text x="342" y="346" font-size="13" fill="#0F2B33" text-anchor="middle">弱い</text>
+<text x="587" y="346" font-size="13" fill="#0F2B33" text-anchor="middle">強い</text>
+<text x="465" y="374" font-size="13" fill="#0F2B33" text-anchor="middle">企業の惹きつけ力 →</text>
+</g></svg>
+<figcaption><span class="ja">図2：Torenberg自身の留保を図にしたもの。「逆さまの採用」が効くのは、価値創造の役割×エリートを惹きつける人気企業という象限だけ</span><span class="en">Figure 2: Torenberg&rsquo;s own caveat, drawn. &ldquo;Upside-down hiring&rdquo; works only in one quadrant: value-creation roles at companies magnetic enough to attract the elite</span></figcaption>
+</figure>
+<h2 class="ja">すべての会社が求人票を捨てるべきか？</h2>
+<h2 class="en">Should Every Company Throw Away Its Job Descriptions?</h2>
+<p class="ja">ここまで読むと、「明日からうちの会社も求人票を全部破り捨てて、Slackに #hiring-ideas を作ろう！」と息巻きたくなる人もいるかもしれない。だが、少し落ち着いてほしい。Torenberg自身、この手法に明確な留保をつけている。</p>
+<p class="en">Reading this far, some may be fired up: &ldquo;Tomorrow our company will shred every job description and create a #hiring-ideas channel in Slack!&rdquo; But let us calm down a little. Torenberg himself attaches clear caveats to this method.</p>
+<p class="ja">Torenbergによれば、「逆さまの採用」が機能するのは、あくまで「価値創造」の役割であり、かつエリート人材を惹きつけられる人気企業に限られるという。</p>
+<p class="en">According to Torenberg, &ldquo;upside-down hiring&rdquo; works only for &ldquo;value-creation&rdquo; roles, and only at sought-after companies that can attract elite talent.</p>
+<p class="ja">ビジネスモデルが確立された大企業では、ゼロから何かをひっくり返す異才より、定義済みの役割を高い水準でこなせる人のほうが正解であるケースが多い。したがって、求人票そのものが不要になるわけではない。自分の組織が求めているのは「役割を壊して価値を作る人」なのか、それとも「定義された役割を確実に回す人」なのか。それを見誤れば、逆さまの採用はただの無秩序な人事に終わる。</p>
+<p class="en">At large companies whose business models are already established, someone who can perform a predefined role to a high standard is often a better answer than an outlier who turns everything upside down from zero. Job descriptions themselves, therefore, do not become unnecessary. Is what your organization needs now &ldquo;a person who breaks roles and creates value,&rdquo; or &ldquo;a person who reliably runs a defined role&rdquo;? Misjudge that, and upside-down hiring ends as nothing more than disorderly personnel management.</p>
+<p class="ja">それでも、Torenbergが最後に添えた言葉は重い。</p>
+<p class="en">Even so, the words Torenberg adds at the end carry weight.</p>
+<blockquote class="ja">「これはAI以前から真実だったが、今はさらに真実である」</blockquote>
+<blockquote class="en">&ldquo;This was already true before AI, but it&rsquo;s even more true now.&rdquo;</blockquote>
+<p class="ja">私たちの仕事やキャリアを形づくる「求人票」という枠組みが、AIの進化によって静かに、しかし確実に揺さぶられている。次に誰かを採用するとき、あるいは自分がどこかの門を叩くとき、「この仕事に合う人は誰か」ではなく、「この人と一緒に何を作れるか」という逆さまの問いが、以前よりずっと現実味を帯びて響くはずだ。</p>
+<p class="en">The framework of the &ldquo;job description&rdquo; that shapes our work and careers is being shaken — quietly but surely — by the advance of AI. Next time you hire someone, or knock on some company&rsquo;s door yourself, the upside-down question — not &ldquo;who fits this job?&rdquo; but &ldquo;what can we build together with this person?&rdquo; — will ring far more real than it used to.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> 採用の原子単位は「求人」ではなく「人」。ただし「逆さまの採用」が効くのは、価値創造の役割×エリートを惹きつける人気企業という、一つの象限だけだった。</span><span class="en"><strong>Editor&rsquo;s One-Liner:</strong> The atomic unit of hiring is not the job but the person. But &ldquo;upside-down hiring&rdquo; works in only one quadrant — value-creation roles at sought-after companies that can attract the elite.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Erik Torenberg（@eriktorenberg）・Sarah Ding Wang 共著 X長文「Upside-down hiring」（2026年12月2日）</span><span class="en">Erik Torenberg (@eriktorenberg), co-authored with Sarah Ding Wang, X long-form post &ldquo;Upside-down hiring&rdquo; (December 2, 2026)</span> <a href="https://x.com/eriktorenberg/status/2128157456505413692">x.com/eriktorenberg/status/2128157456505413692</a></li>
+<li><span class="ja">注：本文中のCursorの事例は、Brie Wolfson「Inside Cursor」からの引用として、Torenbergのエッセイ内で紹介されているものです。</span><span class="en">Note: The Cursor case in this article is introduced in Torenberg&rsquo;s essay as a quotation from Brie Wolfson&rsquo;s &ldquo;Inside Cursor.&rdquo;</span></li>
+<li><span class="ja">WEF「Future of Jobs Report 2027」については<a href="../wef-jobs-2027/">Blog 069</a>で詳報しています。</span><span class="en">For the WEF &ldquo;Future of Jobs Report 2027,&rdquo; see our detailed coverage in <a href="../wef-jobs-2027/">Blog 069</a>.</span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 071 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../articulate-greatest-hits/">Blog 070 頭のいい人は本を丸暗記していない。Dan Koeが明かす「持ちネタ8個」と「3つの型」で知的に語るズルい技術</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../articulate-greatest-hits/">Blog 070 Smart People Don&rsquo;t Memorize Books — Dan Koe&rsquo;s Sneaky Technique for Speaking Intelligently: Eight Greatest Hits and Three Frameworks</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
