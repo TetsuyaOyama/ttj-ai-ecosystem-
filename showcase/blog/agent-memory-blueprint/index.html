@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「72%→100%」の正体はClaudeの覚醒ではなく、共有テーブルの上書き事故の解消だった――Anthropic公式リサーチ『エージェント記憶』の4層構造を解剖する | TTJ Blog 076</title>
+<meta name="description" content="「72%→100%」の正体はClaudeの覚醒ではなく、共有テーブルの上書き事故の解消だった。Anthropic公式リサーチ「The components of agent memory」が描くエージェント記憶の4層構造と「dreaming」を、Pokémon Redで413ファイル書いてバッジ1個に終わった事件とともに解剖する。">
+<meta property="og:title" content="「72%→100%」の正体はClaudeの覚醒ではなく、共有テーブルの上書き事故の解消だった――Anthropic公式リサーチ『エージェント記憶』の4層構造を解剖する | TTJ Blog 076">
+<meta property="og:description" content="バズ見出しの数字の正体から、記憶の4層構造、海馬と睡眠に倣ったオフライン整理「dreaming」まで。AIに記憶を持たせるとは、何を書かせ、何を書かせないかという設計だった。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/agent-memory-blueprint/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#131A2E;--hdr2:#2E4A7A;--hdr3:#E3B23C}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 076 · ANTHROPIC</p>
+<h1><span class="ja">「72%→100%」の正体はClaudeの覚醒ではなく、共有テーブルの上書き事故の解消だった――Anthropic公式リサーチ『エージェント記憶』の4層構造を解剖する</span><span class="en">The “72% → 100%” Was No Awakening — It Was Fixing an Overwrite Accident: Anthropic’s Four Layers of Agent Memory</span></h1>
+<p class="sub"><span class="ja">「72%→100%」は知能の跳ね上がりではなく、共有テーブルの上書き事故を直した数字だった。Anthropic公式リサーチが描くエージェント記憶の4層構造と、裏側で記憶を育てるオフライン整理「dreaming」の設計図を解剖する。</span><span class="en">The “72% → 100%” was not a leap in intelligence — it was the number left after fixing an accident in which agents kept overwriting a shared table. We dissect the blueprint in Anthropic’s official research: the four layers of agent memory, and the offline tidying process called “dreaming” that grows memory behind the scenes.</span></p>
+<p class="meta"><span class="ja">2026年12月5日</span><span class="en">December 5, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">Xのタイムラインに、いかにも景気のいい見出しが流れてきた。</p>
+<p class="lead en">A headline with a very bullish ring to it came floating down the X timeline.</p>
+<p class="lead ja">hayatomaruu氏の投稿による「ANTHROPIC GOT CLAUDE FROM 72% TO 100% BY FIXING HOW ITS AGENTS SHARE MEMORY」という一文だ。これだけ読むと、「ついにAnthropicが記憶の魔法を発明し、Claudeの知能が72点から100点満点に跳ね上がったのか」と色めき立つ人もいるだろう。</p>
+<p class="lead en">It was hayatomaruu’s post: “ANTHROPIC GOT CLAUDE FROM 72% TO 100% BY FIXING HOW ITS AGENTS SHARE MEMORY.” Read on its own, you could easily get excited: “Did Anthropic finally invent the magic of memory — and did Claude’s intelligence just jump from 72 points to a perfect 100?”</p>
+<p class="lead ja">先に水を差しておく。それはClaude全体の性能の話ではない。</p>
+<p class="lead en">Let me throw some cold water on that first. This is not a story about Claude’s overall performance.</p>
+<p class="lead ja">この数字の正体は、Harvey LABの契約タスクにおける「採点基準の充足率」だ。複数のエージェントが契約条項の共有テーブルに同時書き込みをして互いの作業を上書きしまくった結果、ブリーフの事実が57件中41件（72%）しか残らなかった事故を、設計変更で全件（100%）拾えるようにした、というのが実態である。</p>
+<p class="lead en">The truth behind the number is a “rubric fulfillment rate” on a contract task in Harvey LAB. Multiple agents were writing simultaneously into a shared table of contract clauses and overwriting each other’s work, so only 41 of the brief’s 57 facts (72%) survived. The redesign made it possible to capture every last one of them (100%). That is the reality of it.</p>
+<p class="ja">だが、拍子抜けするのは早い。一次ソースであるAnthropic公式リサーチ「The components of agent memory」（2026年11月6日公開）を読み解くと、バズ見出しよりもはるかに生々しく、実用的な「AIに記憶を持たせるための設計図」が詰まっている。</p>
+<p class="en">But don’t be deflated just yet. Read the primary source — Anthropic’s official research, “The components of agent memory” (published November 6, 2026) — and you will find a blueprint for giving AI a memory that is far rawer and far more practical than the buzz headline.</p>
+<p class="ja">当ブログのBlog 072では、Greg Isenberg氏のエージェント実践論を取り上げ、「メモリ」が運用の柱の一つであることを確認した。今回の公式リサーチは、まさにその実践論に対する一次裏付けであり、続編にあたる。</p>
+<p class="en">In Blog 072 on this blog, we covered Greg Isenberg’s practitioner theory of agents, and confirmed that “memory” is one of the pillars of operating them. This official research from Anthropic is precisely the primary-source backing for that practitioner theory — its sequel, in effect.</p>
+<p class="ja">なお、この記事に出てくる数字はすべてAnthropicの自社評価であり、第三者による独立検証は行われていない。その前提を頭に置いたうえで、AIの記憶を「4つの層」と「夢（dreaming）」に分解してみよう。</p>
+<p class="en">One note before we start: every number in this article comes from Anthropic’s own in-house evaluations, with no independent verification by third parties. With that premise in mind, let us take AI memory apart into “four layers” and a “dream” (dreaming).</p>
+<h2 class="ja">そもそも「エージェント記憶」とは何か</h2>
+<h2 class="en">First, What Exactly Is “Agent Memory”?</h2>
+<p class="ja">最初に定義をはっきりさせておきたい。Anthropicがここで扱う「エージェント記憶」とは、Claudeが経験から得て、セッションをまたいで保持し、後で読める文脈のことだ。</p>
+<p class="en">Let us pin down the definition first. The “agent memory” Anthropic deals with here is context that Claude gains from experience, retains across sessions, and can read again later.</p>
+<p class="ja">重要なのは、ここに「含まれないもの」である。モデルの重みの更新（ファインチューニングのような再学習）ではないし、1回の会話の中だけで完結する会話内学習でもない。長くなった会話を要約して文脈を置き換える「compaction」も、別物として切り分けられている。</p>
+<p class="en">What matters is what is not included in it. It is not an update of the model’s weights (relearning, as in fine-tuning), nor is it in-context learning that lives and dies within a single conversation. And “compaction” — replacing an overgrown conversation with a summary — is likewise cut away as a separate thing.</p>
+<p class="ja">発想の源泉は人間の脳にある。海馬が日々の体験を即時記録し、睡眠中の再生を通じて新皮質へと統合していく仕組みだ。LettaとUC Berkeleyが提唱した「sleep-time compute」を土台に、Anthropicはこのオフラインでの記憶整理プロセスを dreaming と名付けた。</p>
+<p class="en">The idea’s source is the human brain: a system in which the hippocampus records daily experiences immediately, and integrates them into the neocortex through replay during sleep. Building on the “sleep-time compute” proposed by Letta and UC Berkeley, Anthropic named this offline memory-tidying process dreaming.</p>
+<p class="ja">誤解しないように釘を刺しておくと、dreaming はあくまで比喩ラベルである。「モデルが夜中に布団をかぶって眠りながら考えている」というオカルト的な主張ではない。セッションが終わった後、裏側で記録を照合・整理するオフライン処理に、脳の睡眠になぞらえた名前をつけただけだ。</p>
+<p class="en">Let me drive in a nail here to prevent misunderstanding: dreaming is only a metaphorical label. It is not some occult claim that “the model pulls a futon over itself at night and thinks in its sleep.” It is simply a name, modeled on the brain’s sleep, for the offline processing that collates and organizes records behind the scenes after a session ends.</p>
+<h2 class="ja">記憶の4層構造：なぜ「毎朝の申し送り」は小さくなければならないのか</h2>
+<h2 class="en">The Four Layers of Memory: Why the “Morning Handover” Must Stay Small</h2>
+<p class="ja">Anthropicは、エージェントの記憶を役割の異なる4つの層に整理している。人間の職場に置き換えると、驚くほど腑に落ちる。</p>
+<p class="en">Anthropic organizes agent memory into four layers with different roles. Map them onto a human workplace, and they click into place with surprising ease.</p>
+<figure>
+<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="エージェント記憶の4層地層図。下にトランスクリプト、上に注入コンテキスト、右にdreamingの働き">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="384" fill="#E9EDF6"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#131A2E" text-anchor="middle">エージェント記憶の4層構造（地層図）</text>
+<rect x="28" y="56" width="320" height="50" fill="#E3B23C"/>
+<text x="44" y="80" font-size="13.5" font-weight="bold" fill="#1C2733">第4層 注入コンテキスト</text>
+<text x="44" y="98" font-size="11" fill="#1C2733">自動読込される索引のみ（先頭200行／25KB）</text>
+<rect x="28" y="114" width="410" height="62" fill="#A9BCDD"/>
+<text x="44" y="141" font-size="13.5" font-weight="bold" fill="#1C2733">第3層 メモリ表現（Wiki）</text>
+<text x="44" y="163" font-size="11.5" fill="#1C2733">リンク付きページ群＝知識を辿る「地図」</text>
+<rect x="28" y="184" width="470" height="62" fill="#5B7BA8"/>
+<text x="44" y="211" font-size="13.5" font-weight="bold" fill="#FFFFFF">第2層 メモリノート</text>
+<text x="44" y="233" font-size="11.5" fill="#FFFFFF">セッション中に書く観察・ルール・失敗診断</text>
+<rect x="28" y="254" width="520" height="74" fill="#131A2E"/>
+<text x="44" y="284" font-size="13.5" font-weight="bold" fill="#FFFFFF">第1層 トランスクリプト</text>
+<text x="44" y="307" font-size="11.5" fill="#FFFFFF">セッションのイベントログ（原典であり「真実」）</text>
+<text x="28" y="356" font-size="12" fill="#5A6A7D">下に行くほど大きく正確に、上に行くほど小さく凝縮される</text>
+<defs>
+<marker id="arw76u" markerWidth="9" markerHeight="9" refX="4" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8A6D1F"/></marker>
+</defs>
+<line x1="562" y1="66" x2="562" y2="318" stroke="#8A6D1F" stroke-width="2.2" marker-start="url(#arw76u)" marker-end="url(#arw76u)"/>
+<rect x="580" y="56" width="156" height="272" rx="8" fill="#FFFFFF" stroke="#2E4A7A" stroke-width="1.5"/>
+<text x="658" y="86" font-size="14" font-weight="bold" fill="#131A2E" text-anchor="middle">dreaming</text>
+<text x="658" y="106" font-size="11" fill="#5A6A7D" text-anchor="middle">（オフライン整理）</text>
+<line x1="596" y1="120" x2="720" y2="120" stroke="#DDD5BD" stroke-width="1"/>
+<text x="598" y="150" font-size="12" fill="#1C2733">① 記憶の訂正</text>
+<text x="598" y="184" font-size="12" fill="#1C2733">② 表現の構築</text>
+<text x="598" y="218" font-size="12" fill="#1C2733">③ 階層の昇降格</text>
+<text x="598" y="252" font-size="12" fill="#1C2733">④ 穴埋め・修復</text>
+<text x="658" y="288" font-size="10.5" fill="#5A6A7D" text-anchor="middle">原典と照合しながら</text>
+<text x="658" y="306" font-size="10.5" fill="#5A6A7D" text-anchor="middle">層の間を往復する</text>
+</g></svg>
+<figcaption><span class="ja">図1：エージェント記憶の4層構造。下の層ほど大きく正確で、最上層の注入コンテキストは「索引」として小さく保たれる。右の dreaming が層の間を行き来して、訂正・構築・昇降格・穴埋めを行う</span><span class="en">Figure 1: The four layers of agent memory. The lower the layer, the larger and more exact it is, while the topmost injected context is kept small as an “index.” On the right, dreaming travels between the layers — correcting, building, promoting and demoting, and filling gaps</span></figcaption>
+</figure>
+<p class="ja">この中で、もっとも扱いがデリケートなのが最上層の 注入コンテキスト だ。</p>
+<p class="en">Of these, the most delicate to handle is the topmost layer, the injected context.</p>
+<p class="ja">毎セッションの開始時に自動で読み込まれるため、常時トークンを消費し続ける。しかも恐ろしいことに、ここに誤った情報が紛れ込むと、その誤りが全セッションに伝播する。だからこそ、注入コンテキストは小さく保つことが必須になる。実際、Claude Codeのauto memory機能では、MEMORY.md の先頭200行または25KBだけを「索引」として読み込む設計になっている。</p>
+<p class="en">Because it is loaded automatically at the start of every session, it keeps consuming tokens at all times. Worse still, if erroneous information slips into it, that error propagates to every session. That is exactly why the injected context must be kept small. In fact, Claude Code’s auto memory feature is designed to read only the first 200 lines, or 25KB, of MEMORY.md as an “index.”</p>
+<p class="ja">全部を頭に入れておくのではなく、「どこに何が書いてあるかの索引」だけを常に手元に置き、必要になったら下の層（Wikiや原典）を辿る。これが基本構造だ。</p>
+<p class="en">Rather than holding everything in your head, you keep only the index — “what is written where” — at hand at all times, and when you need more, you trace your way down into the lower layers (the wiki, the originals). That is the basic structure.</p>
+<h2 class="ja">「dreaming」が裏側でやっている4つの仕事</h2>
+<h2 class="en">The Four Jobs “Dreaming” Does Behind the Scenes</h2>
+<p class="ja">では、この dreaming は具体的に何をしているのか。Anthropicはその働きを4つに分類している。</p>
+<p class="en">So what exactly does this dreaming do? Anthropic classifies its work into four jobs.</p>
+<ul class="compact">
+<li><span class="ja"><strong>記憶の訂正</strong><br>セッション中に書いたメモリノート（第2層）を、原典であるトランスクリプト（第1層）と照合して間違いを直す。象徴的なのがPokémonでの例だ。ポケモンセンターの位置を誤記していたせいで行き止まりで諦めていたランが、dreamingによって誤記を訂正された後、Mt. Moonを抜けてCerulean Cityに到達したという。間違ったメモを握りしめたまま迷子になっていたエージェントが、原典との突き合わせで目を覚ましたわけだ。</span><span class="en"><strong>Correcting memories</strong><br>It checks the memory notes (layer 2) written during a session against the original transcripts (layer 1) and fixes the mistakes. A symbolic example comes from Pokémon: a run that had given up at a dead end because a Pokémon Center’s location was misrecorded — after dreaming corrected the error, the run passed through Mt. Moon and reached Cerulean City. An agent that had been lost while clutching a wrong memo woke up by cross-checking against the originals.</span></li>
+<li><span class="ja"><strong>表現の構築</strong><br>バラバラの記録から、Wikiのような「地図（メモリ表現）」を組み立てる。Stainless社の社内文書（約35万ファイル・約4.2億トークン）を対象にした25問の自社評価では、dreamingを2セッションから128セッションへ増やすと、wikiのみの正答率が13%から48%へ、検索＋wiki併用では54%から61%へ向上した。</span><span class="en"><strong>Building representations</strong><br>It assembles a wiki-like “map (memory representation)” out of scattered records. In an in-house evaluation of 25 questions over Stainless’s internal documents (roughly 350,000 files, about 420 million tokens), increasing dreaming from 2 sessions to 128 sessions raised the wiki-only correct-answer rate from 13% to 48%, and with search + wiki combined, from 54% to 61%.</span></li>
+<li><span class="ja"><strong>階層の昇降格</strong><br>何度も使う重要なノートを最上位へ昇格させ、細かい詳細は下層へ押し下げる。まさに「毎朝の申し送り」をスリムに保つための棚卸しだ。</span><span class="en"><strong>Promoting and demoting between layers</strong><br>It promotes important, frequently used notes to the top layer, and pushes fine details down into the lower layers. It is, quite literally, the stock-taking that keeps the “morning handover” slim.</span></li>
+<li><span class="ja"><strong>目標への集中と穴埋め</strong><br>リンク切れの修復など、地図として機能させるためのメンテナンスを行う。</span><span class="en"><strong>Focusing on goals and filling gaps</strong><br>It performs maintenance — such as repairing broken links — so that the memory keeps functioning as a map.</span></li>
+</ul>
+<h2 class="ja">413ファイル書いてバッジ1個：Pokémon RedとCL-Benchが暴いた「記憶のセンス」</h2>
+<h2 class="en">413 Files for One Badge: Pokémon Red and CL-Bench Expose the “Sense” of Memory</h2>
+<p class="ja">ここからが、人間にとっても耳の痛い話になる。「記憶を残せる仕組み」を用意しただけでは、AIは賢くならない。何を書くか、何を書かないかの判断力が、モデル世代によって劇的に違うのだ。</p>
+<p class="en">From here, the story becomes painful for humans, too. Merely providing a “system for leaving memories” does not make an AI smarter. The judgment of what to write and what not to write differs dramatically from one model generation to the next.</p>
+<p class="ja">Pokémon Red（約10,000ステップ時点）の比較が、それを残酷なほど鮮やかに映し出している。</p>
+<p class="en">The comparison in Pokémon Red (at roughly the 10,000-step mark) shows this with almost cruel vividness.</p>
+<ul class="compact">
+<li><span class="ja"><strong>Sonnet 3.7（「何でも記録」派）：413ファイル・225フォルダ → バッジ1個</strong><br>几帳面すぎて、詳細を片っ端から記録した。結果、状況が変わるたびに記録がすぐ陳腐化し、冒険を進めるどころか「記憶の手入れ」に時間を浪費してしまった。黒板の板書を完璧に写すことに命を懸けて、テスト勉強の時間がなくなった学生そのものである。</span><span class="en"><strong>Sonnet 3.7 (the “record everything” school): 413 files, 225 folders → 1 badge</strong><br>Too meticulous, it recorded details indiscriminately, from one end to the other. As a result, every time the situation changed, the records instantly went stale, and instead of advancing the adventure, it wasted its time on “memory upkeep.” It is the very image of a student who devotes their life to perfectly copying what is on the blackboard, and ends up with no time left to study for the test.</span></li>
+<li><span class="ja"><strong>Fable 5（「判断して記録」派）：9ファイル・2フォルダ＋global.md → バッジ4個</strong><br>画面を見れば毎ターン読めるような情報は書かない。戦略、計画、検証済みのルールだけを選んで残した。ファイル数はSonnet 3.7の約45分の1だが、成果はバッジ4倍だ。</span><span class="en"><strong>Fable 5 (the “record with judgment” school): 9 files, 2 folders + global.md → 4 badges</strong><br>It did not write down information that can be read off the screen every turn. It kept only strategy, plans, and verified rules, carefully chosen. Its file count is about one forty-fifth of Sonnet 3.7’s, yet the payoff is four times the badges.</span></li>
+<li><span class="ja"><strong>Opus 5.5：小さなノートでクリア</strong><br>さらに研ぎ澄まされた小さなノートだけで、クリアまで到達した。</span><span class="en"><strong>Opus 5.5: cleared the game with a small notebook</strong><br>With nothing but a further-refined, small set of notes, it reached the clear.</span></li>
+</ul>
+<p class="ja">連続学習ベンチマークの CL-Bench でも、世代間の決定的な差が出ている。Opus 5が初めて「学習ループを閉じた」という。ルールとその根拠、過去の回答、罠への警告を的確に記録し、誤答したときには自ら訂正を書き込む。世代が進むほど、ノートの質と自己訂正の精度が上がっていくことが確認された。</p>
+<p class="en">The decisive generational gap also appears in CL-Bench, a continual-learning benchmark. In Anthropic’s in-house evaluation, Opus 5 was the first to “close the learning loop.” It accurately records rules together with their grounds, past answers, and warnings about traps — and when it answers wrongly, it writes in a correction itself. It was confirmed that the further the generation advances, the higher the quality of the notes and the precision of self-correction become.</p>
+<h2 class="ja">「失敗だけメモしろ」と縛ると、強いモデルほど劣化する</h2>
+<h2 class="en">Shackle It with “Only Record Failures” and Stronger Models Get Worse</h2>
+<p class="ja">ここまでの話を読むと、「なるほど、じゃあ人間側で『こういうことだけメモしろ』と厳密なルールをプロンプトに書いておけば完璧だな」と思いたくなる。</p>
+<p class="en">Reading this far, you may be tempted to think: “I see — so if we humans write strict rules into the prompt, like ‘only memo these kinds of things,’ it would be perfect.”</p>
+<p class="ja">ところが、Anthropicの検証結果は、その直感を真っ向から裏切る。</p>
+<p class="en">Anthropic’s results, however, flatly betray that intuition.</p>
+<p class="ja">使い方の指示（steering）における原則は、「記憶が何のためかは伝えるが、どう使うかは縛らない」ことだという。</p>
+<p class="en">The principle of steering, they say, is this: “Tell it what the memory is for, but do not shackle how it is used.”</p>
+<p class="ja">実際、「失敗だけを記録せよ」という固定ルールを与えたところ、Opus 5もOpus 4.7も、記憶による性能向上の多くを失ってしまった。強いモデルほど、人間が良かれと思って課す固定ルールの害が大きいのだ。</p>
+<p class="en">In fact, when given the fixed rule “record only failures,” both Opus 5 and Opus 4.7 lost much of the performance improvement that memory had brought them. The stronger the model, the greater the harm done by fixed rules that humans impose with the best of intentions.</p>
+<p class="ja">一方で、古いモデルには逆の現象が起きる。Sonnet 4.6 に対して「答える前にメモリを読む＋理論を検証」と具体的に促したところ、スコアがほぼ2倍に跳ね上がった。</p>
+<p class="en">With older models, the opposite phenomenon occurs. When Sonnet 4.6 was specifically prompted to “read the memory before answering, and verify your theory,” its score roughly doubled.</p>
+<p class="ja">ベテラン（強いモデル）には目的だけ伝えて裁量を渡し、新人（古いモデル）にはチェックリストで手順を促す。AIのマネジメントは、いつの間にか人間の組織マネジメントとそっくりになってきた。</p>
+<p class="en">Give veterans (strong models) only the purpose and hand them discretion; give newcomers (older models) a checklist that prompts them through the steps. The management of AI has, before anyone noticed, come to look exactly like the management of human organizations.</p>
+<h2 class="ja">「72%→100%」の真実と、「帝国と同じ大きさの地図」の罠</h2>
+<h2 class="en">The Truth Behind “72% → 100%,” and the Trap of the “Map as Large as the Empire”</h2>
+<p class="ja">最後に、冒頭のバズ見出し「72%→100%」の舞台裏へ戻ろう。</p>
+<p class="en">Finally, let us return behind the scenes of the buzz headline, “72% → 100%.”</p>
+<p class="ja">Harvey LABの契約タスクで起きていたのは、極めて泥臭い「同時書き込みの衝突」だった。これを突破した解法は、拍子抜けするほどシンプルだ。</p>
+<p class="en">What was happening in Harvey LAB’s contract task was an extremely down-to-earth “simultaneous-write collision.” And the fix that broke through it is anticlimactically simple.</p>
+<ul class="compact">
+<li><span class="ja">契約ごとに1ページを割り当てる</span><span class="en">Give each contract its own page</span></li>
+<li><span class="ja">1ページに1エージェントだけが書く</span><span class="en">Only one agent writes on each page</span></li>
+<li><span class="ja">条項は要約せず、一字一句引用する</span><span class="en">Quote clauses verbatim, word for word, never summarized</span></li>
+</ul>
+<figure>
+<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="72%から100%のBefore After図。共有テーブルへの同時書き込みによる上書き事故と、1契約1ページの解法">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="384" fill="#E9EDF6"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#131A2E" text-anchor="middle">「72%→100%」の正体：同時書き込みの衝突と、その解法</text>
+<rect x="24" y="54" width="336" height="252" rx="8" fill="#FFFFFF" stroke="#B3402A" stroke-width="1.5"/>
+<rect x="24" y="54" width="336" height="38" rx="8" fill="#B3402A"/>
+<rect x="24" y="78" width="336" height="14" fill="#B3402A"/>
+<text x="192" y="79" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Before：共有テーブルに同時書き込み</text>
+<text x="42" y="126" font-size="12.5" fill="#1C2733">複数エージェントが1つの共有テーブルへ</text>
+<text x="42" y="150" font-size="12.5" fill="#1C2733">同時に書き込み、互いの作業を上書き</text>
+<text x="192" y="206" font-size="27" font-weight="bold" fill="#B3402A" text-anchor="middle">57件中 41件（72%）</text>
+<text x="192" y="240" font-size="12.5" fill="#1C2733" text-anchor="middle">ブリーフの事実が欠落していく</text>
+<text x="192" y="278" font-size="12" fill="#B3402A" text-anchor="middle">採点基準の充足率は72%止まり</text>
+<defs>
+<marker id="arw76r" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2E4A7A"/></marker>
+</defs>
+<path d="M366 180 L394 180" stroke="#2E4A7A" stroke-width="2.2" marker-end="url(#arw76r)"/>
+<rect x="400" y="54" width="336" height="252" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<rect x="400" y="54" width="336" height="38" rx="8" fill="#2E7D4F"/>
+<rect x="400" y="78" width="336" height="14" fill="#2E7D4F"/>
+<text x="568" y="79" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">After：1契約1ページ・1エージェント</text>
+<text x="418" y="126" font-size="12.5" fill="#1C2733">契約ごとに1ページ、書くのは1エージェント</text>
+<text x="418" y="150" font-size="12.5" fill="#1C2733">条項は要約せず、一字一句引用する</text>
+<text x="568" y="206" font-size="27" font-weight="bold" fill="#2E7D4F" text-anchor="middle">57件中 57件（100%）</text>
+<text x="568" y="240" font-size="12.5" fill="#1C2733" text-anchor="middle">上書き事故は消滅した</text>
+<text x="568" y="278" font-size="12" fill="#2E7D4F" text-anchor="middle">採点基準の充足率100%を達成</text>
+<text x="380" y="342" font-size="13" font-weight="bold" fill="#131A2E" text-anchor="middle">変わったのはモデルの知能ではなく、書き込みのルール</text>
+<text x="380" y="366" font-size="11.5" fill="#5A6A7D" text-anchor="middle">（数字はAnthropicの自社評価、Harvey LABの契約タスク）</text>
+</g></svg>
+<figcaption><span class="ja">図2：「72%→100%」のBefore／After。複数エージェントの同時書き込みによる上書き事故（57件中41件）を、「1契約1ページ・1エージェント・条項は一字一句引用」で解消した（Anthropicの自社評価）</span><span class="en">Figure 2: Before and after the “72% → 100%.” The overwrite accident caused by multiple agents writing simultaneously (41 of 57 facts) was eliminated by “one page per contract, one agent per page, clauses quoted verbatim” (Anthropic’s in-house evaluation)</span></figcaption>
+</figure>
+<p class="ja">この設計変更によって共有テーブルの上書き事故は消え、採点基準の100%を満たした。72%→100%は「魔法のアルゴリズム」ではなく、複数人で同じExcelファイルを同時編集してデータを消し合っていた現場に、ちゃんとしたファイル分割ルールを入れた勝利なのである。</p>
+<p class="en">With this design change, the shared table’s overwrite accidents disappeared, and the rubric was fulfilled at 100%. The 72% → 100% was not a “magic algorithm.” It was the victory of bringing a proper file-splitting rule to a workplace where several people had been simultaneously editing the same Excel file and erasing each other’s data.</p>
+<p class="ja">しかもAnthropicは、「うまくいかなかったケース」も隠さずに書いている。同じHarvey LABでも、そもそもwikiが効かないタスクは存在するし、整理しているはずのwikiが原典より大きく膨れ上がってしまう失敗もあった。Anthropic自身、この現象をホルヘ・ルイス・ボルヘスの「帝国と同じ大きさの地図」の喩えで表現している。原典と同じかそれ以上に巨大な地図を作ってしまっては、地図としての意味がない。</p>
+<p class="en">What is more, Anthropic does not hide the cases that did not go well. In the same Harvey LAB, there were tasks where a wiki simply did not help at all, and failures where the wiki being organized ballooned larger than the originals themselves. Anthropic itself expresses this phenomenon with Jorge Luis Borges’s metaphor of “a map the same size as the empire.” Build a map as large as — or larger than — the original, and it is meaningless as a map.</p>
+<h2 class="ja">まだ解けていない3つの宿題</h2>
+<h2 class="en">Three Homework Problems Still Unsolved</h2>
+<p class="ja">Anthropic自身が、エージェント記憶の残された課題として次の3点を明記している。</p>
+<p class="en">Anthropic itself explicitly lists the following three items as the remaining challenges for agent memory.</p>
+<ul class="compact">
+<li><span class="ja">記憶をいつ作るか：作業中に即時記録させると、本作業への注意を奪ってしまう。</span><span class="en">When to create memories: making it record in real time during work steals attention from the work itself.</span></li>
+<li><span class="ja">鮮度維持とドリフト対策：環境や前提が変わったとき、古い記憶がノイズとして居座る問題。</span><span class="en">Maintaining freshness and countering drift: when the environment or premises change, old memories stay put as noise.</span></li>
+<li><span class="ja">dreamingの頻度と計算コスト：オフライン整理を何回走らせれば費用対効果が合うのか。</span><span class="en">The frequency and compute cost of dreaming: how many times do you need to run the offline tidying before it pays for itself?</span></li>
+</ul>
+<p class="ja">Blog 072で見た「メモリがエージェント運用の要になる」という現場の肌感覚は、今回の公式リサーチによって4層構造とdreamingという明確な輪郭を与えられた。ただし、それは「何でも記録すれば解決する」ような単純な話ではない。413ファイル書いてバッジ1個に終わるか、9ファイルでバッジ4個を掴むか――記憶の設計は、何を覚えるか以上に「何を忘れるか、何を書かないか」の勝負になっている。</p>
+<p class="en">The gut feeling from the field that we saw in Blog 072 — “memory becomes the linchpin of agent operations” — has been given a clear outline by this official research, in the form of the four-layer structure and dreaming. But it is not the simple story that “recording everything solves it.” Whether you end with 413 files and a single badge, or grasp four badges with nine files — the design of memory is a contest less about what to remember than about “what to forget, and what not to write.”</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> 記憶の勝負は「どれだけ書いたか」ではなく「どれだけ書かずに済ませたか」。Anthropicの設計図は、AIの記憶を“ため込み”から“取捨選択”へと引き上げた。</span><span class="en"><strong>Editor’s One-Liner:</strong> Memory is not won by how much you write down, but by how much you manage not to write. Anthropic’s blueprint lifts agent memory from hoarding to curation.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Anthropic公式リサーチ：「The components of agent memory」（2026年11月6日公開）</span><span class="en">Anthropic official research: “The components of agent memory” (published November 6, 2026)</span> <a href="https://www.anthropic.com/research/components-of-agent-memory">anthropic.com/research/components-of-agent-memory</a></li>
+<li><span class="ja">紹介投稿：hayatomaruu のX投稿</span><span class="en">Introducing post: hayatomaruu on X</span> <a href="https://x.com/hayatomaruu/status/2127821481363014076">x.com/hayatomaruu/status/2127821481363014076</a></li>
+<li><span class="ja">関連記事：<a href="../dangerously-good-agents/">Blog 072 ― Greg Isenbergのエージェント実践論</a>／<a href="../agent-army/">Blog 019 ― エージェント軍団</a></span><span class="en">Related: <a href="../dangerously-good-agents/">Blog 072 — Greg Isenberg’s Agent Playbook</a> / <a href="../agent-army/">Blog 019 — The Agent Army</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 076 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../riemann-claim-check/">Blog 075 「論文はない。Leanコードだけある」——リーマン予想の"証明の主張"をAI軍団で1,374ページに翻訳する数学者の狂気（2026-12-05時点）</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../riemann-claim-check/">Blog 075 — No Paper, Only Lean Code — The “Proof Claim” for the Riemann Hypothesis, Translated into 1,374 Pages by an Army of AIs (as of Dec 5, 2026)</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
