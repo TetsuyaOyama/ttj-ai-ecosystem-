@@ -940,7 +940,7 @@ body { line-height: 2.0; }
     <h1 id="home-title" class="ch-title">計算サーバー講義</h1>
     <p class="sub">機器・電源と冷却・制御</p>
     <p class="lead">計算サーバーが「何でできていて、どんな機器の組で動き、電力をどう受け取り、熱をどう捨て、どう制御・運用され、誰がどう作って届けるか」を、一続きで説明できるようになる講座です。サーバーの中身と AI 向けの機器、受電から冷却までの設備、BMC から監視・スケジューラまでの制御、産業・立地・調達・政策までを扱います。サーバーメーカー、データセンター（DC）事業者、設備業者の実務者と同じ言葉で話せることが目標です。</p>
-    <p class="lead" id="anim-links">アニメーション解説：<a href="server-inside.html">▶ サーバーの中身</a>　<a href="datacenter.html">▶ データセンターのしくみ</a></p>
+    <p class="lead" id="anim-links">アニメーション解説：<a href="server-inside.html">▶ サーバーの中身</a>　<a href="datacenter.html">▶ データセンターのしくみ</a>　<a href="liquid-cooling.html">▶ 液冷のしくみ</a>　<a href="job-day.html">▶ 計算ジョブの一日</a></p>
     <p class="pub-status"><b>公開状況</b>序章2本と全32章を公開中です。</p>
     <div class="hero-prog">
       <svg id="hero-ring" class="ring" viewBox="0 0 76 76" role="img" aria-label="読了率"><circle class="bg" cx="38" cy="38" r="32"></circle><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="201"></circle><text x="38" y="38">0%</text></svg>
@@ -2912,6 +2912,10 @@ body { line-height: 2.0; }
 
 <article id="ch16" class="view chapter" data-ch="16" aria-labelledby="ch16-title">
 <header class="ch-head"><p class="ch-kicker">第3部 電源と冷却 ・ 第16章</p><h2 class="ch-title" id="ch16-title">液冷：コールドプレートと液浸</h2><p class="ch-meta"><span class="chip tk3">冷却</span><span class="chip">所要 約40分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="liquid-cooling.html">液冷のしくみ（約2分）</a></p>
+  <iframe src="liquid-cooling.html?embed=1" title="アニメーション解説：液冷のしくみ" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch16-s1">この章で分かること</h3>
   <ol>
@@ -3638,6 +3642,10 @@ GET /redfish/v1/Chassis/1U/Sensors/DIMM3
 
 <article id="ch22" class="view chapter" data-ch="22" aria-labelledby="ch22-title">
 <header class="ch-head"><p class="ch-kicker">第4部 制御と運用 ・ 第22章</p><h2 class="ch-title" id="ch22-title">クラスタの資源管理とジョブスケジューラ</h2><p class="ch-meta"><span class="chip tk0">運用</span><span class="chip">所要 約35分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="job-day.html">計算ジョブの一日（約2分）</a></p>
+  <iframe src="job-day.html?embed=1" title="アニメーション解説：計算ジョブの一日" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch22-s1">この章で分かること</h3>
   <ol>
