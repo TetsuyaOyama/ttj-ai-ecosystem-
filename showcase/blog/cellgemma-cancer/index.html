@@ -150,6 +150,7 @@ td .en,li .en{margin-top:6px}
 <p class="en">The model shrank to one-sixth. The researcher’s aim got bigger.</p>
 </div>
 
+
 <h2 class="ja">追記：著者本人の続報——12,136件をふるいにかけた、その先</h2>
 <h2 class="en">Addendum: The Author's Own Sequel — After Screening 12,136 Drugs</h2>
 <p class="ja">本記事の公開後、CellGemmaを実際に走らせた研究者 The Memeticist 本人から続報が出ました。既存薬12,136件をCellGemmaでスクリーニングし、「隠れたがん細胞を露出させる」と予測される、特許切れジェネリックの候補15件を提示したのです。結果はCC BY 4.0で公開され、どのラボでもシャーレで検証できる形になっています。第3節の蛍光ベスト作戦を、今度は一個人が回している。ただし、ここまでの成果はいずれもコンピューター上の予測（in silico）の段階です。</p>
@@ -158,6 +159,7 @@ td .en,li .en{margin-top:6px}
 <p class="en">The sequel goes wider: more than 12,000 existing medicines tested across 8 pediatric cancers and 4 of the deadliest adult cancers, with over 137,000 improved virtual redesigns bred from the top hits. The author also ran an out-of-distribution test of whether a model trained only on cancer cells generalises to healthy human tissue — in a Long COVID context, across 27 real primary human cell types, including cells from brain, heart, vessels, lung, gut and immune tissue.</p>
 <p class="ja">注意点として、これらは著者本人の実験報告であり、査読や第三者の検証はまだありません。それでも、「オープンなモデルを一個人が回して候補を出し、誰でも検証できる形で公開する」という進み方そのものが、本記事で書いたワークフローの変化がもう始まっている証拠でもあります。太っ腹のお返しは、こういう形で返ってくるんだなあ。</p>
 <p class="en">One caveat: these are the author's own experiment reports, not yet peer-reviewed or independently verified. Even so, the pattern — one individual running an open model, surfacing candidates, and publishing them for anyone to check — is itself evidence that the workflow shift described in this article has already begun. So this is how that generosity gets repaid.</p>
+
 <h3 class="ja">出典・参考</h3>
 <h3 class="en">Sources</h3>
 <ul class="src">
@@ -173,7 +175,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
@@ -184,4 +186,5 @@ td .en,li .en{margin-top:6px}
 
 <p class="view-counter" data-view-counter hidden></p>
 <script defer src="../../counter.js"></script>
-</body></html>
+</body>
+</html>
