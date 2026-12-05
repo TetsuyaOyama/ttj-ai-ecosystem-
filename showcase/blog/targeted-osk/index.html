@@ -213,7 +213,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
