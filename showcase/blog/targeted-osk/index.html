@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「全身若返り」は雑すぎる？ Altos Labsがマウスで試した"老化細胞だけを狙い撃つ"部分的リプログラミングの仕組み | TTJ Blog 074</title>
+<meta name="description" content="Altos Labsの部分的リプログラミング研究（Sahu SK et al., Science Translational Medicine 2024）を一次ソースで解説。OSK（OCT4・SOX2・KLF4）をCdkn2a（p16）プロモーターで制御し、老化・ストレス細胞だけで発現させる「標的化」の仕組み、マウスでの寿命延長報告、そしてヒトはin vitroのみという留保まで。">
+<meta property="og:title" content="「全身若返り」は雑すぎる？ Altos Labsがマウスで試した"老化細胞だけを狙い撃つ"部分的リプログラミングの仕組み | TTJ Blog 074">
+<meta property="og:description" content="若返り因子OSKを全身にばらまかず、老化・ストレス状態の細胞だけでスイッチを入れる。Altos Labsの「標的化」部分的リプログラミングを一次ソースで冷静に読み解く。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/targeted-osk/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0E2A30;--hdr2:#17657A;--hdr3:#E8C33C}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 074 · ALTOS LABS</p>
+<h1><span class="ja">「全身若返り」は雑すぎる？ Altos Labsがマウスで試した"老化細胞だけを狙い撃つ"部分的リプログラミングの仕組み</span><span class="en">Too Crude to Rejuvenate Everything at Once? How Altos Labs Aimed OSK Only at Aged Cells in Mice</span></h1>
+<p class="sub"><span class="ja">若返り因子OSKを全身にばらまくのではなく、老化・ストレス状態の細胞（Cdkn2a発現細胞）だけでスイッチを入れる。Altos Labsが2024年にScience Translational Medicineで発表した「標的化」部分的リプログラミングを、一次ソースで冷静に読み解く。</span><span class="en">Instead of scattering the rejuvenation factors OSK across the whole body, flip the switch only in aged, stressed cells (those expressing Cdkn2a). A level-headed, primary-source reading of the &ldquo;targeted&rdquo; partial reprogramming that Altos Labs published in Science Translational Medicine in 2024.</span></p>
+<p class="meta"><span class="ja">2026年12月5日</span><span class="en">December 5, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">Xで exosome（@exosome）が紹介した、Altos Labs の部分的リプログラミング研究が話題になっている。タイムラインに流れてくる要約だけを眺めていると、「ついに老化を巻き戻す時代が来たのか」と心が躍る人も多いはずだ。</p>
+<p class="lead en">A partial-reprogramming study from Altos Labs, introduced on X by exosome (@exosome), has been drawing attention. If you only skim the summaries flowing through your timeline, it is easy to get excited &mdash; &ldquo;has the era of rewinding aging finally arrived?&rdquo;</p>
+<p class="lead ja">ただ、こういう話題こそ最初に深呼吸して、一次ソースの輪郭をはっきりさせておきたい。本題に入る前に、絶対に外せない留保が2つある。</p>
+<p class="lead en">But precisely with topics like this, it pays to take a deep breath first and pin down the outline of the primary source. Before getting to the main story, there are two caveats that absolutely cannot be skipped.</p>
+<p class="ja">1つ目は、この研究が「最新研究」ではないことだ。一次ソースは査読済み論文であり、Sahu SK ら（責任著者は Juan Carlos Izpisua Belmonte、著者9名中8名が Altos Labs San Diego 所属）によって、Science Translational Medicine の2024年9月11日号（Vol.16、eadg1777、DOI: 10.1126/scitranslmed.adg1777）に公表されたものである。論文タイトルは「Targeted partial reprogramming of age-associated cell states improves markers of health in mouse models of aging」。つまり今回のXの投稿は、約1年以上前に出た論文の紹介だ。</p>
+<p class="en">The first is that this study is not &ldquo;the latest research.&rdquo; The primary source is a peer-reviewed paper by Sahu SK and colleagues (senior author Juan Carlos Izpisua Belmonte; eight of the nine authors are affiliated with Altos Labs San Diego), published in Science Translational Medicine on September 11, 2024 (Vol. 16, eadg1777, DOI: 10.1126/scitranslmed.adg1777). The paper&rsquo;s title is &ldquo;Targeted partial reprogramming of age-associated cell states improves markers of health in mouse models of aging.&rdquo; In other words, the X post in question is an introduction to a paper that came out more than a year ago.</p>
+<p class="ja">2つ目は、寿命延長や健康指標の改善はすべてマウスの話であり、ヒトについては初代線維芽細胞の in vitro 実験（試験管・培養皿レベルの細胞実験）のみという点である。ヒトでの臨床試験や、ヒトの寿命が延びるといった話はまだ一切ない。</p>
+<p class="en">The second is that the lifespan extension and the improvements in health markers are all mouse results; for humans, the study has only in vitro experiments on primary fibroblasts (cell experiments at the test-tube and culture-dish level). There is as yet nothing whatsoever about clinical trials in humans, or about human lifespans getting longer.</p>
+<p class="ja">「なんだ、1年以上前のマウス実験か」とブラウザを閉じたくなるかもしれない。だが、少し待ってほしい。この論文の本当の面白さは、派手な若返りニュースとしての鮮度ではなく、設計思想の巧みさにある。</p>
+<p class="en">You may be tempted to close the browser &mdash; &ldquo;so it&rsquo;s just a mouse experiment from over a year ago.&rdquo; But hold on a moment. The real fascination of this paper lies not in its freshness as flashy rejuvenation news, but in the cleverness of its design philosophy.</p>
+<p class="ja">結論から言えば、この研究の新規性は「どの若返り因子を選んだか」ではない。「老化・ストレス状態の細胞だけを狙い撃つ（標的化する）」という仕組みにこそ、核心がある。</p>
+<p class="en">To give the conclusion first: the novelty of this study is not &ldquo;which rejuvenation factors were chosen.&rdquo; The core lies in the mechanism of singling out &mdash; targeting &mdash; only cells that are in an aged or stressed state.</p>
+<h2 class="ja">新規性は「因子」ではなく「標的化」にある</h2>
+<h2 class="en">The Novelty Is Not the &ldquo;Factors&rdquo; &mdash; It Is the Targeting</h2>
+<p class="ja">部分的リプログラミングと聞くと、多くの人はまず「山中因子を使うのだろう」と思い浮かべる。実際、この研究で使われているのも、山中因子のうち OCT4・SOX2・KLF4 の3つ（OSK）だ。</p>
+<p class="en">When people hear &ldquo;partial reprogramming,&rdquo; most first think, &ldquo;they must be using the Yamanaka factors.&rdquo; Indeed, what this study uses is also three of the Yamanaka factors: OCT4, SOX2, and KLF4 (OSK).</p>
+<p class="ja">いわば「暴走しやすいターボ（c-Myc）を外した3気筒エンジン（OSK）」のような構成だが、これ自体は部分的リプログラミングの研究文脈で選ばれた組み合わせであり、本研究の一番の売りではない。</p>
+<p class="en">It is, so to speak, a configuration like &ldquo;a three-cylinder engine (OSK) with the runaway-prone turbo (c-Myc) removed&rdquo; &mdash; but this combination itself was chosen within the research context of partial reprogramming, and it is not this study&rsquo;s main selling point.</p>
+<p class="ja">では、何が新しいのか。それが、OSK を Cdkn2a（p16）プロモーターの制御下に置いた AAV で単回投与した点である。</p>
+<p class="en">So what is new? It is that OSK was placed under the control of the Cdkn2a (p16) promoter and administered by AAV in a single dose.</p>
+<p class="ja">体中の細胞に無差別に OSK を働かせようとすれば、それは「建物全体をいきなり一斉リノベーションする」ようなものだ。まだ元気に働いている細胞まで巻き込んでしまえば、かえって不都合が起きかねない。</p>
+<p class="en">Trying to make OSK act indiscriminately on cells throughout the body would be like &ldquo;renovating an entire building all at once.&rdquo; If you drag in cells that are still working healthily, you may end up causing trouble instead.</p>
+<p class="ja">そこで研究チームが持ち込んだのが、老化やストレス状態にある細胞で発現する Cdkn2a（p16）プロモーターというスイッチだ。この制御下に OSK を置いて AAV で投与すると、AAV が体内に届いても健康な細胞ではスイッチが入らない。老化・ストレス状態になって Cdkn2a を発現している細胞だけで、OSK が発現する仕組みである。</p>
+<p class="en">So the research team brought in a switch: the Cdkn2a (p16) promoter, which is expressed in cells that are in an aged or stressed state. Place OSK under its control and deliver it by AAV, and even when the AAV reaches cells inside the body, the switch does not turn on in healthy cells. It is a mechanism in which OSK is expressed only in cells that have entered an aged or stressed state and are expressing Cdkn2a.</p>
+<p class="ja">例えるなら、「老化細胞だけが開けられる鍵付きロッカー」を単回投与で配っておくようなものだ。傷んでいない部屋はそのままにして、傷んだ部屋だけピンポイントで修繕に入る。論文タイトルの冒頭にわざわざ Targeted（標的化された）と掲げられている理由は、まさにここにある。</p>
+<p class="en">Think of it as handing out, in a single dose, &ldquo;lockers that only aged cells can open.&rdquo; You leave the undamaged rooms as they are, and go in to repair only the damaged rooms, pinpoint-style. This is exactly why the paper&rsquo;s title deliberately puts &ldquo;Targeted&rdquo; right at the front.</p>
+<figure>
+<svg viewBox="0 0 760 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cdkn2aプロモーターの標的化スイッチ図。AAVは両方の細胞に届くが、健康な細胞ではスイッチOFF、老化・ストレス細胞でのみONになってOSKが発現する">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="376" fill="#E7F0F2"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#0E2A30" text-anchor="middle">Cdkn2aプロモーター＝「老化細胞だけONになるスイッチ」</text>
+<defs>
+<marker id="arw74a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#17657A"/></marker>
+</defs>
+<rect x="24" y="150" width="140" height="84" rx="8" fill="#17657A" stroke="#0E2A30" stroke-width="1.5"/>
+<text x="94" y="184" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle">AAV</text>
+<text x="94" y="206" font-size="11.5" fill="#FFFFFF" text-anchor="middle">単回投与で配布</text>
+<text x="94" y="223" font-size="11.5" fill="#FFFFFF" text-anchor="middle">OSK遺伝子を搭載</text>
+<path d="M164 192 L196 192" stroke="#17657A" stroke-width="2.2"/>
+<line x1="196" y1="108" x2="196" y2="278" stroke="#17657A" stroke-width="2.2"/>
+<path d="M196 108 L292 108" fill="none" stroke="#17657A" stroke-width="2.2" marker-end="url(#arw74a)"/>
+<path d="M196 278 L292 278" fill="none" stroke="#17657A" stroke-width="2.2" marker-end="url(#arw74a)"/>
+<rect x="300" y="76" width="160" height="64" rx="8" fill="#FFFFFF" stroke="#17657A" stroke-width="1.5"/>
+<text x="380" y="103" font-size="13.5" font-weight="bold" fill="#1C2733" text-anchor="middle">健康な細胞</text>
+<text x="380" y="124" font-size="12" fill="#5A6A7D" text-anchor="middle">Cdkn2a：発現なし</text>
+<path d="M460 108 L478 108" fill="none" stroke="#17657A" stroke-width="2.2" marker-end="url(#arw74a)"/>
+<rect x="486" y="76" width="104" height="64" rx="8" fill="#C7D3DE" stroke="#5A6A7D" stroke-width="1.5"/>
+<text x="538" y="103" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">スイッチ</text>
+<text x="538" y="125" font-size="14" font-weight="bold" fill="#1C2733" text-anchor="middle">OFF</text>
+<path d="M590 108 L608 108" fill="none" stroke="#17657A" stroke-width="2.2" marker-end="url(#arw74a)"/>
+<rect x="616" y="76" width="128" height="64" rx="8" fill="#FFFFFF" stroke="#5A6A7D" stroke-width="1.5"/>
+<text x="680" y="103" font-size="12.5" font-weight="bold" fill="#1C2733" text-anchor="middle">OSK発現なし</text>
+<text x="680" y="124" font-size="12" fill="#5A6A7D" text-anchor="middle">細胞はそのまま</text>
+<rect x="300" y="246" width="160" height="64" rx="8" fill="#FFFFFF" stroke="#17657A" stroke-width="1.5"/>
+<text x="380" y="273" font-size="13.5" font-weight="bold" fill="#1C2733" text-anchor="middle">老化・ストレス細胞</text>
+<text x="380" y="294" font-size="12" fill="#8A5A1D" text-anchor="middle">Cdkn2a：発現あり</text>
+<path d="M460 278 L478 278" fill="none" stroke="#17657A" stroke-width="2.2" marker-end="url(#arw74a)"/>
+<rect x="486" y="246" width="104" height="64" rx="8" fill="#E8C33C" stroke="#0E2A30" stroke-width="1.5"/>
+<text x="538" y="273" font-size="13" font-weight="bold" fill="#0E2A30" text-anchor="middle">スイッチ</text>
+<text x="538" y="295" font-size="14" font-weight="bold" fill="#0E2A30" text-anchor="middle">ON</text>
+<path d="M590 278 L608 278" fill="none" stroke="#17657A" stroke-width="2.2" marker-end="url(#arw74a)"/>
+<rect x="616" y="246" width="128" height="64" rx="8" fill="#FFFFFF" stroke="#17657A" stroke-width="1.5"/>
+<text x="680" y="273" font-size="12.5" font-weight="bold" fill="#1C2733" text-anchor="middle">OSK発現</text>
+<text x="680" y="294" font-size="12" fill="#1C2733" text-anchor="middle">部分的リプログラミング</text>
+<text x="380" y="352" font-size="12.5" fill="#1C2733" text-anchor="middle">発現する因子：OCT4・SOX2・KLF4（発がんリスクのある c-Myc は除外）</text>
+</g></svg>
+<figcaption><span class="ja">図1：Cdkn2aプロモーターによる標的化の仕組み。AAVは両方の細胞に届くが、スイッチが入るのは老化・ストレス細胞だけ</span><span class="en">Figure 1: The targeting mechanism via the Cdkn2a promoter. The AAV reaches both kinds of cells, but the switch turns on only in aged, stressed cells</span></figcaption>
+</figure>
+<h2 class="ja">マウスで何が起きたのか――そして「書いていない数字」</h2>
+<h2 class="en">What Happened in the Mice &mdash; and the &ldquo;Numbers That Aren&rsquo;t Written&rdquo;</h2>
+<p class="ja">では、この「老化・ストレス細胞限定の OSK 起動」をマウスで試した結果、何が起きたのか。公表されている結果を整理すると、多面的な変化が報告されている。</p>
+<p class="en">So what happened when this &ldquo;OSK activation, limited to aged and stressed cells&rdquo; was tried in mice? Organizing the published results, a multifaceted set of changes has been reported.</p>
+<ul class="compact">
+<li><span class="ja">自然老化した野生型マウス：老化表現型の遅延と、寿命の延長が確認された。</span><span class="en">Naturally aged wild-type mice: A delay of aging phenotypes and an extension of lifespan were confirmed.</span></li>
+<li><span class="ja">早老症（HGPS）モデルマウス：こちらでも寿命の延長が確認された。</span><span class="en">Progeria (HGPS) model mice: Lifespan extension was confirmed here as well.</span></li>
+<li><span class="ja">高齢マウスへの皮内注射：創傷治癒（傷の治り）が改善した。</span><span class="en">Intradermal injection in aged mice: Wound healing improved.</span></li>
+<li><span class="ja">炎症と免疫・造血系：炎症性サイトカインの発現が低下した。また、骨髄と脾臓で顕著な遺伝子発現の変化が見られ、HGPS マウスでは造血幹細胞コンパートメントの細胞構成が若いマウス寄りにシフトした。</span><span class="en">Inflammation and the immune/hematopoietic systems: Expression of inflammatory cytokines decreased. Marked changes in gene expression were also seen in the bone marrow and spleen, and in HGPS mice the cellular composition of the hematopoietic stem cell compartment shifted toward that of young mice.</span></li>
+<li><span class="ja">安全性に関する観察：自然老化マウスにおいて、腫瘍発生率の増加は観察されなかった。</span><span class="en">Safety observations: In naturally aged mice, no increase in tumor incidence was observed.</span></li>
+</ul>
+<p class="ja">発がんリスクのある c-Myc を外し、さらに Cdkn2a 発現細胞に絞って OSK を動かす設計のもとで、自然老化マウスに腫瘍発生率の増加が見られなかった点は、標的化アプローチの狙いと噛み合っている。</p>
+<p class="en">Under a design that removes c-Myc, with its carcinogenic risk, and on top of that restricts OSK activation to Cdkn2a-expressing cells, the fact that no increase in tumor incidence was seen in naturally aged mice fits neatly with the aim of the targeting approach.</p>
+<p class="ja">ここで、もうひとつ冷静に確認しておきたい。それは「寿命が何％延びたのか、何日延びたのか」という具体的な数字は、公表アブストラクトには書かれていないことだ。</p>
+<p class="en">Here, there is one more thing to check calmly: the concrete numbers &mdash; &ldquo;by what percentage, or by how many days, was lifespan extended?&rdquo; &mdash; are not written in the published abstract.</p>
+<p class="ja">SNSで老化研究が拡散されるときはインパクトの強い数字が独り歩きしがちだが、一次ソースのアブストラクトにない数字を推測したり盛ったりするわけにはいかない。ここで確実に言えるのは、「自然老化した野生型マウスと早老症（HGPS）モデルマウスの双方で寿命延長が報告されている」という事実までである。</p>
+<p class="en">When aging research spreads on social media, high-impact numbers tend to take on a life of their own; but we cannot guess at, or inflate, numbers that are not in the primary source&rsquo;s abstract. What can be said with certainty goes only this far: &ldquo;lifespan extension was reported in both naturally aged wild-type mice and progeria (HGPS) model mice.&rdquo;</p>
+<h2 class="ja">ヒトのデータはどこまで来ているのか</h2>
+<h2 class="en">How Far Has the Human Data Come?</h2>
+<p class="ja">マウスでこれだけの結果が出ると、「で、人間はどうなんだ」と気になるところだ。</p>
+<p class="en">With results like these in mice, the natural question is: &ldquo;So what about humans?&rdquo;</p>
+<p class="ja">本研究におけるヒトのデータは、初代線維芽細胞の in vitro 実験のみである。培養されたヒトの細胞に対して試した段階であり、生きた人間の体で試したわけではない。</p>
+<p class="en">The human data in this study consists only of in vitro experiments on primary fibroblasts. It is the stage of testing on cultured human cells &mdash; not a test in a living human body.</p>
+<p class="ja">その in vitro 実験で観察されたのは、次の2点だ。</p>
+<p class="en">What was observed in those in vitro experiments comes down to the following two points.</p>
+<ul class="compact">
+<li><span class="ja">炎症関連遺伝子の発現が低下した</span><span class="en">Expression of inflammation-related genes decreased</span></li>
+<li><span class="ja">細胞周期関連遺伝子は不変だった</span><span class="en">Cell-cycle-related genes were unchanged</span></li>
+</ul>
+<p class="ja">炎症に関わる遺伝子の動きは抑えられつつも、細胞の増殖サイクルに関わる遺伝子には変化がなかったという組み合わせは興味深い。</p>
+<p class="en">The combination &mdash; the activity of inflammation-related genes was suppressed, while genes involved in the cell proliferation cycle showed no change &mdash; is an interesting one.</p>
+<p class="ja">ただ、マウスでの結果が「テストコースを走らせた試作車」だとしたら、ヒトのデータはまだ「実験室のベンチで部品の挙動を確かめた段階」に近い。臨床応用やヒトの寿命への効果については、この論文の射程外だ。</p>
+<p class="en">But if the mouse results are &ldquo;a prototype car driven on a test course,&rdquo; the human data is still closer to &ldquo;the stage of checking how the parts behave on a laboratory bench.&rdquo; Clinical application, and effects on human lifespan, lie outside this paper&rsquo;s range.</p>
+<h2 class="ja">Blog 051「ブレーキを外す」vs 今回「時計を巻き戻す」</h2>
+<h2 class="en">Blog 051 &ldquo;Releasing the Brake&rdquo; vs. This Study &ldquo;Rewinding the Clock&rdquo;</h2>
+<p class="ja">当ブログの読者であれば、以前取り上げた Blog 051 の記事を思い出すかもしれない。Blog 051 で扱ったのは、老化酵素15-PGDHを阻害することで、再生の「ブレーキを外す」という方式だった。</p>
+<p class="en">Readers of this blog may recall the Blog 051 article we covered earlier. Blog 051 dealt with a method of &ldquo;releasing the brake&rdquo; on regeneration by inhibiting the aging enzyme 15-PGDH.</p>
+<p class="ja">今回の Altos Labs の研究は、介入するレイヤーがまったく異なる。</p>
+<p class="en">This Altos Labs study intervenes at a completely different layer.</p>
+<figure>
+<svg viewBox="0 0 760 322" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="介入レイヤーの対比図。Blog 051は老化酵素15-PGDHを阻害してブレーキを外す方式、今回の研究は転写因子OSKを老化細胞で発現させて時計を巻き戻す方式">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="306" fill="#E7F0F2"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#0E2A30" text-anchor="middle">介入するレイヤーが違う：ブレーキを外す vs 時計を巻き戻す</text>
+<rect x="30" y="56" width="700" height="104" rx="8" fill="#FFFFFF" stroke="#5A6A7D" stroke-width="1.5"/>
+<rect x="30" y="56" width="700" height="36" rx="8" fill="#5A6A7D"/>
+<rect x="30" y="78" width="700" height="14" fill="#5A6A7D"/>
+<text x="46" y="80" font-size="14" font-weight="bold" fill="#FFFFFF">Blog 051 ― 15-PGDH阻害（酵素への介入）</text>
+<text x="46" y="118" font-size="13" fill="#1C2733">方式：老化酵素15-PGDHを阻害する</text>
+<text x="46" y="143" font-size="13" fill="#1C2733">狙い：再生の「ブレーキを外す」</text>
+<rect x="30" y="176" width="700" height="104" rx="8" fill="#FFFFFF" stroke="#0E2A30" stroke-width="1.5"/>
+<rect x="30" y="176" width="700" height="36" rx="8" fill="#E8C33C"/>
+<rect x="30" y="198" width="700" height="14" fill="#E8C33C"/>
+<text x="46" y="200" font-size="14" font-weight="bold" fill="#0E2A30">今回の研究 ― OSK標的化発現（転写因子への介入）</text>
+<text x="46" y="238" font-size="13" fill="#1C2733">方式：転写因子（OSK）を老化細胞で発現させる</text>
+<text x="46" y="263" font-size="13" fill="#1C2733">狙い：細胞の時計を「巻き戻す」／ 核は Cdkn2a（p16）プロモーターによる「標的化」</text>
+<text x="380" y="300" font-size="12" fill="#5A6A7D" text-anchor="middle">どちらが上かではなく、まったく違うレイヤーから同時に攻めている</text>
+</g></svg>
+<figcaption><span class="ja">図2：介入レイヤーの対比。Blog 051は酵素のブレーキを外し、本研究は転写因子で時計を巻き戻す</span><span class="en">Figure 2: Contrasting layers of intervention. Blog 051 releases an enzyme&rsquo;s brake; this study rewinds the clock with transcription factors</span></figcaption>
+</figure>
+<p class="ja">車で例えるなら、Blog 051 は「踏みっぱなしになっていたブレーキペダルから足を離す」アプローチであり、今回の研究は「メーターの針そのものを逆回しにする」アプローチだ。</p>
+<p class="en">In car terms, Blog 051 is the approach of &ldquo;taking your foot off a brake pedal that had been pressed down the whole time,&rdquo; while this study is the approach of &ldquo;turning the meter&rsquo;s needle itself backwards.&rdquo;</p>
+<p class="ja">どちらが上かという話ではない。酵素を阻害して本来の再生力を邪魔するブレーキを外すのか、転写因子を使って細胞の状態そのものを部分的に巻き戻すのか――研究の現場では、まったく違うレイヤーから同時に攻め込んでいる。</p>
+<p class="en">This is not a question of which is superior. Do you inhibit an enzyme to release the brake that was holding back the body&rsquo;s innate regenerative power, or do you use transcription factors to partially rewind the cell&rsquo;s state itself? In research labs, the assault is being mounted simultaneously from entirely different layers.</p>
+<p class="ja">そして「時計を巻き戻す」という強力なカードを切るからこそ、全身に雑に使うのではなく、「老化・ストレス状態の細胞（Cdkn2a発現細胞）だけでスイッチを入れる」という精密な標的化が不可欠になってくる。2024年9月のマウス論文という冷静な前提を置いたうえでも、この設計のスマートさだけは、いま読み返しても十分に面白い。</p>
+<p class="en">And precisely because it plays the powerful card of &ldquo;rewinding the clock,&rdquo; precise targeting &mdash; &ldquo;switching it on only in cells in an aged or stressed state (Cdkn2a-expressing cells)&rdquo; &mdash; becomes essential, rather than using it crudely across the whole body. Even with the sober premise that this is a mouse paper from September 2024, the smartness of this design alone remains thoroughly fascinating when reread today.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> この論文の発明は若返り因子そのものではなく、「老化した細胞の玄関先でだけ荷物を開ける」という配達の設計にある。ただしヒトではまだ試験管の中の話。</span><span class="en"><strong>Editor&rsquo;s One-Liner:</strong> The invention of this paper lies not in the rejuvenation factors themselves, but in a delivery design that opens the package only at the doorstep of aged cells. For humans, though, it is still a story inside a test tube.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Sahu SK et al.「Targeted partial reprogramming of age-associated cell states improves markers of health in mouse models of aging」Science Translational Medicine（2024年9月11日、Vol.16、eadg1777）</span><span class="en">Sahu SK et al., &ldquo;Targeted partial reprogramming of age-associated cell states improves markers of health in mouse models of aging,&rdquo; Science Translational Medicine (September 11, 2024, Vol. 16, eadg1777)</span> <a href="https://doi.org/10.1126/scitranslmed.adg1777">doi.org/10.1126/scitranslmed.adg1777</a> ／ <a href="https://pubmed.ncbi.nlm.nih.gov/39259812/">PubMed</a></li>
+<li><span class="ja">紹介投稿：exosome（@exosome）のX投稿</span><span class="en">Introducing post: exosome (@exosome) on X</span> <a href="https://x.com/exosome/status/2128180034817110168">x.com/exosome/status/2128180034817110168</a></li>
+<li><span class="ja">関連記事：<a href="../cartilage-gerozyme/">Blog 051 ― 老化酵素15-PGDH阻害の話</a></span><span class="en">Related: <a href="../cartilage-gerozyme/">Blog 051 &mdash; on inhibiting the aging enzyme 15-PGDH</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 074 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../internal-ai-team/">Blog 073 「60個の謎エージェント」より「確実に稼ぐ6個のシステム」——社内AIチーム作りは"技術"ではなく"採用と損益と責任分担"の設計だ</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../internal-ai-team/">Blog 073 &ldquo;Six Systems That Provably Earn&rdquo; Beat &ldquo;60 Mystery Agents&rdquo;</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
