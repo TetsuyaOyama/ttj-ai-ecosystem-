@@ -426,6 +426,19 @@ table.cmp[data-active="sgp32"] td[data-col="sgp32"] { background: var(--ttj-acce
 
 <main id="main-area" role="tabpanel" tabindex="-1">
 
+  <section class="block" id="kitchen-embed" aria-labelledby="h-kitchen-emb" hidden>
+    <div class="wrap">
+      <h2 id="h-kitchen-emb">まずアニメーションでつかむ ― クルマ向け eSIM ができて、つながるまで</h2>
+      <p class="note">M2M向け・IoT向けの eSIM が、製造されてクルマに載り、回線として開通し、電波でつながるまでを約2分20秒で。<a href="midnight-esim-kitchen.html">MIDNIGHT eSIM KITCHEN を単独のページで開く</a>　／　<a href="rsp-three-ways.html">続編：eSIMの遠隔書き換え</a></p>
+      <iframe src="midnight-esim-kitchen.html?embed=1" title="アニメーション解説：MIDNIGHT eSIM KITCHEN" loading="lazy" allow="fullscreen" style="display:block;width:100%;max-width:960px;margin:0 auto;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0){f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+    </div>
+  </section>
+  <script>
+  (function(){var el=document.getElementById('kitchen-embed'),tl=document.querySelector('.tablist');if(!el||!tl)return;
+    function upd(){var s=tl.querySelector('.tab[aria-selected="true"]'),id=s&&s.getAttribute('data-id');el.hidden=!(id==='sgp02'||id==='sgp32')}
+    try{new MutationObserver(upd).observe(tl,{attributes:true,subtree:true,attributeFilter:['aria-selected']})}catch(e){}tl.addEventListener('click',function(){setTimeout(upd,0)});upd()})();
+  </script>
+
   <section class="block" aria-labelledby="h-arch">
     <div class="wrap">
       <h2 id="h-arch">1. アーキテクチャ図</h2>
