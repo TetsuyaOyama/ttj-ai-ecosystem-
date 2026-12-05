@@ -1,0 +1,91 @@
+/* host3d.css — 3D 専用の演出の枠（クラス t3-…）。演出 02 の枠（mf-…）と同じ見た目・同じ寸法。値は mf-… の CSS に合わせてある */
+#content-area .t3-scene{position:relative;width:100vw;margin:clamp(20px,3vw,36px) 0 clamp(20px,4vw,40px);margin-left:calc(50% - 50vw);background:var(--g-void,#020806);border-top:1px solid var(--g-line-strong,#1f5c44);border-bottom:1px solid var(--g-line,#154030)}
+.t3-scene .t3-stage{position:relative;width:100%;height:85vh;height:85svh;min-height:380px;max-height:900px;overflow:hidden}
+.t3-scene canvas{display:block;width:100%;height:100%;background:#020806}
+.t3-scene .t3-hud{position:absolute;left:clamp(10px,2vw,24px);top:clamp(10px,2vw,22px);display:grid;gap:5px;min-width:170px;max-width:calc(100% - 300px);box-sizing:border-box;padding:9px 12px 10px;background:rgba(2,8,6,.78);border:1px solid var(--g-line-strong,#1f5c44);border-left:2px solid var(--g-green,#00ff85);font-family:var(--df-font-mono);pointer-events:none;z-index:3}
+.t3-scene .t3-hud-k{font-size:12px;letter-spacing:.2em;color:var(--g-green-t,#7cffbe)}
+.t3-scene .t3-hud-stage{font-family:var(--df-font-sans);font-size:15px;letter-spacing:.14em;color:var(--g-mint,#c9ffe4)}
+.t3-scene .t3-hud-bar{display:block;height:3px;background:var(--g-line,#154030);overflow:hidden}
+.t3-scene .t3-hud-bar i{display:block;height:100%;background:var(--g-green,#00ff85);transform-origin:left;transform:scaleX(0);box-shadow:0 0 8px rgba(0,255,133,.7)}
+.t3-scene .t3-hud-steps{display:flex;flex-wrap:wrap;gap:2px 8px;margin:0;padding:0;list-style:none;font-size:12px;letter-spacing:.04em;color:var(--df-text-dim,#7fa391)}
+.t3-scene .t3-hud-steps li.past{color:var(--g-teal,#2fe6c8)}.t3-scene .t3-hud-steps li.on{color:var(--g-lime,#c8ff3d)}
+.t3-scene .t3-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;max-width:var(--df-wide,1160px);margin:0 auto;padding:12px clamp(16px,3vw,32px)}
+.t3-scene .t3-actions{display:flex;flex-wrap:wrap;gap:10px}
+.t3-scene .t3-actions .df-btn{min-height:44px;font-size:14px}
+.t3-scene .t3-full{font-size:12.5px;letter-spacing:.04em;color:var(--g-teal,#2fe6c8);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(47,230,200,.5)}
+.t3-scene .t3-full:hover{color:var(--g-mint,#c9ffe4);text-decoration-color:currentColor}
+.t3-scene .t3-frame{position:absolute;inset:0;pointer-events:none;z-index:2}
+.t3-scene .t3-frame i{position:absolute;width:22px;height:22px;border:1px solid rgba(124,255,190,.55)}
+.t3-scene .t3-frame i:nth-child(1){left:8px;top:8px;border-width:1px 0 0 1px}.t3-scene .t3-frame i:nth-child(2){right:8px;top:8px;border-width:1px 1px 0 0}
+.t3-scene .t3-frame i:nth-child(3){left:8px;bottom:8px;border-width:0 0 1px 1px}.t3-scene .t3-frame i:nth-child(4){right:8px;bottom:8px;border-width:0 1px 1px 0}
+.t3-scene .t3-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.45;z-index:1}
+.t3-scene .t3-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 105% at 42% 50%,rgba(0,3,4,0) 52%,rgba(0,3,4,.5) 100%);z-index:1}
+/* 建造モニター（お手本の HUD。右上。色は ttj の緑系） */
+.t3-scene .t3-mon{position:absolute;right:clamp(10px,2vw,24px);top:clamp(10px,2vw,22px);width:min(238px,calc(50% - 16px));padding:9px 12px 10px;background:rgba(2,8,6,.78);border:1px solid var(--g-line-strong,#1f5c44);border-right:2px solid var(--g-green,#00ff85);font-family:var(--df-font-sans);color:var(--g-mint,#c9ffe4);pointer-events:none;z-index:3;line-height:1.45}
+.t3-scene .t3-mon[hidden]{display:none}
+.t3-scene .t3-mon-k{font-family:var(--df-font-mono);font-size:10px;letter-spacing:.22em;color:var(--g-green-t,#7cffbe)}
+.t3-scene .t3-mon-row{overflow:hidden}
+.t3-scene .t3-mon-row.aux{border-top:1px dashed rgba(124,255,190,.22);margin-top:7px;padding-top:6px}
+.t3-scene .t3-mon-l{font-size:12px;line-height:15px;color:var(--df-text-dim,#7fa391);margin-top:3px}
+.t3-scene .t3-mon-row.aux .t3-mon-l{font-size:11px;margin-top:0}
+.t3-scene .t3-mon-v{line-height:34px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t3-scene .t3-mon-v b{font-weight:700;font-size:30px;color:var(--g-lime,#c8ff3d)}
+.t3-scene .t3-mon-v u{text-decoration:none;font-size:15px;color:var(--g-lime,#c8ff3d);margin-left:2px}
+.t3-scene .t3-mon-row.aux .t3-mon-v{line-height:24px}
+.t3-scene .t3-mon-row.aux .t3-mon-v b{font-size:17px;color:#fff}
+.t3-scene .t3-mon-row.aux .t3-mon-v u{font-size:11px;color:var(--df-text-dim,#7fa391)}
+.t3-scene .t3-mon-bar{height:4px;background:rgba(124,255,190,.14);margin-top:4px;overflow:hidden}
+.t3-scene .t3-mon-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--g-green,#00ff85),var(--g-lime,#c8ff3d))}
+.t3-scene .t3-mon-n{font-size:11px;line-height:15px;color:var(--g-mint,#c9ffe4);opacity:.85;overflow:hidden;max-height:0}
+.t3-scene .t3-mon-st{overflow:hidden;max-height:0;opacity:0}
+.t3-scene .t3-mon-st div{border-top:1px dashed rgba(124,255,190,.22);margin-top:7px;padding-top:6px;font-size:12px;line-height:16px;color:#b9f2c6;white-space:nowrap}
+.t3-scene .t3-mon-st i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#57e389;box-shadow:0 0 8px rgba(87,227,137,.9);margin-right:7px;vertical-align:1px}
+/* キーワード字幕（下の中央。お手本の 6 語のうち、その演出の分だけ） */
+.t3-scene .t3-kw{position:absolute;left:0;right:0;bottom:clamp(14px,4vw,52px);text-align:center;opacity:0;pointer-events:none;line-height:1.5;padding:20px 12px 16px;background:radial-gradient(ellipse at center,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 62%);z-index:3}
+.t3-scene .t3-kw-w{font-family:var(--df-font-sans);font-weight:700;font-size:clamp(20px,3.6vw,46px);color:var(--g-mint,#c9ffe4);text-shadow:0 0 18px rgba(0,255,133,.4),0 2px 8px rgba(0,0,0,.85);letter-spacing:.1em}
+.t3-scene .t3-kw-w small{font-size:.6em;color:var(--g-green-t,#7cffbe);letter-spacing:.05em}
+.t3-scene .t3-kw-r{width:120px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,rgba(0,255,133,.85),transparent)}
+.t3-scene .t3-kw-s{font-family:var(--df-font-sans);font-size:clamp(12px,1.33vw,17px);color:#eef3fa;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.6)}
+/* 3D が使えないときの静止のパネル（枠の高さは変えない） */
+.t3-scene .t3-fallback{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:radial-gradient(90% 80% at 50% 45%,#07201a 0%,#020806 72%);font-family:var(--df-font-sans)}
+.t3-scene .t3-fallback[hidden]{display:none}
+.t3-scene .t3-fb-k{font-family:var(--df-font-mono);font-size:12px;letter-spacing:.2em;color:var(--g-green-t,#7cffbe)}
+.t3-scene .t3-fb-t{margin:0;font-size:clamp(24px,4vw,40px);letter-spacing:.12em;color:var(--g-mint,#c9ffe4);font-weight:700}
+.t3-scene .t3-fb-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:4px 0;padding:0;list-style:none;font-family:var(--df-font-mono);font-size:13px;color:var(--g-teal,#2fe6c8)}
+.t3-scene .t3-fb-steps li{padding:2px 8px;border:1px solid var(--g-line-strong,#1f5c44);background:rgba(0,255,133,.05)}
+.t3-scene .t3-fb-d{margin:0;max-width:36em;font-size:14px;line-height:1.8;color:var(--df-text,#c8e0d3)}
+.t3-scene .t3-fb-n{margin:0;font-size:12.5px;letter-spacing:.04em;color:var(--df-text-dim,#7fa391)}
+.t3-scene[data-gl="none"] .t3-hud,.t3-scene[data-gl="none"] .t3-mon,.t3-scene[data-gl="none"] .t3-kw,.t3-scene[data-gl="none"] canvas,.t3-scene[data-gl="none"] .t3-replay{display:none}
+@media (max-width:700px){
+ .t3-scene .t3-stage{height:78vh;height:78svh}.t3-scene .t3-hud{min-width:0;max-width:calc(100% - 206px);padding:6px 9px 7px;gap:3px}.t3-scene .t3-hud-steps{display:none}.t3-scene .t3-hud-k{font-size:12px;letter-spacing:.12em}.t3-scene .t3-hud-stage{font-size:14px}
+ .t3-scene .t3-mon{width:min(176px,calc(50% - 12px));padding:6px 9px 7px}.t3-scene .t3-mon-k{display:none}.t3-scene .t3-mon-l{font-size:11px;margin-top:0}
+ .t3-scene .t3-mon-v{line-height:28px}.t3-scene .t3-mon-v b{font-size:24px}.t3-scene .t3-mon-v u{font-size:13px}.t3-scene .t3-mon-n{display:none}
+ .t3-scene .t3-mon-row.aux{margin-top:4px;padding-top:4px}.t3-scene .t3-mon-row.aux .t3-mon-l{font-size:10.5px}.t3-scene .t3-mon-row.aux .t3-mon-v b{font-size:14px}
+ .t3-scene .t3-mon-st div{font-size:11px;margin-top:4px;padding-top:4px;white-space:normal}
+ .t3-scene .t3-tag-b{padding:2px 5px 3px}.t3-scene .t3-tag-l{font-size:11px}.t3-scene .t3-tag .t3-mk{font-size:9.5px}.t3-scene .t3-tag.no-m{display:none}
+ .t3-scene .t3-legend{font-size:11px;line-height:1.8}.t3-scene .t3-legend .t3-mk{font-size:11px}
+}
+/* 考証の印（§13-2）：実機あり＝緑、研究段階＝青緑、構想＝琥珀、可視化＝灰 */
+.t3-mk{display:inline-block;font-family:var(--df-font-sans);font-weight:700;font-size:11px;letter-spacing:.02em;white-space:nowrap;line-height:1.3}
+.t3-mk.mk-a{color:#7cffbe}.t3-mk.mk-b{color:#5fe3e0}.t3-mk.mk-c{color:#ffc766}.t3-mk.mk-d{color:#aeb8b3}
+.t3-mk.sm{font-size:10.5px;margin-left:3px}
+.t3-scene .t3-hud-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.t3-scene .t3-hud-mk:empty{display:none}
+.t3-scene .t3-legend{margin:0;padding:8px clamp(16px,3vw,32px) 0;max-width:var(--df-wide,1160px);margin-left:auto;margin-right:auto;font-size:12px;line-height:1.9;color:var(--df-text-dim,#7fa391)}
+.t3-scene .t3-legend .t3-mk{font-size:12px;margin-left:6px}
+.t3-scene .t3-legend .t3-mk:first-child{margin-left:0}
+/* 名札：3D の位置に小さな点を置き、そこから短い線で名札を出す。主役を隠さない大きさ */
+.t3-scene .t3-tags{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.t3-scene .t3-tag{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform,opacity}
+.t3-scene .t3-tag-dot{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#c9ffe4;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 8px rgba(124,255,190,.9)}
+.t3-scene .t3-tag-b{position:absolute;display:flex;flex-direction:column;gap:1px;white-space:nowrap;padding:3px 7px 4px;background:rgba(2,8,6,.74);border:1px solid rgba(124,255,190,.45);font-family:var(--df-font-sans);line-height:1.3}
+.t3-scene .t3-tag-l{font-size:12.5px;color:var(--g-mint,#c9ffe4);letter-spacing:.03em}
+.t3-scene .t3-tag-b::before{content:"";position:absolute;width:16px;height:1px;background:rgba(124,255,190,.7)}
+.t3-scene .t3-tag.d-ur .t3-tag-b{left:16px;bottom:16px}.t3-scene .t3-tag.d-ur .t3-tag-b::before{left:-16px;bottom:-1px;width:18px;transform-origin:right;transform:rotate(-45deg);left:-13px;bottom:-7px}
+.t3-scene .t3-tag.d-ul .t3-tag-b{right:16px;bottom:16px}.t3-scene .t3-tag.d-ul .t3-tag-b::before{right:-13px;bottom:-7px;transform:rotate(45deg)}
+.t3-scene .t3-tag.d-dr .t3-tag-b{left:16px;top:16px}.t3-scene .t3-tag.d-dr .t3-tag-b::before{left:-13px;top:-7px;transform:rotate(45deg)}
+.t3-scene .t3-tag.d-dl .t3-tag-b{right:16px;top:16px}.t3-scene .t3-tag.d-dl .t3-tag-b::before{right:-13px;top:-7px;transform:rotate(-45deg)}
+@media print{.t3-scene{display:none!important}}
+body.t3-view .ttj-reading-dock{opacity:0!important;pointer-events:none!important;transform:translateY(8px)}
+html.ttj-past-cover body.t3-view:not(.mf-view):not(.col-view) .ttj-reading-dock,html.ttj-past-cover body.t3-view:not(.mf-view):not(.col-view) .ttj-reading-dock.is-away{opacity:0!important;pointer-events:none!important;transform:translateY(8px)!important}
+/* 演出ボタンの列：5 つに増えたので、枠の中・幅 700 以下では段階名を省いて番号だけにする（表紙の列と同じ。名前は title に残る） */
+@media (max-width:700px){.ttj-snum-bar.in-scene .ttj-snum-btn i.ttj-snum-short{display:none}.ttj-snum-bar.in-scene .ttj-snum-btn{min-height:30px;padding:3px 7px}.ttj-snum-bar.in-scene{gap:4px}}

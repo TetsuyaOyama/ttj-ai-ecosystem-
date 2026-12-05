@@ -1,0 +1,37 @@
+/* cfg-orbital-factory.js — 3D 専用の枠の定義。演出 04「軌道工場」（§13-5）。印は §13-2、名札は考証チェック §3-3。 */
+TTJ3DHost.define({
+ key:'orbital',id:'orbital-factory',scene:'orbital-factory',global:'__orbital',hash:'#orbital-factory',after:'#mercury-dismantle',skipHref:'#dyson-swarm',
+ kicker:'ORBITAL FACTORY',title:'軌道工場',
+ stages:[[0,'荷を受ける','構想'],[8,'工場の全景'],[17,'太陽炉','研究段階'],[24,'酸素と金属に分ける','研究段階'],[32,'ケイ素と薄膜','研究段階'],[41,'基板と枠、組み立て','構想'],[50,'検査と出荷','構想'],[56,'編隊で周回','構想']],end:60,still:59.8,doneName:'稼働中',
+ aria:'軌道工場の構想画（演出）',
+ alt:'水星の高い軌道で、荷を網で受け止め、太陽炉で溶かし、酸素と金属に分け、薄膜と基板を作ってパネルに組み、出荷する工場ステーションの構想画。軸を太陽に向け、熱いものは日なた、冷やしたいものは大きな日よけの陰に並ぶ。',
+ desc:'水星から撃ち出された荷が、水星から数万キロの高い軌道の工場で受け止められる。工場は軸を太陽に向け、熱いものは日なたに、冷やしたいものは大きな日よけの陰に並ぶ。太陽炉で岩を溶かして酸素と金属に分け、薄膜と基板を作り、パネルに組んで出荷する。工場そのものは構想で、まだどこにも無い。',
+ keywords:[
+  {at:9.0,dur:4.4,word:'日なたと日よけの陰',sub:'熱いものは日なたに、冷やしたいものは日よけの陰に。軸を太陽に向けて並べる'},
+  {at:18.0,dur:4.4,word:'太陽炉',sub:'鏡で光を集めて岩を溶かす。水星は日射が地球の約5〜11倍'},
+  {at:44.4,dur:4.4,word:'地球から来る部品',sub:'制御用のチップなどの精密な部品は、地球から運ぶ前提'}],
+ tags:[
+  {id:'slugs',at:1.2,end:5.2,label:'水星からの荷',mark:'構想',dir:'ur',m:0},
+  {id:'net',at:4.4,end:8,label:'荷の受け網',mark:'構想',dir:'ul'},
+  {id:'shade',at:8.4,end:12,label:'多層の日よけ',mark:'実機あり',dir:'ur'},
+  {id:'mirror',at:9.6,end:13.2,label:'集光鏡の船',mark:'構想',dir:'ul',m:0},
+  {id:'furnace',at:10.8,end:14.6,label:'太陽炉',mark:'研究段階',dir:'ur',m:0},
+  {id:'drum',at:12.2,end:16,label:'溶融電解（回転槽）',mark:'研究段階',dir:'dl'},
+  {id:'radiator',at:13.2,end:16.6,label:'放熱板（赤外線）',mark:'実機あり',dir:'dr',m:0},
+  {id:'ring',at:14.4,end:17,label:'磁場シールド',mark:'構想',dir:'ur',m:0},
+  {id:'furnace',at:17.6,end:23.4,label:'太陽炉',mark:'研究段階',dir:'ur'},
+  {id:'beam',at:18.6,end:23.4,label:'光の通り道',mark:'可視化',dir:'ul'},
+  {id:'drum',at:24.6,end:31.4,label:'溶融電解（回転槽）',mark:'研究段階',dir:'ur'},
+  {id:'o2',at:26,end:31.4,label:'酸素タンク',mark:'研究段階',dir:'ul'},
+  {id:'radiator2',at:28.4,end:31.8,label:'赤外線（色は可視化）',mark:'可視化',dir:'ul',m:0},
+  {id:'ingot',at:32.8,end:37.6,label:'銀色のケイ素',mark:'研究段階',dir:'ul'},
+  {id:'film',at:34.6,end:40.6,label:'薄膜ライン',mark:'構想',dir:'ur'},
+  {id:'press',at:41.6,end:46,label:'基板と枠の成形',mark:'研究段階',dir:'ul'},
+  {id:'dock',at:43,end:49.6,label:'組み立てドック',mark:'構想',dir:'ur'},
+  {id:'supply',at:45,end:49.8,label:'地球から：電子部品',mark:'',dir:'dr'},
+  {id:'inspect',at:50.4,end:54,label:'検査と較正',mark:'構想',dir:'ul'},
+  {id:'port',at:52,end:55.8,label:'パネル出荷口',mark:'構想',dir:'ur'},
+  {id:'stream',at:56.6,end:60,label:'パネルの流れ',mark:'構想',dir:'ur'},
+  {id:'minis',at:57,end:60,label:'増えた工場',mark:'構想',dir:'ul'}],
+ toc:{title:'軌道工場（演出）',order:1.3}
+});

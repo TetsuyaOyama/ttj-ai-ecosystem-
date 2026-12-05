@@ -1,0 +1,146 @@
+/* player.css — 再生ページ（play.html）の見た目。ttj の緑系（地 #020806、主役 #00ff85、明るい緑 #7cffbe、青緑 #2fe6c8、文字 #e6f5ec）。外部フォント・外部画像なし */
+:root{--bg:#020806;--g:#00ff85;--gt:#7cffbe;--teal:#2fe6c8;--ink:#e6f5ec;--dim:#8fb3a1;--line:#1f5c44;--line2:#154030;--lime:#c8ff3d;--amber:#ffc24a;--grey:#9aa7a0;--mint:#c9ffe4;
+ --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;--mono:ui-monospace,Menlo,Consolas,"Noto Sans Mono CJK JP",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--mint)}
+.wrap{max-width:min(1100px,max(640px,calc(68vh*1.7778 + 24px)));margin:0 auto;padding:14px 12px 36px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:13px;margin-bottom:10px}
+.kicker{color:var(--gt);font-family:var(--mono);font-size:12px;letter-spacing:.2em;font-weight:700}
+h1{font-size:20px;line-height:1.5;margin:4px 0 10px;text-wrap:balance;letter-spacing:.02em}
+h1 small{display:block;font-size:13px;font-weight:500;color:var(--dim);letter-spacing:.04em;margin-top:2px}
+/* 舞台 */
+.stage{position:relative;width:100%;margin:0 auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;--u:11px}
+.stage-in{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.stage-in canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:pointer;background:#020806}
+.stage-in::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 105% at 42% 50%,rgba(0,3,4,0) 55%,rgba(0,3,4,.45) 100%);z-index:1}
+.big{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;background:rgba(2,8,6,.42);border:0;color:var(--mint);font-family:var(--sans);font-size:max(40px,calc(var(--u)*6));cursor:pointer;text-shadow:0 0 24px rgba(0,255,133,.5)}
+.big span{font-size:max(12px,calc(var(--u)*1.3));letter-spacing:.12em;color:var(--gt);text-shadow:none}
+.big[hidden]{display:none}
+.stage[data-m="nogl"] .big{top:auto;height:36%;background:linear-gradient(transparent,rgba(2,8,6,.7));font-size:max(30px,calc(var(--u)*4.4))}
+.stage[data-m="nogl"] .p-nogl{padding-bottom:30%}
+.big:disabled{cursor:progress}
+.big:focus-visible,.fsclose:focus-visible{outline:2px solid var(--g);outline-offset:-4px}
+.fsclose{display:none;position:absolute;top:10px;right:10px;z-index:8;width:44px;height:44px;border-radius:22px;border:1px solid var(--g);background:rgba(2,8,6,.75);color:var(--mint);font-size:22px;cursor:pointer}
+.stage.fsx .fsclose{display:block}
+/* 舞台の上の表示（大きさは --u＝舞台の幅の 1% で決める） */
+.p-hud{position:absolute;left:calc(var(--u)*1.4);top:calc(var(--u)*1.2);z-index:3;display:grid;gap:calc(var(--u)*.4);min-width:calc(var(--u)*15);max-width:calc(100% - var(--u)*3);padding:calc(var(--u)*.9) calc(var(--u)*1.2);background:rgba(2,8,6,.78);border:1px solid var(--line);border-left:2px solid var(--g);font-family:var(--mono);pointer-events:none}
+.p-hud-k{font-size:max(9px,calc(var(--u)*1.05));letter-spacing:.18em;color:var(--gt)}
+.p-hud-stage{font-family:var(--sans);font-size:max(11px,calc(var(--u)*1.35));letter-spacing:.12em;color:var(--mint)}
+.p-hud-bar{display:block;height:3px;background:var(--line2);overflow:hidden}
+.p-hud-bar i{display:block;height:100%;background:var(--g);transform-origin:left;transform:scaleX(0);box-shadow:0 0 8px rgba(0,255,133,.7)}
+.p-hud-steps{display:flex;flex-wrap:wrap;gap:2px calc(var(--u)*.8);margin:0;padding:0;list-style:none;font-family:var(--sans);font-size:max(9px,calc(var(--u)*1.05));color:var(--dim)}
+.p-hud-steps li.past{color:var(--teal)}.p-hud-steps li.on{color:var(--lime)}
+.p-clock{position:absolute;right:calc(var(--u)*1.4);top:calc(var(--u)*1.2);z-index:4;padding:calc(var(--u)*.4) calc(var(--u)*.9);background:rgba(2,8,6,.7);border:1px solid var(--line2);font-family:var(--mono);font-size:max(10px,calc(var(--u)*1.2));color:var(--mint);font-variant-numeric:tabular-nums;pointer-events:none}
+/* 印（バッジ）：実機あり＝緑、研究段階＝青緑、構想＝琥珀、可視化＝灰 */
+.bd{display:inline-block;font-family:var(--sans);font-style:normal;font-weight:700;letter-spacing:.04em;line-height:1.35;padding:0 .45em;border:1px solid currentColor;border-radius:3px;white-space:nowrap}
+.bd[data-b="実機あり"]{color:var(--g);background:rgba(0,255,133,.1)}
+.bd[data-b="研究段階"]{color:var(--teal);background:rgba(47,230,200,.1);border-style:dashed}
+.bd[data-b="構想"]{color:var(--amber);background:rgba(255,194,74,.1)}
+.bd[data-b="可視化"]{color:var(--grey);background:rgba(154,167,160,.1);border-style:dotted}
+.p-hud-stage .bd{font-size:.7em;margin-left:.7em;vertical-align:.1em}
+/* 建造モニター（演出 03 以降。右上、時刻の下） */
+.p-mon{position:absolute;right:calc(var(--u)*1.4);top:calc(var(--u)*4);z-index:3;width:min(calc(var(--u)*23),calc(50% - var(--u)*2));padding:calc(var(--u)*.8) calc(var(--u)*1.1);background:rgba(2,8,6,.78);border:1px solid var(--line);border-right:2px solid var(--g);font-family:var(--sans);color:var(--mint);pointer-events:none;line-height:1.45}
+.p-mon[hidden]{display:none}
+.p-mon-k{font-family:var(--mono);font-size:max(8px,calc(var(--u)*.9));letter-spacing:.2em;color:var(--gt)}
+.p-mon-row{overflow:hidden}
+.p-mon-row.aux{border-top:1px dashed rgba(124,255,190,.22);margin-top:calc(var(--u)*.6);padding-top:calc(var(--u)*.5)}
+.p-mon-l{font-size:max(9px,calc(var(--u)*1.1));line-height:1.35;color:var(--dim)}
+.p-mon-v{font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.p-mon-v b{font-weight:700;font-size:max(15px,calc(var(--u)*2.7));color:var(--lime)}
+.p-mon-v u{text-decoration:none;font-size:max(10px,calc(var(--u)*1.3));color:var(--lime);margin-left:2px}
+.p-mon-row.aux .p-mon-v b{font-size:max(11px,calc(var(--u)*1.55));color:#fff}
+.p-mon-row.aux .p-mon-v u{font-size:max(9px,calc(var(--u)*1));color:var(--dim)}
+.p-mon-bar{height:4px;background:rgba(124,255,190,.14);margin-top:3px;overflow:hidden}
+.p-mon-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--g),var(--lime))}
+.p-mon-n{font-size:max(9px,calc(var(--u)*1));line-height:1.4;color:var(--mint);opacity:.85;overflow:hidden;max-height:0}
+.p-mon-st{overflow:hidden;max-height:0;opacity:0}
+.p-mon-st div{border-top:1px dashed rgba(124,255,190,.22);margin-top:calc(var(--u)*.6);padding-top:calc(var(--u)*.5);font-size:max(9px,calc(var(--u)*1.1));color:#b9f2c6;white-space:nowrap}
+.p-mon-st i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#57e389;box-shadow:0 0 8px rgba(87,227,137,.9);margin-right:6px}
+/* キーワード字幕（下の中央） */
+.p-kw{position:absolute;left:0;right:0;bottom:calc(var(--u)*3);z-index:3;text-align:center;opacity:0;pointer-events:none;line-height:1.5;padding:calc(var(--u)*1.5) calc(var(--u)*1) calc(var(--u)*1.2);background:radial-gradient(ellipse at center,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 62%)}
+.p-kw-w{font-weight:700;font-size:max(16px,calc(var(--u)*3.6));color:var(--mint);text-shadow:0 0 18px rgba(0,255,133,.4),0 2px 8px rgba(0,0,0,.85);letter-spacing:.1em}
+.p-kw-w small{font-size:.6em;color:var(--gt);letter-spacing:.05em}
+.p-kw-r{width:calc(var(--u)*10);height:1px;margin:calc(var(--u)*.7) auto;background:linear-gradient(90deg,transparent,rgba(0,255,133,.85),transparent)}
+.p-kw-s{font-size:max(10px,calc(var(--u)*1.45));color:#eef3fa;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.6)}
+.stage.fsx .p-kw{bottom:calc(var(--u)*11)}
+/* 名札（3D の位置に付くラベル。シーンが labels(t, env) を持つときだけ） */
+.p-labels{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.p-lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:max(10px,calc(var(--u)*1.2));line-height:1.35;color:var(--mint);will-change:transform,opacity}
+.p-lb::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+.p-lb-t{display:inline-flex;align-items:center;gap:.5em;margin:calc(var(--u)*-2.2) 0 0 calc(var(--u)*1.2);padding:.15em .6em;background:rgba(2,8,6,.78);border:1px solid var(--line);border-left:2px solid var(--g)}
+.p-lb.l .p-lb-t{margin-left:0;transform:translateX(calc(-100% - var(--u)*1.2))}
+/* 読み込み中・3D が使えないとき */
+.p-load{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:max(11px,calc(var(--u)*1.4));letter-spacing:.2em;color:var(--gt);background:rgba(2,8,6,.55);pointer-events:none}
+.p-load[hidden]{display:none}
+.p-nogl{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1);padding:calc(var(--u)*3);text-align:center;background:radial-gradient(90% 80% at 50% 45%,#07201a 0%,#020806 72%)}
+.p-nogl[hidden]{display:none}
+.p-nogl b{font-size:max(15px,calc(var(--u)*2.6));color:var(--mint);letter-spacing:.06em}
+.p-nogl p{margin:0;max-width:34em;font-size:max(11px,calc(var(--u)*1.5));line-height:1.8;color:var(--ink)}
+.p-nogl .st{font-family:var(--mono);font-size:max(10px,calc(var(--u)*1.2));letter-spacing:.14em;color:var(--teal)}
+/* 全画面中の字幕（舞台の中に出す） */
+.fscap{display:none;position:absolute;left:0;right:0;bottom:calc(var(--u)*1.6);z-index:7;text-align:center;pointer-events:none}
+.fscap span{display:inline-block;max-width:92%;padding:calc(var(--u)*.5) calc(var(--u)*1.4);background:rgba(2,8,6,.72);border-radius:6px;font-weight:700;font-size:max(14px,calc(var(--u)*2.3));line-height:1.6;color:#fff;text-shadow:0 1px 4px #000}
+.fscap span:empty{display:none}
+.stage.fsx .fscap{display:block}
+.stage:fullscreen{width:100%;max-width:none;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;background:#000}
+.stage:fullscreen .stage-in{width:min(100vw,177.78vh);width:min(100vw,177.78dvh)}
+/* 擬似全画面（Fullscreen API が使えない端末）。縦向きでは舞台を 90 度回して横長に使う */
+.stage.fsx{width:auto;max-width:none;position:fixed;inset:0;z-index:9999;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage.fsx .stage-in{flex:none;width:min(100vw,177.78vh);width:min(100vw,177.78dvh)}
+@media (orientation:portrait){.stage.fsx:not(:fullscreen) .stage-in{width:min(100vh,177.78vw);width:min(100dvh,177.78vw);transform:rotate(90deg)}}
+/* 字幕・場面名 */
+.scene{min-height:1.6em;margin:10px 2px 2px;color:var(--gt);font-weight:700;font-size:14px}
+.scene .bd{font-size:11.5px;margin-left:.6em;vertical-align:.05em}
+.scene em{font-style:normal;color:var(--dim);font-weight:500;font-size:12px;margin-left:.8em;letter-spacing:.04em}
+.cap{min-height:3.4em;margin:0 2px;font-size:18px;line-height:1.7;font-weight:700;text-wrap:pretty;color:#fff}
+/* 操作列 */
+.ctl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ctl button{flex:none;min-width:48px;height:44px;border-radius:10px;border:1px solid var(--g);background:transparent;color:var(--mint);font-family:var(--sans);font-size:16px;font-weight:700;cursor:pointer}
+.ctl button:hover:not(:disabled){background:rgba(0,255,133,.12)}
+.ctl button:focus-visible,input:focus-visible,summary:focus-visible,.pn a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.ctl button:disabled{cursor:not-allowed;opacity:.8}
+input[type=range]{flex:1;min-width:0;accent-color:var(--g);height:44px}
+.ctl button[aria-pressed]{padding:0 14px;font-size:14px}
+.ctl button[aria-pressed="false"]{border-color:var(--line);color:var(--dim)}
+.time{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px;flex:none}
+.vst{font-size:12.5px;color:var(--dim);min-width:0}
+.ctl.sw{flex-wrap:wrap}
+/* 注意の囲み・説明 */
+.mute{margin:10px 2px 0;padding:10px 12px;border:1px solid var(--g);border-radius:10px;color:var(--mint);font-size:14px;line-height:1.7;font-weight:700;background:rgba(0,255,133,.05)}
+.note{color:var(--dim);font-size:13px;line-height:1.85;margin:12px 2px 0}
+.note p{margin:0 0 .7em}
+.note .bd{font-size:11.5px;margin:0 .15em}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:.2em 0 .8em}
+.legend span{display:inline-flex;align-items:center;gap:.4em}
+/* 台本の全文・前後・一覧 */
+details.script{margin:14px 2px 0;border:1px solid var(--line2);border-radius:10px;background:rgba(0,255,133,.03)}
+details.script summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;color:var(--gt)}
+details.script ol{margin:0;padding:2px 14px 12px 34px;font-size:14px;line-height:1.8;color:var(--ink)}
+details.script li{margin:.35em 0}
+details.script li.on{color:#fff;background:rgba(0,255,133,.1);box-shadow:-8px 0 0 rgba(0,255,133,.1)}
+details.script li small{display:block;color:var(--teal);font-size:12px;letter-spacing:.08em}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;margin:18px 2px 0;font-size:14px}
+.pn a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--mint)}
+.pn a:hover{border-color:var(--g);background:rgba(0,255,133,.08)}
+.pn .none{visibility:hidden}
+.lst{list-style:none;margin:10px 2px 0;padding:0;display:grid;gap:8px}
+.lst a,.lst .soon{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:rgba(0,255,133,.03)}
+.lst a:hover{border-color:var(--g);background:rgba(0,255,133,.09)}
+.lst a.cur{border-color:var(--g)}
+.lst .soon{opacity:.55;border-style:dashed}
+.lst .no{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gt)}
+.lst b{font-size:16px;letter-spacing:.04em}
+.lst .tg{font-size:13px;color:var(--dim);line-height:1.6}
+.lst .du{font-size:12px;color:var(--teal)}
+h2.sub{font-size:14px;letter-spacing:.1em;color:var(--gt);margin:26px 2px 0;font-weight:700}
+footer{margin:26px 2px 0;font-size:13px;color:var(--dim)}
+.intro{margin:6px 2px 0;font-size:14px;line-height:1.8;color:var(--ink)}
+noscript p{padding:14px;border:1px solid var(--g);border-radius:10px}
+/* スマホを横向きにしたとき：説明を隠して舞台を大きく */
+@media (orientation:landscape) and (max-height:520px){.wrap{max-width:none}.stage{width:min(100%,calc(80vh*1.7778))}h1,.kicker,.note,.mute,.top,.pn,details.script,h2.sub,.lst,footer{display:none}.wrap{padding:6px 10px}.cap{font-size:16px;min-height:1.7em}.scene{display:none}}
+@media (max-width:600px){.p-hud-steps{display:none}.p-clock{top:calc(var(--u)*1.2)}}
+@media (max-width:560px){h1{font-size:18px}.cap{font-size:17px}.ctl{gap:8px}.ctl button[aria-pressed]{padding:0 10px}.stage{border-radius:8px}.vst{flex-basis:100%}}
+@media print{.stage,.ctl{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
