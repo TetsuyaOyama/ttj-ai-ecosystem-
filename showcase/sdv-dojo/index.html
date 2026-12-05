@@ -1208,6 +1208,10 @@ html[data-theme="dark"] section.sdv-chapter > p,html[data-theme="dark"] #hero .l
 <!-- ============ 06 SMS ============ -->
 <section id="sms" class="sdv-chapter sdv-foundation" data-sdv-chapter="6" data-track="foundation">
   <h2><small>CHAPTER 06</small>SMSの移行 ― 四つの運ばれ方</h2>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="../core-network/sms-journey.html">SMSの旅（約2分）</a></p>
+  <iframe src="../core-network/sms-journey.html?embed=1" title="アニメーション解説：SMSの旅" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
   <aside class="intro" aria-label="この章で分かること"><div class="intro-h"><b>この章で分かること</b><span class="mins">所要時間の目安　約12分</span></div><ul><li>SMSの四つの運ばれ方（CS・SGs・IP・NAS）の違い</li><li>方式ごとの経路と、見るべきノード</li><li>MT-SMS（SGs方式）の流れと「届かない」の見方</li></ul></aside>
   <p>SMSは1980年代生まれの最長老サービスだが、驚くべきことに<b>中身の書式（TPDU）はほぼ不変</b>のまま、<b>運び方だけが世代ごとに変わってきた</b>。M2M/IoT機器ではSMSがIoT端末の遠隔起動（ウェイクアップ）等に今も現役なので、この四方式の区別は必修である。ボタンで切り替えて経路の違いを見よ。</p>
   <div class="btnrow" id="smsBtns">
