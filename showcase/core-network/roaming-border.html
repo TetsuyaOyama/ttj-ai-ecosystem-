@@ -50,7 +50,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 <p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
 <p class="note">画面をタップで再生・一時停止。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
 <footer>
-  <a href="../esim-rsp/midnight-esim-kitchen.html">▶ MIDNIGHT eSIM KITCHEN</a>　｜　<a href="../core-network/core-network-day.html">▶ コアネットワークの一日</a>　｜　<a href="../core-network/packet-journey.html">▶ データの旅</a>　｜　<a href="../esim-rsp/rsp-three-ways.html">▶ eSIMの遠隔書き換え</a>　｜　<a href="../core-network/core-4g-to-5g.html">▶ 4Gから5Gへ</a><br>
+  <a href="../esim-rsp/midnight-esim-kitchen.html">▶ MIDNIGHT eSIM KITCHEN</a>　｜　<a href="../core-network/core-network-day.html">▶ コアネットワークの一日</a>　｜　<a href="../core-network/packet-journey.html">▶ データの旅</a>　｜　<a href="../esim-rsp/rsp-three-ways.html">▶ eSIMの遠隔書き換え</a>　｜　<a href="../core-network/core-4g-to-5g.html">▶ 4Gから5Gへ</a>　｜　<a href="../core-network/volte-call.html">▶ VoLTEの通話1本</a><br>
   <a href="./index.html">コアネットワーク講義に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
   © TTJ
   <p class="analytics-note" data-analytics-note hidden></p>
@@ -140,6 +140,23 @@ function meter(px,py,label,v,on){for(let i=0;i<4;i++){const h=8+i*7,lit=v>i/4+.0
 function zz(px,py,u,a=1){for(let i=0;i<3;i++){const p=((u*.4)+i/3)%1;txt('z',px+p*46,py-p*70,20+p*18,DIM,{a:(1-p)*a,w:900})}}
 function title(main,sub,a,o={}){txt(o.k||'',640,o.y?o.y-78:162,24,o.kc||GOLD,{w:700,a,glow:o.kc||GOLD});txt(main,640,o.y||240,o.size||72,INK,{w:900,a,glow:BLUE,blur:30});txt(sub,640,(o.y||240)+70,26,GOLD2,{w:700,a})}
 function endcard(u,t,main,sub){const g=x.createRadialGradient(640,330,40,640,330,720);g.addColorStop(0,'#0f2140');g.addColorStop(1,'#04070f');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<60;i++)circ(rnd(i)*W,rnd(i+50)*H,rnd(i+7)*1.5+.4,'#dfe8ff',{a:(.3+.6*Math.abs(Math.sin(t+i)))*.7});txt(main,640,300,56,INK,{w:900,a:seg(u,.4,1.4),glow:BLUE,blur:26});txt(sub,640,376,26,GOLD2,{w:700,a:seg(u,1.2,2.2)});txt('TTJ',640,640,22,GOLD,{w:900,a:seg(u,2,3)})}
+// ---------- shared pictograms (added for later films) ----------
+function person(px,py,label,col,a=1){circ(px,py-34,18,col,{stroke:1,lw:3,a,glow:col});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px,py+26,34,Math.PI*1.12,Math.PI*1.88);x.stroke();x.restore();if(label)txt(label,px,py+44,18,INK,{w:900,a})}
+function coins(px,py,n,col,a=1){for(let i=0;i<n;i++){x.save();x.globalAlpha*=a;x.fillStyle='rgba(8,16,30,.95)';x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=8;x.beginPath();x.ellipse(px,py-i*9,24,9,0,0,7);x.fill();x.stroke();x.restore()}}
+function bank(px,py,label,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(px-64,py-30);x.lineTo(px,py-66);x.lineTo(px+64,py-30);x.closePath();x.stroke();x.strokeRect(px-60,py+30,120,12);for(let i=0;i<4;i++)x.strokeRect(px-48+i*30,py-24,10,50);x.restore();if(label)txt(label,px,py+64,18,INK,{w:900,a})}
+function axes(x0,y0,w,h,xl,yl,a=1){line(x0,y0,x0,y0-h,DIM,2,{a});line(x0,y0,x0+w,y0,DIM,2,{a});if(xl)txt(xl,x0+w+8,y0-14,15,DIM,{al:'right',w:700,a});if(yl)txt(yl,x0-8,y0-h-16,15,DIM,{al:'left',w:700,a})}
+function curve(fn,x0,x1,col,a=1,lw=4,n=60){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=12;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const px=x0+(x1-x0)*i/n,py=fn(px);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+function card(px,py,w,h,col,a=1,glow=1){rr(px,py,w,h,16,{fill:'rgba(8,16,30,.94)',stroke:col,lw:3,a,glow:glow?col:null,blur:14})}
+function big(s,px,py,size,col,a=1){txt(s,px,py,size,col,{w:900,a,glow:col,blur:20})}
+// ---------- motherboard (PC films) ----------
+const MB={sock:[560,190,130,130],mem:[730,160,120,210],m2:[540,360,190,30],pcie:[470,430,330,26],p24:[862,220,22,110],p8:[470,126,90,22],io:[436,150,26,180],chip:[760,470,70,70]};
+const MBN={sock:'CPUソケット',mem:'メモリスロット',m2:'M.2 スロット',pcie:'拡張スロット',p24:'電源 24ピン',p8:'CPU用電源',io:'背面の端子',chip:'チップセット'};
+function mobo(t,hl,o={}){const a0=o.a??1;rr(430,110,460,480,10,{fill:'#0d2622',stroke:GREEN,lw:3,a:a0});for(let i=0;i<9;i++)line(450+i*50,120,450+i*50,580,'rgba(143,211,166,.08)',1,{a:a0});
+  for(const k in MB){const r=MB[k],on=hl===k||hl==='all',a=a0*(!hl||on?1:.4),c=on?GOLD:'#8793a8',f=o.fill&&o.fill[k];
+    if(k==='mem'){for(let i=0;i<4;i++){rr(r[0]+i*30,r[1],18,r[3],3,{fill:f&&i%2===1?TEAL:'rgba(8,16,30,.95)',stroke:on?GOLD:'#8793a8',lw:2.5,a,glow:on?GOLD:null})}}
+    else rr(r[0],r[1],r[2],r[3],k==='sock'?8:4,{fill:f?f:'rgba(8,16,30,.95)',stroke:c,lw:on?3.5:2.5,a,glow:on?GOLD:null});
+    if(k==='sock'&&!f)for(let i=0;i<6;i++)for(let j=0;j<6;j++)circ(r[0]+20+i*18,r[1]+20+j*18,2,'#8793a8',{a:a*.7})}}
+function mlabel(k,sub,px,py,a=1){pill(MBN[k]+(sub?'：'+sub:''),px,py,GOLD,{a,size:18})}
 
 const TAG3=['ROAMING ACROSS THE BORDER',GREEN];
 function border(a=1){line(640,150,640,540,'rgba(245,241,227,.35)',2,{dash:[10,10],a});line(640,440,640,540,'#c9ced8',6,{a});for(let i=0;i<6;i++)rr(560+i*28,452,28,12,0,{fill:i%2?'#F0756A':'#F5F1E3',a});rr(596,392,88,40,8,{fill:'rgba(6,12,24,.92)',stroke:INK,lw:2,a});txt('国境',640,413,20,INK,{w:900,a});txt('A国（ホーム網）',320,660,20,GOLD2,{w:900,a});txt('B国（訪問網）',960,660,20,TEAL,{w:900,a});line(0,628,636,628,GOLD,3,{a:a*.7});line(644,628,W,628,TEAL,3,{a:a*.7})}
