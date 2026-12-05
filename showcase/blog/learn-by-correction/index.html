@@ -69,7 +69,7 @@ td .en,li .en{margin-top:6px}
 <main><div class="wrap">
 <figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
 
-<p class="lead ja">X（旧Twitter）で、msclz氏（@mscizzz）が投稿した記事「Learn Anything So Fast People Think You're Cheating（あまりに速く学ぶので、人はズルをしていると思う）」（<a href="https://x.com/mscizzz/status/2127138717294883261">status/2127138717294883261</a>）が話題を呼んでいる。面白いのは、その反響の内訳だ。約88.8万回表示され、2,200いいねに対して、ブックマークは8,800件。実にいいねの4倍である。「これはすごい、あとでちゃんと読もう」と保存した人が大勢いるわけだが、実のところ、この記事が最も容赦なく斬り捨てているのが、「保存して勉強した気になる」という態度そのものなのだ。</p>
+<p class="lead ja">X（旧Twitter）で、msclz氏（@mscizzz）が投稿した記事「Learn Anything So Fast People Think You're Cheating（あまりに速く学ぶので、人はズルをしていると思う）」（<a href="https://x.com/mscizzz/<a href="https://x.com/mscizzz/status/2127138717294883261">status/2127138717294883261</a>"><a href="https://x.com/mscizzz/status/2127138717294883261">status/2127138717294883261</a></a>）が話題を呼んでいる。面白いのは、その反響の内訳だ。約88.8万回表示され、2,200いいねに対して、ブックマークは8,800件。実にいいねの4倍である。「これはすごい、あとでちゃんと読もう」と保存した人が大勢いるわけだが、実のところ、この記事が最も容赦なく斬り捨てているのが、「保存して勉強した気になる」という態度そのものなのだ。</p>
 <p class="lead en">An X article by msclz (@mscizzz), “Learn Anything So Fast People Think You’re Cheating,” is making the rounds — and the breakdown of its reception is the funny part. Some 888,000 views, 2,200 likes, and 8,800 bookmarks: four times the likes. Crowds of people saved it thinking “this is great, I’ll read it properly later” — yet the attitude this article cuts down most mercilessly is precisely “saving it and feeling like you studied.”</p>
 <p class="ja">記事の中核にある主張は、拍子抜けするほどシンプルで、同時に耳が痛い。学ぶ速度は「勉強した量」ではなく、「直された（訂正された）回数」で決まる。速く学ぶ人は、頭が良いから速いのではない。自分が「知らないこと」を露呈する、あの不快な行為を厭わないだけなのである。さて、今週あなたが「勉強した時間」ではなく、「誰かに直された回数」は、何回でしたか？</p>
 <p class="en">The core claim is almost anticlimactically simple, and it stings: you do not learn at the speed you study — you learn at the speed you get corrected. Fast learners are not fast because they are smart. They simply do not mind the uncomfortable act of exposing what they don’t know. So—not how many hours you studied this week, but how many times you were actually corrected: what's your number?</p>
@@ -154,7 +154,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
@@ -165,4 +165,5 @@ td .en,li .en{margin-top:6px}
 
 <p class="view-counter" data-view-counter hidden></p>
 <script defer src="../../counter.js"></script>
-</body></html>
+</body>
+</html>
