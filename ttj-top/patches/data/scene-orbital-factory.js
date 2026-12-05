@@ -13,7 +13,7 @@ T3.register('orbital-factory',{build:build});
 
 var DEFS=[{id:'A',dur:8},{id:'B',dur:9},{id:'C',dur:7},{id:'D',dur:8},{id:'E',dur:9},{id:'F',dur:9},{id:'G',dur:6},{id:'H',dur:4}];
 var CAMS={
- A:{p0:[110,-400,760],p1:[330,-175,250],g0:[60,-440,0],g1:[245,-128,0],w:[900,230],wp:[520,170]},
+ A:{p0:[110,-400,760],p1:[330,-175,250],g0:[60,-420,0],g1:[245,-96,0],w:[900,230],wp:[520,170]},
  B:{p0:[470,170,610],p1:[-380,210,640],g0:[200,0,0],g1:[-300,0,0],w:[1000,1100],wp:[620,760]},
  C:{p0:[470,300,300],p1:[330,140,215],g0:[250,70,0],g1:[205,70,0],w:[300,220],wp:[200,170]},
  D:{p0:[-40,90,420],p1:[-170,130,320],g0:[-70,0,0],g1:[-100,10,0],w:[230,230],wp:[150,150]},
@@ -353,7 +353,7 @@ var drones=[],ships=[];
  var shipPos=[[FX+55,-150,40,.5],[DKX-60,-88,-10,1.7],[FX-30,-190,-40,.2],[-300,92,60,1.1],[DRX+30,130,-150,0],[FX+110,40,80,.9]];
  shipPos.slice(0,mob?4:6).forEach(function(p,i){var s=D.makeShip(K,L,1.05);s.position.set(p[0],p[1],p[2]);s.rotation.y=p[3];ST.add(s);ships.push({g:s,base:new V3(p[0],p[1],p[2]),ph:i*1.9})});
  var dm=new THREE.MeshStandardMaterial({color:0xcfd5dc,metalness:.5,roughness:.4,envMapIntensity:.5});
- for(var i=0;i<(mob?8:16);i++){var g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(1.6,1,1.6),dm);g.add(b);var l=lamp(g,0,.8,0,3.6,0xfff0d0,.95);ST.add(g);
+ for(var i=0;i<(mob?12:28);i++){var g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(1.6,1,1.6),dm);g.add(b);var l=lamp(g,0,.8,0,3.6,0xfff0d0,.95);ST.add(g);
   var zone=[[DKX,0,0,70],[FLX,0,0,70],[DRX,0,0,90],[FX,0,0,70],[RGX,0,0,95]][i%5];drones.push({g:g,c:zone,ph:i*2.3,w:(i%2?-1:1)*(.25+.05*(i%4)),y:(i*13%40)-20})}
 })();
 function updateDrones(t){
@@ -382,6 +382,29 @@ function updateSlugs(t){
  slugs.instanceMatrix.needsUpdate=true;
 }
 
+/* ===== 陰の中の灯り：暗い陰を、小さな光の対比で見せる（作業灯・通路の窓の列・緑の表示灯・炉の橙の窓・蒸着の点・検査灯）。固定の位置 ===== */
+(function(){
+ var rng=K.mulberry32(77),dotTex=K.canvasTex(32,32,function(g){var r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.7)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,32,32)},{linear:true});
+ function pts(list,col,size,op){var geo=new THREE.BufferGeometry(),arr=new Float32Array(list.length*3),i;for(i=0;i<list.length;i++){arr[i*3]=list[i][0];arr[i*3+1]=list[i][1];arr[i*3+2]=list[i][2]}
+  geo.setAttribute('position',new THREE.BufferAttribute(arr,3));var p=new THREE.Points(geo,new THREE.PointsMaterial({color:col,size:size,map:dotTex,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true}));p.frustumCulled=false;p.userData.noShadow=true;ST.add(p);return p}
+ var work=[],win=[],grn=[],org=[],blu=[],i,k;
+ /* 作業灯：棟のまわりにまばらに */
+ for(i=0;i<(mob?40:90);i++){var ax=-90-rng()*600,a=rng()*Math.PI*2,r=45+rng()*70;work.push([ax,Math.cos(a)*r,Math.sin(a)*r])}
+ /* 精錬棟の通路の窓：円筒の面に、帯のように並ぶ */
+ for(k=0;k<3;k++)for(i=0;i<22;i++){var aa=i/22*Math.PI*2;win.push([DRX-34+k*34,Math.cos(aa)*59,Math.sin(aa)*59])}
+ /* 薄膜ライン・成形・ドックの通路の窓 */
+ for(i=0;i<16;i++){win.push([FLX-60+i*8,34,26]);win.push([FLX-60+i*8,34,-26]);win.push([PRX-30+i*3.6,24,24])}
+ for(i=0;i<12;i++){win.push([DKX-50+i*9,H0()+4,56]);win.push([DKX-50+i*9,-H0()-4,-56])}
+ function H0(){return 54}
+ /* 緑の表示灯：構造物の縁に */
+ for(i=0;i<30;i++){grn.push([-140-i*20,(i%2?1:-1)*(38+(i*7)%20),(i%3-1)*30])}
+ /* 炉と精錬の橙の窓、溶けた金属の流れ */
+ for(i=0;i<14;i++){org.push([DRX+(i%7)*9-27,Math.cos(i)*60,Math.sin(i)*60]);org.push([FLX+(i-7)*3,0,-10])}
+ for(i=0;i<10;i++)org.push([FLX-40+i*8,-8,0]);
+ /* 蒸着の青白い点（電子ビームの点）と検査灯 */
+ for(i=0;i<5;i++)blu.push([FLX-20+i*10,0,0]);blu.push([DKX+30,30,40]);blu.push([DKX-20,-30,40]);
+ pts(work,0xfff0d0,mob?7:6,.9);pts(win,0xffd9a0,mob?5:4,.8);pts(grn,0x59ff9a,mob?8:7,.95);pts(org,0xff8a2a,mob?9:8,.95);pts(blu,0xcfe9ff,mob?16:14,1);
+})();
 /* ===== 軌道に沿って増える工場（最後の引き）：同じ形の小さな複製を、水星の軌道に沿って並べる ===== */
 var minis=new THREE.Group();scene.add(minis);minis.visible=false;var BANDSRC=[];
 (function(){
@@ -457,7 +480,7 @@ function monitor(t){
  return {rows:[
   {id:'recv',big:true,label:'受け取った荷（累計・想定）',text:D.fmtNum(recv*12),unit:'t',bar:0,a:ss((t-bA.start-1.4)/.8),note:'数字は説明のための想定。実測ではありません',na:fadeWin(t,bA.start+2,bA.start+7,.6)},
   {id:'o2',label:'取り出した酸素（累計・想定）',text:D.fmtNum(o2),unit:'t',a:ss((t-bD.start-.6)/.8),note:'岩の中の酸素を取り出す方法が研究されている',na:fadeWin(t,bD.start+1,bD.start+6,.6)},
-  {id:'panel',label:'出荷したパネル（累計・想定）',text:D.fmtNum(pn),unit:'枚',a:ss((t-bG.start-3.2)/.8),note:'組み上がったパネルを、軌道へ送り出す想定',na:fadeWin(t,bG.start+3.6,bG.start+7.5,.6)}
+  {id:'panel',label:'出荷したパネル（累計・想定）',text:D.fmtNum(pn),unit:'枚',a:ss((t-bG.start-3.2)/.8),note:'組み上がったパネルを、太陽のまわりの持ち場へ送り出す想定',na:fadeWin(t,bG.start+3.6,bG.start+7.5,.6)}
  ]};
 }
 function dispose(){var rr=K.renderer;if(rr){rr.shadowMap.enabled=false}}

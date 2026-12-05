@@ -368,7 +368,7 @@ function monitor(t){
  var rock=clamp((t-b3.start)*ROCK_RATE,0,(B.total-b3.start)*ROCK_RATE),shots=Math.floor(Math.max(0,t-b5.start-.6)*SHOT_RATE);
  return {rows:[
   {id:'rock',big:true,label:'掘り出した岩（累計・想定）',text:D.fmtNum(rock),unit:'t',bar:0,a:fadeWin(t,b3.start,B.total+3,.8),note:'数字は説明のための想定。実測ではありません',na:fadeWin(t,b3.start+.3,b3.start+5,.6)},
-  {id:'shot',label:'射出した荷（累計・想定）',text:D.fmtNum(shots),unit:'個',a:ss((t-b5.start-.4)/.8),note:'同じ大きさの塊を、電磁レールで撃ち出す想定',na:fadeWin(t,b5.start+.8,b5.start+5.5,.6)}
+  {id:'shot',label:'射出した荷（累計・想定）',text:D.fmtNum(shots),unit:'個',a:ss((t-b5.start-.4)/.8),note:'同じ大きさの塊を、電磁レールで打ち出す想定',na:fadeWin(t,b5.start+.8,b5.start+5.5,.6)}
  ]};
 }
 return {scene:scene,camera:camera,update:update,monitor:monitor,project:project,dispose:function(){}};

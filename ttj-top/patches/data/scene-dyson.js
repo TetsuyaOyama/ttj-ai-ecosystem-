@@ -163,9 +163,9 @@ function fadeWin(t,a,b,f){return ss((t-a)/f)*(1-ss((t-b)/f))}
 function monitor(t){
  var rate=CAPTURE_FINAL*stats.eff,pf=ss((t-firstArrival)/.9),bu=beamU(t);
  return {rows:[
-  {id:'rate',big:true,label:'太陽エネルギー取得率',text:rate<10?rate.toFixed(2):rate.toFixed(1),unit:'%',bar:rate/CAPTURE_FINAL,a:1,note:'想定の数字。太陽の光を、どれだけ電気に変えられているか',na:fadeWin(t,.8,5,.6)},
+  {id:'rate',big:true,label:'太陽エネルギー取得率',text:rate<10?rate.toFixed(2):rate.toFixed(1),unit:'%',bar:rate/CAPTURE_FINAL,a:1,note:'想定の数字。太陽の光のうち、群れが受け止めている割合',na:fadeWin(t,.8,5,.6)},
   {id:'panel',label:'稼働パネル',text:D.fmtCount(stats.eff*PANELS_TOTAL),unit:'枚',a:pf,note:'想定の数字。太陽のまわりで働く、光を受ける板の数',na:fadeWin(t,firstArrival+.3,firstArrival+5,.6)}
- ],status:{text:'送電は構想（宇宙での実証は小さな規模）',a:bu}};
+ ],status:{text:'送電は構想（2023年の宇宙での実証は小さな規模）',a:bu}};
 }
 return {scene:scene,camera:camera,update:update,monitor:monitor,project:project,dispose:function(){}};
 }

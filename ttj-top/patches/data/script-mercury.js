@@ -4,7 +4,7 @@
 TTJPLAY.define("mercury-dismantle",{
  kicker:"SCENE 03 / MERCURY DISMANTLING",
  title:"水星解体",
- tagline:"掘って、砕いて、撃ち出す",
+ tagline:"掘って、砕いて、打ち出す",
  stretch:1.6,
  end:40,still:39.9,
  stages:[[0, "接近"], [6, "採掘と選鉱", "構想"], [15, "荷にする", "構想"], [22, "電磁射出", "構想"], [31, "弧を描く荷", "構想"], [36, "自己複製", "構想"]],
@@ -15,9 +15,9 @@ TTJPLAY.define("mercury-dismantle",{
   {at:17.4,end:24.59,text:"表面の岩は、マグネシウムとケイ素が主役。鉄の大半は核にある。"},
   {at:24.6,end:34.6,text:"選んだ岩は、地表では金属にせず、同じ大きさの塊に固める。精錬は軌道の工場で行う想定。"},
   {at:35.8,end:42.9,text:"1970年代、月向けに考えられた電磁射出の水星版。",say:"せんきゅうひゃくななじゅうねんだい、つきむけに考えられた、電磁射出の、水星版。"},
-  {at:43.2,end:49.92,text:"長いレールを通電の光が走り、荷が次々に撃ち出される。"},
-  {at:50.4,end:57.83,text:"荷は山なりに飛び、頂点でいちばん遅くなる。先に工場の光。"},
-  {at:58,end:64.48,text:"機械が機械を作る、という構想。設備が地表に増えていく。"}
+  {at:43.2,end:49.92,text:"長いレールを通電の光が走り、荷が次々に打ち出される。"},
+  {at:50.4,end:57.4,text:"荷は山なりに飛び、頂点でいちばん遅くなる。先に工場の光。"},
+  {at:57.7,end:63.9,text:"機械が機械を作る構想。設備が地表に増えていく。"}
  ],
  cues:[{at:0.3,name:'swell'},{at:9.8,name:'rumble'},{at:14,name:'thud'},{at:24.5,name:'ignite'},{at:27,name:'hum'},{at:35.5,name:'rail'},{at:39,name:'launch'},{at:42.6,name:'launch'},{at:46,name:'launch'},{at:50.3,name:'swell'},{at:57.8,name:'lock'},{at:60.4,name:'lock'},{at:63,name:'chime'}]
 });

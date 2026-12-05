@@ -4,7 +4,7 @@
   SCENES  : 演出ごとの、読み込むファイルのキー（three と kit は全演出の前に必ず読む）。cfg は、枠（host3d）の定義で、index.html に残す。
 MODE は apply.py が external / inline のどちらかに設定する。"""
 import os
-VERSION = '47a'
+VERSION = '47b'
 FILES = [
     ('three',        'three.r128.min.js', 'three.r128.min.js'),
     ('kit',          'kit.js',            'ttj3d-kit.js'),

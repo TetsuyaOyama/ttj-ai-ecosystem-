@@ -34,7 +34,7 @@ function sceneHTML(cfg,skipHref){
  +'<div class="t3-fallback" hidden><span class="t3-fb-k">'+esc(cfg.kicker)+'</span><h3 class="t3-fb-t">'+esc(cfg.title)+'</h3>'
  +'<ol class="t3-fb-steps">'+cfg.stages.map(function(s){return '<li>'+esc(s[1])+mkHTML(s[2],'sm')+'</li>'}).join('')+'</ol>'
  +'<p class="t3-fb-d">'+esc(cfg.desc)+'</p><p class="t3-fb-n">この演出は、WebGL が使える環境で再生できます。</p></div></div>'
- +'<p class="t3-legend">考証の印：<b class="t3-mk mk-a">【実機あり】</b>実際に使われている <b class="t3-mk mk-b">【研究段階】</b>実験や小さな試作がある <b class="t3-mk mk-c">【構想】</b>机上の設計 <b class="t3-mk mk-d">【可視化】</b>見えないものを色や線で見せている。未来の構想を含む想像図です。</p>'
+ +'<p class="t3-legend">考証の印：<b class="t3-mk mk-a">【実機あり】</b>同じ仕組みが実際の宇宙機で使われている（大きさは別） <b class="t3-mk mk-b">【研究段階】</b>実験や小さな試作まで <b class="t3-mk mk-c">【構想】</b>まだ実現していない考え <b class="t3-mk mk-d">【可視化】</b>見えないものを色や線で見せている。未来の構想を含む想像図です。</p>'
  +'<div class="t3-bar"><div class="t3-actions"><button type="button" class="df-btn t3-replay">もう一度見る ↻</button><a class="df-btn t3-skip" href="'+esc(skipHref)+'">演出を飛ばす ↓</a></div>'
  +(cfg.extraHtml||'')+'</div></section>';
 }
