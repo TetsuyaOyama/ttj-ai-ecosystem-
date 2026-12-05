@@ -137,20 +137,21 @@ function readyList(){return P.order.filter(function(o){return o.ready&&P.scenes[
 /* ================= 一覧 ================= */
 function renderList(note){
  document.title='音と読み上げつきで見る — 演出の一覧';
- var h='<div class="top"><a href="../index.html">← トップページへ戻る</a></div><div class="kicker">TTJ3D / SCENES</div><h1>音と読み上げつきで見る — 演出の一覧</h1>';
+ var back='../index.html#'+((P.order[0]&&P.order[0].anchor)||'cg-films');
+ var h='<div class="top"><a href="'+back+'">← トップページへ戻る</a></div><div class="kicker">TTJ3D / SCENES</div><h1>音と読み上げつきで見る — 演出の一覧</h1>';
  if(note)h+='<p class="mute">'+esc(note)+'</p>';
- h+='<p class="intro">トップページの CG の演出を、効果音・音楽・読み上げ・字幕つきで、ゆっくり見るためのページです。見たい演出を選んでください。</p><ul class="lst">';
+ h+='<p class="intro">トップページの CG の演出を、効果音・音楽・読み上げ・字幕つきで、ゆっくり見るためのページです。見たい演出を選んでください。</p><ul class="lst pst">';
  P.order.forEach(function(o){
   var S=o.ready&&P.scenes[o.id]?resolve(o.id):null;
-  if(S)h+='<li><a href="'+linkTo(o.id)+'"><span class="no">SCENE '+esc(o.num)+'</span><b>'+esc(S.title)+'</b><span class="tg">'+esc(S.tagline)+'</span><span class="du">'+esc(P.durText(S.D))+'</span></a></li>';
+  if(S)h+='<li><a href="'+linkTo(o.id)+'"><span class="ph"><img src="posters/'+esc(o.id)+'.webp" width="960" height="540" alt="" loading="lazy" decoding="async"><i class="pl" aria-hidden="true">▶</i><em>'+esc(P.durText(S.D))+'</em></span><span class="no">SCENE '+esc(o.num)+'</span><b>'+esc(S.title)+'</b><span class="tg">'+esc(S.tagline)+'</span></a></li>';
   else h+='<li><div class="soon"><span class="no">SCENE '+esc(o.num)+'</span><b>'+esc(o.title)+'</b><span class="tg">準備中</span></div></li>';
  });
- h+='</ul><footer><a href="../index.html">← トップページへ戻る</a></footer>';
+ h+='</ul><footer><a href="'+back+'">← トップページへ戻る</a></footer>';
  app.innerHTML=h;
 }
 
 /* ================= 演出の再生ページ ================= */
-function renderScene(S){
+function renderScene(S,opts){
  document.title=S.title+' | 音と読み上げつきで見る';
  var rl=readyList(),ci=-1;rl.forEach(function(o,i){if(o.id===S.id)ci=i});
  var prev=ci>0?rl[ci-1]:null,next=ci>=0&&ci<rl.length-1?rl[ci+1]:null;
@@ -168,6 +169,8 @@ function renderScene(S){
  +'<div class="p-labels" id="lbs" aria-hidden="true"></div>'
  +'<div class="p-load" id="ld">LOADING …</div>'
  +'<div class="p-nogl" id="nogl" hidden><span class="st">'+esc(S.kicker)+'</span><b>この端末では CG を再生できません</b><p>'+esc(S.desc||S.tagline)+'</p><p>字幕と読み上げ、効果音と音楽だけで、最後まで聞くことができます。下の「読み上げだけ再生」を押してください。</p></div>'
+ +'<div class="p-end" id="pend" hidden>'+(next?'<a class="endb primary" id="nextb" href="'+linkTo(next.id)+'"><span>次の演出へ ▶</span><small>'+esc(next.num)+' '+esc((P.scenes[next.id]&&resolve(next.id).title)||next.title)+'</small></a><button type="button" class="endb" id="againb">もう一度 ↻</button>'
+ :'<button type="button" class="endb primary" id="againb"><span>最初から ↻</span></button><a class="endb" id="homeb" href="../index.html#'+esc(S.anchor)+'">← トップへ戻る</a>')+'</div>'
  +'<div class="fscap" aria-hidden="true"><span id="fscap"></span></div>'
  +'<button type="button" class="big" id="big" disabled aria-label="再生"><div id="bigi">…</div><span id="bigs">読み込み中</span></button>'
  +'<button type="button" class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div></div>'
@@ -185,15 +188,16 @@ function renderScene(S){
    :'<li><div class="soon"><span class="no">SCENE '+esc(o.num)+'</span><b>'+esc(o.title)+'</b><span class="tg">準備中</span></div></li>'}).join('')+'</ul>'
  +'<footer><a href="../index.html#'+esc(S.anchor)+'">← トップページへ戻る</a></footer>';
  app.innerHTML=h;
- run(S);
+ run(S,opts||{});
 }
 
 /* ================= (3)(4)(5) 画面・時計・3D ================= */
-function run(S){
+function run(S,opts){
+ var offs=[];function on(t,ev,fn){t.addEventListener(ev,fn);offs.push(function(){t.removeEventListener(ev,fn)})}
  var cv=$('c'),stage=$('stage'),sin=$('sin'),big=$('big'),bigi=$('bigi'),bigs=$('bigs'),pp=$('pp'),bar=$('bar'),tm=$('tm'),clk=$('clk'),capEl=$('cap'),fscap=$('fscap'),sceneEl=$('scene'),
   hst=$('hst'),hbar=$('hbar'),hsteps=[].slice.call($('hsteps').children),mon=$('mon'),lbs=$('lbs'),ld=$('ld'),nogl=$('nogl'),sndB=$('snd'),voB=$('vo'),vst=$('vst'),
-  kws=[].slice.call(sin.querySelectorAll('.p-kw')),scrLi=[].slice.call($('scr').querySelectorAll('li')),scr=$('scr');
- var d0=P.scenes[S.id],started=false,D=S.D,t=0,playing=false,last=0,mode='loading',view=null,dirty=true,raf=0,ended=false,lastCapI=-2,lastStage=-1,lastLi=-1,monRows={},monSt=null,lbEls={},
+  pend=$('pend'),kws=[].slice.call(sin.querySelectorAll('.p-kw')),scrLi=[].slice.call($('scr').querySelectorAll('li')),scr=$('scr');
+ var dead=false,d0=P.scenes[S.id],started=false,D=S.D,t=0,playing=false,last=0,mode='loading',view=null,dirty=true,raf=0,ended=false,lastCapI=-2,lastStage=-1,lastLi=-1,monRows={},monSt=null,lbEls={},
   mood=P.moods[S.mood]||P.moods.orbit,chordKey=-1,stepKey=-1,mobile=Math.min(window.innerWidth,window.innerHeight)<700,fsOn=false,asked=false,pulseKey=-1,pt0=0;
  var stText=document.createTextNode('');hst.appendChild(stText);
  function setRes(){var w=mobile?960:1280;if(!mobile&&fsOn&&Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)>=1800)w=1920;var h=w*9/16;if(cv.width!==w){cv.width=w;cv.height=h;dirty=true}}
@@ -289,10 +293,10 @@ function run(S){
   bigi.textContent='▶';bigs.textContent='読み上げだけ再生';big.setAttribute('aria-label','読み上げだけ再生');
   dirty=true;schedule();
  }
- function ready(){big.disabled=false;pp.disabled=false;ld.hidden=true;uiPlay()}
+ function ready(){big.disabled=false;pp.disabled=false;ld.hidden=true;uiPlay();if(opts&&opts.autoplay&&!playing&&!ended&&t===0&&!dead){opts.autoplay=false;play()}}
  /* ---- 時計 ---- */
  function uiPlay(){
-  pp.textContent=playing?'❚❚':'▶';big.hidden=playing;
+  pp.textContent=playing?'❚❚':'▶';big.hidden=playing||ended;pend.hidden=!ended||playing;
   if(mode==='gl'){bigi.textContent=ended?'↻':'▶';bigs.textContent=ended?'もう一度':'音と読み上げつきで再生'}
   else if(mode==='nogl'){bigi.textContent=ended?'↻':'▶';bigs.textContent=ended?'もう一度':'読み上げだけ再生'}
   big.setAttribute('aria-label',playing?'一時停止':'再生');
@@ -301,7 +305,7 @@ function run(S){
  function loop(now){
   raf=0;
   if(playing){
-   var pt=t;t+=Math.min(.1,(now-last)/1000);last=now;if(t>=D)t=D;
+   var pt=t;t+=Math.max(0,Math.min(.1,(now-last)/1000));last=now;if(t>=D)t=D;
    frameAudio(pt,t);
    if(t>=D){playing=false;ended=true;SND.end();uiPlay()}
    paint();
@@ -336,13 +340,13 @@ function run(S){
  }
  pp.onclick=toggle;big.onclick=toggle;cv.onclick=toggle;
  bar.oninput=function(){seek(+bar.value)};
- document.addEventListener('keydown',function(e){
+ on(document,'keydown',function(e){
   var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='BUTTON'||tg==='SUMMARY'||tg==='A')return;
   if(e.code==='Space'){e.preventDefault();toggle()}
   else if(e.code==='ArrowRight'){seek(t+5)}else if(e.code==='ArrowLeft'){seek(t-5)}
  });
- document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)pause();else if(!document.hidden){dirty=true;schedule()}});
- window.addEventListener('pagehide',function(){SND.stop()});
+ on(document,'visibilitychange',function(){if(document.hidden&&playing)pause();else if(!document.hidden){dirty=true;schedule()}});
+ on(window,'pagehide',function(){SND.stop()});
  /* ---- 全画面：Fullscreen API。使えない端末では、ページ内で舞台を画面いっぱいにする（擬似全画面。縦向きは舞台を 90 度回す） ---- */
  function fit(){var w=sin.offsetWidth||stage.clientWidth||1100;stage.style.setProperty('--u',(w/100)+'px')}
  function setFs(v){fsOn=v;stage.classList.toggle('fsx',v);document.documentElement.style.overflow=v?'hidden':'';setRes();fit();dirty=true;schedule()}
@@ -354,8 +358,8 @@ function run(S){
   }else{setFs(false);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
  }
  $('fs').onclick=fsToggle;$('fsx').onclick=fsToggle;
- document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&stage.classList.contains('fsx'))setFs(false);else{fit();dirty=true;schedule()}});
- if(window.ResizeObserver){new ResizeObserver(function(){fit();dirty=true;schedule()}).observe(sin)}else window.addEventListener('resize',function(){fit();dirty=true;schedule()});
+ on(document,'fullscreenchange',function(){if(!document.fullscreenElement&&stage.classList.contains('fsx'))setFs(false);else{fit();dirty=true;schedule()}});
+ var ro=null;if(window.ResizeObserver){ro=new ResizeObserver(function(){fit();dirty=true;schedule()});ro.observe(sin)}else on(window,'resize',function(){fit();dirty=true;schedule()});
  fit();
  /* ---- 3D の読み込み：loader.js の TTJ3D → three → kit → 演出。失敗したら nogl ---- */
  function boot(){
@@ -372,15 +376,27 @@ function run(S){
   });
  }
  SND.onvoice=function(){uiSw();if(mode==='nogl')uiPlay()};
+ var ab=$('againb');if(ab)ab.onclick=function(){play()};
+ var nb=$('nextb');if(nb)nb.addEventListener('click',function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(nb.getAttribute('href').replace(/^.*[?&]s=([^&]*).*$/,'$1'),true)});
+ function destroy(){dead=true;try{playing=false;SND.stop()}catch(e){}if(raf)cancelAnimationFrame(raf);raf=0;if(view){try{view.dispose()}catch(e){}view=null}offs.forEach(function(f){try{f()}catch(e){}});if(ro)ro.disconnect();document.documentElement.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+ curDestroy=destroy;
  boot();
  window.__play={S:S,SND:SND,get t(){return t},get D(){return D},get playing(){return playing},get mode(){return mode},get view(){return view},get ended(){return ended},
   play:play,pause:pause,toggle:toggle,seek:seek,paint:paint,fsToggle:fsToggle,get fs(){return fsOn}};
 }
 
 /* ================= 入口 ================= */
-var m=location.search.match(/[?&]s=([^&#]*)/),sid=m?decodeURIComponent(m[1]):'',o=sid?entryOf(sid):null;
-if(sid&&o&&o.ready&&P.scenes[sid])renderScene(resolve(sid));
-else if(sid&&o)renderList('「'+o.title+'」の再生ページは、準備中です。')
-else if(sid)renderList('指定された演出が見つかりません。下の一覧から選んでください。');
-else renderList('');
+var curDestroy=null;
+function route(opts){
+ if(curDestroy){curDestroy();curDestroy=null}window.__play=null;
+ var m=location.search.match(/[?&]s=([^&#]*)/),sid=m?decodeURIComponent(m[1]):'',o=sid?entryOf(sid):null;
+ if(sid&&o&&o.ready&&P.scenes[sid])renderScene(resolve(sid),opts);
+ else if(sid&&o)renderList('「'+o.title+'」の再生ページは、準備中です。');
+ else if(sid)renderList('指定された演出が見つかりません。下の一覧から選んでください。');
+ else renderList('');
+}
+/* 「次の演出へ ▶」：同じページの中で次の演出に替えて、そのまま再生を始める（押した操作が音と読み上げの許可になる） */
+function go(id,autoplay){try{history.pushState(null,'',linkTo(id))}catch(e){location.href=linkTo(id);return}window.scrollTo(0,0);route({autoplay:!!autoplay})}
+window.addEventListener('popstate',function(){route({})});
+route({});
 })();

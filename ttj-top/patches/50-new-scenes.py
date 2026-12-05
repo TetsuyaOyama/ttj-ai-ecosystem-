@@ -9,6 +9,8 @@ from helpers import rep, insert_before
 ANCHOR = '<script data-src="themes/green/js/98-colony.js">'
 
 def apply(s):
+    if not config.EMBED_SCENES:      # 埋め込みの演出を外すビルド（既定）。トップページに 3D のコードを入れない（config.py の EMBED_SCENES）
+        return s
     # 枠（host3d）と、各枠の定義（cfg）は、どちらのモードでも index.html に入る。演出本体（dyson-common / mercury / dyson）は inline のときだけ。
     add = '<style id="ttj3d-host-css">\n' + config.read('host3d.css') + '\n</style>\n'
     add += '<script id="ttj3d-host">\n' + config.read('host3d.js') + '\n</script>\n'

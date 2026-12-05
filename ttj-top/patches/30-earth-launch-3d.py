@@ -75,6 +75,8 @@ OVERLAY = r'''
 '''
 
 def apply(s):
+    if not config.EMBED_SCENES:      # 埋め込みの演出を外すビルド（既定）。トップページに 3D のコードを入れない（config.py の EMBED_SCENES）
+        return s
     if config.MODE == 'inline':
         s = insert_before(s, ANCHOR, config.inline_tag('earth-launch'), label='30-scene')
     # 土台の 2D 版でも、幅 1280 で「GATE 3」と「FINAL CALL まもなく出発」が重なる。列の位置だけを直す（文言は変えない）

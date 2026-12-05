@@ -12,11 +12,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mode', default='external', choices=['external', 'inline'])
     ap.add_argument('--out', default=os.path.join(HERE, 'out', 'index.html'))
+    ap.add_argument('--embed', action='store_true', help='config.EMBED_SCENES を True にして組み立てる（演出 01〜05 をトップに埋め込む旧版。--out は別の場所に）')
     ap.add_argument('--pick', default=None, help='この番号のパッチだけ当てる（カンマ区切り。例: 10 または 10,20）。省略＝全部')
     a = ap.parse_args()
     sys.path.insert(0, os.path.join(HERE, 'patches'))
     import config
     config.MODE = a.mode
+    if a.embed: config.EMBED_SCENES = True
     s = open(os.path.join(HERE, 'base', 'index.html'), encoding='utf-8').read()
     base_md5 = hashlib.md5(s.encode('utf-8')).hexdigest()
     for p in sorted(glob.glob(os.path.join(HERE, 'patches', '[0-9][0-9]-*.py'))):

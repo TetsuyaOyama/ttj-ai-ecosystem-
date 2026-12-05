@@ -27,6 +27,8 @@ if(window.MutationObserver)new MutationObserver(soon).observe(area,{childList:tr
 })();'''
 
 def apply(s):
+    if not config.EMBED_SCENES:      # 埋め込みの演出を外すビルド（既定）。トップページに 3D のコードを入れない（config.py の EMBED_SCENES）
+        return s
     if config.MODE == 'inline':
         return s
     import play_build

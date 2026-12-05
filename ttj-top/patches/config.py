@@ -4,7 +4,10 @@
   SCENES  : 演出ごとの、読み込むファイルのキー（three と kit は全演出の前に必ず読む）。cfg は、枠（host3d）の定義で、index.html に残す。
 MODE は apply.py が external / inline のどちらかに設定する。"""
 import os
-VERSION = '47b'
+VERSION = '48a'
+# EMBED_SCENES：False（既定）＝演出 01〜05 の無音の埋め込み枠をトップページに置かない。トップは「CG で見る」の節（patches/70-cg-films.py）から再生ページ（ttj3d/play.html）へ送る。
+#               True ＝これまでどおり（埋め込みの演出つき。3D のコード・host3d・cfg をトップに入れる。tests/test_v47.py・test_3d_*.py はこちら用）。
+EMBED_SCENES = False
 FILES = [
     ('three',        'three.r128.min.js', 'three.r128.min.js'),
     ('kit',          'kit.js',            'ttj3d-kit.js'),

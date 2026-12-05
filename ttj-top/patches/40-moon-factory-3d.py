@@ -37,6 +37,8 @@ DRAW3D = r'''  var use3d=false,view3d=null,tried3d=false;
 '''
 
 def apply(s):
+    if not config.EMBED_SCENES:      # 埋め込みの演出を外すビルド（既定）。トップページに 3D のコードを入れない（config.py の EMBED_SCENES）
+        return s
     if config.MODE == 'inline':
         s = insert_before(s, ANCHOR, config.inline_tag('moon-factory'), label='40-scene')
     s = rep(s, '  function draw(){\n    var t=T,cm=cam(t),i2,q,mob=vw<700;LP.length=0;', DRAW3D + '  function draw2d(){\n    var t=T,cm=cam(t),i2,q,mob=vw<700;LP.length=0;', label='40-draw')

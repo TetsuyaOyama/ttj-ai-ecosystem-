@@ -5,14 +5,16 @@
  (c) 音と読み上げ：再生で AudioContext が始まり、キューの時刻に音の関数が呼ばれる／字幕の開始で speak が呼ばれる（speechSynthesis を差し替えて記録）／一時停止・シークで cancel される／切り替えと保存
  (d) 全画面（擬似全画面）、前後の演出・戻るリンク、一覧、準備中の演出、3D が使えないとき（?gl=0）
  (e) 名札（labels）とモニター（monitor）の受け口
- (f) トップページ（out-player/index.html）の「音と読み上げつきで見る ↗」
+ (f) トップページ（埋め込みありの組み立てだけ）の「音と読み上げつきで見る ↗」
  最後の行は 結果: PASS n / FAIL m。音と読み上げの聞こえ方は、この機械では確かめられない。"""
 import argparse, re, sys, time, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent.parent
-ap = argparse.ArgumentParser(); ap.add_argument('--file', default=str(HERE/'out-player'/'index.html')); ap.add_argument('--quick', action='store_true')
+ap = argparse.ArgumentParser(); ap.add_argument('--file', default=str(HERE/'out'/'index.html')); ap.add_argument('--quick', action='store_true')
 a = ap.parse_args(); IDX = Path(a.file).resolve(); PLAY = IDX.parent/'ttj3d'/'play.html'
+CG = 'id="cg-films"' in IDX.read_text(encoding='utf-8')   # EMBED_SCENES=False の組み立て（トップは「CG で見る」の節）
+def back_of(sid): return '../index.html#cg-films' if CG else '../index.html#' + sid
 fails = []; n = [0]
 def ok(c, m):
     n[0] += 1; print(('  ok   ' if c else '  FAIL ') + m); sys.stdout.flush()
@@ -149,8 +151,10 @@ with sync_playwright() as pw:
     D = p.evaluate("__play.D"); p.evaluate("(x)=>__play.seek(x)", D - .6); tick(p, 800); p.click('#big'); wait_t(p, D)
     tick(p, 700)
     ok(p.evaluate("__play.ended") and not p.evaluate("__play.playing"), '(b) 最後まで再生すると止まる (t=%.1f / %.1f)' % (p.evaluate("__play.t"), D))
-    ok(p.evaluate("document.getElementById('bigi').textContent") == '↻' and p.evaluate("document.getElementById('big').hidden") is False, '(b) 終わると大きな「↻」（もう一度）が出る')
-    p.click('#big'); tick(p, 800)
+    ok(p.evaluate("document.getElementById('bigi').textContent") == '↻', '(b) 終わると大きな「↻」（もう一度）の表示になる')
+    ok(p.evaluate("!document.getElementById('pend').hidden") and p.evaluate("document.getElementById('big').hidden") and '次の演出へ' in p.evaluate("document.getElementById('nextb').textContent") and '02' in p.evaluate("document.getElementById('nextb').textContent"), '(b4) 終わると「次の演出へ ▶」（02）と「もう一度」が出る。自動では進まない')
+    tick(p, 1500); ok(p.evaluate("location.search") == '?s=earth-launch', '(b4) 押すまで次へ進まない')
+    p.click('#againb'); tick(p, 800)
     ok(p.evaluate("__play.t") < 3 and p.evaluate("__play.playing"), '(b) 「↻」で最初から再生し直す (t=%.2f)' % p.evaluate("__play.t"))
     P['b'].close()
 
@@ -172,11 +176,11 @@ with sync_playwright() as pw:
     except Exception as e: ok(False, '(d) 全画面の操作で例外 %s' % str(e)[:100])
     ok(p.evaluate("document.querySelector('.pn a[rel=next]').getAttribute('href')").startswith('play.html?s=moon-factory'), '(d) 次の演出のリンク → 02')
     ok(p.evaluate("document.querySelector('.pn a[rel=prev]')") is None, '(d) 01 には「前の演出」が無い')
-    ok(p.evaluate("[].map.call(document.querySelectorAll('footer a,.top a'),function(a){return a.getAttribute('href')})").count('../index.html#earth-launch') == 2, '(d) 「← トップページへ戻る」の行き先は ../index.html#earth-launch')
+    ok(p.evaluate("[].map.call(document.querySelectorAll('footer a,.top a'),function(a){return a.getAttribute('href')})").count(back_of('earth-launch')) == 2, '(d) 「← トップページへ戻る」の行き先は ' + back_of('earth-launch'))
     ok(p.evaluate("document.querySelectorAll('.lst li').length") == 5 and p.evaluate("document.querySelectorAll('.lst .soon').length") == len([o for o in info['order'] if not o['ready']]), '(d) 演出の一覧は 5 件（準備中は点線）')
     P['b'].close()
     P = new_page(pw, url('moon-factory'), mock=True); p = P['p']; wait_mode(p)
-    ok(p.evaluate("document.querySelector('.pn a[rel=prev]').getAttribute('href')").startswith('play.html?s=earth-launch') and p.evaluate("document.querySelector('footer a').getAttribute('href')") == '../index.html#moon-factory', '(d) 02：前の演出 → 01、戻る → #moon-factory')
+    ok(p.evaluate("document.querySelector('.pn a[rel=prev]').getAttribute('href')").startswith('play.html?s=earth-launch') and p.evaluate("document.querySelector('footer a').getAttribute('href')") == back_of('moon-factory'), '(d) 02：前の演出 → 01、戻る → #moon-factory')
     P['b'].close()
     # 一覧・不明・準備中
     nr = [o['id'] for o in info['order'] if not o['ready']]
@@ -210,9 +214,28 @@ with sync_playwright() as pw:
     ok(not P['errs'], '(e) JS エラー 0 %s' % P['errs'][:1])
     P['b'].close()
 
+    # ---------- (b4) 「次の演出へ ▶」（同じページの中で次へ。押した操作で再生が始まる）・最後の演出・一覧のポスター ----------
+    P = new_page(pw, url('earth-launch'), mock=True); p = P['p']; wait_mode(p)
+    D = p.evaluate("__play.D"); p.evaluate("(x)=>__play.seek(x)", D - .5); tick(p, 700); p.click('#big'); wait_t(p, D); tick(p, 600)
+    p.click('#nextb'); p.wait_for_function("location.search==='?s=moon-factory'&&window.__play&&window.__play.S&&window.__play.S.id==='moon-factory'&&window.__play.mode!=='loading'", timeout=150000, polling=300); tick(p, 1500)
+    ok(p.evaluate("__play.playing") and p.evaluate("__play.t") > 0.3, '(b4) 「次の演出へ」を押すと 02 に替わり、そのまま再生が始まる (t=%.1f)' % p.evaluate("__play.t"))
+    ok(p.evaluate("document.querySelector('h1,h2')&&document.body.textContent.indexOf('月面基地')>=0") and not P['errs'], '(b4) 02 の画面になっている・JS エラー 0 %s' % P['errs'][:1])
+    ok(p.evaluate("document.querySelectorAll('canvas#c').length") == 1, '(b4) 舞台の canvas は 1 つだけ（前の演出が片づいている）')
+    p.go_back(); p.wait_for_function("window.__play&&window.__play.S&&window.__play.S.id==='earth-launch'&&window.__play.mode!=='loading'", timeout=150000, polling=300)
+    ok(p.evaluate("location.search") == '?s=earth-launch' and not p.evaluate("__play.playing"), '(b4) ブラウザの「戻る」で 01 に戻る（再生はしていない）')
+    P['b'].close()
+    P = new_page(pw, url('dyson-swarm'), mock=True); p = P['p']; wait_mode(p)
+    D = p.evaluate("__play.D"); p.evaluate("(x)=>__play.seek(x)", D - .5); tick(p, 700); p.click('#big'); wait_t(p, D); tick(p, 600)
+    ok(p.evaluate("document.getElementById('nextb')") is None and '最初から' in p.evaluate("document.getElementById('againb').textContent") and p.evaluate("document.getElementById('homeb').getAttribute('href')") == back_of('dyson-swarm').replace('#cg-films', '#cg-films'), '(b4) 最後の演出：「最初から」と「トップへ戻る」（%s）' % p.evaluate("document.getElementById('homeb').getAttribute('href')"))
+    P['b'].close()
+    P = new_page(pw, url(), mock=True); p = P['p']; tick(p, 2500)
+    ok(p.evaluate("document.querySelectorAll('.lst.pst li a img').length") == 5 and p.evaluate("[].every.call(document.querySelectorAll('.lst.pst img'),function(i){return i.complete&&i.naturalWidth>=900})"), '(b4) 一覧：ポスター 5 枚が出る')
+    ok(p.evaluate("document.querySelector('.top a').getAttribute('href')") == '../index.html#cg-films' if CG else True, '(b4) 一覧の「トップページへ戻る」→ #cg-films')
+    P['b'].close()
+
     # ---------- (f) トップページ ----------
     TOP = {}
-    for vw in ((1280, 390) if not a.quick else (1280,)):
+    for vw in (() if CG else ((1280, 390) if not a.quick else (1280,))):
         P = new_page(pw, 'file://' + str(IDX), vw=vw, vh=800, mock=False)
         p = P['p']; p.wait_for_function("!!(window.__earthLaunch&&window.__moonFactory&&window.__mercury&&window.__dyson)", timeout=120000, polling=300); time.sleep(4)
         info2 = p.evaluate("""()=>[].map.call(document.querySelectorAll('.ttj-play-link'),function(a){var s=a.closest('section');return {id:s?s.id:'',href:a.getAttribute('href'),target:a.target,rel:a.rel,text:a.textContent,box:a.parentNode.className,w:a.getBoundingClientRect().width}})""")

@@ -5,6 +5,8 @@ import config
 from helpers import insert_before
 ANCHOR = '<script data-src="themes/green/js/96-earth-launch.js">'
 def apply(s):
+    if not config.EMBED_SCENES:      # 埋め込みの演出を外すビルド（既定）。トップページに 3D のコードを入れない（config.py の EMBED_SCENES）
+        return s
     js = config.read('ttj3d-loader.js')
     assert js.count('/*@TABLE@*/null') == 1
     js = js.replace('/*@TABLE@*/null', config.loader_table())

@@ -90,3 +90,16 @@ python3 -I tests/test_player.py [--file out-player/index.html] [--quick]
 3. `python3 -I apply.py --out out-player/index.html`。出力の最後の行「再生できる演出」に出れば成功。トップページの枠にもリンク（`patches/60-watch-links.py`）が付く。
 4. `python3 -I tests/test_player.py`。
 
+
+## トップの「CG で見る」の節と `EMBED_SCENES`（v48）
+
+トップページは、演出 01〜05（地球離脱・月面基地・水星解体・軌道工場・ダイソンスウォーム）を**埋め込まない**。代わりに、表紙のすぐ下の節 `#cg-films`（`patches/70-cg-films.py`）と、第 11 章（第4部）の前の小さな帯 `#cg-strip` から、音と読み上げつきの再生ページ（`ttj3d/play.html?s=<id>`、別タブ）へ送る。
+
+- 切り替え：`patches/config.py` の `EMBED_SCENES`。
+  - `False`（既定）：10・20・30・40・50・60 のパッチは何もしない（3D のコード・`host3d`・`cfg-*.js` はトップに入らない）。70 が節・帯を足し、2D 版（96・97）の呼び出しを止める（`window.__ttjNoEmbed`。コードは残してある）。演出ボタンの列（95）と目次（99）は、01〜05 を再生ページへのリンク（別タブ）に、宇宙コロニー（2D）はこれまでどおりその場へ。
+  - `True`：これまでどおり（埋め込みの演出つき。70 は何もしない）。`python3 -I apply.py --embed --out out-embed/index.html` で組み立てる（出力先は `out/` と分けること）。`tests/test_v47.py`・`tests/test_3d_*.py` はこちら用。
+- カードの題・一言・所要時間は、台本（`script-*.js`）から組み立て時に取る（`play_build.cards`。node が要る）。台本を直したら、もう一度 `python3 -I apply.py`。
+- ポスター（`patches/data/posters/<id>.webp`、960×540、各 80KB 以下）を作り直す：先に `python3 -I apply.py` で `out/ttj3d/` を作り、`python3 -I tools/make_posters.py`（`--only <id>` で 1 枚だけ）。ヘッドレスの Chromium で再生ページの「止めのコマ」（台本の `still`）を撮り、WebP にする。絵（シーン）を変えたときだけ要る。そのあと、もう一度 `python3 -I apply.py`（`out/ttj3d/posters/` に出る）。
+- ポスターは、節・帯が近づいたときに読む（最初の表示では、`ttj3d/` のものを何も読まない）。
+- 再生ページ：演出の一覧はポスターつき。最後まで見ると「次の演出へ ▶」（自動では進まない。押すと同じページの中で次に替わり、再生が始まる）。05 の最後は「最初から」「トップへ戻る」。「← トップページへ戻る」は `../index.html#cg-films`。
+- 検査：`python3 -I tests/test_v48.py`（EMBED_SCENES=False の組み立て用）、`python3 -I tests/test_player.py`。画面写真は `python3 -I tests/shots_v48.py`。
