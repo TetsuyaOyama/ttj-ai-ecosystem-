@@ -71,8 +71,10 @@ td .en,li .en{margin-top:6px}
 
 <p class="lead ja">AI業界のニュースを追いかけていると、ときどき「ここは鮮魚店か？」と目を疑う瞬間がある。「Fugu（フグ）」「Namazu（ナマズ）」、そして「Sawara（サワラ）」。旬の魚が並ぶお品書きのようだが、これは東京を拠点とするAIスタートアップ・Sakana AIが手がけるモデルたちの名前である。</p>
 <p class="lead en">Follow AI news long enough and you will occasionally wonder if you have wandered into a fish market. “Fugu” (pufferfish), “Namazu” (catfish), and “Sawara” (Spanish mackerel). It reads like a seasonal menu — but these are the names of AI models from Sakana AI, a Tokyo-based startup.</p>
-<p class="ja">元Google BrainのDavid Ha氏がCEOを務める同社の社名は、文字通り「魚の群れ」に由来する。AIの世界では、「とにかく大きくて強い1匹の巨大魚（単体の超巨大モデル）を作る」のが王道とされてきた。そんな中、Sakana AIはあえて「群れの知恵」で勝負する異色の存在だ。</p><p class="ja">同社は2026年の秋から冬にかけて、立て続けに大きな手を打った。10月28日に企業向けプラットフォーム「Sakana API Platform」のアーリーアクセスを公式発表し、12月1日にはX（@SakanaAILabs）で正式提供の開始を宣言。それに先立つ10月26日には、新たな自社開発モデルシリーズ「Sakana Sawara（仮称）」の計画も発表している。魚の名前が並ぶこの2つの動き。実は、企業のAI活用における切実な悩みに対する、極めて現実的な回答になっているのだ。</p>
-<p class="en">Led by CEO David Ha, formerly of Google Brain, the company’s name literally means “fish” — and it swims as a school. The AI world’s royal road has been building one enormous, mighty fish — a single gigantic model. Sakana AI deliberately bets instead on the wisdom of the school.</p><p class="en">This autumn into winter, it made a series of big moves: on October 28 it officially announced early access to its enterprise “Sakana API Platform”; on December 1 it declared the platform’s formal launch on X (@SakanaAILabs); and just before, on October 26, it unveiled plans for a new in-house model series, “Sakana Sawara” (tentative name). Behind the fishy names sit two very pragmatic answers to a pressing corporate worry.</p>
+<p class="ja">元Google BrainのDavid Ha氏がCEOを務める同社の社名は、文字通り「魚の群れ」に由来する。AIの世界では、「とにかく大きくて強い1匹の巨大魚（単体の超巨大モデル）を作る」のが王道とされてきた。そんな中、Sakana AIはあえて「群れの知恵」で勝負する異色の存在だ。</p>
+<p class="ja">同社は2026年の秋から冬にかけて、立て続けに大きな手を打った。10月28日に企業向けプラットフォーム「Sakana API Platform」のアーリーアクセスを公式発表し、12月1日にはX（@SakanaAILabs）で正式提供の開始を宣言。それに先立つ10月26日には、新たな自社開発モデルシリーズ「Sakana Sawara（仮称）」の計画も発表している。魚の名前が並ぶこの2つの動き。実は、企業のAI活用における切実な悩みに対する、極めて現実的な回答になっているのだ。</p>
+<p class="en">Led by CEO David Ha, formerly of Google Brain, the company’s name literally means “fish” — and it swims as a school. The AI world’s royal road has been building one enormous, mighty fish — a single gigantic model. Sakana AI deliberately bets instead on the wisdom of the school.</p>
+<p class="en">This autumn into winter, it made a series of big moves: on October 28 it officially announced early access to its enterprise “Sakana API Platform”; on December 1 it declared the platform’s formal launch on X (@SakanaAILabs); and just before, on October 26, it unveiled plans for a new in-house model series, “Sakana Sawara” (tentative name). Behind the fishy names sit two very pragmatic answers to a pressing corporate worry.</p>
 <figure>
 <svg viewBox="0 0 760 260" role="img" aria-label="Sakana AIの二本柱ロードマップ図">
 <rect width="760" height="260" fill="#14202E" rx="8"/>
@@ -156,7 +158,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
