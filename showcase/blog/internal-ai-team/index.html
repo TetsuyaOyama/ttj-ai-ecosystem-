@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「60個の謎エージェント」より「確実に稼ぐ6個のシステム」——社内AIチーム作りは"技術"ではなく"採用と損益と責任分担"の設計だ | TTJ Blog 073</title>
+<meta name="description" content="Joshの実践ガイド『How to Build an Internal AI Team From Scratch』解説。最初の1人はAI研究者ではなく「技術オペレーター」。台帳で経済性を管理し、財務部門が独立検証する。週あたり期待純価値による優先順位付け、能力配分60/20/15/5、最初の12か月ロードマップと5つの評価軸まで。">
+<meta property="og:title" content="「60個の謎エージェント」より「確実に稼ぐ6個のシステム」——社内AIチーム作りは"技術"ではなく"採用と損益と責任分担"の設計だ | TTJ Blog 073">
+<meta property="og:description" content="社内AIチーム作りは技術の問題ではなく、採用・損益・責任分担の設計だ。Joshの実践ガイドを、最初の1人から12か月のロードマップまで解剖する。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/internal-ai-team/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#2A1A0C;--hdr2:#8A5A1D;--hdr3:#E8C33C}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 073 · JOSH</p>
+<h1><span class="ja">「60個の謎エージェント」より「確実に稼ぐ6個のシステム」——社内AIチーム作りは"技術"ではなく"採用と損益と責任分担"の設計だ</span><span class="en">&ldquo;Six Systems That Provably Earn&rdquo; Beat &ldquo;60 Mystery Agents&rdquo; — Josh&rsquo;s Guide Says an Internal AI Team Is Not About Technology, but About Hiring, P&amp;L and Accountability</span></h1>
+<p class="sub"><span class="ja">AIチーム作りは技術の問題ではなく、採用と損益と責任分担の設計だ——Joshの実践ガイドを、最初の1人の条件から12か月のロードマップ、5つの評価軸まで解剖する。</span><span class="en">Building an AI team is not a technology problem; it is the design of hiring, P&amp;L, and the division of responsibility — a dissection of Josh&rsquo;s practical guide, from the conditions for the very first hire to the 12-month roadmap and the five evaluation axes.</span></p>
+<p class="meta"><span class="ja">2026年12月5日</span><span class="en">December 5, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">社内にAIチームをゼロから立ち上げる——。この言葉を聞いた瞬間、多くの経営陣や担当者の脳裏に浮かぶのは、最新のモデル選定やクラウドインフラの構築、あるいは「とにかく優秀なAI研究者を何人か引っ張ってこよう」という採用計画ではないだろうか。</p>
+<p class="lead en">Building an internal AI team from scratch —. The moment those words are heard, what comes to mind for most executives and managers is probably the selection of the latest models, the building of cloud infrastructure, or a hiring plan along the lines of &ldquo;let&rsquo;s just bring in a few excellent AI researchers.&rdquo;</p>
+<p class="lead ja">しかし、Joshによる実践ガイド「How to Build an Internal AI Team From Scratch（社内AIチームをゼロから作る方法）」が突きつける核心は、そうした技術偏重の思い込みを気持ちいいほど真っ向からひっくり返す。社内AIチーム作りは、本質的に技術の問題ではない。「誰を最初に雇うか（採用）」「どう経済価値を測るか（損益）」「誰が何に責任を負うか（責任分担）」の設計そのものなのだ。</p>
+<p class="lead en">But the core thrust of Josh&rsquo;s practical guide, &ldquo;How to Build an Internal AI Team From Scratch,&rdquo; overturns that technology-heavy assumption head-on, in the most satisfying way. Building an internal AI team is, in essence, not a technology problem. It is the design itself of &ldquo;who to hire first (hiring),&rdquo; &ldquo;how to measure economic value (P&amp;L),&rdquo; and &ldquo;who bears responsibility for what (accountability).&rdquo;</p>
+<p class="ja">なお、これから紹介する具体的な金額や期間、企業規模などの数字は、すべてJoshの記事内で示された例示・仮説である。それを踏まえたうえで、現場の泥臭い現実と財務の冷徹な規律が詰まった「社内AIチーム立ち上げの設計図」を紐解いていこう。</p>
+<p class="en">Note that all the concrete figures that follow — amounts, timeframes, company sizes — are examples and hypotheticals presented in Josh&rsquo;s article. With that in mind, let us unpack this &ldquo;blueprint for launching an internal AI team,&rdquo; packed with the muddy realities of the front line and the cold discipline of finance.</p>
+<h2 class="ja">最初に雇うべきは「AI研究者」ではない。2時間で部門を丸裸にする「技術オペレーター」だ</h2>
+<h2 class="en">Your First Hire Should Not Be an &ldquo;AI Researcher&rdquo; — It Should Be the &ldquo;Technical Operator&rdquo; Who Can X-Ray a Department in Two Hours</h2>
+<p class="ja">社内AIチームの1人目を採用しようとしているなら、まずは求人票から「最先端の論文執筆経験」という項目をそっと消したほうがいい。</p>
+<p class="en">If you are about to hire the first member of your internal AI team, you would do well to quietly delete the line &ldquo;experience writing cutting-edge papers&rdquo; from the job posting.</p>
+<p class="ja">Joshによれば、最初に採用すべきは純粋な技術者ではなく、「技術オペレーター」と呼ばれる人材だ。CFOと部門の損益（P&amp;L）について対等に議論できる一方で、エンジニアとシステムのアーキテクチャについても話ができる人物を指す。予算を持ち、経済価値に責任を負う「事業部長型」のハイブリッド人材である。</p>
+<p class="en">According to Josh, the first hire should not be a pure technologist, but a person called a &ldquo;technical operator.&rdquo; This means someone who can discuss a department&rsquo;s P&amp;L with the CFO on equal terms, while also being able to talk about system architecture with engineers. It is a hybrid of the &ldquo;business-unit leader&rdquo; type — someone who holds a budget and bears responsibility for economic value.</p>
+<p class="ja">求められる能力の解像度は驚くほど高い。Joshの基準では、「未知の部門に2時間入れば、業務の地図と経済機会の見積もりと技術計画を持ち帰れる人」だという。2時間である。普通の会議ならアイスブレイクと現状の愚痴で終わる時間だ。</p>
+<p class="en">The resolution of the ability required is astonishingly high. By Josh&rsquo;s standard, it is &ldquo;a person who, after spending two hours in an unfamiliar department, comes back with a map of the work, an estimate of the economic opportunity, and a technical plan.&rdquo; Two hours. In an ordinary meeting, that is about the time it takes for the icebreaker and the complaints about the status quo to end.</p>
+<p class="ja">では、彼らは何を見て部門を診断するのか。Joshは各部門の代表的なKPIの例として、次のような指標を挙げている。</p>
+<p class="en">So what do they look at to diagnose a department? Josh gives the following indicators as examples of representative KPIs for each department.</p>
+<ul class="compact">
+<li><span class="ja">売掛：回収日数、延滞、控除回収率、消込精度</span><span class="en">Accounts receivable: collection days, delinquencies, deduction recovery rate, reconciliation accuracy</span></li>
+<li><span class="ja">調達：在庫回転、欠品率、購買コスト、予測精度</span><span class="en">Procurement: inventory turnover, stockout rate, purchasing cost, forecast accuracy</span></li>
+<li><span class="ja">供給網：輸送費、緊急出荷、充足率</span><span class="en">Supply chain: shipping costs, emergency shipments, fulfillment rate</span></li>
+<li><span class="ja">営業：転換率、貢献利益、顧客維持</span><span class="en">Sales: conversion rate, contribution margin, customer retention</span></li>
+<li><span class="ja">財務報告：月次決算の速さ、照合精度</span><span class="en">Financial reporting: speed of the monthly close, reconciliation accuracy</span></li>
+</ul>
+<p class="ja">ここには「チャットボットの応答速度」も「プロンプトの洗練度」も出てこない。すべて会社の血肉となる事業KPIだ。技術オペレーターは「AIで何が作れるか」から入るのではなく、「この部門のどこにお金が落ちていて、どのKPIを動かせば会社が儲かるか」から逆算して技術計画を引くのである。</p>
+<p class="en">Nowhere here do &ldquo;chatbot response speed&rdquo; or &ldquo;prompt sophistication&rdquo; appear. Every one of them is a business KPI, the flesh and blood of the company. The technical operator does not start from &ldquo;what can be built with AI,&rdquo; but works backward from &ldquo;where the money lies in this department, and which KPI, if moved, makes the company money,&rdquo; and draws up the technical plan from there.</p>
+<h2 class="ja">「財布から口座に移して儲かった」は禁止。チーム自体に独立事業部の規律を叩き込む</h2>
+<h2 class="en">&ldquo;Moved Money from My Wallet to My Bank Account and Called It Profit&rdquo; Is Banned — Instill the Discipline of an Independent Business Unit in the Team Itself</h2>
+<p class="ja">社内AIチームが「なんだかよく分からないけれどお金だけ使っている実験室」と化すのを防ぐにはどうすればいいか。Joshの答えは明快だ。チーム自体に経済性を持たせ、独立事業部の規律で運営することである。</p>
+<p class="en">How do you prevent an internal AI team from becoming &ldquo;an experiment lab that nobody quite understands, but that just keeps spending money&rdquo;? Josh&rsquo;s answer is clear: give the team itself an economy, and run it with the discipline of an independent business unit.</p>
+<p class="ja">システムを導入するたびに、以下の項目を「台帳」で徹底管理する。</p>
+<p class="en">Every time a system is introduced, the following items are thoroughly managed in a &ldquo;ledger.&rdquo;</p>
+<ul class="compact">
+<li><span class="ja">構築費</span><span class="en">Build cost</span></li>
+<li><span class="ja">継続コスト</span><span class="en">Ongoing cost</span></li>
+<li><span class="ja">狙うKPIと、その現状値</span><span class="en">The KPI being targeted, and its current value</span></li>
+<li><span class="ja">期待改善と、実績改善</span><span class="en">Expected improvement, and actual improvement</span></li>
+<li><span class="ja">実現までの期間</span><span class="en">Time until the value is realized</span></li>
+</ul>
+<p class="ja">ここでJoshが挙げる例が非常に鋭い。たとえば、構築費8万ドル・年間継続コスト2万ドルの売掛システムを導入し、売掛残高を200万ドル減らしたとする。よくある社内報告なら、盛大な拍手とともに「AIチームが200万ドルの利益を生み出しました！」というスライドが経営会議に飛び出すところだ。</p>
+<p class="en">The example Josh gives here is extremely sharp. Suppose you introduce an accounts receivable system with a build cost of $80,000 and an annual ongoing cost of $20,000, and it reduces the receivables balance by $2 million. In a typical internal report, this is where a slide flies into the management meeting amid grand applause: &ldquo;The AI team generated $2 million in profit!&rdquo;</p>
+<p class="ja">しかしJoshは、これを厳格に戒める。売掛残高200万ドルの減少は「200万ドルの利益」ではなく、「運転資本の改善」として明確に区別しなければならない。財布から銀行口座にお金を移して「200万円儲かった！」と喜ぶのと同じである。</p>
+<p class="en">But Josh strictly warns against this. A $2 million reduction in the receivables balance must be clearly distinguished as an &ldquo;improvement in working capital,&rdquo; not &ldquo;$2 million in profit.&rdquo; It is the same as moving money from your wallet to your bank account and rejoicing, &ldquo;I made 2 million yen!&rdquo;</p>
+<p class="ja">検証の仕組みも徹底している。実現した価値はAIチームの自己申告に任せず、財務部門が独立に検証する。そして、システムを受け入れた部門長も結果に連帯責任を持つ。「AIチームが勝手に作って置いていったから知りません」という逃げ道を最初から塞いでおくわけだ。この厳しさがあるからこそ、AIチームは"お遊びのR&amp;D"から脱却できる。</p>
+<p class="en">The verification mechanism is thorough, too. Realized value is not left to the AI team&rsquo;s self-reporting; the finance department verifies it independently. And the department head who accepted the system also bears joint responsibility for the results. The escape route of &ldquo;the AI team built it on their own and left it here, so we know nothing about it&rdquo; is blocked from the start. It is precisely because of this strictness that the AI team can break away from being &ldquo;playtime R&amp;D.&rdquo;</p>
+<h2 class="ja">初期メンバーは2〜3人。巨大な中央集権チームという「伝言ゲーム」を避ける</h2>
+<h2 class="en">Start with Two or Three People — Avoid the &ldquo;Telephone Game&rdquo; of a Giant Centralized Team</h2>
+<p class="ja">1人目の技術オペレーターが決まったら、次はどう体制を組むのか。Joshによれば、最初は2〜3人で始めるのが適切だという。</p>
+<p class="en">Once the first technical operator is decided, how should the team be structured next? According to Josh, starting with two or three people is the right size.</p>
+<ul class="compact">
+<li><span class="ja">技術オペレーター</span><span class="en">Technical operator</span></li>
+<li><span class="ja">フォワードデプロイエンジニア（現場に密着して実装を進めるエンジニア）</span><span class="en">Forward-deployed engineer (an engineer who implements while staying close to the front line)</span></li>
+<li><span class="ja">システムエンジニア（統合・データ基盤・本番信頼性を担う）</span><span class="en">Systems engineer (in charge of integration, data infrastructure, and production reliability)</span></li>
+</ul>
+<p class="ja">注目すべきは「雇わない人」のリストである。専任のAI研究者や、専任のPM（プロジェクトマネージャー）は初期には雇わない。まだ本番の経済価値を証明していない段階で、研究や調整だけに特化した人員を増やすのは悪手なのだ。</p>
+<p class="en">What deserves attention is the list of people NOT to hire. A dedicated AI researcher and a dedicated PM (project manager) are not hired at the initial stage. Adding staff who specialize only in research or coordination, at a stage where economic value in production has not yet been proven, is a bad move.</p>
+<p class="ja">組織の形としてJoshが推奨するのが、小さな「展開ポッド」制である。ポッドは大きく2つの役割で構成される。</p>
+<p class="en">The organizational form Josh recommends is the small &ldquo;deployment pod&rdquo; system. A pod is composed of, broadly, two roles.</p>
+<ul class="compact">
+<li><span class="ja">商業オーナー：機会の発見、経済評価、KPI設定、価値実現を担う</span><span class="en">Commercial owner: responsible for opportunity discovery, economic evaluation, KPI setting, and value realization</span></li>
+<li><span class="ja">技術オーナー：アーキテクチャ、開発、統合、運用を担う</span><span class="en">Technical owner: responsible for architecture, development, integration, and operations</span></li>
+</ul>
+<p class="ja">なぜ大きな中央集権型のAIチームを作ってはいけないのか。Joshはその理由を、「引き継ぎのたびに文脈が消えるから」と喝破している。発見チームがヒアリングし、設計チームが仕様書を書き、開発チームがコードを書いて、運用チームに投げる——そんな立派な分業体制は、現場の泥臭い例外処理や微妙なニュアンスをすべて削ぎ落とす「伝言ゲーム大会」になりやすい。小さなポッドが一気通貫で責任を持つほうが、よほど速く、正確に価値にたどり着く。</p>
+<p class="en">Why should you not build a large centralized AI team? Josh sees straight through to the reason: &ldquo;because context disappears with every handoff.&rdquo; A splendid division of labor — the discovery team interviews, the design team writes the spec, the development team writes the code, and then it is tossed to the operations team — easily becomes a &ldquo;telephone game tournament&rdquo; that strips away all of the front line&rsquo;s muddy exception handling and subtle nuances. A small pod that carries responsibility end to end reaches value far faster, and far more accurately.</p>
+<h2 class="ja">報告ラインは3つの関係で整理する。「誰が何の責任を持つか」の境界線</h2>
+<h2 class="en">Organize Reporting Lines as Three Relationships — the Boundary Lines of &ldquo;Who Is Responsible for What&rdquo;</h2>
+<p class="ja">社内AIチームが孤立したり、逆に全方位から都合よくこき使われたりするのを防ぐため、Joshは報告ラインを3つの関係に整理している。</p>
+<p class="en">To keep the internal AI team from becoming isolated — or, conversely, from being conveniently used by every direction at once — Josh organizes the reporting lines into three relationships.</p>
+<ul class="compact">
+<li><span class="ja">各事業部門：運用結果の責任を持つ</span><span class="en">Each business department: bears responsibility for the operating results</span></li>
+<li><span class="ja">CFOまたはCOO：資本配分と経済責任のスポンサー（例：調達インテリジェンスに20万ドルを投じるか、それとも財務自動化に投じるか、といった資本配分の意思決定）</span><span class="en">CFO or COO: sponsor for capital allocation and economic accountability (e.g., the capital allocation decision of whether to invest $200,000 in procurement intelligence, or in finance automation)</span></li>
+<li><span class="ja">CIO・CTO・IT部門：技術ガバナンスとセキュリティの責任を持つ</span><span class="en">CIO / CTO / IT department: bears responsibility for technical governance and security</span></li>
+</ul>
+<p class="ja">では、社内AIチーム自身の責任範囲はどこか。それは「発見・実装・システム性能」である。</p>
+<p class="en">Then what is the internal AI team&rsquo;s own scope of responsibility? It is &ldquo;discovery, implementation, and system performance.&rdquo;</p>
+<p class="ja">この棲み分けは実に美しい。IT部門とセキュリティで殴り合う必要もなければ、CFOの頭越しに予算を勝手に決めることもない。何より、現場での運用結果までAIチームが単独で背負い込むのではなく、事業部門と明確に責任を分け合う構造になっている。組織の摩擦は、たいてい「誰の責任か曖昧なグレーゾーン」から生まれる。最初にこの3つの関係を線引きしておくだけで、無駄な社内政治の半分は消滅するはずだ。</p>
+<p class="en">This division of territory is truly beautiful. There is no need to slug it out with the IT department over security, and no deciding budgets over the CFO&rsquo;s head. Above all, it is a structure in which the AI team does not shoulder even the front-line operating results alone, but clearly shares responsibility with the business departments. Organizational friction is usually born from the gray zone where &ldquo;whose responsibility is this?&rdquo; is ambiguous. Just by drawing the lines of these three relationships at the start, half of the wasteful internal politics should disappear.</p>
+<h2 class="ja">「声のデカい部長」を黙らせる優先順位付け——絶対額が最大の案件が初手とは限らない</h2>
+<h2 class="en">Prioritization That Silences the Loud Department Head — the Project with the Largest Absolute Value Is Not Necessarily the First Move</h2>
+<p class="ja">チームが立ち上がると、社内のあちこちから「うちの部門にもAIを入れてくれ！」という要望が飛んでくる。ここで絶対にやってはいけないのが、「声の大きい部門」から順番に対応することだ。救急病院で一番大声で叫んでいる患者から診察するような真似をしてはいけない。</p>
+<p class="en">Once the team is launched, requests come flying in from all over the company: &ldquo;Put AI into our department too!&rdquo; What you must absolutely not do here is to respond in order of the loudest departments. That would be like an emergency hospital examining patients starting with whoever is shouting the loudest in the waiting room.</p>
+<p class="ja">Joshによれば、まずは全社の機会を徹底的に棚卸しし、以下の軸で冷静に評価する必要がある。</p>
+<p class="en">According to Josh, you first need to thoroughly inventory opportunities across the whole company and evaluate them calmly along the following axes.</p>
+<ul class="compact">
+<li><span class="ja">年間経済価値</span><span class="en">Annual economic value</span></li>
+<li><span class="ja">実現確率</span><span class="en">Probability of realization</span></li>
+<li><span class="ja">実装・運用コスト</span><span class="en">Implementation and operating cost</span></li>
+<li><span class="ja">価値実現までの時間</span><span class="en">Time until value realization</span></li>
+<li><span class="ja">データの準備度 など</span><span class="en">Data readiness, and so on</span></li>
+</ul>
+<p class="ja">ここで、Joshが示した3つの仮説案件の比較が実に面白い。</p>
+<p class="en">Here, the comparison of three hypothetical projects that Josh presents is truly fascinating.</p>
+<figure>
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3つの仮説案件を週あたり期待純価値で比べた横棒グラフ。総価値では最下位の輸送費監査が首位になる逆転を示す">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="304" fill="#F5EEDC"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#2A1A0C" text-anchor="middle">週あたり期待純価値で並べ替えると、順位が逆転する</text>
+<text x="24" y="88" font-size="15" font-weight="bold" fill="#1C2733">輸送費監査</text>
+<text x="24" y="108" font-size="11.5" fill="#5A6A7D">総価値 18万ドル・確率85%・3週間</text>
+<rect x="215" y="62" width="440" height="38" rx="4" fill="#C9A227"/>
+<text x="663" y="87" font-size="14" font-weight="bold" fill="#2A1A0C">約44,300ドル</text>
+<text x="24" y="168" font-size="15" font-weight="bold" fill="#1C2733">売掛控除回収</text>
+<text x="24" y="188" font-size="11.5" fill="#5A6A7D">総価値 30万ドル・確率80%・6週間</text>
+<rect x="215" y="142" width="348" height="38" rx="4" fill="#B07E2B"/>
+<text x="571" y="167" font-size="14" font-weight="bold" fill="#2A1A0C">約35,000ドル</text>
+<text x="24" y="248" font-size="14" font-weight="bold" fill="#1C2733">調達インテリジェンス</text>
+<text x="24" y="268" font-size="11.5" fill="#5A6A7D">総価値 50万ドル・確率65%・12週間</text>
+<rect x="215" y="222" width="227" height="38" rx="4" fill="#8A5A1D"/>
+<text x="450" y="247" font-size="14" font-weight="bold" fill="#2A1A0C">約22,900ドル</text>
+<text x="380" y="298" font-size="12" fill="#5A6A7D" text-anchor="middle">週あたり期待純価値 ＝（総価値 × 実現確率 − 年間コスト）÷ 期間（週）</text>
+</g></svg>
+<figcaption><span class="ja">図1：総価値では最下位の「輸送費監査」が、確率・コスト・期間で割ると週あたり約44,300ドルで首位に躍り出る。総価値最大の調達インテリジェンス（50万ドル）は3番手に沈む</span><span class="en">Figure 1: Ranked last by total value, &ldquo;freight auditing&rdquo; leaps to first place at about $44,300 per week once probability, cost, and duration are factored in — while procurement intelligence, the largest by total value at $500,000, sinks to third</span></figcaption>
+</figure>
+<p class="ja">パッと見の「総価値」だけを見れば、50万ドルの調達インテリジェンスが圧倒的に華やかで、経営会議でもウケが良さそうだ。しかし、実現確率を掛け、コストを引き、かかる期間（週数）で割ってみると、景色は一変する。</p>
+<p class="en">If you look only at the surface-level &ldquo;total value,&rdquo; the $500,000 procurement intelligence project is overwhelmingly glamorous and looks like it would go down well in a management meeting. But once you multiply by the probability of realization, subtract the cost, and divide by the number of weeks it takes, the scenery changes completely.</p>
+<p class="ja">もっとも効率がいいのは、総価値では一番地味な「輸送費監査」（週あたり約44,300ドル）であり、次点が「売掛控除回収」（約35,000ドル）、最大の50万ドル案件である「調達インテリジェンス」は約22,900ドルで3番手になるのだ。</p>
+<p class="en">The most efficient is the plainest by total value, &ldquo;freight auditing&rdquo; (about $44,300 per week), followed by &ldquo;receivables deduction recovery&rdquo; (about $35,000), while the largest project of all — the $500,000 &ldquo;procurement intelligence&rdquo; — comes in third at about $22,900.</p>
+<p class="ja">絶対額が最大の調達が初手とは限らない。さらにJoshは、ここに「投資の順序」という視点を加える。たとえばERP統合のような再利用可能な基盤を先に整備しておけば、後続のシステム開発がどんどん安く、速くなる。単発の打ち上げ花火ではなく、ポートフォリオ全体のリターンを最大化する順番で手を打つのが、プロの仕事である。</p>
+<p class="en">The procurement project with the largest absolute value is not necessarily the first move. Josh further adds the perspective of &ldquo;investment sequencing&rdquo; here. If you first build a reusable foundation such as an ERP integration, subsequent system development becomes progressively cheaper and faster. Rather than one-off fireworks, striking in the order that maximizes the return of the whole portfolio is the professional&rsquo;s job.</p>
+<h2 class="ja">新規60・保守20・基盤15・実験5。「10番目が1番目と同じ基礎工事費」なら失敗だ</h2>
+<h2 class="en">New 60, Maintenance 20, Platform 15, Experiments 5 — If the Tenth Deployment Costs the Same Groundwork as the First, It Is a Failure</h2>
+<p class="ja">システムをいくつか本番稼働させると、必ず「既存システムの保守」という現実が押し寄せてくる。ここへの備えがないチームは、半年も経つと過去の自分が作ったシステムの面倒を見るだけで手一杯になり、新規開発が完全にストップする。</p>
+<p class="en">Once you have several systems running in production, the reality of &ldquo;maintaining existing systems&rdquo; inevitably comes pressing in. A team unprepared for this will, before half a year has passed, have its hands completely full just looking after the systems its past self built, and new development will stop entirely.</p>
+<p class="ja">Joshが示すチームの能力配分の目安は、極めて現実的な比率だ。</p>
+<p class="en">The guideline Josh gives for the team&rsquo;s capacity allocation is an extremely realistic ratio.</p>
+<ul class="compact">
+<li><span class="ja">新規開発：60%</span><span class="en">New development: 60%</span></li>
+<li><span class="ja">保守・改善：20%</span><span class="en">Maintenance and improvement: 20%</span></li>
+<li><span class="ja">共通基盤：15%</span><span class="en">Shared platform: 15%</span></li>
+<li><span class="ja">新技術評価・実験：5%</span><span class="en">New technology evaluation and experiments: 5%</span></li>
+</ul>
+<p class="ja">ここで記憶に刻んでおきたいのが、Joshの次の言葉である。</p>
+<p class="en">The words of Josh&rsquo;s that you will want to carve into your memory here are these.</p>
+<blockquote class="ja">「10番目の展開が1番目と同じ基礎工事費なら、技術レバレッジは溜まっていない」</blockquote>
+<blockquote class="en">&ldquo;If the tenth deployment costs the same groundwork as the first, no technical leverage has accumulated.&rdquo;</blockquote>
+<p class="ja">ラーメンを作るたびに毎回レンガを焼いて厨房を建て直していたら、いつまで経っても店は儲からない。常に15%の余力を共通基盤の整備に割き、2つ目、5つ目、10個目の展開を劇的に安く・速くしていく。新技術の実験は5%に抑え、地に足のついた運用を崩さない。このバランス感覚が、チームを持続可能にする。</p>
+<p class="en">If you baked bricks and rebuilt the kitchen every time you made a bowl of ramen, the shop would never make money, no matter how long you waited. Always allocate a 15% margin to building the shared platform, and make the second, fifth, and tenth deployments dramatically cheaper and faster. Keep new technology experiments to 5% and do not disturb grounded operations. This sense of balance is what makes the team sustainable.</p>
+<h2 class="ja">外部パートナーを使う4つの判断軸と、絶対に手放してはいけない「所有権」</h2>
+<h2 class="en">Four Criteria for Using External Partners, and the &ldquo;Ownership&rdquo; You Must Absolutely Never Let Go Of</h2>
+<p class="ja">もちろん、すべてを自社だけで抱え込む必要はない。Joshは外部パートナーを活用すべき場面として、4つの判断軸を挙げている。</p>
+<p class="en">Of course, there is no need to shoulder everything in-house alone. Josh lists four criteria for the situations in which external partners should be used.</p>
+<ul class="compact">
+<li><span class="ja">価値実現までの時間：たとえば月5万ドルの経済価値がある機会を、内製の準備が整うまで半年待っていたら、それだけで大きな機会損失になる。時間を買うために外部を使う。</span><span class="en">Time to value: for example, if an opportunity with an economic value of $50,000 per month waits half a year until in-house readiness, that alone becomes a large opportunity loss. Use external partners to buy time.</span></li>
+<li><span class="ja">専門性：コンピュータビジョンや産業自動化といった高度な専門領域は、社内に常設雇用せず外部の力を借りる。</span><span class="en">Expertise: in highly specialized fields such as computer vision and industrial automation, borrow external strength rather than keeping a permanent in-house hire.</span></li>
+<li><span class="ja">他業界の横断経験：自社だけでは得られない他業界の知見を取り入れる。</span><span class="en">Cross-industry experience: bring in knowledge from other industries that cannot be obtained from your own company alone.</span></li>
+<li><span class="ja">内製能力そのものの構築支援：魚をもらうだけでなく、魚の釣り方をチームに定着させるために伴走してもらう。</span><span class="en">Support for building in-house capability itself: have them accompany the team so that it takes root in the team not just how to receive fish, but how to fish.</span></li>
+</ul>
+<p class="ja">ただし、ここには絶対に譲れない一線がある。外部パートナーに開発を手伝ってもらうとしても、「ロードマップ」「事業文脈」「データガバナンス」「標準」「経済責任」の所有権は、必ず社内に残さなければならない。これらを丸投げした瞬間、社内に残るのは「中身がよく分からない高価なブラックボックス」と、ベンダーへの永遠の依存だけになってしまう。</p>
+<p class="en">However, there is one line here that absolutely cannot be yielded. Even when external partners help with development, ownership of the &ldquo;roadmap,&rdquo; &ldquo;business context,&rdquo; &ldquo;data governance,&rdquo; &ldquo;standards,&rdquo; and &ldquo;economic accountability&rdquo; must always remain inside the company. The moment you dump all of that on them, what remains in-house is only an &ldquo;expensive black box whose contents nobody really understands,&rdquo; and eternal dependence on the vendor.</p>
+<h2 class="ja">売上5億ドルの流通業・最初の12か月ロードマップ。増員は「組織図」ではなく「ボトルネック」で決める</h2>
+<h2 class="en">The First-12-Months Roadmap for a $500 Million Distributor — Headcount Is Decided by &ldquo;Bottlenecks,&rdquo; Not the Org Chart</h2>
+<p class="ja">では、これらすべてを時間軸に落とし込むとどうなるのか。Joshは「売上5億ドルの流通業」という仮説例を用いて、最初の12か月の歩みを描いている。</p>
+<p class="en">So what does all of this look like when laid onto a time axis? Using the hypothetical example of &ldquo;a distributor with $500 million in revenue,&rdquo; Josh depicts the journey of the first twelve months.</p>
+<ul class="compact">
+<li><span class="ja">1〜3か月目：採用と測定の枠組み作り。並行して、現場への影響が少ない「低攪乱の1〜2システム」を稼働させ、まずは実績を作る。</span><span class="en">Months 1–3: hiring and building the measurement framework. In parallel, put into operation one or two &ldquo;low-disruption systems&rdquo; with little impact on the front line, and build a track record first.</span></li>
+<li><span class="ja">4〜6か月目：展開の拡大と共通基盤の整備を進め、実績価値の追跡を本格的に開始する。</span><span class="en">Months 4–6: push forward with expanding deployment and building the shared platform, and begin tracking realized value in earnest.</span></li>
+<li><span class="ja">7〜9か月目：第2ポッドを立ち上げ、並行して価値を生み出せる体制へ拡張する。</span><span class="en">Months 7–9: launch the second pod and expand into a structure that can generate value in parallel.</span></li>
+<li><span class="ja">10〜12か月目：全社の機会棚卸しを再評価し、実績をもとに翌年度の予算を編成する。</span><span class="en">Months 10–12: re-evaluate the company-wide opportunity inventory and build the following year&rsquo;s budget based on the results.</span></li>
+</ul>
+<figure>
+<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="売上5億ドルの流通業を仮説例にした、最初の12か月のロードマップ帯図。4フェーズと、チーム規模が3人から6人、12人へ育つ推移を示す">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="294" fill="#F5EEDC"/>
+<text x="380" y="36" font-size="16" font-weight="bold" fill="#2A1A0C" text-anchor="middle">最初の12か月ロードマップ（売上5億ドルの流通業・仮説例）</text>
+<rect x="16" y="54" width="172" height="118" rx="8" fill="#E8C33C"/>
+<text x="102" y="82" font-size="15" font-weight="bold" fill="#2A1A0C" text-anchor="middle">1〜3か月</text>
+<text x="102" y="106" font-size="11.5" fill="#2A1A0C" text-anchor="middle">採用＋測定の枠組み</text>
+<text x="102" y="124" font-size="11.5" fill="#2A1A0C" text-anchor="middle">低攪乱の1〜2件を稼働</text>
+<text x="102" y="142" font-size="11.5" fill="#2A1A0C" text-anchor="middle">まず実績を作る</text>
+<rect x="198" y="54" width="172" height="118" rx="8" fill="#C9A227"/>
+<text x="284" y="82" font-size="15" font-weight="bold" fill="#2A1A0C" text-anchor="middle">4〜6か月</text>
+<text x="284" y="106" font-size="11.5" fill="#2A1A0C" text-anchor="middle">展開の拡大</text>
+<text x="284" y="124" font-size="11.5" fill="#2A1A0C" text-anchor="middle">共通基盤の整備</text>
+<text x="284" y="142" font-size="11.5" fill="#2A1A0C" text-anchor="middle">実績価値の追跡を開始</text>
+<rect x="380" y="54" width="172" height="118" rx="8" fill="#A87C22"/>
+<text x="466" y="82" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7〜9か月</text>
+<text x="466" y="106" font-size="11.5" fill="#FFFFFF" text-anchor="middle">第2ポッドを立ち上げ</text>
+<text x="466" y="124" font-size="11.5" fill="#FFFFFF" text-anchor="middle">並行して価値を</text>
+<text x="466" y="142" font-size="11.5" fill="#FFFFFF" text-anchor="middle">生み出せる体制へ</text>
+<rect x="562" y="54" width="172" height="118" rx="8" fill="#8A5A1D"/>
+<text x="648" y="82" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">10〜12か月</text>
+<text x="648" y="106" font-size="11.5" fill="#FFFFFF" text-anchor="middle">機会の棚卸しを再評価</text>
+<text x="648" y="124" font-size="11.5" fill="#FFFFFF" text-anchor="middle">実績をもとに</text>
+<text x="648" y="142" font-size="11.5" fill="#FFFFFF" text-anchor="middle">翌年予算を編成</text>
+<text x="24" y="216" font-size="13" font-weight="bold" fill="#2A1A0C">チーム規模の推移</text>
+<defs>
+<marker id="arw3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#8A5A1D"/></marker>
+</defs>
+<circle cx="250" cy="248" r="21" fill="#8A5A1D"/>
+<text x="250" y="253" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3人</text>
+<line x1="277" y1="248" x2="321" y2="248" stroke="#8A5A1D" stroke-width="2.2" marker-end="url(#arw3)"/>
+<circle cx="352" cy="248" r="21" fill="#8A5A1D"/>
+<text x="352" y="253" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6人</text>
+<line x1="379" y1="248" x2="423" y2="248" stroke="#8A5A1D" stroke-width="2.2" marker-end="url(#arw3)"/>
+<circle cx="454" cy="248" r="21" fill="#8A5A1D"/>
+<text x="454" y="253" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">12人</text>
+<text x="380" y="294" font-size="12" fill="#5A6A7D" text-anchor="middle">増員は「実証されたボトルネック」と経済リターンで正当化する</text>
+</g></svg>
+<figcaption><span class="ja">図2：最初の12か月の歩み。チームは3人→6人→12人へ育つが、増員の条件は組織図ではなく、実証されたボトルネックと経済リターンだ</span><span class="en">Figure 2: The journey of the first twelve months. The team grows from 3 to 6 to 12 people — but the condition for adding headcount is not the org chart; it is proven bottlenecks and economic return</span></figcaption>
+</figure>
+<p class="ja">この1年間で、チームは3人→6人→12人へと段階的に成長していく想定だが、Joshは増員のルールにも厳しい釘を刺している。採用は「立派な組織図を埋めるため」ではなく、「実証されたボトルネック」に対して行うこと。そして、増員はすべて経済リターンで正当化すること。人が足りない気がするから雇うのではなく、「ここに1人足せばこれだけリターンが詰まっている」と証明できて初めて採用のハンコを押すのだ。</p>
+<p class="en">Over the course of this year, the team is assumed to grow in stages from 3 to 6 to 12 people, but Josh drives a strict nail into the rules for increasing headcount as well. Hiring must be done not to &ldquo;fill in a splendid org chart,&rdquo; but against &ldquo;proven bottlenecks.&rdquo; And every increase in headcount must be justified by economic return. You do not stamp the hiring approval just because you have a feeling that you are short-staffed; you stamp it only once you can prove that &ldquo;adding one person here will unlock this much return.&rdquo;</p>
+<h2 class="ja">「60エージェント」の誘惑を断ち切る、5つの評価軸</h2>
+<h2 class="en">Five Evaluation Axes That Cut Off the Temptation of the &ldquo;60 Agents&rdquo;</h2>
+<p class="ja">最後に、こうして作り上げた社内AIチームをどう評価すべきか。</p>
+<p class="en">Finally, how should the internal AI team you have built this way be evaluated?</p>
+<p class="ja">Joshは、世の中でありがちな指標をバッサリと切り捨てる。「展開したエージェント数」「利用者数」「理論上の節約時間」では測らない。そんなものはいくらでも水増しできるし、会社の通帳の残高を1円も増やさないからだ。</p>
+<p class="en">Josh cuts down, without mercy, the metrics that are common in the world. You do not measure by &ldquo;number of agents deployed,&rdquo; &ldquo;number of users,&rdquo; or &ldquo;theoretical time saved.&rdquo; Such things can be inflated as much as one likes, and they do not increase the balance in the company&rsquo;s bankbook by a single yen.</p>
+<p class="ja">代わりにJoshが提示するのが、以下の5分類による評価である。</p>
+<p class="en">What Josh proposes instead is evaluation by the following five categories.</p>
+<ul class="compact">
+<li><span class="ja">経済パフォーマンス（財務部門が検証した実績価値）</span><span class="en">Economic performance (realized value verified by the finance department)</span></li>
+<li><span class="ja">展開速度（発見から本番価値実現までのスピード）</span><span class="en">Deployment speed (the speed from discovery to value realization in production)</span></li>
+<li><span class="ja">システム信頼性（本番環境で止まらず動き続ける力）</span><span class="en">System reliability (the strength to keep running without stopping in the production environment)</span></li>
+<li><span class="ja">技術レバレッジ（共通基盤によって後続の展開がどれだけ安くなったか）</span><span class="en">Technical leverage (how much cheaper subsequent deployments became thanks to the shared platform)</span></li>
+<li><span class="ja">組織能力（内製で回し続けられる体制の成熟度）</span><span class="en">Organizational capability (the maturity of the structure that can keep it running in-house)</span></li>
+</ul>
+<p class="ja">Joshのガイドを貫く哲学は、最後の一言に凝縮されている。</p>
+<p class="en">The philosophy that runs through Josh&rsquo;s guide is condensed into a final single line.</p>
+<blockquote class="ja">「検証済みの価値を出す信頼できる6システムは、貢献不明の60エージェントに勝る」</blockquote>
+<blockquote class="en">&ldquo;Six trustworthy systems that produce verified value beat sixty agents whose contribution is unknown.&rdquo;</blockquote>
+<p class="ja">派手なデモや、数だけを競うAIエージェントの量産は、たしかに社内の見栄えはいい。しかし、本当に会社を変える社内AIチームは、CFOと損益を語り、財務部門の冷徹な検証をくぐり抜け、今日も静かに本番環境で確実な価値を積み上げているのである。</p>
+<p class="en">Flashy demos and the mass production of AI agents competing on numbers alone certainly look good inside the company. But an internal AI team that truly changes a company talks P&amp;L with the CFO, passes through the finance department&rsquo;s cold-eyed verification, and, again today, quietly piles up solid value in the production environment.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ： AIチームの勝敗は、モデルの賢さでも作ったエージェントの数でもなく、財務部門が頷いた数字が台帳に何行積み上がったかで決まる。</strong></span><span class="en"><strong>Editor&rsquo;s One-Liner: Whether an AI team wins or loses is decided neither by the cleverness of the models nor by the number of agents built, but by how many lines of figures — nodded through by the finance department — have piled up in the ledger.</strong></span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Josh（@joshcons0）X長文「How to Build an Internal AI Team From Scratch（社内AIチームをゼロから作る方法）」</span><span class="en">Josh (@joshcons0), X long-form post &ldquo;How to Build an Internal AI Team From Scratch&rdquo;</span> <a href="https://x.com/joshcons0/status/2128205536097103969">x.com/joshcons0/status/2128205536097103969</a></li>
+<li><span class="ja">関連記事：<a href="../agent-army/">Blog 019 ― エージェントの「人口」が逆転する話</a></span><span class="en">Related: <a href="../agent-army/">Blog 019 — When the &ldquo;Population&rdquo; of Agents Overtakes Ours</a></span></li>
+<li><span class="ja">関連記事：<a href="../claude-on-premises/">Blog 061 ― Claudeをオンプレミスで動かす話</a></span><span class="en">Related: <a href="../claude-on-premises/">Blog 061 — Running Claude On-Premises</a></span></li>
+<li><span class="ja">関連記事：<a href="../dangerously-good-agents/">Blog 072 ― AIエージェントに「危険なほど上手く」なる仕組み化ガイド</a></span><span class="en">Related: <a href="../dangerously-good-agents/">Blog 072 — The System for Getting &ldquo;Dangerously Good&rdquo; with AI Agents</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 073 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../dangerously-good-agents/">Blog 072 【厳選記事】同じAIを使っているのに、なぜ隣の席だけ「石油王の秘書」みたいに回るのか——Greg Isenberg流・危険なほど上手くなる仕組み化ガイド</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../dangerously-good-agents/">Blog 072 — Same AI, Wildly Different Results — Greg Isenberg&rsquo;s System for Getting &lsquo;Dangerously Good&rsquo; with AI Agents</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
