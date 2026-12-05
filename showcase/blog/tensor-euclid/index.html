@@ -57,6 +57,7 @@ td .en,li .en{margin-top:6px}
 <span class="sep"></span>
 <button type="button" id="themeBtn">🌙 ダーク</button>
 </div>
+
 <header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 033 · AI × MATHEMATICS</p>
 <h1 class="ja">OpenAIがGitHubに数学論文9本を突然投下。「距離でテンソルに値段を付けたら未解決問題がドミノ倒しになった」件（ただし査読前）</h1>
@@ -71,7 +72,8 @@ td .en,li .en{margin-top:6px}
 
 <p class="lead ja">2026年11月24日、OpenAIがGitHub（openai/math）に、ひっそりと、しかしとんでもないものを置いた。新しいチャット機能でも、画像生成モデルでもない。数学の原稿、9本である。</p>
 <p class="lead en">On November 24, 2026, OpenAI quietly placed something outrageous on GitHub (openai/math). Not a new chat feature, not an image model. Nine mathematics manuscripts.</p>
-<p class="ja">しかも、著者欄に個人の名前はない。名義は「OpenAI」。同社のページによれば、公開済みのモデルは使っていないという。9本は2つのグループに分かれており、そのうち7本が「ユークリッド・テンソル幾何学」のグループで、定理証明支援系Leanによる形式化まで付いている。なお、もう一方のグループ（2本）は「強多項式時間の線形計画法」がテーマで、線形計画法の強多項式時間アルゴリズム（スマイルの第9問題への回答を主張）と、単体多面体の直径に関する多項式ヒルシュ予想の反証を掲げる。こちらも負けず劣らず特大の主張だが、本記事では7本のテンソル幾何学グループを追う。</p>
+<p class="ja">しかも、著者欄に個人の名前はない。名義は「OpenAI」。同社のページによれば、公開済みのモデルは使っていないという。9本は2つのグループに分かれており、そのうち7本が「ユークリッド・テンソル幾何学」のグループで、定理証明支援系Leanによる形式化まで付いている。</p>
+<p class="ja">なお、もう一方のグループ（2本）は「強多項式時間の線形計画法」がテーマで、線形計画法の強多項式時間アルゴリズム（スマイルの第9問題への回答を主張）と、単体多面体の直径に関する多項式ヒルシュ予想の反証を掲げる。こちらも負けず劣らず特大の主張だが、本記事では7本のテンソル幾何学グループを追う。</p>
 <p class="en">The author line carries no individual names — just “OpenAI.” According to the company’s pages, no released model was used. The nine fall into two groups; seven form the “Euclidean tensor geometry” group, complete with Lean formalizations. The other group (two manuscripts) tackles strongly polynomial-time linear programming, claiming a strongly polynomial algorithm for LP — an answer to Smale’s ninth problem — and a disproof of the polynomial Hirsch conjecture on the diameter of simple polytopes. No less enormous; this article follows the seven-paper tensor-geometry group.</p>
 <p class="ja">ここで、最初に一番大事なブレーキを踏んでおこう。これらはすべて査読前のプレプリントであり、証明はまだ独立に検証されていない。どれほど景気のいい主張が並んでいても、現時点では「OpenAIがそう主張する原稿を公開した」という段階である。そこを忘れると、あとで盛大に転ぶことになる。……と、冷静にシートベルトを締めたうえで中身をのぞいてみると、これがまた笑ってしまうほど野心的なのだ。</p>
 <p class="en">First, the most important brake. All of these are preprints, not yet peer-reviewed, and the proofs have not been independently verified. However spectacular the claims, the current status is: “OpenAI published manuscripts asserting this.” Forget that, and you will trip hard later. Seatbelt fastened — now let us peek inside, because the contents are ambitious to the point of comedy.</p>
@@ -153,7 +155,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
