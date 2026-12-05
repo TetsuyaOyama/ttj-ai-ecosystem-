@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全部の仕事に天才は要らない ― ScaleDownの「1タスク専用モデル」と、200倍・467倍という数字の正直な読み方 | TTJ Blog 049</title>
+<title>【厳選記事】全部の仕事に天才は要らない ― ScaleDownの「1タスク専用モデル」と、200倍・467倍という数字の正直な読み方 | TTJ Blog 049</title>
 <meta name="description" content="ScaleDownのConstrained Decoding Modelsは、分類・抽出・要約・圧縮に特化した1タスク専用モデル。入力100万トークン0.05ドルで出力は無料、12月中は全モデル無料開放。ローンチの「200倍高速・467倍低コスト」と、自社ベンチマーク文書の控えめな数字、独立実測（Classify 97.3%、ただし200倍は再現せず）を突き合わせ、正直に読み解く。">
 <style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
 body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
@@ -60,7 +60,7 @@ td .en,li .en{margin-top:6px}
 </div>
 <header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 049 · AI × COST</p>
-<h1 class="ja">全部の仕事に天才は要らない ― ScaleDownの「1タスク専用モデル」と、200倍・467倍という数字の正直な読み方</h1>
+<h1 class="ja">【厳選記事】全部の仕事に天才は要らない ― ScaleDownの「1タスク専用モデル」と、200倍・467倍という数字の正直な読み方</h1>
 <h1 class="en">Not Every Job Needs a Genius: ScaleDown’s Single-Task Models, and How to Read “200x / 467x” Honestly</h1>
 <p class="sub ja">― 分類・抽出・要約は専門家へ。宣伝値と実測値のあいだを正直に歩く ―</p>
 <p class="sub en">— Sorting, extraction and summaries belong to specialists — and marketing numbers deserve a careful read</p>
@@ -82,7 +82,8 @@ td .en,li .en{margin-top:6px}
 <li><span class="ja"><strong>Classify</strong> ― ラベルごとに較正済み確率と理由を返す。振り分け、タグ付け、意図検出向け</span><span class="en"><strong>Classify</strong> — a calibrated probability and a reason for each of your labels; for routing, tagging and intent detection</span></li>
 <li><span class="ja"><strong>Extract</strong> ― 自然言語で欲しい項目を記述すると、信頼度スコアと出典つきのJSONで返す。文書処理や個人情報の除去向け</span><span class="en"><strong>Extract</strong> — describe the fields you want in natural language; get JSON with confidence scores and citations; for document processing and PII redaction</span></li>
 <li><span class="ja"><strong>Summarize</strong> ― 長文や画像、PDFから1,000トークン以下の要約を作る。文脈の圧縮や議事録の要約向け</span><span class="en"><strong>Summarize</strong> — summaries of at most 1,000 tokens from long text, images or PDFs; for context compaction and meeting digests</span></li>
-<li><span class="ja"><strong>Compress</strong> ― LLMを呼び出す前に文脈を間引くモデル</span><span class="en"><strong>Compress</strong> — trims context before you call an LLM</span></li><li><span class="ja">Toolcall ― LLMのツール呼び出し（関数呼び出し）を専用に担うモデル。12月1日に「最も要望の多かったモデル」として追加された</span><span class="en">Toolcall — a dedicated model for LLM tool calling, added on December 1 as the company’s “most requested model”</span></li>
+<li><span class="ja"><strong>Compress</strong> ― LLMを呼び出す前に文脈を間引くモデル</span><span class="en"><strong>Compress</strong> — trims context before you call an LLM</span></li>
+<li><span class="ja">Toolcall ― LLMのツール呼び出し（関数呼び出し）を専用に担うモデル。12月1日に「最も要望の多かったモデル」として追加された</span><span class="en">Toolcall — a dedicated model for LLM tool calling, added on December 1 as the company’s “most requested model”</span></li>
 </ul>
 <p class="ja">スペック面で目を引くのは、全モデルが最大100万トークンの入力（テキスト＋画像）に対応していることだ。さらにExtract、Summarize、Classifyの3つは、画像やスキャンPDFもそのまま読み込める。価格設定も攻めている。入力は100万トークンあたり0.05ドル（画像は0.15ドル）で、なんと出力は無料だ。要約を生成するSummarizeであっても出力課金は発生しない。自社APIのほか、OpenRouter（プロモ価格0.04ドル）、Vercel AI Gateway、LiteLLM、LangChainからも利用でき、LangChainの長時間エージェント向けの仕組みにも組み込めるようになっている。</p>
 <p class="en">Every model accepts up to 1 million tokens of input (text plus images), and Extract, Summarize and Classify also read images and scanned PDFs directly. The pricing is aggressive: $0.05 per million input tokens ($0.15 for images), and output is free — even for Summarize, which obviously generates text. Beyond its own API, the models are on OpenRouter (at a $0.04 promo price), Vercel AI Gateway, LiteLLM and LangChain, including LangChain’s machinery for long-running agents.</p>
