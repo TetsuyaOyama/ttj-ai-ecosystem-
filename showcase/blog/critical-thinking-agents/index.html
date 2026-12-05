@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>レビューを「希望」にしない技術 | TTJ Blog</title>
+<title>【厳選記事】レビューを「希望」にしない技術 | TTJ Blog</title>
 <meta name="description" content="Addy Osmani氏の1,140万回表示の長文記事「エージェントが仕事をする時代の批判的思考」を解説。認知的オフロード→deferral→認知的降伏のスペクトラム、認知の負債、新しい自問リスト、検証ループと「緑のチェック」の罠、レビュー・ギャップとインテント負債、監督のパラドックスと説明責任。">
 <style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
 body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
@@ -59,7 +59,7 @@ td .en,li .en{margin-top:6px}
 </div>
 <header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 004 · AI DEV</p>
-<h1 class="ja">AIに「認知的降伏」していませんか？ 1,140万回表示されたAddy Osmani氏の記事に学ぶ、レビューを「希望」にしない技術</h1>
+<h1 class="ja">【厳選記事】AIに「認知的降伏」していませんか？ 1,140万回表示されたAddy Osmani氏の記事に学ぶ、レビューを「希望」にしない技術</h1>
 <h1 class="en">Have You “Cognitively Surrendered” to AI? Lessons from Addy Osmani’s 11.4-Million-View Article on Not Turning Review into Hope</h1>
 <p class="sub ja">― 任せる技術が進むほど、「何を任せないか」の判断力が要る ―</p>
 <p class="sub en">— The better we get at delegating, the more judgment we need about what not to delegate</p>
@@ -69,7 +69,9 @@ td .en,li .en{margin-top:6px}
 <main><div class="wrap">
 <figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
 
-<p class="lead ja">AIが書いたコードをざっと眺めて、「まあ大丈夫だろう」とマージボタンを押した覚えはないだろうか。1,140万回表示されたAddy Osmani氏の記事は、その小さな油断の先に待つ「認知的降伏」と、レビューを「希望」にしないための技術を突きつけてくる。</p><p class="lead en">Ever glanced over AI-generated code, thought "looks fine to me," and hit merge? Viewed 11.4 million times, Addy Osmani's article confronts the "cognitive surrender" waiting behind that small habit—and the craft of keeping code review from turning into wishful thinking.</p><p class="ja">かつて、私たちが何かに疑問を持ち、答えにたどり着くまでには、ちょっとした「思考の空間」があった。ウンウン唸りながら調べ、考える時間である。ところが今、その空間は数秒に縮まった。しかも厄介なことに、AIモデルはどんどん賢くなっている。昔のような分かりやすい大嘘や明白なエラーは減り、返ってくる答えは「よく書けていて、ほぼ正しい」。人間というのは現金なもので、体裁の整った、それらしい答えを前にすると、二度見する気力をあっさり失う。エージェントを何体並列で走らせても、最終的に出力を確認する自分の目は一対しかない。それなのに、ワークフローがあまりに快適なものだから、警戒心はとろけるように緩んでいく。</p>
+<p class="lead ja">AIが書いたコードをざっと眺めて、「まあ大丈夫だろう」とマージボタンを押した覚えはないだろうか。1,140万回表示されたAddy Osmani氏の記事は、その小さな油断の先に待つ「認知的降伏」と、レビューを「希望」にしないための技術を突きつけてくる。</p>
+<p class="lead en">Ever glanced over AI-generated code, thought "looks fine to me," and hit merge? Viewed 11.4 million times, Addy Osmani's article confronts the "cognitive surrender" waiting behind that small habit—and the craft of keeping code review from turning into wishful thinking.</p>
+<p class="ja">かつて、私たちが何かに疑問を持ち、答えにたどり着くまでには、ちょっとした「思考の空間」があった。ウンウン唸りながら調べ、考える時間である。ところが今、その空間は数秒に縮まった。しかも厄介なことに、AIモデルはどんどん賢くなっている。昔のような分かりやすい大嘘や明白なエラーは減り、返ってくる答えは「よく書けていて、ほぼ正しい」。人間というのは現金なもので、体裁の整った、それらしい答えを前にすると、二度見する気力をあっさり失う。エージェントを何体並列で走らせても、最終的に出力を確認する自分の目は一対しかない。それなのに、ワークフローがあまりに快適なものだから、警戒心はとろけるように緩んでいく。</p>
 <p class="en">There used to be a small “space for thinking” between a question and its answer — the time spent groaning, searching, and mulling. That space has shrunk to seconds. Worse, the models keep getting smarter: the obvious lies and plain errors are rarer, and what comes back is well written and mostly correct. And humans are simple creatures — faced with a tidy, plausible answer, we promptly lose the will to look twice. Run as many agents in parallel as you like; the eyes that finally check the output are still just one pair. And because the workflow is so comfortable, vigilance melts away.</p>
 <p class="ja">そんな現代の悩みに真正面から切り込んだのが、Addy Osmani氏の記事「Critical thinking when agents do the work（エージェントが仕事をする時代の批判的思考）」だ。Xで約1,140万回表示、35,000いいね、89,000ブックマークという、驚異的な反響を呼んでいる。興味深いのは、著者自身がエージェント型ワークフローの支持者であり、「AIを使うのを減らせ」とは一言も言っていない点だ。問いかけは、ただひとつ。何でもエージェントに任せられる世界で、どうやって批判的思考を保つのか。</p>
 <p class="en">Taking this modern unease head-on is Addy Osmani’s article “Critical thinking when agents do the work” — some 11.4 million views, 35,000 likes, and 89,000 bookmarks on X. Notably, Osmani is himself a fan of agentic workflows; nowhere does he say “use AI less.” The question is singular: in a world where anything can be offloaded to an agent, how do you keep your critical thinking?</p>
@@ -77,7 +79,9 @@ td .en,li .en{margin-top:6px}
 <h2 class="ja">気づいたら降伏している？「認知の負債」とその救済</h2>
 <h2 class="en">Surrendering Before You Notice? “Cognitive Debt” — and Its Remedy</h2>
 <p class="ja">Osmani氏は、AIとの付き合い方を3段階のスペクトラムで整理している。上は「認知的オフロード」――作業を委任しても、結果の所有権は自分が保つ状態。中は「deferral（判断の委ね）」――ツールの出力がそのまま自分の新しい入力となり、結果を「仮説」として扱わなくなる状態。下は「認知的降伏」――AIの出力をいつの間にか自分の考えとして受け入れ、チェックの必要すら感じなくなる状態だ。怖いのは、この移行が実に静かに進むことだ。前回しっかり読んだから、今回は流し読み。その次は骨格だけ確認し、気づけば「この一行、どういう意味？」と聞かれても答えられない。ちなみに、この「認知的降伏」という言葉自体は、ウォートン・スクールのSteven Shaw氏とGideon Nave氏が作ったものだ。</p>
-<p class="en">Osmani organizes our relationship with AI as a three-step spectrum. At the top, cognitive offloading — you delegate the work but keep ownership of the result. In the middle, deferral — the tool’s output becomes your new input, and the result stops being treated as a hypothesis. At the bottom, cognitive surrender — the AI’s output quietly becomes your own thinking, and you no longer feel any need to check it. The frightening part is how silently the slide happens: you read the last one carefully, so you skim this one; next time you check only the skeleton; and one day someone asks “what does this line mean?” and you cannot answer. The term "cognitive surrender" itself was coined by Steven Shaw and Gideon Nave at Wharton.</p><p class="ja">「心の声」で言えば――オフロードは「調べものは任せた。あとは自分で判断しよう」、委ねは「前回も合ってたし、たぶん今回も大丈夫でしょ」、降伏は「考えるより早いし、もうAIの言う通りでいいか」。</p><p class="en">In inner-voice terms: offloading says, "You handle the legwork. I'll make the call." Deferral says, "It got it right last time—probably fine this time too." Surrender says, "Faster than thinking. Let's just go with what the AI says."</p>
+<p class="en">Osmani organizes our relationship with AI as a three-step spectrum. At the top, cognitive offloading — you delegate the work but keep ownership of the result. In the middle, deferral — the tool’s output becomes your new input, and the result stops being treated as a hypothesis. At the bottom, cognitive surrender — the AI’s output quietly becomes your own thinking, and you no longer feel any need to check it. The frightening part is how silently the slide happens: you read the last one carefully, so you skim this one; next time you check only the skeleton; and one day someone asks “what does this line mean?” and you cannot answer. The term "cognitive surrender" itself was coined by Steven Shaw and Gideon Nave at Wharton.</p>
+<p class="ja">「心の声」で言えば――オフロードは「調べものは任せた。あとは自分で判断しよう」、委ねは「前回も合ってたし、たぶん今回も大丈夫でしょ」、降伏は「考えるより早いし、もうAIの言う通りでいいか」。</p>
+<p class="en">In inner-voice terms: offloading says, "You handle the legwork. I'll make the call." Deferral says, "It got it right last time—probably fine this time too." Surrender says, "Faster than thinking. Let's just go with what the AI says."</p>
 <figure>
 <svg viewBox="0 0 760 300" role="img" aria-label="思考のスペクトラム">
 <rect width="760" height="300" fill="#22331A" rx="8"/>
@@ -145,7 +149,9 @@ td .en,li .en{margin-top:6px}
 </ul>
 <p class="ja">独立して考え、良い問いを立て、結果に責任を持つ。これは、当ブログの「Blog 029」から続けて追いかけているテーマにも通じる。エージェントが仕事を引き受けてくれる時代に、いかに人間の思考力を手放さずにいられるか。AIに任せる技術が進歩するほど、人間には、何を任せないかを判断する力が求められる。エージェント全盛の時代だからこそ、人間の「考える手触り」をどう残すかが、これからの一番面白い勝負どころになりそうだ。</p>
 <p class="en">Think independently. Ask better questions. Take responsibility for the outcome. This connects to a theme this blog has followed since Blog 029: in an age when agents happily take the work, how do we not let go of our own thinking? The better the technology for delegating gets, the more we need the judgment of what not to delegate. Preserving the “handfeel” of human thought in the age of agents may be the most interesting contest ahead.</p>
-<p class="ja">「たぶん動くはず」という希望は、デプロイボタンを押した瞬間に一番脆くなる。祈るのをやめて、確かめる仕組みに賭けよう。</p><p class="en">The hope that it'll probably work is at its most fragile the second you hit deploy. Stop crossing your fingers, and bet on a system that actually checks.</p><div class="callout">
+<p class="ja">「たぶん動くはず」という希望は、デプロイボタンを押した瞬間に一番脆くなる。祈るのをやめて、確かめる仕組みに賭けよう。</p>
+<p class="en">The hope that it'll probably work is at its most fragile the second you hit deploy. Stop crossing your fingers, and bet on a system that actually checks.</p>
+<div class="callout">
 <p class="ttl ja">🦉 編集部の一行まとめ</p>
 <p class="ttl en">🦉 The Editors’ One-Liner</p>
 <p class="ja">目は一対しか増やせない。だから増やすのは、見るための仕組み（検証ループ）の方です。</p>
