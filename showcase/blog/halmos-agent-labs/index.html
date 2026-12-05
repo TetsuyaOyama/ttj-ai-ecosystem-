@@ -126,7 +126,8 @@ td .en,li .en{margin-top:6px}
 <li><span class="ja">比較パネルがない： 他の手法と並べて比べていないため、Codexが他手法より優れているとは示せない</span><span class="en">No comparison panel: with no head-to-head against other methods, it cannot show Codex is better than alternatives</span></li>
 <li><span class="ja">対象はMSSAである： 今回試験した黄色ブドウ球菌はメチシリン感受性株（MSSA）であり、薬剤耐性菌として知られるMRSAではない</span><span class="en">The target was MSSA: the S. aureus strain tested was methicillin-susceptible, not the drug-resistant MRSA</span></li>
 <li><span class="ja">自律性の統制評価ではない： 人間オペレーターによる繰り返しのプロンプトと調整を含んでいる</span><span class="en">Not a controlled autonomy evaluation: the run includes repeated prompting and steering by the human operator</span></li>
-<li><span class="ja">治療法の確立ではない： MRSAへの治療法を確立するものではない</span><span class="en">Not a therapy: this does not establish a treatment for MRSA</span></li> <li><span class="ja">試験は試験管内（in vitro）のみ： 宿主細胞への選択性・毒性・生体内での有効性は評価されておらず、治療候補として検証されたとはいえない</span><span class="en">In vitro only: host-cell selectivity, toxicity and in vivo efficacy were not assessed, so the peptides cannot be called validated therapeutic candidates</span></li>
+<li><span class="ja">治療法の確立ではない： MRSAへの治療法を確立するものではない</span><span class="en">Not a therapy: this does not establish a treatment for MRSA</span></li>
+<li><span class="ja">試験は試験管内（in vitro）のみ： 宿主細胞への選択性・毒性・生体内での有効性は評価されておらず、治療候補として検証されたとはいえない</span><span class="en">In vitro only: host-cell selectivity, toxicity and in vivo efficacy were not assessed, so the peptides cannot be called validated therapeutic candidates</span></li>
 </ul>
 <p class="ja">「AIが難病の新薬を完全自律で発見！」といった派手な見出しを打ちたくなる誘惑をぐっと堪え、「これはあくまで、専門外の人間がCodexと実ラボAPIをつないで実際に合成・測定まで回した記録であり、限界はここまでだ」と正直に線を引いている。むしろ、この正直さがあるからこそ、5件のヒットという数字が信用できる。助手席に座っているはずのベテランは、実際のところハンドルにもブレーキにも、ちょくちょく手を伸ばしていたわけだ。</p>
 <p class="en">It resists the temptation of the “AI autonomously discovers a cure!” headline and draws an honest line: this is a record of a non-specialist wiring Codex to a real-lab API and actually synthesizing and measuring — and here is exactly where its limits lie. Paradoxically, that honesty is what makes the five hits believable. That veteran supposedly sitting in the passenger seat was, in reality, reaching for the wheel and the brakes pretty often.</p>
@@ -153,7 +154,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
@@ -163,4 +164,5 @@ td .en,li .en{margin-top:6px}
 </script>
 <p class="view-counter" data-view-counter hidden></p>
 <script defer src="../../counter.js"></script>
-</body></html>
+</body>
+</html>
