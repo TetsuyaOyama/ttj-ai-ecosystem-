@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var tt=localStorage.getItem('ttj-theme');document.documentElement.dataset.theme=tt||'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <title>ブログ部屋 | TTJ Showcase</title>
 <meta name="description" content="TTJブログの部屋。AIと社会をめぐる読み物、全77話（連載中）。">
 <style>
@@ -20,11 +21,11 @@
   --ttj-gold-400: #D9B84A;
   --ttj-gold-200: #EEDDA0;
   --ttj-gold-100: #F8F0D0;
-  --ttj-bg: #FFFFFF;
+  --ttj-bg: #FBFAF6;
   --ttj-bg-subtle: var(--ttj-navy-50);
   --ttj-bg-inverse: var(--ttj-navy-800);
   --ttj-text: #14213A;
-  --ttj-text-muted: #4B5B76;
+  --ttj-text-muted: #41516C;
   --ttj-text-inverse: #F5F1E3;
   --ttj-accent: var(--ttj-gold-500);
   --ttj-accent-strong: var(--ttj-gold-700);
@@ -328,6 +329,8 @@ footer a:hover { color: var(--ttj-gold-200); }
 .featured-link{display:inline-block;margin:0 0 30px 14px;padding:9px 20px;border-radius:999px;background:linear-gradient(135deg,#C9A227,#E8C95A);color:#14213D;font-weight:700;text-decoration:none;box-shadow:0 0 14px rgba(232,201,90,.55);transition:box-shadow .2s,transform .2s}
 .featured-link:hover{box-shadow:0 0 24px rgba(232,201,90,.9);transform:translateY(-1px)}
 .cards .thumb svg{height:118px}
+.theme-toggle{display:inline-block;margin:0 0 14px 10px;padding:5px 14px;border:1px solid rgba(201,162,39,.65);border-radius:999px;background:transparent;color:var(--gold-l,#8F7010);font-size:.85rem;cursor:pointer;vertical-align:middle}
+.theme-toggle:hover{background:rgba(201,162,39,.18)}
 .feat-nav{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 28px}
 .feat-nav a{padding:4px 11px;border:1px solid rgba(201,162,39,.65);border-radius:999px;color:var(--gold-l,#EEDDA0);text-decoration:none;font-size:.82rem;font-family:monospace}
 .feat-nav a:hover{background:rgba(201,162,39,.18)}
@@ -343,6 +346,7 @@ footer a:hover { color: var(--ttj-gold-200); }
 <p>話題の投稿や論文を拾って、数字と事実で裏を取りながら、ユーモアを添えて読み物にする連載の部屋です。気になる一本からどうぞ。</p>
 <a class="backlink" href="../">← Showcase トップへ戻る</a>
 <a class="featured-link" href="#featured-start">⭐ 厳選記事へ ― まず読むならこちら</a>
+<button type="button" id="themeBtn" class="theme-toggle">☀ ライト</button>
 <div class="feat-nav"><a href="#card-004">004</a><a href="#featured-start">013</a><a href="#card-018">018</a><a href="#card-019">019</a><a href="#card-024">024</a><a href="#card-029">029</a><a href="#card-030">030</a><a href="#card-036">036</a><a href="#card-041">041</a><a href="#card-046">046</a><a href="#card-049">049</a><a href="#card-060">060</a><a href="#card-063">063</a><a href="#card-066">066</a><a href="#card-072">072</a></div>
 </div>
 <div class="cards">
@@ -1349,6 +1353,7 @@ footer a:hover { color: var(--ttj-gold-200); }
 </section>
 </main>
 <p class="view-counter" data-view-counter hidden></p>
+<script>(function(){var b=document.getElementById('themeBtn');function sync(){if(b){b.textContent=(document.documentElement.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}if(b){b.addEventListener('click',function(){document.documentElement.dataset.theme=(document.documentElement.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.documentElement.dataset.theme);}catch(e){}sync();});}sync();})();</script>
 <script defer src="../counter.js"></script>
 </body>
 </html>
