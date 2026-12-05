@@ -407,6 +407,26 @@ def parse_range(spec):
     return res
 
 
+def relink_films(dst):
+    """公開ページを書き出したあと、アニメーション解説のリンクと章への埋め込みをつなぎ直す。
+
+    出力先が <リポジトリ>/showcase/<講座>/index.html で、<リポジトリ>/tools/films/site.py があるときだけ動く。
+    つなぐ処理は何度実行しても結果が同じなので、ここで毎回呼んでよい。"""
+    import subprocess
+    try:
+        dst = dst.resolve()
+        repo = dst.parents[2]
+        tool = repo / 'tools' / 'films' / 'site.py'
+        if dst.name != 'index.html' or dst.parents[1].name != 'showcase' or not tool.exists():
+            return
+        r = subprocess.run([sys.executable, '-I', str(tool), '--dir', dst.parent.name, '--quiet'], capture_output=True, text=True)
+        msg = (r.stdout or r.stderr).strip()
+        if msg:
+            print(msg if r.returncode == 0 else 'WARN films: ' + msg.splitlines()[-1])
+    except Exception as e:  # つなぎ直しの失敗で、講座の出力そのものは止めない
+        print('WARN films:', e)
+
+
 def load_publish(arg, out_arg):
     """--publish の値（設定ファイルのパス、または範囲の文字列）と --out から、公開設定の dict を作る。"""
     pub = {}
@@ -905,6 +925,8 @@ def build(cdir, demo=False, check_only=False, publish=None, out_arg=None):
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(out, encoding='utf-8')
         print('OK ->', dst, '(' + summary + ')', len(warns), 'warnings')
+        if pub:
+            relink_films(dst)
     else:
         print('OK (check only)', summary, len(warns), 'warnings')
     return 0
