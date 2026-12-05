@@ -71,8 +71,10 @@ td .en,li .en{margin-top:6px}
 
 <h2 class="ja">「お金は本物ではない」とまで言わせた一本の記事</h2>
 <h2 class="en">The Article That Made Someone Say “Money Isn’t Real”</h2>
-<p class="lead ja">タイムラインを眺めていて、こんな言葉が飛び込んできたら、思わずスクロールする指が止まるだろう。「お金は本物ではない、すべてはデフォルトで公開、私たちは何世代も自分の知能を制限してきた、という考えを中心に生活を組み直す必要がある」。ずいぶんと壮大な宣言である。これをXに投稿したのは、@0xsero 氏。「NVIDIAのチップ設計者による信じられない記事」としてある記事を推薦し、その推薦文だけで、記事執筆時点で約16.9万回も表示された。元記事は、GPUチップ設計者の tarunyaa 氏がXに公開した「What would P=NP mean for engineering?（P=NPは工学にとって何を意味するのか？）」だ。こちらも記事執筆時点で約20.6万回表示と大きな注目を集めている。</p><p class="lead ja">記事が書かれたきっかけは2つある。11月25日に計算機科学者のScott Aaronson氏が「P≠NPの証明が近づいているかもしれない」と書いたこと。そして、フロンティアラボによる暗号ブレークスルーの噂である。数学界のラスボス級の未解決問題「P対NP」が、AIの進化と相まって、にわかに注目を浴びるなか、現役のチップ設計者は何を見ているのか。ユーモアと少しの畏怖を込めながら、その中身をのぞいてみよう。</p>
-<p class="lead en">Scroll a timeline and a line like this stops your thumb: “We need to reorganise our lives around the idea that money is not real, everything is public by default, and that we’ve wasted generations limiting our own intelligence.” A grand declaration — posted on X by @0xsero, recommending “an incredible article from an Nvidia chip designer”; the recommendation alone had drawn some 169,000 views at the time of writing. The article itself is GPU chip designer tarunyaa’s “What would P=NP mean for engineering?”, itself viewed about 206,000 times at the time of writing.</p><p class="lead en">Two things prompted it: on November 25, computer scientist Scott Aaronson wrote that a proof of P ≠ NP might be close; and there were rumors of cryptographic breakthroughs at frontier labs. As P vs NP, the final-boss unsolved problem, is suddenly back in the spotlight in the age of AI — what does a working chip designer see? Let us look inside, with humor and a little awe.</p>
+<p class="lead ja">タイムラインを眺めていて、こんな言葉が飛び込んできたら、思わずスクロールする指が止まるだろう。「お金は本物ではない、すべてはデフォルトで公開、私たちは何世代も自分の知能を制限してきた、という考えを中心に生活を組み直す必要がある」。ずいぶんと壮大な宣言である。これをXに投稿したのは、@0xsero 氏。「NVIDIAのチップ設計者による信じられない記事」としてある記事を推薦し、その推薦文だけで、記事執筆時点で約16.9万回も表示された。元記事は、GPUチップ設計者の tarunyaa 氏がXに公開した「What would P=NP mean for engineering?（P=NPは工学にとって何を意味するのか？）」だ。こちらも記事執筆時点で約20.6万回表示と大きな注目を集めている。</p>
+<p class="lead ja">記事が書かれたきっかけは2つある。11月25日に計算機科学者のScott Aaronson氏が「P≠NPの証明が近づいているかもしれない」と書いたこと。そして、フロンティアラボによる暗号ブレークスルーの噂である。数学界のラスボス級の未解決問題「P対NP」が、AIの進化と相まって、にわかに注目を浴びるなか、現役のチップ設計者は何を見ているのか。ユーモアと少しの畏怖を込めながら、その中身をのぞいてみよう。</p>
+<p class="lead en">Scroll a timeline and a line like this stops your thumb: “We need to reorganise our lives around the idea that money is not real, everything is public by default, and that we’ve wasted generations limiting our own intelligence.” A grand declaration — posted on X by @0xsero, recommending “an incredible article from an Nvidia chip designer”; the recommendation alone had drawn some 169,000 views at the time of writing. The article itself is GPU chip designer tarunyaa’s “What would P=NP mean for engineering?”, itself viewed about 206,000 times at the time of writing.</p>
+<p class="lead en">Two things prompted it: on November 25, computer scientist Scott Aaronson wrote that a proof of P ≠ NP might be close; and there were rumors of cryptographic breakthroughs at frontier labs. As P vs NP, the final-boss unsolved problem, is suddenly back in the spotlight in the age of AI — what does a working chip designer see? Let us look inside, with humor and a little awe.</p>
 <figure>
 <svg viewBox="0 0 760 300" role="img" aria-label="P対NPの3つの世界">
 <rect width="760" height="300" fill="#16283C" rx="8"/>
@@ -147,7 +149,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
