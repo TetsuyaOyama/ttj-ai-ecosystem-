@@ -50,7 +50,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 <p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
 <p class="note">画面をタップで再生・一時停止。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
 <footer>
-  <a href="../semi/semi-how.html">▶ 半導体のしくみ</a><br>
+  <a href="../semi/semi-how.html">▶ 半導体のしくみ</a>　｜　<a href="../semi/euv-machine.html">▶ EUV露光装置の中</a>　｜　<a href="../semi/tool-journey.html">▶ 製造装置の旅</a><br>
   <a href="./index.html">半導体講義に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
   © TTJ
   <p class="analytics-note" data-analytics-note hidden></p>
@@ -148,6 +148,15 @@ function axes(x0,y0,w,h,xl,yl,a=1){line(x0,y0,x0,y0-h,DIM,2,{a});line(x0,y0,x0+w
 function curve(fn,x0,x1,col,a=1,lw=4,n=60){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=12;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const px=x0+(x1-x0)*i/n,py=fn(px);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
 function card(px,py,w,h,col,a=1,glow=1){rr(px,py,w,h,16,{fill:'rgba(8,16,30,.94)',stroke:col,lw:3,a,glow:glow?col:null,blur:14})}
 function big(s,px,py,size,col,a=1){txt(s,px,py,size,col,{w:900,a,glow:col,blur:20})}
+// ---------- motherboard (PC films) ----------
+const MB={sock:[560,190,130,130],mem:[730,160,120,210],m2:[540,360,190,30],pcie:[470,430,330,26],p24:[862,220,22,110],p8:[470,126,90,22],io:[436,150,26,180],chip:[760,470,70,70]};
+const MBN={sock:'CPUソケット',mem:'メモリスロット',m2:'M.2 スロット',pcie:'拡張スロット',p24:'電源 24ピン',p8:'CPU用電源',io:'背面の端子',chip:'チップセット'};
+function mobo(t,hl,o={}){const a0=o.a??1;rr(430,110,460,480,10,{fill:'#0d2622',stroke:GREEN,lw:3,a:a0});for(let i=0;i<9;i++)line(450+i*50,120,450+i*50,580,'rgba(143,211,166,.08)',1,{a:a0});
+  for(const k in MB){const r=MB[k],on=hl===k||hl==='all',a=a0*(!hl||on?1:.4),c=on?GOLD:'#8793a8',f=o.fill&&o.fill[k];
+    if(k==='mem'){for(let i=0;i<4;i++){rr(r[0]+i*30,r[1],18,r[3],3,{fill:f&&i%2===1?TEAL:'rgba(8,16,30,.95)',stroke:on?GOLD:'#8793a8',lw:2.5,a,glow:on?GOLD:null})}}
+    else rr(r[0],r[1],r[2],r[3],k==='sock'?8:4,{fill:f?f:'rgba(8,16,30,.95)',stroke:c,lw:on?3.5:2.5,a,glow:on?GOLD:null});
+    if(k==='sock'&&!f)for(let i=0;i<6;i++)for(let j=0;j<6;j++)circ(r[0]+20+i*18,r[1]+20+j*18,2,'#8793a8',{a:a*.7})}}
+function mlabel(k,sub,px,py,a=1){pill(MBN[k]+(sub?'：'+sub:''),px,py,GOLD,{a,size:18})}
 
 const TAGF=['HOW A CHIP IS MADE',GOLD];
 function wafer(px,py,r,o={}){const a=o.a??1;circ(px,py,r,'#1b2233',{a});x.save();x.globalAlpha*=a;const g=x.createLinearGradient(px-r,py-r,px+r,py+r);g.addColorStop(0,'#5d6b88');g.addColorStop(.5,'#c9d3e6');g.addColorStop(1,'#4a5670');x.fillStyle=g;x.beginPath();x.arc(px,py,r,.25,Math.PI*2-.25+.5);x.fill();x.restore();if(o.dies){const n=o.dies,s=r*2/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const dx=px-r+i*s+s/2,dy=py-r+j*s+s/2;if(Math.hypot(dx-px,dy-py)<r-s*.55){const bad=o.bad&&rnd(i*17+j*5+3)<o.bad;rr(dx-s/2+2,dy-s/2+2,s-4,s-4,2,{fill:bad?'#7a2a26':(o.col||'#2f6f5a'),stroke:bad?RED:(o.col2||GREEN),lw:1,a})}}}}
