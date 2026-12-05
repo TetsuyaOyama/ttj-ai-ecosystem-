@@ -180,7 +180,9 @@ td .en,li .en{margin-top:6px}
 <li class="ja">「多項式時間」の一言で慌てない。指数と定数と、検証可能な証拠（素数）を見る。それが Blog 005・004 から続く、この一週間シリーズの共通の教訓である。</li>
 <li class="en">Don’t panic at the words “polynomial time.” Look at the exponent, the constant, and verifiable evidence (the primes). That is the shared lesson of this week’s series, from Blogs 005 and 004 onward.</li>
 </ul>
-<p class="ja">まずは深呼吸して、目の前のそれが本当に「電話帳」になったのか、1秒だけ答え合わせしてみよう。</p> <p class="en">Take a deep breath first, and spend just one second checking whether it has truly become a "phone book" yet.</p> <p class="ja">もっと深く知りたい人には、元ネタが紹介していた makingsoftware.com の暗号・時間計算量・量子コンピューティングの章が良い入口になる。</p>
+<p class="ja">まずは深呼吸して、目の前のそれが本当に「電話帳」になったのか、1秒だけ答え合わせしてみよう。</p>
+<p class="en">Take a deep breath first, and spend just one second checking whether it has truly become a "phone book" yet.</p>
+<p class="ja">もっと深く知りたい人には、元ネタが紹介していた makingsoftware.com の暗号・時間計算量・量子コンピューティングの章が良い入口になる。</p>
 <p class="en">For readers who want to go deeper, the source article pointed to makingsoftware.com — its chapters on cryptography, time complexity, and quantum computing are a good entry point.</p>
 
 <h3 class="ja">出典・参考</h3>
@@ -200,7 +202,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
