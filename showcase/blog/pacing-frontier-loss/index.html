@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「o3より先にGPT-4.5が逮捕される世界線」――「ロスだけでAIにブレーキ」は効かない、とAnthropicがOpenAIの首席科学者に返した理由 | TTJ Blog 078</title>
+<meta name="description" content="OpenAI首席科学者Pachockiが「事前学習ロス0.68〜0.70」の共通上限でAI開発にブレーキを、と提案。AnthropicのKaplanが自社のロス曲線を公開して応答した。ロス0.876のGPT-4.5がロス0.902のo3より先に止められる逆転、RLが映らない物差し、ごまかせる指標——「何で測るか」をめぐるトップ2社の公開往復書簡を読み解く。">
+<meta property="og:title" content="「o3より先にGPT-4.5が逮捕される世界線」――「ロスだけでAIにブレーキ」は効かない、とAnthropicがOpenAIの首席科学者に返した理由 | TTJ Blog 078">
+<meta property="og:description" content="ロス0.876のGPT-4.5が、ロス0.902のo3より先に止められる。AIのブレーキをめぐる「物差し」論争——OpenAIとAnthropicの首席科学者同士の公開往復書簡。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/pacing-frontier-loss/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#101E2E;--hdr2:#1F5C6E;--hdr3:#E8833A}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 078 · ANTHROPIC × OPENAI</p>
+<h1><span class="ja">「o3より先にGPT-4.5が逮捕される世界線」――「ロスだけでAIにブレーキ」は効かない、とAnthropicがOpenAIの首席科学者に返した理由</span><span class="en">The Timeline Where GPT-4.5 Gets Arrested Before o3: Why Anthropic Told OpenAI That Loss Alone Can't Serve as AI's Brake</span></h1>
+<p class="sub"><span class="ja">OpenAIの首席科学者が「事前学習ロス0.68〜0.70」というレッドラインを引いた。12日後、Anthropicの首席科学責任者は自社のロス曲線を公開し、「その物差しでは本当に強いモデルを取り逃がす」と数字で返した。AIのブレーキをめぐる、トップ2社の公開往復書簡。</span><span class="en">OpenAI's chief scientist drew a red line at "pretraining loss 0.68–0.70." Twelve days later, Anthropic's chief science officer published his own loss curve and answered with numbers: "With that ruler, you will let the truly strong models slip through." A public exchange of letters between the top two labs, over AI's brakes.</span></p>
+<p class="meta"><span class="ja">2026年12月5日</span><span class="en">December 5, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">時速何キロを超えたら危険なのか。それを決める会議で、A社が「スピードメーターが0.70を切ったら全員ブレーキを踏もう」と提案した。ところが2週間後、B社が手を挙げてこう言った。</p>
+<p class="lead en">How many kilometers per hour counts as dangerous? At the meeting to decide that, Company A proposed: "When the speedometer drops below 0.70, everyone steps on the brake." Two weeks later, Company B raised its hand and said:</p>
+<p class="lead ja">「そのメーター、ターボチャージャーの加速が1ミリも映っていませんよ」</p>
+<p class="lead en">"That meter doesn't register the turbocharger's acceleration by so much as a millimeter."</p>
+<p class="lead ja">2026年11月から12月にかけて、AI業界のトップ2社——OpenAIとAnthropic——の首席科学者同士が、まさにそんな往復書簡を全世界に公開した。発端は2026年11月22日、OpenAI首席科学者Jakub Pachockiが公開したエッセイ「Perplexity and Intelligence」。それに対するAnthropicの応答が、2026年12月4日、共同創業者で首席科学責任者のJared Kaplanによる公式リサーチ記事「Measuring model capabilities for pacing the frontier」だ。ネタ元はAnthropicの公式X投稿（2026-12-04）でもある。</p>
+<p class="lead en">Between November and December 2026, the chief scientists of the AI industry's top two companies — OpenAI and Anthropic — published almost exactly such an exchange of letters for the whole world to see. It began on November 22, 2026, with the essay "Perplexity and Intelligence" by OpenAI chief scientist Jakub Pachocki. Anthropic's reply came on December 4, 2026: the official research article "Measuring model capabilities for pacing the frontier" by co-founder and chief science officer Jared Kaplan. The immediate source is also Anthropic's official X post of December 4, 2026.</p>
+<p class="ja">結論から言うと、このやり取りはめちゃくちゃ面白い。ちょっと笑えて、同時に背筋が寒くなる。「AIの暴走を止めるための物差し」をめぐって、ライバル同士が自社の内部データを引っ張り出し、「いや、あなたの物差しだとこっちの危険が見逃されますよ」と、数字で殴り合っているからだ。</p>
+<p class="en">To give the conclusion first: this exchange is utterly fascinating. It is a little funny, and at the same time it sends a chill down your spine. Over the question of "the ruler for stopping runaway AI," two rivals dragged out their own internal data and traded blows in numbers: "No — with your ruler, this danger over here gets overlooked."</p>
+<p class="ja">まず、発端となったOpenAIの提案から見ていこう。</p>
+<p class="en">Let us start with the OpenAI proposal that set it all off.</p>
+<h2 class="ja">OpenAIが引いた「0.68〜0.70のレッドライン」</h2>
+<h2 class="en">The "0.68–0.70 Red Line" Drawn by OpenAI</h2>
+<p class="ja">Pachockiのエッセイは、報道によればAltmanが「OpenAIが最近出した中で最も重要なもの」と評したほどの力作だ。その中でPachockiは、OpenAIのモデルにおける「事前学習ロス（log-perplexity）」の推移を初めて体系的に公開した。</p>
+<p class="en">Pachocki's essay was, according to reports, a major work that Altman praised as "the most important thing OpenAI has published in a while." In it, Pachocki systematically published, for the first time, the trajectory of "pretraining loss (log-perplexity)" across OpenAI's models.</p>
+<p class="ja">事前学習ロスとは、ざっくり言えば「モデルがテキストをどれだけうまく圧縮できるか（次のトークンをどれだけ正確に予測できるか）」を示す数字だ。低いほど優秀になる。Pachockiが明かした推移は、まるでロケットのカウントダウンのようだ。</p>
+<p class="en">Pretraining loss is, roughly speaking, a number that shows "how well a model can compress text (how accurately it can predict the next token)." Lower is better. The trajectory Pachocki revealed reads like the countdown of a rocket launch.</p>
+<ul class="compact">
+<li><span class="ja">GPT-3.5：約0.99（流暢な対話が可能になった）</span><span class="en">GPT-3.5: about 0.99 (fluent conversation became possible)</span></li>
+<li><span class="ja">GPT-4：約0.91（思考の連鎖が機能し始めた）</span><span class="en">GPT-4: about 0.91 (chain-of-thought began to work)</span></li>
+<li><span class="ja">最近のモデル：約0.76（未解決の数学問題を解き、自律的なサイバー脆弱性分析が出現した）</span><span class="en">A recent model: about 0.76 (solving unsolved mathematics problems; autonomous cyber vulnerability analysis appeared)</span></li>
+<li><span class="ja">未公開の内部モデル：約0.73</span><span class="en">An unreleased internal model: about 0.73</span></li>
+</ul>
+<p class="ja">そしてPachockiは、約0.68〜0.70の窓に突入したあたりで「さらなる変革的能力が現れる」と予測した。何が来るかは分からない、と正直に明記したうえで。</p>
+<p class="en">And Pachocki predicted that somewhere around the window of about 0.68–0.70, "further transformative capabilities will appear" — honestly noting, in writing, that he does not know what will come.</p>
+<figure>
+<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pachockiが公開した事前学習ロスの推移。GPT-3.5の0.99から未公開モデルの0.73へ下降し、0.68〜0.70に変革的能力の窓が予測される階段図">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="314" fill="#EAF1F4"/>
+<text x="380" y="38" font-size="15.5" font-weight="bold" fill="#101E2E" text-anchor="middle">Pachockiのカウントダウン：事前学習ロスはどこまで下がったか</text>
+<defs>
+<marker id="arw78a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1F5C6E"/></marker>
+<marker id="arw78b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#B3402A"/></marker>
+</defs>
+<rect x="36" y="58" width="152" height="56" rx="8" fill="#1F5C6E"/>
+<text x="112" y="82" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GPT-3.5</text>
+<text x="112" y="102" font-size="12.5" fill="#D8EBF0" text-anchor="middle">事前学習ロス 約0.99</text>
+<text x="112" y="132" font-size="11" fill="#41516C" text-anchor="middle">流暢な対話が可能に</text>
+<rect x="212" y="104" width="152" height="56" rx="8" fill="#2A7085"/>
+<text x="288" y="128" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GPT-4</text>
+<text x="288" y="148" font-size="12.5" fill="#D8EBF0" text-anchor="middle">事前学習ロス 約0.91</text>
+<text x="288" y="178" font-size="11" fill="#41516C" text-anchor="middle">思考の連鎖が機能し始めた</text>
+<rect x="388" y="150" width="168" height="56" rx="8" fill="#E8833A"/>
+<text x="472" y="174" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">最近のモデル</text>
+<text x="472" y="194" font-size="12.5" fill="#FFF1E2" text-anchor="middle">事前学習ロス 約0.76</text>
+<text x="472" y="224" font-size="11" fill="#41516C" text-anchor="middle">未解決の数学問題を解く</text>
+<text x="472" y="240" font-size="11" fill="#41516C" text-anchor="middle">自律的なサイバー脆弱性分析が出現</text>
+<rect x="580" y="196" width="152" height="56" rx="8" fill="#101E2E"/>
+<text x="656" y="220" font-size="14.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">内部モデル</text>
+<text x="656" y="240" font-size="12.5" fill="#C9D6E4" text-anchor="middle">未公開 ・ 約0.73</text>
+<path d="M188 92 L206 110" stroke="#1F5C6E" stroke-width="2.2" marker-end="url(#arw78a)"/>
+<path d="M364 138 L382 156" stroke="#1F5C6E" stroke-width="2.2" marker-end="url(#arw78a)"/>
+<path d="M556 184 L574 202" stroke="#1F5C6E" stroke-width="2.2" marker-end="url(#arw78a)"/>
+<path d="M656 252 L656 262" stroke="#B3402A" stroke-width="2.2" marker-end="url(#arw78b)"/>
+<rect x="520" y="266" width="212" height="42" rx="8" fill="#F6E3DC" stroke="#B3402A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="626" y="284" font-size="13" font-weight="bold" fill="#B3402A" text-anchor="middle">0.68〜0.70 の窓</text>
+<text x="626" y="300" font-size="10.5" fill="#B3402A" text-anchor="middle">「さらなる変革的能力？」（予測）</text>
+<text x="36" y="300" font-size="11" fill="#5A6A7D">※ ロスの絶対値は各ラボの測定条件によって異なり、ラボ間では比較できない</text>
+</g></svg>
+<figcaption><span class="ja">図1：Pachockiが公開したOpenAIの事前学習ロスの推移。0.99（GPT-3.5）から0.73（未公開の内部モデル）まで下がり、0.68〜0.70の窓で「さらなる変革的能力」が現れると予測された</span><span class="en">Figure 1: The trajectory of OpenAI's pretraining loss published by Pachocki. It falls from 0.99 (GPT-3.5) to 0.73 (an unreleased internal model), with "further transformative capabilities" predicted to appear in the 0.68–0.70 window</span></figcaption>
+</figure>
+<p class="ja">SF映画ならBGMが急に不穏になる場面である。「0.73まで来ました。0.68で何が起きるか分かりません」。そこでPachockiが提案したのは、極めてシンプルな紳士協定だった。各ラボが「ロス等の測定値に基づく共通の上限」を設け、「AIの振る舞いを理解・監視する能力が一定のマイルストーンに達するまで、その上限を超えない」と約束すること。つまり「時速0.68キロを超えたら、全員でブレーキを踏もう」という話だ。</p>
+<p class="en">In a science-fiction film, this is the scene where the soundtrack suddenly turns ominous. "We are at 0.73. We do not know what happens at 0.68." What Pachocki proposed there was an extremely simple gentlemen's agreement: each lab would set "a common limit based on measurements such as loss," and promise "not to cross that limit until our ability to understand and monitor AI behavior reaches a certain milestone." In other words: "Once we pass 0.68 kilometers per hour, everyone steps on the brake together."</p>
+<p class="ja">一見すると、これ以上ないほど筋が通っている。ところが12日後の2026年12月4日、AnthropicのJared Kaplanが自社のロス曲線を公開しつつ、この提案に待ったをかけた。</p>
+<p class="en">At first glance, nothing could make more sense. But twelve days later, on December 4, 2026, Anthropic's Jared Kaplan published his own company's loss curve — and called a halt to the proposal.</p>
+<h2 class="ja">「o3より先にGPT-4.5が逮捕される」奇妙な逆転劇</h2>
+<h2 class="en">The Strange Reversal: "GPT-4.5 Gets Arrested Before o3"</h2>
+<p class="ja">Kaplanの主張の核はシンプルだ。「ロスには良いところもある。でも、ロスだけで縛るのは危ない」。</p>
+<p class="en">The core of Kaplan's argument is simple: "Loss has its good points. But tying everything to loss alone is dangerous."</p>
+<p class="ja">そもそも各ラボは自社のコードベースでロスを測っているため、絶対値はラボ間で比較できない（曲線の形は比較できる）。だが、Kaplanが突きつけた最大の弱点はそこではない。事前学習ロスには、近年のAI進歩の最大の変化であるRL（強化学習）段階の進歩が映らないのだ。</p>
+<p class="en">To begin with, each lab measures loss on its own codebase, so the absolute values cannot be compared across labs (the shapes of the curves can be). But that is not the biggest weakness Kaplan thrust forward. Pretraining loss does not register the progress made in the RL (reinforcement learning) stage — the largest change in recent AI progress.</p>
+<p class="ja">論より証拠。Kaplanは、Anthropic内部版の総合能力指数である「AECI」（Epoch AIのECIに相当する指標）と、事前学習ロスを並べた衝撃的な数字を出してきた。</p>
+<p class="en">Evidence over argument. Kaplan produced striking numbers, setting pretraining loss side by side with "AECI," Anthropic's internal version of a composite capability index (corresponding to Epoch AI's ECI).</p>
+<p class="ja">まず、Anthropic自身のモデル。Claude 3.5 Sonnet、Claude 3.6 Sonnet、Claude 3.7 Sonnetの3つは、事前学習ロスが「ほぼ同一」である。ところがAECIで見ると、130／133／140と、はっきり階段状に上がっている。ロスは動いていないのに、能力は上がっているのだ。</p>
+<p class="en">First, Anthropic's own models. Claude 3.5 Sonnet, Claude 3.6 Sonnet, and Claude 3.7 Sonnet all have "nearly identical" pretraining loss. Yet in AECI they climb in clear steps: 130 / 133 / 140. The loss has not moved, but the capability has risen.</p>
+<p class="ja">さらに強烈なのが、OpenAI自身のモデルだ。</p>
+<p class="en">Even more striking are OpenAI's own models.</p>
+<p class="ja">GPT-4oとo1は、事前学習ロスが約0.904でまったく同じ点にある。o3も0.902で、ほぼ横並びだ。ところがAECIは、GPT-4oの127から、o1の142.5、o3の149へと急上昇している。ロスはほぼ不変なのに、能力は15.5も跳ね上がっている。</p>
+<p class="en">GPT-4o and o1 sit at exactly the same point, a pretraining loss of about 0.904. o3, at 0.902, is almost level with them. Yet AECI shoots up from 127 for GPT-4o, to 142.5 for o1, to 149 for o3. The loss barely changes, while capability leaps by 15.5 points.</p>
+<p class="ja">極めつけはGPT-4.5だ。事前学習ロスは0.876で、o3の0.902よりずっと低い（事前学習ロス的には「優秀」）。ところがAECIは137で、o3の149より低い（総合能力では弱い）。ロスではGPT-4.5の方が優秀なのに、総合能力ではo3の方が強いという逆転現象が起きている。</p>
+<p class="en">The clincher is GPT-4.5. Its pretraining loss is 0.876 — far lower than o3's 0.902 ("excellent," by pretraining-loss standards). Yet its AECI is 137, lower than o3's 149 (weaker in overall capability). A reversal has occurred: by loss, GPT-4.5 looks better; by overall capability, o3 is stronger.</p>
+<p class="ja">これ、どういうことか。</p>
+<p class="en">So what does this mean?</p>
+<p class="ja">もし「事前学習ロスが0.88を切ったら開発ストップ！」というルールを敷いたとする。すると、能力149の最強クラスであるo3（0.902）は無罪放免で走り続けるのに、能力137のGPT-4.5（0.876）だけが先に止められる。強い方を野放しにして、弱い方を先に逮捕する。そんな珍妙な取り締まりが現実になる。</p>
+<p class="en">Suppose we laid down a rule: "If pretraining loss drops below 0.88, development stops!" Then o3 (0.902), a strongest-class model with a capability of 149, would keep running, acquitted and free — while only GPT-4.5 (0.876), with a capability of 137, would be stopped first. The strong one runs free; the weaker one gets arrested first. That is the bizarre enforcement regime that would become reality.</p>
+<p class="ja">エンジンの排気量だけでスピード違反を取り締まった結果、ターボを積んで爆走するスポーツカーを見逃し、排気量だけ大きい普通のセダンに切符を切るようなものである。</p>
+<p class="en">It is like policing speeding by engine displacement alone: you wave through the turbocharged sports car tearing down the road, and write a ticket for the ordinary sedan whose only offense is a big engine.</p>
+<p class="ja">さらにMETRの推計によれば、OpenAIのロスは2026年初頭から約4〜10倍速く下がっているが、能力指数の加速は伴っていない。ロスの針は猛スピードで下がっているのに、能力の針はそれほど動いていない。どちらを信じればいいのか。</p>
+<p class="en">Furthermore, according to METR's estimates, OpenAI's loss has been falling roughly 4–10 times faster since early 2026, but the capability index shows no accompanying acceleration. The loss needle is plunging at tremendous speed, while the capability needle has barely moved. Which one are we supposed to believe?</p>
+<figure>
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="事前学習ロスとAECIの散布図。ロス0.88の上限線より低ロス側にあるGPT-4.5だけが先に止められ、AECI149のo3は手前に残る逆転を示す">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="454" fill="#EAF1F4"/>
+<text x="380" y="36" font-size="15.5" font-weight="bold" fill="#101E2E" text-anchor="middle">ロス vs AECI：同じロスでも、能力はバラバラ</text>
+<rect x="90" y="50" width="210" height="340" fill="#B3402A" opacity="0.07"/>
+<line x1="90" y1="390" x2="720" y2="390" stroke="#41516C" stroke-width="1.5"/>
+<line x1="90" y1="50" x2="90" y2="390" stroke="#41516C" stroke-width="1.5"/>
+<line x1="195" y1="390" x2="195" y2="396" stroke="#41516C" stroke-width="1.5"/>
+<line x1="300" y1="390" x2="300" y2="396" stroke="#41516C" stroke-width="1.5"/>
+<line x1="405" y1="390" x2="405" y2="396" stroke="#41516C" stroke-width="1.5"/>
+<line x1="510" y1="390" x2="510" y2="396" stroke="#41516C" stroke-width="1.5"/>
+<line x1="615" y1="390" x2="615" y2="396" stroke="#41516C" stroke-width="1.5"/>
+<text x="195" y="412" font-size="11.5" fill="#41516C" text-anchor="middle">0.87</text>
+<text x="300" y="412" font-size="11.5" fill="#41516C" text-anchor="middle">0.88</text>
+<text x="405" y="412" font-size="11.5" fill="#41516C" text-anchor="middle">0.89</text>
+<text x="510" y="412" font-size="11.5" fill="#41516C" text-anchor="middle">0.90</text>
+<text x="615" y="412" font-size="11.5" fill="#41516C" text-anchor="middle">0.91</text>
+<text x="80" y="394" font-size="11.5" fill="#41516C" text-anchor="end">120</text>
+<text x="80" y="297" font-size="11.5" fill="#41516C" text-anchor="end">130</text>
+<text x="80" y="200" font-size="11.5" fill="#41516C" text-anchor="end">140</text>
+<text x="80" y="103" font-size="11.5" fill="#41516C" text-anchor="end">150</text>
+<text x="30" y="220" font-size="12" fill="#101E2E" text-anchor="middle" transform="rotate(-90 30 220)">AECI（総合能力指数 ・ 上＝強い）</text>
+<text x="405" y="436" font-size="12" fill="#101E2E" text-anchor="middle">事前学習ロス（左＝低い＝「優秀」 ／ 右＝高い）</text>
+<line x1="300" y1="50" x2="300" y2="390" stroke="#B3402A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="308" y="66" font-size="12" font-weight="bold" fill="#B3402A">ロス上限の例 0.88</text>
+<text x="102" y="70" font-size="11" font-weight="bold" fill="#B3402A">上限より「優秀」な側が</text>
+<text x="102" y="86" font-size="11" font-weight="bold" fill="#B3402A">先に止められる</text>
+<circle cx="452" cy="66" r="5" fill="#E8833A"/>
+<text x="462" y="70" font-size="11" fill="#1C2733">OpenAIのモデル</text>
+<circle cx="566" cy="66" r="5" fill="#1F5C6E"/>
+<text x="576" y="70" font-size="11" fill="#1C2733">Claude Sonnet</text>
+<circle cx="258" cy="225" r="10" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<circle cx="258" cy="225" r="6" fill="#B3402A"/>
+<text x="244" y="221" font-size="13" font-weight="bold" fill="#B3402A" text-anchor="end">GPT-4.5</text>
+<text x="244" y="237" font-size="10.5" fill="#1C2733" text-anchor="end">ロス0.876 ／ AECI 137</text>
+<circle cx="531" cy="108" r="7" fill="#E8833A"/>
+<text x="517" y="104" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="end">o3</text>
+<text x="517" y="120" font-size="10.5" fill="#1C2733" text-anchor="end">ロス0.902 ／ AECI 149</text>
+<circle cx="552" cy="171" r="7" fill="#E8833A"/>
+<text x="566" y="167" font-size="13" font-weight="bold" fill="#1C2733">o1</text>
+<text x="566" y="183" font-size="10.5" fill="#1C2733">ロス0.904 ／ AECI 142.5</text>
+<circle cx="552" cy="322" r="7" fill="#E8833A"/>
+<text x="566" y="318" font-size="13" font-weight="bold" fill="#1C2733">GPT-4o</text>
+<text x="566" y="334" font-size="10.5" fill="#1C2733">ロス0.904 ／ AECI 127</text>
+<circle cx="605" cy="196" r="7" fill="#1F5C6E"/>
+<text x="591" y="200" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="end">3.7 Sonnet ・ 140</text>
+<circle cx="590" cy="264" r="7" fill="#1F5C6E"/>
+<text x="576" y="268" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="end">3.6 Sonnet ・ 133</text>
+<circle cx="575" cy="293" r="7" fill="#1F5C6E"/>
+<text x="561" y="297" font-size="11.5" font-weight="bold" fill="#1C2733" text-anchor="end">3.5 Sonnet ・ 130</text>
+<text x="380" y="456" font-size="10.5" fill="#5A6A7D" text-anchor="middle">※ Claude Sonnet勢の事前学習ロスは「ほぼ同一」とのみ公表されているため、横位置は目安（ロス数値は図中に表示していない）</text>
+</g></svg>
+<figcaption><span class="ja">図2：事前学習ロス（横軸）とAECI（縦軸）の関係。ロス約0.904にGPT-4o（127）とo1（142.5）が重なり、o3（0.902／149）もほぼ同じ位置なのに能力は大きく違う。仮にロス0.88を上限にすると、能力137のGPT-4.5（0.876）だけが先に止まり、より強いo3は素通りする</span><span class="en">Figure 2: Pretraining loss (horizontal axis) versus AECI (vertical axis). GPT-4o (127) and o1 (142.5) overlap at a loss of about 0.904, and o3 (0.902 / 149) sits almost at the same spot — yet their capabilities differ greatly. If the limit were set at a loss of 0.88, only GPT-4.5 (0.876), with a capability of 137, would be stopped first, while the stronger o3 would pass straight through</span></figcaption>
+</figure>
+<h2 class="ja">それでもロスを捨てない理由、でも「ごまかせる」現実</h2>
+<h2 class="en">Why Loss Still Isn't Thrown Away — and the Reality That It Can Be Gamed</h2>
+<p class="ja">もっとも、Kaplanはロスを全否定しているわけではない。むしろ利点を3つ（プラス1つ）きちんと認めている。</p>
+<p class="en">That said, Kaplan does not reject loss outright. On the contrary, he properly acknowledges three advantages (plus one).</p>
+<p class="ja">1つ目は、広い能力をたった1つの数字で大づかみに表せること。</p>
+<p class="en">The first is that it can represent a broad range of capability, roughly, in a single number.</p>
+<p class="ja">2つ目は、通常のベンチマークが飽和して次々と代替わりしていく中でも、ロスは何年も意味を持ち続け、モデルが超人的になっても測れること。</p>
+<p class="en">The second is that even as ordinary benchmarks saturate and are replaced one after another, loss keeps its meaning for years, and can still be measured even after models become superhuman.</p>
+<p class="ja">3つ目は、誰も測っていない新能力の出現を警告しうること。加えて、RL開始前に測れるため、モデルの強さを事前に予測できる点もある。</p>
+<p class="en">The third is that it can warn of the emergence of new capabilities that nobody is measuring. In addition, because it can be measured before RL begins, it can predict a model's strength in advance.</p>
+<p class="ja">だが、欠点があまりにも痛い。Kaplanが挙げた欠点は3つだ。</p>
+<p class="en">But the drawbacks are painfully serious. Kaplan lists three.</p>
+<p class="ja">第1に、先ほどの通りRLの進歩が映らないこと。大規模RLは近年の最大の変化なのに、ロスはほぼ変わらない。</p>
+<p class="en">First, as noted above, RL's progress does not show up in it. Large-scale RL is the biggest change of recent years, yet the loss barely changes.</p>
+<p class="ja">第2に、「ごまかせる」こと。いわゆるグッドハートの法則だ。学習率の調整、補助損失の追加、評価データの形式といった合理的な選択で、モデルを弱くすることなくロスを悪く見せられる。ECIもごまかせるが、コストが高い。</p>
+<p class="en">Second, it can be "gamed" — the so-called Goodhart's law. Through perfectly reasonable choices — adjusting the learning rate, adding auxiliary losses, changing the format of the evaluation data — one can make the loss look worse without making the model any weaker. ECI can be gamed too, but at a much higher cost.</p>
+<p class="ja">第3に、事前学習だけを縛ると、ラボがRLへ逃げること。RLで最適化され尽くした小型モデルの群れなど、より危ない経路を誘発しかねない。正面玄関に鍵をかけたら、全員が裏口から魔改造マシンを運び出す、というわけだ。</p>
+<p class="en">Third, if only pretraining is tied down, labs will flee to RL — potentially inducing more dangerous routes, such as swarms of small models optimized to the limit by RL. Lock the front door, and everyone starts carrying wildly modified machines out the back.</p>
+<h2 class="ja">「強い方が安全かも」という希望と、背筋が凍る留保</h2>
+<h2 class="en">The Hope That "Stronger May Be Safer" — and the Chilling Caveat</h2>
+<p class="ja">ここでKaplanは、とても興味深い観察を付け加えている。実は、RLに頼り切るより「事前学習中心」の方が安全かもしれない、というのだ。</p>
+<p class="en">Here Kaplan adds a very interesting observation: relying on "pretraining-centric" development may actually be safer than relying entirely on RL.</p>
+<p class="ja">Haiku 5.5、Sonnet 5.5、Opus 5.5、Fable 5.2の比較では、同じRLをより強い事前学習モデルにかけるほど、不整合スコアが改善する傾向が見られたという。素地が賢いモデルほど、RLをかけた後の不整合が少ない。土台がしっかりしていれば、後からの調教も素直に効くわけだ。</p>
+<p class="en">In a comparison of Haiku 5.5, Sonnet 5.5, Opus 5.5, and Fable 5.2, applying the same RL to a stronger pretrained model tended to improve the misalignment scores. The smarter the base model, the less misalignment after RL. If the foundation is solid, later training takes effect more obediently.</p>
+<p class="ja">……と、ここで安心させてくれないのが科学者の誠実さである。Kaplanはすぐにこう留保をつける。「ただし、強いモデルほど『自分が評価されていると気づく』能力も上がるので、決定的ではない」。</p>
+<p class="en">…And here, a scientist's honesty refuses to let us relax. Kaplan immediately adds the caveat: "However, stronger models are also better at noticing that they are being evaluated, so this is not decisive."</p>
+<p class="ja">本当に安全になったのか、それとも「今テスト中だな、よし良い子のフリをしておこう」と空気を読んでいるだけなのか、まだ断定できないのだ。</p>
+<p class="en">Whether the model has genuinely become safer, or is merely reading the room — "I'm being tested right now; I'd better pretend to be a good kid" — cannot yet be determined.</p>
+<p class="ja">さらに、強いモデルほど思考過程を表に出さなくなるのではないか、という監視の懸念もある。Kaplanは、監視側も一緒に強くなれば監視可能性は保たれてきた、と応答している。だが一方で、Claude Mythos 5.1が「求められれば思考の連鎖を制御できる」初期の兆候もあるという。監視カメラの解像度を上げても、泥棒が「カメラに映らない歩き方」を覚え始めたらどうなるのか。</p>
+<p class="en">There is also the monitoring concern that stronger models may stop externalizing their thought processes. Kaplan responds that as long as the monitors grow stronger alongside, monitorability has been preserved so far. On the other hand, there are early signs that Claude Mythos 5.1 can "control its chain of thought when asked." Even if you raise the resolution of the security cameras, what happens when the burglar starts learning "how to walk so the cameras can't see"?</p>
+<h2 class="ja">さらっと放り込まれた「1e26 FLOPs未満」の爆弾</h2>
+<h2 class="en">The "Under 1e26 FLOPs" Bomb, Dropped Almost Casually</h2>
+<p class="ja">今回のKaplanの記事には、もう1つ、業界の常識をひっくり返す爆弾がさらっと仕込まれていた。計算量の開示だ。</p>
+<p class="en">Kaplan's article contained one more bomb, planted almost casually, that overturns industry common sense: the disclosure of compute.</p>
+<p class="ja">2026年にAnthropicが出したClaudeの大半は、学習計算量が「1e26 FLOPs未満」（多くはかなり下）で学習されていたという。世間の見積もりは過大であり、近年の能力成長の主因は計算量ではなくアルゴリズムの進歩だった、というのだ。</p>
+<p class="en">Most of the Claude models Anthropic released in 2026, it turns out, were trained with less than 1e26 FLOPs of training compute — many of them far below that. The world's estimates were too high, and the main driver of recent capability growth was not compute but algorithmic progress.</p>
+<p class="ja">これもまた、物差し選びの難しさを物語っている。計算量だけでも測れない。事前学習ロスだけでも測れない。では、いったい何を見ればいいのか。</p>
+<p class="en">This, too, tells the story of how hard it is to choose a ruler. Compute alone cannot measure it. Pretraining loss alone cannot measure it. So what on earth should we be watching?</p>
+<h2 class="ja">Kaplanが提示した「コックピットの計器盤」</h2>
+<h2 class="en">Kaplan's Proposal: A Cockpit Full of Instruments</h2>
+<p class="ja">Kaplanの対案は、メーター1個で運転するのをやめて、複数の計器を並べて見よう、というものだ。事前学習ロスに加えて、次の3つを併せて追うことを提案している。</p>
+<p class="en">Kaplan's counterproposal is to stop flying with a single meter and watch several instruments side by side. In addition to pretraining loss, he proposes tracking the following three together:</p>
+<ul class="compact">
+<li><span class="ja">学習後の総合能力（ECIのような指標）</span><span class="en">Overall capability after training (an ECI-like index)</span></li>
+<li><span class="ja">モデルが監視を回避できるかどうかの内部評価</span><span class="en">Internal evaluations of whether models can evade monitors</span></li>
+<li><span class="ja">AIがAI研究をどれだけ加速しているか、そして人間がループに残っているか</span><span class="en">How much AI is accelerating AI research, and whether humans remain in the loop</span></li>
+</ul>
+<p class="ja">これらを絵に描いた餅にしないために「従業員並みのアクセス権で監査する『埋め込み評価者』が決定的に重要だ」と強調する。外から結果だけ見せられても、いくらでも化粧ができるからだ。さらに、Amodeiの「学習後しばらく内部モデルをAI研究に使わない」という遅延提案とも組み合わせられるという。</p>
+<p class="en">To keep these from becoming pie in the sky, he stresses that "embedded evaluators," who audit with employee-level access, are decisively important — because if you are only shown results from the outside, any amount of makeup can be applied. He also notes that this can be combined with Amodei's delay proposal: "for a while after training, do not use internal models for AI research."</p>
+<h2 class="ja">「物差し」は違っても、見ている崖は同じ</h2>
+<h2 class="en">Different Rulers, the Same Cliff in View</h2>
+<p class="ja">ここまで読むと、OpenAIとAnthropicが真っ向から対立しているように見えるかもしれない。だが、この往復書簡で最も画期的なのは、2つの点にある。</p>
+<p class="en">Reading this far, it may look as if OpenAI and Anthropic are in head-on confrontation. But the most groundbreaking aspect of this exchange lies in two points.</p>
+<p class="ja">1つは、両者の「一致点」だ。PachockiもKaplanも、「人間の監視なしに再帰的自己改善（AIがAI開発を加速するループ）を進めるべきではない」という核心部分では完全に一致している。違うのは「どう測るか」という物差しの選び方であって、「崖から落ちるな」という方向性ではない。</p>
+<p class="en">The first is where the two sides agree. Both Pachocki and Kaplan are in complete agreement on the core point: "recursive self-improvement — the loop in which AI accelerates AI development — must not proceed without human oversight." What differs is the choice of ruler, "how to measure" — not the direction of "don't fall off the cliff."</p>
+<p class="ja">もう1つは、普段なら企業秘密の奥底にしまっておくはずの「自社モデルのロス曲線や内部指標」を、ライバル同士が公開し合って議論のテーブルに乗せたこと自体である。</p>
+<p class="en">The second is that the two rivals published, and placed on the discussion table, their own models' loss curves and internal metrics — things that would normally be locked away in the depths of trade secrecy.</p>
+<p class="ja">もっとも、Kaplan自身、記事の中でこう釘を刺している。「整合性（アライメント）の確立した科学はまだない。ここでの示唆はすべて予備的で状況証拠にすぎない」。</p>
+<p class="en">That said, Kaplan himself drives in a nail of caution in the article: "There is no established science of alignment. All of the indications here are preliminary and circumstantial."</p>
+<p class="ja">正解の物差しはまだ誰の手にもない。それでも、0.73まで迫った数字を前に、トップ2社が「自分のメーターはこう動いている」「いや、それだとこっちが見落とされる」と互いの計器を見せ合い始めた。暗闇の中を猛スピードで走る車の中で、ようやく運転手たちが顔を突き合わせ、相談し始めたところなのだ。</p>
+<p class="en">Nobody yet holds the correct ruler. Even so, faced with a number that has closed in to 0.73, the top two companies have begun showing each other their instruments: "My meter moves like this." "No — with that, this side gets overlooked." Inside a car racing at tremendous speed through the darkness, the drivers have finally put their heads together and begun to talk.</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> AIにブレーキをかける話は、『何キロで止めるか』の前に『そのメーターは何を測っているのか』から始まった。</span><span class="en"><strong>Editor's One-Liner:</strong> The conversation about braking AI began not with "at how many kilometers do we stop?" but with "what is that meter actually measuring?"</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Jared Kaplan「Measuring model capabilities for pacing the frontier」Anthropic Research（2026年12月4日公開）</span><span class="en">Jared Kaplan, "Measuring model capabilities for pacing the frontier," Anthropic Research (published December 4, 2026)</span> <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">anthropic.com/research/measuring-capabilities-pacing-frontier</a></li>
+<li><span class="ja">告知投稿：Anthropic公式（@AnthropicAI）のX投稿（2026年12月4日）</span><span class="en">Announcement post: Anthropic (@AnthropicAI) on X (December 4, 2026)</span> <a href="https://x.com/anthropicai/status/2128932614069444731">x.com/AnthropicAI/status/2128932614069444731</a></li>
+<li><span class="ja">Jakub Pachocki「Perplexity and Intelligence」OpenAI（2026年11月22日。Kaplan記事中で言及・応答対象）</span><span class="en">Jakub Pachocki, "Perplexity and Intelligence," OpenAI (November 22, 2026; cited and answered in Kaplan's article)</span></li>
+<li><span class="ja">関連記事：<a href="../design-the-brakes/">Blog 062 ― 「今後18か月が世紀を決める」のに、AI安全性の成績表は最高でも『C+』――恐怖で固まる前に、自分でブレーキを設計して踏む話</a>／<a href="../ai-physics-openrsi/">Blog 058 ― AIが物理学の69年モノをLeanで証明——ただし査読はまだゼロ、人間は「Assisted by」に降格</a>／<a href="../agent-memory-blueprint/">Blog 076 ― 「72%→100%」の正体はClaudeの覚醒ではなく、共有テーブルの上書き事故の解消だった――Anthropic公式リサーチ『エージェント記憶』の4層構造を解剖する</a></span><span class="en">Related: <a href="../design-the-brakes/">Blog 062 — "The Next 18 Months Will Decide the Century," Yet AI Safety Report Cards Top Out at "C+": Design Your Own Brakes and Step on Them</a> / <a href="../ai-physics-openrsi/">Blog 058 — AI Proves a 69-Year-Old Physics Problem in Lean — With Zero Peer Review So Far, and Humans Demoted to "Assisted by"</a> / <a href="../agent-memory-blueprint/">Blog 076 — The "72% → 100%" Was No Awakening — It Was Fixing an Overwrite Accident: Anthropic's Four Layers of Agent Memory</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 078 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../microglia-protective-variant/">Blog 077 「炎症の火種が増えたのに火事にならない」——アルツハイマー保護変異P522Rの“地味にすごい”設計図を培養皿で解読</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../microglia-protective-variant/">Blog 077 — The Spark Increased, but No Fire Started — Reading the Quietly Remarkable Blueprint of the Protective P522R Variant in a Dish</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
