@@ -91,8 +91,7 @@ td .en,li .en{margin-top:6px}
 <text x="80" y="100" fill="#B3402A" font-size="15" font-weight="bold">実験精度の点線</text>
 <text x="80" y="225" fill="#5a6a7d" font-size="14">点線の下： 実験＝学習（試行錯誤）</text>
 <text x="330" y="60" fill="#0F766E" font-size="14" font-weight="bold">点線の上： 実験＝検証（答え合わせ）</text>
-<text x="300" y="282" fill="#5a6a7d" font-size="13">モデルの進化・自社データ生成 →</text
-                                                                      >
+<text x="300" y="282" fill="#5a6a7d" font-size="13">モデルの進化・自社データ生成 →</text>
 <text x="18" y="150" fill="#5a6a7d" font-size="13" transform="rotate(-90 18 150)">予測精度</text>
 </svg>
 <figcaption class="ja">図1： 「実験精度」の点線。予測がこの線を超えた瞬間、物理実験の役割は「学習」から「検証」へ切り替わる、というのがIsomorphic Labsの設計転換の核心。</figcaption>
@@ -117,7 +116,8 @@ td .en,li .en{margin-top:6px}
 <ul class="compact">
 <li><span class="ja">Eli Lilly（2024年1月）： 前払い4,500万ドル、マイルストーン最大17億ドル</span><span class="en">Eli Lilly (January 2024): $45M upfront, up to $1.7B in milestones</span></li>
 <li><span class="ja">Novartis（2024年1月）： 前払い3,750万ドル＋研究費、マイルストーン最大12億ドル（3標的）。2025年2月には最大3プログラム追加で拡大</span><span class="en">Novartis (January 2024): $37.5M upfront plus research funding, up to $1.2B in milestones across three targets; expanded in February 2025 with up to three more programs</span></li>
-<li><span class="ja">Johnson &amp; Johnson（2026年1月）： 複数標的（条件非開示）</span><span class="en">Johnson &amp; Johnson (January 2026): multiple targets, terms undisclosed</span></li> <li><span class="ja">Merck（MSD）（2026年11月）： がんの単一標的に対する低分子候補の共同探索（前払いあり、金額は非開示）</span><span class="en">Merck (MSD) (November 2026): small-molecule discovery against a single oncology target (upfront payment, amount undisclosed)</span></li>
+<li><span class="ja">Johnson &amp; Johnson（2026年1月）： 複数標的（条件非開示）</span><span class="en">Johnson &amp; Johnson (January 2026): multiple targets, terms undisclosed</span></li>
+<li><span class="ja">Merck（MSD）（2026年11月）： がんの単一標的に対する低分子候補の共同探索（前払いあり、金額は非開示）</span><span class="en">Merck (MSD) (November 2026): small-molecule discovery against a single oncology target (upfront payment, amount undisclosed)</span></li>
 </ul>
 <p class="ja">そして、資金調達の勢いは、もはや笑うしかないレベルに達している。2025年3月： 初の外部調達で6億ドル。2026年5月： シリーズBで21億ドル。2026年11月17日： シリーズCで50億ドル。開示済みの外部調達は、累計約77億ドルにのぼる。評価額は非開示だが、Bloombergは約500億ドルでの調達を目指したと報じている。</p>
 <p class="en">And the fundraising is, frankly, at laugh-out-loud scale. March 2025: a first external round of $600 million. May 2026: a $2.1 billion Series B. November 17, 2026: a $5 billion Series C. Disclosed outside capital now totals about $7.7 billion. The valuation is undisclosed, though Bloomberg reported the company had been seeking a raise at around a $50 billion valuation.</p>
@@ -149,7 +149,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
@@ -159,4 +159,5 @@ td .en,li .en{margin-top:6px}
 </script>
 <p class="view-counter" data-view-counter hidden></p>
 <script defer src="../../counter.js"></script>
-</body></html>
+</body>
+</html>
