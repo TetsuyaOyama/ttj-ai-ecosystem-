@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同じAIを使っているのに、なぜ隣の席だけ「石油王の秘書」みたいに回るのか——Greg Isenberg流・危険なほど上手くなる仕組み化ガイド | TTJ Blog 072</title>
+<meta name="description" content="Greg Isenbergの実践ガイド『How to get dangerously good with AI agents』解説。差がつくのはモデルではなく周りの仕組み。ブリーフィング、メモリ（brain/ フォルダ）、スキル、evalの4点セットから、taste.md、複数エージェント、スケジュール化、明日から始める7ステップまで。">
+<meta property="og:title" content="同じAIを使っているのに、なぜ隣の席だけ「石油王の秘書」みたいに回るのか——Greg Isenberg流・危険なほど上手くなる仕組み化ガイド | TTJ Blog 072">
+<meta property="og:description" content="同じモデルを使っているのに成果が天と地ほど違う理由は、モデルではなく「周りの仕組み」。ブリーフィング・メモリ・スキル・evalの4点セットを、Isenbergの実践ガイドで解剖する。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/dangerously-good-agents/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B2231;--hdr2:#14586E;--hdr3:#E8A33C}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 072 · GREG ISENBERG</p>
+<h1><span class="ja">同じAIを使っているのに、なぜ隣の席だけ「石油王の秘書」みたいに回るのか——Greg Isenberg流・危険なほど上手くなる仕組み化ガイド</span><span class="en">Same AI, Wildly Different Results — Greg Isenberg&rsquo;s System for Getting &lsquo;Dangerously Good&rsquo; with AI Agents</span></h1>
+<p class="sub"><span class="ja">同じモデルを使っているのに、成果はなぜ天と地ほど違うのか。答えはモデルではなく「周りの仕組み」——ブリーフィング・メモリ・スキル・evalの4点セットと、明日から始める7ステップを解剖する。</span><span class="en">Why do people using the very same model get results that differ like heaven and earth? The answer is not the model but &ldquo;the system around it&rdquo; — a four-piece set of briefing, memory, skills, and evals, plus seven steps to start tomorrow.</span></p>
+<p class="meta"><span class="ja">2026年12月5日</span><span class="en">December 5, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">同じ最先端のAIモデルに課金しているはずなのに、なぜ人によって成果が天と地ほど違うのか。</p>
+<p class="lead en">Why do people paying for the very same cutting-edge AI model get results that differ like heaven and earth?</p>
+<p class="lead ja">片や「なんかそれっぽいけど薄っぺらい文章しか返ってこないな……」と画面の前で頭を抱え、もう片や週次レポートから朝のブリーフィングまで涼しい顔で回している。プロンプトのセンスがないのか、課金プランが違うのかと疑いたくなるが、Greg Isenbergによれば、その差はモデル本体ではない。違いを生むのは「モデルの周りの仕組み」だ。</p>
+<p class="lead en">One person stares at the screen, head in hands — &ldquo;all I ever get back is plausible but paper-thin text&hellip;&rdquo; — while another breezes through everything from the weekly report to the morning briefing. You might suspect your prompting sense, or your subscription plan; but according to Greg Isenberg, the difference is not the model itself. What creates the gap is &ldquo;the system around the model.&rdquo;</p>
+<p class="lead ja">Isenbergが公開した実践ガイド『How to get dangerously good with AI agents（AIエージェントに危険なほど上手くなる方法）』は、まさにこの「モデルの周りの仕組み」を丸裸にした設計図である。AIエージェントを使いこなす核心は、魔法の呪文のようなプロンプトではなく、①ブリーフィング、②メモリ、③繰り返し作業の指示書（スキル）、④評価（eval）という4点セットを揃えることにあるという。</p>
+<p class="lead en">Isenberg&rsquo;s practical guide, &ldquo;How to get dangerously good with AI agents,&rdquo; is a blueprint that lays that &ldquo;system around the model&rdquo; completely bare. The core of using AI agents well, he says, is not some magic-incantation prompt, but assembling a four-piece set: (1) briefing, (2) memory, (3) written instructions for repeated work (skills), and (4) evaluation (evals).</p>
+<p class="ja">要するに、F1マシン（AIモデル）を買ったのに、コース地図もピットクルーも用意せず「とりあえず速く走って」とアクセルを踏んでいるのが私たちであり、周辺の運用体制をきっちり組んでいるのが「危険なほど上手い」人たちなのだ。本記事では、Isenbergのガイドを頭から最後まで解剖し、明日から使える具体的な設計手順を追っていく。</p>
+<p class="en">In short, we are the ones who bought an F1 machine (the AI model) and floored the accelerator with &ldquo;just go fast,&rdquo; without a course map or a pit crew; the &ldquo;dangerously good&rdquo; people are the ones who have the surrounding operations properly organized. In this article, we dissect Isenberg&rsquo;s guide from head to toe and follow the concrete design steps you can start using tomorrow.</p>
+<h2 class="ja">まずは「住処」を決める：ローカル型か、クラウド型か</h2>
+<h2 class="en">First, Choose Where It Lives: Local or Cloud</h2>
+<p class="ja">仕組みを作る前に、まずはAIエージェントをどこに住まわせるかを選ぶ必要がある。Isenbergによれば、選択肢は大きく「ローカル型」と「クラウド型」の2つだ。</p>
+<p class="en">Before building the system, you first need to choose where your AI agent will live. According to Isenberg, the options fall broadly into two kinds: &ldquo;local&rdquo; and &ldquo;cloud.&rdquo;</p>
+<p class="ja">ローカル型は、手元の環境でファイルフォルダとgitを使って管理するスタイルである。具体例として、Claude Code、Codex、Hermes Agent、OpenClawが挙げられている。ファイルベースで動くため、後述するメモリ用のフォルダや各種マークダウンファイルを直接置き、バージョン管理しながらじっくり育てられるのが強みだ。</p>
+<p class="en">The local kind is a style managed on your own machine, using a folder of files and git. The concrete examples given are Claude Code, Codex, Hermes Agent, and OpenClaw. Because it runs on files, you can place the memory folder and the various markdown files described below directly inside it, and raise it carefully under version control — that is its strength.</p>
+<p class="ja">クラウド型は、Grok Botのようにクラウド上で役割とメモリを持たせ、グループチャットで連携させるスタイルだ。Isenbergによれば、Grok Botで運用する場合はルールをボットの説明文に書き込み、定期実行するスケジュールは「routine」と呼ぶ。繰り返し作業の指示書であるスキルは全ボットで共有される一方、メモリはボットごとに独立して持つ構造になっているという。</p>
+<p class="en">The cloud kind is a style like Grok Bot, where bots are given roles and memory on the cloud and coordinate in a group chat. According to Isenberg, when running Grok Bot, the rules go into the bot&rsquo;s description, and scheduled runs are called &ldquo;routines.&rdquo; The written instructions for repeated work — skills — are shared across all bots, while the memory is held independently by each bot.</p>
+<p class="ja">「パソコンの中でgit管理しながら職人気質に組み上げたい」ならローカル型、「グループチャットにボットたちを住まわせてチームのように動かしたい」ならクラウド型。まずは自分の肌に合った住処を選ぶところからすべてが始まる。</p>
+<p class="en">If you want to build it up craftsman-style inside your own computer, under git, choose local; if you want bots living in a group chat and moving like a team, choose cloud. Everything starts with picking the home that fits your own skin.</p>
+<h2 class="ja">第1部 ブリーフィング：「いい感じにやっといて」を封印する</h2>
+<h2 class="en">Part 1 — Briefing: Banishing &ldquo;Just Do It Nicely, OK?&rdquo;</h2>
+<p class="ja">住処が決まったら、4点セットの1つ目「ブリーフィング」だ。</p>
+<p class="en">Once the home is decided, it is time for the first piece of the four-piece set: the briefing.</p>
+<p class="ja">私たちがAIに仕事を頼むとき、つい「これ要約して」「いい感じにメール書いて」と丸投げしがちである。しかしIsenbergによれば、ブリーフィングは「新入社員に仕事を渡すつもり」で書くべきだという。具体的には、次の5つの要素をセットで渡す。</p>
+<p class="en">When we ask AI to do work, we tend to toss it things like &ldquo;summarize this&rdquo; or &ldquo;write a nice email for me.&rdquo; But according to Isenberg, a briefing should be written as if handing work to a new hire. Concretely, you hand over the following five elements as a set.</p>
+<ul class="compact">
+<li><span class="ja">Goal（目的と理由）：何のためにこれをやるのか。</span><span class="en">Goal (the objective and why): What is this for?</span></li>
+<li><span class="ja">Context（前提と読むべきファイル）：背景事情と、参照すべき資料はどこにあるのか。</span><span class="en">Context (background and files to read): The background circumstances, and where the reference materials live.</span></li>
+<li><span class="ja">Done looks like（完成形・形式・長さ）：仕上がりのイメージ、フォーマット、文字数や語数。</span><span class="en">Done looks like (the finished form, format, and length): The image of the finished product, its format, and its character or word count.</span></li>
+<li><span class="ja">Avoid（避ける失敗）：やってはいけない地雷や、ありがちなミス。</span><span class="en">Avoid (failures to avoid): The landmines you must not step on, and the common mistakes.</span></li>
+<li><span class="ja">Check your work（提出前の自己検証）：出力する前にAI自身に確認させるチェック項目。</span><span class="en">Check your work (self-verification before submitting): Check items to have the AI verify itself before outputting.</span></li>
+</ul>
+<p class="ja">新入社員に「目的も完成形も言わず、参考資料も渡さず、地雷も教えない」まま仕事を振ったら、変なものが上がってくるに決まっている。AIに対してもまったく同じなのだ。</p>
+<p class="en">Hand a new hire a job without telling them the objective or the finished form, without giving them reference materials, and without warning them about the landmines, and of course something strange will come back. It is exactly the same with AI.</p>
+<p class="ja">そして、このブリーフィングの最後に書き加える「ある一行」が、Isenbergによれば最も効くという。</p>
+<p class="en">And there is &ldquo;one certain line&rdquo; to add at the end of this briefing that, according to Isenberg, works best of all.</p>
+<blockquote class="ja">「始める前に、不明点を最大5つ質問して」</blockquote>
+<blockquote class="en">&ldquo;Before you start, ask me up to five questions about anything that is unclear.&rdquo;</blockquote>
+<p class="ja">これが実にうまい。美容院で「いい感じに切ってください」と丸投げして角刈りにされる悲劇を防ぐには、ハサミを入れる前に美容師から「前髪は眉毛にかかりますか？」「サイドは刈り上げますか？」と確認してもらうのが一番確実だ。AIに作業を始めさせる前に最大5つの質問を挟むだけで、認識のズレによるやり直しが劇的に減る。</p>
+<p class="en">This is truly clever. To prevent the tragedy of saying &ldquo;just cut it nicely&rdquo; at the salon and ending up with a crew cut, the surest method is to have the stylist confirm before the scissors go in: &ldquo;Should the bangs touch your eyebrows?&rdquo; &ldquo;Shall I clip the sides?&rdquo; Simply inserting up to five questions before the AI starts working dramatically reduces the rework caused by misaligned understanding.</p>
+<h2 class="ja">第2部 メモリ：AIに「脳みそフォルダ」を持たせる</h2>
+<h2 class="en">Part 2 — Memory: Give the AI a &ldquo;Brain Folder&rdquo;</h2>
+<p class="ja">毎回ブリーフィングを丁寧に書くのは大事だが、「私はこういう仕事をしていて、文体はこうで、数字は勝手に推測しないでね」と毎回入力していたら日が暮れる。そこで登場するのが2つ目の柱「メモリ」である。</p>
+<p class="en">Writing a careful briefing every time matters, but typing &ldquo;I do this kind of work, my style is like this, and please don&rsquo;t guess numbers&rdquo; every single time would take until sundown. Enter the second pillar: memory.</p>
+<p class="ja">Isenbergによれば、brain/ というフォルダを作り、その中に以下の5つのファイルを常駐させておくのが基本設計になる。</p>
+<p class="en">According to Isenberg, the basic design is to create a folder called brain/ and keep the following five files resident inside it.</p>
+<ul class="compact">
+<li><span class="ja">AGENTS.md：行動ルールを書くファイル。</span><span class="en">AGENTS.md: The file where you write the rules of behavior.</span></li>
+<li><span class="ja">me.md：自分自身についての情報。</span><span class="en">me.md: Information about yourself.</span></li>
+<li><span class="ja">voice.md：自分の文体やトーンのルール。</span><span class="en">voice.md: The rules for your writing style and tone.</span></li>
+<li><span class="ja">facts.md：前提となる事実情報。</span><span class="en">facts.md: The factual information that forms the premises.</span></li>
+<li><span class="ja">decisions.md：これまでの意思決定の履歴。</span><span class="en">decisions.md: The history of decisions made so far.</span></li>
+</ul>
+<p class="ja">ここで地味ながら破壊力があるのが、AGENTS.md に行動ルールを明文化しておくことだ。Isenbergが挙げる代表例は「数字は推測するな」というルールである。</p>
+<p class="en">What is unassuming yet destructive in power here is writing the rules of behavior explicitly into AGENTS.md. The representative example Isenberg gives is the rule &ldquo;never guess a number.&rdquo;</p>
+<p class="ja">AIは放っておくと、手元にデータがないときに「たぶんこのくらいだろう」と悪気なくそれっぽい数字を捏造してくる。人間で言えば、在庫表を見ずに「たぶん倉庫に30個くらいありますよ」と笑顔で答える新人のようなものだ。そういう厄介な癖を AGENTS.md に刻み込んでおくことで、毎回注意する手間を省ける。</p>
+<p class="en">Left alone, when the AI has no data at hand, it will innocently fabricate a plausible number — &ldquo;probably about this much.&rdquo; In human terms, it is like a new hire who answers with a smile, &ldquo;There are probably about thirty in the warehouse,&rdquo; without ever looking at the inventory sheet. By engraving such troublesome habits into AGENTS.md as rules, you save yourself the trouble of warning it every time.</p>
+<figure>
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="brainフォルダの中身をツリー状に並べた解剖図。各ファイルの役割を注記している">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="414" fill="#E7F0F2"/>
+<text x="380" y="40" font-size="16" font-weight="bold" fill="#0B2231" text-anchor="middle">brain/ フォルダの中身</text>
+<rect x="40" y="58" width="180" height="44" rx="8" fill="#14586E" stroke="#0B2231" stroke-width="1.5"/>
+<text x="130" y="86" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">brain/</text>
+<line x1="70" y1="102" x2="70" y2="379" stroke="#14586E" stroke-width="2"/>
+<line x1="70" y1="139" x2="110" y2="139" stroke="#14586E" stroke-width="2"/>
+<rect x="110" y="120" width="200" height="38" rx="6" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<text x="124" y="144" font-size="13.5" font-weight="bold" fill="#1C2733">AGENTS.md</text>
+<text x="326" y="144" font-size="13" fill="#1C2733">行動ルール（例：「数字は推測するな」）</text>
+<line x1="70" y1="187" x2="110" y2="187" stroke="#14586E" stroke-width="2"/>
+<rect x="110" y="168" width="200" height="38" rx="6" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<text x="124" y="192" font-size="13.5" font-weight="bold" fill="#1C2733">me.md</text>
+<text x="326" y="192" font-size="13" fill="#1C2733">自分自身についての情報</text>
+<line x1="70" y1="235" x2="110" y2="235" stroke="#14586E" stroke-width="2"/>
+<rect x="110" y="216" width="200" height="38" rx="6" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<text x="124" y="240" font-size="13.5" font-weight="bold" fill="#1C2733">voice.md</text>
+<text x="326" y="240" font-size="13" fill="#1C2733">文体やトーンのルール</text>
+<line x1="70" y1="283" x2="110" y2="283" stroke="#14586E" stroke-width="2"/>
+<rect x="110" y="264" width="200" height="38" rx="6" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<text x="124" y="288" font-size="13.5" font-weight="bold" fill="#1C2733">facts.md</text>
+<text x="326" y="288" font-size="13" fill="#1C2733">前提となる事実情報</text>
+<line x1="70" y1="331" x2="110" y2="331" stroke="#14586E" stroke-width="2"/>
+<rect x="110" y="312" width="200" height="38" rx="6" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<text x="124" y="336" font-size="13.5" font-weight="bold" fill="#1C2733">decisions.md</text>
+<text x="326" y="336" font-size="13" fill="#1C2733">これまでの意思決定の履歴</text>
+<line x1="70" y1="379" x2="110" y2="379" stroke="#14586E" stroke-width="2"/>
+<rect x="110" y="360" width="200" height="38" rx="6" fill="#E8A33C" stroke="#0B2231" stroke-width="1.5"/>
+<text x="124" y="384" font-size="13.5" font-weight="bold" fill="#0B2231">taste.md</text>
+<text x="326" y="384" font-size="13" fill="#1C2733">「好きなもの5つ・嫌いなもの5つ」の物差し（第5部）</text>
+</g></svg>
+<figcaption><span class="ja">図1：brain/ フォルダの解剖図。5つの常駐ファイルと taste.md が、エージェントの「引き継ぎ資料」になる</span><span class="en">Figure 1: An anatomy of the brain/ folder. Five resident files plus taste.md become the agent&rsquo;s handover documents</span></figcaption>
+</figure>
+<h2 class="ja">第3部 スキル：繰り返し作業を「手順書」に落とす</h2>
+<h2 class="en">Part 3 — Skills: Turn Repeated Work into a &ldquo;Procedure Manual&rdquo;</h2>
+<p class="ja">メモリで「誰のために、どんなルールで動くか」が共有できたら、3つ目の柱は「スキル」だ。毎週・毎月発生する繰り返し作業を手順書化しておく仕組みである。</p>
+<p class="en">Once the memory shares &ldquo;for whom, and under what rules,&rdquo; the third pillar is &ldquo;skills&rdquo; — a system for turning the work that recurs every week or month into written procedures.</p>
+<p class="ja">Isenbergは、週次アップデートを作成する実例を挙げている。手順は驚くほど具体的だ。</p>
+<p class="en">Isenberg gives the concrete example of producing a weekly update. The procedure is astonishingly specific.</p>
+<ul class="compact">
+<li><span class="ja">projects/ の変更を確認する。</span><span class="en">Check what changed in projects/.</span></li>
+<li><span class="ja">metrics/this-week.csv から数字を取る（ここでも推測は禁止）。</span><span class="en">Take the numbers from metrics/this-week.csv (guessing is forbidden here, too).</span></li>
+<li><span class="ja">数字・成果・問題・依頼の順番で、250語以内、voice.md 準拠でまとめる。</span><span class="en">Summarize in the order numbers, wins, problems, asks — within 250 words, following voice.md.</span></li>
+</ul>
+<p class="ja">これを見て「なんだ、ただの業務マニュアルじゃないか」と思ったなら大正解である。まさにその業務マニュアルをAIが読める場所にスキルとして置いておくだけで、毎回「今週の進捗まとめて、あ、数字はCSVから取って、順番はこうで、250語以内で……」と口頭で指示する地獄から解放される。</p>
+<p class="en">If you looked at this and thought, &ldquo;Hey, this is just an ordinary operations manual,&rdquo; you are exactly right. Simply by placing that ordinary operations manual where the AI can read it, as a skill, you are freed from the hell of dictating orally every time: &ldquo;Summarize this week&rsquo;s progress — oh, take the numbers from the CSV, the order goes like this, keep it under 250 words&hellip;&rdquo;</p>
+<h2 class="ja">第4部 eval：感覚で褒めるな、合格率を測れ</h2>
+<h2 class="en">Part 4 — Evals: Don&rsquo;t Praise by Feel; Measure the Pass Rate</h2>
+<p class="ja">ブリーフィングを書き、メモリを置き、スキルを作った。ここで満足して終わりにする人が大半だが、Isenbergのガイドが「危険なほど上手くなる」と謳う理由は、4つ目の柱であるeval（評価）にある。</p>
+<p class="en">You have written the briefing, placed the memory, and made the skill. Most people are satisfied and stop here — but the reason Isenberg&rsquo;s guide can claim to make you &ldquo;dangerously good&rdquo; lies in the fourth pillar: evals (evaluation).</p>
+<p class="ja">AIの出力を見て「うん、今日はなんか良さそう」と気分で判断していては、いつまで経っても精度は安定しない。Isenbergによれば、evalでは次の4つの観点でシビアにチェックする。</p>
+<p class="en">If you judge AI output by mood — &ldquo;Hmm, today feels pretty good&rdquo; — the accuracy will never stabilize. According to Isenberg, an eval checks severely from the following four viewpoints.</p>
+<ul class="compact">
+<li><span class="ja">事実と数字は正しいか</span><span class="en">Are the facts and numbers correct?</span></li>
+<li><span class="ja">voice.md に従っているか</span><span class="en">Does it follow voice.md?</span></li>
+<li><span class="ja">最頻の失敗を避けたか</span><span class="en">Did it avoid the most frequent failure?</span></li>
+<li><span class="ja">無編集で送れるか</span><span class="en">Could you send it without editing?</span></li>
+</ul>
+<p class="ja">特に4つ目の「無編集で送れるか」という基準が容赦ない。「ちょっと手直しすれば使える」は不合格なのだ。</p>
+<p class="en">The fourth criterion, &ldquo;could you send it without editing,&rdquo; is especially merciless. &ldquo;Usable after a little fixing&rdquo; is a fail.</p>
+<p class="ja">さらにIsenbergは、evalを使った改善ループまで徹底的に手順化している。</p>
+<p class="en">Isenberg goes further and turns even the improvement loop that uses evals into a thorough procedure.</p>
+<ul class="compact">
+<li><span class="ja">evalを実行する。</span><span class="en">Run the eval.</span></li>
+<li><span class="ja">合格率を記録する。</span><span class="en">Record the pass rate.</span></li>
+<li><span class="ja">最頻の失敗を1つだけ直す。</span><span class="en">Fix only the single most frequent failure.</span></li>
+<li><span class="ja">もう1回evalを実行する。</span><span class="en">Run the eval again.</span></li>
+<li><span class="ja">合格率が上がれば採用、下がれば戻す。</span><span class="en">If the pass rate went up, adopt the change; if it went down, revert it.</span></li>
+<li><span class="ja">結果を log.md に記録する。</span><span class="en">Record the result in log.md.</span></li>
+</ul>
+<figure>
+<svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="eval改善ループの循環図。6つのステップを矢印でつないで循環させる">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="424" fill="#E7F0F2"/>
+<text x="380" y="34" font-size="16" font-weight="bold" fill="#0B2231" text-anchor="middle">eval改善ループ：1つ直して、測り直す</text>
+<defs>
+<marker id="arw2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#14586E"/></marker>
+</defs>
+<path d="M 440.5 89.5 A 250 150 0 0 1 559.8 130.8" fill="none" stroke="#14586E" stroke-width="2.2" marker-end="url(#arw2)"/>
+<path d="M 620.3 193.6 A 250 150 0 0 1 620.3 276.4" fill="none" stroke="#14586E" stroke-width="2.2" marker-end="url(#arw2)"/>
+<path d="M 559.8 339.2 A 250 150 0 0 1 440.5 380.5" fill="none" stroke="#14586E" stroke-width="2.2" marker-end="url(#arw2)"/>
+<path d="M 319.5 380.5 A 250 150 0 0 1 200.2 339.2" fill="none" stroke="#14586E" stroke-width="2.2" marker-end="url(#arw2)"/>
+<path d="M 139.7 276.4 A 250 150 0 0 1 139.7 193.6" fill="none" stroke="#14586E" stroke-width="2.2" marker-end="url(#arw2)"/>
+<path d="M 200.2 130.8 A 250 150 0 0 1 319.5 89.5" fill="none" stroke="#14586E" stroke-width="2.2" marker-end="url(#arw2)"/>
+<rect x="280" y="62" width="200" height="46" rx="8" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<circle cx="300" cy="85" r="11" fill="#E8A33C"/><text x="300" y="89.5" font-size="12" font-weight="bold" fill="#0B2231" text-anchor="middle">1</text>
+<text x="398" y="90" font-size="12.5" fill="#1C2733" text-anchor="middle">evalを実行する</text>
+<rect x="497" y="137" width="200" height="46" rx="8" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<circle cx="517" cy="160" r="11" fill="#E8A33C"/><text x="517" y="164.5" font-size="12" font-weight="bold" fill="#0B2231" text-anchor="middle">2</text>
+<text x="615" y="165" font-size="12.5" fill="#1C2733" text-anchor="middle">合格率を記録する</text>
+<rect x="497" y="287" width="200" height="46" rx="8" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<circle cx="517" cy="310" r="11" fill="#E8A33C"/><text x="517" y="314.5" font-size="12" font-weight="bold" fill="#0B2231" text-anchor="middle">3</text>
+<text x="615" y="315" font-size="12" fill="#1C2733" text-anchor="middle">最頻の失敗を1つだけ直す</text>
+<rect x="280" y="362" width="200" height="46" rx="8" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<circle cx="300" cy="385" r="11" fill="#E8A33C"/><text x="300" y="389.5" font-size="12" font-weight="bold" fill="#0B2231" text-anchor="middle">4</text>
+<text x="398" y="390" font-size="12.5" fill="#1C2733" text-anchor="middle">もう1回evalを実行する</text>
+<rect x="64" y="287" width="200" height="46" rx="8" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<circle cx="84" cy="310" r="11" fill="#E8A33C"/><text x="84" y="314.5" font-size="12" font-weight="bold" fill="#0B2231" text-anchor="middle">5</text>
+<text x="182" y="315" font-size="12" fill="#1C2733" text-anchor="middle">上がれば採用／下がれば戻す</text>
+<rect x="64" y="137" width="200" height="46" rx="8" fill="#FFFFFF" stroke="#14586E" stroke-width="1.5"/>
+<circle cx="84" cy="160" r="11" fill="#E8A33C"/><text x="84" y="164.5" font-size="12" font-weight="bold" fill="#0B2231" text-anchor="middle">6</text>
+<text x="182" y="165" font-size="12.5" fill="#1C2733" text-anchor="middle">log.md に記録する</text>
+<text x="380" y="228" font-size="15" font-weight="bold" fill="#0B2231" text-anchor="middle">改善ループ</text>
+<text x="380" y="252" font-size="12" fill="#5A6A7D" text-anchor="middle">最頻の失敗を1つずつ</text>
+</g></svg>
+<figcaption><span class="ja">図2：evalの改善ループ。最頻の失敗を1つだけ直し、合格率が下がれば戻す——地味な科学実験の繰り返し</span><span class="en">Figure 2: The eval improvement loop. Fix only the single most frequent failure, and revert if the pass rate drops — a modest scientific experiment, repeated</span></figcaption>
+</figure>
+<p class="ja">ポイントは「あれもこれも一気に直そうとしないこと」だ。ラーメン屋のスープを改良するときに、醤油も味噌もニンニクも背脂も同時に変えたら、なぜ美味しくなったのか（あるいは不味くなったのか）二度と分からなくなる。一番多い失敗だけを1つ直し、合格率が上がらなければ潔く元に戻して log.md に書き残す。この地味な科学実験の繰り返しが、AIエージェントを「無編集で送れる右腕」へと鍛え上げる。</p>
+<p class="en">The point is: don&rsquo;t try to fix everything at once. When improving a ramen shop&rsquo;s soup, if you change the soy sauce, the miso, the garlic, and the back fat all at the same time, you will never again know why it got better (or worse). Fix only the single most frequent failure; if the pass rate does not rise, cleanly revert it and write it down in log.md. It is the repetition of this unglamorous scientific experiment that trains an AI agent into a right hand whose work you can send unedited.</p>
+<p class="ja">ちなみに編集部から一言だけ明かしておくと、実はこのブログの制作現場も、常駐ファイル（メモリ）・清書ルール（スキル）・品質チェック（eval）という、ほぼこの設計で回っている。記事を読んで「なるほど」と頷きながら、自分たちの足元を見てちょっと笑ってしまったのはここだけの話だ。</p>
+<p class="en">Incidentally, one confession from the editors: this blog&rsquo;s own production floor also runs on almost exactly this design — resident files (memory), polishing rules (skills), and quality checks (evals). Reading the article and nodding along, then looking down at our own feet and chuckling a little — that part stays between us.</p>
+<h2 class="ja">第5部 味と主体性：taste.md で「好み」を言語化する</h2>
+<h2 class="en">Part 5 — Taste and Agency: Verbalize Your Preferences in taste.md</h2>
+<p class="ja">4点セットが揃えば、AIはすでに相当優秀な実務家になる。ここからさらに一段上へ行くために、Isenbergが第5部で持ち出すのが「味と主体性」だ。</p>
+<p class="en">With the four-piece set in place, the AI is already a considerably capable practitioner. To go one level higher still, what Isenberg brings out in Part 5 is &ldquo;taste and agency.&rdquo;</p>
+<p class="ja">AIに「いい感じに選んで」と頼むと、たいていは平均点で無難な、どこかで見たような答えを返してくる。そこでIsenbergは、「好きなもの5つ・嫌いなもの5つ」を洗い出し、そこから taste.md というファイルを作ることを勧めている。</p>
+<p class="en">Ask the AI to &ldquo;pick something nice,&rdquo; and it usually returns an average, safe, seen-it-somewhere answer. So Isenberg recommends listing &ldquo;five things you love and five things you can&rsquo;t stand,&rdquo; and building a file called taste.md from them.</p>
+<p class="ja">自分なりの美意識や判断の物差しを taste.md として渡しておけば、AIは単なる指示待ちの作業員ではなく、「この案はうちの好みに合うか、合わないか」を自分で判断できる主体性を持つようになる。好きなものだけでなく「嫌いなもの5つ」をセットにするのが効いており、避けるべきダサさやズレを明確に理解できるようになるのだ。</p>
+<p class="en">Hand over your own aesthetic sense and yardstick of judgment as taste.md, and the AI becomes not a mere order-taking worker but a partner with agency, able to judge for itself whether a proposal fits your taste or not. Including not just the five loves but also the five hates is what makes it work — the AI comes to understand clearly the tackiness and the off-notes it must avoid.</p>
+<h2 class="ja">第6部 複数エージェント：1人に全部やらせない</h2>
+<h2 class="en">Part 6 — Multiple Agents: Don&rsquo;t Make One Do Everything</h2>
+<p class="ja">仕組みが回り始めたら、次はエージェントを1体だけで酷使するのをやめる段階に入る。Isenbergによれば、複数のエージェントを並列に走らせ、しかも「仕事を振る役」と「チェックする役」を分けるのが有効だという。</p>
+<p class="en">Once the system starts turning, the next stage is to stop overworking a single agent. According to Isenberg, it is effective to run multiple agents in parallel, and moreover to separate &ldquo;the role that assigns the work&rdquo; from &ldquo;the role that checks it.&rdquo;</p>
+<p class="ja">人間でも、自分で書いた原稿の誤字脱字を自分で見つけるのは至難の業だ。書いた本人の脳内では「こう書いたつもり」が自動補完されてしまうからである。AIエージェントも同じで、作業する役とチェックする役を分離することで、品質のブレを抑えながら並列処理でスピードも上げられる。</p>
+<p class="en">Even for humans, spotting the typos in a manuscript you wrote yourself is an extremely hard feat. Inside the writer&rsquo;s brain, &ldquo;what I meant to write&rdquo; auto-completes itself. AI agents are the same: by separating the doing role from the checking role, you can suppress quality variance while also gaining speed through parallel processing.</p>
+<h2 class="ja">第7部 接続とスケジュール：寝ている間に下準備を終わらせる</h2>
+<h2 class="en">Part 7 — Connections and Schedules: Finish the Prep While You Sleep</h2>
+<p class="ja">第7部は、いよいよAIエージェントを外部ツールと接続し、定期実行（スケジュール化）するフェーズだ。</p>
+<p class="en">Part 7 is the phase where you finally connect the AI agent to external tools and run it on a regular schedule.</p>
+<p class="ja">Isenbergが挙げる具体例は、朝のブリーフィングや夜の処理の定期実行である。ここで見逃せないのが、朝のブリーフィングに対して「（下書きのみ）」という括弧書きが添えられている点だ。</p>
+<p class="en">The concrete examples Isenberg gives are the scheduled running of a morning briefing and of nighttime processing. What you must not miss here is that the morning briefing carries the parenthetical note &ldquo;(drafts only).&rdquo;</p>
+<p class="ja">何でもかんでも全自動で外部に送信させるのではなく、朝のブリーフィングは下書きの状態で止めておき、人間が最終確認する余地を残す。夜の処理は裏で黙々と回しておく。ツールをつないで自動化しつつも、暴走しない安全な手綱を握っておくあたりに、実践ガイドならではのリアリティがある。</p>
+<p class="en">Rather than having everything sent outside fully automatically, the morning briefing is stopped at the draft stage, leaving room for a human&rsquo;s final check. The nighttime processing is left to turn silently in the background. Connecting tools and automating, while still holding a safe rein against runaway behavior — that is the realism unique to a practitioner&rsquo;s guide.</p>
+<h2 class="ja">明日から始めるための7ステップ・チェックリスト</h2>
+<h2 class="en">The 7-Step Checklist for Starting Tomorrow</h2>
+<p class="ja">ここまで読んで「なるほど、素晴らしい設計だけど、ファイルがいっぱいあって何から手をつければいいんだ」と立ち尽くしている人のために、Isenbergは始め方のチェックリストも順番通りに用意してくれている。</p>
+<p class="en">For those left standing frozen after reading this far — &ldquo;a wonderful design, I see, but with this many files, where do I even start?&rdquo; — Isenberg has also prepared a getting-started checklist, in order.</p>
+<ul class="compact">
+<li><span class="ja">brain/ を作る：まずは脳みそフォルダを用意する。</span><span class="en">Create brain/: First, prepare the brain folder.</span></li>
+<li><span class="ja">AGENTS.md を書く：行動ルール（「数字は推測するな」など）を書き込む。</span><span class="en">Write AGENTS.md: Write in the rules of behavior (such as &ldquo;never guess a number&rdquo;).</span></li>
+<li><span class="ja">AIにインタビューされて me.md / voice.md / facts.md を埋める：自分でゼロから書こうとすると挫折するので、AIに自分をインタビューさせる。コツは「質問は1回に1つ、最大25問」にすること。</span><span class="en">Be interviewed by the AI to fill in me.md / voice.md / facts.md: Trying to write them from zero yourself leads to frustration, so have the AI interview you. The trick is &ldquo;one question at a time, up to 25 questions.&rdquo;</span></li>
+<li><span class="ja">一番嫌いな週次作業を一緒にやってスキル化する：いきなり大掛かりな業務を狙わず、毎週うんざりしている作業を1つ選んで手順書にする。</span><span class="en">Do your least favorite weekly task together and turn it into a skill: Don&rsquo;t aim at a huge operation; pick the one weekly task you are sick of and make it a procedure.</span></li>
+<li><span class="ja">過去の実例10件で eval を作り、合格率を測る：感覚ではなく数字で現在地を知る。</span><span class="en">Build an eval from 10 past examples and measure the pass rate: Know where you stand by numbers, not by feel.</span></li>
+<li><span class="ja">taste.md を作る：「好きなもの5つ・嫌いなもの5つ」から判断の物差しを与える。</span><span class="en">Create taste.md: From &ldquo;five things you love, five things you can&rsquo;t stand,&rdquo; give it a yardstick of judgment.</span></li>
+<li><span class="ja">スケジュール化する：ツールをつなぎ、定期実行で回るようにする。</span><span class="en">Put it on a schedule: Connect the tools so it runs on a regular cadence.</span></li>
+</ul>
+<p class="ja">特に3番目の「AIに1回1問・最大25問でインタビューさせてメモリを埋める」というアプローチは秀逸だ。白紙のマークダウンファイルを前にして「自分の文体とは何か……」と哲学的な悩みに沈むくらいなら、AIに尋問してもらって答えるほうが圧倒的に速い。</p>
+<p class="en">The third item especially — &ldquo;have the AI interview you, one question at a time, up to 25 questions, to fill in the memory&rdquo; — is a brilliant approach. Rather than sinking into philosophical brooding over &ldquo;what is my writing style&hellip;&rdquo; in front of a blank markdown file, being interrogated by the AI and simply answering is overwhelmingly faster.</p>
+<p class="ja">まずはパソコンに brain/ という空のフォルダを1つ作るところから、あなたのAIエージェントの「仕組み化」を始めてみてはいかがだろうか。</p>
+<p class="en">Why not start your own agent&rsquo;s &ldquo;systematization&rdquo; by creating a single empty folder called brain/ on your computer?</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> 差がつくのはモデルではなく、ブリーフィング・メモリ・スキル・evalの4点セット。実はこのブログの制作現場も、ほぼこの設計で回っている。</span><span class="en"><strong>Editor&rsquo;s One-Liner:</strong> What makes the difference is not the model but the four-piece set around it — briefing, memory, skills, and evals. Our own editorial workflow, as it happens, runs on almost exactly this design.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Greg Isenberg（@gregisenberg）X長文「How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)」（2026年12月4日）</span><span class="en">Greg Isenberg (@gregisenberg), X long-form post &ldquo;How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)&rdquo; (December 4, 2026)</span> <a href="https://x.com/gregisenberg/status/2128546860163879229">x.com/gregisenberg/status/2128546860163879229</a></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 072 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../upside-down-hiring/">Blog 071 【番外編】求人票を燃やせ、月曜から来い。「逆さまの採用」が暴く、3〜9か月かける選考の滑稽さ</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../upside-down-hiring/">Blog 071 [Extra] Burn the Job Description, Start on Monday — &lsquo;Upside-Down Hiring&rsquo; and the Absurdity of the 3-to-9-Month Selection Ritual</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
