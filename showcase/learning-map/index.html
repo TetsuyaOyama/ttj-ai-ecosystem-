@@ -430,11 +430,12 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
  }
  function colCenter(c){return c.x+c.w/2;}
 
- /* ---------- 幾何：縦長（750×H） ---------- */
+ /* ---------- 幾何：縦長（VW×H） ---------- */
+ var VW=1000;
  function geoV(){
   if(GV)return GV;
   var P={},recs=[],blocks=[],y=24,lineX=44,icons=[];
-  var X0=96,WV=750-X0-16;
+  var X0=96,WV=VW-X0-16;
   function place(key,yStart){
    var f=flowCell(key,WV,MV);
    Object.keys(f.pos).forEach(function(id){var p=f.pos[id];P[id]={x:X0+p.x,y:yStart+p.y,w:p.w,planned:p.planned,cell:key};});
@@ -442,7 +443,7 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
    return yStart+f.h+6;
   }
   COLS.forEach(function(c,ci){
-   if(ci>0)recs.push({t:'line',x1:24,y1:y,x2:726,y2:y,c:'line'});
+   if(ci>0)recs.push({t:'line',x1:24,y1:y,x2:VW-24,y2:y,c:'line'});
    y+=36;
    recs.push({t:'icon',key:c.icon,x:lineX,y:y+26});icons.push(y+26);
    recs.push({t:'text',x:X0,y:y+37,s:32,c:'goldink',b:1,txt:c.name});
@@ -455,12 +456,12 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
    });
    y+=8;
   });
-  recs.push({t:'line',x1:24,y1:y,x2:726,y2:y,c:'line2'});
+  recs.push({t:'line',x1:24,y1:y,x2:VW-24,y2:y,c:'line2'});
   y+=34;
   recs.push({t:'text',x:24,y:y+8,s:28,c:'text2',txt:'横断 ― 全領域をまたぐ章'});
   y+=40;
   ZONES.forEach(function(z,zi){
-   if(zi>0)recs.push({t:'line',x1:24,y1:y,x2:726,y2:y,c:'line'});
+   if(zi>0)recs.push({t:'line',x1:24,y1:y,x2:VW-24,y2:y,c:'line'});
    y+=34;
    recs.push({t:'text',x:X0,y:y+10,s:32,c:'goldink',b:1,txt:z.name});
    y+=40;
@@ -554,7 +555,7 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
  }
  function bgV(C,o){
   var G=geoV(),a=[],r;
-  a.push('<rect width="750" height="'+G.H+'" fill="'+C('bg')+'"/>');
+  a.push('<rect width="'+VW+'" height="'+G.H+'" fill="'+C('bg')+'"/>');
   a.push('<path d="M'+G.lineX+' '+G.y1+'V'+G.y2+'" stroke="'+C('pipe')+'" stroke-width="2" fill="none" aria-hidden="true"/>');
   G.recs.forEach(function(r){
    if(r.t==='line')a.push('<path d="M'+r.x1+' '+r.y1+'H'+r.x2+'" stroke="'+C(r.c)+'" stroke-width="1" fill="none"/>');
@@ -630,7 +631,7 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
  }
  var DESC='横方向は通信の流れで、車両・端末、SIM・eSIM、無線、コア網・データ、音声・SMS・緊急、事業者間・ローミング、契約・規制・案件運営の7列。縦方向は入門・実務・一人前の3段。下の帯はセキュリティ、規格の読解、演習と参照。V2X・衛星・型式認証・データ保護・折衝は今後追加予定。';
  function svgOpen(k,o){
-  var w=k==='h'?1920:750,h=k==='h'?1080:geoV().H;
+  var w=k==='h'?1920:VW,h=k==='h'?1080:geoV().H;
   var ttl='通信の講義室とコアネットワーク講義の全89章の地図';
   if(o.exp)return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'+FONT+'"><title>'+ttl+'</title><desc>'+DESC+'</desc>';
   return '<svg id="lhMapSvg" class="lm-svg" role="group" aria-labelledby="lhMapTitle lhMapDesc" viewBox="0 0 '+w+' '+h+'" font-family="'+FONT+'"><title id="lhMapSvgTitle">'+ttl+'</title><desc id="lhMapDesc">'+DESC+'</desc>';
