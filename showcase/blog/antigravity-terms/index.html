@@ -74,7 +74,7 @@ td .en,li .en{margin-top:6px}
 <p class="meta en">Sources: the post by @itsnoahd (Nov 29, 2026) and the Antigravity terms update (Dec 1, 2026, announced by Varun Mohan) / Fact-check: the editors (2026-12-01)</p>
 </div></header>
 <main><div class="wrap">
-<figure class="hero"><img src="img/hero-art.webp" alt="草原の白い柵と開いた門の写真"></figure>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
 
 <p class="lead ja">スマホの写真、大事な仕事のメール、何年分もの連絡先。現代人の人生の半分くらいは、Googleアカウントという名の巨大な金庫に入っていると言っても過言ではありません。もしある日突然、新しい開発ツールをちょっと試しただけで、その金庫ごと没収されたらどうしますか。想像しただけで胃がキュッとなりますよね。</p>
 <p class="lead en">Photos on your phone, important work email, years of contacts — half of a modern life sits in a giant vault called a Google account. What if trying a new developer tool one day got the whole vault confiscated? Just imagining it makes your stomach clench.</p>
@@ -170,7 +170,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
