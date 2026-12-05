@@ -57,6 +57,7 @@ td .en,li .en{margin-top:6px}
 <span class="sep"></span>
 <button type="button" id="themeBtn">🌙 ダーク</button>
 </div>
+
 <header><div class="wrap">
 <p class="eyebrow">TTJ BLOG · 032 · AI × SECURITY</p>
 <h1 class="ja">生成AIは「知識豊富だが経験不足の新人」です。IPA×AISI『AI利用者のためのセキュリティ豆知識』を笑いながら読む</h1>
@@ -157,13 +158,14 @@ td .en,li .en{margin-top:6px}
 <li>日本商工会議所 Assist Biz 解説記事『中小企業のセキュリティー対策 vol.110 AI利用時のリスク啓発』（2026-06-04、IPA・江島将和） <a href="https://ab.jcci.or.jp/article/125814/">ab.jcci.or.jp</a></li>
 <li>IPA「情報セキュリティ10大脅威 2026」（2026年1月公開、「AIの利用をめぐるサイバーリスク」が組織向け第3位）</li>
 <li>当ブログ関連記事： <a href="../rsa-2048-rumor/">Blog 024「暗号の噂と検証」</a>（AIと暗号・セキュリティの話題）</li>
+<li>当ブログ関連記事： <a href="../gpt-62-cyber/">Blog 052「GPT-6.2 Cyber」</a>（AIが脆弱性を見つけて直す、守る側の最前線の話）</li>
 </ul>
 </div></main>
 <footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../cellgemma-cancer/">Blog 031「CellGemma」</a> ／ 次の記事：<a href="../tensor-euclid/">Blog 033「テンソル幾何学」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../cellgemma-cancer/">Blog 031: CellGemma</a> / Next: <a href="../tensor-euclid/">Blog 033: Tensor Geometry</a></span></div></footer>
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
