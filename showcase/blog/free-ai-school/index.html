@@ -67,7 +67,7 @@ td .en,li .en{margin-top:6px}
 <p class="meta en">Sources: Anthropic’s official learning site “Claude Academy” and the Coursera course launch (announced Oct 5, 2026) / Fact-check: the editors (2026-12-01)</p>
 </div></header>
 <main><div class="wrap">
-<figure class="hero"><img src="img/hero-art.webp" alt="大木の下の野外読書スペースの写真"></figure>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
 
 <p class="lead ja">世の中の企業というものは、基本的に自社の商品を褒めちぎる生き物である。掃除機メーカーが「実はこの掃除機、こういうゴミは吸えません」と、4時間もかけて講義する姿は、あまり見たことがない。ところが、AI「Claude（クロード）」を開発するAnthropicは、それを堂々とやっている。しかも、無料で。</p>
 <p class="lead en">Companies, as a rule, exist to praise their own products. You rarely see a vacuum maker spend four hours lecturing on the kinds of dirt its machine cannot pick up. Yet Anthropic, the maker of the AI “Claude,” does exactly that — openly, and for free.</p>
@@ -164,7 +164,7 @@ td .en,li .en{margin-top:6px}
 <script>
 (function(){
   try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
-       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
   function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
     var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
   document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
