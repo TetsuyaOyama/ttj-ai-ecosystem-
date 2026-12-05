@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>データセンターのしくみ — 電気・冷却・ネットワーク | TTJ</title>
+<meta name="description" content="ラックの並ぶ建物、電気の道（受電・UPS・PDU）、停電への備え、空冷と液冷、PUE、リーフとスパインのネットワーク、AI計算で変わる規模、立地までを描くアニメーション解説。">
+<style>
+:root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 28px}
+.kicker{color:var(--gold-400);font-size:12px;letter-spacing:.2em;font-weight:700}
+h1{font-size:20px;margin:4px 0 10px;text-wrap:balance}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;cursor:pointer}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,7,14,.45);border:0;color:var(--gold-200);font-size:64px;cursor:pointer}
+.big[hidden]{display:none}
+.scene{min-height:1.5em;margin:10px 2px 2px;color:var(--gold-200);font-weight:700;font-size:14px}
+.cap{min-height:3.4em;margin:0 2px;font-size:18px;line-height:1.6;font-weight:700;text-wrap:pretty}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ctl button{flex:none;min-width:48px;height:44px;border-radius:10px;border:1px solid var(--gold-400);background:transparent;color:var(--gold-200);font-size:16px;font-weight:700;cursor:pointer}
+.ctl button:focus-visible,input:focus-visible{outline:2px solid var(--gold-200);outline-offset:2px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
+.ctl button[aria-pressed]{padding:0 14px;font-size:14px}.ctl button[aria-pressed="false"]{border-color:var(--line);color:var(--ink-dim)}
+.time{font-variant-numeric:tabular-nums;color:var(--ink-dim);font-size:13px;flex:none}
+.mute{margin:10px 2px 0;padding:10px 12px;border:1px solid var(--gold-400);border-radius:10px;color:var(--gold-200);font-size:14px;line-height:1.6;font-weight:700}
+.note{color:var(--ink-dim);font-size:13px;line-height:1.7;margin-top:12px}
+.stage:fullscreen{border:0;border-radius:0;display:flex;align-items:center;background:#000}
+@media (orientation:landscape) and (max-height:520px){h1,.kicker,.note,.mute{display:none}.wrap{padding:6px 10px}.cap{font-size:16px;min-height:1.7em}.scene{display:none}canvas{max-height:68vh;width:auto;margin:0 auto}}
+
+.stage.fsx{position:fixed;inset:0;z-index:9999;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage.fsx canvas{width:100vw;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}
+.fsclose{display:none;position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:22px;border:1px solid var(--gold-400);background:rgba(3,7,14,.7);color:var(--gold-200);font-size:22px;cursor:pointer}
+.stage.fsx .fsclose{display:block}
+@media (orientation:portrait){.stage.fsx canvas{width:min(100vh,177.78vw);width:min(100dvh,177.78vw);max-width:none;max-height:none;flex:none;transform:rotate(90deg)}.stage.fsx .big{transform:rotate(90deg)}}
+
+.embed .kicker,.embed h1,.embed .note,.embed footer,.embed .scene{display:none}
+.embed .wrap{padding:0;max-width:none}
+.embed canvas{max-height:none}
+.embed .cap{font-size:16px;min-height:3.3em;margin-top:8px}
+.embed .mute{font-size:12.5px;padding:7px 10px;margin-top:8px;font-weight:500}
+
+footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}
+</style></head>
+<body><div class="wrap">
+<div class="kicker">INSIDE A DATA CENTER</div>
+<h1>データセンターのしくみ。電気を引き、冷やし、つなぐ</h1>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="scene" id="scene">&nbsp;</div>
+<div class="cap" id="cap" aria-live="off"></div>
+<div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
+<div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
+<p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
+<p class="note">画面をタップで再生・一時停止。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<footer>
+  <a href="../server/server-inside.html">▶ サーバーの中身</a><br>
+  <a href="./index.html">計算サーバー講義に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
+  © TTJ
+  <p class="analytics-note" data-analytics-note hidden></p>
+</footer>
+</div>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["UPS", "ユーピーエス"], ["PDU", "ピーディーユー"], ["PUE", "ピーユーイー"], ["GPU", "ジーピーユー"], ["1.36", "いってんさんろく"], ["1.09", "いってんぜろきゅう"]];</script>
+<script>
+const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
+const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
+const FONT='"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const out=t=>1-Math.pow(1-clamp(t),3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const win=(t,a,b,f=.35)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b));
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+function txt(s,px,py,size,col,o={}){x.save();x.font=`${o.w||500} ${size}px ${FONT}`;x.textAlign=o.al||'center';x.textBaseline=o.bl||'middle';x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function tw(s,size,w=500){x.save();x.font=`${w} ${size}px ${FONT}`;const m=x.measureText(s).width;x.restore();return m}
+function rr(px,py,w,h,r,o={}){x.save();x.globalAlpha*=(o.a??1);x.beginPath();x.roundRect(px,py,w,h,r);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||20}if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.shadowBlur=o.glow?(o.blur||20):0;if(o.dash)x.setLineDash(o.dash);x.strokeStyle=o.stroke;x.lineWidth=o.lw||2;x.stroke()}x.restore()}
+function line(x1,y1,x2,y2,col,lw=2,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore()}
+function circ(px,py,r,col,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.beginPath();x.arc(px,py,r,0,7);if(o.stroke){x.strokeStyle=col;x.lineWidth=o.lw||2;x.stroke()}else{x.fillStyle=col;x.fill()}x.restore()}
+function pill(s,px,py,col,o={}){const size=o.size||18,w=tw(s,size,o.w||700)+26,h=size+16;rr(px-w/2,py-h/2,w,h,h/2,{fill:o.fill||'rgba(6,12,24,.88)',stroke:col,lw:2,a:o.a??1,glow:o.glow});txt(s,px,py+1,size,o.tc||col,{w:o.w||700,a:o.a??1})}
+function along(pts,p){p=clamp(p);let L=0,segs=[];for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);L+=d}let d=p*L;for(let i=0;i<segs.length;i++){if(d<=segs[i]||i===segs.length-1){const f=segs[i]?clamp(d/segs[i]):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=segs[i]}return pts[pts.length-1]}
+function path(pts,p,col,lw,o={}){if(p<=0)return;x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);const N=60;for(let i=1;i<=N*p;i++){const q=along(pts,i/N);x.lineTo(q[0],q[1])}const e=along(pts,p);x.lineTo(e[0],e[1]);x.stroke();x.restore()}
+function packet(pts,p,label,col,o={}){if(p<=0||p>=1)return;const q=along(pts,ease(p));circ(q[0],q[1],9,col,{glow:col,blur:22});circ(q[0],q[1],4,'#fff');if(label)pill(label,q[0],q[1]-34,col,{size:o.size||17})}
+function check(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.22;x.lineCap='round';x.lineJoin='round';x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.moveTo(px-s*.5,py);x.lineTo(px-s*.12,py+s*.38);x.lineTo(px+s*.55,py-s*.42);x.stroke();x.restore()}
+function chip(px,py,s,o={}){const a=o.a??1,on=o.on??1;x.save();x.globalAlpha*=a;const g=x.createLinearGradient(px-s/2,py-s/2,px+s/2,py+s/2);if(on>.5){g.addColorStop(0,'#F4E3A6');g.addColorStop(1,'#B98F22')}else{g.addColorStop(0,'#6b7280');g.addColorStop(1,'#3d4450')}x.beginPath();x.roundRect(px-s/2,py-s/2,s,s,s*.16);if(on>.5&&o.glow!==false){x.shadowColor=GOLD;x.shadowBlur=o.blur||16}x.fillStyle=g;x.fill();x.shadowBlur=0;x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=Math.max(1,s*.035);x.beginPath();x.roundRect(px-s*.2,py-s*.2,s*.4,s*.4,s*.06);x.moveTo(px-s/2,py);x.lineTo(px-s*.2,py);x.moveTo(px+s*.2,py);x.lineTo(px+s/2,py);x.moveTo(px,py-s/2);x.lineTo(px,py-s*.2);x.moveTo(px,py+s*.2);x.lineTo(px,py+s/2);x.stroke();x.restore()}
+function keyIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px-s*.35,py,s*.26,0,7);x.moveTo(px-s*.09,py);x.lineTo(px+s*.6,py);x.moveTo(px+s*.38,py);x.lineTo(px+s*.38,py+s*.24);x.moveTo(px+s*.58,py);x.lineTo(px+s*.58,py+s*.18);x.stroke();x.restore()}
+function lockIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.fillStyle=col;x.strokeStyle=col;x.lineWidth=s*.16;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.roundRect(px-s*.42,py-s*.08,s*.84,s*.6,s*.1);x.fill();x.beginPath();x.arc(px,py-s*.1,s*.26,Math.PI,0);x.stroke();x.restore()}
+function steam(px,py,u,n=14,k=1){for(let i=0;i<n;i++){const life=(u*.33+rnd(i*3.1))%1,xx=px+(rnd(i+9)-.5)*60*k+Math.sin(life*6+i)*14,yy=py-life*170*k;circ(xx,yy,(10+life*28)*k,'#fff',{a:(1-life)*.13})}}
+
+// ---------- backgrounds ----------
+function bgKitchen(dim=1){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070b14');g.addColorStop(1,'#0d0a08');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.055;x.strokeStyle='#fff';x.lineWidth=1;for(let i=0;i<=W;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,520);x.stroke()}for(let j=0;j<=520;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore();
+  for(const lx of[320,640,960]){x.save();const cg=x.createLinearGradient(0,90,0,520);cg.addColorStop(0,`rgba(239,221,154,${.2*dim})`);cg.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=cg;x.beginPath();x.moveTo(lx-22,92);x.lineTo(lx+22,92);x.lineTo(lx+200,520);x.lineTo(lx-200,520);x.closePath();x.fill();x.restore();line(lx,0,lx,70,'#555',2);x.fillStyle='#2a2f3a';x.beginPath();x.moveTo(lx-28,92);x.lineTo(lx-12,68);x.lineTo(lx+12,68);x.lineTo(lx+28,92);x.closePath();x.fill();circ(lx,94,7,GOLD2,{glow:GOLD2,a:dim})}
+  const c2=x.createLinearGradient(0,520,0,H);c2.addColorStop(0,'#2b2118');c2.addColorStop(1,'#0c0907');x.fillStyle=c2;x.fillRect(0,520,W,200);line(0,520,W,520,'rgba(217,184,74,.6)',2)}
+function bgRoad(t){const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,'#04070f');g.addColorStop(1,'#0c1a33');x.fillStyle=g;x.fillRect(0,0,W,540);
+  for(let i=0;i<70;i++){const sx=rnd(i)*W,sy=rnd(i+50)*380,tw_=.35+.65*Math.abs(Math.sin(t*1.3+i));circ(sx,sy,rnd(i+7)*1.6+.4,'#dfe8ff',{a:tw_*.8})}
+  for(let i=0;i<26;i++){const bx=i*52-10,bh=30+rnd(i+200)*95;x.fillStyle='#091322';x.fillRect(bx,540-bh,46,bh);for(let k=0;k<3;k++){if(rnd(i*7+k)>.55){x.fillStyle='rgba(239,221,154,.35)';x.fillRect(bx+8+k*12,540-bh+10+rnd(i+k)*(bh-24),5,5)}}}
+  {const m=x.createRadialGradient(1120,120,10,1120,120,120);m.addColorStop(0,'rgba(239,221,154,.35)');m.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=m;x.fillRect(980,0,300,260);circ(1120,120,26,'#EFE3B8',{glow:GOLD2,blur:30});circ(1110,112,26,'#0a1428');const q=(t*.21)%1;if(q<.25){const k=q/.25;line(200+k*500,60+k*120,140+k*500,46+k*120,'#fff',2,{a:(1-k)*.8,glow:'#fff'})}}x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);
+  const off=(t*170)%90;for(let i=-1;i<16;i++){line(i*90-off,592,i*90-off+46,592,'rgba(245,241,227,.28)',4)}}
+
+// ---------- part 2 stage ----------
+const A=[262,404],T=[610,292];
+function car(cx,gy,o={}){const l=o.lights??0,a=o.a??1;x.save();x.globalAlpha*=a;
+  if(l>0){const g=x.createLinearGradient(cx+158,0,cx+430,0);g.addColorStop(0,`rgba(239,221,154,${.5*l})`);g.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx+156,gy-62);x.lineTo(cx+430,gy-96);x.lineTo(cx+430,gy-6);x.lineTo(cx+156,gy-48);x.closePath();x.fill()}
+  x.beginPath();x.moveTo(cx-150,gy-28);x.lineTo(cx-150,gy-64);x.quadraticCurveTo(cx-146,gy-80,cx-112,gy-84);x.lineTo(cx-74,gy-88);x.quadraticCurveTo(cx-42,gy-130,cx+8,gy-132);x.lineTo(cx+56,gy-130);x.quadraticCurveTo(cx+98,gy-122,cx+120,gy-86);x.quadraticCurveTo(cx+154,gy-80,cx+160,gy-56);x.lineTo(cx+160,gy-28);x.closePath();
+  const bg=x.createLinearGradient(0,gy-132,0,gy-28);bg.addColorStop(0,'#1d3458');bg.addColorStop(1,'#0c1830');x.fillStyle=bg;x.fill();x.strokeStyle=o.sos?RED:'rgba(127,168,245,.9)';x.lineWidth=2.5;x.shadowColor=o.sos?RED:BLUE;x.shadowBlur=12;x.stroke();x.shadowBlur=0;
+  x.fillStyle='rgba(143,176,234,.22)';x.beginPath();x.moveTo(cx-62,gy-90);x.quadraticCurveTo(cx-36,gy-122,cx+6,gy-123);x.lineTo(cx+6,gy-90);x.closePath();x.fill();x.beginPath();x.moveTo(cx+16,gy-123);x.lineTo(cx+52,gy-121);x.quadraticCurveTo(cx+88,gy-114,cx+106,gy-90);x.lineTo(cx+16,gy-90);x.closePath();x.fill();
+  for(const wx of[cx-92,cx+96]){circ(wx,gy-26,27,'#05080e');circ(wx,gy-26,27,'rgba(147,160,181,.8)',{stroke:1,lw:3});circ(wx,gy-26,10,'#39424f')}
+  circ(cx+154,gy-56,6,l>0?GOLD2:'#39424f',l>0?{glow:GOLD2,blur:24}:{});
+  const ax=cx+12,ay=gy-136;line(ax,ay+6,ax,ay-18,'rgba(245,241,227,.9)',3);circ(ax,ay-20,4,o.sos?RED:TEAL,{glow:o.sos?RED:TEAL});
+  x.restore();if(o.chip!==false)chip(cx+4,gy-62,34,{a:a*(o.chipA??1)})}
+function tower(px,gy,h,label,o={}){const a=o.a??1,col=o.col||TEAL,top=gy-h;x.save();x.globalAlpha*=a;x.strokeStyle='rgba(200,214,235,.85)';x.lineWidth=2.5;x.beginPath();x.moveTo(px-26,gy);x.lineTo(px,top);x.lineTo(px+26,gy);for(let i=1;i<5;i++){const yy=gy-h*i/5,ww=26*(1-i/5);x.moveTo(px-ww,yy);x.lineTo(px+ww*(1-1/(5-i+1))*0+ww,yy)}x.stroke();x.restore();
+  for(const s of[-1,1])rr(px+s*14-5,top+4,10,30,3,{fill:col,a:a*(o.on??1),glow:col});circ(px,top,5,col,{glow:col,a:a*(o.on??1)});
+  if(label)txt(label,px,gy+22,17,o.lc||DIM,{a,w:700})}
+function waves(from,to,t,col,a=1,n=3){const ang=Math.atan2(from[1]-to[1],from[0]-to[0]),D=Math.hypot(from[0]-to[0],from[1]-to[1]);for(let i=0;i<n;i++){const p=((t*.55)+i/n)%1,r=20+p*(D-30);x.save();x.globalAlpha*=a*(1-p)*.85;x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(to[0],to[1],r,ang-.36,ang+.36);x.stroke();x.restore()}}
+function box(px,py,w,h,label,col,o={}){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.9)',stroke:col,lw:2.5,a:o.a??1,glow:o.glow?col:null});if(label)txt(label,px+w/2,py+(o.ly??h/2),o.size||20,o.tc||INK,{w:700,a:o.a??1});if(o.sub)txt(o.sub,px+w/2,py+h/2+20,15,DIM,{a:o.a??1})}
+function stage2(t,o={}){const a=o.a??1;car(250,540,Object.assign({a},o.car||{}));tower(T[0],540,248,o.tl??'基地局（LTE）',Object.assign({a},o.tw||{}));if(o.link!==false)line(T[0]+6,T[1]+40,900,420,o.linkCol||'rgba(147,160,181,.5)',3,{a,dash:[2,9]})}
+function fade(u,d,f=.45){return Math.min(seg(u,0,f),1-seg(u,d-f,d))}
+
+function bgPlant(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060d1c');g.addColorStop(1,'#0a1526');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.globalAlpha=.07;x.strokeStyle='#7FA8F5';x.lineWidth=1;const o=(t*20)%64;for(let i=-64;i<=W;i+=64){x.beginPath();x.moveTo(i+o,0);x.lineTo(i+o,H);x.stroke()}for(let j=0;j<=H;j+=64){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore()}
+
+// ---------- film API ----------
+const SC=[],CAP=[],EV=[],CH=[];let _T=0;
+const MOOD={warm:[146.8,174.6,261.6,329.6],road:[110,164.8,246.9,261.6],tense:[82.4,164.8,174.6,246.9],bright:[130.8,196,329.6,392],cool:[123.5,185,246.9,293.7],deep:[98,146.8,220,293.7]};
+function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
+function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s])}
+function ev(a,n){const c=SC[SC.length-1];EV.push([c[0]+a,n])}
+// ---------- extra helpers ----------
+function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,k){const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(k))).join(',')+')'}
+const SKY=[[0,'#141c3a','#b5694f'],[.35,'#12325e','#2f6ea6'],[.7,'#2a1f4d','#c46a45'],[1,'#04070f','#0c1a33']];
+function bgSky(t,k,speed=170){k=clamp(k);let i=0;while(i<SKY.length-2&&k>SKY[i+1][0])i++;const A=SKY[i],B=SKY[i+1],f=(k-A[0])/(B[0]-A[0]);
+  const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,mix(A[1],B[1],f));g.addColorStop(1,mix(A[2],B[2],f));x.fillStyle=g;x.fillRect(0,0,W,540);
+  const st=Math.max(clamp((k-.8)/.2),clamp((.12-k)/.12)*.5);if(st>0)for(let n=0;n<70;n++)circ(rnd(n)*W,rnd(n+50)*380,rnd(n+7)*1.6+.4,'#dfe8ff',{a:st*(.35+.65*Math.abs(Math.sin(t*1.3+n)))*.8});
+  if(k<.78){const q=k/.78,sx=150+q*980,sy=470-250*Math.sin(Math.PI*q);const m=x.createRadialGradient(sx,sy,8,sx,sy,130);m.addColorStop(0,'rgba(255,224,150,.5)');m.addColorStop(1,'rgba(255,224,150,0)');x.fillStyle=m;x.fillRect(sx-130,sy-130,260,260);circ(sx,sy,24,'#FFE9B0',{glow:'#FFD77A',blur:30})}
+  else{const a=clamp((k-.8)/.15);circ(1120,250,22,'#EFE3B8',{glow:GOLD2,blur:30,a});circ(1111,243,22,mix('#2a1f4d','#070d1c',a),{a})}
+  const off2=(t*speed*.25)%52;for(let n=-1;n<27;n++){const bx=n*52-off2,bh=30+rnd(((n+Math.floor(t*speed*.25/52))%400+400)%400+200)*95;x.fillStyle=mix('#0d1c33','#091322',k);x.fillRect(bx,540-bh,46,bh)}
+  x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);const off=(t*speed)%90;for(let n=-1;n<16;n++)line(n*90-off,592,n*90-off+46,592,'rgba(245,241,227,.28)',4)}
+function ant(cx){return[cx+12,384]}
+function pipe(pts,p,col,o={}){const a=o.a??1;if(o.dim){path(pts,p,col,2.5,{a:a*.5,dash:[4,10]});return}path(pts,p,col,18,{a:a*.22});path(pts,p,col,3,{a,glow:col,dash:o.flow?[12,8]:null,off:o.flow?-o.flow*60:0})}
+function banner(s,col,a,y=250,size=32){if(a<=0)return;const w=tw(s,size,900)+90;rr(640-w/2,y-42,w,84,42,{fill:'rgba(6,12,24,.94)',stroke:col,lw:3,a,glow:col,blur:26});txt(s,640,y+1,size,col,{w:900,a})}
+function arrow(x1,y1,x2,y2,col,o={}){const a=o.a??1,an=Math.atan2(y2-y1,x2-x1),h=o.h||12;line(x1,y1,x2,y2,col,o.lw||3,{a,glow:o.glow?col:null,dash:o.dash,off:o.off});line(x2,y2,x2-Math.cos(an-.45)*h,y2-Math.sin(an-.45)*h,col,o.lw||3,{a});line(x2,y2,x2-Math.cos(an+.45)*h,y2-Math.sin(an+.45)*h,col,o.lw||3,{a})}
+function ring(px,py,r,col,a,lw=3){if(a>0)circ(px,py,r,col,{stroke:1,lw,a,glow:col})}
+function meter(px,py,label,v,on){for(let i=0;i<4;i++){const h=8+i*7,lit=v>i/4+.02;rr(px+i*9,py-h,6,h,2,{fill:lit?(on?GREEN:DIM):'#253044'})}txt(label,px+16,py+14,14,on?GREEN:DIM,{w:900})}
+function zz(px,py,u,a=1){for(let i=0;i<3;i++){const p=((u*.4)+i/3)%1;txt('z',px+p*46,py-p*70,20+p*18,DIM,{a:(1-p)*a,w:900})}}
+function title(main,sub,a,o={}){txt(o.k||'',640,o.y?o.y-78:162,24,o.kc||GOLD,{w:700,a,glow:o.kc||GOLD});txt(main,640,o.y||240,o.size||72,INK,{w:900,a,glow:BLUE,blur:30});txt(sub,640,(o.y||240)+70,26,GOLD2,{w:700,a})}
+function endcard(u,t,main,sub){const g=x.createRadialGradient(640,330,40,640,330,720);g.addColorStop(0,'#0f2140');g.addColorStop(1,'#04070f');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<60;i++)circ(rnd(i)*W,rnd(i+50)*H,rnd(i+7)*1.5+.4,'#dfe8ff',{a:(.3+.6*Math.abs(Math.sin(t+i)))*.7});txt(main,640,300,56,INK,{w:900,a:seg(u,.4,1.4),glow:BLUE,blur:26});txt(sub,640,376,26,GOLD2,{w:700,a:seg(u,1.2,2.2)});txt('TTJ',640,640,22,GOLD,{w:900,a:seg(u,2,3)})}
+// ---------- shared pictograms (added for later films) ----------
+function person(px,py,label,col,a=1){circ(px,py-34,18,col,{stroke:1,lw:3,a,glow:col});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px,py+26,34,Math.PI*1.12,Math.PI*1.88);x.stroke();x.restore();if(label)txt(label,px,py+44,18,INK,{w:900,a})}
+function coins(px,py,n,col,a=1){for(let i=0;i<n;i++){x.save();x.globalAlpha*=a;x.fillStyle='rgba(8,16,30,.95)';x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=8;x.beginPath();x.ellipse(px,py-i*9,24,9,0,0,7);x.fill();x.stroke();x.restore()}}
+function bank(px,py,label,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(px-64,py-30);x.lineTo(px,py-66);x.lineTo(px+64,py-30);x.closePath();x.stroke();x.strokeRect(px-60,py+30,120,12);for(let i=0;i<4;i++)x.strokeRect(px-48+i*30,py-24,10,50);x.restore();if(label)txt(label,px,py+64,18,INK,{w:900,a})}
+function axes(x0,y0,w,h,xl,yl,a=1){line(x0,y0,x0,y0-h,DIM,2,{a});line(x0,y0,x0+w,y0,DIM,2,{a});if(xl)txt(xl,x0+w+8,y0-14,15,DIM,{al:'right',w:700,a});if(yl)txt(yl,x0-8,y0-h-16,15,DIM,{al:'left',w:700,a})}
+function curve(fn,x0,x1,col,a=1,lw=4,n=60){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=12;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const px=x0+(x1-x0)*i/n,py=fn(px);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+function card(px,py,w,h,col,a=1,glow=1){rr(px,py,w,h,16,{fill:'rgba(8,16,30,.94)',stroke:col,lw:3,a,glow:glow?col:null,blur:14})}
+function big(s,px,py,size,col,a=1){txt(s,px,py,size,col,{w:900,a,glow:col,blur:20})}
+
+const TAGD=['INSIDE A DATA CENTER',BLUE];
+function rack(px,py,w,h,col,a=1,hot=0){rr(px,py,w,h,3,{fill:'rgba(8,16,30,.95)',stroke:col,lw:2,a,glow:hot?RED:null});for(let i=0;i<Math.floor(h/9);i++)rr(px+3,py+3+i*9,w-6,5,1,{fill:hot?'#5a2a26':'#1b2740',a})}
+function hall(t,o={}){for(let r=0;r<4;r++)for(let c=0;c<16;c++){const a=o.n==null?1:clamp(o.n-(r*16+c));rack(160+c*62,170+r*100,44,70,o.col||TEAL,a)}}
+function node(px,py,w,h,label,sub,col,a=1,on=0){rr(px-w/2,py-h/2,w,h,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:3,a,glow:on?col:null,blur:20});txt(label,px,py-(sub?10:0),20,INK,{w:900,a});if(sub)txt(sub,px,py+16,14,col,{w:700,a})}
+
+scene(6,'',TAGD,(u,d,t)=>{bgPlant(t);x.save();x.globalAlpha=.45;hall(t);x.restore();rr(0,0,W,H,0,{fill:'rgba(6,13,28,.55)'});title('データセンターのしくみ','電気を引き、冷やし、つなぐ',seg(u,.6,1.6),{y:330,size:76})},'cool');
+cap(1,5.6,'サーバーを何万台も収めた建物、データセンター。その中は、どうなっているのか。');ev(.6,'ding');
+
+scene(14,'建物の中 ＝ ラックの列',TAGD,(u,d,t)=>{bgPlant(t);const n=64*ease(seg(u,1,8));hall(t,{n});for(let r=0;r<4;r++){const p=((t*.2)+r*.25)%1;circ(170+p*960,254+r*100,3,GREEN,{glow:GREEN,a:n>r*16?1:0})}
+  card(380,580,520,90,GOLD,1);txt('ラックの数',420,626,19,DIM,{al:'left',w:700});txt('約 '+Math.round(n/64*300)+' 本',860,626,36,GOLD2,{al:'right',w:900});txt('1つの区画',640,110,24,INK,{w:900})},'cool');
+cap(.5,7,'窓のない広い部屋に、ラックがずらりと並ぶ。1つの区画に、およそ300本。');cap(7.3,13.5,'大きな施設では、こうした区画がいくつも連なる。中にいるのは、ほとんど機械だけだ。');ev(1,'whoosh');ev(8,'ok');
+
+scene(17,'電気の道',TAGD,(u,d,t)=>{bgPlant(t);const N=[['送電線','高い電圧で届く',GOLD2],['受電・変圧','電圧を下げる',GOLD],['配電盤','各所へ分ける',TEAL],['UPS','電池で途切れを防ぐ',GREEN],['PDU','ラックの中で分ける',BLUE],['サーバーの電源','部品に合う電圧へ',RED]],p=seg(u,1,12);
+  line(120,360,1160,360,'rgba(239,221,154,.25)',8);for(let i=0;i<10;i++){const q=((t*.25)+i/10)%1;if(q<p)circ(120+q*1040,360,5,GOLD2,{glow:GOLD2})};N.forEach((n,i)=>{const px=120+i*208,on=p*6>i,a=seg(u,.3+i*.2,.8+i*.2);node(px,360,176,96,n[0],'',n[2],a,on);txt(n[1],px,432+(i%2)*0,15,on?n[2]:DIM,{w:700,a})});
+  const V=['数万V','数千V','数百V','数百V','200V前後','12V など'];N.forEach((n,i)=>{if(p*6>i)txt(V[i],120+i*208,290,18,INK,{w:900})});pill('電圧を何段にも下げながら、すみずみまで届ける',640,560,GOLD,{a:seg(u,12.2,12.8),size:20})},'road');
+cap(.5,6.4,'電気は、高い電圧のまま建物に届く。まず電圧を下げ、配電盤で各所へ分ける。');cap(6.7,11.6,'途中にUPSという装置がある。大きな電池を持ち、電気が途切れないように見張っている。');cap(11.9,16.5,'ラックの中でさらに分け、最後はサーバーの電源が、部品に合う電圧に変える。');for(let i=0;i<6;i++)ev(1+i*1.83,'tick');ev(12.2,'ok');
+
+scene(14,'止めない電気',TAGD,(u,d,t)=>{bgPlant(t);const out=u>3,gen=u>8.6;node(200,250,200,96,'送電線','',GOLD2,out?.3:1,!out);node(200,470,200,96,'非常用発電機',gen?'運転中':'待機',RED,1,gen);node(560,360,200,110,'UPS',out&&!gen?'電池でつなぐ':'見張り中',GREEN,1,out&&!gen);node(950,360,240,110,'サーバー','動きつづける',TEAL,1,1);
+  line(300,250,460,340,out?'#3a4760':GOLD2,5);line(300,470,460,380,gen?RED:'#3a4760',5,{glow:gen?RED:null});line(660,360,830,360,GREEN,5,{glow:GREEN});for(let i=0;i<4;i++){const q=((t*.6)+i/4)%1;circ(660+q*170,360,5,GREEN,{glow:GREEN})}
+  if(out)txt('✕ 停電',200,170,26,RED,{w:900});if(out&&!gen){rr(460,460,200,22,11,{fill:'#141d2c'});rr(460,460,200*(1-seg(u,3,8.6)*.6),22,11,{fill:GREEN,glow:GREEN});txt('電池の残り',560,500,15,DIM,{w:700})}
+  pill(gen?'発電機が動きだし、あとを引き継ぐ':out?'UPSが、数分のあいだ電気をつなぐ':'ふだんは送電線の電気で動く',640,620,gen?RED:out?GREEN:GOLD,{size:20})},'tense','pulse');
+cap(.5,7.4,'もし停電しても、サーバーは止まらない。UPSの電池が、すぐに電気を引き継ぐ。');cap(7.7,13.5,'その数分のあいだに、非常用の発電機が動きだす。二段構えで、電気を切らさない。');ev(3,'no');ev(3.2,'ok');ev(8.6,'start');
+
+scene(17,'冷やす ＝ 空気と、液体',TAGD,(u,d,t)=>{bgPlant(t);for(const s of[0,1]){const ox=80+s*600,a=seg(u,.4+s*7.6,1+s*7.6),c=s?TEAL:BLUE;card(ox,130,520,440,c,a,0);txt(s?'液冷':'空冷',ox+260,172,30,INK,{w:900,a});
+  if(!s){for(let r=0;r<2;r++)rack(ox+190+r*100,250,50,200,BLUE,a);for(let i=0;i<5;i++){const q=((t*.5)+i/5)%1;circ(ox+60+q*120,280+i*36,5,'#5fb0ff',{a:a*(1-q*.3),glow:'#5fb0ff'});circ(ox+345+q*120,280+i*36,5,'#ff7a3c',{a:a*(1-q*.3),glow:'#ff7a3c'})}txt('冷たい通路',ox+110,490,17,'#5fb0ff',{w:700,a});txt('熱い通路',ox+410,490,17,'#ff9a3c',{w:700,a});txt('冷たい風を前から当てる',ox+260,534,18,INK,{w:700,a})}
+  else{rr(ox+160,260,200,170,10,{fill:'rgba(8,16,30,.95)',stroke:'#c9a0ff',lw:3,a});txt('GPU',ox+260,345,26,'#c9a0ff',{w:900,a});rr(ox+180,240,160,22,4,{fill:'#1b3a6a',stroke:TEAL,lw:2,a});const P=[[ox+60,251],[ox+180,251],[ox+340,251],[ox+460,251]];path(P,1,TEAL,6,{a:a*.5});for(let i=0;i<6;i++){const q=((t*.5)+i/6)%1;circ(ox+60+q*400,251,5,mix('#5fb0ff','#ff7a3c',q),{a,glow:TEAL})}txt('冷却板に、液を通す',ox+260,490,17,TEAL,{w:700,a});txt('熱い部品から、直接うばう',ox+260,534,18,INK,{w:700,a})}}
+  pill('液体は、空気よりはるかに多くの熱を運べる',640,630,TEAL,{a:seg(u,12,12.6),size:20})},'cool');
+cap(.5,7.4,'昔からの方法は、空冷。冷たい通路から風を当て、熱い通路へ吐き出す。');cap(7.7,11.8,'だが、AI用のサーバーは熱が多すぎて、風では追いつかない。');cap(12.1,16.5,'そこで液冷。熱い部品に冷却板を当て、液体で直接熱を運び出す。');ev(.6,'whoosh');ev(8,'whoosh');ev(12,'ok');
+
+scene(14,'PUE ＝ ムダの少なさの物差し',TAGD,(u,d,t)=>{bgPlant(t);card(290,110,700,110,GOLD,seg(u,.4,1));txt('PUE ＝ 施設全体の電力 ÷ 計算に使う電力',640,166,26,GOLD2,{w:900,a:seg(u,.4,1)});
+  [['PUE 1.36',1.36,RED,3],['PUE 1.09',1.09,GREEN,7.4]].forEach((b,i)=>{const a=seg(u,b[3],b[3]+.6),g=ease(seg(u,b[3]+.2,b[3]+1.6)),y=300+i*140;txt(b[0],250,y+30,30,b[2],{al:'right',w:900,a});rr(290,y,500,60,8,{fill:TEAL,a:a*.9});txt('計算に使う電力',540,y+31,19,'#06202a',{w:900,a});rr(790,y,500*(b[1]-1)*g,60,8,{fill:b[2],a:a*.9,glow:b[2]});txt('冷却など '+Math.round((b[1]-1)*100)+'%',800+500*(b[1]-1)+10,y+31,18,b[2],{al:'left',w:900,a:a*g})});
+  pill('1.0 に近いほど、電気を計算だけに使えている',640,620,GOLD,{a:seg(u,10.4,11),size:20});txt('数字は例',1230,696,14,DIM,{al:'right'})},'road');
+cap(.5,7,'施設全体の電力を、計算に使う電力で割った数字。これをPUEという。');cap(7.3,13.5,'1.36なら、冷却などに36パーセント余分にかかっている。最新の施設は1.09。1に近いほど、ムダが少ない。');ev(.4,'tick');ev(3,'tick');ev(7.4,'ok');
+
+scene(16,'つなぐ ＝ リーフとスパイン',TAGD,(u,d,t)=>{bgPlant(t);const SP=[330,640,950],LF=[180,410,640,870,1100];SP.forEach((s,i)=>LF.forEach((l,j)=>line(s,214,l,356,'rgba(127,168,245,.35)',2,{a:seg(u,2.6,3.4)})));
+  SP.forEach((s,i)=>node(s,180,180,66,'スパイン','',BLUE,seg(u,2,2.6),0));LF.forEach((l,j)=>{node(l,390,150,66,'リーフ','',TEAL,seg(u,.8,1.4),0);for(let k=0;k<3;k++)rack(l-60+k*42,470,34,110,TEAL,seg(u,.4,1));line(l,423,l,470,TEAL,2,{a:seg(u,.8,1.4)})});
+  if(u>5){const k=Math.floor((u-5)/2.6)%3,A=LF[0],B=LF[4-k],S=SP[k],P=[[A-60,470],[A,423],[A,356],[S,214],[B,356],[B,423],[B+24,470]],q=((u-5)%2.6)/2.6;path(P,1,GOLD,3,{a:.6});const z=along(P,ease(q));circ(z[0],z[1],9,GOLD2,{glow:GOLD2,blur:22})}
+  txt('ラックの上の交換機',24,340,15,TEAL,{al:'left',w:700});txt('それを束ねる交換機',24,130,15,BLUE,{al:'left',w:700});pill('どのサーバーどうしも、同じ手数でつながる',640,640,GOLD,{a:seg(u,9,9.6),size:20})},'road');
+cap(.5,5.6,'ラックの上には、リーフという交換機。それらを、スパインという交換機が束ねる。');cap(5.9,10.4,'すべてのリーフが、すべてのスパインにつながっている。');cap(10.7,15.5,'だから、どのサーバーどうしも同じ手数で話せる。道が1本切れても、別の道がある。');ev(.8,'tick');ev(2,'tick');ev(5,'blip');ev(7.6,'blip');ev(10.2,'blip');
+
+scene(16,'AIで変わる規模',TAGD,(u,d,t)=>{bgPlant(t);const a1=seg(u,.5,1.1),a2=seg(u,3.6,4.2);rack(260,330,80,200,TEAL,a1);txt('従来のラック',300,570,20,INK,{w:900,a:a1});big('数 kW',300,280,34,TEAL,a1);rack(540,330,80,200,RED,a2,1);txt('AI用のラック',580,570,20,INK,{w:900,a:a2});big('100 kW 超',580,280,34,RED,a2);txt('→',430,430,50,DIM,{w:900,a:a2});
+  const a3=seg(u,7.4,8);card(760,170,440,330,GOLD,a3);txt('AI向けの大型施設（例）',980,212,19,DIM,{w:700,a:a3});txt('計算に使う電力',800,268,18,INK,{al:'left',w:700,a:a3});txt('約 100 MW',1160,268,28,TEAL,{al:'right',w:900,a:a3});txt('冷却などを含めて',800,330,18,INK,{al:'left',w:700,a:a3});txt('約 140 MW',1160,330,28,GOLD2,{al:'right',w:900,a:a3});line(800,372,1160,372,DIM,1.5,{a:a3});txt('＝ 家 およそ30万軒ぶん',980,420,26,GREEN,{w:900,a:seg(u,10,10.6)});txt('さらに10倍の計画も動いている',980,466,17,RED,{w:700,a:seg(u,12.4,13)})},'deep');
+cap(.5,7,'AIの登場で、1本のラックが使う電力は、数キロワットから100キロワット超へ跳ね上がった。');cap(7.3,11.8,'大きな施設は、1か所で100メガワット級。冷却まで含めると、家およそ30万軒ぶんの電気を使う。');cap(12.1,15.5,'そのさらに10倍、ギガワット級の計画も動きはじめている。');ev(.5,'tick');ev(3.6,'no');ev(7.4,'thud');ev(10,'big');
+
+scene(13,'どこに建てるか',TAGD,(u,d,t)=>{bgPlant(t);const C=[['電気','大量に、安定して引ける',GOLD],['冷却','水や涼しい気候',TEAL],['通信','太い回線に近い',BLUE],['地盤','災害に強い',GREEN]];C.forEach((c,i)=>{const a=out(seg(u,.6+i*1.8,1.4+i*1.8)),px=70+i*295;card(px,200,265,260,c[2],a);big(c[0],px+132,300,50,c[2],a);txt(c[1],px+132,390,19,INK,{w:700,a})});
+  txt('いちばんの決め手は、電気',640,560,30,INK,{w:900,a:seg(u,8.4,9.2),glow:GOLD})},'bright');
+cap(.5,7,'建てる場所を決めるのは、電気、冷却、通信、そして地盤。');cap(7.3,12.5,'なかでも決め手は電気だ。発電所や送電線の近くに、データセンターが集まりはじめている。');for(let i=0;i<4;i++)ev(.6+i*1.8,'tick');ev(8.4,'big');
+
+scene(7,'',TAGD,(u,d,t)=>{endcard(u,t,'計算は、電気と冷却でできている。','データセンター：引く・守る・冷やす・つなぐ')},'bright');
+cap(.8,6.5,'AIの進歩を支えているのは、目に見えないところで働く、巨大な建物だ。');ev(2,'big');
+
+const DUR=_T;window.DUR=DUR;CH.sort((a,b)=>a[0]-b[0]);
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1],u=t-s[0],d=s[1]-s[0];x.save();s[2](u,d,t);x.restore();
+  if(s[4])txt(s[4][0],W-56,40,14,s[4][1],{al:'right',w:700,a:.75});
+  const DOM=window.DOMUI;if(DOM){DOM.h.textContent=s[3]||' ';const c=CAP.find(c=>t>=c[0]&&t<c[1]),v=c?c[2]:'';if(DOM.c.textContent!==v)DOM.c.textContent=v}
+  if(window.FSCAP){const c=CAP.find(c=>t>=c[0]&&t<c[1]);if(c){const al=win(t,c[0],c[1],.3);let size=30;while(tw(c[2],size,700)>1120&&size>18)size--;const w=tw(c[2],size,700)+64;rr(640-w/2,648,w,58,16,{fill:'rgba(3,7,14,.84)',a:al});txt(c[2],640,678,size,INK,{w:700,a:al})}}
+  const f=1-fade(u,d);if(f>0){x.fillStyle=`rgba(0,0,0,${f})`;x.fillRect(0,0,W,H)}}
+window.render=render;window.SCENES=SC.map(s=>[s[0],s[1]]);
+
+</script>
+<script>
+window.SND=(function(){
+const S={on:true,vo:true,ctx:null,pad:null,jv:null};
+function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{S.ctx=new C()}catch(e){return null}S.master=S.ctx.createGain();S.master.gain.value=S.on?.9:0;S.master.connect(S.ctx.destination)}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
+function tone(f,dur,o={}){const c=S.ctx;if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol||.12;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);os.connect(g);g.connect(S.master);os.start(t0);os.stop(t0+dur+.05)}
+let nb=null;function noise(dur,f1,f2,vol,at=0){const c=S.ctx;if(!c)return;if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t0=c.currentTime+at,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f);f.connect(g);g.connect(S.master);src.start(t0);src.stop(t0+dur+.05)}
+const FX={
+ tick(){tone(1400,.05,{type:'square',vol:.03})},
+ buzz(){tone(110,.9,{type:'sawtooth',vol:.03});tone(220,.9,{type:'sawtooth',vol:.02})},
+ ding(){tone(1568,.9,{vol:.1});tone(2349,.7,{vol:.05})},
+ ok(){[659,880,1319].forEach((f,i)=>tone(f,.5,{at:i*.09,vol:.1}))},
+ big(){[523,659,784,1047].forEach((f,i)=>tone(f,.9,{at:i*.1,vol:.11,type:'triangle'}))},
+ thud(){tone(140,.25,{to:45,vol:.3});noise(.12,900,200,.12)},
+ press(){tone(190,.09,{to:80,vol:.14});noise(.05,3000,1500,.05)},
+ click(){noise(.04,4000,2500,.12);tone(900,.05,{vol:.05,at:.03})},
+ whoosh(){noise(.7,300,2600,.12)},
+ down(){noise(1.6,2600,200,.1);tone(900,1.6,{to:160,vol:.04})},
+ up(){tone(523,.14,{vol:.08});tone(784,.2,{vol:.08,at:.1})},
+ dn(){tone(784,.14,{vol:.08});tone(523,.2,{vol:.08,at:.1})},
+ blip(){tone(1175,.08,{vol:.06,type:'triangle'})},
+ ping(){tone(1760,.5,{vol:.035})},
+ start(){tone(70,.9,{to:140,type:'sawtooth',vol:.06});noise(.9,200,900,.05)},
+ wake(){[440,554,659,880].forEach((f,i)=>tone(f,.35,{at:i*.07,vol:.1,type:'triangle'}))},
+ alarm(){for(let i=0;i<4;i++){tone(988,.2,{at:i*.5,type:'square',vol:.07});tone(740,.2,{at:i*.5+.25,type:'square',vol:.07})}},
+ drop(){tone(440,.7,{to:180,vol:.1,type:'triangle'})},
+ no(){tone(220,.18,{type:'square',vol:.07});tone(165,.3,{type:'square',vol:.07,at:.18})}
+};
+function chord(t){let c=CH[0];for(const q of CH)if(t>=q[0])c=q;return c||[0,[130.8,196,329.6,392],'']}
+function padOn(t){const c=S.ctx;if(!c||S.pad)return;const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.05,c.currentTime+1.2);const os=chord(t)[1].map((fr,i)=>{const o=c.createOscillator();o.type=i%2?'sine':'triangle';o.frequency.value=fr;o.detune.value=(i-1.5)*5;o.connect(f);o.start();return o});f.connect(g);g.connect(S.master);S.pad={g,os}}
+function padOff(){const c=S.ctx,p=S.pad;if(!c||!p)return;S.pad=null;p.g.gain.cancelScheduledValues(c.currentTime);p.g.gain.setTargetAtTime(.0001,c.currentTime,.08);p.os.forEach(o=>o.stop(c.currentTime+.6))}
+const SAY=(window.SAYX||[]).concat([['VoLTE','ボルテ'],['eSIM','イーシム'],['eUICC','イーユーアイシーシー'],['MQTT','エムキューティーティー'],['SMS','エスエムエス'],['LTE','エルティーイー'],['IMS','アイエムエス'],['MNO','エムエヌオー'],['CMP','シーエムピー'],['APN','エーピーエヌ'],['DNS','ディーエヌエス'],['IP','アイピー'],['4G','フォージー'],['5G','ファイブジー'],['3G','スリージー'],['Ki','ケーアイ'],['「',''],['」','']]);
+const syn=window.speechSynthesis;
+function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
+if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
+function speak(txt){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of SAY)s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=1.15;u.volume=1;syn.speak(u)}catch(e){}}
+function hush(){try{syn&&syn.cancel()}catch(e){}}
+let lastStep=-1;
+return {S,hasVoice:()=>!!syn,
+ start(t){ac();if(syn){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}voices()}padOn(t);lastStep=Math.floor(t*2)},
+ stop(){padOff();hush()},seek(){hush()},
+ frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
+  for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
+  const st=Math.floor(t*2);if(st!==lastStep){lastStep=st;if(cur[2]==='pulse'){if(st%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][st%8]]*2;if(st%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2])},
+ setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
+ setVo(v){S.vo=v;if(!v)hush()}};
+})();
+
+</script>
+<script>
+(function(){const D=window.DUR,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
+let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
+function show(){render(!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01));bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D)}
+function loop(now){if(!playing)return;const pt=t;t+=Math.min(.1,(now-last)/1000);last=now;SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}show();if(playing)requestAnimationFrame(loop)}
+function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing;big.textContent=t>=D?'↻':'▶'}
+function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
+pp.onclick=toggle;big.onclick=toggle;cv.onclick=toggle;
+bar.oninput=()=>{t=+bar.value;SND.seek();show();ui()};
+const snd=document.getElementById('snd'),vo=document.getElementById('vo'),vst=document.getElementById('vst');
+snd.onclick=()=>{const v=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',v);snd.textContent=v?'♪ 音 ON':'♪ 音 OFF';SND.setOn(v)};
+vo.onclick=()=>{const v=vo.getAttribute('aria-pressed')!=='true';vo.setAttribute('aria-pressed',v);vo.textContent=v?'読み上げ ON':'読み上げ OFF';SND.setVo(v)};
+if(!SND.hasVoice()){vo.disabled=true;vo.setAttribute('aria-pressed','false');vo.textContent='読み上げ 不可';vst.textContent='この画面では端末の読み上げが使えません'}
+function setFs(v){st.classList.toggle('fsx',v);window.FSCAP=v;document.documentElement.style.overflow=v?'hidden':'';show()}
+function fsToggle(){const v=!st.classList.contains('fsx');setFs(v);try{if(v){if(st.requestFullscreen)st.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.getElementById('fs').onclick=document.documentElement.classList.contains('embed')?()=>{try{window.open(location.pathname,'_blank')}catch(e){}}:fsToggle;document.getElementById('fsx').onclick=fsToggle;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.classList.contains('fsx'))setFs(false)});
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'&&e.code==='Space'){e.preventDefault();toggle()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;SND.stop();ui()}});
+t=reduce?3:0;show();ui();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);
+})();
+
+</script>
+<script defer src="../analytics.js"></script>
+</body></html>
