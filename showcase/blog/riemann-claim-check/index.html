@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「論文はない。Leanコードだけある」——リーマン予想の"証明の主張"をAI軍団で1,374ページに翻訳する数学者の狂気（2026-12-05時点） | TTJ Blog 075</title>
+<meta name="description" content="「論文はない。Leanコードだけある」——リーマン予想（RH）と一般化リーマン予想（GRH）の「証明の主張」を、AI四役（読解・執筆・第二読者・査読）が1,374ページに読み解く検証プロジェクトを追う。機械チェックは満点でも人間の査読はゼロ。「証明された」ではなく「主張段階」と明記して紹介する（2026-12-05時点・edition 40）。">
+<meta property="og:title" content="「論文はない。Leanコードだけある」——リーマン予想の"証明の主張"をAI軍団で1,374ページに翻訳する数学者の狂気（2026-12-05時点） | TTJ Blog 075">
+<meta property="og:description" content="形式証明のコードだけが置かれたとき、人類はどうやってそれを「数学として読む」のか。AIエージェントだけで回る読解プロジェクトと、その徹底した免責の記録。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/riemann-claim-check/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#101426;--hdr2:#2C3E70;--hdr3:#D9B45B}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 075 · リーマン予想の主張</p>
+<h1><span class="ja">「論文はない。Leanコードだけある」——リーマン予想の"証明の主張"をAI軍団で1,374ページに翻訳する数学者の狂気（2026-12-05時点）</span><span class="en">No Paper, Only Lean Code — The &ldquo;Proof Claim&rdquo; for the Riemann Hypothesis, Translated into 1,374 Pages by an Army of AIs (as of Dec 5, 2026)</span></h1>
+<p class="sub"><span class="ja">論文はない。あるのはLeanコードだけ。RHとGRHの「証明の主張」を、読解・執筆・第二読者・査読のすべてAIのチームが1,374ページに読み解きながら、「まだ何も証明されたとは言っていない」と言い続ける検証サイトの記録（2026-12-05時点・edition 40）。</span><span class="en">There is no paper &mdash; only Lean code. This is the record of a verification site where an all-AI team (reader, writer, second reader, referee) reads a &ldquo;proof claim&rdquo; for RH and GRH into 1,374 pages, while insisting throughout that nothing here says anything has been proved (as of Dec 5, 2026, edition 40).</span></p>
+<p class="meta"><span class="ja">2026年12月5日</span><span class="en">December 5, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">表示 / Display</span><button type="button" data-set="ja" class="on">日本語</button><button type="button" data-set="both">併記 JA+EN</button><button type="button" data-set="en">English</button><span class="sep"></span><button type="button" id="themeBtn">🌙 ダーク</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead ja">「リーマン予想が証明されたかもしれない」——そんな見出しを見たら、とりあえず深呼吸をして、ブラウザのタブを閉じる準備をするのが健全なインターネットの作法だ。</p>
+<p class="lead en">If you see a headline like &ldquo;The Riemann Hypothesis May Have Been Proved,&rdquo; the healthy internet reflex is to take a deep breath and get ready to close the browser tab.</p>
+<p class="lead ja">最初に釘を刺しておく。本記事のどこにも「リーマン予想が証明された」とは書かない。ここで扱うのは、あくまで証明の「主張」であり、その形式コードを「人間が読める数学」へと必死に翻訳・解剖しようとしている、ある検証プロジェクトの記録である。</p>
+<p class="lead en">Let me drive in a nail first: nowhere in this article will you read &ldquo;the Riemann hypothesis has been proved.&rdquo; What we are dealing with here is strictly a &ldquo;claim&rdquo; of a proof &mdash; and a record of a verification project that is desperately trying to translate and dissect that claim&rsquo;s formal code into &ldquo;mathematics humans can read.&rdquo;</p>
+<p class="lead ja">かつて当ブログでは、Blog 005で「AIとリーマン予想」を、Blog 024で「大きな主張をどう検証するか」を扱った。あれは机上の議論であり、未来の予行演習のはずだった。ところが2026年12月、その2つのテーマが正面衝突する「現実の続編」が、私たちの目の前に転がり込んできた。</p>
+<p class="lead en">On this blog, we previously covered &ldquo;AI and the Riemann Hypothesis&rdquo; in Blog 005, and &ldquo;how to verify a big claim&rdquo; in Blog 024. Those were armchair discussions &mdash; dress rehearsals for a hypothetical future, or so they were supposed to be. But in December 2026, a &ldquo;real-life sequel&rdquo; in which those two themes collide head-on has rolled right in front of us.</p>
+<p class="ja">舞台は、Leanリポジトリ lsernau/grh-lean と、それを解読するために立ち上げられた検証サイト https://nasqret.github.io/riemann-rev/ である。</p>
+<p class="en">The stage is the Lean repository lsernau/grh-lean, and the verification site launched to decode it: https://nasqret.github.io/riemann-rev/.</p>
+<h2 class="ja">玄関先に置かれた「説明書ゼロの超精密レゴ」</h2>
+<h2 class="en">A &ldquo;Zero-Manual, Ultra-Precision Lego Set&rdquo; Left on the Doorstep</h2>
+<p class="ja">事の発端は、Leanリポジトリ lsernau/grh-lean の公開だ。このリポジトリは、リーマン予想（RH）と一般化リーマン予想（GRH、ディリクレL関数版）を、Leanの数学ライブラリであるMathlibの定義を用いて「証明した」と主張する形式テキスト（Leanコード）である。</p>
+<p class="en">It all began with the release of the Lean repository lsernau/grh-lean. This repository is a formal text (Lean code) that claims to have &ldquo;proved&rdquo; the Riemann Hypothesis (RH) and the Generalized Riemann Hypothesis (GRH, the Dirichlet L-function version), using the definitions of Mathlib, Lean&rsquo;s mathematics library.</p>
+<p class="ja">ここで最大のポイントがある。人間可読の論文は一切付属していない。</p>
+<p class="en">And here is the biggest point of all: no human-readable paper accompanies it whatsoever.</p>
+<p class="ja">想像してみてほしい。ある日、玄関先に2,621ピースからなる超精密なレゴの完成品がドスンと置かれていたとする。説明書も設計図もない。ただ「パーツ同士は物理的に完璧にかみ合っている」という塊だけがある。</p>
+<p class="en">Picture this. One day, a finished, ultra-precision Lego build made of 2,621 pieces is thumped down on your doorstep. There is no instruction manual. No blueprint. All you have is the lump itself, with the assurance that &ldquo;the pieces fit together physically, perfectly.&rdquo;</p>
+<p class="ja">人間が読める論文がない形式証明のコードは、まさにこれだ。コンピュータには読めても、人間の数学者には「どんな発想と道具を使って、どうやってゴールにたどり着いたと主張しているのか」が、コードの海を泳がない限り見えてこない。</p>
+<p class="en">Formal proof code with no human-readable paper is exactly this. A computer can read it, but for a human mathematician, unless you swim through the sea of code, there is no way to see &ldquo;with what ideas, using what tools, they claim to have reached the goal.&rdquo;</p>
+<p class="ja">そこで動き出したのが、ポーランド・ポズナンのアダム・ミツキェヴィチ大学副学部長である数学者、Bartosz Naskręcki（@nasqret）氏の検証プロジェクト https://nasqret.github.io/riemann-rev/ だ。</p>
+<p class="en">That is where the mathematician Bartosz Naskręcki (@nasqret), Vice-Dean at Adam Mickiewicz University in Poznań, Poland, swung into action with his verification project: https://nasqret.github.io/riemann-rev/.</p>
+<p class="ja">目的はただ一つ、lsernau/grh-lean の形式テキストを「数学として読む」ことである。サイト自身が「公式なコンパニオンではない」と明確に線引きしている、独立した読解プロジェクトだ。</p>
+<p class="en">Its purpose is exactly one thing: to &ldquo;read as mathematics&rdquo; the formal text of lsernau/grh-lean. Note, too, that this is not an official companion to the claimants. It is an independent reading project, and the site itself clearly draws that line.</p>
+<h2 class="ja">冒頭の免責事項が、あまりにも誠実でロックすぎる</h2>
+<h2 class="en">The Opening Disclaimer Is Absurdly Honest &mdash; and Rock-Hard</h2>
+<p class="ja">この検証サイトを開いて最初に目に飛び込んでくるのは、派手な勝利宣言ではない。徹底的に冷徹で、あまりにも誠実な「免責事項」である。</p>
+<p class="en">Open this verification site, and the first thing that jumps out at you is not a flashy declaration of victory. It is a thoroughly ice-cold, absurdly honest &ldquo;disclaimer.&rdquo;</p>
+<p class="ja">英語の原文をそのまま引用しよう。</p>
+<p class="en">Let us quote the original English text just as it stands.</p>
+<blockquote><span class="ja">"A working draft, read by AI agents and checked by programs; no mathematician has refereed it. The formal proof it reads is a claim… Nothing here says that the Riemann hypothesis is proved, and this is not an official companion to the announcement."</span><span class="en">"A working draft, read by AI agents and checked by programs; no mathematician has refereed it. The formal proof it reads is a claim… Nothing here says that the Riemann hypothesis is proved, and this is not an official companion to the announcement."</span></blockquote>
+<p class="ja">日本語に訳せばこうなる。「これはAIエージェントが読み、プログラムがチェックした作業中のドラフトであり、人間の数学者は誰も査読していない。ここで読んでいる形式証明はあくまで一つの主張である……ここに書かれていることは、リーマン予想が証明されたとは言っていないし、これは発表の公式な付属物でもない。」</p>
+<p class="en">Rendered in Japanese, it goes like this: &ldquo;This is a working draft, read by AI agents and checked by programs, and no human mathematician has refereed it. The formal proof read here is merely a single claim&hellip; Nothing written here says that the Riemann hypothesis has been proved, and this is not an official companion to the announcement either.&rdquo;</p>
+<p class="ja">さらに、サイト内で公開されているhandout（配布資料）にも、わざわざ"Nothing here says that RH is proved."と明記されている。</p>
+<p class="en">Furthermore, the handout (the distributed document) published on the site goes out of its way to state it explicitly: &ldquo;Nothing here says that RH is proved.&rdquo;</p>
+<p class="ja">そして、このサイトの制作体制がまた凄まじい。読解役、執筆役、第二読者、査読役——これらすべてがAIシステム（Claudeエージェント等）なのである。人間の数学者は、このテキストを通読も査読もしていない。</p>
+<p class="en">And the production setup of this site is staggering in its own right. The reader, the writer, the second reader, and the referee &mdash; every one of these roles is an AI system (Claude agents and the like). No human mathematician has read this text through, nor refereed it.</p>
+<p class="ja">「人間の論文がないコード」を、「人間が読むため」に、「全員AIのチーム」が翻訳して査読し、「まだ人間は誰も査読していないから、証明されたと思うなよ」と巨大な注意書き付きで公開している。2026年の数学の現場は、SF小説のボツ案よりもよほどSFじみている。</p>
+<p class="en">&ldquo;Code with no human paper,&rdquo; translated and refereed by an &ldquo;all-AI team&rdquo; so that &ldquo;humans can read it,&rdquo; and published with a giant warning label saying &ldquo;no human has refereed this yet, so don&rsquo;t go thinking it&rsquo;s proved.&rdquo; Mathematics in 2026 is far more science-fictional than a rejected SF novel draft.</p>
+<h2 class="ja">2026-12-05時点・edition 40：10日間で積み上がった異次元の物量</h2>
+<h2 class="en">As of Dec 5, 2026 &middot; Edition 40: An Otherworldly Volume Stacked Up in 10 Days</h2>
+<p class="ja">このAIオンリーの読解プロジェクトはどこまで進んでいるのか。数字はすべて 2026-12-05時点・edition 40（2026-11-26開始）のものである。</p>
+<p class="en">So how far has this AI-only reading project gotten? All of the figures are as of December 5, 2026, edition 40 (started November 26, 2026).</p>
+<ul class="compact">
+<li><span class="ja">構造の可視化：証明の主張は17層構造として整理され、ブラウザ上で辿れるようになっている。</span><span class="en">Structure made visible: the proof claim has been organized into a 17-layer structure that can be followed in a browser.</span></li>
+<li><span class="ja">出力されたドキュメント：全47ノートに加え、handoutは1,374ページに及ぶ。</span><span class="en">Documents produced: on top of all 47 notes, the handout runs to 1,374 pages.</span></li>
+<li><span class="ja">読解の進捗：全24ユニット／2,621宣言の読解がすべて完了している。</span><span class="en">Reading progress: the reading of all 24 units / 2,621 declarations is complete.</span></li>
+<li><span class="ja">プログラム照合：構造化証明986件について、プログラムによる照合が完了済みだ。</span><span class="en">Program cross-checking: program-based cross-checking of 986 structured proofs is complete.</span></li>
+</ul>
+<p class="ja">2026年11月26日にスタートしてから、わずか10日足らずでedition 40。AIエージェント軍団が凄まじい勢いで回し切った計算になる。</p>
+<p class="en">From its start on November 26, 2026, it reached edition 40 in under ten days. That works out to an army of AI agents churning through it all at a ferocious pace.</p>
+<p class="ja">さらに驚くべきは、主張側のコードに対する「機械的なチェック記録」だ。サイトとhandoutの記載によれば、読解側が自ら以下の点を確認している。</p>
+<p class="en">Even more astonishing is the &ldquo;mechanical check record&rdquo; for the claimants&rsquo; code. According to the site and the handout, the reading side has itself confirmed the following points.</p>
+<ul class="compact">
+<li><span class="ja">固定commitでの再ビルド成功（再現性がある）</span><span class="en">Rebuild at a fixed commit succeeded (it is reproducible)</span></li>
+<li><span class="ja">sorry（証明の省略・穴埋め）なし（未証明の箇所をごまかしていない）</span><span class="en">No sorry (no omissions or plugs in the proofs &mdash; unproven spots are not being faked)</span></li>
+<li><span class="ja">5つの最終定理の依存は、3つの標準公理のみ（怪しい独自公理をこっそり混ぜていない）</span><span class="en">The five final theorems depend on only the three standard axioms (no shady custom axioms quietly mixed in)</span></li>
+<li><span class="ja">独立チェッカーでも受理（Lean本体以外のチェッカーでも通っている）</span><span class="en">Accepted by an independent checker as well (it passes checkers other than Lean itself)</span></li>
+</ul>
+<p class="ja">ここまで聞くと、思わず「えっ、じゃあもう証明されたってことじゃないの？」と前のめりになりたくなる。</p>
+<p class="en">Hearing all this, you can hardly help leaning forward: &ldquo;Wait &mdash; doesn&rsquo;t that mean it&rsquo;s proved already?&rdquo;</p>
+<p class="ja">だが、ここからが本記事の——そしてBlog 024「大きな主張をどう検証するか」の——核心である。</p>
+<p class="en">But what follows is the core of this article &mdash; and of Blog 024, &ldquo;how to verify a big claim.&rdquo;</p>
+<figure>
+<svg viewBox="0 0 760 486" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="検証プロジェクトの構造図。入力はLeanコードのみ、AI四役が処理し、17層・1,374ページの読解サイトが出力される">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="470" fill="#E9EDF6"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#101426" text-anchor="middle">「論文のない主張」を読み解くプロジェクトの構造</text>
+<defs>
+<marker id="arw75b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2C3E70"/></marker>
+</defs>
+<rect x="190" y="54" width="380" height="66" rx="8" fill="#FFFFFF" stroke="#2C3E70" stroke-width="1.5"/>
+<text x="380" y="84" font-size="14.5" font-weight="bold" fill="#1C2733" text-anchor="middle">入力：lsernau/grh-lean</text>
+<text x="380" y="106" font-size="12" fill="#5A6A7D" text-anchor="middle">人間可読の論文なし・Leanコードのみ</text>
+<path d="M380 120 L380 146" stroke="#2C3E70" stroke-width="2.2" marker-end="url(#arw75b)"/>
+<rect x="120" y="152" width="520" height="110" rx="8" fill="#FFFFFF" stroke="#2C3E70" stroke-width="1.5"/>
+<text x="380" y="180" font-size="13.5" font-weight="bold" fill="#1C2733" text-anchor="middle">処理：AI四役（すべてAIシステム／Claudeエージェント等）</text>
+<rect x="136" y="192" width="116" height="48" rx="6" fill="#EFE3BC" stroke="#8A6D1F" stroke-width="1.2"/>
+<text x="194" y="222" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">読解役</text>
+<rect x="260" y="192" width="116" height="48" rx="6" fill="#EFE3BC" stroke="#8A6D1F" stroke-width="1.2"/>
+<text x="318" y="222" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">執筆役</text>
+<rect x="384" y="192" width="116" height="48" rx="6" fill="#EFE3BC" stroke="#8A6D1F" stroke-width="1.2"/>
+<text x="442" y="222" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">第二読者</text>
+<rect x="508" y="192" width="116" height="48" rx="6" fill="#EFE3BC" stroke="#8A6D1F" stroke-width="1.2"/>
+<text x="566" y="222" font-size="13" font-weight="bold" fill="#1C2733" text-anchor="middle">査読役</text>
+<path d="M380 262 L380 288" stroke="#2C3E70" stroke-width="2.2" marker-end="url(#arw75b)"/>
+<rect x="120" y="294" width="520" height="104" rx="8" fill="#FFFFFF" stroke="#2C3E70" stroke-width="1.5"/>
+<text x="380" y="324" font-size="13.5" font-weight="bold" fill="#1C2733" text-anchor="middle">出力：nasqret.github.io/riemann-rev/</text>
+<text x="380" y="350" font-size="12.5" fill="#1C2733" text-anchor="middle">17層構造 ／ 全47ノート ／ handout 1,374ページ</text>
+<text x="380" y="374" font-size="12.5" fill="#1C2733" text-anchor="middle">24ユニット／2,621宣言の読解完了（2026-12-05時点・edition 40）</text>
+<text x="24" y="446" font-size="12" fill="#5A6A7D">運営：数学者 Bartosz Naskręcki（@nasqret）による独立プロジェクト</text>
+<g transform="translate(486,404) rotate(-6)">
+<rect x="0" y="0" width="262" height="62" rx="6" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<text x="131" y="26" font-size="12.5" font-weight="bold" fill="#B3402A" text-anchor="middle">非公式 ／ 人間査読なし</text>
+<text x="131" y="48" font-size="11" fill="#B3402A" text-anchor="middle">Nothing here says that RH is proved.</text>
+</g>
+</g></svg>
+<figcaption><span class="ja">図2：検証プロジェクトの構造。入力はLeanコードのみ、処理はAI四役、出力は17層・1,374ページの読解サイト（2026-12-05時点・edition 40）</span><span class="en">Figure 2: The structure of the verification project. The input is Lean code only, the processing is done by four AI roles, and the output is a 17-layer, 1,374-page reading site (as of Dec 5, 2026, edition 40)</span></figcaption>
+</figure>
+<h2 class="ja">「機械チェックが通った」と「数学として受容された」の間にある深い溝</h2>
+<h2 class="en">The Deep Gulf Between &ldquo;Machine Checks Passed&rdquo; and &ldquo;Accepted as Mathematics&rdquo;</h2>
+<p class="ja">これだけの機械チェックをクリアしてもなお、サイトが"Nothing here says that RH is proved."と繰り返し警告する理由はシンプルで、かつ極めて重い。「機械チェックが通ったこと」と、「数学として理解され、コミュニティに受容されたこと」は、まったくの別物だからである。</p>
+<p class="en">Even after clearing all of these machine checks, the reason the site keeps warning &ldquo;Nothing here says that RH is proved&rdquo; is simple, and extremely weighty: &ldquo;passing machine checks&rdquo; and &ldquo;being understood as mathematics and accepted by the community&rdquo; are entirely different things.</p>
+<p class="ja">文法チェックソフトにかけて「誤字脱字ゼロ、文法エラーゼロ」と100点満点が出たミステリー小説を想像してほしい。文章として破綻していないことは機械が保証してくれる。しかし、そのトリックが現実の物理法則と合致しているか、登場人物の設定がそもそも読者の期待する「事件」を正しく定義しているか——つまり「意味」の妥当性は、文法チェッカーには一切わからない。</p>
+<p class="en">Imagine a mystery novel run through grammar-checking software that comes back with a perfect score: &ldquo;zero typos, zero grammar errors.&rdquo; The machine guarantees that the text is not broken as prose. But whether the trick is consistent with the physical laws of the real world, and whether the characters&rsquo; setup even correctly defines the &ldquo;case&rdquo; readers expect &mdash; the validity of the &ldquo;meaning&rdquo; &mdash; is something a grammar checker cannot know at all.</p>
+<p class="ja">検証サイト自身も、この点について驚くほど率直な「留保」を並べている（いずれも 2026-12-05時点・edition 40 の数字）。</p>
+<p class="en">The verification site itself lines up strikingly candid &ldquo;caveats&rdquo; on this point (all figures as of December 5, 2026, edition 40).</p>
+<ul class="compact">
+<li><span class="ja">プログラム照合は「意味」を見ない。形式的な整合性は確認できても、それが数学的にどういう意味を持ち、本当に私たちが知っているリーマン予想を正しく捉えているかの保証にはならない。</span><span class="en">Program cross-checking does not look at &ldquo;meaning.&rdquo; Formal consistency can be confirmed, but that is no guarantee of what it means mathematically, or of whether it correctly captures the Riemann hypothesis we know.</span></li>
+<li><span class="ja">背景宣言の未収録：背景宣言 3,780件のうち、1,073件はまだカタログに未収録である。</span><span class="en">Background declarations not yet catalogued: of 3,780 background declarations, 1,073 are still not recorded in the catalogue.</span></li>
+<li><span class="ja">出版ソースとの照合は、まだ入り口：引用結果 2,944件のうち、出版ソースと照合できたのは113件のみだ。残りの圧倒的大多数は未照合であり、しかも一部の引用結果には、出版済みの対応物がまだ特定されていない。</span><span class="en">Cross-checking against published sources is still at the entrance: of 2,944 cited results, only 113 have been matched against published sources. The overwhelming majority remain unchecked, and for some of the cited results, no published counterpart has yet been identified.</span></li>
+</ul>
+<p class="ja">2,944本の参考文献のうち、図書館で原典を引っ張り出して突き合わせたのが113本。しかも、一部は「そもそも対応する出版物が見つかっていない」。この数字を見れば、機械チェックの合格は「ゴール」ではなく、ようやく「本格的な検証のスタートラインに立った」に過ぎないことが骨身にしみてわかる。</p>
+<p class="en">Of 2,944 references, the ones actually pulled from the library shelves and matched against the originals: 113. And for some, &ldquo;the corresponding publication has not even been found yet.&rdquo; Looking at these numbers drives it home: passing the machine checks is not the &ldquo;goal&rdquo; &mdash; it merely means you have finally reached the starting line of full-scale verification.</p>
+<figure>
+<svg viewBox="0 0 760 436" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二段階ゲート図。左の機械チェックは確認済み、右の意味と受容は未完了で、間に太い境界線がある">
+<g font-family="sans-serif">
+<rect x="8" y="8" width="744" height="420" fill="#E9EDF6"/>
+<text x="380" y="38" font-size="16" font-weight="bold" fill="#101426" text-anchor="middle">二段階ゲート：機械チェックの先にある「意味と受容」の壁</text>
+<rect x="24" y="54" width="336" height="296" rx="8" fill="#FFFFFF" stroke="#2E7D4F" stroke-width="1.5"/>
+<rect x="24" y="54" width="336" height="38" rx="8" fill="#2E7D4F"/>
+<rect x="24" y="78" width="336" height="14" fill="#2E7D4F"/>
+<text x="192" y="79" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">第1ゲート：機械チェック（確認済み）</text>
+<text x="42" y="126" font-size="12.5" fill="#1C2733">✓ 固定commitでの再ビルド成功</text>
+<text x="42" y="164" font-size="12.5" fill="#1C2733">✓ sorry（証明の省略）なし</text>
+<text x="42" y="202" font-size="12.5" fill="#1C2733">✓ 依存は3つの標準公理のみ</text>
+<text x="42" y="240" font-size="12.5" fill="#1C2733">✓ 独立チェッカーでも受理</text>
+<text x="42" y="278" font-size="12.5" fill="#1C2733">✓ 構造化証明986件を照合済み</text>
+<text x="42" y="324" font-size="12" fill="#2E7D4F">ここまでは到達済み</text>
+<line x1="376" y1="54" x2="376" y2="350" stroke="#B3402A" stroke-width="3"/>
+<line x1="384" y1="54" x2="384" y2="350" stroke="#B3402A" stroke-width="3"/>
+<rect x="400" y="54" width="336" height="296" rx="8" fill="#FFFFFF" stroke="#B3402A" stroke-width="1.5"/>
+<rect x="400" y="54" width="336" height="38" rx="8" fill="#B3402A"/>
+<rect x="400" y="78" width="336" height="14" fill="#B3402A"/>
+<text x="568" y="79" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">第2ゲート：意味と受容（未完了）</text>
+<text x="418" y="126" font-size="12.5" fill="#1C2733">✗ プログラム照合は「意味」を見ない</text>
+<text x="418" y="168" font-size="12.5" fill="#1C2733">✗ 背景宣言1,073件がカタログ未収録</text>
+<text x="418" y="210" font-size="12.5" fill="#1C2733">✗ 引用結果2,944件のうち、</text>
+<text x="418" y="232" font-size="12.5" fill="#1C2733">　出版ソースと照合できたのは113件のみ</text>
+<text x="418" y="278" font-size="12.5" fill="#1C2733">✗ 人間の数学者による査読はゼロ</text>
+<text x="418" y="324" font-size="12" fill="#B3402A">残りの宿題はむき出しのまま</text>
+<text x="380" y="404" font-size="13.5" font-weight="bold" fill="#B3402A" text-anchor="middle">第1ゲートを通っただけでは、「証明された」にはならない</text>
+</g></svg>
+<figcaption><span class="ja">図1：「機械チェックが通った」ことと「数学として受容された」ことの間にある二段階ゲート（数字は2026-12-05時点・edition 40）</span><span class="en">Figure 1: The two-stage gate between &ldquo;machine checks passed&rdquo; and &ldquo;accepted as mathematics&rdquo; (figures as of Dec 5, 2026, edition 40)</span></figcaption>
+</figure>
+<h2 class="ja">「90%以上は数論幾何」——@nasqretの所見と、増え続ける層</h2>
+<h2 class="en">&ldquo;Over 90% Is Number Theory Geometry&rdquo; &mdash; @nasqret&rsquo;s Observation, and the Ever-Growing Layers</h2>
+<p class="ja">もう一つ、この検証プロジェクトを追いかけたくなる決定的なトピックがある。</p>
+<p class="en">There is one more decisive topic that makes you want to keep following this verification project.</p>
+<p class="ja">2026年12月3日、Bartosz Naskręcki（@nasqret）氏はXにこう投稿した（いいね1,179）。</p>
+<p class="en">On December 3, 2026, Bartosz Naskręcki (@nasqret) posted this on X (1,179 likes):</p>
+<blockquote><span class="ja">「リーマン予想の証明の90%以上は解析的数論ではなく、本質的には数論幾何に根ざしている」</span><span class="en">&ldquo;More than 90% of the proof of the Riemann hypothesis is rooted not in analytic number theory, but essentially in number theory geometry.&rdquo;</span></blockquote>
+<p class="ja">リーマン予想といえば、一般には複素解析やゼータ関数の零点分布を扱う「解析的数論」のど真ん中の問題として知られている。ところが、この証明の主張をAIエージェントたちと分解してみたところ、その90%以上が「数論幾何に根ざした構造」だったという所見なのだ。</p>
+<p class="en">The Riemann hypothesis is generally known as a problem at the very heart of &ldquo;analytic number theory,&rdquo; dealing with complex analysis and the distribution of the zeros of the zeta function. Yet when this proof claim was taken apart together with AI agents, the observation was that over 90% of it was &ldquo;structure rooted in number theory geometry.&rdquo;</p>
+<p class="ja">しかも、ディテールに目を凝らすと、このプロジェクトの「生き物のような進行速度」が見えてくる。12月3日の @nasqret 氏の投稿時点では、この証明の主張は「全16層」と説明されていた。しかし、わずか2日後の 2026-12-05時点・edition 40 の現行サイトでは、「17層構造」へと増えている。版を重ねて読解が深まるにつれ、迷宮のフロアマップが1階層書き足された格好だ。</p>
+<p class="en">And if you squint at the fine details, you can see this project&rsquo;s almost creature-like speed of progress. At the time of @nasqret&rsquo;s December 3 post, this proof claim was described as &ldquo;16 layers in total.&rdquo; But just two days later, in the current site as of December 5, 2026 (edition 40), it has grown to a &ldquo;17-layer structure.&rdquo; As the editions pile up and the reading deepens, it is as if one more floor has been added to the labyrinth&rsquo;s floor map.</p>
+<h2 class="ja">私たちが目撃している「新しい検証のかたち」</h2>
+<h2 class="en">The New Shape of Verification We Are Witnessing</h2>
+<p class="ja">Blog 005で「AIとリーマン予想」を語り、Blog 024で「大きな主張をどう検証するか」を考えたとき、私たちはまだ「もしそんな事態が起きたら」という仮定法の中にいた。</p>
+<p class="en">When we talked about &ldquo;AI and the Riemann hypothesis&rdquo; in Blog 005 and pondered &ldquo;how to verify a big claim&rdquo; in Blog 024, we were still in the subjunctive mood: &ldquo;if such a thing ever happened.&rdquo;</p>
+<p class="ja">いま、lsernau/grh-lean という「論文のない形式コードの主張」と、nasqret.github.io/riemann-rev/ という「AI四役による非公式・人間未査読の1,374ページ読解サイト」が同時に存在している。</p>
+<p class="en">Now, two things exist at the same time: lsernau/grh-lean, &ldquo;a claim in formal code with no paper,&rdquo; and nasqret.github.io/riemann-rev/, &ldquo;a 1,374-page reading site by four AI roles &mdash; unofficial, and not refereed by any human.&rdquo;</p>
+<p class="ja">機械チェックの合格印が並ぶ一方で、人間の査読ゼロ、未収録の背景宣言、未照合の引用結果といった宿題もむき出しのまま並んでいる。そしてサイトのトップには今日も変わらず、あの短い一文が掲げられている。</p>
+<p class="en">Alongside the row of machine-check stamps of approval, the homework stands exposed in a row as well: zero human read-through or refereeing, background declarations not yet catalogued, cited results not yet cross-checked. And at the top of the site, unchanged today as well, hangs that short sentence:</p>
+<blockquote><span class="ja">"Nothing here says that RH is proved."</span><span class="en">"Nothing here says that RH is proved."</span></blockquote>
+<p class="ja">証明の主張を鵜呑みにするのでもなく、最初から門前払いするのでもなく、AIを総動員して17層の地図を描きながら、「まだ何も証明されたとは言っていない」と冷徹に言い続ける。2026年12月、私たちが画面越しに見つめているのは、歴史的な大定理の解決そのものではなく、「人間とAIが巨大な主張をどう解剖し、どう疑い続けるか」という、数学の検証プロセスそのものの実験場なのである。</p>
+<p class="en">Neither swallowing the proof claim whole nor turning it away at the gate, it mobilizes AI to draw a 17-layer map while coolly continuing to say, &ldquo;nothing has been proved yet.&rdquo; What we are watching through our screens in December 2026 is not the resolution of a historic great theorem itself, but an experimental arena for the very process of mathematical verification: &ldquo;how humans and AI dissect an enormous claim, and how they keep on doubting it.&rdquo;</p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong> 機械の検算は満点、人間の査読は白紙のまま。これは「証明された」の速報ではなく、「証明の主張」が検証の土俵に上がった主張段階の記録である。</span><span class="en"><strong>Editor&rsquo;s One-Liner:</strong> The machine&rsquo;s checking scores full marks, while human refereeing remains a blank page. This is not a bulletin that &ldquo;it has been proved&rdquo; &mdash; it is a record of the claim stage, in which a &ldquo;proof claim&rdquo; has stepped onto the verification arena.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">検証サイト：Bartosz Naskręcki（@nasqret）「riemann-rev」</span><span class="en">Verification site: Bartosz Naskręcki (@nasqret), &ldquo;riemann-rev&rdquo;</span> <a href="https://nasqret.github.io/riemann-rev/">nasqret.github.io/riemann-rev</a></li>
+<li><span class="ja">主張側リポジトリ：lsernau/grh-lean</span><span class="en">The claimants&rsquo; repository: lsernau/grh-lean</span> <a href="https://github.com/lsernau/grh-lean">github.com/lsernau/grh-lean</a></li>
+<li><span class="ja">紹介投稿：Bartosz Naskręcki（@nasqret）のX投稿</span><span class="en">Introducing post: Bartosz Naskręcki (@nasqret) on X</span> <a href="https://x.com/nasqret/status/2128289017393250619">x.com/nasqret/status/2128289017393250619</a></li>
+<li><span class="ja">関連記事：<a href="../riemann-superintelligence/">Blog 005 ― AIとリーマン予想</a>／<a href="../rsa-2048-rumor/">Blog 024 ― 大きな主張をどう検証するか</a></span><span class="en">Related: <a href="../riemann-superintelligence/">Blog 005 &mdash; AI and the Riemann Hypothesis</a> / <a href="../rsa-2048-rumor/">Blog 024 &mdash; How to Verify a Big Claim</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 075 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../targeted-osk/">Blog 074 「全身若返り」は雑すぎる？ Altos Labsがマウスで試した"老化細胞だけを狙い撃つ"部分的リプログラミングの仕組み</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../targeted-osk/">Blog 074 — Too Crude to Rejuvenate Everything at Once? How Altos Labs Aimed OSK Only at Aged Cells in Mice</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');if(t){document.body.dataset.theme=t;}}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
