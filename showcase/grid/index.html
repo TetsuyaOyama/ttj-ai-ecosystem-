@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>送電・変電講義 | TTJ</title>
-<meta name="description" content="発電所で作った電気が、送電線と変電所を通って家に届くまでを学ぶ独習教材です。高い電圧で送る理由、鉄塔とケーブル、変圧器、遮断器、保護リレー、電圧と無効電力、系統の安定、直流送電、配電までを、図とアニメーション解説で整理します。">
+<meta name="description" content="発電所で作った電気が、送電線と変電所を通って家に届き、壁のコンセントと延長コードの先まで流れるようすを学ぶ独習教材です。高い電圧で送る理由、鉄塔とケーブル、変圧器、遮断器、保護リレー、電圧と無効電力、系統の安定、直流送電、配電、そして家の中の配線（引込線、分電盤、漏電とアース、コンセント、延長コード）までを、図とアニメーション解説で整理します。">
 <meta name="author" content="TTJ">
 <meta name="theme-color" content="#151515">
 <meta property="og:type" content="website">
@@ -643,8 +643,15 @@ body { line-height: 2.0; }
 <li><a href="#ch15" data-ch="15"><span class="n">15</span><span class="t">配電：変電所から家の中まで</span><span class="tr">配電</span></a></li>
 <li><a href="#ch16" data-ch="16"><span class="n">16</span><span class="t">再生可能エネルギーの時代の送電網</span><span class="tr">これから</span></a></li>
 </ol>
+<h2>第6部 家の中の配線</h2><ol>
+<li><a href="#ch17" data-ch="17"><span class="n">17</span><span class="t">電柱から家へ：引込線・メーター・3本の線</span><span class="tr">家の中</span></a></li>
+<li><a href="#ch18" data-ch="18"><span class="n">18</span><span class="t">分電盤：3種類のブレーカーが守るもの</span><span class="tr">家の中</span></a></li>
+<li><a href="#ch19" data-ch="19"><span class="n">19</span><span class="t">漏電・感電・アース：行きと帰りの差を見張る</span><span class="tr">家の中</span></a></li>
+<li><a href="#ch20" data-ch="20"><span class="n">20</span><span class="t">壁の中の配線とコンセント：15アンペアの意味</span><span class="tr">家の中</span></a></li>
+<li><a href="#ch21" data-ch="21"><span class="n">21</span><span class="t">延長コードとテーブルタップ：最後の1メートルの落とし穴</span><span class="tr">家の中</span></a></li>
+</ol>
 <h2>付録</h2><ol>
-<li><a href="#ch17" data-ch="17"><span class="n">17</span><span class="t">用語集・総合テスト</span><span class="tr">付録</span></a></li>
+<li><a href="#ch22" data-ch="22"><span class="n">22</span><span class="t">用語集・総合テスト</span><span class="tr">付録</span></a></li>
 </ol>
 </nav>
 <div id="scrim" class="scrim" hidden></div>
@@ -657,8 +664,8 @@ body { line-height: 2.0; }
     <h1 id="home-title" class="ch-title">送電・変電講義</h1>
     <p class="sub">発電所からコンセントまで。電気を運び、電圧を変え、故障から守るしくみ</p>
     <p class="lead">発電所で作った電気は、どうやって家まで届くのでしょうか。この講義は、発電・ガスタービン講義の続きです。送電線、変電所、配電線という「電気の道」を、発電所の出口からコンセントまでたどります。各部の入口に、2 分ほどのアニメーション解説を置いています。</p>
-    <p class="lead" id="anim-links">アニメーション解説：<a href="grid-journey.html">▶ 電気の道のり</a>　<a href="why-high-voltage.html">▶ なぜ高い電圧で送るのか</a>　<a href="three-phase.html">▶ 三相交流</a>　<a href="tower-line.html">▶ 鉄塔と電線とがいし</a>　<a href="transformer-inside.html">▶ 変圧器の中</a>　<a href="breaker-arc.html">▶ 遮断器</a>　<a href="relay-protect.html">▶ 保護リレー</a>　<a href="reactive-voltage.html">▶ 電圧と無効電力</a>　<a href="hvdc-fc.html">▶ 直流送電と周波数変換</a>　<a href="distribution-auto.html">▶ 配電の自動切替</a></p>
-    <p class="pub-status"><b>公開状況</b>初版として全17章を公開中です。規格や法令との照合は、これから進めます。</p>
+    <p class="lead" id="anim-links">アニメーション解説：<a href="grid-journey.html">▶ 電気の道のり</a>　<a href="why-high-voltage.html">▶ なぜ高い電圧で送るのか</a>　<a href="three-phase.html">▶ 三相交流</a>　<a href="tower-line.html">▶ 鉄塔と電線とがいし</a>　<a href="transformer-inside.html">▶ 変圧器の中</a>　<a href="breaker-arc.html">▶ 遮断器</a>　<a href="relay-protect.html">▶ 保護リレー</a>　<a href="reactive-voltage.html">▶ 電圧と無効電力</a>　<a href="hvdc-fc.html">▶ 直流送電と周波数変換</a>　<a href="distribution-auto.html">▶ 配電の自動切替</a>　<a href="pole-to-home.html">▶ 電柱から家へ</a>　<a href="home-panel.html">▶ 分電盤</a>　<a href="leak-breaker.html">▶ 漏電遮断器とアース</a>　<a href="wall-outlet.html">▶ 壁の中の線とコンセント</a>　<a href="extension-cord.html">▶ 延長コードとたこ足</a></p>
+    <p class="pub-status"><b>公開状況</b>全22章を公開中です。第6部（家の中の配線）を追加しました。規格や法令との照合は、これから進めます。</p>
     <p style="display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem"><a class="btn" href="../power/">発電・ガスタービン講義（電気を作る側）</a></p>
     <div class="hero-prog">
       <svg id="hero-ring" class="ring" viewBox="0 0 76 76" role="img" aria-label="読了率"><circle class="bg" cx="38" cy="38" r="32"></circle><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="201"></circle><text x="38" y="38">0%</text></svg>
@@ -671,7 +678,7 @@ body { line-height: 2.0; }
     </div>
   </div>
 
-  <h2 class="home-h">この資料の構成（5部＋付録）</h2>
+  <h2 class="home-h">この資料の構成（6部＋付録）</h2>
   <div class="part-grid">
     <div class="part-card"><h3><small>第1部</small>全体像</h3><ol>
       <li><span class="n">01</span><a href="#ch01" data-ch="01">発電所からコンセントまで：電圧の階段をおりる</a></li>
@@ -699,8 +706,15 @@ body { line-height: 2.0; }
       <li><span class="n">15</span><a href="#ch15" data-ch="15">配電：変電所から家の中まで</a></li>
       <li><span class="n">16</span><a href="#ch16" data-ch="16">再生可能エネルギーの時代の送電網</a></li>
     </ol></div>
+    <div class="part-card"><h3><small>第6部</small>家の中の配線</h3><ol>
+      <li><span class="n">17</span><a href="#ch17" data-ch="17">電柱から家へ：引込線・メーター・3本の線</a></li>
+      <li><span class="n">18</span><a href="#ch18" data-ch="18">分電盤：3種類のブレーカーが守るもの</a></li>
+      <li><span class="n">19</span><a href="#ch19" data-ch="19">漏電・感電・アース：行きと帰りの差を見張る</a></li>
+      <li><span class="n">20</span><a href="#ch20" data-ch="20">壁の中の配線とコンセント：15アンペアの意味</a></li>
+      <li><span class="n">21</span><a href="#ch21" data-ch="21">延長コードとテーブルタップ：最後の1メートルの落とし穴</a></li>
+    </ol></div>
     <div class="part-card"><h3><small>付録</small>用語集・総合テスト</h3><ol>
-      <li><span class="n">17</span><a href="#ch17" data-ch="17">用語集・総合テスト</a></li>
+      <li><span class="n">22</span><a href="#ch22" data-ch="22">用語集・総合テスト</a></li>
     </ol></div>
   </div>
 
@@ -717,7 +731,7 @@ body { line-height: 2.0; }
     <li>図：<kbd>Tab</kbd> で選び <kbd>Enter</kbd> で開く、矢印キーで移動</li>
     <li>工程フロー・シーケンス：<kbd>←</kbd> <kbd>→</kbd> で進む</li><li>☀／☾：ダークとライトの切替</li><li>印刷：表示中の章がそのまま白地で印刷できます</li>
   </ul>
-  <p style="color:var(--muted);font-size:.88rem;margin-top:1rem">この講義は初版です。電気工学の教科書に載っている一般的なしくみだけで書いています。特定の事業者や設備の情報は含みません。数字は、標準的な電圧の階級など、広く知られたものに限っています。規格や法令との照合は済んでいません。実務に使う前に、必ず一次資料を確認してください。</p>
+  <p style="color:var(--muted);font-size:.88rem;margin-top:1rem">この講義は初版です。電気工学の教科書に載っている一般的なしくみだけで書いています。特定の事業者や設備の情報は含みません。数字は、標準的な電圧の階級など、広く知られたものに限っています。規格や法令との照合は済んでいません。実務に使う前に、必ず一次資料を確認してください。 第6部（家の中の配線）は、しくみを理解するための説明です。分電盤・コンセント・壁の中の配線の工事には、電気工事士の資格が要ります。自分で配線に手を入れないでください。</p>
 </section>
 
 <article id="ch01" class="view chapter" data-ch="01" aria-labelledby="ch01-title">
@@ -1862,7 +1876,7 @@ body { line-height: 2.0; }
 
 <h3 id="ch15-s4">家に届く線</h3>
 <p>家へ届く線は、多くの場合、3 本の線で 100 V と 200 V の両方を取れる方式です。これを<b>単相 3 線式</b>と呼びます。真ん中の線を基準にして、片側の線との間が 100 V、外側の 2 本の線の間が 200 V になります。一般の照明やコンセントは 100 V、大きな電力を使う機器は 200 V を使います。</p>
-<p>家の中では、分電盤で電気を分けます。契約の大きさに合わせたブレーカー、漏電を見つけて切る装置、回路ごとのブレーカーが、順に入っています。外から家の中まで、故障を区切る考え方は、変電所と同じです。</p>
+<p>家の中では、分電盤で電気を分けます。契約の大きさに合わせたブレーカー、漏電を見つけて切る装置、回路ごとのブレーカーが、順に入っています。外から家の中まで、故障を区切る考え方は、変電所と同じです。家の中の配線は、<a href="#ch17">第17章</a>からの第6部で、くわしく扱います。</p>
 
 <h3 id="ch15-s5">配電線の故障を、自動で直す</h3>
 <p>配電線は、放射状が基本です（第13章）。ただし、となりの配電線と、ふだんは開いている開閉器でつながっています。この開閉器が、故障のときの別の道になります。</p>
@@ -1960,19 +1974,374 @@ body { line-height: 2.0; }
     </tbody>
   </table></div>
 </section>
-<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="16" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch15"><small>← 前の章</small>第15章 配電：変電所から家の中まで</a><a class="next" href="#ch17"><small>次の章 →</small>第17章 用語集・総合テスト</a></nav></footer>
+<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="16" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch15"><small>← 前の章</small>第15章 配電：変電所から家の中まで</a><a class="next" href="#ch17"><small>次の章 →</small>第17章 電柱から家へ：引込線・メーター・3本の線</a></nav></footer>
 </article>
 
 <article id="ch17" class="view chapter" data-ch="17" aria-labelledby="ch17-title">
-<header class="ch-head"><p class="ch-kicker">付録 ・ 第17章</p><h2 class="ch-title" id="ch17-title">用語集・総合テスト</h2><p class="ch-meta"><span class="chip tk0">付録</span><span class="chip">所要 約20分</span></p></header>
-<h3 id="ch17-s1">用語集</h3>
+<header class="ch-head"><p class="ch-kicker">第6部 家の中の配線 ・ 第17章</p><h2 class="ch-title" id="ch17-title">電柱から家へ：引込線・メーター・3本の線</h2><p class="ch-meta"><span class="chip tk2">家の中</span><span class="chip">所要 約25分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="pole-to-home.html">電柱から家へ（約2分）</a></p>
+  <iframe src="pole-to-home.html?embed=1" title="アニメーション解説：電柱から家へ" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
+<section class="learn">
+  <h3 id="ch17-s1">この章で分かること</h3>
+  <ol>
+    <li>柱上変圧器から分電盤までの経路と、送配電の事業者の設備と家の設備の境目。</li>
+    <li>単相 3 線式で、3 本の線から 100 V と 200 V が取れる理由と、中性線の役目。</li>
+    <li>中性線が切れると何が起きるか。メーターが何をしているか。</li>
+  </ol>
+  <p class="prereq"><b>前提</b>：<a href="#ch15">第15章</a>（配電と柱上変圧器）、<a href="#ch02">第02章</a>（電圧と電流）。冒頭のアニメーション解説を先に見ると、流れがつかめます。</p>
+</section>
+
+<h3 id="ch17-s2">電柱から分電盤までの経路</h3>
+<p><a href="#ch15">第15章</a>で、柱上変圧器が高圧を 100 V・200 V に下げるところまで見ました。この章は、その続きです。変圧器の低圧側から<b>低圧線</b>が出て、町の電柱を伝います。そこから家ごとに<b>引込線</b>が分かれ、軒先の取付点に届きます。</p>
+<p>取付点から先に、<b>電力量計</b>（メーター）があり、その先が分電盤です。分電盤で回路ごとに分けて、家の中へ配ります（<a href="#ch18">第18章</a>）。経路は一本道で、枝分かれするのは分電盤からです。</p>
+
+<h3 id="ch17-s3">持ち主の境目</h3>
+<p>引込線とメーターは、送配電の事業者の設備です。その先の家側の配線と機器は、家の持ち主の設備です。この境目を<b>責任分界点</b>と呼び、多くの場合は引込線の取付点にあたります。取付点から家側の線は家の設備ですが、その途中に付くメーターだけは、事業者の持ち物です。</p>
+<p>境目は、故障のときの連絡先を決めます。電柱や引込線、メーターに異常があれば、送配電の事業者に連絡します。分電盤から先の異常は、電気工事店に連絡します。メーターと引込線は、使う人がさわれない設備です。</p>
+<div data-widget="arch" data-src="c17-drop"></div>
+
+<h3 id="ch17-s4">3 本の線で 100 V と 200 V</h3>
+<p><b>単相 3 線式</b>では、柱上変圧器の低圧側の巻線から、両端と真ん中の 3 本を出します。真ん中の線が<b>中性線</b>です。両端の線と中性線の間が、それぞれ 100 V です。両端の線どうしの間は 200 V になります。</p>
+<p>中性線は、変圧器の側で大地につないであります（接地）。そのため中性線は大地とほぼ同じ電位です。残りの 2 本の線は、大地に対して 100 V を持ちます。この事実が、<a href="#ch19">第19章</a>の感電と漏電の前提になります。</p>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>3 本の線の組み合わせと電圧</caption>
+  <thead><tr><th>組み合わせ</th><th>電圧</th><th>主な使い道</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">片側の線と中性線</th><td>100 V</td><td>照明、一般のコンセント</td></tr>
+    <tr><th scope="row">もう一方の線と中性線</th><td>100 V</td><td>照明、一般のコンセント（もう一方の側）</td></tr>
+    <tr><th scope="row">両端の 2 本の線</th><td>200 V</td><td>大きな電力を使う機器</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="ch17-s5">つり合いと、中性線が切れたとき</h3>
+<p>100 V の機器は、2 つの側へ振り分けてつなぎます。両側の負荷がつり合っていれば、中性線を流れる電流は小さくなります。片側だけに負荷が偏ると、その差が中性線を流れます。</p>
+<p>中性線が切れると（<b>中性線欠相</b>）、2 つの 100 V の側が直列になり、200 V を分け合います。負荷の軽い側は抵抗が大きいので、そちらに高い電圧がかかります。100 V 用の機器に、100 V を超える電圧がかかり、機器が壊れます。</p>
+<p>この状態を見つけて切る機能を持つ漏電遮断器があります。中性線は電圧側の線とちがい、切れても見た目で分かりません。だから、切れたことを検出して切る機能に意味があります。</p>
+
+<h3 id="ch17-s6">メーターと契約</h3>
+<p>今は、通信の機能を持つ<b>スマートメーター</b>が主流です。30 分ごとの使用量を記録して、送配電の事業者へ送ります。</p>
+<p>契約の大きさを、メーターの側で決められるものがあります。契約の決め方は地域で違い、アンペアで決める地域と、そうでない地域があります。この違いは、分電盤のアンペアブレーカーの話につながります（<a href="#ch18">第18章</a>）。</p>
+<p>古い家には、2 本の線で 100 V だけの方式（単相 2 線式）が残っています。200 V の機器は使えません。</p>
+
+<div class="callout warn"><span class="ttl">つまずきやすい点</span>
+  <p>メーターと引込線は、事業者の設備です。分電盤、コンセント、スイッチ、壁の中の配線の工事には、電気工事士の資格（電気工事士法）が要ります。家の持ち主ができるのは、ブレーカーのつまみの入り切りや、連絡までです。</p></div>
+
+<section class="quiz-sec"><h3 id="ch17-s7">確認問題</h3>
+  <div data-widget="quiz" data-src="c17-quiz"></div>
+</section>
+
+<section class="refs"><h3 id="ch17-s8">参照資料</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>この章で使った資料</caption>
+    <thead><tr><th>資料</th><th>版・時点</th><th>この章での使いどころ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">電気設備に関する技術基準を定める省令とその解釈</th><td>版は未照合</td><td>低圧の配線方式と接地の位置づけ（詳細は原文を参照）</td></tr>
+      <tr><th scope="row">内線規程（日本電気協会）</th><td>版は未照合</td><td>家の中の配線の一般的な決まり</td></tr>
+      <tr><th scope="row">電気工事士法</th><td>版は未照合</td><td>資格が要る工事の範囲</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="17" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch16"><small>← 前の章</small>第16章 再生可能エネルギーの時代の送電網</a><a class="next" href="#ch18"><small>次の章 →</small>第18章 分電盤：3種類のブレーカーが守るもの</a></nav></footer>
+</article>
+
+<article id="ch18" class="view chapter" data-ch="18" aria-labelledby="ch18-title">
+<header class="ch-head"><p class="ch-kicker">第6部 家の中の配線 ・ 第18章</p><h2 class="ch-title" id="ch18-title">分電盤：3種類のブレーカーが守るもの</h2><p class="ch-meta"><span class="chip tk2">家の中</span><span class="chip">所要 約25分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="home-panel.html">分電盤（約2分）</a></p>
+  <iframe src="home-panel.html?embed=1" title="アニメーション解説：分電盤" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
+<section class="learn">
+  <h3 id="ch18-s1">この章で分かること</h3>
+  <ol>
+    <li>分電盤にふつう並ぶ 3 種類のブレーカーが、それぞれ何を見張り、何を守るか。</li>
+    <li>配線用遮断器が過負荷と短絡を、別のしくみで切り分けて切る理由。</li>
+    <li>落ちたブレーカーから原因を読む方法と、漏電遮断器が落ちたときの切り分け。</li>
+  </ol>
+  <p class="prereq"><b>前提</b>：<a href="#ch08">第08章</a>（母線）、<a href="#ch10">第10章</a>（遮断器）、<a href="#ch11">第11章</a>（保護の考え方）、<a href="#ch17">第17章</a>。冒頭のアニメーション解説を先に見ると、流れがつかめます。</p>
+</section>
+
+<h3 id="ch18-s2">家の中の小さな変電所</h3>
+<p><b>分電盤</b>は、家の中の小さな変電所です。メーターを通って入ってきた電気を母線で受け、回路ごとに分け、それぞれに遮断器を置きます。変電所の母線と遮断器（<a href="#ch08">第08章</a>、<a href="#ch10">第10章</a>）と、同じ構成です。</p>
+<p>左から順に、ふつう 3 種類のブレーカーが並びます。家全体を見るものから、回路ごとのものへ、見張る範囲が狭くなります。落ちたときに、どれが落ちたかで、原因を絞れます。</p>
+
+<h3 id="ch18-s3">3 種類のブレーカー</h3>
+<p>1 つ目は<b>アンペアブレーカー</b>です。契約の大きさを超えたら切ります。送配電の事業者の持ち物です。契約の決め方が違う地域には、ありません。スマートメーターがその役をする家でも、付きません。</p>
+<p>2 つ目は<b>漏電遮断器</b>で、家全体の漏電を見張ります。くわしくは<a href="#ch19">第19章</a>で扱います。家全体の主のスイッチを兼ねることが多いです。3 つ目は<b>配線用遮断器</b>（安全ブレーカー）で、回路ごとに付きます。</p>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>3 種類のブレーカーが見るもの、守るもの、落ちたとき疑うこと</caption>
+  <thead><tr><th>種類</th><th>何を見張るか</th><th>何を守るか</th><th>落ちたとき疑うこと</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">アンペアブレーカー</th><td>家全体の電流</td><td>契約の大きさ</td><td>家全体の使いすぎ</td></tr>
+    <tr><th scope="row">漏電遮断器</th><td>行きと帰りの電流の差</td><td>人と建物（漏電から）</td><td>どこかで漏電。過電流の保護を兼ねる型なら、全体の使いすぎ</td></tr>
+    <tr><th scope="row">配線用遮断器</th><td>その回路の電流</td><td>壁の中の電線</td><td>その回路の使いすぎか、短絡</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="ch18-s4">配線用遮断器が守るもの</h3>
+<p>配線用遮断器が守るのは、機器ではなく<b>壁の中の電線</b>です。電線は、電流を流しすぎると熱で被覆が傷みます。発熱は I²×R で決まります（<a href="#ch02">第02章</a>、<a href="#ch06">第06章</a>）。被覆が傷む前に、回路を切ります。</p>
+<p>切り方は 2 つあります。使いすぎ（過負荷）では、熱で曲がる金属の板（<b>バイメタル</b>）が、ゆっくり動かします。少しの超過なら長い時間、大きな超過なら短い時間で切れます。短絡（ショート）では、電磁石が一瞬で動かします。</p>
+<p>ゆるやかな超過は待ってよく、短絡は待てません。そのため、2 つのしくみを組み合わせています。</p>
+
+<h3 id="ch18-s5">分岐回路と、下流が先に切れること</h3>
+<p><b>分岐回路</b>は、1 つの配線用遮断器から先の配線です。一般に 20 A です。1 つの回路に、いくつかの部屋のコンセントや照明がつながります。エアコン、電子レンジ、IH 調理器、食器洗い機、洗濯乾燥機などは、その機器だけの専用回路にします。</p>
+<p>回路の故障は、その回路の遮断器が先に切ります。家全体は止まりません。これは<a href="#ch11">第11章</a>の保護の考え方、選択性と同じです。下流の遮断器が先に動くように、順に並べてあります。</p>
+
+<h3 id="ch18-s6">漏電遮断器が落ちたとき</h3>
+<p>広く案内されている切り分けの順があります。配線用遮断器をすべて切り、漏電遮断器を入れます。次に配線用遮断器を 1 つずつ入れます。入れたとたんに漏電遮断器が落ちた回路が、あやしい回路です。</p>
+<p>その回路だけ切ったままにして、ほかの回路を使い、電気工事店などに連絡します。入れ直してもすぐ落ちるときは、無理に入れ直しません。こげたにおい、熱、音があれば、使うのをやめます。</p>
+<div data-widget="flow" data-src="c18-isolate"></div>
+<p>大きな揺れで電気を切る<b>感震ブレーカー</b>もあります。地震のあと、電気が戻ったときの火災を防ぎます。</p>
+
+<div class="callout warn"><span class="ttl">つまずきやすい点</span>
+  <p>使う人がしてよい操作は、ブレーカーのつまみの入り切り、漏電遮断器のテストボタン、連絡までです。分電盤の中の工事や、回路の増設は、電気工事士の仕事です（電気工事士法）。落ちた原因を取り除かずに、入れ直すことを繰り返さないでください。</p></div>
+
+<section class="quiz-sec"><h3 id="ch18-s7">確認問題</h3>
+  <div data-widget="quiz" data-src="c18-quiz"></div>
+</section>
+
+<section class="refs"><h3 id="ch18-s8">参照資料</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>この章で使った資料</caption>
+    <thead><tr><th>資料</th><th>版・時点</th><th>この章での使いどころ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">電気設備に関する技術基準を定める省令とその解釈</th><td>版は未照合</td><td>過電流の遮断と漏電遮断の位置づけ（詳細は原文を参照）</td></tr>
+      <tr><th scope="row">内線規程（日本電気協会）</th><td>版は未照合</td><td>分岐回路と専用回路の一般的な考え方</td></tr>
+      <tr><th scope="row">電気工事士法</th><td>版は未照合</td><td>分電盤の工事に資格が要ること</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="18" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch17"><small>← 前の章</small>第17章 電柱から家へ：引込線・メーター・3本の線</a><a class="next" href="#ch19"><small>次の章 →</small>第19章 漏電・感電・アース：行きと帰りの差を見張る</a></nav></footer>
+</article>
+
+<article id="ch19" class="view chapter" data-ch="19" aria-labelledby="ch19-title">
+<header class="ch-head"><p class="ch-kicker">第6部 家の中の配線 ・ 第19章</p><h2 class="ch-title" id="ch19-title">漏電・感電・アース：行きと帰りの差を見張る</h2><p class="ch-meta"><span class="chip tk2">家の中</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="leak-breaker.html">漏電遮断器とアース（約2分）</a></p>
+  <iframe src="leak-breaker.html?embed=1" title="アニメーション解説：漏電遮断器とアース" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
+<section class="learn">
+  <h3 id="ch19-s1">この章で分かること</h3>
+  <ol>
+    <li>漏電とは何か。なぜ人は感電し、水まわりが危ないのか。</li>
+    <li>漏電遮断器が、行きと帰りの電流の差で漏電を見つけるしくみ。</li>
+    <li>アースの役目と、漏電遮断器とアースが 2 つで 1 組である理由。</li>
+  </ol>
+  <p class="prereq"><b>前提</b>：<a href="#ch11">第11章</a>（差動の保護）、<a href="#ch17">第17章</a>（中性線の接地）、<a href="#ch18">第18章</a>（分電盤）。冒頭のアニメーション解説を先に見ると、流れがつかめます。</p>
+</section>
+
+<h3 id="ch19-s2">漏電と感電</h3>
+<p><b>漏電</b>は、絶縁が傷んで、電気が本来の道の外へ流れることです。流れ出す先は、機器の金属の箱、建物、大地です。原因は、古くなった被覆、水、ほこり、傷です。漏れた電流が建物の中で熱を出し、火災の原因にもなります。</p>
+<p>人が<b>感電</b>するのは、電気が人の体を通って流れるときです。<a href="#ch17">第17章</a>のとおり、中性線は大地につながっています。電圧側の線や、漏電した金属の箱にふれると、「線→人→大地→変圧器」という輪ができます。</p>
+<p>感電の危険は、体を通る電流の大きさ、時間、通り道で決まります。ぬれた手や足は、体の抵抗を下げます。同じ電圧でも、大きな電流が流れます。水まわりが危ないのは、このためです。</p>
+
+<h3 id="ch19-s3">漏電遮断器：行きと帰りの差を見る</h3>
+<p>正常なら、機器へ行く電流と、帰ってくる電流は等しくなります。<b>漏電遮断器</b>は、行きと帰りの線を、輪の形の鉄心にまとめて通します。この鉄心を<b>零相変流器</b>と呼びます。</p>
+<p>行きと帰りが等しければ、2 本の電流の磁界が打ち消し合い、何も出ません。どこかで電気が漏れると、帰りが減って差が出ます。鉄心に磁界が残り、それを検出して切ります。</p>
+<p>これは、<a href="#ch11">第11章</a>の差動の保護と同じ考え方です。入りと出が等しければ正常とみて、差を見つけたら切ります。変圧器や母線を守る方法が、家の分電盤にも入っています。</p>
+<p>家庭用の代表的な感度は、30 mA の差で 0.1 秒以内に切る、というものです（代表的な値）。配線用遮断器が動く電流とは、桁がちがう小さな漏れを見つけます。配線用遮断器は、電線を守るためのもので、漏電は見つけられません。</p>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>配線用遮断器と漏電遮断器が見ているもの</caption>
+  <thead><tr><th>種類</th><th>見ているもの</th><th>見つけられるもの</th><th>見つけられないもの</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">配線用遮断器</th><td>回路を流れる電流の大きさ</td><td>使いすぎ、短絡</td><td>小さな漏電</td></tr>
+    <tr><th scope="row">漏電遮断器</th><td>行きと帰りの電流の差</td><td>大地や金属の箱へ漏れる電流</td><td>電圧側の線と中性線の両方にふれた場合</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="ch19-s4">アース：漏れた電気の行き場</h3>
+<p><b>アース</b>（接地）は、機器の金属の箱を、あらかじめ線で大地につないでおくことです。漏電すると、電気は抵抗の小さいアース線を通って大地へ流れます。箱の電圧が上がりにくくなり、人がふれる前に漏電遮断器が動きます。</p>
+<p>アースが無いと、漏れた電気の行き場がありません。箱に電圧がかかったまま待ち、人がふれたときに初めて、人を通って流れます。漏電遮断器は動きますが、人を通ったあとになります。</p>
+<div data-widget="compare" data-src="c19-earth"></div>
+<p>このように、漏電遮断器とアースは、2 つで 1 組です。アースが箱の電圧を抑え、漏電遮断器が切ります。</p>
+
+<h3 id="ch19-s5">アースが要る機器と、守れないもの</h3>
+<p>アースが要るのは、洗濯機、電子レンジ、冷蔵庫、温水洗浄便座、エアコン、食器洗い機など、水まわりや湿気のある場所で使う機器です。アース端子つき、接地極つきのコンセントを使います。アース線を、ガス管や水道管につないではいけません。</p>
+<p>漏電遮断器にも、守れないものがあります。人が、電圧側の線と中性線の両方に同時にふれた場合です。行きと帰りが等しいので、差が出ません。万能ではありません。</p>
+<p>漏電遮断器には<b>テストボタン</b>があります。押すと、わざと差を作り、切れることを確かめられます。定期的に押して確かめます。</p>
+
+<div class="callout warn"><span class="ttl">つまずきやすい点</span>
+  <p>アース工事（接地極を埋める、アース端子を付ける）は、電気工事士の仕事です（電気工事士法）。使う人がしてよいのは、テストボタンを押すこと、ブレーカーの入り切り、アース端子つきのコンセントに差すこと、連絡までです。</p></div>
+
+<section class="quiz-sec"><h3 id="ch19-s6">確認問題</h3>
+  <div data-widget="quiz" data-src="c19-quiz"></div>
+</section>
+
+<section class="refs"><h3 id="ch19-s7">参照資料</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>この章で使った資料</caption>
+    <thead><tr><th>資料</th><th>版・時点</th><th>この章での使いどころ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">電気設備に関する技術基準を定める省令とその解釈</th><td>版は未照合</td><td>接地と漏電遮断の位置づけ（詳細は原文を参照）</td></tr>
+      <tr><th scope="row">内線規程（日本電気協会）</th><td>版は未照合</td><td>アースが要る機器と設置場所の一般的な考え方</td></tr>
+      <tr><th scope="row">電気工事士法</th><td>版は未照合</td><td>接地工事に資格が要ること</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="19" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch18"><small>← 前の章</small>第18章 分電盤：3種類のブレーカーが守るもの</a><a class="next" href="#ch20"><small>次の章 →</small>第20章 壁の中の配線とコンセント：15アンペアの意味</a></nav></footer>
+</article>
+
+<article id="ch20" class="view chapter" data-ch="20" aria-labelledby="ch20-title">
+<header class="ch-head"><p class="ch-kicker">第6部 家の中の配線 ・ 第20章</p><h2 class="ch-title" id="ch20-title">壁の中の配線とコンセント：15アンペアの意味</h2><p class="ch-meta"><span class="chip tk2">家の中</span><span class="chip">所要 約25分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="wall-outlet.html">壁の中の線とコンセント（約2分）</a></p>
+  <iframe src="wall-outlet.html?embed=1" title="アニメーション解説：壁の中の線とコンセント" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
+<section class="learn">
+  <h3 id="ch20-s1">この章で分かること</h3>
+  <ol>
+    <li>壁の中のケーブルの太さが許容電流を決め、その太さに合わせて回路の遮断器を選ぶ順番。</li>
+    <li>コンセントの 15 A と回路の 20 A の関係と、「別の部屋なのに落ちた」の理由。</li>
+    <li>家の中の弱点がつなぎ目になる理由と、使う人が見て判断できる危ないサイン。</li>
+  </ol>
+  <p class="prereq"><b>前提</b>：第02章（損失＝I²×R）、第06章（電圧降下）、第18章（分電盤と分岐回路）。冒頭のアニメーション解説を先に見ると、流れがつかめます。</p>
+</section>
+
+<h3 id="ch20-s2">壁の中を通るケーブル</h3>
+<p>分電盤から先の配線は、壁の中と天井裏を通ります。一般的なのは、平たい形の<b>VVF ケーブル</b>です。中に銅の線が 2 本か 3 本入り、ビニルで包んであります。銅線の太さは、1.6 mm と 2.0 mm が一般的です。</p>
+<p>線の太さが、安全に流せる電流の上限を決めます。この上限を<b>許容電流</b>と呼びます。細い線に大きな電流を流すと、I²×R の熱で被覆が傷みます（第02章）。値は、規格や内線規程で決まっています。この章では数字を挙げず、原文を参照することにします。</p>
+
+<h3 id="ch20-s3">線を決めてから、遮断器を決める</h3>
+<p>回路の設計は、順番が決まっています。先に線の太さを決め、その許容電流に合わせて遮断器の大きさを決めます。遮断器が守るのは、機器ではなく壁の中の線だからです（第18章）。</p>
+<p>この順番を逆にすると、細い線に大きな遮断器がつながり、線が熱を持っても遮断器が切れません。分岐回路の配線用遮断器が一般に 20 A なのは、その回路の線がそれに耐えるように選ばれているからです。</p>
+
+<h3 id="ch20-s4">色とコンセントの穴</h3>
+<p>線の色には約束があります。白が中性線（<b>接地側</b>）、黒や赤が電圧側、緑がアースです。第17章で見たとおり、中性線は変圧器の側で大地につながっています。色は、その役割を見分けるための印です。</p>
+<p>コンセントの穴は、左が少し長く、接地側につながります。右が電圧側です。スイッチは、電圧側の線を切ります。切ったとき、器具の側に電圧が残らないようにするためです。</p>
+
+<h3 id="ch20-s5">15 A と 20 A の関係</h3>
+<p>コンセントの定格は 15 A・125 V です。100 V で 15 A は 1,500 W（P＝V×I）になります。2 口のコンセントでも、1 か所の合計で 1,500 W までです。口の数が増えても、定格は増えません。</p>
+<p>一方、回路の遮断器は 20 A です。1 つの回路に複数のコンセントがつながるので、同じ回路のコンセントの電流を足した合計が 20 A を超えると、遮断器が落ちます。「別の部屋なのに落ちた」のは、2 つの部屋が同じ回路だった、ということです。</p>
+<p>例（説明用の数字）です。ドライヤー 1,200 W と電気ケトル 1,200 W を同じ回路で同時に使うと、2,400 W で 24 A になり、20 A を超えます。機器の実際の値は、機器の表示を見て確かめます。</p>
+<div data-widget="arch" data-src="c20-circuit"></div>
+
+<h3 id="ch20-s6">200 V の機器と、家の中の「高電圧化」</h3>
+<p>同じ電力なら、200 V では電流が半分で済みます。線の発熱は I² に比例するので、4 分の 1 になります。電圧を上げて損失を減らす送電線の理屈（第02章）が、家の中にもあります。200 V のコンセントは、まちがえて差せないように、穴の形が違います。</p>
+<p>長い配線の先では、電圧が下がります（電圧降下、第06章）。線が長くなるほど R が増え、先の機器に届く電圧が下がるためです。大きな電力の機器は、専用回路にして負荷を分けます。</p>
+
+<h3 id="ch20-s7">弱点はつなぎ目</h3>
+<p>壁の中の線は、被覆で守られています。弱いのは、線と線、プラグと刃受けのつなぎ目です。差し込みがゆるい、ねじがゆるい、刃が曲がっている、といった状態では、接する面が小さくなります。</p>
+<p>接する面が小さいと、そこだけ抵抗が大きくなります。これを<b>接触抵抗</b>と呼びます。電流が同じでも、抵抗の大きい場所には I²×R の熱が集中します。遮断器が見ているのは電流だけなので、定格内の電流で起きるこの過熱は、見つけられません。</p>
+<p>危ないサインは、使う人が見て判断できます。プラグやコンセントが熱い、変色している、こげたにおいがする、プラグがゆるくて抜けやすい、差すと火花が大きい、などです。この場合は使うのをやめて、電気工事店に相談します。</p>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>コンセントの主な種類</caption>
+  <thead><tr><th>種類</th><th>特徴</th><th>使う場面</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">アース端子つき</th><td>機器のアース線をつなぐ端子がある</td><td>洗濯機、温水洗浄便座など</td></tr>
+    <tr><th scope="row">接地極つき（3 つ穴）</th><td>プラグの接地極を受ける穴がある</td><td>水まわりや湿気のある場所の機器</td></tr>
+    <tr><th scope="row">抜け止め</th><td>差したプラグが、ゆるんで抜けにくい</td><td>ゆるみが気になる場所</td></tr>
+    <tr><th scope="row">屋外用の防水</th><td>水の入りにくい構造</td><td>屋外</td></tr>
+    <tr><th scope="row">200 V 用</th><td>100 V 用と穴の形が違う</td><td>200 V の機器</td></tr>
+  </tbody>
+</table></div>
+<div class="callout std"><span class="ttl">資格の線引き</span>
+  <p>コンセントやスイッチの交換、増設は、電気工事士の仕事です（電気工事士法）。資格なしでできるのは、電球の交換や、差し込むだけの器具の取り付けなど、ごく限られた作業です。使う人がする操作は、プラグの抜き差しと掃除、表示を読むこと、ブレーカーの入り切りまでです。</p></div>
+<div class="callout warn"><span class="ttl">つまずきやすい点</span>
+  <p>「コンセントが 15 A なので、1 部屋に 15 A 使える」とは限りません。数えるのは、遮断器の側の回路の合計です。また、遮断器が落ちないことは、つなぎ目が安全であることを意味しません。遮断器は電流の大きさしか見ておらず、ゆるみによる局所の発熱は別の問題です。</p></div>
+
+<section class="quiz-sec"><h3 id="ch20-s8">確認問題</h3>
+  <div data-widget="quiz" data-src="c20-quiz"></div>
+</section>
+
+<section class="refs"><h3 id="ch20-s9">参照資料</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>この章で使った資料</caption>
+    <thead><tr><th>資料</th><th>版・時点</th><th>この章での使いどころ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">内線規程（日本電気協会）</th><td>版は未照合</td><td>ケーブルの太さと許容電流、回路の遮断器の選び方（数値は原文を参照）</td></tr>
+      <tr><th scope="row">電気設備に関する技術基準を定める省令とその解釈</th><td>版は未照合</td><td>屋内配線の位置づけ</td></tr>
+      <tr><th scope="row">電気工事士法</th><td>版は未照合</td><td>コンセント・スイッチの工事に資格が要ること</td></tr>
+      <tr><th scope="row">JIS の配線器具に関する規格</th><td>版は未照合</td><td>コンセントの定格と種類（番号は書かない）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="20" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch19"><small>← 前の章</small>第19章 漏電・感電・アース：行きと帰りの差を見張る</a><a class="next" href="#ch21"><small>次の章 →</small>第21章 延長コードとテーブルタップ：最後の1メートルの落とし穴</a></nav></footer>
+</article>
+
+<article id="ch21" class="view chapter" data-ch="21" aria-labelledby="ch21-title">
+<header class="ch-head"><p class="ch-kicker">第6部 家の中の配線 ・ 第21章</p><h2 class="ch-title" id="ch21-title">延長コードとテーブルタップ：最後の1メートルの落とし穴</h2><p class="ch-meta"><span class="chip tk2">家の中</span><span class="chip">所要 約25分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="extension-cord.html">延長コードとたこ足（約2分）</a></p>
+  <iframe src="extension-cord.html?embed=1" title="アニメーション解説：延長コードとたこ足" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
+<section class="learn">
+  <h3 id="ch21-s1">この章で分かること</h3>
+  <ol>
+    <li>テーブルタップの定格が「合計」であることと、遮断器が延長コードを守らない守りのすき間。</li>
+    <li>コードの束ね、踏み、引っぱりで起きる過熱と、トラッキング現象が進む順序。</li>
+    <li>症状から、止まっている段階と最初に確かめる対象を選ぶ考え方。</li>
+  </ol>
+  <p class="prereq"><b>前提</b>：第02章（損失＝I²×R）、第11章（保護）、第18章（分電盤）、第19章（漏電遮断器）、第20章（コンセントと回路）。冒頭のアニメーション解説を先に見ると、流れがつかめます。</p>
+</section>
+
+<h3 id="ch21-s2">定格は「合計」で決まる</h3>
+<p><b>テーブルタップ</b>と延長コードの定格は、多くが合計 15 A・1,500 W です。差込口がいくつあっても、定格は合計で 1 つです。細いコードのものには、もっと小さい定格のものがあります。本体やコードの表示を読んで確かめます。</p>
+<p><b>たこ足配線</b>の問題は、口の数ではありません。つないだ機器の電流の合計です。さらに、元の壁のコンセント 1 か所が 1,500 W までなので、タップにタップをつないでも、その上限は変わりません。元は 1 か所だからです。</p>
+
+<h3 id="ch21-s3">守りのすき間</h3>
+<p>この章の中心は、守りのすき間です。分岐回路の遮断器は 20 A で、守っているのは壁の中の線です（第18章、第20章）。一方、延長コードは 15 A（かそれ以下）までの線です。</p>
+<p>電流が 15 A を超え、20 A に届かない範囲では、遮断器は落ちません。熱くなるのは、コードだけです。細いコードなら、すき間はもっと広くなります。遮断器は、延長コードを守るようには選ばれていません。だから、合計は使う人が数えます。</p>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>機器の消費電力の例（説明用の数字）。実際の値は機器の表示を見る</caption>
+  <thead><tr><th>機器（例）</th><th>消費電力（例）</th><th>100 V での電流（例）</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ドライヤー</th><td>1,200 W</td><td>12 A</td></tr>
+    <tr><th scope="row">電気ケトル</th><td>1,200 W</td><td>12 A</td></tr>
+    <tr><th scope="row">電子レンジ</th><td>1,000 W</td><td>10 A</td></tr>
+    <tr><th scope="row">アイロン</th><td>1,000 W</td><td>10 A</td></tr>
+    <tr><th scope="row">電気ストーブ</th><td>800 W</td><td>8 A</td></tr>
+  </tbody>
+</table></div>
+<p>表の例で、ドライヤーと電気ケトルを同じタップで同時に使うと、2,400 W で 24 A です。タップの合計 15 A を超え、回路の 20 A も超えます。この場合は遮断器が落ちますが、1 つずつの機器が大きな電力を使うので、そもそもタップを通さず、壁のコンセントに直接差します。</p>
+<p>すき間に入る例もあります。表の例で、電子レンジと電気ストーブを同じタップで同時に使うと、1,800 W で 18 A です。タップの 15 A は超えますが、回路の 20 A には届きません。遮断器は落ちず、タップとコードだけが熱を持ちます。</p>
+
+<h3 id="ch21-s4">コードを痛める使い方</h3>
+<p><b>コードリール</b>（巻き取り式）は、巻いたままだと熱が逃げません。巻いた状態と、全部のばした状態で、使える電力が別々に表示してあります。大きな電力を使うときは、全部のばします。束ねたコードも同じ理由で、熱がこもります。</p>
+<p>コードを踏む、はさむ、強く曲げる、留め具で打ちつける、といった扱いでは、中の細い銅線が何本か切れます。これを<b>半断線</b>と呼びます。残った線に電流が集まり、そこだけが熱を持ちます。火花が出ることもあります。家具の下、ドア、カーペットの下には通しません。プラグを抜くときも、コードを引っぱりません。付け根の線が切れます。</p>
+
+<h3 id="ch21-s5">トラッキング現象：差したままで進む</h3>
+<p><b>トラッキング現象</b>は、差したままのプラグとコンセントのすき間で進みます。順序はこうです。すき間にほこりがたまり、湿気を吸います。刃と刃の間に、ほこりを通ってごく小さな電流が流れます。小さな火花が表面をこがし、炭の道を作ります。その道を通る電流が増え、火が出ます。</p>
+<p>機器を使っていなくても、差してあるだけで進みます。起きやすいのは、冷蔵庫、テレビ、家具の裏、洗面所や台所、水槽のまわりです。</p>
+<p>初めの電流はとても小さいので、配線用遮断器は動きません。漏電遮断器も、見つけられるとは限りません。守りは、使う人の掃除です。ときどき抜いて、乾いた布でふきます。刃の根元に絶縁の被覆がついたプラグもあります。使わないものは抜きます。</p>
+
+<h3 id="ch21-s6">延長コードは仮の配線</h3>
+<p>延長コードは、仮の配線です。ずっと使うなら、コンセントの増設を電気工事店に頼みます。増設は、資格の要る工事です（電気工事士法）。延長コードを自分で切ってつなぐ、壁の中に通す、ということはしません。選ぶときは、電気用品安全法の表示（PSE マーク）のあるものにします。</p>
+<p>雷への備えとして、雷の高い電圧を逃がす部品が入ったタップがあります。送電線の避雷器（第07章）と同じ考え方です。</p>
+<p>500 kV の送電線から、タップの先の 1 メートルまで、見ているものは同じ 3 つです。<b>熱（I²×R）、絶縁、守り（保護）</b>です。ただし、最後の 1 メートルだけは、守りが使う人にまかされています。</p>
+<div data-widget="drill" data-src="c21-drill"></div>
+<div class="callout warn"><span class="ttl">つまずきやすい点</span>
+  <p>「遮断器が落ちないから安全」とは言えません。20 A の遮断器は、15 A のコードを守るようには選ばれていないので、コードだけが熱くなる範囲があります。また、トラッキングは使っていない機器のプラグでも進みます。タップが温かい、変色している、こげたにおいがするときは、使うのをやめて、電気工事店に相談します。</p></div>
+
+<section class="quiz-sec"><h3 id="ch21-s7">確認問題</h3>
+  <div data-widget="quiz" data-src="c21-quiz"></div>
+</section>
+
+<section class="refs"><h3 id="ch21-s8">参照資料</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>この章で使った資料</caption>
+    <thead><tr><th>資料</th><th>版・時点</th><th>この章での使いどころ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">電気用品安全法</th><td>版は未照合</td><td>PSE マークの表示のあるものを使うこと</td></tr>
+      <tr><th scope="row">JIS の配線器具に関する規格</th><td>版は未照合</td><td>テーブルタップ・延長コードの定格の考え方（番号は書かない）</td></tr>
+      <tr><th scope="row">内線規程（日本電気協会）</th><td>版は未照合</td><td>コンセントの増設など、屋内配線の考え方</td></tr>
+      <tr><th scope="row">電気工事士法</th><td>版は未照合</td><td>コンセントの増設が資格の要る工事であること</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="21" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch20"><small>← 前の章</small>第20章 壁の中の配線とコンセント：15アンペアの意味</a><a class="next" href="#ch22"><small>次の章 →</small>第22章 用語集・総合テスト</a></nav></footer>
+</article>
+
+<article id="ch22" class="view chapter" data-ch="22" aria-labelledby="ch22-title">
+<header class="ch-head"><p class="ch-kicker">付録 ・ 第22章</p><h2 class="ch-title" id="ch22-title">用語集・総合テスト</h2><p class="ch-meta"><span class="chip tk0">付録</span><span class="chip">所要 約20分</span></p></header>
+<h3 id="ch22-s1">用語集</h3>
 <p>各章で定義した用語を、まとめて引けます。章の番号を押すと、その用語が初めて出る章へ移ります。</p>
 <div data-widget="glossary"></div>
 
-<h3 id="ch17-s2">総合テスト</h3>
-<p>第1部から第5部まで、章ごとに 1 問ずつ出ます。部ごとの成績が出るので、弱い部の章へ戻る目安にしてください。</p>
+<h3 id="ch22-s2">総合テスト</h3>
+<p>第1部から第6部まで、章ごとに 1 問ずつ出ます。部ごとの成績が出るので、弱い部の章へ戻る目安にしてください。</p>
 <div data-widget="exam"></div>
-<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="17" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch16"><small>← 前の章</small>第16章 再生可能エネルギーの時代の送電網</a></nav></footer>
+<footer class="ch-foot"><div class="readrow"><button class="btn read" type="button" data-read="22" aria-pressed="false">☐ この章を読了にする</button></div><nav class="pn" aria-label="前後の章"><a class="prev" href="#ch21"><small>← 前の章</small>第21章 延長コードとテーブルタップ：最後の1メートルの落とし穴</a></nav></footer>
 </article>
 
 </div>
@@ -1985,9 +2354,9 @@ body { line-height: 2.0; }
   </div>
 </footer>
 <script>
-window.CN_CFG = {"slug": "grid", "prefix": "grid.", "title": "送電・変電講義", "subtitle": "発電所からコンセントまで。電気を運び、電圧を変え、故障から守るしくみ", "docTitle": "送電・変電講義 | TTJ", "glossaryCh": "17", "kinds": {"ue": "発電所・電源", "ran": "送電線・ケーブル", "core": "変電所の機器", "db": "需要家・負荷", "pol": "保護・制御・計測", "ext": "ほかの系統・外部", "ims": "配電の設備"}, "labels": {"arch.plane.up": "物とエネルギー（太線）", "arch.plane.cp": "信号・指令（実線）", "arch.plane.lg": "契約・制度・参照、比べる線（点線）", "drill.q1": "どの段階で止まっていますか。", "drill.q2": "最初に確かめる対象（設備・記録・担当）はどれですか。", "ident.where": "何を表すか・どこで見るか"}, "mapping": {}, "exam": {"title": "総合テスト", "intro": "公開中の章から 16 問。部ごとの成績が出ます。"}, "publish": true, "themeColor": {"dark": "#151515", "light": "#FFFFFF"}};
-window.CN_CHAPTERS = [{"num": "01", "part": "1", "title": "発電所からコンセントまで：電圧の階段をおりる", "track": "全体", "time": 20, "ready": true}, {"num": "02", "part": "1", "title": "なぜ高い電圧で送るのか：損失と電流", "track": "全体", "time": 25, "ready": true}, {"num": "03", "part": "1", "title": "交流と三相：3本の線で送る理由", "track": "全体", "time": 25, "ready": true}, {"num": "04", "part": "2", "title": "架空送電線：鉄塔・電線・がいし", "track": "送電", "time": 25, "ready": true}, {"num": "05", "part": "2", "title": "地中送電とケーブル", "track": "送電", "time": 25, "ready": true}, {"num": "06", "part": "2", "title": "送れる電力の限界：熱・電圧・安定", "track": "送電", "time": 30, "ready": true}, {"num": "07", "part": "2", "title": "雷・風・雪・塩：自然との戦い", "track": "送電", "time": 25, "ready": true}, {"num": "08", "part": "3", "title": "変電所の役割と構成：母線と結線", "track": "変電", "time": 25, "ready": true}, {"num": "09", "part": "3", "title": "変圧器：しくみ・冷却・タップ切換", "track": "変電", "time": 30, "ready": true}, {"num": "10", "part": "3", "title": "遮断器と開閉装置：アークを消す", "track": "変電", "time": 30, "ready": true}, {"num": "11", "part": "3", "title": "保護リレー：故障を見つけて、切り離す", "track": "変電", "time": 30, "ready": true}, {"num": "12", "part": "4", "title": "電圧と無効電力：調相設備", "track": "運用", "time": 30, "ready": true}, {"num": "13", "part": "4", "title": "潮流と系統の安定：1つ失っても止めない", "track": "運用", "time": 30, "ready": true}, {"num": "14", "part": "4", "title": "直流送電と周波数変換", "track": "運用", "time": 25, "ready": true}, {"num": "15", "part": "5", "title": "配電：変電所から家の中まで", "track": "配電", "time": 25, "ready": true}, {"num": "16", "part": "5", "title": "再生可能エネルギーの時代の送電網", "track": "これから", "time": 25, "ready": true}, {"num": "17", "part": "A", "title": "用語集・総合テスト", "track": "付録", "time": 20, "ready": true}];
-window.CN_PARTS = [{"key": "1", "name": "第1部 全体像", "short": "全体像", "appendix": false}, {"key": "2", "name": "第2部 送電線", "short": "送電線", "appendix": false}, {"key": "3", "name": "第3部 変電所", "short": "変電所", "appendix": false}, {"key": "4", "name": "第4部 系統の運用", "short": "系統の運用", "appendix": false}, {"key": "5", "name": "第5部 配電とこれから", "short": "配電とこれから", "appendix": false}, {"key": "A", "name": "付録", "short": "用語集・総合テスト", "appendix": true}];
+window.CN_CFG = {"slug": "grid", "prefix": "grid.", "title": "送電・変電講義", "subtitle": "発電所からコンセントまで。電気を運び、電圧を変え、故障から守るしくみ", "docTitle": "送電・変電講義 | TTJ", "glossaryCh": "22", "kinds": {"ue": "発電所・電源", "ran": "送電線・ケーブル", "core": "変電所の機器", "db": "需要家・負荷", "pol": "保護・制御・計測", "ext": "ほかの系統・外部", "ims": "配電の設備"}, "labels": {"arch.plane.up": "物とエネルギー（太線）", "arch.plane.cp": "信号・指令（実線）", "arch.plane.lg": "契約・制度・参照、比べる線（点線）", "drill.q1": "どの段階で止まっていますか。", "drill.q2": "最初に確かめる対象（設備・記録・担当）はどれですか。", "ident.where": "何を表すか・どこで見るか"}, "mapping": {}, "exam": {"title": "総合テスト", "intro": "公開中の章から 21 問。部ごとの成績が出ます。"}, "publish": true, "themeColor": {"dark": "#151515", "light": "#FFFFFF"}};
+window.CN_CHAPTERS = [{"num": "01", "part": "1", "title": "発電所からコンセントまで：電圧の階段をおりる", "track": "全体", "time": 20, "ready": true}, {"num": "02", "part": "1", "title": "なぜ高い電圧で送るのか：損失と電流", "track": "全体", "time": 25, "ready": true}, {"num": "03", "part": "1", "title": "交流と三相：3本の線で送る理由", "track": "全体", "time": 25, "ready": true}, {"num": "04", "part": "2", "title": "架空送電線：鉄塔・電線・がいし", "track": "送電", "time": 25, "ready": true}, {"num": "05", "part": "2", "title": "地中送電とケーブル", "track": "送電", "time": 25, "ready": true}, {"num": "06", "part": "2", "title": "送れる電力の限界：熱・電圧・安定", "track": "送電", "time": 30, "ready": true}, {"num": "07", "part": "2", "title": "雷・風・雪・塩：自然との戦い", "track": "送電", "time": 25, "ready": true}, {"num": "08", "part": "3", "title": "変電所の役割と構成：母線と結線", "track": "変電", "time": 25, "ready": true}, {"num": "09", "part": "3", "title": "変圧器：しくみ・冷却・タップ切換", "track": "変電", "time": 30, "ready": true}, {"num": "10", "part": "3", "title": "遮断器と開閉装置：アークを消す", "track": "変電", "time": 30, "ready": true}, {"num": "11", "part": "3", "title": "保護リレー：故障を見つけて、切り離す", "track": "変電", "time": 30, "ready": true}, {"num": "12", "part": "4", "title": "電圧と無効電力：調相設備", "track": "運用", "time": 30, "ready": true}, {"num": "13", "part": "4", "title": "潮流と系統の安定：1つ失っても止めない", "track": "運用", "time": 30, "ready": true}, {"num": "14", "part": "4", "title": "直流送電と周波数変換", "track": "運用", "time": 25, "ready": true}, {"num": "15", "part": "5", "title": "配電：変電所から家の中まで", "track": "配電", "time": 25, "ready": true}, {"num": "16", "part": "5", "title": "再生可能エネルギーの時代の送電網", "track": "これから", "time": 25, "ready": true}, {"num": "17", "part": "6", "title": "電柱から家へ：引込線・メーター・3本の線", "track": "家の中", "time": 25, "ready": true}, {"num": "18", "part": "6", "title": "分電盤：3種類のブレーカーが守るもの", "track": "家の中", "time": 25, "ready": true}, {"num": "19", "part": "6", "title": "漏電・感電・アース：行きと帰りの差を見張る", "track": "家の中", "time": 30, "ready": true}, {"num": "20", "part": "6", "title": "壁の中の配線とコンセント：15アンペアの意味", "track": "家の中", "time": 25, "ready": true}, {"num": "21", "part": "6", "title": "延長コードとテーブルタップ：最後の1メートルの落とし穴", "track": "家の中", "time": 25, "ready": true}, {"num": "22", "part": "A", "title": "用語集・総合テスト", "track": "付録", "time": 20, "ready": true}];
+window.CN_PARTS = [{"key": "1", "name": "第1部 全体像", "short": "全体像", "appendix": false}, {"key": "2", "name": "第2部 送電線", "short": "送電線", "appendix": false}, {"key": "3", "name": "第3部 変電所", "short": "変電所", "appendix": false}, {"key": "4", "name": "第4部 系統の運用", "short": "系統の運用", "appendix": false}, {"key": "5", "name": "第5部 配電とこれから", "short": "配電とこれから", "appendix": false}, {"key": "6", "name": "第6部 家の中の配線", "short": "家の中の配線", "appendix": false}, {"key": "A", "name": "付録", "short": "用語集・総合テスト", "appendix": true}];
 </script>
 <script>
 /* ==== engine-00-core.js ==== */
@@ -4756,9 +5125,225 @@ CN.exam([
 })();
 </script>
 <script>
-/* data: 17-appendix.js */
+/* data: 17-service-drop.js */
 (function(){'use strict';
-/* 第17章（付録）。用語集と総合テストは、各章のデータファイルから集まる。 */
+/* 第17章のデータ */
+CN.add('arch', 'c17-drop', {
+  title: '電柱から分電盤まで（一般的な模式。境目の位置は、おおよその区分です）',
+  viewBox: [900, 240],
+  initial: 'meter',
+  groups: [
+    { label: '送配電の事業者の設備', x: 0, y: 20, w: 566, h: 170 },
+    { label: '家の持ち主の設備', x: 578, y: 20, w: 316, h: 170 }
+  ],
+  nodes: [
+    { id: 'tr', label: '柱上変圧器', sub: '100 V・200 V へ', kind: 'ims', x: 10, y: 80, w: 110, h: 66, desc: '高圧を 100 V・200 V に下げる、電柱の上の変圧器。低圧側の巻線から 3 本を出す。', role: '**3 本の線の出どころ**。', ch: [15] },
+    { id: 'low', label: '低圧線', sub: '電柱を伝う', kind: 'ims', x: 155, y: 80, w: 110, h: 66, desc: '変圧器の低圧側から、町の電柱を伝って各家へ向かう線。', role: '**各家へ電気を配る**。', ch: [15] },
+    { id: 'drop', label: '引込線', sub: '軒先の取付点へ', kind: 'ims', x: 300, y: 80, w: 110, h: 66, desc: '低圧線から分かれて、家の軒先の取付点に届く線。', role: '**家へ電気を引き込む**。取付点が、多くの場合の境目。', ch: [17] },
+    { id: 'meter', label: '電力量計', sub: 'スマートメーター', kind: 'ims', x: 445, y: 80, w: 110, h: 66, desc: '使用量を計り、30 分ごとの値を記録して送る。', role: '**使用量を計る**。送配電の事業者の設備。', ch: [17] },
+    { id: 'panel', label: '分電盤', sub: '家の中の入口', kind: 'db', x: 590, y: 80, w: 110, h: 66, desc: '入ってきた電気を回路ごとに分け、それぞれに遮断器を置く盤。', role: '**家の中で電気を分ける**。', ch: [18] },
+    { id: 'branch', label: '分岐回路', sub: '部屋ごとの配線', kind: 'db', x: 735, y: 80, w: 110, h: 66, desc: '分電盤から、コンセントや照明へ向かう配線。', role: '**機器へ電気を届ける**。', ch: [18] }
+  ],
+  links: [
+    { id: 'l1', a: 'tr', b: 'low', plane: 'up', label: '低圧側', proto: '3 本の線', carries: '100 V・200 V の電力' },
+    { id: 'l2', a: 'low', b: 'drop', plane: 'up', label: '分かれる', proto: '電線', carries: '電力' },
+    { id: 'l3', a: 'drop', b: 'meter', plane: 'up', label: '計る', proto: '電線', carries: '電力' },
+    { id: 'l4', a: 'meter', b: 'panel', plane: 'up', label: '家の中へ', proto: '電線', carries: '電力' },
+    { id: 'l5', a: 'panel', b: 'branch', plane: 'up', label: '分ける', proto: '配線', carries: '回路ごとの電力' }
+  ]
+});
+
+CN.add('quiz', 'c17-quiz', { items: [
+  { q: '単相 3 線式で、200 V が取れるのは、どの 2 本の間ですか。', c: ['両端の 2 本の線の間', '片側の線と中性線の間', '中性線と大地の間', '3 本をすべてまとめた間'], a: 0, why: '片側の線と中性線の間が 100 V。**両端の線どうし**では、2 つ分の 200 V になる。', ch: 17 },
+  { q: '中性線が切れると、負荷の軽い側の機器が壊れやすいのはなぜですか。', c: ['2 つの 100 V の側が直列になり、軽い側に高い電圧がかかるため', '周波数が上がるため', '電流が逆向きに流れるため', '引込線が細くなるため'], a: 0, why: '中性線欠相では、2 つの側が直列で 200 V を分け合う。**抵抗の大きい（軽い）側**ほど、大きな電圧を受け持つ。', ch: 17 },
+  { q: '引込線の取付点の先で、分電盤の中の異常に気づいたとき、まず連絡する先はどこですか。', c: ['電気工事店', '送配電の事業者のメーター担当だけ', '柱上変圧器の持ち主', '連絡せず、家の持ち主が配線を直す'], a: 0, why: '境目の先は**家の持ち主の設備**。分電盤から先の工事は電気工事士の仕事で、使う人は連絡までにとどめる。', ch: 17 }
+]});
+
+CN.glossary([
+  { t: '引込線', en: 'service drop', d: '低圧線から分かれて、家の軒先の取付点に届く線。送配電の事業者の設備。', ch: [17] },
+  { t: '電力量計', en: 'watt-hour meter', alias: 'メーター', d: '使用した電力量を計る機器。今は通信の機能を持つスマートメーターが主流。', ch: [17] },
+  { t: '中性線', en: 'neutral conductor', d: '単相 3 線式の真ん中の線。変圧器の側で接地され、大地とほぼ同じ電位。', ch: [17] },
+  { t: '責任分界点', en: 'demarcation point', d: '送配電の事業者の設備と、家の持ち主の設備の境目。多くの場合、引込線の取付点。', ch: [17] },
+  { t: '中性線欠相', en: 'open neutral', d: '中性線が切れること。2 つの 100 V の側が直列になり、軽い負荷の側に高い電圧がかかる。', ch: [17] }
+]);
+
+CN.exam([
+  { part: '6', q: '家で、送配電の事業者への連絡と、電気工事店への連絡を分ける、考え方の基本はどれですか。', c: ['責任分界点のどちら側の設備かで分ける', '機器が壊れた順で分ける', '電圧が 100 V か 200 V かで分ける', '昼か夜かで分ける'], a: 0, why: '境目の手前（引込線・メーター）は**事業者**、その先の家側は**持ち主**の設備。故障のときの連絡先がここで分かれる。', ch: 17 }
+]);
+
+})();
+</script>
+<script>
+/* data: 18-panel.js */
+(function(){'use strict';
+/* 第18章のデータ */
+CN.add('flow', 'c18-isolate', {
+  title: '漏電遮断器が落ちたときの切り分け（広く案内されている手順）',
+  direction: 'auto',
+  steps: [
+    { id: 'trip', name: '漏電遮断器が落ちた', sub: 'まず状況を見る', kind: 'db', desc: '分電盤で、漏電遮断器が落ちている。こげたにおい、熱、音があれば、使うのをやめる。', outputs: ['落ちた状態'], caution: 'においや熱があるときは、**入れ直さない**。' },
+    { id: 'off', name: '配線用遮断器をすべて切る', sub: '回路ごとのつまみ', kind: 'pol', desc: '回路ごとの配線用遮断器を、すべて切る。', inputs: ['落ちた状態'], outputs: ['全回路が切れた状態'] },
+    { id: 'rcd', name: '漏電遮断器を入れる', sub: '家全体の側', kind: 'core', desc: '漏電遮断器を入れる。入れば、原因は回路の側にある。', inputs: ['全回路が切れた状態'], outputs: ['漏電遮断器が入った状態'], caution: '入れてもすぐ落ちるときは、**無理に入れ直さない**。',
+      next: [{ to: 'one', label: '入った', cond: '漏電遮断器が入ったまま保たれる。' }, { to: 'stop', label: 'すぐ落ちる', cond: '回路をすべて切っても、すぐ落ちる。' }] },
+    { id: 'one', name: '1 つずつ入れる', sub: '配線用遮断器を順に', kind: 'core', desc: '配線用遮断器を、1 つずつ入れていく。', inputs: ['漏電遮断器が入った状態'], outputs: ['落ちた回路'] },
+    { id: 'find', name: 'あやしい回路を特定', sub: '落ちた回路', kind: 'core', desc: '入れたとたんに漏電遮断器が落ちた回路が、あやしい回路。', inputs: ['落ちた回路'], outputs: ['あやしい回路'] },
+    { id: 'keep', name: 'その回路だけ切ったまま使う', sub: 'ほかは入れる', kind: 'db', desc: 'その回路だけ切ったままにして、ほかの回路を入れて使う。', inputs: ['あやしい回路'], outputs: ['切ったままの回路'] },
+    { id: 'call', name: '電気工事店などに連絡', sub: '原因の確認と修理は任せる', kind: 'ims', desc: '電気工事店などに連絡する。原因の確認と修理は、電気工事士の仕事。', inputs: ['切ったままの回路'], outputs: ['連絡'], end: true },
+    { id: 'stop', name: '入れ直さず連絡', sub: '無理に入れない', kind: 'ims', row: 1, col: 2, desc: '入れ直してもすぐ落ちるときは、無理に入れ直さず、電気工事店などに連絡する。', outputs: ['連絡'], end: true }
+  ]
+});
+
+CN.add('quiz', 'c18-quiz', { items: [
+  { q: '配線用遮断器が主に守っているものはどれですか。', c: ['壁の中の電線', '家電製品の中の部品', '家の中にいる人', '送電線の鉄塔'], a: 0, why: '電線は流しすぎると熱で被覆が傷む。配線用遮断器は、**壁の中の電線**を守るために、その前に切る。', ch: 18 },
+  { q: '配線用遮断器が、使いすぎと短絡を別のしくみで切るのはなぜですか。', c: ['ゆるやかな超過は待てるが、短絡は待てないため', '短絡のほうが電流が小さいため', '使いすぎは、人が手で切るため', '2 つのしくみがあると、費用が下がるため'], a: 0, why: '過負荷は熱で曲がる**バイメタル**でゆっくり、短絡は**電磁石**で一瞬で切る。待てる程度が違う。', ch: 18 },
+  { q: '漏電遮断器が落ちたあと、配線用遮断器をすべて切ってから 1 つずつ入れるのは、何のためですか。', c: ['入れたとたんに漏電遮断器が落ちる回路を見つけるため', '契約の大きさを確かめるため', '漏電遮断器の寿命を延ばすため', '回路の順序を入れかえるため'], a: 0, why: '1 つずつ入れれば、**どの回路で落ちるか**が分かる。あやしい回路だけ切ったまま、ほかを使える。', ch: 18 }
+]});
+
+CN.glossary([
+  { t: '分電盤', en: 'distribution board', d: '家に入った電気を回路ごとに分け、それぞれに遮断器を置く盤。家の中の小さな変電所にあたる。', ch: [18] },
+  { t: 'アンペアブレーカー', en: 'ampere breaker', d: '契約の大きさを超えたら切るブレーカー。送配電の事業者の持ち物。地域や家によっては付かない。', ch: [18] },
+  { t: '配線用遮断器', en: 'molded-case circuit breaker', alias: '安全ブレーカー', d: '回路ごとに付き、壁の中の電線を守る遮断器。過負荷と短絡で切る。', ch: [18] },
+  { t: '分岐回路', en: 'branch circuit', d: '1 つの配線用遮断器から先の配線。一般に 20 A。', ch: [18] },
+  { t: 'バイメタル', en: 'bimetal', d: '熱で曲がる金属の板。配線用遮断器が、使いすぎを見つけてゆっくり切るのに使う。', ch: [18] },
+  { t: '感震ブレーカー', en: 'seismic breaker', d: '大きな揺れで電気を切り、地震のあと電気が戻ったときの火災を防ぐブレーカー。', ch: [18] }
+]);
+
+CN.exam([
+  { part: '6', q: '分電盤の 3 種類のブレーカーのうち、落ちたとき「その回路の使いすぎか短絡」を疑うのはどれですか。', c: ['配線用遮断器', 'アンペアブレーカー', '漏電遮断器', '感震ブレーカー'], a: 0, why: '配線用遮断器は**回路ごと**に付き、その回路の電流を見張る。家全体の使いすぎはアンペアブレーカー、漏電は漏電遮断器。', ch: 18 }
+]);
+
+})();
+</script>
+<script>
+/* data: 19-leakage.js */
+(function(){'use strict';
+/* 第19章のデータ */
+CN.add('compare', 'c19-earth', {
+  title: '漏電したとき、アースがある場合とない場合',
+  caption: '同じ漏電でも、箱の電圧と、人が通り道になるかどうかが変わる。',
+  colA: 'アースあり', colB: 'アースなし', colNote: '違いの理由',
+  rows: [
+    { a: '漏れた電気は、抵抗の小さいアース線を通って大地へ流れる', b: '漏れた電気の行き場がなく、箱に電圧がかかったままになる', note: '大地への道があるかどうかが分かれ目。' },
+    { a: '箱の電圧が上がりにくい', b: '箱が、電圧のかかった状態で待つ', note: 'アース線が、箱と大地の電位差を抑える。' },
+    { a: '人がふれる前に、漏電遮断器が動く', b: '人がふれたとき、初めて人を通って流れる', note: '漏電遮断器は、漏れた電流が流れてはじめて動く。' },
+    { a: '漏電遮断器が、人を通る前に切る', b: '漏電遮断器は動くが、人を通ったあとになる', note: '漏電遮断器とアースは、2 つで 1 組。' }
+  ]
+});
+
+CN.add('quiz', 'c19-quiz', { items: [
+  { q: '漏電遮断器が漏電を見つけられるのはなぜですか。', c: ['行きと帰りの電流に差が出て、鉄心に磁界が残るため', '回路の電流が、定格を超えるため', '電圧が 200 V に上がるため', '中性線が切れるため'], a: 0, why: '正常なら行きと帰りは等しく、**磁界が打ち消し合う**。漏れると差が出て、零相変流器の鉄心に磁界が残る。', ch: 19 },
+  { q: 'アースが無い機器で漏電すると、何が起きますか。', c: ['箱に電圧がかかったまま待ち、人がふれたときに人を通って流れる', '電気が自然に大地へ流れ、危険がなくなる', '配線用遮断器が、すぐに落ちる', '機器の電圧が、下がる'], a: 0, why: '漏れた電気の**行き場がない**。人がふれて初めて、人を通る道ができる。', ch: 19 },
+  { q: '漏電遮断器が守れないのは、どの場合ですか。', c: ['人が、電圧側の線と中性線の両方に同時にふれた場合', '漏電した金属の箱に、人がふれた場合', '絶縁が傷んで、電気が大地へ漏れた場合', '水まわりの機器で漏電した場合'], a: 0, why: '両方にふれると、行きと帰りが等しいので**差が出ない**。万能ではない。', ch: 19 }
+]});
+
+CN.glossary([
+  { t: '漏電', en: 'electrical leakage', alias: '漏れ電流', d: '絶縁が傷んで、電気が本来の道の外（金属の箱、建物、大地）へ流れること。', ch: [19] },
+  { t: '漏電遮断器', en: 'earth leakage circuit breaker', d: '行きと帰りの電流の差を見張り、漏電を見つけると切る遮断器。', ch: [19] },
+  { t: '零相変流器', en: 'zero-phase current transformer', d: '行きと帰りの線をまとめて通す、輪の形の鉄心。差があると磁界が残り、それを検出に使う。', ch: [19] },
+  { t: 'アース', en: 'earth (grounding)', alias: '接地', d: '機器の金属の箱を、あらかじめ線で大地につないでおくこと。漏れた電気の行き場になる。', ch: [19] },
+  { t: '感電', en: 'electric shock', d: '電気が人の体を通って流れること。危険は、電流の大きさ、時間、通り道で決まる。', ch: [19] }
+]);
+
+CN.exam([
+  { part: '6', q: '漏電遮断器の考え方は、変電所の保護のどの考え方と同じですか。', c: ['差動の保護（入りと出の差を見る）', '距離の保護（故障までの距離を見る）', '雷から守る避雷', '電圧を下げる変圧'], a: 0, why: '入りと出が等しければ正常とみて、**差**を見つけたら切る。家の分電盤にも同じ考え方が入っている。', ch: 19 }
+]);
+
+})();
+</script>
+<script>
+/* data: 20-outlet.js */
+(function(){'use strict';
+/* 第20章のデータ：1 つの分岐回路（一般的な模式） */
+CN.add('arch', 'c20-circuit', {
+  title: '1 つの分岐回路：遮断器 20 A の先に、コンセントが並ぶ（模式。実際の構成は家ごとに違います）',
+  viewBox: [900, 380],
+  initial: 'cb',
+  groups: [{ label: '1 つの分岐回路（合計がこの回路の遮断器に集まる）', x: 150, y: 12, w: 740, h: 330 }],
+  nodes: [
+    { id: 'panel', label: '分電盤', sub: '回路ごとに分ける', kind: 'core', x: 10, y: 140, w: 110, h: 66, desc: '入ってきた電気を回路ごとに分け、それぞれに遮断器を置く。', role: '**回路を分ける**。', ch: [18] },
+    { id: 'cb', label: '配線用遮断器', sub: '一般に 20 A', kind: 'pol', x: 175, y: 140, w: 130, h: 66, desc: '回路の電流の合計が大きくなりすぎたとき、壁の中の線を守るために切る。', role: '**壁の中の線を守る**。線の太さに合わせて選ぶ。', ch: [18] },
+    { id: 'cable', label: '壁の中のケーブル', sub: 'VVF ケーブル', kind: 'core', x: 350, y: 140, w: 130, h: 66, desc: '壁の中と天井裏を通る平たいケーブル。銅線の太さが許容電流を決める。', role: '**電気を運ぶ**。細い線ほど許容電流は小さい。' },
+    { id: 'o1', label: 'コンセント 1', sub: '居間', kind: 'ran', x: 540, y: 30, w: 120, h: 66, desc: '定格は 15 A・125 V。1 か所の合計で 1,500 W まで。', role: '**差し込みの口**。つなぎ目の弱点になる。' },
+    { id: 'o2', label: 'コンセント 2', sub: '台所', kind: 'ran', x: 540, y: 140, w: 120, h: 66, desc: '同じ回路につながる 2 か所目のコンセント。別の部屋でも、電流は同じ遮断器に集まる。', role: '**同じ回路の口**。' },
+    { id: 'o3', label: 'コンセント 3', sub: '洗面所', kind: 'ran', x: 540, y: 250, w: 120, h: 66, desc: '同じ回路につながる 3 か所目のコンセント。', role: '**同じ回路の口**。' },
+    { id: 'load', label: '機器', sub: '合計は使う人が数える', kind: 'ext', x: 740, y: 140, w: 120, h: 66, desc: 'ドライヤー、電気ケトルなど。同じ回路の機器の電流は足し合わされる。', role: '**電流を使う**。実際の値は機器の表示を見る。' }
+  ],
+  links: [
+    { id: 'l1', a: 'panel', b: 'cb', plane: 'up', label: '受ける', proto: '分電盤の中', carries: '電力' },
+    { id: 'l2', a: 'cb', b: 'cable', plane: 'up', label: '回路へ', proto: '配線', carries: '回路全体の電流' },
+    { id: 'l3', a: 'cable', b: 'o1', plane: 'up', label: '分かれる', proto: '壁の中', carries: '電力' },
+    { id: 'l4', a: 'cable', b: 'o2', plane: 'up', label: '分かれる', proto: '壁の中', carries: '電力' },
+    { id: 'l5', a: 'cable', b: 'o3', plane: 'up', label: '分かれる', proto: '壁の中', carries: '電力' },
+    { id: 'l6', a: 'o2', b: 'load', plane: 'up', label: '差し込む', proto: 'プラグ', carries: '機器の電流' },
+    { id: 's1', a: 'cb', b: 'cable', plane: 'lg', label: '太さに合わせる', proto: '設計の決まり', carries: '線を決めてから遮断器を決める' }
+  ]
+});
+
+CN.add('quiz', 'c20-quiz', { items: [
+  { q: '回路の設計で、線の太さと遮断器の大きさを決める順番として合うものはどれですか。', c: ['先に線の太さを決め、その許容電流に合わせて遮断器を選ぶ', '先に遮断器を決め、それに合わせて線を細くする', '機器の数だけを見て、遮断器だけを決める', '線と遮断器は、順番に関係なく決める'], a: 0, why: '遮断器が守るのは壁の中の線。**線を決めてから遮断器**を決めないと、線が熱を持っても切れない組み合わせになる。', ch: 20 },
+  { q: '別の部屋のコンセントで 2 つの機器を使ったら、遮断器が落ちました。考えられる理由はどれですか。', c: ['2 つの部屋のコンセントが同じ回路で、電流の合計が回路の遮断器の定格を超えた', '部屋が違うので、コンセントの定格が足し合わされた', '遮断器は、機器の数が多いと必ず落ちる', 'コンセントの穴の左右が逆だった'], a: 0, why: '遮断器は**回路ごと**で、部屋ごとではない。同じ回路の電流の合計が、遮断器の定格を超えると落ちる。', ch: 20 },
+  { q: 'プラグの根元が熱いのに、遮断器が落ちないのはなぜですか。', c: ['ゆるみで接触抵抗が大きくなり、定格内の電流でもそこに熱が集中するが、遮断器は電流の大きさしか見ていないため', '遮断器が故障しているため', 'コンセントの定格が遮断器より小さいため', '接地側の線が熱を持つのは正常なため'], a: 0, why: '接触抵抗の部分に**I²×Rの熱**が集中する。電流は定格内なので、遮断器は動かない。熱いときは使うのをやめる。', ch: 20 }
+]});
+
+CN.glossary([
+  { t: 'VVF ケーブル', en: 'VVF cable', d: '壁の中や天井裏の配線に使う、平たい形のビニルで包んだケーブル。中に銅線が 2 本か 3 本入る。', alias: 'VVFケーブル', ch: [20] },
+  { t: '許容電流', en: 'Allowable current', d: '電線が、熱で傷まずに安全に流せる電流の上限。線の太さで決まり、回路の遮断器の大きさは、これに合わせて選ぶ。', ch: [20] },
+  { t: '接地側', en: 'Grounded side', d: '中性線につながる側。白い線で、コンセントの左の穴（少し長い方）につながる。', ch: [20] },
+  { t: '接触抵抗', en: 'Contact resistance', d: '接する面が小さいところで大きくなる抵抗。差し込みやねじのゆるみで生じ、そこだけが熱を持つ。', ch: [20] },
+  { t: '専用回路', en: 'Dedicated circuit', d: 'エアコンなど、大きな電力の機器だけがつながる回路。ほかの機器と電流を足し合わせない。', ch: [20] }
+]);
+
+CN.exam([
+  { part: '6', q: 'コンセントの定格が 15 A・125 V のとき、100 V の機器を 2 口のコンセントで同時に使うときの考え方はどれですか。', c: ['2 口の合計が 1,500 W まで。さらに、同じ回路の合計が遮断器の定格に収まる必要がある', '口ごとに 1,500 W まで使える', '遮断器が落ちなければ、何 W でも使える', '合計の制限があるのは、200 V のときだけ'], a: 0, why: '定格は**1 か所の合計**。回路の遮断器は回路全体の合計を見る。2 つの制限を両方満たす。', ch: 20 }
+]);
+
+})();
+</script>
+<script>
+/* data: 21-extension.js */
+(function(){'use strict';
+/* 第21章のデータ */
+CN.add('drill', 'c21-drill', {
+  title: '家の中の症状の切り分け（架空のケース）',
+  intro: '症状と状況を読み、止まっている段階と、最初に確かめる対象を選びます。症状と状況はすべて架空です。使う人がしてよい操作は、ブレーカーの入り切り、テストボタン、プラグの抜き差しと掃除、表示を読むこと、連絡までです。',
+  procedure: ['① 機器の電流の合計', '② つなぎ目・コードの状態', '③ 回路の遮断器の定格', '④ 漏電の見張り'],
+  nodes: ['タップとコードの表示（定格）', 'プラグの刃とコンセントのすき間', '同じ回路につながる機器の合計', '漏電遮断器と回路の切り分け（第18章）'],
+  cases: [
+    { symptom: 'テーブルタップが、使っていると温かい。', log: ['タップの表示：合計の定格あり', 'つないでいる機器：ドライヤーとほかの機器を同時に使用', 'ブレーカー：落ちていない'], step: 0, node: 0,
+      why: 'ブレーカーは落ちていないので、**コードの定格と合計の電流**の差が疑わしい。守りのすき間では遮断器が動かない。**表示の定格**を読み、つないだ機器の合計と比べる。' },
+    { symptom: '冷蔵庫の裏のプラグの根元が、変色している。', log: ['差したまま長く使っている', 'プラグと壁のすき間：ほこりが見える', '機器の動作：異常なし'], step: 1, node: 1,
+      why: '機器は正常で、**差したままのすき間**にほこりがある。トラッキングの進み方に合う。使うのをやめ、プラグを抜いて状態を見て、電気工事店に相談する。' },
+    { symptom: 'ヒーターをつけると、別の部屋の照明も消える。ブレーカーが 1 つ落ちている。', log: ['落ちているもの：配線用遮断器 1 つ', '漏電遮断器：落ちていない', '同じ回路：照明と、ヒーターのコンセント'], step: 2, node: 2,
+      why: '落ちたのは**配線用遮断器**で、同じ回路の機器の合計が定格を超えた可能性が高い。**同じ回路につながる機器の合計**を調べる。' },
+    { symptom: '何も使っていないのに、漏電遮断器が落ちる。', log: ['落ちているもの：漏電遮断器', '使用中の機器：なし', '入れ直すと、またすぐ落ちる'], step: 3, node: 3,
+      why: '漏電遮断器は**漏電**を見張る。入れ直してもすぐ落ちるので、無理に入れ直さず、**第18章の切り分け**で回路を絞り、電気工事店などに連絡する。' }
+  ]
+});
+
+CN.add('quiz', 'c21-quiz', { items: [
+  { q: '差込口が 6 つあるテーブルタップの、使い方の基本はどれですか。', c: ['口の数ではなく、タップに表示された合計の定格に、つないだ機器の合計を収める', '口の数だけ、機器を最大の電力まで使える', '壁のコンセントの定格は、タップで増える', '合計が大きいときは、タップにタップをつなぐ'], a: 0, why: '定格は**合計**で 1 つ。タップを増やしても、元の壁のコンセント 1 か所の上限は変わらない。', ch: 21 },
+  { q: '延長コードの定格を超えて電流が流れても、回路の 20 A の遮断器が落ちないことがあるのはなぜですか。', c: ['遮断器は壁の中の線を守るように選ばれていて、延長コードを守るようには選ばれていないため', '延長コードは、遮断器とつながっていないため', '遮断器は、短い時間の電流を見ないため', '延長コードの方が、壁の中の線より太いため'], a: 0, why: '20 A の遮断器は**壁の中の線**を守る。コードの定格を超え、20 A に届かない範囲では、コードだけが熱くなる。合計は使う人が数える。', ch: 21 },
+  { q: 'トラッキング現象を防ぐ方法として、合うものはどれですか。', c: ['プラグをときどき抜いて乾いた布でふき、使わないものは抜く', '配線用遮断器を、より大きなものに替える', '漏電遮断器のテストボタンを、たびたび押す', 'プラグを、湿った布でふく'], a: 0, why: '初めの電流はとても小さく、遮断器は動かず、漏電遮断器も見つけられるとは限らない。**ほこりと湿気**を、掃除で防ぐ。', ch: 21 }
+]});
+
+CN.glossary([
+  { t: 'テーブルタップ', en: 'Power strip', d: '壁のコンセントから、差込口を増やす器具。定格は多くが合計 15 A・1,500 W で、口の数が増えても合計は増えない。', ch: [21] },
+  { t: 'たこ足配線', en: 'Overloaded multi-tap wiring', d: '1 つのコンセントに、タップなどで多くの機器をつなぐ使い方。問題は口の数ではなく、電流の合計。', ch: [21] },
+  { t: '半断線', en: 'Partial wire break', d: 'コードの中の細い銅線が、何本か切れた状態。残った線に電流が集まり、そこが熱を持つ。', ch: [21] },
+  { t: 'トラッキング現象', en: 'Tracking', d: '差したままのプラグとコンセントのすき間に、ほこりと湿気がたまり、小さな火花が炭の道を作って、火が出る現象。', ch: [21] },
+  { t: 'コードリール', en: 'Cord reel', d: '巻き取り式の延長コード。巻いたままだと熱が逃げないので、巻いた状態と、のばした状態で、使える電力が別々に表示される。', ch: [21] }
+]);
+
+CN.exam([
+  { part: '6', q: '500 kV の送電線から、延長コードの先までを通して、見ているものは同じ 3 つです。最後の 1 メートルで、とくに使う人にまかされているのはどれですか。', c: ['守り（保護）。合計の電流を数えて、延長コードの定格に収める', '熱（I²×R）。コードが細いほど熱が減る', '絶縁。コードがむき出しなほど安全になる', '電圧。コードの先で電圧が上がる'], a: 0, why: '遮断器は延長コードを守るようには選ばれていない。**守りだけ**が、最後の 1 メートルで使う人にまかされる。', ch: 21 }
+]);
+
+})();
+</script>
+<script>
+/* data: 22-appendix.js */
+(function(){'use strict';
+/* 第22章（付録）。用語集と総合テストは、各章のデータファイルから集まる。 */
 
 })();
 </script>
