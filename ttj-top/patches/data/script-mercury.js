@@ -6,7 +6,7 @@ TTJPLAY.define("mercury-dismantle",{
  title:"水星解体",
  tagline:"掘って、砕いて、打ち出す",
  stretch:1.6,
- end:40,still:39.9,
+ end:40,still:39.9,poster:26.8,
  stages:[[0, "接近"], [6, "採掘と選鉱", "構想"], [15, "荷にする", "構想"], [22, "電磁射出", "構想"], [31, "弧を描く荷", "構想"], [36, "自己複製", "構想"]],
  mood:"orbit",
  subs:[

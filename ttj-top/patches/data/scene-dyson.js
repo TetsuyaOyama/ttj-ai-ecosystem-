@@ -113,7 +113,7 @@ function updatePanels(t){
 
 /* ===== 送電ビーム（S12 で現れる）と送電ステーション ===== */
 var beamGroup=new THREE.Group();scene.add(beamGroup);
-var beamMat=new THREE.MeshBasicMaterial({color:0xe8f4ff,vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),beamGlowMat=new THREE.MeshBasicMaterial({color:0x6fb2ff,vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),
+var beamMat=new THREE.MeshBasicMaterial({color:0xe8f4ff,vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),beamGlowMat=new THREE.MeshBasicMaterial({color:0x4fe0c0,vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),planetGlowMat=new THREE.MeshBasicMaterial({color:0xffb85a,vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),beamPairs=[],beamPairs2=[],beamDots,beamPts,
  planetBeamMat=new THREE.MeshBasicMaterial({color:0xffe2a8,vertexColors:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),stMat;
 /* 送電の線（【可視化】）：細い線ではなく、見える太さの円柱（半径 r）で描く */
 function fadeCyl(rEnd){
@@ -128,7 +128,7 @@ function segs(pairs,r,mat,geo){
 }
 (function(){
  var cand=panels.slice(),i;for(i=cand.length-1;i>0;i--){var j=Math.floor(rng()*(i+1)),tmp=cand[i];cand[i]=cand[j];cand[j]=tmp}
- var chosen=cand.slice(0,mob?40:84),pr=[],NS=mob?12:24;
+ var chosen=cand.slice(0,mob?20:32),pr=[],NS=mob?12:24;
  stMat=new THREE.MeshStandardMaterial({color:0x201404,emissive:0xffb84d,emissiveIntensity:0,metalness:.4,roughness:.4});
  var stations=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.9),stMat,NS),dummy=new THREE.Object3D();
  chosen.forEach(function(p,idx){
@@ -136,9 +136,12 @@ function segs(pairs,r,mat,geo){
   pr.push([p.slot.x,p.slot.y,p.slot.z,end.x,end.y,end.z]);
   if(idx<NS){dummy.position.copy(end);dummy.quaternion.identity();dummy.updateMatrix();stations.setMatrixAt(idx,dummy.matrix)}
  });
- beamGroup.add(segs(pr,mob?.07:.055,beamMat,fadeCyl(.5)));beamGroup.add(segs(pr,mob?.3:.24,beamGlowMat,fadeCyl(.4)));beamGroup.add(stations);stations.frustumCulled=false;
+ beamGroup.add(segs(pr,mob?.14:.1,beamMat,fadeCyl(.6)));beamGroup.add(segs(pr,mob?.55:.42,beamGlowMat,fadeCyl(.5)));beamPairs=pr.slice();beamGroup.add(stations);stations.frustumCulled=false;
  var pp=[];[[31,6,-53.7],[-30.9,-4,36.8],[-62.3,-8,-43.6]].forEach(function(pl){var tg=new V3(pl[0],pl[1],pl[2]),st=tg.clone().normalize().multiplyScalar(34);pp.push([st.x,st.y,st.z,tg.x*.85,tg.y*.85,tg.z*.85])});
- beamGroup.add(segs(pp,.16,planetBeamMat,fadeCyl(.6)));beamGroup.add(segs(pp,.55,beamGlowMat,fadeCyl(.5)));beamGroup.visible=false;
+ beamGroup.add(segs(pp,.3,planetBeamMat,fadeCyl(.6)));beamGroup.add(segs(pp,.9,planetGlowMat,fadeCyl(.6)));beamPairs2=pp.slice();
+ var NP=beamPairs.length*6+beamPairs2.length*14;beamDots=new Float32Array(NP*3);var bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(beamDots,3));
+ beamPts=new THREE.Points(bg,new THREE.PointsMaterial({color:0xfff4d0,size:mob?5:4.5,sizeAttenuation:false,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));beamPts.frustumCulled=false;beamGroup.add(beamPts);
+ beamGroup.visible=false;
 })();
 var BEAM_FADE=3.2;
 var anchors={hero:hero,ring:panels[panelOrder[40]].slot,swarm:panels[panelOrder[Math.min(panels.length-1,900)]].slot};
@@ -146,7 +149,13 @@ anchors.power=new V3().copy(panels[panelOrder[3]].slot).multiplyScalar(1.1);anch
 (function(){var tg=new V3(-30.9,-4,36.8);anchors.planet=tg.clone().normalize().multiplyScalar(34).lerp(tg.multiplyScalar(.85),.5)})();
 var project=D.projector(camera,anchors);
 function beamU(t){return ss((t-b12.start)/BEAM_FADE)}
-function updateBeams(t){var u=beamU(t);beamGroup.visible=u>0;beamMat.opacity=.95*u;beamGlowMat.opacity=.2*u;planetBeamMat.opacity=.95*u;stMat.emissiveIntensity=1.4*u}
+function updateBeams(t){var u=beamU(t);beamGroup.visible=u>0;beamMat.opacity=.95*u;beamGlowMat.opacity=.3*u;planetBeamMat.opacity=.95*u;planetGlowMat.opacity=.3*u;stMat.emissiveIntensity=1.4*u;
+ if(u<=0)return;
+ /* 根元から先へ流れる光の粒（送っている感じ）。t の関数 */
+ var n=0,i,k,p,f;
+ for(i=0;i<beamPairs.length;i++){p=beamPairs[i];for(k=0;k<6;k++){f=(t*.35+k/6+i*.137)%1;beamDots[n++]=p[0]+(p[3]-p[0])*f;beamDots[n++]=p[1]+(p[4]-p[1])*f;beamDots[n++]=p[2]+(p[5]-p[2])*f}}
+ for(i=0;i<beamPairs2.length;i++){p=beamPairs2[i];for(k=0;k<14;k++){f=(t*.22+k/14+i*.21)%1;beamDots[n++]=p[0]+(p[3]-p[0])*f;beamDots[n++]=p[1]+(p[4]-p[1])*f;beamDots[n++]=p[2]+(p[5]-p[2])*f}}
+ beamPts.geometry.attributes.position.needsUpdate=true;beamPts.material.opacity=.95*u}
 
 /* ===== 更新（t の純粋関数） ===== */
 function update(t,env){

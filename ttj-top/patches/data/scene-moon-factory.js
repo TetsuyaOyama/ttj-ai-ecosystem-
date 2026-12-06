@@ -386,7 +386,7 @@ var _ip={};
 function updInsp(t){
  var I=insp,ok=inspPos(t,_ip);I.g.visible=ok;if(!ok){I.cone.visible=false;I.ring.visible=false;return null}
  var hy=_ip.y+Math.sin(t*1.7)*.25;I.g.position.set(_ip.x,hy,_ip.z);I.g.rotation.z=clamp((_ip.vx||0)*.02,-.3,.3);
- I.rots.forEach(function(r,i){r.rotation.y=t*40+i})
+ I.rots.forEach(function(r){r.visible=false})   /* 真空：回転翼は描かない */
  var sw=(t>=S.sweep[0]&&t<S.sweep[1]+.4)?Math.min(sm((t-S.sweep[0])/.4),sm((S.sweep[1]+.4-t)/.4)):0,lv=(t>21&&t<23.2)?Math.min(sm((t-21)/.4),sm((23.2-t)/.4)):0,sc=Math.max(sw,lv);
  I.cone.visible=sc>.01;I.ring.visible=sc>.01;
  if(sc>.01){I.cone.position.set(_ip.x,hy/2,_ip.z);I.cone.scale.set(1,hy,1);I.cone.material.opacity=.13*sc;I.ring.position.set(_ip.x,.1,_ip.z);I.ring.material.opacity=.8*sc;var rs=11+2*Math.sin(t*6);I.ring.scale.set(rs,rs,1)}
@@ -436,14 +436,16 @@ var FOOT=[];(function(){var ft=[22.4,23.2,22.9,23.7,24.4];for(var i=0;i<5;i++)[Z
 var footIM=new THREE.InstancedMesh(UB,std({color:0x59635f,metalness:.6,roughness:.6},.8),FOOT.length);footIM.frustumCulled=false;scene.add(footIM);cast(footIM,true);
 /* ドローン */
 var NDR=6,TD=[[],[],[],[],[],[]],DRK=[];
-(function(){var order=MEM.map(function(m,i){return i}).sort(function(a,b){return MEM[a].tp-MEM[b].tp}),offs=[new V3(-1.2,2.8,3.2),new V3(1.2,3.4,3.6),new V3(0,2.2,2.6),new V3(-2,3.0,3.4),new V3(2,2.6,3.0),new V3(0,3.6,3.8)];
+(function(){var order=MEM.map(function(m,i){return i}).sort(function(a,b){return MEM[a].tp-MEM[b].tp}),offs=[new V3(-.4,1.0,.9),new V3(.4,1.2,1.1),new V3(0,.9,.8),new V3(-.6,1.1,1.0),new V3(.6,1.0,.9),new V3(0,1.3,1.2)];
  order.forEach(function(mi,k){TD[k%NDR].push(mi)});
  for(var d=0;d<NDR;d++){var kf=[{t:23.8,p:new V3(PILE.x-6+d*3,6+d,PILE.z+4)}];
   TD[d].forEach(function(mi){var m=MEM[mi];kf.push({t:m.tp-.6,p:m.a.clone().add(offs[d])});kf.push({t:m.tp+.55,p:m.b.clone().add(offs[d])})});
-  var last=kf[kf.length-1];kf.push({t:last.t+2.2,p:new V3(185+d*12,30+d*3,-4)});kf.push({t:200,p:new V3(185+d*12,30+d*3,-4)});DRK.push(kf)}})();
+  var last=kf[kf.length-1];kf.push({t:last.t+2.2,p:new V3(185+d*12,.6,-4)});kf.push({t:200,p:new V3(185+d*12,.6,-4)});DRK.push(kf)}})();
 var drones=[0,1,2,3,4,5].map(function(d){var g=new THREE.Group();scene.add(g);var rots=[];
  cast(cyl(.75,.3,mHull,0,0,0,g,14),true);box(1.6,.12,.2,mDark,0,.05,0,g);box(.2,.12,1.6,mDark,0,.05,0,g);
- [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(s){rots.push(cyl(.55,.05,bas(0xbffff0,{transparent:true,opacity:.45}),s[0]*.9,.18,s[1]*.9,g,14))});
+ /* 月には空気が無いので回転翼は無い：梁の上を這う／地面を走る組立ロボット。小さな車輪と作業灯の箱 */
+ [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(s){var w=cyl(.3,.34,mDark,s[0]*.85,-.12,s[1]*.7,g,10);w.rotation.z=PI/2});
+ box(.9,.35,.9,mDark,0,.42,0,g);
  var beam=box(3.4,.28,.28,mSteel,0,-1.1,0,g);beam.visible=false;
  var lamp=glow(0x7dffd0,3.4,1,g,0,-.35,0),strobe=glow(0xffffff,2.6,1,g,0,.5,0),weld=glow(0xc8ecff,9,0,scene),weld2=glow(0xffffff,3.6,0,scene);
  return {g:g,rots:rots,beam:beam,lamp:lamp,strobe:strobe,weld:weld,weld2:weld2}});
@@ -459,7 +461,7 @@ function updFrame(t){
  footIM.instanceMatrix.needsUpdate=true;
  var act=-1,actT=-9,actPos=_ap;
  for(var d=0;d<NDR;d++){var D=drones[d];dronePos(d,t,_dp);
-  if(t>=34){var ang=t*.33+d*2.1,pp=_v1.set(195+Math.cos(ang)*76,34+3*d+Math.sin(t*.9+d)*1.4,-26+Math.sin(ang)*38);_dp.lerp(pp,sm((t-34)/1.5))}
+  if(t>=34){var ang=t*.33+d*2.1,pp=_v1.set(195+Math.cos(ang)*76,.6,-26+Math.sin(ang)*38);_dp.lerp(pp,sm((t-34)/1.5))}
   D.g.position.copy(_dp);D.g.visible=t>23.8&&t<60;D.rots.forEach(function(r,k){r.rotation.y=t*50+k});
   D.strobe.material.opacity=Math.sin(t*6+d*2)>.6?1:.1;D.lamp.material.opacity=.6+.4*Math.sin(t*4+d);
   /* 運んでいる梁と、溶接の閃光 */

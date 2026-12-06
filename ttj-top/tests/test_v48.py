@@ -132,6 +132,16 @@ with sync_playwright() as pw:
         ok(not bad, '(c) %dpx: 表紙・導入・節・帯に、行き先の無いページ内リンクが無い／消えた演出へのリンクが残っていない %s' % (vw, bad[:5]))
         ok(p.evaluate("!!document.getElementById('ttj-series')") and p.evaluate("document.getElementById('ttj-series').closest('#cg-films')!==null"), '(c) %dpx: #ttj-series が節の中にあり、#ttj-series への内部リンクが生きる' % vw)
         # 昔のハッシュ
+        # ---------- (f) YouTube の 2 つの節は小さなカード ----------
+        for mid, yt in (('ttj-movie', 'youtu.be/3sfJiLpAStc'), ('ttj-movie-epic', 'youtu.be/EOhdYILjhJM')):
+            info = p.evaluate("""(id)=>{var e=document.getElementById(id);if(!e)return null;for(var d=e.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
+              e.scrollIntoView({block:'center'});var r=e.getBoundingClientRect(),a=e.querySelector('a[href*="youtu.be"]');
+              return {h:Math.round(r.height),w:Math.round(r.width),href:a?a.href:'',tgt:a?a.target:'',big:!!e.querySelector('iframe,.ttj-movie-screen,.ttj-movie-poster,button'),sw:document.documentElement.scrollWidth}}""", mid)
+            time.sleep(.6)
+            lim = 130 if vw >= 700 else 230
+            ok(info is not None and info['h'] <= lim, '(f) %dpx: #%s は小さなカード（高さ %s ≤ %d）' % (vw, mid, info and info['h'], lim))
+            ok(info is not None and yt in info['href'] and info['tgt'] == '_blank', '(f) %dpx: #%s に YouTube へのリンク（別タブ）が残っている' % (vw, mid))
+            ok(info is not None and not info['big'], '(f) %dpx: #%s に再生枠・ボタンが無い' % (vw, mid))
         # ---------- (d) JS エラー ----------
         ok(not P['errs'], '(d) %dpx: トップページの JS エラー 0 %s' % (vw, P['errs'][:2]))
         P['b'].close()

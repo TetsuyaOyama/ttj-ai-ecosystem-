@@ -24,8 +24,8 @@ with sync_playwright() as pw:
         p.route('**/*', lambda r: r.continue_() if r.request.url.startswith(('file:', 'data:', 'blob:')) else r.abort())
         p.goto('file://%s?s=%s' % (play, sid), wait_until='load')
         p.wait_for_function("window.__play&&window.__play.mode==='gl'", timeout=180000, polling=300)
-        url = p.evaluate("""()=>{var P=__play,S=P.S;P.view.render(S.still);P.view.render(S.still);return document.getElementById('c').toDataURL('image/png')}""")
-        still = p.evaluate("__play.S.still")
+        url = p.evaluate("""()=>{var P=__play,S=P.S;var T=S.poster!=null?S.poster:S.still;P.view.render(T);P.view.render(T);return document.getElementById('c').toDataURL('image/png')}""")
+        still = p.evaluate("__play.S.poster!=null?__play.S.poster:__play.S.still")
         b.close()
         im = Image.open(io.BytesIO(base64.b64decode(url.split(',', 1)[1]))).convert('RGB').resize((960, 540), Image.LANCZOS)
         q = 80
