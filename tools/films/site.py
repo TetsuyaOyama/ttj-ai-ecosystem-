@@ -10,6 +10,7 @@ REPO=os.path.normpath(os.path.join(HERE,'..','..','showcase'))+'/'
 F=json.load(open(os.path.join(HERE,'films.json'),encoding='utf-8'))
 SEC={'core-network':('telecom','anim-actions',None,None),'carrier-pro':('telecom','anim-actions',None,None),'esim-rsp':('telecom','anim-actions',None,None),
  'power':('power','anim-actions-power','発電','電気の基礎から、電力のサイズ感、ガスタービン1基、火力発電所の全体まで。1本およそ2分のアニメーションにまとめました。どれも音と読み上げつきです。'),
+ 'grid':('power','anim-actions-grid','送電・変電','発電所からコンセントまで。高い電圧で送る理由、三相交流、鉄塔、変圧器、遮断器、保護リレー、直流送電、配電の自動切替を、1本およそ2分のアニメーションにまとめました。音と読み上げつき。'),
  'rates':('finance','anim-actions-rates','金利と国債','金利とは何か、国債はどう動くのか。1本2分半ほどのアニメーションにまとめました。数字はすべて説明用の例です。音と読み上げつき。'),
  'semi':('semi','anim-actions-semi','半導体','半導体がなぜ計算できるのか、どうやって作るのか。1本2分半ほどのアニメーションにまとめました。音と読み上げつき。'),
  'server':('compute','anim-actions-server','計算サーバー','サーバー1台の中身から、データセンター全体の電力・冷却・ネットワークまで。1本2分半ほどのアニメーションにまとめました。音と読み上げつき。'),
