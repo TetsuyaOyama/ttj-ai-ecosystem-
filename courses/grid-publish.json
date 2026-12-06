@@ -1,7 +1,7 @@
 {
- "chapters": "01-17",
+ "chapters": "01-22",
  "out": "/home/claude/ttj-ai-ecosystem-/showcase/grid/index.html",
- "hero_status": "初版として全17章を公開中です。規格や法令との照合は、これから進めます。",
+ "hero_status": "全22章を公開中です。第6部（家の中の配線）を追加しました。規格や法令との照合は、これから進めます。",
  "analytics": "../analytics.js",
  "pending_text": "この章は準備中です。"
 }
