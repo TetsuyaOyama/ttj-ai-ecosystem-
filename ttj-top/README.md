@@ -103,3 +103,4 @@ python3 -I tests/test_player.py [--file out-player/index.html] [--quick]
 - ポスターは、節・帯が近づいたときに読む（最初の表示では、`ttj3d/` のものを何も読まない）。
 - 再生ページ：演出の一覧はポスターつき。最後まで見ると「次の演出へ ▶」（自動では進まない。押すと同じページの中で次に替わり、再生が始まる）。05 の最後は「最初から」「トップへ戻る」。「← トップページへ戻る」は `../index.html#cg-films`。
 - 検査：`python3 -I tests/test_v48.py`（EMBED_SCENES=False の組み立て用）、`python3 -I tests/test_player.py`。画面写真は `python3 -I tests/shots_v48.py`。
+- 文体の決まり（v49）：案内（表紙・ボタン・演出・凡例）は「です・ます」、本文・出典・予測は「だ・である」。用語は、CG ＝音と読み上げつきの 5 本、構想画 ＝ AI の静止画、映像 ＝ YouTube、冒頭の演出 ＝ 表紙の前のアニメーション。v49 の検査：`python3 -I tests/test_v49.py --file out-v49/index.html`、画面写真：`python3 -I tests/shots_v49.py`。

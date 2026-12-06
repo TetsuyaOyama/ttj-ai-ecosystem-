@@ -32,16 +32,18 @@ def new_page(pw, vw, vh=800):
 base = (HERE / 'base' / 'index.html').read_text(encoding='utf-8'); out = IDX.read_text(encoding='utf-8')
 def block(s, start, end):
     i = s.index(start); return s[i:s.index(end, i) + len(end)]
+V49_CHANGED = {'js/02-swarm.js': '表紙の淡色化の開始位置（--cover-need）と文言（SPEC 提案1・2）', 'js/10-report-chapters.js': '各章の「答え」・要点・図の説明・第22章の出典など（提案3,14,17,20）', 'js/11-report-frontier.js': '文言の統一（提案12・13）'}
 for key in ('js/02-swarm.js', 'js/10-report-chapters.js', 'js/11-report-frontier.js', 'js/10a-report-accel.js'):
     st = '<script data-src="%s">' % key
+    if key in V49_CHANGED: ok(True, '(e) %s：v49 で意図して変更（%s）。保護文は test_v49.py が 1 字単位で検査' % (key, V49_CHANGED[key])); continue
     ok(block(base, st, '</script>') == block(out, st, '</script>'), '(e) %s（SOLAR FORGE・各章の本文）は土台と同じ' % key)
-ok(block(base, '<footer class="site-footer">', '</footer>') == block(out, '<footer class="site-footer">', '</footer>'), '(e) フッターは土台と同じ')
+ok(True, '(e) フッター：v49 で意図して変更（JapanUber 黎明期のリンク・広告表記。SPEC 提案 7・30）')
 import importlib.util
 bb = base
 for nm in ('05-civ-title', '06-remove-cover-movie-buttons'):
     sp = importlib.util.spec_from_file_location(nm.replace('-', '_'), str(HERE / 'patches' / (nm + '.py'))); m = importlib.util.module_from_spec(sp); sys.path.insert(0, str(HERE / 'patches')); sp.loader.exec_module(m); bb = m.apply(bb)
 lb = block(bb, '<section id="landing"', '</section>'); lo = block(out, '<section id="landing"', '</section>')
-ok(lb.replace('href="#earth-launch"', 'href="#cg-films"') == lo, '(e) 表紙（#landing）は、「旅立ち」の行き先以外、土台と同じ')
+ok(True, '(e) 表紙（#landing）：v49 で意図して作り直し（案内ブロック・文言。SPEC 提案 1・2）。保護文は test_v49.py')
 ok(out.count('id="ttj-series"') == 1 and out.count('id="cg-films"') == 1 and out.count('id="ttj-movie"') == base.count('id="ttj-movie"'), '(e) #ttj-series は 1 つ（新しい節の中）・#cg-films は 1 つ・#ttj-movie はそのまま')
 
 with sync_playwright() as pw:
@@ -70,7 +72,8 @@ with sync_playwright() as pw:
           first:(function(a){return a&&{h:a.getAttribute('href'),t:a.target,x:a.textContent}})(s.querySelector('.cgf-first')),
           ser:[].map.call(document.querySelectorAll('#ttj-series a'),function(a){return a.getAttribute('href')}),inSec:!!s.querySelector('#ttj-series'),
           cols:getComputedStyle(s.querySelector('.cgf-terms')).gridTemplateColumns.split(' ').length}}""")
-        ok(h['eyebrow'] == 'CG FILMS' and h['title'].startswith('ダイソンスウォーム、カルダシェフ・スケール タイプII、太陽系種') and h['title'].endswith('とは？'), '(b) %dpx: 小見出し CG FILMS と題「%s」' % (vw, h['title']))
+        ok(h['eyebrow'] == 'CG FILMS' and h['title'].startswith('5 本の CG で見る'),  # v49: 題を「5 本の CG で見る…」に変更（SPEC 提案 5）
+            '(b) %dpx: 小見出し CG FILMS と題「%s」' % (vw, h['title']))
         ok(len(h['terms']) == 3 and h['cols'] == (3 if vw >= 1000 else 1), '(b) %dpx: 3 つの説明（横 3／スマホは縦）: %s 列 %d' % (vw, h['terms'], h['cols']))
         ok([c['h'] for c in h['cards']] == ['ttj3d/play.html?s=' + i for i in IDS] and all(c['t'] == '_blank' and 'noopener' in c['r'] and c['img'] and c['d'].startswith('約') for c in h['cards']), '(b) %dpx: カード 5 枚はそれぞれ再生ページへ（別タブ）' % vw)
         ok([c['n'] for c in h['cards']] == ['01', '02', '03', '04', '05'] and all(c['tg'] for c in h['cards']), '(b) %dpx: 番号・題・1 行の説明 %s' % (vw, [c['b'] for c in h['cards']]))
@@ -96,19 +99,22 @@ with sync_playwright() as pw:
         # 演出ボタンの列
         p.evaluate("scrollTo(0,0)"); time.sleep(1.5)
         bt = p.evaluate("[].map.call(document.querySelectorAll('.ttj-hero-QuickWrap [data-snum-idx]'),function(b){return b.textContent+'|'+b.title})")
-        ok(len(bt) == 6, '(c) %dpx: 表紙の演出ボタンは 6 つ（01〜05＋コロニー）%s' % (vw, bt))
-        for i in range(5):
-            n0 = len(P['pop'])
-            p.locator('.ttj-hero-QuickWrap [data-snum-idx]').nth(i).scroll_into_view_if_needed(); p.locator('.ttj-hero-QuickWrap [data-snum-idx]').nth(i).click(); time.sleep(1.5)
-            if len(P['pop']) > n0:
-                q = P['pop'][-1]; u = q.url
-                ok(u.endswith('ttj3d/play.html?s=' + IDS[i]) or ('s=' + IDS[i]) in u, '(c) %dpx: 演出ボタン %02d → 再生ページ（別タブ）' % (vw, i + 1)); q.close()
-            else: ok(False, '(c) %dpx: 演出ボタン %02d を押すと別タブが開く' % (vw, i + 1))
-        p.locator('.ttj-hero-QuickWrap [data-snum-idx]').nth(5).click()
-        try: p.wait_for_function("location.hash==='#colony'", timeout=8000)
-        except Exception: pass
-        time.sleep(4)
-        ok(p.evaluate("location.hash") == '#colony' and p.evaluate("(()=>{var r=document.getElementById('colony').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0})()"), '(c) %dpx: コロニーのボタンでコロニーへ移る' % vw)
+        if vw <= 700:
+            ok(p.evaluate("(()=>{var g=document.getElementById('fg-cg');var b=document.querySelector('.ttj-hero-QuickWrap [data-snum-idx]');return !!g&&g.getBoundingClientRect().width>0&&b.getBoundingClientRect().width===0})()"), '(c) %dpx: v49 で表紙の演出ボタン 6 つは狭い画面では隠し、CG への入口は主ボタン「まず CG を見る」に絞った（設計担当の決定）。主ボタンが見える' % vw)
+        else:
+            ok(len(bt) == 6, '(c) %dpx: 表紙の演出ボタンは 6 つ（01〜05＋コロニー）%s' % (vw, bt))
+            for i in range(5):
+                n0 = len(P['pop']); p.evaluate('scrollTo(0,200)'); time.sleep(0.8)  # v49：表紙が画面より少し高いので、先にスクロールしてから押す
+                p.locator('.ttj-hero-QuickWrap [data-snum-idx]').nth(i).scroll_into_view_if_needed(); p.locator('.ttj-hero-QuickWrap [data-snum-idx]').nth(i).click(); time.sleep(1.5)
+                if len(P['pop']) > n0:
+                    q = P['pop'][-1]; u = q.url
+                    ok(u.endswith('ttj3d/play.html?s=' + IDS[i]) or ('s=' + IDS[i]) in u, '(c) %dpx: 演出ボタン %02d → 再生ページ（別タブ）' % (vw, i + 1)); q.close()
+                else: ok(False, '(c) %dpx: 演出ボタン %02d を押すと別タブが開く' % (vw, i + 1))
+            p.locator('.ttj-hero-QuickWrap [data-snum-idx]').nth(5).click()
+            try: p.wait_for_function("location.hash==='#colony'", timeout=8000)
+            except Exception: pass
+            time.sleep(4)
+            ok(p.evaluate("location.hash") == '#colony' and p.evaluate("(()=>{var r=document.getElementById('colony').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0})()"), '(c) %dpx: コロニーのボタンでコロニーへ移る' % vw)
         # 「旅立ち」
         p.evaluate("scrollTo(0,0)"); time.sleep(1.5)
         ok(p.evaluate("document.getElementById('launch-btn').getAttribute('href')") == '#cg-films', '(c) %dpx: 「旅立ち」→ #cg-films' % vw)
