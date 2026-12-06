@@ -139,7 +139,7 @@ with sync_playwright() as pw:
         ok(p.evaluate("!!document.getElementById('ttj-series')") and p.evaluate("document.getElementById('ttj-series').closest('#cg-films')!==null"), '(c) %dpx: #ttj-series が節の中にあり、#ttj-series への内部リンクが生きる' % vw)
         # 昔のハッシュ
         # ---------- (f) YouTube の 2 つの節は小さなカード ----------
-        for mid, yt in (('ttj-movie', 'youtu.be/3sfJiLpAStc'), ('ttj-movie-epic', 'youtu.be/EOhdYILjhJM')):
+        for mid, yt in (('ttj-movie', 'youtu.be/3sfJiLpAStc'), ('ttj-movie-epic', 'youtu.be/yX0aIRn-rfo')):
             info = p.evaluate("""(id)=>{var e=document.getElementById(id);if(!e)return null;for(var d=e.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
               e.scrollIntoView({block:'center'});var r=e.getBoundingClientRect(),a=e.querySelector('a[href*="youtu.be"]');
               return {h:Math.round(r.height),w:Math.round(r.width),href:a?a.href:'',tgt:a?a.target:'',big:!!e.querySelector('iframe,.ttj-movie-screen,.ttj-movie-poster,button'),sw:document.documentElement.scrollWidth}}""", mid)
