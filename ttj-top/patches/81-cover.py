@@ -50,9 +50,9 @@ CSS = r'''<style id="ttj-v49-cover">
 }
 /* 表紙が画面より高いとき、はみ出す分のスクロール量を足す（JS が --cover-need を入れる） */
 #landing{height:calc(100vh + var(--cover-need,0px));height:calc(100svh + var(--cover-need,0px))}
-/* 講義室の並びの末尾：ブログ部屋 */
-#cover .lec-btns .lec-blog{white-space:nowrap}
-@media (min-width:701px){#cover .lec-btns .lec-blog{flex:0 0 auto;padding:0 14px}}
+/* ブログ部屋：表紙の 3 つ並び（用語集／この報告の問い／ブログ部屋）の右端。少し目立たせる（作者の指示 2026-12-06） */
+#cover .land-cta-row .ttj-blog-mid{font-weight:700;color:#eafff4;border-color:#5dffb0;background:linear-gradient(180deg,rgba(57,255,154,.24),rgba(57,255,154,.08));box-shadow:0 0 0 1px rgba(93,255,176,.35),0 0 14px rgba(57,255,154,.32);white-space:nowrap}
+#cover .land-cta-row .ttj-blog-mid:hover,#cover .land-cta-row .ttj-blog-mid:focus-visible{background:rgba(57,255,154,.32);box-shadow:0 0 0 1px rgba(93,255,176,.6),0 0 18px rgba(57,255,154,.5)}
 /* 冒頭の演出をもう一度（フッターの手前） */
 .ttj-replay-row{display:flex;justify-content:center;margin:18px 0 0}
 .ttj-replay-row .land-replay{font-family:var(--df-font-mono);font-size:12px;letter-spacing:.1em;color:var(--df-text-dim);background:none;border:0;border-bottom:1px solid var(--df-line);padding:0 0 1px;margin:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
@@ -85,7 +85,7 @@ def apply(s):
     # ---------- 2. ボタン名・1. ブログ部屋 ----------
     s = rep(s, '<a class="df-btn mb-btn" id="launch-btn" href="#cg-films"><span>旅立ち</span></a>', '<a class="df-btn mb-btn" id="launch-btn" href="#cg-films"><span>CG を見る</span></a>', label='81-launch')
     s = rep(s, '<a class="df-btn" href="#ttj-start">導入</a>\n      <a class="df-btn ttj-blog-btn" href="' + _BLOG + '" target="_blank" rel="noopener">ブログ部屋 ↗</a>\n',
-            '<a class="df-btn" href="#ttj-start">この報告の問い</a>\n', label='81-intro-blog')
+            '<a class="df-btn" href="#ttj-start">この報告の問い</a>\n      <a class="df-btn ttj-blog-mid" href="' + _BLOG + '" target="_blank" rel="noopener" aria-label="ブログ部屋を新しいタブで開く">ブログ部屋 ↗</a>\n', label='81-intro-blog')
     # 講義室：数を外す・ブログ部屋を末尾へ
     s = rep(s, 'aria-label="講義室（現場の経験から作った 8 つの講座）"', 'aria-label="講義室（現場の経験から作った講座）"', label='81-lec-aria')
     s = rep(s, '<span class="lec-s">現場の経験から作った 8 つの講座</span>', '<span class="lec-s">現場の経験から作った講座</span>', label='81-lec-s')
@@ -93,7 +93,7 @@ def apply(s):
                '      <button type="button" class="df-link ttj-art-tag" data-ttj-art="hero">構想画を拡大 ↗</button>\n'
                '      <button type="button" class="df-link land-replay" id="replay-btn" aria-label="冒頭の演出をもう一度見る">演出をもう一度見る ↻</button>\n    </div></div>\n',
             'aria-label="新時代旅客ドライバー（UVER）の仕事を新しいタブで開く">JapanUber黎明期</a>'
-            '<a class="lec-btn lec-blog" href="' + _BLOG + '" target="_blank" rel="noopener" aria-label="ブログ部屋を新しいタブで開く">ブログ部屋 ↗</a></div></div>\n    </div>\n', label='81-lec-end')
+            '</div></div>\n    </div>\n', label='81-lec-end')
     # 冒頭の演出をもう一度：フッターの手前
     s = insert_before(s, '<div class="cyber-footer-deco">', '<div class="ttj-replay-row"><button type="button" class="df-link land-replay" id="replay-btn" aria-label="冒頭の演出をもう一度見る">冒頭の演出をもう一度</button></div>\n  ', label='81-replay')
     # ---------- 26. 冒頭の演出 ----------
