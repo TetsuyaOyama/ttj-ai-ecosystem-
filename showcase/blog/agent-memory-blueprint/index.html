@@ -52,6 +52,13 @@ td .en,li .en{margin-top:6px}
 
 :root{--hdr1:#131A2E;--hdr2:#2E4A7A;--hdr3:#E3B23C}
 
+
+.primer{border:1.5px solid var(--gold);border-radius:12px;padding:14px 18px;margin:24px 0;background:var(--card)}
+.primer>summary{cursor:pointer;font-weight:700;font-size:1.03rem;color:var(--h3c)}
+.primer summary{cursor:pointer}
+.primer-sub{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.primer-sub>summary{font-weight:700;color:var(--h3c)}
+.primer p{margin:8px 0}
 </style>
 </head>
 <body>
@@ -78,6 +85,48 @@ td .en,li .en{margin-top:6px}
 <p class="en">In Blog 072 on this blog, we covered Greg Isenberg’s practitioner theory of agents, and confirmed that “memory” is one of the pillars of operating them. This official research from Anthropic is precisely the primary-source backing for that practitioner theory — its sequel, in effect.</p>
 <p class="ja">なお、この記事に出てくる数字はすべてAnthropicの自社評価であり、第三者による独立検証は行われていない。その前提を頭に置いたうえで、AIの記憶を「4つの層」と「夢（dreaming）」に分解してみよう。</p>
 <p class="en">One note before we start: every number in this article comes from Anthropic’s own in-house evaluations, with no independent verification by third parties. With that premise in mind, let us take AI memory apart into “four layers” and a “dream” (dreaming).</p>
+<details class="primer">
+<summary><span class="ja">📘 入門編：そもそも「AIエージェント」とは何か ― 部品7つに分解する（タップで開く）</span><span class="en">📘 Primer: What Is an “AI Agent,” Anyway? — Taken Apart into Seven Parts (tap to open)</span></summary>
+<p class="ja">本編はAnthropicの公式リサーチを読み解く記事だが、その前に「そもそもエージェントとは何か」を一気に押さえる入門編を挟んでおく。構成の元ネタは、santi氏（@santtiagom_）のスペイン語長文「Agentes de IA 101」。もう分かっている、という人は閉じたまま本編へどうぞ。</p>
+<p class="en">The main article unpacks Anthropic’s official research — but first, a primer that pins down what an agent even is. Its structure follows santi’s (@santtiagom_) Spanish long-form piece “Agentes de IA 101.” If you already know this stuff, leave it closed and head into the main text.</p>
+<details class="primer-sub">
+<summary><span class="ja">① 定義：旅行代理人の比喩</span><span class="en">1. The Definition: The Travel-Agent Metaphor</span></summary>
+<p class="ja">「7月にマドリードへ1週間、予算3,000ドル以内」と旅行代理人に頼むと、彼は自分で便を探し、満席なら前日を試し、ホテルが予算を超えれば別の宿を探し、支払いの前だけ確認してくる。目標を渡すと、手順は相手がその場で決める。これがエージェントだ。AIエージェントは、この「決める役」がAIモデルになったもの。逆に、1回答えて終わるものや、あらかじめ固定された手順をなぞるだけのものは、エージェントとは呼ばない。</p>
+<p class="en">Ask a travel agent for “Madrid in July, one week, under $3,000,” and they search flights themselves, try the previous day if a flight is full, switch hotels if one busts the budget, and check with you only before paying. Hand over a goal, and the agent decides the steps on the spot. That is an agent. An AI agent is what you get when the deciding role is played by an AI model. Conversely, something that answers once and stops, or merely traces steps fixed in advance, does not count as an agent.</p>
+</details>
+<details class="primer-sub">
+<summary><span class="ja">② 脳（モデル）：賢いが、テキストしか出せず、何も覚えていない</span><span class="en">2. The Brain (the Model): Brilliant, Text-Only, and Remembers Nothing</span></summary>
+<p class="ja">心臓部のモデルは、テキスト（と画像）を受け取ってテキストを返すだけの存在だ。2つの決定的な性質がある。第一に、テキストの外では何もできない。第二に、何も覚えていない。呼ぶたびにゼロから始まるので、APIに直接「私の名前は？」と聞いても、前回名乗ったことは知らない。ChatGPTが覚えているように見えるのは、モデルではなく周りのプログラムが、会話の全文を毎回そっくり送り直しているからだ。</p>
+<p class="en">The model at the core takes in text (and images) and returns text — nothing more. It has two decisive properties. First, it can do nothing outside of text. Second, it remembers nothing: every call starts from zero, so if you ask the API directly “What’s my name?”, it has no idea you told it last time. ChatGPT only appears to remember because the surrounding program — not the model — resends the entire conversation, in full, every single time.</p>
+</details>
+<details class="primer-sub">
+<summary><span class="ja">③ 指示：自分が何者かを毎回教える</span><span class="en">3. Instructions: Telling It Who It Is, Every Time</span></summary>
+<p class="ja">モデルは毎回まっさらなので、「あなたは旅行代理人。直行便を優先し、予算超過なら日程やエリアを変えて粘ること。支払いは必ず確認してから」という役割・流儀・禁止事項を、依頼の前に必ず渡す。これが指示（システムプロンプト）だ。リポジトリの AGENTS.md や CLAUDE.md は、まさにこの役割を果たしている。コツは、文脈を知らない賢い新人への申し送りだと思って、大事なことを少なく書くこと。</p>
+<p class="en">Because the model starts blank every time, you must hand it its role, style, and prohibitions before each request: “You are a travel agent. Prefer direct flights; if over budget, flex dates or areas before giving up. Never pay without confirmation.” These are the instructions (the system prompt). The AGENTS.md or CLAUDE.md in a repository plays exactly this role. The trick is to write it like a handover note to a brilliant newcomer who knows none of your context: few rules, but the ones that matter.</p>
+</details>
+<details class="primer-sub">
+<summary><span class="ja">④ ツール（手）とMCP：実行するのはモデルではない</span><span class="en">4. Tools (the Hands) and MCP: The Model Never Executes Anything</span></summary>
+<p class="ja">テキストしか出せないモデルが、どうやって便を予約するのか。答えは「モデルは頼むだけ、実行するのは周りのプログラム」。モデルが「この便を検索して」と要求し、プログラムが本物の航空会社のシステムを叩いて結果を返す。この要求できる操作ひとつひとつが「ツール」だ。モデルはツールの説明文を読んで選ぶので、説明が下手だと使い方も下手になる。そして MCP（Model Context Protocol）は、Gmail・カレンダー・GitHubなどのツールを同じ挿し口でつなぐための共通規格である。</p>
+<p class="en">How does a text-only model book a flight? The answer: the model only asks; the surrounding program executes. The model requests “search this flight,” the program queries the airline’s real system and returns the result. Each requestable operation is a “tool.” The model chooses tools by reading their descriptions, so a badly written description means badly used tools. And MCP (Model Context Protocol) is the common standard that lets tools for Gmail, calendars, GitHub and more plug into agents through the same socket.</p>
+</details>
+<details class="primer-sub">
+<summary><span class="ja">⑤ ループ：「できたか？」を自分で判断して続ける</span><span class="en">5. The Loop: Judging “Done Yet?” and Carrying On</span></summary>
+<p class="ja">ツールを1回使って終わりでは、代理人にはなれない。結果を受け取り、「目標は達成できたか？ まだなら何が足りないか」を判断して次の一手を決める。この繰り返しがエージェント・ループだ。従来のプログラムは「満席なら前日、予算超過なら別エリア」という分岐を全部、人間が先に書き切らなければならなかった。エージェントでは、その判断をモデルが現場で下す。ここが両者の決定的な違いである。</p>
+<p class="en">Using a tool once and stopping does not make an agent. It receives the result, judges “Is the goal met? If not, what’s missing?”, and decides the next move. That repetition is the agent loop. A traditional program needs a human to pre-write every branch — “if full, try the day before; if over budget, change areas.” With an agent, the model makes those calls on site. That is the decisive difference between the two.</p>
+</details>
+<details class="primer-sub">
+<summary><span class="ja">⑥ コンテキストとメモリ：この記事の主役</span><span class="en">6. Context and Memory: The Star of This Article</span></summary>
+<p class="ja">作業中のモデルが見ている情報の全部を「コンテキスト」と呼ぶ。入る量には限り（コンテキストウィンドウ）があり、長くなるほど1回のコストが増え、注意も散って大事な条件を見落としやすくなる。だから要約して畳んだり、本当に要る情報だけを拾ったりする工夫が要る。そしてタスクが終わればコンテキストは消える。次回も覚えていてほしいことは、外のファイルやデータベースに保存し、次に必要なときに読み直す——それが「メモリ」であり、この記事の本編が掘り下げるテーマそのものだ。</p>
+<p class="en">Everything the model can see while working is its “context.” It has a size limit (the context window), and the longer it grows, the more each turn costs and the more attention thins out, until key conditions get overlooked. Hence the crafts of summarizing down and fetching only what matters. And when the task ends, the context vanishes. Anything that must survive to next time is saved outside — in files or a database — and read back in when needed. That is “memory,” and it is exactly what the main body of this article digs into.</p>
+</details>
+<details class="primer-sub">
+<summary><span class="ja">⑦ 権限とガードレール：線引きの基準は「取り返しがつくか」</span><span class="en">7. Permissions and Guardrails: The Line Is “Can This Be Undone?”</span></summary>
+<p class="ja">自律的に動くエージェントは、自律的に間違える。日付を読み違えて、違う月のホテルを支払ってしまうかもしれない。だから実行側のプログラムは「待った」をかけられる。基準はシンプルで、取り返しがつく操作は任せ、支払いのような不可逆な操作の前では人間に確認する。何でも確認させると人間が読まずに承認するようになるので、確認の置き場所自体が設計だ。外部の文章に紛れ込んだ偽の指示（プロンプトインジェクション）を鵜呑みにさせないのも、この層の仕事である。</p>
+<p class="en">An agent that acts on its own also errs on its own — misread the dates, and it might pay for a hotel in the wrong month. So the executing program can call “wait.” The rule is simple: delegate what can be undone; ask a human before what cannot, like a payment. Ask about everything, and the human starts approving without reading — so where to place the checkpoints is itself a design problem. Refusing to swallow fake instructions smuggled into outside text (prompt injection) is also this layer’s job.</p>
+</details>
+<p class="ja">並べ直すと、エージェント＝モデル＋指示＋ツール＋ループ＋コンテキスト／メモリ＋権限、という足し算になる。人間の代理人が最初から持っていたものを、モデルには全部、外から足してやらなければならない。そして本編の主役は、このうち6番目——メモリの設計である。</p>
+<p class="en">Laid out in a row, an agent = model + instructions + tools + loop + context/memory + permissions. Everything a human agent brings built-in must be bolted onto a model from the outside. And the star of the main article is part six of that sum: the design of memory.</p>
+</details>
 <h2 class="ja">そもそも「エージェント記憶」とは何か</h2>
 <h2 class="en">First, What Exactly Is “Agent Memory”?</h2>
 <p class="ja">最初に定義をはっきりさせておきたい。Anthropicがここで扱う「エージェント記憶」とは、Claudeが経験から得て、セッションをまたいで保持し、後で読める文脈のことだ。</p>
@@ -233,6 +282,7 @@ td .en,li .en{margin-top:6px}
 <h2 class="en">Sources</h2>
 <ul class="src">
 <li><span class="ja">Anthropic公式リサーチ：「The components of agent memory」（2026年11月6日公開）</span><span class="en">Anthropic official research: “The components of agent memory” (published November 6, 2026)</span> <a href="https://www.anthropic.com/research/components-of-agent-memory">anthropic.com/research/components-of-agent-memory</a></li>
+<li><span class="ja">入門編の構成参考：santi（@santtiagom_）「Agentes de IA 101: qué son y cómo funcionan」（スペイン語、X記事）</span><span class="en">Primer structure reference: santi (@santtiagom_) “Agentes de IA 101: qué son y cómo funcionan” (Spanish, X article)</span> <a href="https://x.com/santtiagom_/status/2129233504357507256">x.com/santtiagom_/status/2129233504357507256</a></li>
 <li><span class="ja">紹介投稿：hayatomaruu のX投稿</span><span class="en">Introducing post: hayatomaruu on X</span> <a href="https://x.com/hayatomaruu/status/2127821481363014076">x.com/hayatomaruu/status/2127821481363014076</a></li>
 <li><span class="ja">関連記事：<a href="../dangerously-good-agents/">Blog 072 ― Greg Isenbergのエージェント実践論</a>／<a href="../agent-army/">Blog 019 ― エージェント軍団</a> ／ 次の記事：<a href="../microglia-protective-variant/">Blog 077 「炎症の火種が増えたのに火事にならない」——アルツハイマー保護変異P522Rの"地味にすごい"設計図を培養皿で解読</a></span><span class="en">Related: <a href="../dangerously-good-agents/">Blog 072 — Greg Isenberg’s Agent Playbook</a> / <a href="../agent-army/">Blog 019 — The Agent Army</a></span></li>
 </ul>
