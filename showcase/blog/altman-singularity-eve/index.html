@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「3年後の予測すらできない」―― Sam Altmanが語ったシンギュラリティ前夜の46分間 | TTJ Blog 083</title>
+<meta name="description" content="a16zのポッドキャストでOpenAI CEOのSam Altmanが語った46分を解説。「私たちはシンギュラリティの前夜にいる」——時間感覚の崩壊、暗号という炭鉱のカナリア、数学の突破と1万体のAgent Swarms、ルネサンスとデフレ、そして加速主義者が語る知能の上限と「幸せなペット」への批判まで。">
+<meta property="og:title" content="「3年後の予測すらできない」―― Sam Altmanが語ったシンギュラリティ前夜の46分間 | TTJ Blog 083">
+<meta property="og:description" content="「私たちはシンギュラリティの前夜にいる」。Altmanがa16zで語った、予測ホライズンの縮み、ポスト量子暗号への緊急移行、数学の突破、Agent Swarms、知能の上限。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/altman-singularity-eve/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1A1033;--hdr2:#4A2A7A;--hdr3:#E8A33D}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 083 · ON THE EVE OF THE SINGULARITY</p>
+<h1><span class="ja">「3年後の予測すらできない」―― Sam Altmanが語ったシンギュラリティ前夜の46分間</span><span class="en">"I Can't Even Predict Three Years Out" — Sam Altman's 46 Minutes on the Eve of the Singularity</span></h1>
+<p class="sub"><span class="ja">「私たちはシンギュラリティの前夜にいる」。2026年12月6日公開のa16zポッドキャストで、OpenAI CEOのSam AltmanがBen HorowitzとErik Torenbergを相手に語った46分。予測ホライズンの縮み、ポスト量子暗号への緊急移行、数学の突破、Agent Swarms、そして知能の上限までを読み解く。</span><span class="en">"We are on the eve of the singularity." In a 46-minute a16z podcast released on December 6, 2026, OpenAI CEO Sam Altman sat down with Ben Horowitz and Erik Torenberg. We unpack the shrinking prediction horizon, the urgent migration to post-quantum cryptography, the math breakthrough, agent swarms, and a cap on intelligence.</span></p>
+<p class="meta"><span class="ja">2026年12月7日</span><span class="en">December 7, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">「私たちはシンギュラリティの前夜にいる」。</span><span class="en">"We are on the eve of the singularity."</span></p>
+<p><span class="ja">2026年12月6日に公開されたa16zのポッドキャスト（全46分）で、OpenAI CEOのSam Altmanは冒頭からそう言い切り、対談の後半でも同じ言葉を繰り返した。司会のBen HorowitzとErik Torenbergを相手に語られたのは、単なるAIの未来予測ではない。技術が人間の予測能力を追い越し始めた瞬間の、極めて具体的で率直な現在地の報告だった。</span><span class="en">In the 46-minute a16z podcast released on December 6, 2026, OpenAI CEO Sam Altman said exactly that at the outset — and repeated the same words in the latter half of the conversation. What he laid out, speaking with hosts Ben Horowitz and Erik Torenberg, was no mere forecast of AI's future. It was a remarkably concrete and candid report from the present: the moment when technology began to outrun humanity's ability to predict.</span></p>
+<figure><svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="シンギュラリティ前夜の全体構造図">
+<rect x="10" y="8" width="740" height="138" rx="12" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+<text x="26" y="38" font-size="14" font-weight="700" fill="currentColor">上層：技術エンジン</text>
+<text x="196" y="38" font-size="10.5" fill="#8a93a6">TOP LAYER — THE ENGINE</text>
+<rect x="24" y="52" width="226" height="80" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="137" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">数学の突破</text>
+<text x="137" y="110" text-anchor="middle" font-size="10.5" fill="#8a93a6">The math breakthrough</text>
+<rect x="267" y="52" width="226" height="80" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="380" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Agent Swarms（エージェント群）</text>
+<text x="380" y="110" text-anchor="middle" font-size="10.5" fill="#8a93a6">Agent swarms</text>
+<rect x="510" y="52" width="226" height="80" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="623" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">千年の科学を1年に</text>
+<text x="623" y="110" text-anchor="middle" font-size="10.5" fill="#8a93a6">A millennium of science in a year</text>
+<line x1="380" y1="148" x2="380" y2="160" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="372,158 388,158 380,170" fill="#8a93a6"/>
+<rect x="10" y="172" width="740" height="138" rx="12" fill="none" stroke="#3E7CB1" stroke-width="2.5"/>
+<text x="26" y="202" font-size="14" font-weight="700" fill="currentColor">中層：社会への波及</text>
+<text x="196" y="202" font-size="10.5" fill="#8a93a6">MIDDLE LAYER — RIPPLES THROUGH SOCIETY</text>
+<rect x="24" y="216" width="226" height="80" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="137" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">暗号は炭鉱のカナリア</text>
+<text x="137" y="274" text-anchor="middle" font-size="10.5" fill="#8a93a6">Crypto: the canary in the coal mine</text>
+<rect x="267" y="216" width="226" height="80" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="380" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">ルネサンスとデフレ</text>
+<text x="380" y="274" text-anchor="middle" font-size="10.5" fill="#8a93a6">Renaissance &amp; deflation</text>
+<rect x="510" y="216" width="226" height="80" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="623" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">ロボットの転機</text>
+<text x="623" y="274" text-anchor="middle" font-size="10.5" fill="#8a93a6">Robotics' turning point</text>
+<line x1="380" y1="312" x2="380" y2="324" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="372,322 388,322 380,334" fill="#8a93a6"/>
+<rect x="10" y="336" width="740" height="126" rx="12" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<text x="26" y="366" font-size="14" font-weight="700" fill="currentColor">下層：ガードレール</text>
+<text x="196" y="366" font-size="10.5" fill="#8a93a6">BOTTOM LAYER — GUARDRAILS</text>
+<rect x="24" y="380" width="226" height="68" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="137" y="410" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">共通の制限</text>
+<text x="137" y="431" text-anchor="middle" font-size="10.5" fill="#8a93a6">Common limits</text>
+<rect x="267" y="380" width="226" height="68" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="380" y="410" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">知能の上限</text>
+<text x="380" y="431" text-anchor="middle" font-size="10.5" fill="#8a93a6">A cap on intelligence</text>
+<rect x="510" y="380" width="226" height="68" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="623" y="410" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">「幸せなペット」批判</text>
+<text x="623" y="431" text-anchor="middle" font-size="10.5" fill="#8a93a6">Rejecting the "happy pet" deal</text>
+</svg><figcaption><span class="ja">図1：シンギュラリティ前夜の全体構造。技術エンジンが社会へ波及し、その下でガードレールをどう敷くかが問われている。</span><span class="en">Figure 1: The whole structure of the eve of the singularity — the engine of technology rippling into society, and beneath it, the question of how to lay the guardrails.</span></figcaption></figure>
+<h2 class="ja">時間感覚の崩壊と「炭鉱のカナリア」</h2><h2 class="en">The Collapse of Time Sense — and the "Canary in the Coal Mine"</h2>
+<p><span class="ja">Altmanが「シンギュラリティを生きる中で最も奇妙な体験」として挙げたのは、時間の感覚がおかしくなったことだという。2000年には2020年の世界を、2020年には2025年の世界を予測できた。しかし今、彼は「2029年について自信のある予測ができない」と認める。</span><span class="en">"The strangest experience of living through the singularity," Altman said, is that his sense of time has gone strange. In 2000, he could predict the world of 2020; in 2020, he could predict the world of 2025. But now, he admits, he cannot make a confident prediction about 2029.</span></p>
+<p><span class="ja">この急速な変化が最初に現実の脅威として現れうる領域として、Altmanは暗号を挙げた。「数学が得意なモデルが、現行の暗号システムの深刻な欠陥を見つけると予想する」。差し迫った危機の存在を知っているわけではないとしつつも、ポスト量子暗号への移行を「今すぐ緊急に」始めるべきだと強調する。彼にとって暗号は、来るべき変化を告げる「炭鉱のカナリア（前兆）」なのだ。</span><span class="en">As the first domain where this rapid change could surface as a real-world threat, Altman pointed to cryptography. "I expect models that are very good at math to find serious flaws in current cryptographic systems." While saying he knows of no imminent crisis, he stressed that the migration to post-quantum cryptography should begin "now, with urgency." For him, cryptography is the "canary in the coal mine" — the early warning of the change to come.</span></p>
+<h2 class="ja">数学の突破、1万体のエージェント、そして「千年の科学」</h2><h2 class="en">The Math Breakthrough, 10,000 Agents, and "a Thousand Years of Science"</h2>
+<p><span class="ja">なぜ暗号が前兆となりうるのか。背景には、AIの数学的能力と問題解決手法の劇的な飛躍がある。</span><span class="en">Why could cryptography serve as the canary? Behind it lies a dramatic leap in AI's mathematical ability and in its methods of solving problems.</span></p>
+<p><span class="ja">Altmanは「数学は今年もっとも進歩した分野かもしれない」と振り返る。人間の数学者と異なり、機械は証明のエレガントさに縛られない。数時間で膨大なLean形式検証を吐き出すことができる。対談では1000万行超という規模感にも言及された（字幕からは発言者の特定に至っていない）。</span><span class="en">"Math may be the field with the most progress this year," Altman reflected. Unlike human mathematicians, machines are not bound by the elegance of a proof. They can spit out enormous volumes of Lean formal verification in a matter of hours. A scale of more than ten million lines was also mentioned in the conversation (the subtitles alone do not settle who said that number).</span></p>
+<p><span class="ja">さらに注目すべきは、スケーリング則の「根本的に新しい追加のベクトル」として語られた「Agent Swarms」だ。同じ問題に対して1万体のエージェントが、リーダーもエゴも持たずに協調して取り組む。有望でないアイデアを潔く捨てられる点は、1万人の人間を集めても実現できない強みだという。</span><span class="en">Even more noteworthy is what he described as a "fundamentally new and additional vector" of the scaling laws: "Agent Swarms." Ten thousand agents — with no leader and no ego — coordinate on the same problem. Their readiness to cleanly discard unpromising ideas is a strength that even ten thousand humans gathered together could never achieve, he said.</span></p>
+<p><span class="ja">大量の計算とデータループを備えた次世代モデルは、小さなもの（新しいゲーム）から大規模なもの（宇宙エレベーターやナノボット）まで、「以前は不可能だった発明・発見」をもたらす。司会のHorowitzが提示し、Altmanも自身の言葉で再述した「千年の科学、あるいは百年の科学を1年に」という枠組みは、こうした技術的基盤の上に成り立っている。</span><span class="en">Next-generation models, equipped with massive compute and data loops, will bring "inventions and discoveries that were impossible before" — from small things (a new game) to vast ones (space elevators and nanobots). The framing of "a thousand years of science — or a hundred years of science — in a single year," proposed by host Horowitz and restated by Altman in his own words, rests on exactly this technical foundation.</span></p>
+<figure><img src="img/model-3d.webp" alt="シンギュラリティ前夜をイメージした3Dジオラマ"><figcaption><span class="ja">図2：夜明け前の街と、上昇するエージェントの群れ。手前の小鳥は「炭鉱のカナリア」。</span><span class="en">Figure 2: A town before dawn and a rising swarm of agents; the small bird in front is the "canary in the coal mine."</span></figcaption></figure>
+<h2 class="ja">産業革命ではなく「ルネサンス」、そして大規模なデフレ</h2><h2 class="en">Not an Industrial Revolution but a "Renaissance" — and Massive Deflation</h2>
+<p><span class="ja">この変化は社会と経済をどう塗り替えるのか。Altmanは、起きていることは産業革命よりも「ルネサンス」に似ていると見る。</span><span class="en">How will this change repaint society and the economy? What is happening, Altman believes, resembles a Renaissance more than an Industrial Revolution.</span></p>
+<p><span class="ja">経済面では「AIは大規模にデフレ的」であり、GDPは下がるかもしれないが、実質的な生活の質は大きく上がるという見立てを示した。20〜30年後の人々は、現代の人間が風邪で5日間も苦しんだり、片道1時間半かけて通勤したりしていたことを信じられないだろうと語る。</span><span class="en">On the economy, his view is that "AI is massively deflationary": GDP may go down, but the effective quality of people's lives will rise a great deal. People twenty or thirty years from now, he said, will not believe that we used to suffer through a cold for five days, or commute an hour and a half each way.</span></p>
+<p><span class="ja">また、投資の世界にも地殻変動が起きている。司会のHorowitzは「良い株は売るな」という従来の常識が通用した時代は終わりつつあると指摘した。Altmanもこれに同意し、今は魅力的に見える分野であっても急速に消えうると補足している。</span><span class="en">The world of investing is undergoing a tectonic shift as well. Host Horowitz pointed out that the era when the conventional wisdom — "don't sell good stocks" — held sway is coming to an end. Altman agreed, adding that even fields that look attractive today can disappear rapidly.</span></p>
+<p><span class="ja">物理世界への広がりについては、ロボットの転機が語られた。かつて「ChatGPTモーメント」が成立したのは、人々が実際に対話できたことで「本物だ」と信頼できたからである。ロボットにおいても同様に、指示を出してそれが実行される様子を目の当たりにできる対話的なデモが、社会的な転換点になるという。</span><span class="en">On the expansion into the physical world, he spoke of a turning point for robotics. The "ChatGPT moment" worked because people could actually interact with it and trust that it was real. For robots, too, an interactive demonstration — where you can give an instruction and watch it carried out before your eyes — will be the social tipping point, he said.</span></p>
+<h2 class="ja">加速主義者が語る「知能の上限」と「幸せなペット」への違和感</h2><h2 class="en">An Accelerationist on a "Cap on Intelligence" — and His Unease with the "Happy Pet"</h2>
+<p><span class="ja">驚くべきは、自らを「生まれながらの技術加速主義者」と称するAltmanが、明確なブレーキの必要性を語っている点だ。</span><span class="en">What is striking is that Altman — who calls himself a "natural-born tech accelerationist" — speaks clearly of the need for brakes.</span></p>
+<p><span class="ja">フルRSI（再帰的自己改善）のボタンを押しても何も起きないと断言できるほどの確信はないと率直に認め、「共通の制限が必要になる」と述べる。さらに、「人間に対してモデルがどれだけ賢くなれるか、社会として上限を設けることになるだろう」とまで踏み込んだ。その際に守るべき原則は2つ。「人々が未来の主導権を握り続けること」と、「権力の過度な集中を防ぐこと」である。</span><span class="en">He candidly admits that his confidence that pressing the button on full RSI (recursive self-improvement) would cause nothing to go wrong is not high, and states that "we are going to need common limits." He went further: society will likely set a limit on how smart models can become relative to people. Two principles must be upheld in doing so: that "people always need to be in control of the future," and that excessive concentration of power must be prevented.</span></p>
+<p><span class="ja">この原則は、彼が抱く現在のAI業界への強い違和感とも直結している。Altmanは、業界の売り文句が「物質的な豊かさと引き換えに、自由と主体性を渡せ」という構図になっていることを問題視し、そこに含まれる「幸せなペットになれる」という含意はひどいと切り捨てた。</span><span class="en">These principles connect directly to his strong unease with the current AI industry. Altman criticized the industry's pitch for taking the shape of "we will give you material wealth in exchange for your freedom and agency," and dismissed the implication it carries — "you can be a happy pet" — as horrible.</span></p>
+<p><span class="ja">私たちが目指すべきは、AIに管理される受動的な豊かさではない。人々がAIを使って貢献し、自ら価値を生み出せる世界を具体的に見せていくこと――シンギュラリティ前夜に立つAltmanの言葉は、技術の加速そのものと同じくらい、人間の主体性をどう守り抜くかという問いを重く突きつけている。</span><span class="en">What we should aim for is not a passive abundance managed by AI. It is to concretely show a world where people use AI to contribute and create value themselves. Standing on the eve of the singularity, Altman's words press a weighty question — as much about how to protect human agency as about the acceleration of technology itself.</span></p>
+<figure><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="予測ホライズンの縮みのタイムライン">
+<text x="20" y="62" font-size="15" font-weight="700" fill="currentColor">2000年 → 2020年</text>
+<rect x="190" y="40" width="380" height="24" fill="none" stroke="#C9A227" stroke-width="2"/>
+<text x="190" y="88" font-size="12.5" font-weight="700" fill="currentColor">20年先を予測できた</text>
+<text x="330" y="88" font-size="10.5" fill="#8a93a6">We could predict 20 years ahead</text>
+<text x="20" y="147" font-size="15" font-weight="700" fill="currentColor">2020年 → 2025年</text>
+<rect x="190" y="125" width="240" height="24" fill="none" stroke="#C9A227" stroke-width="2"/>
+<text x="190" y="173" font-size="12.5" font-weight="700" fill="currentColor">5年先を予測できた</text>
+<text x="322" y="173" font-size="10.5" fill="#8a93a6">We could predict 5 years ahead</text>
+<text x="20" y="232" font-size="15" font-weight="700" fill="currentColor">2026年 → 2029年</text>
+<rect x="190" y="210" width="110" height="24" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<text x="252" y="229" text-anchor="middle" font-size="15" font-weight="700" fill="#B3402A">？</text>
+<text x="190" y="258" font-size="12.5" font-weight="700" fill="currentColor">3年先すら予測できない</text>
+<text x="352" y="258" font-size="10.5" fill="#8a93a6">We can't even predict 3 years ahead</text>
+</svg><figcaption><span class="ja">図3：予測ホライズンの縮み。見通せる未来の長さそのものが、急速に短くなっている。</span><span class="en">Figure 3: The shrinking prediction horizon — the length of future we can see is itself contracting rapidly.</span></figcaption></figure>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>予測できない時代に、ブレーキと主導権だけは手放すな。</span><span class="en"><strong>Editor's One-Liner:</strong> In an age you cannot predict, hold on to the brakes and the steering wheel.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">a16z ポッドキャスト「Sam Altman on Why The Future is Getting Harder to Predict」（YouTube、2026年12月6日公開、46分。本記事の題材）</span><span class="en">a16z podcast, "Sam Altman on Why The Future is Getting Harder to Predict" (YouTube, released December 6, 2026, 46 minutes; the subject of this article)</span> <a href="https://youtu.be/oXqDllZfe5g">youtu.be</a></li>
+<li><span class="ja">関連記事：<a href="../pq-inventory-first/">Blog 079 ― ポスト量子暗号への移行は「棚卸し」から（実務編）</a>／<a href="../p-bqp-explained/">Blog 080 ― P=BQPの理論解説（理論編）</a>／<a href="../pacing-frontier-loss/">Blog 078 ― フロンティアの歩調をどう測るか（カプラン）</a></span><span class="en">Related: <a href="../pq-inventory-first/">Blog 079 — Post-Quantum Migration Starts with an Inventory (the practical guide)</a> / <a href="../p-bqp-explained/">Blog 080 — P = BQP, Explained (the theory guide)</a> / <a href="../pacing-frontier-loss/">Blog 078 — Pacing the Frontier (Kaplan)</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 083 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../influencer-dead-artisan-age/">Blog 082 ― インフルエンサーは死んだ ― Dan Koeが説く『職人の時代』と、アイデアの博物館の作り方</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../influencer-dead-artisan-age/">Blog 082 — The Influencer Is Dead — Dan Koe on the Age of the Artisan and How to Build an Idea Museum</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
