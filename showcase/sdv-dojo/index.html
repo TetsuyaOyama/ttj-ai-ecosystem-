@@ -872,6 +872,13 @@ html[data-theme="dark"] .ns-card{background:linear-gradient(160deg,#151515,#2828
 html[data-theme="dark"] body.nav-open #scrim{background:rgba(0,0,0,.6);}
 /* 講義の本文は明朝系の端末内フォントを優先（図・表・ボタン・入力欄は従来のゴシック系のまま） */
 html[data-theme="dark"] section.sdv-chapter > p,html[data-theme="dark"] #hero .lede,html[data-theme="dark"] .intro li{font-family:Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;}
+/* ==== scene-art（挿絵） ==== */
+.scene-art { --scene-accent: var(--accent-fill, #D9B84A); margin: 1.4rem 0; padding: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; background: #151515; border: 1px solid rgba(244,242,236,.18); border-top: 2px solid var(--scene-accent); border-radius: 12px; }
+.scene-art svg { display: block; width: 100%; max-width: 100%; height: auto; }
+.scene-art figcaption { margin: 0; padding: .45rem .85rem .55rem; font-size: .78rem; line-height: 1.5; letter-spacing: .02em; color: #B0AEA5; background: #1F1F1E; border-top: 1px solid rgba(244,242,236,.10); text-align: left; }
+.scene-art .scene-tag { display: inline-block; margin-right: .6em; padding: 0 .5em; font-size: .7rem; letter-spacing: .12em; line-height: 1.5; color: var(--scene-accent); border: 1px solid var(--scene-accent); border-radius: 3px; vertical-align: .05em; }
+@media print { .scene-art { margin: .8rem 0; break-inside: avoid; page-break-inside: avoid; background: #fff; border: 1px solid #999; box-shadow: none; } .scene-art figcaption { background: #fff; color: #222; border-top: 1px solid #bbb; } .scene-art .scene-tag { color: #222; border-color: #222; } }
+/* ==== /scene-art ==== */
 </style>
 <script>
 /* 章内リンク（#…）の移動：ブラウザ任せのフラグメント移動ではなく、ここで移動先を指定して動かす。
@@ -1057,6 +1064,285 @@ html[data-theme="dark"] section.sdv-chapter > p,html[data-theme="dark"] #hero .l
   <p class="byline">通信の講義室 ― eSIM・IoT 実務大全（全55章）　公開版 v2.1</p>
   <aside class="intro" aria-label="この章で分かること"><div class="intro-h"><b>この章で分かること</b><span class="mins">所要時間の目安　約5分</span></div><ul><li>本教材の読み方と、色の文法（旧方式＝夕日色、新方式＝ティール）</li><li>移動通信の実務の本質が「移行」であること</li><li>全55章（14部）の構成と、公開規格だけで書かれた教材の約束事</li></ul></aside>
   <p class="lede">IoT通信のサポートに携わる技術者のための独習室。移動通信の仕事の本質は「移行」——古い網は沈み、新しい網が立ち上がり、その狭間で機器は動き続ける。本教材では全編を通じて<span class="old-t">旧方式を夕日色</span>、<span class="new-t">新方式をティール</span>で示す。色の文法を先に覚えてほしい。</p>
+<figure class="scene-art" data-art="sdv-dojo-01"><svg viewBox="0 0 960 400" role="img" aria-label="夜明け前の高速道路を、1 台の車が走る。沿道には基地局の柱が並び、車の上には電波の輪が描かれている。" data-aria-en="A single car drives along a pre-dawn highway lined with base-station masts, with arcs of radio waves drawn above the car." stroke-linejoin="round" stroke-linecap="round">
+<defs><filter id="sdv-dojo-01-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter><linearGradient id="sdv-dojo-01-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151515"/><stop offset="0.4" stop-color="#1F1F1E"/><stop offset="0.52" stop-color="#7A6518"/><stop offset="0.6" stop-color="#D9B84A"/></linearGradient><radialGradient id="sdv-dojo-01-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.5"/><stop offset=".45" stop-color="#F2E2A6" stop-opacity="0.2"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0"/></radialGradient><radialGradient id="sdv-dojo-01-bcn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.95"/><stop offset=".45" stop-color="#F2E2A6" stop-opacity="0.35"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0"/></radialGradient><radialGradient id="sdv-dojo-01-lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.8"/><stop offset=".45" stop-color="#F2E2A6" stop-opacity="0.25"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0"/></radialGradient><radialGradient id="sdv-dojo-01-tl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.85"/><stop offset=".45" stop-color="#F2E2A6" stop-opacity="0.3"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="960" height="400" fill="url(#sdv-dojo-01-sky)"/>
+<ellipse cx="480" cy="226" rx="420" ry="70" fill="url(#sdv-dojo-01-glow)"/>
+<circle cx="310.8" cy="71.2" r="0.6" fill="#F4F2EC" opacity="0.34"/>
+<circle cx="148.6" cy="85.2" r="0.7" fill="#F4F2EC" opacity="0.34"/>
+<circle cx="191.5" cy="13.6" r="0.7" fill="#F4F2EC" opacity="0.43"/>
+<circle cx="780" cy="61.7" r="1" fill="#F4F2EC" opacity="0.52"/>
+<circle cx="335.4" cy="25" r="0.8" fill="#F4F2EC" opacity="0.46"/>
+<circle cx="372.9" cy="67.5" r="0.7" fill="#F4F2EC" opacity="0.36"/>
+<circle cx="798.5" cy="53.5" r="0.6" fill="#F4F2EC" opacity="0.59"/>
+<circle cx="637.4" cy="33.5" r="0.7" fill="#F4F2EC" opacity="0.3"/>
+<circle cx="775.5" cy="97" r="0.8" fill="#F4F2EC" opacity="0.35"/>
+<circle cx="16.7" cy="43.8" r="1" fill="#F4F2EC" opacity="0.26"/>
+<circle cx="93.7" cy="18" r="0.7" fill="#F4F2EC" opacity="0.4"/>
+<circle cx="474.1" cy="65.7" r="0.8" fill="#F4F2EC" opacity="0.35"/>
+<circle cx="91.1" cy="38.9" r="0.7" fill="#F4F2EC" opacity="0.31"/>
+<circle cx="423.7" cy="63.7" r="0.8" fill="#F4F2EC" opacity="0.28"/>
+<circle cx="721" cy="71.6" r="0.8" fill="#F4F2EC" opacity="0.5"/>
+<circle cx="820.7" cy="11.6" r="0.7" fill="#F4F2EC" opacity="0.33"/>
+<circle cx="313" cy="93.7" r="0.8" fill="#F4F2EC" opacity="0.58"/>
+<circle cx="259.2" cy="22.5" r="0.6" fill="#F4F2EC" opacity="0.42"/>
+<circle cx="448.7" cy="21.1" r="0.6" fill="#F4F2EC" opacity="0.32"/>
+<circle cx="600.5" cy="36.4" r="1" fill="#F4F2EC" opacity="0.4"/>
+<circle cx="248.4" cy="46.3" r="0.8" fill="#F4F2EC" opacity="0.47"/>
+<circle cx="528.4" cy="99.5" r="0.6" fill="#F4F2EC" opacity="0.59"/>
+<circle cx="391.5" cy="54.3" r="0.8" fill="#F4F2EC" opacity="0.49"/>
+<circle cx="48.2" cy="51.4" r="0.8" fill="#F4F2EC" opacity="0.34"/>
+<circle cx="574" cy="78.4" r="1" fill="#F4F2EC" opacity="0.49"/>
+<circle cx="533.1" cy="43.1" r="1" fill="#F4F2EC" opacity="0.27"/>
+<path d="M80 120L270 120" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M110 128L210 128" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M650 104L870 104" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M680 112L790 112" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M0 232 L0 204 L120 194 L260 214 L400 202 L520 218 L660 200 L800 216 L960 198 L960 232 Z" fill="#2A2926"/>
+<rect x="0" y="220" width="15" height="10" fill="#232321" opacity="0.9"/>
+<rect x="17" y="216" width="13" height="14" fill="#232321" opacity="0.9"/>
+<rect x="19" y="219" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="32" y="210" width="8" height="20" fill="#232321" opacity="0.9"/>
+<rect x="34" y="213" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="42" y="213" width="9" height="17" fill="#232321" opacity="0.9"/>
+<rect x="44" y="216" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="53" y="215" width="10" height="15" fill="#232321" opacity="0.9"/>
+<rect x="65" y="223" width="16" height="7" fill="#232321" opacity="0.9"/>
+<rect x="83" y="225" width="13" height="5" fill="#232321" opacity="0.9"/>
+<rect x="85" y="228" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="98" y="221" width="10" height="9" fill="#232321" opacity="0.9"/>
+<rect x="110" y="216" width="12" height="14" fill="#232321" opacity="0.9"/>
+<rect x="124" y="211" width="13" height="19" fill="#232321" opacity="0.9"/>
+<rect x="139" y="214" width="17" height="16" fill="#232321" opacity="0.9"/>
+<rect x="158" y="220" width="18" height="10" fill="#232321" opacity="0.9"/>
+<rect x="178" y="217" width="17" height="13" fill="#232321" opacity="0.9"/>
+<rect x="180" y="220" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="197" y="221" width="11" height="9" fill="#232321" opacity="0.9"/>
+<rect x="199" y="224" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="210" y="214" width="16" height="16" fill="#232321" opacity="0.9"/>
+<rect x="212" y="217" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="228" y="213" width="16" height="17" fill="#232321" opacity="0.9"/>
+<rect x="230" y="216" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="246" y="225" width="12" height="5" fill="#232321" opacity="0.9"/>
+<rect x="248" y="228" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="260" y="211" width="9" height="19" fill="#232321" opacity="0.9"/>
+<rect x="262" y="214" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="271" y="213" width="9" height="17" fill="#232321" opacity="0.9"/>
+<rect x="273" y="216" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="282" y="214" width="17" height="16" fill="#232321" opacity="0.9"/>
+<rect x="301" y="210" width="8" height="20" fill="#232321" opacity="0.9"/>
+<rect x="303" y="213" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="311" y="219" width="14" height="11" fill="#232321" opacity="0.9"/>
+<rect x="313" y="222" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="327" y="210" width="14" height="20" fill="#232321" opacity="0.9"/>
+<rect x="329" y="213" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="343" y="216" width="18" height="14" fill="#232321" opacity="0.9"/>
+<rect x="363" y="212" width="18" height="18" fill="#232321" opacity="0.9"/>
+<rect x="365" y="215" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="383" y="219" width="13" height="11" fill="#232321" opacity="0.9"/>
+<rect x="398" y="211" width="10" height="19" fill="#232321" opacity="0.9"/>
+<rect x="566" y="221" width="15" height="9" fill="#232321" opacity="0.9"/>
+<rect x="568" y="224" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="583" y="217" width="10" height="13" fill="#232321" opacity="0.9"/>
+<rect x="585" y="220" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="595" y="221" width="17" height="9" fill="#232321" opacity="0.9"/>
+<rect x="597" y="224" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="614" y="221" width="9" height="9" fill="#232321" opacity="0.9"/>
+<rect x="616" y="224" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="625" y="212" width="9" height="18" fill="#232321" opacity="0.9"/>
+<rect x="627" y="215" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="636" y="212" width="11" height="18" fill="#232321" opacity="0.9"/>
+<rect x="638" y="215" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="649" y="213" width="18" height="17" fill="#232321" opacity="0.9"/>
+<rect x="669" y="223" width="16" height="7" fill="#232321" opacity="0.9"/>
+<rect x="687" y="215" width="10" height="15" fill="#232321" opacity="0.9"/>
+<rect x="699" y="219" width="15" height="11" fill="#232321" opacity="0.9"/>
+<rect x="716" y="224" width="18" height="6" fill="#232321" opacity="0.9"/>
+<rect x="718" y="227" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="736" y="211" width="13" height="19" fill="#232321" opacity="0.9"/>
+<rect x="751" y="217" width="13" height="13" fill="#232321" opacity="0.9"/>
+<rect x="766" y="216" width="15" height="14" fill="#232321" opacity="0.9"/>
+<rect x="783" y="217" width="16" height="13" fill="#232321" opacity="0.9"/>
+<rect x="801" y="221" width="17" height="9" fill="#232321" opacity="0.9"/>
+<rect x="820" y="220" width="12" height="10" fill="#232321" opacity="0.9"/>
+<rect x="834" y="217" width="10" height="13" fill="#232321" opacity="0.9"/>
+<rect x="846" y="222" width="14" height="8" fill="#232321" opacity="0.9"/>
+<rect x="848" y="225" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="862" y="210" width="10" height="20" fill="#232321" opacity="0.9"/>
+<rect x="874" y="222" width="15" height="8" fill="#232321" opacity="0.9"/>
+<rect x="891" y="214" width="17" height="16" fill="#232321" opacity="0.9"/>
+<rect x="893" y="217" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="910" y="210" width="14" height="20" fill="#232321" opacity="0.9"/>
+<rect x="912" y="213" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="926" y="214" width="11" height="16" fill="#232321" opacity="0.9"/>
+<rect x="939" y="221" width="15" height="9" fill="#232321" opacity="0.9"/>
+<rect x="941" y="224" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="956" y="223" width="17" height="7" fill="#232321" opacity="0.9"/>
+<rect x="958" y="226" width="2" height="2.4" fill="#F2E2A6" opacity="0.8"/>
+<rect x="0" y="214" width="960" height="186" fill="#1F1F1E"/>
+<path d="M0 214L960 214" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.5"/>
+<path d="M-1080 604 L2040 604 L506 220.5 L454 220.5 Z" fill="#2A2926"/>
+<path d="M-1080 604L454 220.5" fill="none" stroke="#F4F2EC" stroke-width="1.6" opacity="0.8"/>
+<path d="M2040 604L506 220.5" fill="none" stroke="#F4F2EC" stroke-width="1.6" opacity="0.8"/>
+<path d="M220 409L317.5 335.9" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M381 288.3L399.4 274.5" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M418.8 259.9L426.4 254.2" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M435.7 247.2L439.8 244.1" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M448 238L450.2 236.3" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M454.9 232.8L456.3 231.8" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M459.4 229.4L460.3 228.7" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M462.5 227.1L463.2 226.6" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M464.8 225.4L465.3 225" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M466.6 224.1L467 223.8" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M468 223L468.3 222.8" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M469.1 222.2L469.4 222" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M740 409L642.5 335.9" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M579 288.3L560.6 274.5" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M541.2 259.9L533.6 254.2" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M524.3 247.2L520.2 244.1" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M512 238L509.8 236.3" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M505.1 232.8L503.7 231.8" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M500.6 229.4L499.7 228.7" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M497.5 227.1L496.8 226.6" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M495.2 225.4L494.7 225" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M493.4 224.1L493 223.8" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M492 223L491.7 222.8" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M490.9 222.2L490.6 222" fill="none" stroke="#F2E2A6" stroke-width="1.4" opacity="0.6"/>
+<path d="M-1017.6 422L448.8 218.3" fill="none" stroke="#B0AEA5" stroke-width="1.2" opacity="0.7"/>
+<path d="M-1017.6 349.2L448.8 216.8" fill="none" stroke="#B0AEA5" stroke-width="1.2" opacity="0.7"/>
+<path d="M-768 474L-768 318" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M-54.9 325.4L-54.9 258.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M139.6 284.9L139.6 242.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M230.4 266L230.4 234.8" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M282.9 255.1L282.9 230.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M317.2 247.9L317.2 227.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M341.3 242.9L341.3 225.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M359.2 239.2L359.2 224.1" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M384 234L384 222" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M400.3 230.6L400.3 220.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M411.9 228.2L411.9 219.7" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M420.6 226.4L420.6 219" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M427.3 225L427.3 218.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M432.6 223.9L432.6 217.9" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M437 223L437 217.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M440.6 222.2L440.6 217.3" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M1977.6 422L511.2 218.3" fill="none" stroke="#B0AEA5" stroke-width="1.2" opacity="0.7"/>
+<path d="M1977.6 349.2L511.2 216.8" fill="none" stroke="#B0AEA5" stroke-width="1.2" opacity="0.7"/>
+<path d="M1728 474L1728 318" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M1014.9 325.4L1014.9 258.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M820.4 284.9L820.4 242.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M729.6 266L729.6 234.8" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M677.1 255.1L677.1 230.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M642.8 247.9L642.8 227.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M618.7 242.9L618.7 225.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M600.8 239.2L600.8 224.1" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M576 234L576 222" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M559.7 230.6L559.7 220.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M548.1 228.2L548.1 219.7" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M539.4 226.4L539.4 219" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M532.7 225L532.7 218.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M527.4 223.9L527.4 217.9" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M523 223L523 217.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M519.4 222.2L519.4 217.3" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M704.5 249.5L704.5 36.7" fill="none" stroke="#F4F2EC" stroke-width="1"/>
+<rect x="692.3" y="41.5" width="5.7" height="21.3" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<rect x="711.2" y="41.5" width="5.7" height="21.3" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<ellipse cx="704.5" cy="29.6" rx="18.9" ry="18.9" fill="url(#sdv-dojo-01-bcn)"/>
+<circle cx="704.5" cy="29.6" r="1.7" fill="#F2E2A6"/>
+<path d="M701.5 29.6 a3 5 0 0 0 0 9" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.45"/>
+<path d="M698.5 27.6 a6 8 0 0 0 0 14" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.35"/>
+<path d="M695.5 25.6 a9 11 0 0 0 0 19" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.25"/>
+<path d="M342.8 235.7L342.8 105.7" fill="none" stroke="#F4F2EC" stroke-width="1"/>
+<rect x="335.3" y="108.6" width="3.5" height="13" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<rect x="346.8" y="108.6" width="3.5" height="13" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<ellipse cx="342.8" cy="101.3" rx="11.6" ry="11.6" fill="url(#sdv-dojo-01-bcn)"/>
+<circle cx="342.8" cy="101.3" r="1.4" fill="#F2E2A6"/>
+<path d="M345.8 101.3 a3 5 0 0 1 0 9" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.45"/>
+<path d="M348.8 99.3 a6 8 0 0 1 0 14" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.35"/>
+<path d="M351.8 97.3 a9 11 0 0 1 0 19" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.25"/>
+<path d="M617.2 235.7L617.2 105.7" fill="none" stroke="#F4F2EC" stroke-width="1"/>
+<rect x="609.7" y="108.6" width="3.5" height="13" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<rect x="621.3" y="108.6" width="3.5" height="13" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<ellipse cx="617.2" cy="101.3" rx="11.6" ry="11.6" fill="url(#sdv-dojo-01-bcn)"/>
+<circle cx="617.2" cy="101.3" r="1.4" fill="#F2E2A6"/>
+<path d="M614.2 101.3 a3 5 0 0 0 0 9" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.45"/>
+<path d="M611.2 99.3 a6 8 0 0 0 0 14" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.35"/>
+<path d="M608.2 97.3 a9 11 0 0 0 0 19" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.25"/>
+<path d="M568.2 227.9L568.2 144.4" fill="none" stroke="#F4F2EC" stroke-width="1"/>
+<rect x="563.4" y="146.2" width="2.2" height="8.4" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<rect x="570.8" y="146.2" width="2.2" height="8.4" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<ellipse cx="568.2" cy="141.6" rx="8" ry="8" fill="url(#sdv-dojo-01-bcn)"/>
+<circle cx="568.2" cy="141.6" r="1.4" fill="#F2E2A6"/>
+<path d="M565.2 141.6 a3 5 0 0 0 0 9" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.45"/>
+<path d="M562.2 139.6 a6 8 0 0 0 0 14" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.35"/>
+<path d="M559.2 137.6 a9 11 0 0 0 0 19" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.25"/>
+<path d="M421.2 223.3L421.2 167.6" fill="none" stroke="#F4F2EC" stroke-width="1"/>
+<rect x="418" y="168.8" width="1.5" height="5.6" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<rect x="422.9" y="168.8" width="1.5" height="5.6" fill="#2A2926" stroke="#B0AEA5" stroke-width="0.6"/>
+<ellipse cx="421.2" cy="165.7" rx="8" ry="8" fill="url(#sdv-dojo-01-bcn)"/>
+<circle cx="421.2" cy="165.7" r="1.4" fill="#F2E2A6"/>
+<path d="M424.2 165.7 a3 5 0 0 1 0 9" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.45"/>
+<path d="M427.2 163.7 a6 8 0 0 1 0 14" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.35"/>
+<path d="M430.2 161.7 a9 11 0 0 1 0 19" fill="none" stroke="#6F8FA8" stroke-width="1" opacity="0.25"/>
+<path d="M272 266L450.3 221.4" fill="none" stroke="#F2E2A6" stroke-width="1.6" opacity="0.7"/>
+<path d="M421.1 231.3L462.3 219.2" fill="none" stroke="#F2E2A6" stroke-width="1.6" opacity="0.7"/>
+<path d="M90 300.7L421.5 227" fill="none" stroke="#F2E2A6" stroke-width="1.6" opacity="0.7"/>
+<ellipse cx="768.9" cy="326.3" rx="150.9" ry="10" fill="url(#sdv-dojo-01-tl)"/>
+<path d="M700.3 304.3 L700.3 268.2 C 703.9 253.7 716.7 250.1 723.6 246.5 L814.2 246.5 Z" fill="none"/>
+<path d="M700.3 306.4 L700.3 266 Q 700.3 257.3 711.3 255.9 L826.5 255.9 Q 837.5 257.3 837.5 266 L837.5 306.4 Z" fill="#2A2926" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M711.3 255.9 L720.9 228.4 Q 722.2 217.6 736 217.6 L801.8 217.6 Q 815.5 217.6 816.9 228.4 L826.5 255.9 Z" fill="#232321" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M725 253 L733.2 228.4 L804.6 228.4 L812.8 253 Z" fill="#151515" stroke="#B0AEA5" stroke-width="1.2"/>
+<path d="M764.6 217.6 l2.9 -7.2 l7.2 7.2 Z" fill="#2A2926" stroke="#F4F2EC" stroke-width="1.2"/>
+<rect x="710.8" y="266" width="17.3" height="5.1" fill="#D9B84A" stroke="#F4F2EC" stroke-width="1" opacity="0.95"/>
+<rect x="809.6" y="266" width="17.3" height="5.1" fill="#D9B84A" stroke="#F4F2EC" stroke-width="1" opacity="0.95"/>
+<g filter="url(#sdv-dojo-01-blur)" opacity=".8">
+<rect x="710.8" y="266" width="17.3" height="5.1" fill="#D9B84A"/>
+<rect x="809.6" y="266" width="17.3" height="5.1" fill="#D9B84A"/>
+</g>
+<rect x="753" y="282.6" width="31.8" height="7.2" fill="#151515" stroke="#B0AEA5" stroke-width="1"/>
+<rect x="707.4" y="306.4" width="18.8" height="15.9" fill="#151515" stroke="#F4F2EC" stroke-width="1.6"/>
+<rect x="811.6" y="306.4" width="18.8" height="15.9" fill="#151515" stroke="#F4F2EC" stroke-width="1.6"/>
+<path d="M752.9 206.4 A16 16 0 0 1 784.9 206.4" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.55"/>
+<path d="M736.9 202.4 A32 32 0 0 1 800.9 202.4" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.4"/>
+<path d="M720.9 198.4 A48 48 0 0 1 816.9 198.4" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.25"/>
+<path d="M0 388 L0 400 L120 400 L160 392 Z" fill="#151515" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M0 0L0 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M40 0L40 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M80 0L80 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M120 0L120 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M160 0L160 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M200 0L200 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M240 0L240 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M280 0L280 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M320 0L320 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M360 0L360 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M400 0L400 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M440 0L440 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M480 0L480 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M520 0L520 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M560 0L560 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M600 0L600 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M640 0L640 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M680 0L680 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M720 0L720 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M760 0L760 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M800 0L800 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M840 0L840 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M880 0L880 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M920 0L920 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M960 0L960 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 0L6 0" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 40L3 40" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 80L3 80" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 120L6 120" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 160L3 160" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 200L3 200" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 240L6 240" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 280L3 280" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 320L3 320" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 360L6 360" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 400L3 400" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+</svg><figcaption data-caption-en="A night highway and its base stations"><span class="scene-tag">挿絵</span>夜の高速道路と基地局</figcaption></figure>
   <div class="legend">
     <span class="l-old"><i></i>旧規格・レガシー（沈みゆく側）</span>
     <span class="l-new"><i></i>新規格・IP/IMS世界（立ち上がる側）</span>
@@ -1361,6 +1647,126 @@ html[data-theme="dark"] section.sdv-chapter > p,html[data-theme="dark"] #hero .l
   <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="../core-network/ecall-report.html">eCallの一報（約2分）</a></p>
   <iframe src="../core-network/ecall-report.html?embed=1" title="アニメーション解説：eCallの一報" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
 </section>
+<figure class="scene-art" data-art="sdv-dojo-03"><svg viewBox="0 0 960 400" role="img" aria-label="夕暮れの空の下、車の屋根に付いたアンテナから電波の輪が広がり、遠い丘の上の鉄塔へ向かっていく。" data-aria-en="Under a dusk sky, radio-wave arcs spread from the antenna on a car roof toward a distant tower on a ridge." stroke-linejoin="round" stroke-linecap="round">
+<defs><filter id="sdv-dojo-03-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter><linearGradient id="sdv-dojo-03-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151515"/><stop offset="0.34" stop-color="#1F1F1E"/><stop offset="0.52" stop-color="#7A6518"/><stop offset="0.66" stop-color="#D9B84A"/></linearGradient><radialGradient id="sdv-dojo-03-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.5"/><stop offset=".45" stop-color="#F2E2A6" stop-opacity="0.2"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0"/></radialGradient><radialGradient id="sdv-dojo-03-bcn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.95"/><stop offset=".45" stop-color="#F2E2A6" stop-opacity="0.35"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="960" height="400" fill="url(#sdv-dojo-03-sky)"/>
+<ellipse cx="560" cy="262" rx="420" ry="100" fill="url(#sdv-dojo-03-glow)"/>
+<circle cx="80.2" cy="29" r="0.7" fill="#F4F2EC" opacity="0.39"/>
+<circle cx="440.6" cy="103.4" r="1" fill="#F4F2EC" opacity="0.41"/>
+<circle cx="793.9" cy="37.7" r="0.8" fill="#F4F2EC" opacity="0.53"/>
+<circle cx="209" cy="104.6" r="1" fill="#F4F2EC" opacity="0.51"/>
+<circle cx="735.7" cy="18.7" r="1" fill="#F4F2EC" opacity="0.49"/>
+<circle cx="618" cy="55.1" r="0.8" fill="#F4F2EC" opacity="0.38"/>
+<circle cx="939.3" cy="87.6" r="1" fill="#F4F2EC" opacity="0.31"/>
+<circle cx="172.1" cy="89.8" r="0.7" fill="#F4F2EC" opacity="0.57"/>
+<circle cx="751.2" cy="71.7" r="0.6" fill="#F4F2EC" opacity="0.56"/>
+<circle cx="409.9" cy="73.5" r="0.6" fill="#F4F2EC" opacity="0.58"/>
+<circle cx="418.4" cy="85.3" r="0.8" fill="#F4F2EC" opacity="0.43"/>
+<circle cx="786.7" cy="102" r="1" fill="#F4F2EC" opacity="0.49"/>
+<circle cx="328.6" cy="117.7" r="0.7" fill="#F4F2EC" opacity="0.48"/>
+<circle cx="426.7" cy="51.1" r="1" fill="#F4F2EC" opacity="0.31"/>
+<circle cx="700.7" cy="94.3" r="0.8" fill="#F4F2EC" opacity="0.33"/>
+<circle cx="557.7" cy="75.2" r="0.6" fill="#F4F2EC" opacity="0.39"/>
+<circle cx="8.8" cy="121" r="0.7" fill="#F4F2EC" opacity="0.26"/>
+<circle cx="662.7" cy="58.8" r="0.8" fill="#F4F2EC" opacity="0.32"/>
+<circle cx="358.5" cy="57.6" r="0.7" fill="#F4F2EC" opacity="0.34"/>
+<circle cx="492.6" cy="78.8" r="0.7" fill="#F4F2EC" opacity="0.39"/>
+<circle cx="273.9" cy="72.2" r="0.8" fill="#F4F2EC" opacity="0.34"/>
+<circle cx="831.9" cy="29.7" r="0.7" fill="#F4F2EC" opacity="0.29"/>
+<circle cx="575.7" cy="83.8" r="0.7" fill="#F4F2EC" opacity="0.53"/>
+<circle cx="435.1" cy="46.5" r="1" fill="#F4F2EC" opacity="0.47"/>
+<circle cx="464" cy="72.1" r="0.7" fill="#F4F2EC" opacity="0.59"/>
+<circle cx="606.2" cy="81.2" r="0.7" fill="#F4F2EC" opacity="0.48"/>
+<path d="M70 140L270 140" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M100 148L200 148" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M640 110L870 110" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M670 118L790 118" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M0 280 L0 236 L120 224 L240 246 L360 226 L480 250 L600 232 L720 252 L840 236 L960 248 L960 280 Z" fill="#2A2926"/>
+<path d="M0 236 L120 224 L240 246 L360 226 L480 250 L600 232 L720 252 L840 236 L960 248" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.3"/>
+<path d="M0 300 L0 268 L140 258 L300 280 L460 262 L620 284 L780 266 L960 278 L960 300 Z" fill="#232321"/>
+<path d="M700 262 L760 238 L800 238 L860 266 L860 300 L700 300 Z" fill="#232321"/>
+<path d="M777 150L764 238" fill="none" stroke="#F4F2EC" stroke-width="1.8"/>
+<path d="M783 150L796 238" fill="none" stroke="#F4F2EC" stroke-width="1.8"/>
+<path d="M777 150L783 150" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.8"/>
+<path d="M777 150L784.9 162.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M783 150L775.1 162.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M775.1 162.6L784.9 162.6" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.8"/>
+<path d="M775.1 162.6L786.7 175.1" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M784.9 162.6L773.3 175.1" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M773.3 175.1L786.7 175.1" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.8"/>
+<path d="M773.3 175.1L788.6 187.7" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M786.7 175.1L771.4 187.7" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M771.4 187.7L788.6 187.7" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.8"/>
+<path d="M771.4 187.7L790.4 200.3" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M788.6 187.7L769.6 200.3" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M769.6 200.3L790.4 200.3" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.8"/>
+<path d="M769.6 200.3L792.3 212.9" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M790.4 200.3L767.7 212.9" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M767.7 212.9L792.3 212.9" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.8"/>
+<path d="M767.7 212.9L794.1 225.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M792.3 212.9L765.9 225.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.7"/>
+<path d="M765.9 225.4L794.1 225.4" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.8"/>
+<rect x="768" y="156" width="6" height="20" fill="#2A2926" stroke="#F4F2EC" stroke-width="1.2"/>
+<rect x="777" y="156" width="6" height="20" fill="#2A2926" stroke="#F4F2EC" stroke-width="1.2"/>
+<rect x="786" y="156" width="6" height="20" fill="#2A2926" stroke="#F4F2EC" stroke-width="1.2"/>
+<path d="M780 150L780 130" fill="none" stroke="#F4F2EC" stroke-width="1.8"/>
+<ellipse cx="780" cy="130" rx="18" ry="18" fill="url(#sdv-dojo-03-bcn)"/>
+<circle cx="780" cy="130" r="2.6" fill="#F2E2A6"/>
+<rect x="0" y="300" width="960" height="100" fill="#1F1F1E"/>
+<path d="M-20 400 L-20 360 C 140 322 340 304 520 306 C 700 308 860 330 980 372 L980 400 Z" fill="#2A2926" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M60 374 C 200 340 360 328 520 330 C 680 330 820 346 930 380" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.5"/>
+<path d="M-20 400 L-20 384 C 140 350 340 334 520 334 C 700 336 860 352 980 392" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.35"/>
+<path d="M330 352 C 400 340 520 338 600 342 L610 360 C 540 358 420 358 322 372 Z" fill="#151515" stroke="#B0AEA5" stroke-width="1.4"/>
+<path d="M450 341L446 362" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.5"/>
+<path d="M194 344 L210 318 C 216 312 230 318 240 334 L254 346 Z" fill="#232321" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M212 322 C 218 318 228 322 234 334" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.8"/>
+<circle cx="222" cy="328" r="1.8" fill="#D9B84A"/>
+<path d="M244.9 289.2 A34 34 0 0 1 257.7 311.3" fill="none" stroke="#F2E2A6" stroke-width="1.6" opacity="0.85"/>
+<path d="M264.6 264 A66 66 0 0 1 289.4 306.8" fill="none" stroke="#F2E2A6" stroke-width="1.48" opacity="0.75"/>
+<path d="M285.6 237.2 A100 100 0 0 1 323 302.1" fill="none" stroke="#F2E2A6" stroke-width="1.36" opacity="0.65"/>
+<path d="M309 207.3 A138 138 0 0 1 360.7 296.8" fill="none" stroke="#6F8FA8" stroke-width="1.2400000000000002" opacity="0.55"/>
+<path d="M334.8 174.2 A180 180 0 0 1 402.2 290.9" fill="none" stroke="#6F8FA8" stroke-width="1.12" opacity="0.45"/>
+<path d="M363.1 137.9 A226 226 0 0 1 447.8 284.5" fill="none" stroke="#6F8FA8" stroke-width="1.0" opacity="0.35"/>
+<g filter="url(#sdv-dojo-03-blur)" opacity=".6">
+<circle cx="222" cy="328" r="4" fill="#D9B84A"/>
+</g>
+<path d="M0 0L0 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M40 0L40 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M80 0L80 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M120 0L120 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M160 0L160 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M200 0L200 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M240 0L240 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M280 0L280 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M320 0L320 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M360 0L360 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M400 0L400 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M440 0L440 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M480 0L480 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M520 0L520 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M560 0L560 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M600 0L600 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M640 0L640 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M680 0L680 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M720 0L720 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M760 0L760 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M800 0L800 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M840 0L840 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M880 0L880 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M920 0L920 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M960 0L960 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 0L6 0" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 40L3 40" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 80L3 80" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 120L6 120" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 160L3 160" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 200L3 200" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 240L6 240" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 280L3 280" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 320L3 320" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 360L6 360" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 400L3 400" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+</svg><figcaption data-caption-en="The roof antenna and the radio waves"><span class="scene-tag">挿絵</span>屋根のアンテナと電波</figcaption></figure>
   <aside class="intro" aria-label="この章で分かること"><div class="intro-h"><b>この章で分かること</b><span class="mins">所要時間の目安　約14分</span></div><ul><li>eCall制度の三つの世界（EU・ロシア・日本）の地図</li><li>MSD（最小データセット）の中身と大きさ</li><li>CS eCallとNG-eCallの違い、コールバック成立性などの実務チェック</li></ul></aside>
   <p>本章は本教材でいちばん背筋の伸びる章である。緊急通報は<b><a href="#voice">CHAPTER 05「音声の移行」</a>の縮図</b>——ただし、こちらは失敗が許されない側の縮図だ。制度・データ・技術の三層で解剖する。</p>
   <h3>① 制度地図 ― 三つの世界</h3>
@@ -1573,7 +1979,171 @@ AT+CGCONTRDP</code></pre><p>読取り対象と対応コマンドは製品のマ�
 <div class="part-head" id="part10"><span class="part-no">PART 10</span><h2 class="part-title">第10部　OEM・TCU・eCall・移行</h2><p class="part-sub">メーカーの準備・TCU統合・eCall・3G停波・5G化（36〜40章）</p></div>
 
 <!-- ============ 36 メーカーが準備する大全 ============ -->
-<section id="pro-oem-ready" class="sdv-chapter" data-sdv-chapter="36" data-track="vehicle"><h2><small>CHAPTER 36 / OEM・TCU・eCall・移行</small>メーカーが準備する大全</h2><p class="sdv-lead">通信を部品として買うだけでは、車両サービスは完成しない。市場・機能・運用を一つの仕様にする。</p><details class="sdv-fold"><summary>詳細講義・実務例・演習を開く</summary><div class="sdv-body"><div class="tbl-wrap" tabindex="0" role="region" aria-label="比較表：横にスクロールできます"><table><thead><tr><th scope="col">準備領域</th><th scope="col">決める内容</th><th scope="col">完成物・判定</th></tr></thead><tbody><tr><td>サービス定義</td><td>telemetry、診断、OTA、SMS wake、遠隔操作、音声、eCallの要否と優先度</td><td>サービス一覧＋成功条件＋遅延/電池/通信量予算</td></tr><tr><td>市場・車種</td><td>販売/走行国、車両寿命、輸出入、中古移転、非常時利用</td><td>国×MNO×車種×RAT×サービスの承認表</td></tr><tr><td>識別子・データ</td><td>VIN–TCU–EID–ICCID対応、履歴、交換、所有者変更</td><td>有効期間付きmaster、参照権限、照合API</td></tr><tr><td>企業間契約</td><td>MNO、TCU、RSP、クラウドの境界、保守、終息時の移行</td><td>責任表、SLA、変更通知、データ返却/消去条項</td></tr><tr><td>バックエンド</td><td>デバイス登録、PKI、認可、API、MQTT、時刻、DNS、OTA</td><td>環境別endpoint、証明書運用、容量・DR設計</td></tr><tr><td>車両統合</td><td>TCU電源状態、バス信号、wake、安全制約、HMI、音声/GNSS</td><td>車両状態遷移とサービス可用性の対応表</td></tr><tr><td>検証</td><td>量産相当profile、国別網、電波悪化、停波、障害、証明書更新</td><td>trace付き試験結果と未解決リスク承認</td></tr><tr><td>運用</td><td>NOC/SOC/コールセンター、鍵紛失、故障交換、盗難、事故</td><td>一次受付票、連絡網、緊急変更と復旧訓練</td></tr><tr><td>事業・課金</td><td>通信原価、販売プラン、無料期間、超過、解約、残存車両</td><td>料金モデルと回線状態遷移の一致検証</td></tr><tr><td>コンプライアンス</td><td>市場の型式認証、電波、eCall、個人情報、越境処理</td><td>適用法規リスト。通信標準だけでは適法性を判定しない</td></tr></tbody></table></div><h3>「誰が困るか」から非機能要件を書く</h3><p>例として、ドア操作の要求を受けたのに結果が返らない場合、画面は成功表示にしない。保留、期限切れ、実行不可を区別する。SMSの配達通知ではドアの施錠状態を確定できないため、車両アプリからの結果と状態を照合する。事故通知は通常テレメトリと同じ優先度・保持方針でよいか、関係部門で決める。</p><h3>調達で要求したい証拠</h3><p>「対応しています」という製品一覧だけでなく、対象FW・profile版・MNO設定・試験網・試験日をひも付けた結果を求める。将来提供予定は、量産時に使える機能と分ける。認証済みモジュールを採用しても、アンテナ、筐体、車両電源、ソフト統合後の全試験が消えるわけではない。</p><div class="sdv-refs"><span>原典・関連資料</span><a class="sdv-spec" data-spec="ISO/SAE 21434" href="https://www.iso.org/standard/70918.html">ISO/SAE 21434</a><a class="sdv-spec" data-spec="UN R155" href="https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/">UN R155</a><a class="sdv-spec" data-spec="UN R156" href="https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/">UN R156</a><a class="sdv-spec" data-spec="ISO 26262" href="https://www.iso.org/standard/68383.html">ISO 26262</a><a class="sdv-spec" data-spec="GCF" href="https://www.globalcertificationforum.org/">GCF</a><a class="sdv-spec" data-spec="PTCRB" href="https://www.ptcrb.com/about/">PTCRB</a></div></div></details></section>
+<section id="pro-oem-ready" class="sdv-chapter" data-sdv-chapter="36" data-track="vehicle"><h2><small>CHAPTER 36 / OEM・TCU・eCall・移行</small>メーカーが準備する大全</h2><p class="sdv-lead">通信を部品として買うだけでは、車両サービスは完成しない。市場・機能・運用を一つの仕様にする。</p><details class="sdv-fold"><summary>詳細講義・実務例・演習を開く</summary><div class="sdv-body"><figure class="scene-art" data-art="sdv-dojo-02"><svg viewBox="0 0 960 400" role="img" aria-label="夜明けの出荷場で、検査の門の下に 1 台の車が止まり、門の上のセンサーから屋根のアンテナへ光が当たっている。奥には小さな車の影と明かりのついた検査棟がある。" data-aria-en="At dawn in a shipping yard a single car stands under an inspection gate, a beam of light from the gate falling on its roof antenna, with small car silhouettes and a lit test building behind." stroke-linejoin="round" stroke-linecap="round">
+<defs><filter id="sdv-dojo-02-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="sdv-dojo-02-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151515"/><stop offset="0.34" stop-color="#1F1F1E"/><stop offset="0.52" stop-color="#7A6518"/><stop offset="0.62" stop-color="#D9B84A"/></linearGradient><radialGradient id="sdv-dojo-02-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.5"/><stop offset=".45" stop-color="#F2E2A6" stop-opacity="0.2"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0"/></radialGradient><linearGradient id="sdv-dojo-02-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.75"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0.12"/></linearGradient><radialGradient id="sdv-dojo-02-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.7"/><stop offset=".45" stop-color="#F2E2A6" stop-opacity="0.25"/><stop offset="1" stop-color="#F2E2A6" stop-opacity="0"/></radialGradient><linearGradient id="sdv-dojo-02-bay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2E2A6" stop-opacity="0.9"/><stop offset="1" stop-color="#D9B84A" stop-opacity="0.9"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="400" fill="url(#sdv-dojo-02-sky)"/>
+<ellipse cx="480" cy="238" rx="460" ry="70" fill="url(#sdv-dojo-02-glow)"/>
+<circle cx="485.7" cy="49.7" r="1" fill="#F4F2EC" opacity="0.42"/>
+<circle cx="16.7" cy="21.7" r="0.6" fill="#F4F2EC" opacity="0.57"/>
+<circle cx="277.1" cy="40.9" r="0.8" fill="#F4F2EC" opacity="0.49"/>
+<circle cx="579.1" cy="27.5" r="0.8" fill="#F4F2EC" opacity="0.56"/>
+<circle cx="536.7" cy="24.5" r="0.8" fill="#F4F2EC" opacity="0.31"/>
+<circle cx="854" cy="79" r="1" fill="#F4F2EC" opacity="0.34"/>
+<circle cx="430" cy="59.3" r="1" fill="#F4F2EC" opacity="0.37"/>
+<circle cx="335.3" cy="88" r="0.8" fill="#F4F2EC" opacity="0.5"/>
+<circle cx="94.3" cy="13.7" r="1" fill="#F4F2EC" opacity="0.48"/>
+<circle cx="839.4" cy="87.9" r="0.7" fill="#F4F2EC" opacity="0.57"/>
+<circle cx="215.3" cy="17.2" r="0.7" fill="#F4F2EC" opacity="0.29"/>
+<circle cx="599" cy="35.4" r="0.6" fill="#F4F2EC" opacity="0.26"/>
+<circle cx="513.9" cy="20.2" r="1" fill="#F4F2EC" opacity="0.39"/>
+<circle cx="34.4" cy="40.2" r="0.6" fill="#F4F2EC" opacity="0.49"/>
+<circle cx="355.8" cy="49.7" r="0.8" fill="#F4F2EC" opacity="0.28"/>
+<circle cx="894" cy="95.1" r="1" fill="#F4F2EC" opacity="0.54"/>
+<circle cx="93.3" cy="56.5" r="1" fill="#F4F2EC" opacity="0.49"/>
+<circle cx="339.2" cy="34.4" r="0.6" fill="#F4F2EC" opacity="0.41"/>
+<path d="M60 110L220 110" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M730 120L880 120" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.25"/>
+<path d="M0 244 L0 220 L140 212 L300 228 L460 216 L640 228 L800 214 L960 226 L960 244 Z" fill="#2A2926"/>
+<rect x="60" y="196" width="210" height="48" fill="#232321" stroke="#B0AEA5" stroke-width="1.4"/>
+<rect x="100" y="212" width="62" height="32" fill="url(#sdv-dojo-02-bay)" stroke="#B0AEA5" stroke-width="1.4"/>
+<rect x="190" y="214" width="14" height="14" fill="#D9B84A" stroke="#B0AEA5" stroke-width="0.8" opacity="0.9"/>
+<rect x="220" y="214" width="14" height="14" fill="#D9B84A" stroke="#B0AEA5" stroke-width="0.8" opacity="0.9"/>
+<path d="M250 196L250 170" fill="none" stroke="#B0AEA5" stroke-width="1.2"/>
+<circle cx="250" cy="168" r="1.8" fill="#F2E2A6"/>
+<rect x="0" y="244" width="960" height="156" fill="#1F1F1E"/>
+<path d="M0 244L960 244" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.5"/>
+<path d="M0 258L960 258" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.1"/>
+<path d="M0 276L960 276" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.1"/>
+<path d="M0 300L960 300" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.1"/>
+<path d="M0 334L960 334" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.1"/>
+<path d="M0 376L960 376" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.1"/>
+<path d="M-400 400L216 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M-270 400L255 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M-140 400L294 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M-10 400L333 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M120 400L372 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M250 400L411 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M380 400L450 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M510 400L489 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M640 400L528 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M770 400L567 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M900 400L606 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M1030 400L645 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M1160 400L684 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M1290 400L723 244" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.08"/>
+<path d="M690 262 l0 -6 q2 -4 6 -4 l8 -1 l8 -8 q2 -3 6 -3 l16 0 q4 0 6 3 l8 8 l8 2 q4 1 4 4 l0 6 Z" fill="#232321" stroke="#B0AEA5" stroke-width="1" opacity="0.95"/>
+<circle cx="700" cy="262" r="3" fill="#151515" stroke="#B0AEA5" stroke-width="0.8"/>
+<circle cx="740" cy="262" r="3" fill="#151515" stroke="#B0AEA5" stroke-width="0.8"/>
+<path d="M765 259 l0 -5.4 q2 -4 6 -4 l8 -1 l8 -8 q2 -3 6 -3 l16 0 q4 0 6 3 l8 8 l8 2 q4 1 4 4 l0 5.4 Z" fill="#232321" stroke="#B0AEA5" stroke-width="1" opacity="0.95"/>
+<circle cx="775" cy="259" r="3" fill="#151515" stroke="#B0AEA5" stroke-width="0.8"/>
+<circle cx="815" cy="259" r="3" fill="#151515" stroke="#B0AEA5" stroke-width="0.8"/>
+<path d="M280 260 l0 -4.8 q2 -4 6 -4 l8 -1 l8 -8 q2 -3 6 -3 l16 0 q4 0 6 3 l8 8 l8 2 q4 1 4 4 l0 4.8 Z" fill="#232321" stroke="#B0AEA5" stroke-width="1" opacity="0.95"/>
+<circle cx="290" cy="260" r="3" fill="#151515" stroke="#B0AEA5" stroke-width="0.8"/>
+<circle cx="330" cy="260" r="3" fill="#151515" stroke="#B0AEA5" stroke-width="0.8"/>
+<rect x="102" y="40" width="16" height="330" fill="#2A2926" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M102 120L118 120" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M102 200L118 200" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<rect x="842" y="40" width="16" height="330" fill="#2A2926" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M842 120L858 120" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<path d="M842 200L858 200" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.6"/>
+<rect x="100" y="40" width="760" height="34" fill="#2A2926" stroke="#F4F2EC" stroke-width="2.6"/>
+<path d="M130 40L130 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M170 40L170 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M210 40L210 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M250 40L250 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M290 40L290 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M330 40L330 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M370 40L370 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M410 40L410 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M450 40L450 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M490 40L490 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M530 40L530 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M570 40L570 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M610 40L610 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M650 40L650 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M690 40L690 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M730 40L730 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M770 40L770 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<path d="M810 40L810 74" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.35"/>
+<rect x="460" y="74" width="80" height="18" fill="#232321" stroke="#F4F2EC" stroke-width="2"/>
+<circle cx="480" cy="83" r="4" fill="#151515" stroke="#B0AEA5" stroke-width="1"/>
+<circle cx="500" cy="83" r="4" fill="#151515" stroke="#B0AEA5" stroke-width="1"/>
+<circle cx="520" cy="83" r="4" fill="#151515" stroke="#B0AEA5" stroke-width="1"/>
+<circle cx="500" cy="83" r="2.4" fill="#F2E2A6"/>
+<rect x="110" y="236" width="26" height="20" fill="#232321" stroke="#F4F2EC" stroke-width="1.8"/>
+<circle cx="122" cy="246" r="3" fill="#D9B84A"/>
+<path d="M134 246 L278 270" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.6" stroke-dasharray="4 5"/>
+<rect x="824" y="236" width="26" height="20" fill="#232321" stroke="#F4F2EC" stroke-width="1.8"/>
+<circle cx="838" cy="246" r="3" fill="#D9B84A"/>
+<path d="M826 246 L682 270" fill="none" stroke="#D9B84A" stroke-width="1.2" opacity="0.6" stroke-dasharray="4 5"/>
+<ellipse cx="460" cy="346" rx="230" ry="16" fill="url(#sdv-dojo-02-pool)"/>
+<path d="M300 322 L300 282 Q 304 262 336 258 L380 252 L412 218 Q 420 208 440 208 L530 208 Q 552 208 562 218 L592 252 L622 258 Q 642 262 646 282 L646 322 Z" fill="#2A2926" stroke="#F4F2EC" stroke-width="2.6"/>
+<path d="M410 252 L426 222 Q 430 214 442 214 L528 214 Q 544 214 552 222 L588 252 Z" fill="#151515" stroke="#B0AEA5" stroke-width="1.6"/>
+<path d="M488 214L488 252" fill="none" stroke="#B0AEA5" stroke-width="1.4" opacity="0.8"/>
+<path d="M320 282L640 282" fill="none" stroke="#B0AEA5" stroke-width="1" opacity="0.5"/>
+<rect x="298" y="276" width="12" height="8" fill="#D9B84A" stroke="#B0AEA5" stroke-width="1" opacity="0.95"/>
+<rect x="638" y="278" width="10" height="8" fill="#F2E2A6" stroke="#B0AEA5" stroke-width="1" opacity="0.95"/>
+<circle cx="370" cy="322" r="32" fill="#151515" stroke="#F4F2EC" stroke-width="2.6"/>
+<circle cx="370" cy="322" r="17" fill="#2A2926" stroke="#B0AEA5" stroke-width="1.6"/>
+<circle cx="370" cy="322" r="4" fill="#B0AEA5" opacity="0.8"/>
+<circle cx="574" cy="322" r="32" fill="#151515" stroke="#F4F2EC" stroke-width="2.6"/>
+<circle cx="574" cy="322" r="17" fill="#2A2926" stroke="#B0AEA5" stroke-width="1.6"/>
+<circle cx="574" cy="322" r="4" fill="#B0AEA5" opacity="0.8"/>
+<path d="M500 208 L510 192 Q 518 191 524 200 L532 208 Z" fill="#232321" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M494 92 L506 92 L536 196 L492 196 Z" fill="url(#sdv-dojo-02-beam)"/>
+<g filter="url(#sdv-dojo-02-blur)" opacity=".8">
+<ellipse cx="514" cy="194" rx="26" ry="14" fill="#F2E2A6"/>
+</g>
+<ellipse cx="514" cy="196" rx="14" ry="8" fill="#F2E2A6" opacity="0.95"/>
+<path d="M486 176 A34 34 0 0 1 542 176" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.43"/>
+<path d="M476 172 A46 46 0 0 1 552 172" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.31"/>
+<path d="M466 168 A58 58 0 0 1 562 168" fill="none" stroke="#F2E2A6" stroke-width="1.2" opacity="0.19"/>
+<path d="M30 392L100 392" fill="none" stroke="#F2E2A6" stroke-width="2" opacity="0.5"/>
+<path d="M150 392L220 392" fill="none" stroke="#F2E2A6" stroke-width="2" opacity="0.5"/>
+<path d="M270 392L340 392" fill="none" stroke="#F2E2A6" stroke-width="2" opacity="0.5"/>
+<path d="M390 392L460 392" fill="none" stroke="#F2E2A6" stroke-width="2" opacity="0.5"/>
+<path d="M510 392L580 392" fill="none" stroke="#F2E2A6" stroke-width="2" opacity="0.5"/>
+<path d="M630 392L700 392" fill="none" stroke="#F2E2A6" stroke-width="2" opacity="0.5"/>
+<path d="M750 392L820 392" fill="none" stroke="#F2E2A6" stroke-width="2" opacity="0.5"/>
+<path d="M870 392L940 392" fill="none" stroke="#F2E2A6" stroke-width="2" opacity="0.5"/>
+<path d="M0 400 L0 380 L70 386 L110 400 Z" fill="#151515" stroke="#F4F2EC" stroke-width="2.2"/>
+<path d="M0 0L0 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M40 0L40 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M80 0L80 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M120 0L120 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M160 0L160 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M200 0L200 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M240 0L240 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M280 0L280 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M320 0L320 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M360 0L360 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M400 0L400 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M440 0L440 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M480 0L480 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M520 0L520 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M560 0L560 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M600 0L600 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M640 0L640 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M680 0L680 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M720 0L720 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M760 0L760 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M800 0L800 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M840 0L840 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M880 0L880 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M920 0L920 3" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M960 0L960 6" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 0L6 0" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 40L3 40" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 80L3 80" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 120L6 120" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 160L3 160" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 200L3 200" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 240L6 240" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 280L3 280" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 320L3 320" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 360L6 360" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+<path d="M0 400L3 400" fill="none" stroke="#B0AEA5" stroke-width="0.8" opacity="0.25"/>
+</svg><figcaption data-caption-en="A car under the inspection gate"><span class="scene-tag">挿絵</span>検査の門の下の車</figcaption></figure><div class="tbl-wrap" tabindex="0" role="region" aria-label="比較表：横にスクロールできます"><table><thead><tr><th scope="col">準備領域</th><th scope="col">決める内容</th><th scope="col">完成物・判定</th></tr></thead><tbody><tr><td>サービス定義</td><td>telemetry、診断、OTA、SMS wake、遠隔操作、音声、eCallの要否と優先度</td><td>サービス一覧＋成功条件＋遅延/電池/通信量予算</td></tr><tr><td>市場・車種</td><td>販売/走行国、車両寿命、輸出入、中古移転、非常時利用</td><td>国×MNO×車種×RAT×サービスの承認表</td></tr><tr><td>識別子・データ</td><td>VIN–TCU–EID–ICCID対応、履歴、交換、所有者変更</td><td>有効期間付きmaster、参照権限、照合API</td></tr><tr><td>企業間契約</td><td>MNO、TCU、RSP、クラウドの境界、保守、終息時の移行</td><td>責任表、SLA、変更通知、データ返却/消去条項</td></tr><tr><td>バックエンド</td><td>デバイス登録、PKI、認可、API、MQTT、時刻、DNS、OTA</td><td>環境別endpoint、証明書運用、容量・DR設計</td></tr><tr><td>車両統合</td><td>TCU電源状態、バス信号、wake、安全制約、HMI、音声/GNSS</td><td>車両状態遷移とサービス可用性の対応表</td></tr><tr><td>検証</td><td>量産相当profile、国別網、電波悪化、停波、障害、証明書更新</td><td>trace付き試験結果と未解決リスク承認</td></tr><tr><td>運用</td><td>NOC/SOC/コールセンター、鍵紛失、故障交換、盗難、事故</td><td>一次受付票、連絡網、緊急変更と復旧訓練</td></tr><tr><td>事業・課金</td><td>通信原価、販売プラン、無料期間、超過、解約、残存車両</td><td>料金モデルと回線状態遷移の一致検証</td></tr><tr><td>コンプライアンス</td><td>市場の型式認証、電波、eCall、個人情報、越境処理</td><td>適用法規リスト。通信標準だけでは適法性を判定しない</td></tr></tbody></table></div><h3>「誰が困るか」から非機能要件を書く</h3><p>例として、ドア操作の要求を受けたのに結果が返らない場合、画面は成功表示にしない。保留、期限切れ、実行不可を区別する。SMSの配達通知ではドアの施錠状態を確定できないため、車両アプリからの結果と状態を照合する。事故通知は通常テレメトリと同じ優先度・保持方針でよいか、関係部門で決める。</p><h3>調達で要求したい証拠</h3><p>「対応しています」という製品一覧だけでなく、対象FW・profile版・MNO設定・試験網・試験日をひも付けた結果を求める。将来提供予定は、量産時に使える機能と分ける。認証済みモジュールを採用しても、アンテナ、筐体、車両電源、ソフト統合後の全試験が消えるわけではない。</p><div class="sdv-refs"><span>原典・関連資料</span><a class="sdv-spec" data-spec="ISO/SAE 21434" href="https://www.iso.org/standard/70918.html">ISO/SAE 21434</a><a class="sdv-spec" data-spec="UN R155" href="https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/">UN R155</a><a class="sdv-spec" data-spec="UN R156" href="https://www.vehicle-certification-agency.gov.uk/connected-and-automated-vehicles/cyber-security-and-software-updating/">UN R156</a><a class="sdv-spec" data-spec="ISO 26262" href="https://www.iso.org/standard/68383.html">ISO 26262</a><a class="sdv-spec" data-spec="GCF" href="https://www.globalcertificationforum.org/">GCF</a><a class="sdv-spec" data-spec="PTCRB" href="https://www.ptcrb.com/about/">PTCRB</a></div></div></details></section>
 
 <!-- ============ 37 TCUの設定・統合・量産準備 ============ -->
 <section id="pro-tcu-ready" class="sdv-chapter" data-sdv-chapter="37" data-track="vehicle"><h2><small>CHAPTER 37 / OEM・TCU・eCall・移行</small>TCUの設定・統合・量産準備</h2><p class="sdv-lead">APNを一行入れるだけでは終わらない。設定の取得元、保持先、更新者、初期化後の復元まで決める。</p><details class="sdv-fold"><summary>詳細講義・実務例・演習を開く</summary><div class="sdv-body"><div class="tbl-wrap" tabindex="0" role="region" aria-label="比較表：横にスクロールできます"><table><thead><tr><th scope="col">項目</th><th scope="col">準備・確認内容</th><th scope="col">実車・量産での落とし穴</th></tr></thead><tbody><tr><td>無線ハード</td><td>販売国のband、アンテナ効率/配置、MIMO、RF認証、GNSS共存</td><td>同じLTE/5G表記でもbandが違う。車体搭載で感度が変わる</td></tr><tr><td>モデムFW</td><td>MNO承認版、RAT/band選択、IMS構成、SIM toolkit、host API</td><td>開発kitの動作実績を量産FWへそのまま転用しない</td></tr><tr><td>SIM/eUICC</td><td>物理interface、EID読出し、profile状態、reset、電源時序</td><td>profile有効でもPINや加入未反映で通信不能</td></tr><tr><td>APN/DNN</td><td>設定元、context ID、IPv4/IPv6/IPv4v6、認証方式、default route</td><td>業務用contextとIMS用context、診断用contextの混同</td></tr><tr><td>SMS</td><td>採用経路、MO/MT、文字/バイナリ、通知先、保存、wake、期限</td><td>モデム受信後のホスト通知が再起動で変わる</td></tr><tr><td>IMS/音声</td><td>登録条件、端末構成、codec、緊急呼、roaming、EPS fallback</td><td>通常VoLTE通話の成功だけでeCall対応としない</td></tr><tr><td>eCall</td><td>自動/手動トリガ、MSD、GNSS、音声、再呼出、バックアップ電源</td><td>対応PSAP・市場規則・移行世代を含む結合試験が必要</td></tr><tr><td>低消費電力</td><td>PSM/eDRX、wake source、host suspend、電源断条件</td><td>眠っている時間は到達性が変わる。遠隔操作SLAと整合</td></tr><tr><td>IPとTLS</td><td>DNS、時刻、MTU、route、socket再接続、CA、mTLS</td><td>再接続storm、証明書期限、IPv6復路</td></tr><tr><td>診断</td><td>cause、modem reset reason、電源/温度、ring buffer、時刻</td><td>個人情報や秘密鍵をdebugログへ残さない</td></tr><tr><td>OTAと復旧</td><td>A/B等の更新方式、署名、電源条件、復旧経路、通信量</td><td>modem/profile/hostの互換組合せを壊す</td></tr><tr><td>製造・交換</td><td>個別鍵、シリアル対応、校正、検査、初期化、廃棄</td><td>共通の秘密鍵、試験profileの消し忘れ、VIN対応ミス</td></tr></tbody></table></div><h3>設定管理票を作る</h3><p>各設定に「正本の場所」「誰が変更するか」「反映タイミング」「再起動後の保持」「工場初期化後」「ローミング中」「旧版との互換性」を記録する。APNの文字列だけをメールで受け渡す運用を卒業し、FW・profile・MNO設定とセットで版を管理する。</p><details class="sdv-example"><summary>実務例：量産向け設定票の例</summary><div><pre class="sdv-code" tabindex="0"><code>setting_id: DATA-CONTEXT-01

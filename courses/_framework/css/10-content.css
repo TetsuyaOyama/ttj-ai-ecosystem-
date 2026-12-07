@@ -98,3 +98,10 @@ figure.fig { margin: 1.2rem 0; } figure.fig figcaption { font-size: .85rem; colo
 .pend-link { color: var(--faint); }
 .pend-link em { font-style: normal; font-size: .8em; margin-left: .2em; }
 .chip.pend { color: var(--faint); border-style: dashed; }
+/* ==== scene-art（挿絵） ==== */
+.scene-art { --scene-accent: var(--accent-fill, #D9B84A); margin: 1.4rem 0; padding: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; background: #151515; border: 1px solid rgba(244,242,236,.18); border-top: 2px solid var(--scene-accent); border-radius: 12px; }
+.scene-art svg { display: block; width: 100%; max-width: 100%; height: auto; }
+.scene-art figcaption { margin: 0; padding: .45rem .85rem .55rem; font-size: .78rem; line-height: 1.5; letter-spacing: .02em; color: #B0AEA5; background: #1F1F1E; border-top: 1px solid rgba(244,242,236,.10); text-align: left; }
+.scene-art .scene-tag { display: inline-block; margin-right: .6em; padding: 0 .5em; font-size: .7rem; letter-spacing: .12em; line-height: 1.5; color: var(--scene-accent); border: 1px solid var(--scene-accent); border-radius: 3px; vertical-align: .05em; }
+@media print { .scene-art { margin: .8rem 0; break-inside: avoid; page-break-inside: avoid; background: #fff; border: 1px solid #999; box-shadow: none; } .scene-art figcaption { background: #fff; color: #222; border-top: 1px solid #bbb; } .scene-art .scene-tag { color: #222; border-color: #222; } }
+/* ==== /scene-art ==== */

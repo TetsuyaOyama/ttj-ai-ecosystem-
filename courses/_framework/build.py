@@ -702,6 +702,12 @@ def build(cdir, demo=False, check_only=False, publish=None, out_arg=None):
         nav.append('</ol>')
         cards.append('    </ol></div>')
 
+    # 挿絵（任意）：講座ディレクトリの art/home.html と art/ch<番号>.html（figure.scene-art。tools の integrate.py が書く）。
+    # 入口は導入文（最初の p.lead）の直後、章は見出し（header.ch-head）の直後に入れる。art/ がなければ出力は変わらない。
+    art = {}
+    if (cdir / 'art').is_dir():
+        for f in sorted((cdir / 'art').glob('*.html')):
+            art[f.stem] = f.read_text(encoding='utf-8').strip()
     seq = [n for n in order if allc[n]['part'] in pdef]
     first_ready = next(n for n in seq if allc[n]['ready'])
     chs = []
@@ -767,7 +773,7 @@ def build(cdir, demo=False, check_only=False, publish=None, out_arg=None):
             body = re.sub(r'<h3([^>]*)>', addid, c['body'])
             if pub:      # 未公開の章へのリンクは、リンクにせず「準備中」と分かる表示にする
                 body = re.sub(r'<a\s+href="#ch([0-9A-Za-z]+)"[^>]*>(.*?)</a>', lambda m: m.group(0) if allc.get(m.group(1), {}).get('ready') else '<span class="pend-link">%s<em>（準備中）</em></span>' % m.group(2), body, flags=re.S)
-            chs.append('<article id="ch%s" class="view chapter" data-ch="%s" aria-labelledby="ch%s-title">\n%s\n%s\n%s\n</article>' % (n, n, n, head, body, foot))
+            chs.append('<article id="ch%s" class="view chapter" data-ch="%s" aria-labelledby="ch%s-title">\n%s\n%s%s\n%s\n</article>' % (n, n, n, head, (art['ch' + n] + '\n') if ('ch' + n) in art else '', body, foot))
         else:
             chs.append('<article id="ch%s" class="view chapter pending" data-ch="%s" aria-labelledby="ch%s-title">\n%s\n<div class="pending-box"><p><b>準備中</b></p><p>%s</p></div>\n%s\n</article>' % (n, n, n, head, esc((pub or {}).get('pending_text') or ('この章は検証が済み次第、公開します。' if pub else 'この章は執筆中です。公開までお待ちください。')), foot))
 
@@ -806,6 +812,10 @@ def build(cdir, demo=False, check_only=False, publish=None, out_arg=None):
         ('序章＋' if front & {allc[n]['part'] for n in seq} else ''), nparts, '＋付録' if appendix & {allc[n]['part'] for n in seq} - ({'S'} if demo else set()) else '', '\n'.join(cards),
         '\n'.join('    <li><b>%s</b>%s</li>' % (esc(x['t']), linkify_route(esc(x['d']), {v: k for k, v in flabel.items() if allc[k]['ready']})) for x in how), esc(notice))
 
+    if 'home' in art:      # 入口の挿絵：最初の p.lead（導入文）の直後
+        k = home.index('<p class="lead">')
+        k = home.index('</p>\n', k) + len('</p>\n')
+        home = home[:k] + art['home'] + '\n' + home[k:]
     home_link = course['footer']['home']
     doc_title = '%s | TTJ' % course['title'] if not course.get('docTitle') else course['docTitle']
     ogp = course.get('ogp') or {}
