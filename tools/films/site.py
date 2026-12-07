@@ -17,6 +17,8 @@ SEC={'core-network':('telecom','anim-actions',None,None),'carrier-pro':('telecom
  'ai-roadmap':('ai','anim-actions-ai','AI','AIエージェントは、どうやって仕事を進めているのか。考える・道具を使う・確かめるのくり返しを、2分ほどのアニメーションにまとめました。音と読み上げつき。'),
  'idxopt':('finance','anim-actions-rates','金利と国債',''),
  'ird':('finance','anim-actions-rates','金利と国債',''),
+ 'piping':('work','anim-actions-work','現場の仕事','配管溶接の現場と、旅客ドライバーの仕事。現場の一日、図面、合わせ、溶接の原理、欠陥と検査、安全、勤務のサイクル、収入と料金の仕組み、自動運転を、1本2分ほどのアニメーションにまとめました。数字は講座の本文にあるもの、または説明用の例です。音と読み上げつき。'),
+ 'hire':('work','anim-actions-work','現場の仕事',''),
  'pc':('pc','anim-actions-pc','自作PC','部品の役割と相性、組み立てから最初の起動まで。1本2分半ほどのアニメーションにまとめました。音と読み上げつき。')}
 def embed_block(src,title,mins):
     return ('<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">\n'
