@@ -565,7 +565,7 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
     <h1 id="home-title" class="ch-title">コアネットワーク講義</h1>
     <p class="sub">4G EPC と 5G 5GC を、手順と図で身につける</p>
     <p class="lead">通信キャリアの技術者として一人前を目指す人のための資料です。ノード・インタフェース・識別子・状態・手順を、4G（EPC）と 5G（5GC）で対にして学びます。eSIM・IoT 実務の資料「<a href="../sdv-dojo/index.html">通信の講義室</a>」の次に読む位置づけです。すべて公開規格（3GPP TS）と一般知識に基づきます。</p>
-    <p class="lead" id="anim-links">アニメーション解説：<a href="core-network-day.html">▶ コアネットワークの一日</a>　<a href="packet-journey.html">▶ データの旅</a>　<a href="roaming-border.html">▶ 国境を越えるクルマ</a>　<a href="core-4g-to-5g.html">▶ 4Gから5Gへ</a>　<a href="volte-call.html">▶ VoLTEの通話1本</a>　<a href="sms-journey.html">▶ SMSの旅</a>　<a href="fiveg-register.html">▶ 5Gの登録とセッション</a>　<a href="ecall-report.html">▶ eCallの一報</a>　<a href="handover.html">▶ ハンドオーバー</a>　<a href="auth-keys.html">▶ 認証と鍵</a>　<a href="apn-exit.html">▶ APNと出口</a>　<a href="sunset-3g.html">▶ 3Gが消える日</a>　<a href="net-slice.html">▶ ネットワークスライス</a></p>
+    <p class="lead" id="anim-links">アニメーション解説：<a href="core-network-day.html">▶ コアネットワークの一日</a>　<a href="packet-journey.html">▶ データの旅</a>　<a href="roaming-border.html">▶ 国境を越えるクルマ</a>　<a href="core-4g-to-5g.html">▶ 4Gから5Gへ</a>　<a href="volte-call.html">▶ VoLTEの通話1本</a>　<a href="sms-journey.html">▶ SMSの旅</a>　<a href="fiveg-register.html">▶ 5Gの登録とセッション</a>　<a href="ecall-report.html">▶ eCallの一報</a>　<a href="handover.html">▶ ハンドオーバー</a>　<a href="auth-keys.html">▶ 認証と鍵</a>　<a href="apn-exit.html">▶ APNと出口</a>　<a href="sunset-3g.html">▶ 3Gが消える日</a>　<a href="net-slice.html">▶ ネットワークスライス</a>　<a href="node-roles.html">▶ 4Gコアの登場人物</a>　<a href="identifiers.html">▶ 識別子</a>　<a href="idle-paging.html">▶ 待ち受けと呼び出し</a>　<a href="attach-steps.html">▶ Attachを一手ずつ</a>　<a href="bearer-qos.html">▶ ベアラとQoS</a>　<a href="sbi-core.html">▶ 5Gコアの考え方</a>　<a href="edge-upf.html">▶ エッジとデータの出口</a>　<a href="vonr-fallback.html">▶ 5Gの音声</a>　<a href="interworking.html">▶ 4Gと5Gを行き来する</a>　<a href="charging-policy.html">▶ 課金とポリシー</a>　<a href="node-select.html">▶ ノードの選び方</a>　<a href="core-redundancy.html">▶ 冗長化と容量</a>　<a href="iot-power.html">▶ IoTの省電力</a></p>
     <div class="hero-prog">
       <svg id="hero-ring" class="ring" viewBox="0 0 76 76" role="img" aria-label="読了率"><circle class="bg" cx="38" cy="38" r="32"></circle><circle class="fg" cx="38" cy="38" r="32" transform="rotate(-90 38 38)" stroke-dasharray="201" stroke-dashoffset="201"></circle><text x="38" y="38">0%</text></svg>
       <div class="stat"><div id="hero-stat">読了 0 章</div><ul id="hero-scores" class="score-list"></ul></div>
@@ -988,6 +988,10 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
 <article id="ch04" class="view chapter" data-ch="04" aria-labelledby="ch04-title">
 <header class="ch-head"><p class="ch-kicker">第2部 4G：EPC ・ 第04章</p><h2 class="ch-title" id="ch04-title">EPC のノードと役割</h2><p class="ch-meta"><span class="chip t4">4G</span><span class="chip">所要 約35分</span></p></header>
 <section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="node-roles.html">4Gコアの登場人物（約2分）</a></p>
+  <iframe src="node-roles.html?embed=1" title="アニメーション解説：4Gコアの登場人物" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
   <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="packet-journey.html">データの旅（約1分半）</a></p>
   <iframe src="packet-journey.html?embed=1" title="アニメーション解説：データの旅" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
 </section>
@@ -1332,6 +1336,10 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
 
 <article id="ch06" class="view chapter" data-ch="06" aria-labelledby="ch06-title">
 <header class="ch-head"><p class="ch-kicker">第2部 4G：EPC ・ 第06章</p><h2 class="ch-title" id="ch06-title">識別子</h2><p class="ch-meta"><span class="chip t4">4G</span><span class="chip">所要 約40分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="identifiers.html">識別子（約2分）</a></p>
+  <iframe src="identifiers.html?embed=1" title="アニメーション解説：識別子" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch06-s1">この章で分かること</h3>
   <ol>
@@ -1462,6 +1470,10 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
 
 <article id="ch07" class="view chapter" data-ch="07" aria-labelledby="ch07-title">
 <header class="ch-head"><p class="ch-kicker">第2部 4G：EPC ・ 第07章</p><h2 class="ch-title" id="ch07-title">状態とモビリティ管理</h2><p class="ch-meta"><span class="chip t4">4G</span><span class="chip">所要 約40分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="idle-paging.html">待ち受けと呼び出し（約2分）</a></p>
+  <iframe src="idle-paging.html?embed=1" title="アニメーション解説：待ち受けと呼び出し" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
   <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="core-network-day.html">コアネットワークの一日（約1分半）</a></p>
   <iframe src="core-network-day.html?embed=1" title="アニメーション解説：コアネットワークの一日" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
@@ -1613,6 +1625,10 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
 
 <article id="ch08" class="view chapter" data-ch="08" aria-labelledby="ch08-title">
 <header class="ch-head"><p class="ch-kicker">第2部 4G：EPC ・ 第08章</p><h2 class="ch-title" id="ch08-title">Attach を一手ずつ</h2><p class="ch-meta"><span class="chip t4">4G</span><span class="chip">所要 約50分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="attach-steps.html">Attachを一手ずつ（約2分）</a></p>
+  <iframe src="attach-steps.html?embed=1" title="アニメーション解説：Attachを一手ずつ" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch08-s1">この章で分かること</h3>
   <ol>
@@ -1778,6 +1794,10 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
 
 <article id="ch09" class="view chapter" data-ch="09" aria-labelledby="ch09-title">
 <header class="ch-head"><p class="ch-kicker">第2部 4G：EPC ・ 第09章</p><h2 class="ch-title" id="ch09-title">ベアラと QoS</h2><p class="ch-meta"><span class="chip t4">4G</span><span class="chip">所要 約45分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="bearer-qos.html">ベアラとQoS（約2分）</a></p>
+  <iframe src="bearer-qos.html?embed=1" title="アニメーション解説：ベアラとQoS" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch09-s1">この章で分かること</h3>
   <ol>
@@ -2343,6 +2363,10 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
 
 <article id="ch14" class="view chapter" data-ch="14" aria-labelledby="ch14-title">
 <header class="ch-head"><p class="ch-kicker">第3部 5G：5GC ・ 第14章</p><h2 class="ch-title" id="ch14-title">5GC の考え方</h2><p class="ch-meta"><span class="chip t5">5G</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="sbi-core.html">5Gコアの考え方（約2分）</a></p>
+  <iframe src="sbi-core.html?embed=1" title="アニメーション解説：5Gコアの考え方" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch14-s1">この章で分かること</h3>
   <ol>
@@ -3955,6 +3979,10 @@ content-type: application/json
 
 <article id="ch24" class="view chapter" data-ch="24" aria-labelledby="ch24-title">
 <header class="ch-head"><p class="ch-kicker">第3部 5G：5GC ・ 第24章</p><h2 class="ch-title" id="ch24-title">エッジとユーザープレーンの柔軟性</h2><p class="ch-meta"><span class="chip t5">5G</span><span class="chip">所要 約40分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="edge-upf.html">エッジとデータの出口（約2分）</a></p>
+  <iframe src="edge-upf.html?embed=1" title="アニメーション解説：エッジとデータの出口" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch24-s1">この章で分かること</h3>
   <ol>
@@ -4062,6 +4090,10 @@ content-type: application/json
 
 <article id="ch25" class="view chapter" data-ch="25" aria-labelledby="ch25-title">
 <header class="ch-head"><p class="ch-kicker">第3部 5G：5GC ・ 第25章</p><h2 class="ch-title" id="ch25-title">音声（VoNR と EPS フォールバック）</h2><p class="ch-meta"><span class="chip t5">5G</span><span class="chip">所要 約45分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="vonr-fallback.html">5Gの音声（約2分）</a></p>
+  <iframe src="vonr-fallback.html?embed=1" title="アニメーション解説：5Gの音声" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch25-s1">この章で分かること</h3>
   <ol>
@@ -4166,6 +4198,10 @@ content-type: application/json
 
 <article id="ch26" class="view chapter" data-ch="26" aria-labelledby="ch26-title">
 <header class="ch-head"><p class="ch-kicker">第4部 つなぐ・動かす ・ 第26章</p><h2 class="ch-title" id="ch26-title">4G と 5G のインターワーキング</h2><p class="ch-meta"><span class="chip tc">共通</span><span class="chip">所要 約45分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="interworking.html">4Gと5Gを行き来する（約2分）</a></p>
+  <iframe src="interworking.html?embed=1" title="アニメーション解説：4Gと5Gを行き来する" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch26-s1">この章で分かること</h3>
   <ol>
@@ -4454,6 +4490,10 @@ content-type: application/json
 
 <article id="ch28" class="view chapter" data-ch="28" aria-labelledby="ch28-title">
 <header class="ch-head"><p class="ch-kicker">第4部 つなぐ・動かす ・ 第28章</p><h2 class="ch-title" id="ch28-title">課金とポリシー</h2><p class="ch-meta"><span class="chip tc">共通</span><span class="chip">所要 約45分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="charging-policy.html">課金とポリシー（約2分）</a></p>
+  <iframe src="charging-policy.html?embed=1" title="アニメーション解説：課金とポリシー" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch28-s1">この章で分かること</h3>
   <ol>
@@ -4575,6 +4615,10 @@ content-type: application/json
 
 <article id="ch29" class="view chapter" data-ch="29" aria-labelledby="ch29-title">
 <header class="ch-head"><p class="ch-kicker">第4部 つなぐ・動かす ・ 第29章</p><h2 class="ch-title" id="ch29-title">ノードの選び方と名前解決</h2><p class="ch-meta"><span class="chip tc">共通</span><span class="chip">所要 約40分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="node-select.html">ノードの選び方（約2分）</a></p>
+  <iframe src="node-select.html?embed=1" title="アニメーション解説：ノードの選び方" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch29-s1">この章で分かること</h3>
   <ol>
@@ -4689,6 +4733,10 @@ content-type: application/json
 
 <article id="ch30" class="view chapter" data-ch="30" aria-labelledby="ch30-title">
 <header class="ch-head"><p class="ch-kicker">第4部 つなぐ・動かす ・ 第30章</p><h2 class="ch-title" id="ch30-title">冗長化と容量</h2><p class="ch-meta"><span class="chip tc">共通</span><span class="chip">所要 約40分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="core-redundancy.html">冗長化と容量（約2分）</a></p>
+  <iframe src="core-redundancy.html?embed=1" title="アニメーション解説：冗長化と容量" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch30-s1">この章で分かること</h3>
   <ol>
@@ -4818,6 +4866,10 @@ content-type: application/json
 
 <article id="ch31" class="view chapter" data-ch="31" aria-labelledby="ch31-title">
 <header class="ch-head"><p class="ch-kicker">第4部 つなぐ・動かす ・ 第31章</p><h2 class="ch-title" id="ch31-title">IoT 向けの機能</h2><p class="ch-meta"><span class="chip tc">共通</span><span class="chip">所要 約45分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="iot-power.html">IoTの省電力（約2分）</a></p>
+  <iframe src="iot-power.html?embed=1" title="アニメーション解説：IoTの省電力" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch31-s1">この章で分かること</h3>
   <ol>
