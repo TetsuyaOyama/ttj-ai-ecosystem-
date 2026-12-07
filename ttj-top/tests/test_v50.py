@@ -29,7 +29,9 @@ def cut(s, st, en):
 m49 = cut(v49, '<aside class="sn-memo"', '</aside>'); m50 = cut(out, '<aside class="sn-memo"', '</aside>')
 ok(m49 is not None and len(m49) > 300 and m49 == m50, '(a) 創業者メモは out-v49 と 1 字も違わない（%s 字）' % len(m49 or ''))
 u49 = cut(v49, '<ul class="sn-plan">', '</ul>'); u50 = cut(out, '<ul class="sn-plan">', '</ul>')
-ok(u49 is not None and u49 == u50, '(a) ul.sn-plan（一覧）は out-v49 と 1 字も違わない')
+import re as _re  # v54：配管溶接・ハイヤーの href だけ公開ショーケースへ付け替えた。それ以外は 1 字も違わない（付け替え先を元の名前に戻して比べる）
+u50 = _re.sub(r'href="https://[^"]+/showcase/(piping|hire)/"', lambda m: 'href="%s.html"' % m.group(1), u50 or '')
+ok(u49 is not None and u49 == u50, '(a) ul.sn-plan（一覧）は out-v49 と、piping/hire の href の付け替えを除いて 1 字も違わない')
 ok('DECK PLAN / 館内図' in out and 'FLOOR PLAN' not in out, '(a) 題は DECK PLAN / 館内図')
 ok('<details class="ship-list" open>' in out, '(a) 一覧の details は初期状態で open（JS が使えない端末でも使える）')
 for w in ('http://', 'https://'):
