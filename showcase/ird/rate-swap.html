@@ -48,18 +48,24 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 @media (min-width:900px) and (min-height:521px){canvas{max-height:calc(100vh - 290px);min-height:220px}.ctl{margin-top:6px}.ctl button{height:36px;min-width:42px}input[type=range]{height:28px}}
 .embed .pbar{height:18px}
 
+/* 2回タップの早送り・巻き戻しの表示 */
+.stage{touch-action:manipulation}
+.skip{position:absolute;top:50%;z-index:2;transform:translateY(-50%);padding:10px 16px;border-radius:999px;background:rgba(3,7,14,.72);color:var(--gold-200);font-size:18px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .25s}
+.skip.on{opacity:1}.skip.l{left:8%}.skip.r{right:8%}
+@media (orientation:portrait){.stage.fsx .skip{top:auto;left:50%;right:auto;transform:translateX(-50%) rotate(90deg)}.stage.fsx .skip.l{top:14%}.stage.fsx .skip.r{bottom:14%;top:auto}}
+
 footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}.nextup{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--ink)}.nextup a{font-size:16px}
 </style></head>
 <body><div class="wrap">
 <div class="kicker">HOW AN INTEREST RATE SWAP WORKS</div>
 <h1>金利スワップ。固定の金利と変動の金利を、交換するしくみ</h1>
-<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="skip" id="skip" aria-hidden="true"></div><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
 <div class="scene" id="scene">&nbsp;</div>
 <div class="cap" id="cap" aria-live="off"></div>
 <div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
 <div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
 <p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
-<p class="note">画面をタップで再生・一時停止。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
 <footer>
   <span class="nextup">次は：<a href="../ird/order-clearing.html">▶ 注文が約定して、清算されるまで</a></span><br>
   ほかの作品：<a href="../rates/rates-basics.html">▶ 金利とは何か</a>　｜　<a href="../rates/bond-basics.html">▶ 国債のしくみ</a>　｜　<a href="../idxopt/option-payoff.html">▶ オプションの損益図</a>　｜　<a href="../idxopt/straddle-range.html">▶ 組み合わせの損益図</a>　｜　<a href="../rates/cb-ops.html">▶ 中央銀行のお金の出し入れ</a>　｜　<a href="../ird/order-clearing.html">▶ 注文が約定して、清算されるまで</a><br>
@@ -288,7 +294,20 @@ function show(){render(!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01));bar.
 function loop(now){if(!playing)return;const pt=t;t+=Math.min(.1,(now-last)/1000);last=now;SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}show();if(playing)requestAnimationFrame(loop)}
 function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing;big.textContent=t>=D?'↻':'▶'}
 function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
-pp.onclick=toggle;big.onclick=toggle;cv.onclick=toggle;
+pp.onclick=toggle;
+// 絵をタップ：1回で再生・一時停止。指で2回すばやく：左半分は3秒戻る、右半分は3秒進む
+const sk=document.getElementById('skip');let tapT=0,tapS=0,tapH=0,skH=0;
+function side(e){const r=st.getBoundingClientRect(),v=st.classList.contains('fsx')&&innerHeight>innerWidth;return (v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width)<.5?-1:1}
+function skip(d){t=Math.max(0,Math.min(D-.05,t+d*3));SND.seek();if(playing)SND.start(t);show();ui();sk.textContent=d<0?'◀◀ 3秒':'3秒 ▶▶';sk.className='skip on '+(d<0?'l':'r');clearTimeout(skH);skH=setTimeout(()=>sk.className='skip',600)}
+let lastTouch=-9999;
+function tap(e){if(e.pointerType!=='touch'&&e.pointerType!=='pen'){toggle();return}
+  lastTouch=performance.now();
+  const now=performance.now(),sd=side(e);
+  if(now-tapT<320&&sd===tapS){clearTimeout(tapH);tapT=0;skip(sd);return}
+  tapT=now;tapS=sd;clearTimeout(tapH);tapH=setTimeout(()=>{tapT=0;toggle()},330)}
+big.onclick=tap;cv.onclick=tap;
+cv.addEventListener('dblclick',e=>{if(performance.now()-lastTouch<1200)return;toggle();toggle();skip(side(e))});
+
 bar.oninput=()=>{t=+bar.value;SND.seek();show();ui()};
 function pseek(e){const r=pb.getBoundingClientRect(),v=st.classList.contains('fsx')&&r.height>r.width;let k=v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;k=Math.max(0,Math.min(1,k));t=k*D;SND.seek();show();ui()}
 let pdn=false;pb.addEventListener('pointerdown',e=>{pdn=true;pb.classList.add('on');try{pb.setPointerCapture(e.pointerId)}catch(_){}pseek(e);e.preventDefault();e.stopPropagation()});
