@@ -43,3 +43,9 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 /* PC：少し拡大しても、操作の行が画面の中に残るように、絵の高さを控える */
 @media (min-width:900px) and (min-height:521px){canvas{max-height:calc(100vh - 290px);min-height:220px}.ctl{margin-top:6px}.ctl button{height:36px;min-width:42px}input[type=range]{height:28px}}
 .embed .pbar{height:18px}
+
+/* 2回タップの早送り・巻き戻しの表示 */
+.stage{touch-action:manipulation}
+.skip{position:absolute;top:50%;z-index:2;transform:translateY(-50%);padding:10px 16px;border-radius:999px;background:rgba(3,7,14,.72);color:var(--gold-200);font-size:18px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .25s}
+.skip.on{opacity:1}.skip.l{left:8%}.skip.r{right:8%}
+@media (orientation:portrait){.stage.fsx .skip{top:auto;left:50%;right:auto;transform:translateX(-50%) rotate(90deg)}.stage.fsx .skip.l{top:14%}.stage.fsx .skip.r{bottom:14%;top:auto}}
