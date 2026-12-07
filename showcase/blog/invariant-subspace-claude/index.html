@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公式ブログは沈黙、査読は未了。それでもテレンス・タオはライブ配信を開いた ― Claudeによる「不変部分空間問題」反例主張の徹底検証 | TTJ Blog 084</title>
+<meta name="description" content="著者欄は「Claude (Anthropic)」のみ。約100年未解決の不変部分空間問題への反例主張、約3,700行のLean 4形式化と「38行の壁」、テレンス・タオのライブ配信まで。「解けた」と断定せず、確認済みの事実だけで検証の最前線を整理する。">
+<meta property="og:title" content="公式ブログは沈黙、査読は未了。それでもテレンス・タオはライブ配信を開いた ― Claudeによる「不変部分空間問題」反例主張の徹底検証 | TTJ Blog 084">
+<meta property="og:description" content="約100年未解決の難問に、Claudeが反例を主張した。3,700行のLean 4検証、機械が保証できない「38行の壁」、そしてタオのライブ配信。断定せず、事実だけで追う。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/invariant-subspace-claude/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#1C1430;--hdr2:#4A3577;--hdr3:#C9503C}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 084 · AI × MATHEMATICS, UNDER VERIFICATION</p>
+<h1><span class="ja">公式ブログは沈黙、査読は未了。それでもテレンス・タオはライブ配信を開いた ― Claudeによる「不変部分空間問題」反例主張の徹底検証</span><span class="en">No Blog Post, No Peer Review — Yet Terence Tao Opened a Livestream: Verifying Claude's Claimed Counterexample to the Invariant Subspace Problem</span></h1>
+<p class="sub"><span class="ja">著者欄は「Claude (Anthropic)」のみ。約100年未解決の「不変部分空間問題」への反例主張と、約3,700行のLean 4形式化、そしてテレンス・タオのライブ配信。公式発表も査読もない主張を、「解けた」と断定せず、確認済みの事実だけで追う。</span><span class="en">The byline reads only "Claude (Anthropic)." A claimed counterexample to the invariant subspace problem — unsolved for about a century — some 3,700 lines of Lean 4 formalization, and a livestream by Terence Tao. With no official announcement and no peer review, we follow this claim strictly through verified facts, without declaring it "solved."</span></p>
+<p class="meta"><span class="ja">2026年12月7日</span><span class="en">December 7, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">2026年12月2日、Anthropicの形式数学GitHubリポジトリ（anthropics/formal-math）内のフォルダ isp-hilbert-spaces に、1本のプルリクエスト（PR #72）がマージされた。</span><span class="en">On December 2, 2026, a single pull request (PR #72) was merged into the folder isp-hilbert-spaces of Anthropic's formal mathematics GitHub repository (anthropics/formal-math).</span></p>
+<p><span class="ja">収録されていたのは、"A counterexample to the invariant subspace problem on ℓ²" と題されたわずか5ページの論文である。著者欄に人間の名前はない。記載されているのは「Claude (Anthropic)」のみだ。</span><span class="en">What it contained was a paper of just five pages, titled "A counterexample to the invariant subspace problem on ℓ²." There is no human name in the byline. The only name listed is "Claude (Anthropic)."</span></p>
+<p><span class="ja">扱われているのは、約100年にわたり未解決のまま残されてきた数学の難問「不変部分空間問題」である。SNS上では「AIが世紀の難問を解いた」といった熱狂も飛び交っているが、現時点で「解けた」と断定するのは誤りだ。正確な現在地は、「Claudeが反例を主張し、専門家による読み解きが進んでいる段階」である。</span><span class="en">The subject is the invariant subspace problem, a mathematical conundrum that has remained unsolved for roughly a century. Social media is buzzing with excitement that "AI solved the problem of the century," but declaring it "solved" at this point would be wrong. The accurate status is this: Claude has claimed a counterexample, and experts are now working through it.</span></p>
+<p><span class="ja">Anthropicの公式ブログでの発表はなく、周知はリポジトリとX（旧Twitter）経由のみ。査読も未了である。それにもかかわらず、なぜ世界中の数学者がこの5ページの論文に視線を注いでいるのか。確認されている事実だけをもとに、その中身と検証の最前線を整理する。</span><span class="en">There was no announcement on Anthropic's official blog; word spread only through the repository and X (formerly Twitter). Peer review has not happened either. And yet mathematicians around the world are fixing their eyes on this five-page paper. Why? Drawing only on verified facts, we lay out what it contains and where the verification effort now stands.</span></p>
+<figure><svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不変部分空間問題の解決マップ">
+<rect x="10" y="10" width="740" height="88" rx="12" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<text x="30" y="48" font-size="16" font-weight="700" fill="currentColor">有限次元空間</text>
+<text x="30" y="74" font-size="10.5" fill="#8a93a6">FINITE-DIMENSIONAL SPACES</text>
+<rect x="600" y="30" width="120" height="48" rx="8" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+<text x="660" y="62" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">真 · TRUE</text>
+<text x="180" y="48" font-size="13.5" fill="currentColor">固有ベクトルの存在により自明に真</text>
+<text x="180" y="74" font-size="10.5" fill="#8a93a6">Trivially true — eigenvectors always exist</text>
+<rect x="10" y="116" width="740" height="88" rx="12" fill="none" stroke="#8a93a6" stroke-width="2"/>
+<text x="30" y="154" font-size="16" font-weight="700" fill="currentColor">バナッハ空間</text>
+<text x="30" y="180" font-size="10.5" fill="#8a93a6">BANACH SPACES</text>
+<rect x="600" y="136" width="120" height="48" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2.5"/>
+<text x="660" y="168" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">偽 · FALSE</text>
+<text x="180" y="154" font-size="13.5" fill="currentColor">反例あり ― Enflo・Readにより否定的に解決済み</text>
+<text x="180" y="180" font-size="10.5" fill="#8a93a6">Counterexamples exist — settled negatively by Enflo and Read</text>
+<rect x="10" y="222" width="740" height="88" rx="12" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<text x="30" y="260" font-size="16" font-weight="700" fill="currentColor">ヒルベルト空間 ℓ²</text>
+<text x="30" y="286" font-size="10.5" fill="#8a93a6">HILBERT SPACE ℓ²</text>
+<rect x="560" y="242" width="160" height="48" rx="8" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<text x="640" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#B3402A">未解決 → 対立</text>
+<text x="180" y="260" font-size="13.5" fill="currentColor">約100年未解決 → 2023年「肯定」主張 vs 2026年 Claude「反例」主張</text>
+<text x="180" y="286" font-size="10.5" fill="#8a93a6">Unsolved for ~100 years → 2023 "yes" claims vs Claude's 2026 "counterexample" claim</text>
+</svg><figcaption><span class="ja">図1：不変部分空間問題の解決マップ。空間の条件によって答えは真・偽・未解決に分かれ、ヒルベルト空間の場合だけが残されてきた。</span><span class="en">Figure 1: The solution map of the invariant subspace problem. Depending on the space, the answer is true, false, or unresolved — and only the Hilbert space case remained.</span></figcaption></figure>
+<h2 class="ja">約100年未解決の「不変部分空間問題」と、2023年からの真っ向対立</h2><h2 class="en">The Invariant Subspace Problem: Unsolved for a Century, in Head-On Conflict Since 2023</h2>
+<p><span class="ja">不変部分空間問題とは、可分な無限次元複素ヒルベルト空間（ℓ²で代表される）上のすべての有界線形作用素が、非自明な閉不変部分空間を持つかを問う問題である。</span><span class="en">The invariant subspace problem asks whether every bounded linear operator on a separable infinite-dimensional complex Hilbert space (represented by ℓ²) has a non-trivial closed invariant subspace.</span></p>
+<p><span class="ja">この問題の立ち位置は、空間の条件を比べると鮮明になる。</span><span class="en">The problem's position becomes clear when we compare the conditions on the space.</span></p>
+<ul class="compact">
+<li><span class="ja">有限次元空間：真（存在する）。固有ベクトルの存在により自明に真</span><span class="en">Finite-dimensional spaces: true (they exist) — trivially true, because eigenvectors always exist.</span></li>
+<li><span class="ja">バナッハ空間：偽（反例あり）。EnfloやReadによって否定的に解決済み</span><span class="en">Banach spaces: false (counterexamples exist) — settled negatively by Enflo and Read.</span></li>
+<li><span class="ja">可分な無限次元複素ヒルベルト空間（ℓ²）：約100年未解決。2023年に肯定主張、2026年12月にClaudeが反例を主張</span><span class="en">Separable infinite-dimensional complex Hilbert spaces (ℓ²): unsolved for about a century — affirmative claims in 2023, and in December 2026 Claude claimed a counterexample.</span></li>
+</ul>
+<p><span class="ja">ヒルベルト空間の場合だけが約100年、決着を見ないまま残されてきた。しかも近年、この問題には激しい対立が生まれている。2023年にはEnflo（arXiv:2305.15442）とNeville（arXiv:2307.08176）が、今回の反例主張とは真逆の「肯定的（不変部分空間は存在する）」という主張を発表しているのだ。</span><span class="en">Only the Hilbert space case has remained unsettled for about a century. And in recent years, a fierce conflict has arisen around it. In 2023, Enflo (arXiv:2305.15442) and Neville (arXiv:2307.08176) published claims of the exact opposite kind: the affirmative position that invariant subspaces do exist.</span></p>
+<p><span class="ja">Claudeが提示した反例主張は、この2023年の肯定的主張と真っ向から対立する。両者が同時に正しいことは論理的にあり得ない。</span><span class="en">Claude's claimed counterexample stands in head-on conflict with these 2023 affirmative claims. Logically, both cannot be right at the same time.</span></p>
+<h2 class="ja">OpenAIの先行構成から着想——「ブロックを結合する」新規性</h2><h2 class="en">Inspired by OpenAI's Earlier Construction — the Novelty of "Coupling the Blocks"</h2>
+<p><span class="ja">この論文はどのように生まれたのか。論文のAI利用声明によれば、証明は2026年11月14日に「Claude Tag内の内部Claude研究モデル」が生成し、Anthropicの研究者が読み、確認したとされる。</span><span class="en">How did this paper come to be? According to the paper's AI-use statement, the proof was produced on November 14, 2026, by "an internal Claude research model inside Claude Tag," and Anthropic researchers read and confirmed the argument.</span></p>
+<p><span class="ja">興味深いのは、その着想の経緯だ。論文自身が述べているところによれば、Claudeは証明作業中の2026年11月5日、OpenAIの関連構成——2026年9月27日の原稿である「超不変部分空間問題への否定的解答」——をサーベイ経由で読んで着想を得ている。そして、その構成を踏まえつつ「ブロックを結合する」点に新規性があると主張している。</span><span class="en">The path to the idea is fascinating. According to the paper itself, on November 5, 2026 — in the middle of working on the proof — Claude read, via a survey, OpenAI's related construction: a September 27, 2026 manuscript giving a negative answer to the hyperinvariant subspace problem. It drew inspiration from that work, and claims novelty in building on that construction by "coupling the blocks."</span></p>
+<p><span class="ja">AIが他陣営の最新の関連構成をサーベイ経由で取り込み、新たな構成へと接続したというプロセス自体が、現代の数学研究の変容を映し出している。</span><span class="en">The very process — an AI taking in a rival camp's latest related construction through a survey and connecting it to a new construction of its own — mirrors how mathematical research itself is changing.</span></p>
+<figure><img src="img/model-3d.webp" alt="不変部分空間問題をイメージした3Dジオラマ"><figcaption><span class="ja">図2：無限に続く格子の部屋と、決して着地しない光の矢。</span><span class="en">Figure 2: An endless gridded chamber, and an arrow of light that never lands.</span></figcaption></figure>
+<h2 class="ja">3,700行のLean 4検証と、機械が保証できない「38行の壁」</h2><h2 class="en">3,700 Lines of Lean 4 Verification — and the "38-Line Wall" No Machine Can Guarantee</h2>
+<p><span class="ja">今回の主張が単なる「AIのそれらしい作文」として片付けられなかった最大の理由は、形式証明支援系「Lean 4」による形式化がセットで公開されたことにある。</span><span class="en">The biggest reason this claim could not be dismissed as mere "plausible-sounding AI writing" is that a formalization in the proof assistant Lean 4 was published alongside it.</span></p>
+<p><span class="ja">Lean 4のコードは約3,700行に及ぶ。標準公理3つのみに依存しており、独立した検証の仕組みである「Comparator」と第2カーネル「nanoda」によるCI検証を通過している。</span><span class="en">The Lean 4 code runs to about 3,700 lines. It depends only on the three standard axioms, and it has passed CI verification by "Comparator," an independent checking mechanism, and by "nanoda," a second kernel.</span></p>
+<p><span class="ja">しかし、ここには形式検証における決定的な落とし穴が存在する。そして、その点を最も率直に警告しているのは、他ならぬリポジトリ自身である。</span><span class="en">But here lies a decisive pitfall of formal verification. And the one warning about it most candidly is none other than the repository itself.</span></p>
+<blockquote>"Lean checks the proofs, but no machine checks that Statement.lean says what the paper says"<br><span class="ja">（日本語訳：Leanは証明を検証する。しかし、Statement.lean が論文の主張どおりの命題になっているかは、機械では検証されない。）</span></blockquote>
+<p><span class="ja">つまり、Leanが検証するのは「証明の論理的な正しさ」であって、38行の Statement.lean が元の問題（論文の主張）を正しく写しているかは機械では保証されないのである。もし最初の定義が本来の不変部分空間問題とわずかにズレていれば、どれほど完璧に3,700行の証明が通ったとしても、別の問題を解いたに過ぎなくなる。</span><span class="en">In other words, what Lean verifies is the logical correctness of the proof. Whether the 38-line Statement.lean faithfully encodes the original problem — the paper's claim — is something no machine guarantees. If that initial definition deviates even slightly from the actual invariant subspace problem, then no matter how perfectly the 3,700-line proof checks out, it would amount to having solved a different problem.</span></p>
+<p><span class="ja">リポジトリは、この Statement.lean を38行という短いファイルに抑えることで、読者である人間が直接目視で確認できる設計を採用している。機械の厳密さと人間の確認が交差する、まさに「最後の38行」が検証の要となっている。</span><span class="en">The repository is designed so that Statement.lean is kept to a short 38-line file that human readers can check with their own eyes. Where machine rigor and human checking intersect — those "final 38 lines" — is precisely the crux of the verification.</span></p>
+<figure><svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="機械検証と人間検証の境界線">
+<rect x="10" y="30" width="240" height="240" rx="12" fill="none" stroke="#3E7CB1" stroke-width="2.5"/>
+<text x="26" y="62" font-size="14" font-weight="700" fill="currentColor">機械の領域</text>
+<text x="26" y="82" font-size="10" fill="#8a93a6">THE MACHINE'S DOMAIN</text>
+<text x="26" y="122" font-size="13.5" fill="currentColor">約3,700行のLean 4形式化</text>
+<text x="26" y="144" font-size="10.5" fill="#8a93a6">~3,700 lines of Lean 4</text>
+<text x="26" y="176" font-size="13.5" fill="currentColor">依存は標準公理3つのみ</text>
+<text x="26" y="198" font-size="10.5" fill="#8a93a6">Only the 3 standard axioms</text>
+<text x="26" y="230" font-size="13.5" fill="currentColor">Comparator＋nanodaのCI検証を通過</text>
+<text x="26" y="252" font-size="10.5" fill="#8a93a6">Passed Comparator + nanoda CI</text>
+<line x1="252" y1="150" x2="272" y2="150" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="270,142 270,158 282,150" fill="#8a93a6"/>
+<rect x="285" y="30" width="190" height="240" rx="12" fill="none" stroke="#B3402A" stroke-width="3"/>
+<text x="380" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#B3402A">関所</text>
+<text x="380" y="92" text-anchor="middle" font-size="10" fill="#8a93a6">THE CHECKPOINT</text>
+<text x="380" y="140" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">38行の</text>
+<text x="380" y="164" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">Statement.lean</text>
+<text x="380" y="204" text-anchor="middle" font-size="12" fill="currentColor">命題が元の問題を</text>
+<text x="380" y="226" text-anchor="middle" font-size="12" fill="currentColor">正しく写しているか</text>
+<text x="380" y="248" text-anchor="middle" font-size="10" fill="#8a93a6">Does the statement encode the problem?</text>
+<line x1="477" y1="150" x2="497" y2="150" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="495,142 495,158 507,150" fill="#8a93a6"/>
+<rect x="510" y="30" width="240" height="240" rx="12" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+<text x="526" y="62" font-size="14" font-weight="700" fill="currentColor">人間の領域</text>
+<text x="526" y="82" font-size="10" fill="#8a93a6">THE HUMANS' DOMAIN</text>
+<text x="526" y="118" font-size="13" fill="currentColor">Badea：48ページの解説</text>
+<text x="526" y="138" font-size="10.5" fill="#8a93a6">Badea's 48-page exposition</text>
+<text x="526" y="168" font-size="13" fill="currentColor">タオ：ライブ配信で全文を読む</text>
+<text x="526" y="188" font-size="10.5" fill="#8a93a6">Tao's livestream reading</text>
+<text x="526" y="218" font-size="13" fill="currentColor">Nayak：27ページの解説</text>
+<text x="526" y="238" font-size="10.5" fill="#8a93a6">Nayak's 27-page exposition</text>
+<text x="526" y="262" font-size="13" font-weight="700" fill="currentColor">そして査読へ</text>
+<text x="630" y="262" font-size="10.5" fill="#8a93a6">Then, peer review</text>
+<text x="380" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">機械は証明を保証する。問題文の保証は、人間の目に委ねられる。</text>
+<text x="380" y="328" text-anchor="middle" font-size="10.5" fill="#8a93a6">Machines vouch for the proof. Vouching for the statement is up to human eyes.</text>
+</svg><figcaption><span class="ja">図3：機械検証と人間検証の境界線。機械が保証するのは証明まで。問題文そのものの正しさは、38行の関所を人間の目で通さなければならない。</span><span class="en">Figure 3: The boundary between machine verification and human verification. Machines vouch as far as the proof; the correctness of the statement itself must pass through the 38-line checkpoint by human eyes.</span></figcaption></figure>
+<h2 class="ja">テレンス・タオのライブ配信と、専門家たちの濃密な5日間</h2><h2 class="en">Terence Tao's Livestream and the Experts' Intense Five Days</h2>
+<p><span class="ja">12月2日のマージ以降、数学界の反応は極めて速かった。わずか数日の間に、専門家による本格的な読み解きが相次いでいる。</span><span class="en">After the December 2 merge, the mathematical community reacted with remarkable speed. Within just a few days, serious expert readings followed one after another.</span></p>
+<ul class="compact">
+<li><span class="ja">2026年12月4日：作用素論の専門家であるCatalin Badeaが、48ページに及ぶ自己完結した証明解説を投稿した。</span><span class="en">December 4, 2026: Catalin Badea, a specialist in operator theory, posted a self-contained exposition of the proof running to 48 pages.</span></li>
+<li><span class="ja">2026年12月5日：数学者のテレンス・タオが、YouTubeライブ配信「Reading the negative answer to the invariant subspace problem」を実施し、論文を全文読み進めた。</span><span class="en">December 5, 2026: Mathematician Terence Tao held a YouTube livestream, "Reading the negative answer to the invariant subspace problem," and read through the entire paper.</span></li>
+<li><span class="ja">2026年12月6〜7日：Nayakが27ページの解説を公開した。</span><span class="en">December 6–7, 2026: Nayak published a 27-page exposition.</span></li>
+</ul>
+<p><span class="ja">特に注目を集めたのがテレンス・タオのライブ配信だ。タオは配信の説明文で、この結果を「最近の否定的解決（the recent negative solution）」と呼んでいる。また、配信の報道範囲では誤りの指摘はなかった。</span><span class="en">Drawing particular attention was Terence Tao's livestream. In the stream's description, Tao calls the result "the recent negative solution." And in the reporting on the stream, no errors were pointed out.</span></p>
+<p><span class="ja">ただし、ここで事実を正確に線引きしておく必要がある。タオがこの結果を「受け入れる」と明言した事実はない。確認できるのは、ライブ配信で論文を全文読み進め、説明文で「最近の否定的解決」と呼んだこと、そして報じられている範囲では誤りの指摘がなかったことまでである。</span><span class="en">Here, however, the facts must be drawn precisely. There is no record of Tao explicitly stating that he "accepts" this result. What can be confirmed goes only this far: he read through the entire paper in a livestream, called it "the recent negative solution" in the description, and no errors were pointed out in the reporting on it.</span></p>
+<p><span class="ja">同様に、Badeaによる48ページの解説やNayakによる27ページの解説が示すように、わずか5ページの論文の行間を専門家が丁寧に展開する作業は急速に進んでいるものの、12月7日時点で「正しい」と名指しで公言した専門家の例はまだない。</span><span class="en">Likewise, as Badea's 48-page exposition and Nayak's 27-page exposition show, the work of experts carefully unfolding what lies between the lines of a mere five-page paper is advancing rapidly — but as of December 7, there is still no example of an expert publicly declaring, by name, that it is "correct."</span></p>
+<h2 class="ja">結論を急がず、検証のプロセスを見届ける</h2><h2 class="en">In No Rush to Conclude — Seeing the Verification Process Through</h2>
+<p><span class="ja">2026年12月7日現在、私たちが手にしている事実は明確だ。</span><span class="en">As of December 7, 2026, the facts in our hands are clear.</span></p>
+<ul class="compact">
+<li><span class="ja">Anthropicの内部モデルが生成した「著者：Claude」の5ページ論文が、12月2日にGitHubのPR #72として公開された。</span><span class="en">A five-page paper authored by "Claude," generated by an internal Anthropic model, was released on December 2 as PR #72 on GitHub.</span></li>
+<li><span class="ja">約3,700行のLean 4による形式化は、標準公理3つのみで独立したCI検証を通過している。</span><span class="en">The roughly 3,700-line Lean 4 formalization has passed independent CI verification, depending only on the three standard axioms.</span></li>
+<li><span class="ja">一方で、38行の Statement.lean が元の問題を正確に写しているかは人間の確認に委ねられており、査読も未了である。</span><span class="en">On the other hand, whether the 38-line Statement.lean accurately encodes the original problem is left to human checking, and peer review has not yet taken place.</span></li>
+<li><span class="ja">テレンス・タオのライブ配信や、Badea・Nayakによる長大な解説の公開など、専門家による読み解きは異例のスピードで進んでいるが、確定的な承認には至っていない。</span><span class="en">Expert readings — Tao's livestream, the lengthy expositions by Badea and Nayak — are proceeding at an extraordinary pace, but they have not reached a definitive endorsement.</span></li>
+</ul>
+<p><span class="ja">約100年続いた難問に、AIが反例を突きつけた。それが歴史的な解決となるのか、あるいは38行の定義や議論の細部に思わぬ綻びが見つかるのか。答えが出るのは、現在進行形で進められている人間の専門家たちの読み解きと、厳格な査読の向こう側である。</span><span class="en">An AI has thrust a counterexample at a problem that has stood for about a century. Will it become a historic solution, or will an unexpected flaw surface in the 38 lines of definitions or in the details of the argument? The answer lies beyond the readings by human experts now under way, and beyond rigorous peer review.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>機械は証明を保証した。問題文の保証は、いま人間の目に委ねられている。</span><span class="en"><strong>Editor's One-Liner:</strong> The machine vouched for the proof. Vouching for the problem statement is now up to human eyes.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Anthropic 形式数学リポジトリ「formal-math」― isp-hilbert-spaces（論文・Lean 4形式化・README。本記事の一次資料）</span><span class="en">Anthropic's formal mathematics repository "formal-math" — isp-hilbert-spaces (the paper, the Lean 4 formalization, and the README; this article's primary source)</span> <a href="https://github.com/anthropics/formal-math">github.com</a></li>
+<li><span class="ja">テレンス・タオのライブ配信「Reading the negative answer to the invariant subspace problem」（YouTube、2026年12月5日）</span><span class="en">Terence Tao's livestream, "Reading the negative answer to the invariant subspace problem" (YouTube, December 5, 2026)</span> <a href="https://www.youtube.com/watch?v=uMrZxpr8gWE">youtube.com</a></li>
+<li><span class="ja">関連記事：「AI×数学」シリーズ ― <a href="../riemann-claim-check/">Blog 075 ― リーマン予想「証明」主張の検証</a>／<a href="../p-bqp-explained/">Blog 080 ― P=BQPの理論解説</a>／<a href="../altman-singularity-eve/">Blog 083 ― Altmanが語ったシンギュラリティ前夜</a>／<a href="../poincare-4d-ai/">Blog 087 ― ポアンカレ予想とAI</a></span><span class="en">Related, from the "AI × Mathematics" series: <a href="../riemann-claim-check/">Blog 075 — Verifying the Riemann Hypothesis "Proof" Claim</a> / <a href="../p-bqp-explained/">Blog 080 — P = BQP, Explained</a> / <a href="../altman-singularity-eve/">Blog 083 — Altman on the Eve of the Singularity</a> / <a href="../poincare-4d-ai/">Blog 087 — The Poincaré Conjecture and AI</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 084 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../altman-singularity-eve/">Blog 083 ― 「3年後の予測すらできない」―― Sam Altmanが語ったシンギュラリティ前夜の46分間</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../altman-singularity-eve/">Blog 083 — "I Can't Even Predict Three Years Out" — Sam Altman's 46 Minutes on the Eve of the Singularity</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
