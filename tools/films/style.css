@@ -32,3 +32,14 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 .embed canvas{max-height:none}
 .embed .cap{font-size:16px;min-height:3.3em;margin-top:8px}
 .embed .mute{font-size:12.5px;padding:7px 10px;margin-top:8px;font-weight:500}
+
+/* 画面の下の細い進みぐあいのバー（通常の画面でも全画面でも、さわって動かせる） */
+.pbar{position:absolute;left:0;right:0;bottom:0;height:22px;z-index:2;cursor:pointer;touch-action:none;opacity:.55;transition:opacity .15s;--p:0%}
+.pbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22)}
+.pbar i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--gold-400)}
+.pbar:hover,.pbar.on{opacity:1}.pbar:hover::before,.pbar.on::before,.pbar:hover i,.pbar.on i{height:8px}
+.stage.fsx .pbar{position:fixed;height:30px;opacity:.38}.stage.fsx .pbar:hover,.stage.fsx .pbar.on{opacity:1}
+@media (orientation:portrait){.stage.fsx .pbar{right:auto;top:0;bottom:0;width:30px;height:auto}.stage.fsx .pbar::before{right:auto;top:0;bottom:0;width:4px;height:auto}.stage.fsx .pbar i{top:0;bottom:auto;width:4px;height:var(--p)}.stage.fsx .pbar.on::before,.stage.fsx .pbar.on i{width:8px}.stage.fsx .pbar.on::before{height:auto}.stage.fsx .pbar.on i{height:var(--p)}}
+/* PC：少し拡大しても、操作の行が画面の中に残るように、絵の高さを控える */
+@media (min-width:900px) and (min-height:521px){canvas{max-height:calc(100vh - 290px);min-height:220px}.ctl{margin-top:6px}.ctl button{height:36px;min-width:42px}input[type=range]{height:28px}}
+.embed .pbar{height:18px}

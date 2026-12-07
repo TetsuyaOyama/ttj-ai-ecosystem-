@@ -658,7 +658,7 @@ body { line-height: 2.0; }
     <h1 id="home-title" class="ch-title">通信キャリア ベテランコーナー</h1>
     <p class="sub">網・回線管理・請求・IoT を、設計判断とつなぎ目で読み直す</p>
     <p class="lead">通信事業者の中で 5〜15 年の経験を持つ人に向けた講座です。入門の説明は省き、「なぜその設計にするのか」「どこで事故が起きるのか」「部門のあいだで何がずれるのか」を中心に書いています。ネットワーク技術、回線管理、請求、IoT・M2M、運用、事業者間、制度の 7 つを、1 本の回線を軸につなげます。</p>
-    <p class="lead" id="anim-links">アニメーション解説：<a href="tcu-switchover.html">▶ 切りかえの4つの鍵</a>　<a href="signal-storm.html">▶ 制御信号の嵐</a>　<a href="provisioning.html">▶ プロビジョニング</a></p>
+    <p class="lead" id="anim-links">アニメーション解説：<a href="tcu-switchover.html">▶ 切りかえの4つの鍵</a>　<a href="signal-storm.html">▶ 制御信号の嵐</a>　<a href="provisioning.html">▶ プロビジョニング</a>　<a href="pro-map.html">▶ ベテランの地図</a>　<a href="failover-recovery.html">▶ 冗長と復旧</a>　<a href="policy-design.html">▶ ポリシーとQoSの設計</a>　<a href="line-lifecycle.html">▶ 回線のライフサイクル</a>　<a href="number-pool.html">▶ 番号と識別子の資源管理</a>　<a href="charging-core.html">▶ 課金の骨格</a>　<a href="rating-billing.html">▶ 料金計算から請求まで</a>　<a href="settlement.html">▶ 事業者間の請求</a>　<a href="iot-design.html">▶ IoTの回線設計</a>　<a href="fleet-manners.html">▶ 大量端末の作法</a>　<a href="esim-ops.html">▶ eSIMと回線管理の運用</a>　<a href="incident-loop.html">▶ 監視・障害対応・事後検証</a>　<a href="interconnect.html">▶ 事業者間のつなぎ</a>　<a href="rules-safety.html">▶ 制度と安全（概説）</a></p>
     <p class="pub-status"><b>公開状況</b>初版として全18章を公開中です。規格の版との照合は、これから進めます。</p>
     <p style="display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem"><a class="btn" href="../core-network/">コアネットワーク講義（基礎はこちら）</a><a class="btn" href="../sdv-dojo/">通信の講義室</a></p>
     <div class="hero-prog">
@@ -724,6 +724,10 @@ body { line-height: 2.0; }
 
 <article id="ch01" class="view chapter" data-ch="01" aria-labelledby="ch01-title">
 <header class="ch-head"><p class="ch-kicker">第1部 ネットワーク技術 ・ 第01章</p><h2 class="ch-title" id="ch01-title">ベテランの地図：4つの面と、部門のつなぎ目</h2><p class="ch-meta"><span class="chip tk0">網</span><span class="chip">所要 約25分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="pro-map.html">ベテランの地図（約2分）</a></p>
+  <iframe src="pro-map.html?embed=1" title="アニメーション解説：ベテランの地図" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch01-s1">この章で分かること</h3>
   <ol>
@@ -882,6 +886,10 @@ body { line-height: 2.0; }
 
 <article id="ch03" class="view chapter" data-ch="03" aria-labelledby="ch03-title">
 <header class="ch-head"><p class="ch-kicker">第1部 ネットワーク技術 ・ 第03章</p><h2 class="ch-title" id="ch03-title">冗長と復旧：倒れ方と、戻し方を設計する</h2><p class="ch-meta"><span class="chip tk0">網</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="failover-recovery.html">冗長と復旧（約2分）</a></p>
+  <iframe src="failover-recovery.html?embed=1" title="アニメーション解説：冗長と復旧" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch03-s1">この章で分かること</h3>
   <ol>
@@ -957,6 +965,10 @@ body { line-height: 2.0; }
 
 <article id="ch04" class="view chapter" data-ch="04" aria-labelledby="ch04-title">
 <header class="ch-head"><p class="ch-kicker">第1部 ネットワーク技術 ・ 第04章</p><h2 class="ch-title" id="ch04-title">ポリシーと QoS の設計：だれに、どの品質を、どう数えるか</h2><p class="ch-meta"><span class="chip tk0">網</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="policy-design.html">ポリシーとQoSの設計（約2分）</a></p>
+  <iframe src="policy-design.html?embed=1" title="アニメーション解説：ポリシーとQoSの設計" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch04-s1">この章で分かること</h3>
   <ol>
@@ -1032,6 +1044,10 @@ body { line-height: 2.0; }
 
 <article id="ch05" class="view chapter" data-ch="05" aria-labelledby="ch05-title">
 <header class="ch-head"><p class="ch-kicker">第2部 回線管理 ・ 第05章</p><h2 class="ch-title" id="ch05-title">回線のライフサイクル：状態と遷移を、言葉でそろえる</h2><p class="ch-meta"><span class="chip tk1">回線</span><span class="chip">所要 約25分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="line-lifecycle.html">回線のライフサイクル（約2分）</a></p>
+  <iframe src="line-lifecycle.html?embed=1" title="アニメーション解説：回線のライフサイクル" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch05-s1">この章で分かること</h3>
   <ol>
@@ -1193,6 +1209,10 @@ body { line-height: 2.0; }
 
 <article id="ch07" class="view chapter" data-ch="07" aria-labelledby="ch07-title">
 <header class="ch-head"><p class="ch-kicker">第2部 回線管理 ・ 第07章</p><h2 class="ch-title" id="ch07-title">番号と識別子の資源管理：採番・再利用・経路</h2><p class="ch-meta"><span class="chip tk1">回線</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="number-pool.html">番号と識別子の資源管理（約2分）</a></p>
+  <iframe src="number-pool.html?embed=1" title="アニメーション解説：番号と識別子の資源管理" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch07-s1">この章で分かること</h3>
   <ol>
@@ -1269,6 +1289,10 @@ body { line-height: 2.0; }
 
 <article id="ch08" class="view chapter" data-ch="08" aria-labelledby="ch08-title">
 <header class="ch-head"><p class="ch-kicker">第3部 請求 ・ 第08章</p><h2 class="ch-title" id="ch08-title">課金の骨格：記録を作る場所と、先に枠を取るしくみ</h2><p class="ch-meta"><span class="chip tk2">請求</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="charging-core.html">課金の骨格（約2分）</a></p>
+  <iframe src="charging-core.html?embed=1" title="アニメーション解説：課金の骨格" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch08-s1">この章で分かること</h3>
   <ol>
@@ -1353,6 +1377,10 @@ body { line-height: 2.0; }
 
 <article id="ch09" class="view chapter" data-ch="09" aria-labelledby="ch09-title">
 <header class="ch-head"><p class="ch-kicker">第3部 請求 ・ 第09章</p><h2 class="ch-title" id="ch09-title">料金計算から請求まで：鎖の各段と、収益保証</h2><p class="ch-meta"><span class="chip tk2">請求</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="rating-billing.html">料金計算から請求まで（約2分）</a></p>
+  <iframe src="rating-billing.html?embed=1" title="アニメーション解説：料金計算から請求まで" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch09-s1">この章で分かること</h3>
   <ol>
@@ -1433,6 +1461,10 @@ body { line-height: 2.0; }
 
 <article id="ch10" class="view chapter" data-ch="10" aria-labelledby="ch10-title">
 <header class="ch-head"><p class="ch-kicker">第3部 請求 ・ 第10章</p><h2 class="ch-title" id="ch10-title">卸・法人・ローミングの請求：事業者間で金額が合うまで</h2><p class="ch-meta"><span class="chip tk2">請求</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="settlement.html">事業者間の請求（約2分）</a></p>
+  <iframe src="settlement.html?embed=1" title="アニメーション解説：事業者間の請求" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch10-s1">この章で分かること</h3>
   <ol>
@@ -1514,6 +1546,10 @@ body { line-height: 2.0; }
 
 <article id="ch11" class="view chapter" data-ch="11" aria-labelledby="ch11-title">
 <header class="ch-head"><p class="ch-kicker">第4部 IoT・M2M ・ 第11章</p><h2 class="ch-title" id="ch11-title">IoT の回線設計：省電力・到達性・運び方の選択</h2><p class="ch-meta"><span class="chip tk3">IoT</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="iot-design.html">IoTの回線設計（約2分）</a></p>
+  <iframe src="iot-design.html?embed=1" title="アニメーション解説：IoTの回線設計" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch11-s1">この章で分かること</h3>
   <ol>
@@ -1592,6 +1628,10 @@ body { line-height: 2.0; }
 
 <article id="ch12" class="view chapter" data-ch="12" aria-labelledby="ch12-title">
 <header class="ch-head"><p class="ch-kicker">第4部 IoT・M2M ・ 第12章</p><h2 class="ch-title" id="ch12-title">大量端末の作法：同期を崩し、拒否を尊重させる</h2><p class="ch-meta"><span class="chip tk3">IoT</span><span class="chip">所要 約25分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="fleet-manners.html">大量端末の作法（約2分）</a></p>
+  <iframe src="fleet-manners.html?embed=1" title="アニメーション解説：大量端末の作法" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch12-s1">この章で分かること</h3>
   <ol>
@@ -1669,6 +1709,10 @@ body { line-height: 2.0; }
 
 <article id="ch13" class="view chapter" data-ch="13" aria-labelledby="ch13-title">
 <header class="ch-head"><p class="ch-kicker">第4部 IoT・M2M ・ 第13章</p><h2 class="ch-title" id="ch13-title">eSIM と回線管理基盤の運用：二つの状態機械をそろえる</h2><p class="ch-meta"><span class="chip tk3">IoT</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="esim-ops.html">eSIMと回線管理の運用（約2分）</a></p>
+  <iframe src="esim-ops.html?embed=1" title="アニメーション解説：eSIMと回線管理の運用" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch13-s1">この章で分かること</h3>
   <ol>
@@ -1746,6 +1790,10 @@ body { line-height: 2.0; }
 
 <article id="ch14" class="view chapter" data-ch="14" aria-labelledby="ch14-title">
 <header class="ch-head"><p class="ch-kicker">第5部 運用・事業者間・制度 ・ 第14章</p><h2 class="ch-title" id="ch14-title">監視・障害対応・事後検証：気づく、止める、学ぶ</h2><p class="ch-meta"><span class="chip tk4">運用</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="incident-loop.html">監視・障害対応・事後検証（約2分）</a></p>
+  <iframe src="incident-loop.html?embed=1" title="アニメーション解説：監視・障害対応・事後検証" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch14-s1">この章で分かること</h3>
   <ol>
@@ -1823,6 +1871,10 @@ body { line-height: 2.0; }
 
 <article id="ch15" class="view chapter" data-ch="15" aria-labelledby="ch15-title">
 <header class="ch-head"><p class="ch-kicker">第5部 運用・事業者間・制度 ・ 第15章</p><h2 class="ch-title" id="ch15-title">事業者間：相互接続・ローミング・シグナリングの守り</h2><p class="ch-meta"><span class="chip tk4">運用</span><span class="chip">所要 約30分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="interconnect.html">事業者間のつなぎ（約2分）</a></p>
+  <iframe src="interconnect.html?embed=1" title="アニメーション解説：事業者間のつなぎ" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch15-s1">この章で分かること</h3>
   <ol>
@@ -1899,6 +1951,10 @@ body { line-height: 2.0; }
 
 <article id="ch16" class="view chapter" data-ch="16" aria-labelledby="ch16-title">
 <header class="ch-head"><p class="ch-kicker">第5部 運用・事業者間・制度 ・ 第16章</p><h2 class="ch-title" id="ch16-title">制度と安全（概説）：通信の秘密から端末の認証まで</h2><p class="ch-meta"><span class="chip tk5">制度</span><span class="chip">所要 約25分</span></p></header>
+<section class="anim-embed" aria-label="アニメーション解説" style="margin:1rem 0 1.4rem">
+  <p style="margin:0 0 .5rem;font-weight:700">▶ まずアニメーションでつかむ：<a href="rules-safety.html">制度と安全（概説）（約2分）</a></p>
+  <iframe src="rules-safety.html?embed=1" title="アニメーション解説：制度と安全（概説）" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:calc(56vw + 230px);max-height:760px;border:0;border-radius:12px;background:#060F1D" onload="var f=this;function h(){try{var d=f.contentDocument.documentElement;if(d.clientWidth>0)f.style.height=d.querySelector('.wrap').offsetHeight+2+'px';f.style.maxHeight='none'}catch(e){}}h();try{f.contentWindow.addEventListener('resize',h)}catch(e){}"></iframe>
+</section>
 <section class="learn">
   <h3 id="ch16-s1">この章で分かること</h3>
   <ol>

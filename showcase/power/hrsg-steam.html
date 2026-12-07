@@ -37,12 +37,23 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 .embed .cap{font-size:16px;min-height:3.3em;margin-top:8px}
 .embed .mute{font-size:12.5px;padding:7px 10px;margin-top:8px;font-weight:500}
 
-footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}
+/* 画面の下の細い進みぐあいのバー（通常の画面でも全画面でも、さわって動かせる） */
+.pbar{position:absolute;left:0;right:0;bottom:0;height:22px;z-index:2;cursor:pointer;touch-action:none;opacity:.55;transition:opacity .15s;--p:0%}
+.pbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22)}
+.pbar i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--gold-400)}
+.pbar:hover,.pbar.on{opacity:1}.pbar:hover::before,.pbar.on::before,.pbar:hover i,.pbar.on i{height:8px}
+.stage.fsx .pbar{position:fixed;height:30px;opacity:.38}.stage.fsx .pbar:hover,.stage.fsx .pbar.on{opacity:1}
+@media (orientation:portrait){.stage.fsx .pbar{right:auto;top:0;bottom:0;width:30px;height:auto}.stage.fsx .pbar::before{right:auto;top:0;bottom:0;width:4px;height:auto}.stage.fsx .pbar i{top:0;bottom:auto;width:4px;height:var(--p)}.stage.fsx .pbar.on::before,.stage.fsx .pbar.on i{width:8px}.stage.fsx .pbar.on::before{height:auto}.stage.fsx .pbar.on i{height:var(--p)}}
+/* PC：少し拡大しても、操作の行が画面の中に残るように、絵の高さを控える */
+@media (min-width:900px) and (min-height:521px){canvas{max-height:calc(100vh - 290px);min-height:220px}.ctl{margin-top:6px}.ctl button{height:36px;min-width:42px}input[type=range]{height:28px}}
+.embed .pbar{height:18px}
+
+footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}.nextup{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--ink)}.nextup a{font-size:16px}
 </style></head>
 <body><div class="wrap">
 <div class="kicker">HEAT RECOVERY STEAM GENERATOR</div>
 <h1>排熱回収ボイラ。捨てる熱で、もう一度タービンを回す</h1>
-<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
 <div class="scene" id="scene">&nbsp;</div>
 <div class="cap" id="cap" aria-live="off"></div>
 <div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
@@ -50,7 +61,8 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 <p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
 <p class="note">画面をタップで再生・一時停止。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
 <footer>
-  <a href="../power/elec-basics.html">▶ 電気の基礎</a>　｜　<a href="../power/power-scale.html">▶ 電力のサイズ感</a>　｜　<a href="../power/gas-turbine-unit.html">▶ ガスタービン1基</a>　｜　<a href="../power/thermal-plant.html">▶ 火力発電所の全体</a>　｜　<a href="../power/tig-weld.html">▶ 配管溶接の1パス</a>　｜　<a href="../power/gt-start.html">▶ ガスタービンの起動</a>　｜　<a href="../power/gt-combustor.html">▶ 燃焼器の中</a>　｜　<a href="../power/gt-blade.html">▶ タービン翼を溶かさない技術</a>　｜　<a href="../power/gt-compressor.html">▶ 圧縮機とサージ</a>　｜　<a href="../power/gt-inspection.html">▶ ガスタービンの定期点検</a>　｜　<a href="../power/pressure-test.html">▶ 配管の耐圧試験</a>　｜　<a href="../power/freq-control.html">▶ 周波数を守る</a>　｜　<a href="../power/hydrogen-gt.html">▶ 水素を燃やすガスタービン</a><br>
+  <span class="nextup">次は：<a href="../power/gt-start.html">▶ ガスタービンの起動</a></span><br>
+  ほかの作品：<a href="../power/elec-basics.html">▶ 電気の基礎</a>　｜　<a href="../power/power-scale.html">▶ 電力のサイズ感</a>　｜　<a href="../power/gas-turbine-unit.html">▶ ガスタービン1基</a>　｜　<a href="../power/thermal-plant.html">▶ 火力発電所の全体</a>　｜　<a href="../power/tig-weld.html">▶ 配管溶接の1パス</a>　｜　<a href="../power/gt-start.html">▶ ガスタービンの起動</a>　｜　<a href="../power/gt-combustor.html">▶ 燃焼器の中</a>　｜　<a href="../power/gt-blade.html">▶ タービン翼を溶かさない技術</a>　｜　<a href="../power/gt-compressor.html">▶ 圧縮機とサージ</a>　｜　<a href="../power/gt-inspection.html">▶ ガスタービンの定期点検</a>　｜　<a href="../power/pressure-test.html">▶ 配管の耐圧試験</a>　｜　<a href="../power/freq-control.html">▶ 周波数を守る</a>　｜　<a href="../power/hydrogen-gt.html">▶ 水素を燃やすガスタービン</a><br>
   <a href="./index.html">発電・ガスタービン講義に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
   © TTJ
   <p class="analytics-note" data-analytics-note hidden></p>
@@ -271,14 +283,19 @@ return {S,hasVoice:()=>!!syn,
 </script>
 <script>
 (function(){const D=window.DUR,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
+const pb=document.getElementById('pbar');pb.setAttribute('aria-valuemax',Math.round(D));
 let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
-function show(){render(!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01));bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D)}
+function show(){render(!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01));bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t))}
 function loop(now){if(!playing)return;const pt=t;t+=Math.min(.1,(now-last)/1000);last=now;SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}show();if(playing)requestAnimationFrame(loop)}
 function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing;big.textContent=t>=D?'↻':'▶'}
 function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
 pp.onclick=toggle;big.onclick=toggle;cv.onclick=toggle;
 bar.oninput=()=>{t=+bar.value;SND.seek();show();ui()};
+function pseek(e){const r=pb.getBoundingClientRect(),v=st.classList.contains('fsx')&&r.height>r.width;let k=v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;k=Math.max(0,Math.min(1,k));t=k*D;SND.seek();show();ui()}
+let pdn=false;pb.addEventListener('pointerdown',e=>{pdn=true;pb.classList.add('on');try{pb.setPointerCapture(e.pointerId)}catch(_){}pseek(e);e.preventDefault();e.stopPropagation()});
+pb.addEventListener('pointermove',e=>{if(pdn){pseek(e);e.preventDefault()}});
+const pup=e=>{if(pdn){pdn=false;setTimeout(()=>pb.classList.remove('on'),900)}};pb.addEventListener('pointerup',pup);pb.addEventListener('pointercancel',pup);pb.addEventListener('click',e=>e.stopPropagation());
 const snd=document.getElementById('snd'),vo=document.getElementById('vo'),vst=document.getElementById('vst');
 snd.onclick=()=>{const v=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',v);snd.textContent=v?'♪ 音 ON':'♪ 音 OFF';SND.setOn(v)};
 vo.onclick=()=>{const v=vo.getAttribute('aria-pressed')!=='true';vo.setAttribute('aria-pressed',v);vo.textContent=v?'読み上げ ON':'読み上げ OFF';SND.setVo(v)};
