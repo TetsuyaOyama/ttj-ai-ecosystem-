@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆経費精算にリーマン予想は要らない ― ナデラが説く『第2のフロンティア』の経済学 | TTJ Blog 081</title>
+<meta name="description" content="Microsoft CEOサティア・ナデラの長文「The Two Frontiers of Intelligence」を解説。第1のフロンティア（知能を作る）と第2のフロンティア（知能で作る＝コスト対成果）。決定エンジン、Unileverの事例、実践5段階とジェボンズのパラドックスまで。Blog 078（カプランのpacing論）の産業界側の対になる一本。">
+<meta property="og:title" content="🏆経費精算にリーマン予想は要らない ― ナデラが説く『第2のフロンティア』の経済学 | TTJ Blog 081">
+<meta property="og:description" content="ナデラが説く「第2のフロンティア」の経済学。勝負はモデルの賢さではなく、成果あたりの値段で決まる。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/two-frontiers-intelligence/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0A2A4A;--hdr2:#20548C;--hdr3:#E0AA3E}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 081 · THE TWO FRONTIERS</p>
+<h1><span class="ja">🏆経費精算にリーマン予想は要らない ― ナデラが説く『第2のフロンティア』の経済学</span><span class="en">You Don't Need the Riemann Hypothesis to File an Expense Report — Nadella on the Economics of the Second Frontier</span></h1>
+<p class="sub"><span class="ja">Microsoft CEOサティア・ナデラが投じた長文「知能の2つのフロンティア」。賢いモデルを作る競争の先で始まっているのは、検証できる成果をいくらで買うかという、もう一つの競争だった。決定エンジン、モデルの編成、そして「どのモデルに差し替えても成果を伸ばし続けられるか」という主権テストを読み解く。</span><span class="en">Microsoft CEO Satya Nadella's long-form essay, "The Two Frontiers of Intelligence." Beyond the race to build ever-smarter models, another contest has already begun: how cheaply can you buy a verifiable outcome? Decision engines, model orchestration, and the sovereignty test — can you swap in any model and still keep climbing?</span></p>
+<p class="meta"><span class="ja">2026年12月7日</span><span class="en">December 7, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">Blog 078では、Anthropicのジャレッド・カプランが論じた「フロンティアのペース配分（pacing）」を取り上げた。超知能へと向かうアクセルをどう踏むか、あるいはどう慎重に制御するかという、いわば「知能を作る側」の切実な議論だ。</span><span class="en">In Blog 078, we covered "pacing the frontier" — Jared Kaplan of Anthropic's argument about the road to superintelligence. How hard to press the accelerator, or how carefully to control it: that was the urgent debate on the "building intelligence" side.</span></p>
+<div class="callout"><p class="ttl"><span class="ja">📚 関連記事</span><span class="en">📚 Related Reading</span></p><span class="ja">知能を「作る」側の議論――フロンティアのペース配分を論じたカプランの記事は<a href="../pacing-frontier-loss/">Blog 078</a>で。本記事は、その産業界側の「対」になる一本です。</span><span class="en">For the debate on the "building intelligence" side — Kaplan on pacing the frontier — see <a href="../pacing-frontier-loss/">Blog 078</a>. This article is its industry-side counterpart.</span></div>
+<p><span class="ja">その産業界側の「対（つい）」になるような長文記事を、Microsoft CEOのサティア・ナデラが2026年12月6日にXへ投下した。タイトルは「The Two Frontiers of Intelligence（知能の2つのフロンティア）」。</span><span class="en">On December 6, 2026, Microsoft CEO Satya Nadella dropped a long-form post on X that reads as the industry-side counterpart to that debate. Its title: "The Two Frontiers of Intelligence."</span></p>
+<p><span class="ja">ナデラはまず、第1のフロンティア──知能を「作る」フロンティアにおける速度調整（pacing）の議論を「正しい議論」として歓迎する。ホワイトハウスのSuper Intelligence Accordや業界連携に触れ、サイバー、暗号、生物といったデュアルユース領域でその重要性が増していることも認めている。</span><span class="en">Nadella begins by welcoming the debate now under way over the first frontier — the pacing of the frontier where we "build" intelligence — as "the right debate." He points to the White House's Super Intelligence Accord and coordination across the industry, and acknowledges that the question grows more important as we cross into dual-use domains such as cyber, cryptography, and biology.</span></p>
+<p><span class="ja">だが、本題はその先にある。ナデラはこう釘を刺す。</span><span class="en">But his real subject lies beyond that. Nadella drives the point home:</span></p>
+<blockquote><span class="ja">「フロンティア経済の構築には、データセンターに天才を詰め込むだけでは足りない」</span><span class="en">"Building a frontier economy requires more than a datacenter full of geniuses."</span></blockquote>
+<p><span class="ja">知能には2つのフロンティアがある。(1)知能を「作る」フロンティアと、(2)知能で「作る」フロンティアだ。ナデラは後者を「経済的効用のフロンティア」、あるいは「コスト対成果（cost-to-outcome）のフロンティア」と呼ぶ。</span><span class="en">There are two frontiers of intelligence: (1) the frontier of building intelligence, and (2) the frontier of building with intelligence. Nadella calls the latter the "frontier of economic utility" — or the "cost-to-outcome frontier."</span></p>
+<p><span class="ja">そして、AI業界がうっかり忘れがちな大原則を突きつける。「知能は経済成長の投入物であって、その尺度ではない」。どれだけ頭の良いモデルを作っても、それ自体が経済成長のスコアボードになるわけではないのだ。</span><span class="en">Then he lays down a first principle the AI industry is prone to forget: "Intelligence is an input to economic growth, not a measure of it." However brilliant a model you build, that by itself puts nothing on the economic scoreboard.</span></p>
+<figure><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2つのフロンティアの対比図">
+<rect x="25" y="25" width="340" height="250" rx="12" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="195" y="60" text-anchor="middle" font-size="15" fill="currentColor">第1のフロンティア</text>
+<text x="195" y="90" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">知能を「作る」</text>
+<line x1="55" y1="108" x2="335" y2="108" stroke="#8a93a6" stroke-width="1"/>
+<text x="195" y="146" text-anchor="middle" font-size="14.5" fill="currentColor">データセンターに天才を詰め込む</text>
+<text x="195" y="182" text-anchor="middle" font-size="14.5" fill="currentColor">pacing（速度調整）の議論が白熱</text>
+<text x="195" y="218" text-anchor="middle" font-size="14.5" fill="currentColor">問いは「どこまで賢くできるか」</text>
+<rect x="395" y="25" width="340" height="250" rx="12" fill="none" stroke="#D9A62E" stroke-width="2"/>
+<text x="565" y="60" text-anchor="middle" font-size="15" fill="currentColor">第2のフロンティア</text>
+<text x="565" y="90" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">知能で「作る」</text>
+<line x1="425" y1="108" x2="705" y2="108" stroke="#8a93a6" stroke-width="1"/>
+<text x="565" y="140" text-anchor="middle" font-size="14.5" fill="currentColor">物差しはコスト対成果</text>
+<text x="565" y="172" text-anchor="middle" font-size="14.5" fill="currentColor">決定エンジン＋モデルの編成</text>
+<text x="565" y="204" text-anchor="middle" font-size="14.5" fill="currentColor">自社のIPと暗黙知が武器になる</text>
+<text x="565" y="236" text-anchor="middle" font-size="14.5" fill="currentColor">問いは「成果はいくらで買えるか」</text>
+<circle cx="380" cy="150" r="15" fill="#B3402A"/><text x="380" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">VS</text>
+</svg><figcaption><span class="ja">図1：2つのフロンティア。左は知能を「作る」側、右は知能で「作る」側。ナデラの主戦場は右側だ。</span><span class="en">Figure 1: The two frontiers. On the left, building intelligence; on the right, building with it. Nadella's main battlefield is the one on the right.</span></figcaption></figure>
+<h2 class="ja">経済学者が50年以上前に気づいていた「考えすぎのワナ」</h2><h2 class="en">The "Overthinking Trap" an Economist Spotted More Than 50 Years Ago</h2>
+<p><span class="ja">ここでナデラが引っ張り出してくるのが、経済学者スティグラーの「情報の経済学」だ。</span><span class="en">This is where Nadella brings in economist George Stigler and his "economics of information."</span></p>
+<p><span class="ja">何かを調べるとき、情報は多ければ多いほどいい──わけではない。情報探索には最適な量があり、それは「追加で探索する限界費用」と「それによって得られる期待限界リターン」のバランスで決まる。リターンが最大になるのは、価格のばらつきが大きく、賭け金（ステーク）が高い場面だ。</span><span class="en">When you search for information, more is not always better. There is an optimal amount of search, set by the balance between the marginal cost of searching a little more and the expected marginal return it brings. The returns are greatest where prices vary widely and the stakes are high.</span></p>
+<p><span class="ja">AIの使い方もまったく同じである。検証可能な現実の成果こそが目的であり、evals（評価）はそれを測るために書かれなければならない。成果への道筋がないまま知能を消費するのは、「資産ではなくコスト」だ。</span><span class="en">Using AI works exactly the same way. Verifiable, real-world outcomes are the goal, and evals must be written to measure them. Consuming intelligence with no path to an outcome is "a cost, not an asset."</span></p>
+<p><span class="ja">はっきり言ってしまおう。明確な企業タスクにおいて、モデル能力をさらに引き上げることの限界リターンは、すでに小さくなっている。ナデラの表現が秀逸だ。</span><span class="en">Let us be blunt. For well-defined enterprise tasks, the marginal return on still more model capability is already small. Nadella's phrasing is superb:</span></p>
+<blockquote><span class="ja">「定型ワークフローの自動化に、ナビエ–ストークス方程式を解いたりリーマン予想を証明したりできるモデルは要らない」</span><span class="en">"You don't need a model that can solve the Navier-Stokes equation or prove the Riemann hypothesis to automate a routine workflow."</span></blockquote>
+<p><span class="ja">経費精算やコンビニのレジ打ちに、数学の天才を立たせてはいけないのである。</span><span class="en">You do not station a mathematical genius at a convenience-store register — or behind an expense-report queue.</span></p>
+<h2 class="ja">「決定エンジン」とUnileverの賢すぎる下克上</h2><h2 class="en">"Decision Engines" — and Unilever's Brilliantly Insolent Coup</h2>
+<p><span class="ja">では、第2のフロンティアを戦うシステムはどう組むのか。ナデラが挙げるキーワードは「決定エンジン」だ。</span><span class="en">So how do you build a system that fights on the second frontier? Nadella's keyword is the "decision engine."</span></p>
+<p><span class="ja">価値あるタスクの多くは、実は汎用知能を必要としない。定義済みの選択肢から選ぶだけの、最適化された分類器で十分なのだ。処理はミリ秒単位、コストはLLMの数分の一。さらにこの決定エンジンは、救急外来のトリアージ看護師のように「知能をいつ・どれだけ呼ぶか」を判断する司令塔の役割も担う。</span><span class="en">Many valuable tasks, it turns out, do not actually need general intelligence. An optimized classifier that simply chooses among a defined set of options is quite enough. It runs in milliseconds, at a fraction of an LLM's cost. And like a triage nurse in an emergency room, the decision engine doubles as the control tower that judges when — and how much — intelligence to call in.</span></p>
+<p><span class="ja">単一の巨大モデルにすべてを丸投げする時代は終わりつつある。ナデラは、GitHub Copilot Fusionの例を挙げる。複数のモデルを編成することで、フロンティア級の結果を大幅に低いコストで叩き出し、Artificial Analysisのコーディングエージェント指標で首位になったという。「利得は単一モデルではなくシステム全体から来る」のだ。</span><span class="en">The era of dumping everything onto a single giant model is ending. Nadella cites GitHub Copilot Fusion: by orchestrating multiple models together, it delivers frontier-level results at dramatically lower cost — and, he notes, it took the top spot on Artificial Analysis's coding-agent index. "The gain comes from the system as a whole vs. any single model."</span></p>
+<p><span class="ja">もう一つ、実務家なら思わず膝を打つのがUnileverの貿易クレーム処理の事例である。ナデラの語る手順はこうだ。</span><span class="en">Then there is the example that makes any practitioner slap their knee: Unilever's trade-claims processing. The procedure, as Nadella recounts it, goes like this.</span></p>
+<ul class="compact">
+<li><span class="ja">まずフロンティアモデルを使ってベンチマークを作る。</span><span class="en">First, use a frontier model to build a benchmark.</span></li>
+<li><span class="ja">そこからデータとトレース（処理の軌跡）を集める。</span><span class="en">From it, collect the data and the traces — the record of how the work actually flowed.</span></li>
+<li><span class="ja">その知見をもとにオープンウェイトモデルを最適化し、同等の結果を数分の一のコストで達成する。</span><span class="en">Then, armed with that knowledge, optimize open-weight models to achieve equivalent results at a fraction of the cost.</span></li>
+</ul>
+<p><span class="ja">名シェフにレシピと試食ノートだけ作らせて、普段の厨房は精鋭チームで回すようなものだ。しかもこの方法なら、基盤となるIP（知的財産）の管理も自社に保持できる。自社の暗黙知や独自知識を使い、保持することこそが「return on intelligence（知能への投資リターン）」の核心なのである。</span><span class="en">It is like having a master chef produce only the recipe and the tasting notes, while an elite team runs the everyday kitchen. Better still, this approach lets you keep control of the underlying IP in your own hands. Using — and retaining — your own tacit and proprietary knowledge is the very core of the "return on intelligence."</span></p>
+<figure><img src="img/model-3d.webp" alt="2つのフロンティアの3Dジオラマ"><figcaption><span class="ja">図2：2つのフロンティアのジオラマ ― 高い山の頂の光る立方体（知能を作る）と、光の道で結ばれた黄金の谷（知能で作る）。</span><span class="en">Figure 2: A diorama of the two frontiers — the glowing cube atop the tall mountain (building intelligence), and the golden valley joined to it by a road of light (building with intelligence).</span></figcaption></figure>
+<h2 class="ja">実践5段階と「新モデルを2日でクビにする」潔さ</h2><h2 class="en">The Five-Step Practice — and the Cool Nerve to Fire a New Model in Two Days</h2>
+<p><span class="ja">ナデラは、企業が第2のフロンティアを登るための実践フレームワークを5段階に整理している。</span><span class="en">Nadella organizes a practical framework for climbing the second frontier into five steps.</span></p>
+<ul class="compact">
+<li><span class="ja">成果から始める（既存のワークフローから始めない）</span><span class="en">Start with the outcome (not with an existing workflow)</span></li>
+<li><span class="ja">ビジネス成果でevalsを書く（賢さではなく信頼性を最適化する）</span><span class="en">Write evals in terms of business outcomes (optimize for reliability, not cleverness)</span></li>
+<li><span class="ja">成果に合った知能を選ぶ（最新・最大とは限らない）</span><span class="en">Choose the intelligence that fits the outcome (not necessarily the newest or the biggest)</span></li>
+<li><span class="ja">難易度でルーティングする</span><span class="en">Route by difficulty</span></li>
+<li><span class="ja">ループを回し続ける</span><span class="en">Keep the loop running</span></li>
+</ul>
+<figure><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="実践5段階のループ図"><circle cx="380" cy="205" r="135" fill="none" stroke="#8a93a6" stroke-width="2" stroke-dasharray="6 5"/><polygon points="468.3,102.2 456.1,86.6 449.6,95.5" fill="#D9A62E"/><polygon points="505.0,257.2 516.1,240.8 505.6,237.4" fill="#D9A62E"/><polygon points="369.0,340.0 388.0,345.5 388.0,334.5" fill="#D9A62E"/><polygon points="248.2,236.3 248.8,256.0 259.3,252.6" fill="#D9A62E"/><polygon points="309.5,89.3 290.9,96.0 297.4,104.9" fill="#D9A62E"/><circle cx="380.0" cy="70.0" r="54" fill="none" stroke="#D9A62E" stroke-width="2"/><text x="380.0" y="54.0" text-anchor="middle" font-size="11" fill="currentColor">STEP 1</text><text x="380.0" y="76.0" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">成果から</text><text x="380.0" y="95.0" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">始める</text><circle cx="508.4" cy="163.3" r="54" fill="none" stroke="#D9A62E" stroke-width="2"/><text x="508.4" y="147.3" text-anchor="middle" font-size="11" fill="currentColor">STEP 2</text><text x="508.4" y="169.3" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">ビジネス成果で</text><text x="508.4" y="188.3" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">evalsを書く</text><circle cx="459.4" cy="314.2" r="54" fill="none" stroke="#D9A62E" stroke-width="2"/><text x="459.4" y="298.2" text-anchor="middle" font-size="11" fill="currentColor">STEP 3</text><text x="459.4" y="320.2" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">合った知能を</text><text x="459.4" y="339.2" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">選ぶ</text><circle cx="300.6" cy="314.2" r="54" fill="none" stroke="#D9A62E" stroke-width="2"/><text x="300.6" y="298.2" text-anchor="middle" font-size="11" fill="currentColor">STEP 4</text><text x="300.6" y="320.2" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">難易度で</text><text x="300.6" y="339.2" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">ルーティング</text><circle cx="251.6" cy="163.3" r="54" fill="none" stroke="#D9A62E" stroke-width="2"/><text x="251.6" y="147.3" text-anchor="middle" font-size="11" fill="currentColor">STEP 5</text><text x="251.6" y="169.3" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">ループを</text><text x="251.6" y="188.3" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">回し続ける</text><text x="380" y="201" text-anchor="middle" font-size="14" fill="currentColor">回すたびに</text><text x="380" y="223" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">成果あたりのコストが下がる</text><rect x="150" y="392" width="460" height="30" rx="15" fill="none" stroke="#D9A62E" stroke-width="1.5"/><text x="380" y="413" text-anchor="middle" font-size="13.5" fill="currentColor">ジェボンズのパラドックス：安くなるほど、知能はもっと使われる</text></svg><figcaption><span class="ja">図3：実践5段階は一直線ではなくループ。回すたびに、成果あたりのコストが下がっていく。</span><span class="en">Figure 3: The five steps form a loop, not a line. With every turn, the cost per outcome falls.</span></figcaption></figure>
+<p><span class="ja">注目したいのは4段階目だ。ナデラはこう呟いている。</span><span class="en">Step four deserves a closer look. Here is Nadella, musing aloud:</span></p>
+<blockquote><span class="ja">「私が最後にモデルを選んだのは、いつだったか。今はたいてい effort level（努力レベル）を選ぶだけだ（それも次に消える）」</span><span class="en">"The last time I picked a model was never. I now mostly choose effort level (which will be the next to go)."</span></blockquote>
+<p><span class="ja">ユーザーが「どのモデルを使うか」を悩む時代はすでに過去になりつつあり、いずれ「どれくらい頑張らせるか」の指定すら自動化されて消えるというのだ。</span><span class="en">The era when users agonized over "which model should I use?" is already passing — and one day, even specifying "how hard should it try?" will be automated away.</span></p>
+<p><span class="ja">そして5段階目の「ループ」がまた容赦ない。新しいモデルが出たら、まず自社のevalsにかけて新しい動作点を確立する。ここまでは普通だ。だがナデラは続ける。「2日後には、小さいモデル＋良いコンテキストで同じ成果が出ると分かり、その新モデルを外すかもしれない」。最新モデルへのリスペクトよりも、コスト対成果への執着が勝っている。</span><span class="en">And step five, the loop, is merciless. When a new model drops, you first run it against your own evals and establish a new operating point. So far, so ordinary. But Nadella continues: "Two days later, you might remove that very same model from your workflow, because you've found a way to achieve the same outcome with a smaller model and better context at lower cost." His obsession is not reverence for the newest model; it is cost-to-outcome.</span></p>
+<h2 class="ja">安くなればなるほど、知能はもっと使われる</h2><h2 class="en">The Cheaper Intelligence Gets, the More of It We Use</h2>
+<p><span class="ja">「そんなに小さいモデルや分類器ばかり使ったら、AIの需要が減るのでは？」と思うかもしれない。ここで登場するのがジェボンズのパラドックスだ。</span><span class="en">"If everyone reaches for small models and classifiers, won't demand for AI shrink?" You might wonder. Enter the Jevons paradox.</span></p>
+<p><span class="ja">知能が安くなるほど、使用量は減らない。むしろ、これまでコストが合わずに手の届かなかった問題にまで使われるようになる。「効率化が成長になる」のだ。</span><span class="en">The cheaper intelligence becomes, the more of it gets used — not less. It spreads to problems that were out of reach because the costs never added up. "Efficiency becomes growth."</span></p>
+<p><span class="ja">だからこそ、企業の差別化はモデルの中ではなく「モデルの周りのシステム」に作らなければならない。ナデラが提示する「真の主権テスト」はシンプルかつ残酷だ。</span><span class="en">That is exactly why a firm's differentiation must be built not inside the model, but in the system around the model. The "true sovereignty test" Nadella proposes is simple — and brutal:</span></p>
+<blockquote><span class="ja">「真の主権テストは、どのモデルに差し替えても、大事な成果を伸ばし続けられるかどうかだ」</span><span class="en">"The true sovereignty test is whether you can substitute any model and still hill climb on an outcome that matters to you."</span></blockquote>
+<p><span class="ja">F1カーのエンジンをどれに積み替えても、車体とピットクルーの力でラップタイムを更新し続けられるかどうか。それが問われている。</span><span class="en">Swap an F1 car's engine for any other — can the chassis and the pit crew still keep lowering the lap time? That is what is being asked.</span></p>
+<p><span class="ja">ナデラの長文は、2つのフロンティアが対立するものではなく、両輪であることを静かに宣言して幕を閉じる。</span><span class="en">Nadella's essay closes by quietly declaring that the two frontiers are not rivals, but two wheels of the same vehicle:</span></p>
+<blockquote><span class="ja">「前者はデータセンターを天才で満たす。後者は知能の恩恵が広く感じられるフロンティア経済を築く。両方やらなければならない」</span><span class="en">"The first fills the datacenter with geniuses. The second builds a frontier economy where the benefits of intelligence are widely felt. We need to do both."</span></blockquote>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Satya Nadella「The Two Frontiers of Intelligence」（X、2026年12月6日。本記事の題材）</span><span class="en">Satya Nadella, "The Two Frontiers of Intelligence" (X, December 6, 2026; the subject of this article)</span> <a href="https://x.com/satyanadella/status/2129601701812592963">x.com</a></li>
+<li><span class="ja">関連記事：<a href="../pacing-frontier-loss/">Blog 078 ― フロンティアのペース配分（知能を「作る」側の議論）</a>／<a href="../agent-memory-blueprint/">Blog 076 ― エージェントのメモリ設計（モデルの周りのシステムの話）</a></span><span class="en">Related: <a href="../pacing-frontier-loss/">Blog 078 — Pacing the Frontier (the "building intelligence" side)</a> / <a href="../agent-memory-blueprint/">Blog 076 — Designing Agent Memory (a story of the system around the model)</a></span></li>
+</ul>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>勝負はモデルの賢さではなく、成果あたりの値段で決まる。</span><span class="en"><strong>Editor's One-Liner:</strong> The contest is decided not by how smart the model is, but by the price per outcome.</span></div>
+</div></main>
+<!-- VIDEO-SLOT: Blog 081 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../p-bqp-explained/">Blog 080 ― 「P=BQPが証明された」と騒がれても、そもそも記号が読めない人のための『暗号崩壊（かもしれない）理論』図解入門</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../p-bqp-explained/">Blog 080 — P = BQP, Decoded for People Who Can't Read the Symbols Yet</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
