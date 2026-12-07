@@ -313,3 +313,11 @@ python3 -I /home/claude/courses/_framework/shots.py <講座> [--out DIR]        
 ## 9. 既存のコアネットワーク講義との互換と移行の見込み
 
 互換：データ形式は既存の 9 部品＋付録部品と同じ（`qos`→`table`、`keys`→`tree` は別名）。`CN.mapping` の `a4`/`a5` も読める。差分は、(1) `ifs` タブが 1 つなら出ない、(2) `keys` の凡例は図のデータの `legend`、(3) 部の定義・トラック・章の計画・入口の文言・フッターが `course.json` に移る、(4) 保存キーの接頭辞が `cn.` のままなら `course.json` で `"prefix": "cn."` と書けないため（予約）、**移行時は `core-net.` などへ変え、読了記録の移行（`cn.*` を新キーへコピーする小さなスクリプト）が必要**。コア網講義の元の文言は `presets/core-net-labels.json` の `labels` をそのまま `course.json` に入れれば再現できる。
+
+## 10. 表示の設定（書体・字の大きさ・英語表示）
+
+- `shell.html` の `</head>` の直前にある `<script src="../prefs.js" data-page="{{SLUG}}"></script>` は**消さない**。公開先 `showcase/prefs.js`（字の大きさ `A−`／`A＋` と `EN` ボタンを右下に出す）を読む行で、`showcase/<講座>/index.html` の 1 階層下に出す前提（それ以外の場所に出力するときは相対パスを直す）。
+- 書体は `Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif`（Web フォントは読み込まない）。`00-base.css` の `--ttj-font-sans` と `--ttj-font-serif` は同じ並び。`course.json` の `theme.fontBody` を使うと本文がその書体に戻るので、使うなら同じ並びにする。
+- 保存キー（localStorage、サイト全体で共通）：言語 `ttj-lang`（`ja`／`en`。ブログが書く `both` は `ja` として扱う）、字の大きさ `ttj-fs`（`s`／`m`／`l` = 93.75%／100%／118.75%）。
+- 字が px で決め打ちのページは、読み込みの行に `data-zoom` を付ける（`body` に zoom で当てる）。右下に固定の部品があるページは `data-offset="64"` のように書いて、ボタンを上へずらす。
+- 講座を翻訳済みにする手順：(1) `showcase/i18n/<data-page>.en.js` に `window.TTJ_I18N = { "<日本語の文（要素の innerHTML の空白を 1 つにしたもの）>": "<英語>", … }` を置く。(2) `showcase/prefs.js` 先頭の `var NATIVE = ['top'];` にその名前を足す。(3) `?i18n-debug=1` を付けて英語にし、コンソールの「日本語のまま残った節」を 0 にする（`?i18n-debug=extract` なら、表に無い文の一覧が `window.__ttjMiss` に入る）。未翻訳の講座は、`EN` ボタンが Google 翻訳へ移る。

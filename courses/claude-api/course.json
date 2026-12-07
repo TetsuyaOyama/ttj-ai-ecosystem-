@@ -64,5 +64,5 @@
     "ims": "設定・費用・安全"
   },
   "exam": { "target": 14, "title": "総合テスト", "intro": "第 01〜14 章から 1 問ずつ、全 14 問。モデルの名前や料金の数字のような変わりやすい事実は問わず、仕組みの理解と、使い分けの考え方を問います。" },
-  "theme": {"bg": "#151515", "surface": "#1F1F1E", "surface2": "#282826", "raise": "#31312F", "line": "#333331", "line2": "#52524E", "text": "#F4F2EC", "muted": "#B0AEA5", "faint": "#9A988F", "fontBody": "\"Noto Serif JP\", \"Noto Serif CJK JP\", \"Source Han Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", \"YuMincho\", \"BIZ UDPMincho\", \"IPAexMincho\", \"MS PMincho\", Georgia, serif", "lineHeight": 2.0}
+  "theme": {"bg": "#151515", "surface": "#1F1F1E", "surface2": "#282826", "raise": "#31312F", "line": "#333331", "line2": "#52524E", "text": "#F4F2EC", "muted": "#B0AEA5", "faint": "#9A988F", "fontBody": "Meiryo, \"メイリオ\", \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", system-ui, sans-serif", "lineHeight": 2.0}
 }

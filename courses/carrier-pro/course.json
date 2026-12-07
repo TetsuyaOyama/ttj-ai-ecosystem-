@@ -16,7 +16,7 @@
   "text": "#F4F2EC",
   "muted": "#B0AEA5",
   "faint": "#A8A69D",
-  "fontBody": "\"Noto Serif JP\", \"Noto Serif CJK JP\", \"Source Han Serif JP\", \"Hiragino Mincho ProN\", \"Yu Mincho\", \"YuMincho\", \"BIZ UDPMincho\", \"IPAexMincho\", \"MS PMincho\", Georgia, serif",
+  "fontBody": "Meiryo, \"メイリオ\", \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", system-ui, sans-serif",
   "lineHeight": 2.0
  },
  "tracks": [

@@ -70,8 +70,8 @@
   --ttj-radius-pill: 999px;
 
   /* ---- フォント ---- */
-  --ttj-font-sans:  "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
-  --ttj-font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --ttj-font-sans:  Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+  --ttj-font-serif: Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
   --ttj-font-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
 
   --ttj-text-sm:   0.875rem;
@@ -94,7 +94,7 @@
 /* ---- ベース ---- */
 :root{
   color-scheme:light;
-  --font:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
+  --font:Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
   --serif:var(--ttj-font-serif);
   --mono:var(--ttj-font-mono);
   --hdr-h:54px;
@@ -757,7 +757,7 @@ nav#side a.ns-nav{margin-top:14px;border-left-color:var(--ttj-gold-500);color:va
    色はすべて --m-* の変数。読書モード（html[data-theme="light"]）で差し替える
    ====================================================================== */
 .lh-map{
-  --font:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font:Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --df-radius-sm:6px; --df-ease:cubic-bezier(.2,.7,.2,1);
   --m-bg:#151515; --m-panel:#1F1F1E; --m-line:rgba(212,177,90,.18); --m-line2:rgba(212,177,90,.40);
   --m-text:#F4F2EC; --m-text2:#D2D0C6; --m-dim:#B0AEA5;
@@ -871,7 +871,7 @@ html[data-theme="dark"] .gh-band{background:linear-gradient(160deg,#151515 0%,#1
 html[data-theme="dark"] .ns-card{background:linear-gradient(160deg,#151515,#282826);}
 html[data-theme="dark"] body.nav-open #scrim{background:rgba(0,0,0,.6);}
 /* 講義の本文は明朝系の端末内フォントを優先（図・表・ボタン・入力欄は従来のゴシック系のまま） */
-html[data-theme="dark"] section.sdv-chapter > p,html[data-theme="dark"] #hero .lede,html[data-theme="dark"] .intro li{font-family:"Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP","Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho","IPAexMincho","MS PMincho",Georgia,serif;}
+html[data-theme="dark"] section.sdv-chapter > p,html[data-theme="dark"] #hero .lede,html[data-theme="dark"] .intro li{font-family:Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;}
 </style>
 <script>
 /* 章内リンク（#…）の移動：ブラウザ任せのフラグメント移動ではなく、ここで移動先を指定して動かす。
@@ -918,6 +918,7 @@ html[data-theme="dark"] section.sdv-chapter > p,html[data-theme="dark"] #hero .l
  }
 })();
 </script>
+<script src="../prefs.js" data-page="sdv-dojo" data-zoom data-offset="56"></script>
 </head>
 <body>
 <a class="sdv-skip" href="#sdv-overview">学習メニュー（検索）へ移動</a>
@@ -4463,7 +4464,7 @@ var MAPDATA={"cols":[{"k":"T","name":"車両・端末","x":80,"w":190,"icon":"tc
 
  /* ---------- 幅に合わせる（実幅で 横長／縦長 を切り替える） ---------- */
  function fit(){
-  var parent=sec.parentNode,vw=document.documentElement.clientWidth;
+  var parent=sec.parentNode,vw=document.documentElement.clientWidth/(parseFloat(getComputedStyle(document.body).zoom)||1);
   /* 親の左端は、この枠の幅や余白に左右されない。測るために width を空にして戻す、という往復をしない */
   var W=vw<700?vw:Math.min(1880,vw-32),pl=parent.getBoundingClientRect().left;
   var nw=W+'px',nm=Math.round((vw-W)/2-pl)+'px';

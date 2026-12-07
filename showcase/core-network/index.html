@@ -19,8 +19,8 @@
   --ttj-text: #14213A; --ttj-text-muted: #4B5B76; --ttj-text-inverse: #F5F1E3;
   --ttj-border: #D3DBE8; --ttj-focus: #2E6FD8;
   --ttj-radius-sm: 4px; --ttj-radius-md: 8px; --ttj-radius-lg: 16px; --ttj-radius-pill: 999px;
-  --ttj-font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
-  --ttj-font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --ttj-font-sans: Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+  --ttj-font-serif: Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
   --ttj-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
 }
 
@@ -492,11 +492,12 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
   /* 講義の本文は明朝系の端末内フォントを優先（図・表・ボタン・入力欄・コードは従来のゴシック／等幅のまま） */
   :root:not([data-theme="light"]) .chapter > p, :root:not([data-theme="light"]) .chapter > ul > li, :root:not([data-theme="light"]) .chapter > ol > li,
   :root:not([data-theme="light"]) .learn li, :root:not([data-theme="light"]) .callout p {
-    font-family: "Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "BIZ UDPMincho", "IPAexMincho", "MS PMincho", Georgia, serif;
+    font-family: Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
   }
 }
 
 </style>
+<script src="../prefs.js" data-page="core-network"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>

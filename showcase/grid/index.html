@@ -25,8 +25,8 @@
   --ttj-text: #14213A; --ttj-text-muted: #4B5B76; --ttj-text-inverse: #F5F1E3;
   --ttj-border: #D3DBE8; --ttj-focus: #2E6FD8;
   --ttj-radius-sm: 4px; --ttj-radius-md: 8px; --ttj-radius-lg: 16px; --ttj-radius-pill: 999px;
-  --ttj-font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
-  --ttj-font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --ttj-font-sans: Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+  --ttj-font-serif: Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
   --ttj-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
 }
 
@@ -596,7 +596,7 @@ table.qos tbody tr[aria-selected="true"] td:first-child, table.qos tbody tr[aria
 /* ==== 講座の基調（course.json の theme から生成。ダークのみ・画面のみ） ==== */
 @media screen {
 :root, :root[data-theme="dark"] { --bg: #151515; --surface: #1F1F1E; --surface2: #282826; --raise: #31312F; --line: #333331; --line2: #52524E; --text: #F4F2EC; --muted: #B0AEA5; --faint: #9A988F; --halo: #151515; --m-void: #0A0A0A; }
-:root { --ttj-font-body: "Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "BIZ UDPMincho", "IPAexMincho", "MS PMincho", Georgia, serif; }
+:root { --ttj-font-body: Meiryo, "メイリオ", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif; }
 body { font-family: var(--ttj-font-body); }
 .top, .side, .results, .wg, .tbl-wrap, table, button, input, select, textarea, .btn, .chip, .ch-meta, .ch-kicker, .ch-foot, .foot, .part-card h3 small, .legend, .cards, .score-list, .hero-prog { font-family: var(--ttj-font-sans); }
 .hero p, .chapter p, .chapter li { font-family: var(--ttj-font-body); }
@@ -604,6 +604,7 @@ body { line-height: 2.0; }
 }
 
 </style>
+<script src="../prefs.js" data-page="grid"></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
