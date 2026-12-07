@@ -1,0 +1,100 @@
+<!--
+num: 06
+part: 2
+title: JIS と材料の形：板・棒・管、表面仕上げ、検査証明書
+track: 使う
+time: 25
+-->
+<section class="learn">
+  <h3>この章で分かること</h3>
+  <ol>
+    <li>材料の形（棒・板・管・鋳鋼・溶接材料）ごとに、どの JIS を見るかと、形の記号とのつながり。</li>
+    <li>板の表面仕上げの記号（No.1、2D、2B、BA、No.4、HL）の読み分け。</li>
+    <li>鋼材検査証明書とチャージ番号で、材料と書類を番号でつなぐ理由と、見た目で鋼種を区別できない理由。</li>
+  </ol>
+  <p class="prereq"><b>前提</b>：<a href="#ch03">第03章</a>（SUS と形の記号）、<a href="#ch04">第04章</a>（耐力・引張強さ・硬さ）。材料の規格の全体像は、<a href="../piping/#ch02">配管溶接の現場 第02章</a>（材料と規格）にあります。</p>
+</section>
+
+<h3>形ごとに、見る規格が違う</h3>
+<p>同じ SUS304 でも、棒、板、管では、見る JIS が違います。規格は、製品の形ごとに作られていて、成分や機械的性質の規格値は、その規格の中に書かれています。「SUS304 の規格値」を探すときは、先に、どの形の材料かを決めます。</p>
+<p>配管では、とくに管の規格を使います。<b>JIS G 3459</b> は配管用ステンレス鋼鋼管で、記号の末尾が TP です。薄い管で給水・給湯などに使う一般配管用は <b>JIS G 3448</b>（末尾 TPD）、ボイラ・熱交換器用は <b>JIS G 3463</b>（末尾 TB）です。食品や医薬の配管には、<b>JIS G 3447</b> のサニタリー管があります。</p>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>ステンレス鋼と関連する JIS（JIS の規格値の表ではなく、規格の一覧。版は未照合。設計・発注では最新の規格票で確かめる）</caption>
+  <thead><tr><th>規格</th><th>対象</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">JIS G 4303</th><td>ステンレス鋼棒</td></tr>
+    <tr><th scope="row">JIS G 4304</th><td>熱間圧延ステンレス鋼板及び鋼帯</td></tr>
+    <tr><th scope="row">JIS G 4305</th><td>冷間圧延ステンレス鋼板及び鋼帯</td></tr>
+    <tr><th scope="row">JIS G 3459</th><td>配管用ステンレス鋼鋼管（記号の末尾 TP）</td></tr>
+    <tr><th scope="row">JIS G 3448</th><td>一般配管用ステンレス鋼鋼管（薄い管。給水・給湯など。末尾 TPD）</td></tr>
+    <tr><th scope="row">JIS G 3463</th><td>ボイラ・熱交換器用ステンレス鋼鋼管（末尾 TB）</td></tr>
+    <tr><th scope="row">JIS G 3447</th><td>ステンレス鋼サニタリー管（食品・医薬など）</td></tr>
+    <tr><th scope="row">JIS G 5121</th><td>ステンレス鋼鋳鋼品（SCS）</td></tr>
+    <tr><th scope="row">JIS Z 3221</th><td>ステンレス鋼被覆アーク溶接棒</td></tr>
+    <tr><th scope="row">JIS Z 3321</th><td>溶接用ステンレス鋼溶加棒、ソリッドワイヤ及び鋼帯</td></tr>
+    <tr><th scope="row">JIS Z 3821</th><td>ステンレス鋼溶接技術検定における試験方法及び判定基準</td></tr>
+    <tr><th scope="row">JIS H 3300</th><td>銅及び銅合金の継目無管</td></tr>
+    <tr><th scope="row">JIS G 0203</th><td>鉄鋼用語（製品及び品質）</td></tr>
+  </tbody>
+</table></div>
+
+<h3>形の記号とのつながり</h3>
+<p><a href="#ch03">第03章</a>で見た、鋼種のあとに付く形の記号は、この規格の区分と対応します。SUS304TP は、SUS304 の配管用の管で、JIS G 3459 に当たります。SUS304TB なら、ボイラ・熱交換器用の管で、JIS G 3463 です。記号を読めば、どの形で、どの規格を見ればよいかが分かります。</p>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>形を表す記号（鋼種のあとに付く。代表）</caption>
+  <thead><tr><th>記号</th><th>意味</th><th>主に見る規格</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">TP</th><td>配管用の管（例 SUS304TP）</td><td>JIS G 3459</td></tr>
+    <tr><th scope="row">TPD</th><td>一般配管用の薄い管</td><td>JIS G 3448</td></tr>
+    <tr><th scope="row">TB</th><td>ボイラ・熱交換器用の管</td><td>JIS G 3463</td></tr>
+    <tr><th scope="row">HP</th><td>熱間圧延の板</td><td>JIS G 4304</td></tr>
+    <tr><th scope="row">CP</th><td>冷間圧延の板</td><td>JIS G 4305</td></tr>
+    <tr><th scope="row">B</th><td>棒</td><td>JIS G 4303</td></tr>
+  </tbody>
+</table></div>
+
+<h3>板の表面仕上げ</h3>
+<p>板には、鋼種とは別に、<b>表面仕上げ</b>の記号があります。同じ SUS304 の板でも、仕上げが違えば、見た目も、汚れの落ちやすさも変わります。記号は JIS で決められています。</p>
+<div class="tbl-wrap"><table class="tbl">
+  <caption>板の表面仕上げ（JIS の記号）</caption>
+  <thead><tr><th>記号</th><th>どんな仕上げか</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">No.1</th><td>熱間圧延のあと、熱処理と酸洗い。銀白色でつやがない</td></tr>
+    <tr><th scope="row">2D</th><td>冷間圧延のあと、熱処理と酸洗い。にぶい灰色</td></tr>
+    <tr><th scope="row">2B</th><td>2D を軽く圧延して、なめらかにしたもの。いちばん一般的</td></tr>
+    <tr><th scope="row">BA</th><td>光る熱処理。鏡に近い</td></tr>
+    <tr><th scope="row">No.4</th><td>研磨。細かい筋目</td></tr>
+    <tr><th scope="row">HL</th><td>ヘアライン。長く続く筋目</td></tr>
+  </tbody>
+</table></div>
+<p>No.1 と 2D は、どちらも熱処理と酸洗いで仕上げます。酸洗いは、焼けを落として皮膜を作らせる処理で、<a href="#ch05">第05章</a>と同じ考え方です。2B は、2D を軽く圧延してなめらかにしたもので、いちばん一般的に使われます。BA、No.4、HL は、見た目を重視する場面で選ばれます。</p>
+
+<h3>鋼材検査証明書：番号で材料をたどる</h3>
+<p><b>鋼材検査証明書</b>（ミルシート）は、材料のできを証明する書類です。製鋼の番号（<b>チャージ番号</b>）、成分の分析値、機械的性質（耐力・引張強さ・伸び・硬さ）、規格名が書かれています。材料と書類を、番号でつなぐための書類です。</p>
+<p>大事なのは、現物の刻印や表示と、書類の番号が合うことを確かめる点です。材料を切り分けたあとも、番号をたどれる状態にしておくと、材料の取り違えを防げます。取り違えは、あとから見つけるのが難しい失敗です。</p>
+<div data-widget="compare" data-src="c06-trace"></div>
+<h3>見た目で、鋼種は区別できない</h3>
+<p>SUS304 と SUS316 のような、似た見た目の鋼種は、見た目では区別できません。どちらも銀白色で、磁石にもつきません。違いはモリブデンの有無などの成分にあり、目では見えません。</p>
+<p>区別には、書類、表示、必要なら成分の分析を使います。<a href="#ch05">第05章</a>のとおり、孔食への強さは鋼種で変わるので、取り違えは性能の違いにつながります。規格値の詳細は、使う形の規格票を参照してください。</p>
+
+<div class="callout warn"><span class="ttl">つまずきやすい点</span>
+  <p>「SUS304 の規格」と言っても、棒、板、管で、見る JIS が違います。また、書類が手元にあることと、手元の材料がその書類の材料であることは別です。確かめるのは、現物の刻印や表示と、書類の番号が合っているか、です。</p></div>
+<div class="callout std"><span class="ttl">規格の位置づけ</span>
+  <p>JIS は日本の規格で、海外では ISO、AISI、ASTM、EN などが使われます。呼び名の対応はおおよそで、完全に同じではありません（<a href="#ch03">第03章</a>）。個別の発注や設計では、最新の規格票で確かめます。</p></div>
+
+<section class="quiz-sec"><h3>確認問題</h3>
+  <div data-widget="quiz" data-src="c06-quiz"></div>
+</section>
+
+<section class="refs"><h3>参照資料</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <caption>この章で使った資料</caption>
+    <thead><tr><th>資料</th><th>版・時点</th><th>この章での使いどころ</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">JIS G 4303、G 4304、G 4305（棒、熱間・冷間圧延の板・帯）</th><td>版は未照合</td><td>形ごとの規格、板の表面仕上げ</td></tr>
+      <tr><th scope="row">JIS G 3459、G 3448、G 3463、G 3447（管）</th><td>版は未照合</td><td>管の種類と、形の記号</td></tr>
+      <tr><th scope="row">JIS G 0203 鉄鋼用語（製品及び品質）</th><td>版は未照合</td><td>用語の定義</td></tr>
+      <tr><th scope="row">配管溶接の現場 第02章（材料と規格）</th><td>版は未照合</td><td>材料と規格の全体像（<a href="../piping/#ch02">リンク</a>）</td></tr>
+    </tbody>
+  </table></div>
+</section>
