@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「学習」を飛ばしてAIの脳を直接書く ― MIT CSAILが示した「重み空間プログラミング」の衝撃 | TTJ Blog 086</title>
+<meta name="description" content="MIT CSAILの研究ブログ（2026年11月2日付け、査読前）が提示した「重み空間プログラミング」を、松田卓也氏の解説動画をもとに解説。AIが別のAIの重みを直接「読む・書く・直す」時代へ。ブロック崩し517点対25点の圧勝、全体の0.016%の書き換えで治る言語モデルの「空回り」、そして3つの留保とバックドアの危険性まで。">
+<meta property="og:title" content="「学習」を飛ばしてAIの脳を直接書く ― MIT CSAILが示した「重み空間プログラミング」の衝撃 | TTJ Blog 086">
+<meta property="og:description" content="「学習」を介さず、AIが別のAIの重みを直接読み、書き、直す。MIT CSAILの研究ブログ（査読前）が示した「重み空間プログラミング」の衝撃――517対25の圧勝と0.016%の修理劇。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/weight-space-programming/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#241A0E;--hdr2:#6E4A1F;--hdr3:#57B7C9}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 086 · WEIGHT-SPACE PROGRAMMING</p>
+<h1><span class="ja">「学習」を飛ばしてAIの脳を直接書く ― MIT CSAILが示した「重み空間プログラミング」の衝撃</span><span class="en">Writing AI Brains Directly, Skipping "Learning" — MIT CSAIL's "Weight-Space Programming"</span></h1>
+<p class="sub"><span class="ja">「学習」を介さず、AIが別のAIの重みを直接読み、書き、直す。MIT CSAILの研究ブログ（2026年11月2日付け、査読前）が提示した「重み空間プログラミング」を、松田卓也氏の解説動画をもとに読み解く。ブロック崩し517対25の圧勝と、全体の0.016%の書き換えで治った「空回り」修理の衝撃。</span><span class="en">Without any "learning," one AI reads, writes, and repairs the weights of another. We unpack "weight-space programming," presented in an MIT CSAIL research blog post (November 2, 2026, pre-peer-review), through Takuya Matsuda's explainer video — from the 517-to-25 Breakout rout to the "spinning" glitch fixed by rewriting just 0.016% of the weights.</span></p>
+<p class="meta"><span class="ja">2026年12月7日</span><span class="en">December 7, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">517点対25点。</span><span class="en">517 to 25.</span></p>
+<p><span class="ja">ブロック崩しを遊ぶ2つのAIのスコアを比較した結果である。圧倒的なスコアを叩き出したAIは、しかし一度も「学習」をしていない。別のAIが、白紙のネットワークに数字（重み）をゼロから直接書き込んだだけだった。</span><span class="en">That was the score comparison between two AIs playing Breakout. The AI that racked up the overwhelming score, however, had never "learned" anything. Another AI had simply written numbers — weights — directly into a blank network, starting from zero.</span></p>
+<p><span class="ja">2026年11月2日付けでMIT CSAILが公開した研究ブログ（査読前）が、AI開発の前提を根底から揺さぶる概念を提示した。松田卓也氏の解説動画（SingularitySalon、2026年11月7日公開）でも紹介され、筆頭著者が日本人の若手研究者であると伝えられているこの研究のテーマこそ、「重み空間プログラミング」である。</span><span class="en">A research blog post published by MIT CSAIL on November 2, 2026 (pre-peer-review) presented a concept that shakes the very premises of AI development. Also introduced in an explainer video by Takuya Matsuda (SingularitySalon, released November 7, 2026) — and said to have a young Japanese researcher as its first author — this research is about "weight-space programming."</span></p>
+<figure><svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ソフトウェアの作り方の3段階と重み空間プログラミングの3つの操作">
+<rect x="10" y="8" width="740" height="156" rx="12" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+<text x="26" y="38" font-size="14" font-weight="700" fill="currentColor">上段：ソフトウェアの作り方の3段階</text>
+<text x="330" y="38" font-size="10.5" fill="#8a93a6">TOP — THREE ERAS OF MAKING SOFTWARE</text>
+<rect x="24" y="52" width="226" height="96" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="137" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">1.0 コードの時代</text>
+<text x="137" y="106" text-anchor="middle" font-size="10.5" fill="#8a93a6">1.0 — THE AGE OF CODE</text>
+<text x="137" y="130" text-anchor="middle" font-size="12" fill="currentColor">人間がプログラムを書く</text>
+<rect x="267" y="52" width="226" height="96" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="380" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2.0 学習の時代</text>
+<text x="380" y="106" text-anchor="middle" font-size="10.5" fill="#8a93a6">2.0 — THE AGE OF LEARNING</text>
+<text x="380" y="130" text-anchor="middle" font-size="12" fill="currentColor">学習で重みが決まる</text>
+<rect x="510" y="52" width="226" height="96" rx="8" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+<text x="623" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">次：重み空間プログラミング</text>
+<text x="623" y="106" text-anchor="middle" font-size="9.5" fill="#8a93a6">NEXT — WEIGHT-SPACE PROGRAMMING</text>
+<text x="623" y="130" text-anchor="middle" font-size="12" fill="currentColor">AIが重みを直接操作する</text>
+<line x1="380" y1="166" x2="380" y2="176" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="372,174 388,174 380,184" fill="#8a93a6"/>
+<rect x="10" y="186" width="740" height="176" rx="12" fill="none" stroke="#3E7CB1" stroke-width="2.5"/>
+<text x="26" y="216" font-size="14" font-weight="700" fill="currentColor">中段：AIによる3つの操作</text>
+<text x="240" y="216" font-size="10.5" fill="#8a93a6">MIDDLE — THE THREE OPERATIONS</text>
+<rect x="24" y="230" width="226" height="118" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="137" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">読む</text>
+<text x="137" y="282" text-anchor="middle" font-size="10.5" fill="#8a93a6">READ</text>
+<text x="137" y="308" text-anchor="middle" font-size="12" fill="currentColor">重みだけを見て</text>
+<text x="137" y="330" text-anchor="middle" font-size="12" fill="currentColor">「何をするAIか」を当てる</text>
+<rect x="267" y="230" width="226" height="118" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="380" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">書く</text>
+<text x="380" y="282" text-anchor="middle" font-size="10.5" fill="#8a93a6">WRITE</text>
+<text x="380" y="308" text-anchor="middle" font-size="12" fill="currentColor">白紙に0から書き込む</text>
+<text x="380" y="330" text-anchor="middle" font-size="12" fill="currentColor">ブロック崩し 517点 vs 25点</text>
+<rect x="510" y="230" width="226" height="118" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="623" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">直す</text>
+<text x="623" y="282" text-anchor="middle" font-size="10.5" fill="#8a93a6">REPAIR</text>
+<text x="623" y="308" text-anchor="middle" font-size="12" fill="currentColor">原因部分だけを書き換え</text>
+<text x="623" y="330" text-anchor="middle" font-size="12" fill="currentColor">全体の0.016%で「空回り」修理</text>
+<line x1="380" y1="364" x2="380" y2="374" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="372,372 388,372 380,382" fill="#8a93a6"/>
+<rect x="10" y="384" width="740" height="168" rx="12" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<text x="26" y="414" font-size="14" font-weight="700" fill="currentColor">下段：限界とリスク</text>
+<text x="190" y="414" font-size="10.5" fill="#8a93a6">BOTTOM — LIMITS &amp; RISKS</text>
+<rect x="24" y="428" width="356" height="110" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="44" y="456" font-size="14" font-weight="700" fill="currentColor">限界</text>
+<text x="86" y="456" font-size="10.5" fill="#8a93a6">LIMITS</text>
+<text x="44" y="482" font-size="12" fill="currentColor">・最大8億パラメータ規模まで</text>
+<text x="44" y="504" font-size="12" fill="currentColor">・新しい能力の追加はできない</text>
+<text x="44" y="526" font-size="12" fill="currentColor">・「性格」は重みから読めない</text>
+<rect x="396" y="428" width="340" height="110" rx="8" fill="none" stroke="#8a93a6" stroke-width="1.5"/>
+<text x="416" y="456" font-size="14" font-weight="700" fill="currentColor">リスク</text>
+<text x="472" y="456" font-size="10.5" fill="#8a93a6">RISKS</text>
+<text x="416" y="482" font-size="12" fill="currentColor">・バックドア埋め込みの危険性</text>
+<text x="416" y="504" font-size="12" fill="currentColor">・「書く力」と「読む力」の競争</text>
+<text x="416" y="526" font-size="10.5" fill="#8a93a6">Backdoor risk — "writing" vs "reading"</text>
+</svg><figcaption><span class="ja">図1：ソフトウェアの作り方の3段階と、重み空間プログラミングの3つの操作（読む・書く・直す）、そして現時点の限界とリスク。</span><span class="en">Figure 1: The three eras of making software, the three operations of weight-space programming (read, write, repair), and its current limits and risks.</span></figcaption></figure>
+<h2 class="ja">ソフトウェア1.0、2.0、そして「次」へ</h2><h2 class="en">Software 1.0, 2.0 — and What Comes "Next"</h2>
+<p><span class="ja">これまでのソフトウェアの作り方は、大きく2つの時代に分けられる。</span><span class="en">Until now, the ways of making software have broadly fallen into two eras.</span></p>
+<p><span class="ja">第1の時代（1.0）は、人間がプログラムのコードを一行ずつ書く時代だった。第2の時代（2.0）は、機械学習の時代である。人間は直接コードを書かず、大量のデータと勾配降下法による学習を通じて、ニューラルネットワーク内部の膨大な数字――すなわち「重み」を決定してきた。</span><span class="en">The first era (1.0) was when humans wrote program code line by line. The second era (2.0) is the age of machine learning. Instead of writing code directly, humans have used vast amounts of data and learning via gradient descent to determine the enormous numbers inside a neural network — its "weights."</span></p>
+<p><span class="ja">重み空間プログラミングは、その次に来る転換点として位置づけられる。勾配降下法による学習を介さず、AIが別のAIの重みを直接操作する時代である。</span><span class="en">Weight-space programming is positioned as the turning point that comes next: an era in which AI directly manipulates the weights of other AIs, without going through learning by gradient descent.</span></p>
+<p><span class="ja">この新しい操作は、大きく3つの行為から成る。</span><span class="en">This new operation consists of three acts.</span></p>
+<ul class="compact">
+<li><span class="ja">読む：重みのデータだけを見て、それが何をするAIなのかを当てる。</span><span class="en">Read: looking only at the weight data, guess what that AI does.</span></li>
+<li><span class="ja">書く：白紙のネットワークに対し、ゼロから重みを直接書き込む。</span><span class="en">Write: write weights directly into a blank network, starting from zero.</span></li>
+<li><span class="ja">直す：AIに不具合が起きた際、原因となっている部分だけを特定して書き換える。</span><span class="en">Repair: when an AI malfunctions, identify just the part responsible and rewrite it.</span></li>
+</ul>
+<p><span class="ja">人間にとっては解読不能なブラックボックスでしかなかった「重み空間」を、AI自身がプログラムのように読み書きするわけである。</span><span class="en">In other words, AIs themselves now read and write the "weight space" — a black box that humans could never decipher — as if it were a program.</span></p>
+<h2 class="ja">実証された2つの驚異：圧勝と「0.016%の外科手術」</h2><h2 class="en">Two Demonstrations: A Rout, and "0.016% Surgery"</h2>
+<p><span class="ja">この概念は単なる机上の空論ではない。ここでは、その威力を示す代表的な実証例を2つ取り上げる。</span><span class="en">This concept is no mere thought experiment. Here we take up two representative demonstrations of its power.</span></p>
+<p><span class="ja">まず「読む」力の実証だ。研究者らが自作した小さなゲーム用AIについて、別のAIが重みの数字を見ただけで「一番下にパドルを動かす部分があるから、これはブロック崩しだ」と、どのゲームのAIかを言い当てたという。</span><span class="en">First, a demonstration of "reading." Given a small game-playing AI the researchers had built themselves, another AI looked only at the numbers in its weights and identified the game: "there is a part near the bottom that moves a paddle — this is Breakout."</span></p>
+<p><span class="ja">続いて「書く」力の実証だ。冒頭で触れた通り、重みの直接書き込みによって作られたブロック崩しAIは、従来の学習によって作られたAIを517点対25点という大差で圧倒した。試行錯誤の学習プロセスを経ずとも、重みを直接設計することで高い性能を引き出せることを示した結果である。</span><span class="en">The first demonstrates the power to "write." As mentioned at the outset, the Breakout AI created by writing weights directly crushed the AI built through conventional learning by a score of 517 to 25. It showed that high performance can be drawn out by designing weights directly, without going through the trial-and-error process of learning.</span></p>
+<p><span class="ja">そして「直す」力の実証だ。言語モデルには、同じ出力にはまり込んで抜け出せなくなる「空回り（無限ループ）」という厄介な不具合がある。研究では、0.8B（8億パラメータ）規模のモデルを対象に、この空回りの原因となっている行列を特定した。そして、モデル全体のわずか0.016%の重みを書き換えるだけで、不具合の修理に成功した。その結果、このモデルの数学の成績が劇的に改善したとされる。</span><span class="en">The second demonstrates the power to "repair." Language models suffer from a troublesome glitch called "spinning" (an infinite loop), in which they get stuck repeating the same output. In the study, working with a model of 0.8B (800 million) parameters, the researchers identified the matrix responsible for this spinning. Then, by rewriting just 0.016% of the model's total weights, they succeeded in repairing the glitch. As a result, the model's mathematics performance is said to have improved dramatically.</span></p>
+<p><span class="ja">モデル全体を再学習させるのではなく、原因箇所だけをピンポイントで書き換える――まさにAIの脳に対する精密な外科手術である。</span><span class="en">Rather than retraining the entire model, they pinpoint and rewrite only the part at fault — precision surgery on the brain of an AI, in the truest sense.</span></p>
+<figure><img src="img/model-3d.webp" alt="数字の海に光のペンが書き込むイメージの3Dジオラマ"><figcaption><span class="ja">図2：数字の海に、光のペンが直接書き込む。</span><span class="en">Figure 2: A pen of light writing directly into a sea of numbers.</span></figcaption></figure>
+<h2 class="ja">冷静に見るべき3つの留保</h2><h2 class="en">Three Caveats Worth a Cool Head</h2>
+<p><span class="ja">もっとも、この研究はまだ査読前のブログ公開段階であり、万能の魔法というわけではない。現時点での明確な留保（限界）も押さえておく必要がある。</span><span class="en">That said, this research is still at the pre-peer-review blog stage, and it is no universal magic. Its clear limitations at this point also need to be kept in view.</span></p>
+<ul class="compact">
+<li><span class="ja">規模の限界：実証の対象となっているのは、最大でも8億パラメータ程度の小規模モデルにとどまる。現代の主流である巨大モデルで同じ手法が通用するかどうかは、まだ未実証である。</span><span class="en">Limits of scale: the demonstrations cover only small models of at most around 800 million parameters. Whether the same techniques work on the giant models that are today's mainstream remains unproven.</span></li>
+<li><span class="ja">能力追加の限界：重みの書き換えによる修理は、あくまでモデルが本来持っていた「隠れた力を引き出す」行為にすぎない。もともと備わっていない新しい能力をゼロから追加できるわけではない。</span><span class="en">Limits of repair: repairing by rewriting weights only "draws out the hidden power" a model already had. It cannot add, from scratch, new abilities the model never had.</span></li>
+<li><span class="ja">解読の限界：「何をするAIか」といった機能面は重みから読み取れても、AIの「性格」のような高次の性質までは、重みを見るだけでは読めない。</span><span class="en">Limits of reading: functional aspects — "what this AI does" — can be read from the weights, but higher-order properties such as an AI's "personality" cannot be read just by looking at the weights.</span></li>
+</ul>
+<h2 class="ja">「書く力」と「読む力」の競争が始まる</h2><h2 class="en">The Race Between the "Power to Write" and the "Power to Read" Begins</h2>
+<p><span class="ja">そして、この技術には無視できない危険性も隣り合わせに存在する。</span><span class="en">And alongside this technology sits a danger that cannot be ignored.</span></p>
+<p><span class="ja">AIが別のAIの重みを直接書き換えられるのであれば、その同じ技術を使って、重みの中にバックドア（隠れた不正な動作）を埋め込むことも可能になるからだ。不具合を直すメスは、そのまま悪意ある仕掛けを忍ばせる道具にもなり得る。</span><span class="en">If an AI can directly rewrite another AI's weights, then the same technique could be used to embed a backdoor — hidden, illicit behavior — inside those weights. The scalpel that fixes a glitch can just as easily become a tool for planting a malicious mechanism.</span></p>
+<p><span class="ja">したがって、今後のAIの安全性を左右するのは、不正を仕込む「書く力」と、重みを解析してそれを見抜く「読む力」の競争になる。</span><span class="en">The safety of AI going forward will therefore hinge on a competition: between the "power to write," which plants illicit mechanisms, and the "power to read," which analyzes weights and detects them.</span></p>
+<p><span class="ja">学習という回り道を飛び越え、AIがAIの内部構造を直接編集し始めた。査読や大規模モデルでの検証というハードルはまだ先に残されているが、ソフトウェアの作り方が次のフェーズへ移行しつつあることだけは、517点対25点という数字と0.016%の修理劇が雄弁に物語っている。</span><span class="en">Skipping the detour of learning, AIs have begun editing the internal structure of other AIs directly. Hurdles remain ahead — peer review, and validation on large-scale models — but the numbers 517 to 25 and the 0.016% repair drama eloquently tell us one thing: the way software is made is moving into its next phase.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>AIがAIの重みを読み書きし始めた。次は「読む力」が「書く力」に追いつくかが勝負だ。</span><span class="en"><strong>Editor's One-Liner:</strong> AI has begun reading and writing other AIs' weights. The race is on for 'reading' to keep up with 'writing'.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">松田卓也氏の解説動画「松田語録：AIがAIの重みを書き換える〜重み空間プログラミング」（SingularitySalon、2026年11月7日公開。本記事の題材）</span><span class="en">Takuya Matsuda's explainer video, "Matsuda Goroku: AI Rewrites AI's Weights — Weight-Space Programming" (SingularitySalon, released November 7, 2026; the subject of this article)</span> <a href="https://youtu.be/feteAT3PRE0">youtu.be</a></li>
+<li><span class="ja">紹介対象はMIT CSAILの研究ブログ（2026年11月2日付け）の内容であり、査読前の段階のものである点に留意されたい。</span><span class="en">The work introduced here is from an MIT CSAIL research blog post (dated November 2, 2026), which is at the pre-peer-review stage.</span></li>
+<li><span class="ja">なお、本記事の数値（517点対25点、0.016%など）は松田氏の動画での紹介に基づくもので、原典ブログでの一次確認は今後の課題である。</span><span class="en">The figures in this article (517 to 25, 0.016%, and others) are as presented in Matsuda's video; direct confirmation against the original blog post remains to be done.</span></li>
+<li><span class="ja">関連記事：<a href="../weights-are-experience/">Blog 085 ― 重みとは何か（入門編）</a></span><span class="en">Related: <a href="../weights-are-experience/">Blog 085 — What Are Weights? (The Introductory Guide)</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 086 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../weights-are-experience/">Blog 085 ― 重みとは何か（入門編）</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../weights-are-experience/">Blog 085 — What Are Weights? (The Introductory Guide)</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
