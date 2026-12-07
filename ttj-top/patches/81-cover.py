@@ -58,6 +58,8 @@ CSS = r'''<style id="ttj-v49-cover">
 .ttj-replay-row .land-replay{font-family:var(--df-font-mono);font-size:12px;letter-spacing:.1em;color:var(--df-text-dim);background:none;border:0;border-bottom:1px solid var(--df-line);padding:0 0 1px;margin:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .ttj-replay-row .land-replay:hover,.ttj-replay-row .land-replay:focus-visible{color:var(--df-text);border-bottom-color:var(--df-line-strong)}
 /* 演出 01〜05 のナビ：スマホは 1 つのボタン */
+#cover .land-cta-row>.mb-split{display:none}   /* 中のボタンを隠したので、空の枠も畳む → 用語集／この報告の問い／ブログ部屋 が 1 行に並ぶ */
+@media (max-width:700px) and (max-height:700px){#cover .land-sub{display:none}}   /* 背の低いスマホ画面：1 行に切り詰められていた説明文（「はじめての方へ」と同じ内容）を畳み、ブログ部屋まで最初の画面に収める */
 #cover .land-cta-row #launch-btn{display:none}   /* v49：CG への入口は主ボタンと CG 01〜05 に絞る（要素と行き先は残す） */
 @media (max-width:700px){
   .ttj-hero-QuickWrap{margin-top:6px}
@@ -77,9 +79,7 @@ def apply(s):
     s = rep(s, '<span class="ls-pub">(new website published Apr 2025!)</span>', '<span class="ls-pub">（サイト公開 2025年4月）</span>', label='81-pub')
     # ---------- 9. カウントダウン ----------
     s = rep(s, '<div class="cd-label">AGI仮説の検証日まで — 2030.01.01 JST</div>', '<div class="cd-label">2030年（見立てを確かめる基準日）まで<span class="cd-date"> — 2030.01.01 JST</span></div>', label='81-cd')
-    s = rep(s, '<p class="ttj-hypothesis">2030年は予言ではなく、見立てを検証する基準日である。「GDP 100 倍〜100 万倍」やタイプII文明は、成立条件を検討するための仮説・長期構想である。</p>',
-            '<p class="ttj-hypothesis">2030年は予言ではなく、見立てを検証する基準日である。「GDP 100 倍〜100 万倍」やタイプII文明は、成立条件を検討するための仮説・長期構想である。</p>\n'
-            '    <p class="ttj-hypothesis ttj-deadlines">予測の期限：PROJECTION E は 2028年末、A〜D・F と P1・P5 は 2030年末です（P2 は 2032年末、P3・P4 は 2035年末、P6 は 2045年末）。</p>', label='81-hyp')
+    # 表紙の「予測の期限」の 1 行は、作者の指示（2026-12-07）で外した（スマホの最初の画面にブログ部屋を収めるため）。期限は各 PROJECTION と予測台帳に書いてある。
     # ---------- 10. ALERT ----------
     s = rep(s, '<span class="cd-alert-k">⚠ ALERT</span>', '<span class="cd-alert-k">最新の動き（2026年11月）</span>', label='81-alert')
     # ---------- 2. ボタン名・1. ブログ部屋 ----------

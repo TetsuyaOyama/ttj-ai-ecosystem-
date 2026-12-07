@@ -104,7 +104,7 @@ with sync_playwright() as pw:
         else:
             ok(len(bt) == 6, '(c) %dpx: 表紙の演出ボタンは 6 つ（01〜05＋コロニー）%s' % (vw, bt))
             for i in range(5):
-                n0 = len(P['pop']); p.evaluate('scrollTo(0,200)'); time.sleep(0.8)  # v49：表紙が画面より少し高いので、先にスクロールしてから押す
+                n0 = len(P['pop']); p.evaluate("scrollTo(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cover-need'))||0)"); time.sleep(0.8)  # v49：表紙が画面より高いぶん（--cover-need）だけ送ってから押す。それ以上送ると表紙が薄れ始めて押せない
                 p.locator('.ttj-hero-QuickWrap [data-snum-idx]').nth(i).scroll_into_view_if_needed(); p.locator('.ttj-hero-QuickWrap [data-snum-idx]').nth(i).click(); time.sleep(1.5)
                 if len(P['pop']) > n0:
                     q = P['pop'][-1]; u = q.url
