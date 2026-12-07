@@ -58,6 +58,11 @@ CSS = r'''<style id="ttj-v49-cover">
 .ttj-replay-row .land-replay{font-family:var(--df-font-mono);font-size:12px;letter-spacing:.1em;color:var(--df-text-dim);background:none;border:0;border-bottom:1px solid var(--df-line);padding:0 0 1px;margin:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .ttj-replay-row .land-replay:hover,.ttj-replay-row .land-replay:focus-visible{color:var(--df-text);border-bottom-color:var(--df-line-strong)}
 /* 演出 01〜05 のナビ：スマホは 1 つのボタン */
+/* スマホ幅：大見出しを 1 行に収める（作者の指示 2026-12-07）。24 字が画面の幅に入るよう、字の大きさを幅から決める */
+@media (max-width:700px){
+  html #cover h2.ttj-hero-title{font-size:min(16px,calc((100vw - 40px) / 24.8));letter-spacing:.02em;white-space:nowrap}
+  html #cover h2.ttj-hero-title br{display:none}
+}
 #cover .land-cta-row>.mb-split{display:none}   /* 中のボタンを隠したので、空の枠も畳む → 用語集／この報告の問い／ブログ部屋 が 1 行に並ぶ */
 @media (max-width:700px) and (max-height:700px){#cover .land-sub{display:none}}   /* 背の低いスマホ画面：1 行に切り詰められていた説明文（「はじめての方へ」と同じ内容）を畳み、ブログ部屋まで最初の画面に収める */
 #cover .land-cta-row #launch-btn{display:none}   /* v49：CG への入口は主ボタンと CG 01〜05 に絞る（要素と行き先は残す） */
