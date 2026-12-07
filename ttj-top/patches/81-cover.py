@@ -58,6 +58,14 @@ CSS = r'''<style id="ttj-v49-cover">
 .ttj-replay-row .land-replay{font-family:var(--df-font-mono);font-size:12px;letter-spacing:.1em;color:var(--df-text-dim);background:none;border:0;border-bottom:1px solid var(--df-line);padding:0 0 1px;margin:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .ttj-replay-row .land-replay:hover,.ttj-replay-row .land-replay:focus-visible{color:var(--df-text);border-bottom-color:var(--df-line-strong)}
 /* 演出 01〜05 のナビ：スマホは 1 つのボタン */
+/* スマホ幅：表紙をヘッダーのすぐ下から始める（作者の指示 2026-12-07「ここを詰める」）。これまでは画面の下に合わせて置き、上に恒星の見える空きを 150px 取っていた（JS の MINTOP）。上に合わせる形に変え、MINTOP は 0 にした */
+@media (max-width:700px){html #cover{top:calc(var(--df-nav-h) + 6px);bottom:auto}}
+/* スマホ幅：題の行を 1 行に（幅 401〜700px で前の飾り線のぶん折り返していた）。講義室の最後のボタン（名前が長い）は 2 列ぶん使い、字のはみ出しをなくす */
+@media (max-width:700px){
+  html #cover .land-title::before{display:none}
+  html #cover .land-title{white-space:nowrap;letter-spacing:.04em}
+  html #cover .lec-btns .lec-btn:last-child{grid-column:span 2}
+}
 /* スマホ幅：大見出しを 1 行に収める（作者の指示 2026-12-07）。24 字が画面の幅に入るよう、字の大きさを幅から決める */
 @media (max-width:700px){
   html #cover h2.ttj-hero-title{font-size:min(16px,calc((100vw - 40px) / 24.8));letter-spacing:.02em;white-space:nowrap}
@@ -130,7 +138,7 @@ def apply(s):
     # ---------- 13. 講義室・備蓄の名前 ----------
     s = rep(s, '<b>震災への備え（備蓄） ↗</b><small>災害・武力攻撃・長期供給障害への備え</small>', '<b>備蓄ガイド ↗</b><small>災害・武力攻撃・長期供給障害への備え</small>', label='81-bichiku')
     # ---------- 表紙が画面より高いとき：はみ出す分だけ表紙の後ろのスクロール量を増やし、その間は表紙を薄めない ----------
-    s = rep(s, "var root=document.documentElement, pan=-1, shift=-1, MINTOP=150;", "var root=document.documentElement, pan=-1, shift=-1, MINTOP=150, needLast=-1;", label='81-v16-var')
+    s = rep(s, "var root=document.documentElement, pan=-1, shift=-1, MINTOP=150;", "var root=document.documentElement, pan=-1, shift=-1, MINTOP=0, needLast=-1;", label='81-v16-var')
     s = rep(s, "    var c=calc(), p=Math.min(c.need,Math.max(0,window.pageYOffset||0));\n    if(c.sh!==shift||p!==pan){",
                "    var c=calc(), p=Math.min(c.need,Math.max(0,window.pageYOffset||0));\n    if(c.need!==needLast){needLast=c.need;root.style.setProperty('--cover-need',c.need+'px')}   /* v49：はみ出す分（landing の高さと、表紙の薄まり始めに使う） */\n    if(c.sh!==shift||p!==pan){", label='81-v16-upd')
     s = rep(s, "  REVEAL.forEach((rv, i) => {\n    const r = sm((cc - rv[0] - REV_DELAY) / rv[1]);\n    const node = el.rev[i]; if (!node) return;\n    const o = r * (1 - sm(s / .45));\n    node.style.opacity = o;\n    node.style.transform = `translateY(${(1 - r) * 12 - s * 40}px)`;",
