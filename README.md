@@ -21,6 +21,7 @@ AI エージェント × 通信 × 半導体 × 計算サーバー × 発電 × 
 5. 自作PC
 6. 発電・ガスタービン
 7. 金融
+8. 現場の仕事（配管溶接・ハイヤー）
 
 ## 作品
 
@@ -189,6 +190,20 @@ PC が何の部品でできていて、部品どうしがどんな規格でつ�
 この講座の元データ（章の HTML・図のデータ・検証記録）は `courses/idxopt/` にあり、これまでの講座と同じ基盤（`courses/_framework/`）で 1 枚の HTML に組み立てます（`courses/_framework/build.py` の `--publish courses/idxopt-publish.json` で公開範囲と出力先を指定）。検証の記録は `courses/idxopt/REVIEW-X*.md` です。第28章（付録）の道具と自己点検・正答の一覧は `courses/idxopt/tools/` にあります。
 
 この講座の元データ（章の HTML・図のデータ・検証記録）は `courses/ird/` にあり、金利と国債の講座と同じ基盤（`courses/_framework/`）で 1 枚の HTML に組み立てます（`courses/_framework/build.py` の `--publish courses/ird-publish.json` で公開範囲と出力先を指定）。検証の記録は `courses/ird/REVIEW-W*.md` と `REVIEW-ADD-16.md` です。付録の生成の道具と自己点検・正答の一覧の道具は `courses/ird/tools/` にあります。
+
+### 8. 現場の仕事
+
+#### 配管溶接の現場 ― 配管と溶接の仕事
+
+配管溶接の仕事を、この仕事を知らない人のために、体験記と公開資料でまとめた講座です。序章＋全10章＋特別章＋用語集。材料と図面、切る・合わせる・溶接する、検査、資格、安全、段取り、発電所の高圧配管、ロボットと AI まで。体験記と調べた事実は、見た目でも文でも分けて書いています。作業の手引きではありません。
+
+[講座を開く](https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/piping/)
+
+#### 新時代旅客ドライバー（UVER）の仕事
+
+第二種免許を取って東京でハイヤーの運転手として働いた体験記を軸に、仕組み・免許・勤務・収入・料金・安全・自動運転までをまとめた講座です。序章＋全10章＋用語集。体験記と調べた事実は、見た目でも文でも分けて書いています。
+
+[講座を開く](https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/hire/)
 
 ## このリポジトリの見どころ
 
