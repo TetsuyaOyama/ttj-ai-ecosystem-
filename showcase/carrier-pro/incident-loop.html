@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>監視・障害対応・事後検証 — 気づく、止める、学ぶ | TTJ</title>
+<meta name="description" content="障害に気づき、広がりを止め、あとで学ぶ。監視から事後の検証までの輪を描くアニメーション解説。">
+<style>
+:root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 28px}
+.kicker{color:var(--gold-400);font-size:12px;letter-spacing:.2em;font-weight:700}
+h1{font-size:20px;margin:4px 0 10px;text-wrap:balance}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;cursor:pointer}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,7,14,.45);border:0;color:var(--gold-200);font-size:64px;cursor:pointer}
+.big[hidden]{display:none}
+.scene{min-height:1.5em;margin:10px 2px 2px;color:var(--gold-200);font-weight:700;font-size:14px}
+.cap{min-height:3.4em;margin:0 2px;font-size:18px;line-height:1.6;font-weight:700;text-wrap:pretty}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ctl button{flex:none;min-width:48px;height:44px;border-radius:10px;border:1px solid var(--gold-400);background:transparent;color:var(--gold-200);font-size:16px;font-weight:700;cursor:pointer}
+.ctl button:focus-visible,input:focus-visible{outline:2px solid var(--gold-200);outline-offset:2px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
+.ctl button[aria-pressed]{padding:0 14px;font-size:14px}.ctl button[aria-pressed="false"]{border-color:var(--line);color:var(--ink-dim)}
+.time{font-variant-numeric:tabular-nums;color:var(--ink-dim);font-size:13px;flex:none}
+.mute{margin:10px 2px 0;padding:10px 12px;border:1px solid var(--gold-400);border-radius:10px;color:var(--gold-200);font-size:14px;line-height:1.6;font-weight:700}
+.note{color:var(--ink-dim);font-size:13px;line-height:1.7;margin-top:12px}
+.stage:fullscreen{border:0;border-radius:0;display:flex;align-items:center;background:#000}
+@media (orientation:landscape) and (max-height:520px){h1,.kicker,.note,.mute{display:none}.wrap{padding:6px 10px}.cap{font-size:16px;min-height:1.7em}.scene{display:none}canvas{max-height:68vh;width:auto;margin:0 auto}}
+
+.stage.fsx{position:fixed;inset:0;z-index:9999;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage.fsx canvas{width:100vw;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}
+.fsclose{display:none;position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:22px;border:1px solid var(--gold-400);background:rgba(3,7,14,.7);color:var(--gold-200);font-size:22px;cursor:pointer}
+.stage.fsx .fsclose{display:block}
+@media (orientation:portrait){.stage.fsx canvas{width:min(100vh,177.78vw);width:min(100dvh,177.78vw);max-width:none;max-height:none;flex:none;transform:rotate(90deg)}.stage.fsx .big{transform:rotate(90deg)}}
+
+.embed .kicker,.embed h1,.embed .note,.embed footer,.embed .scene{display:none}
+.embed .wrap{padding:0;max-width:none}
+.embed canvas{max-height:none}
+.embed .cap{font-size:16px;min-height:3.3em;margin-top:8px}
+.embed .mute{font-size:12.5px;padding:7px 10px;margin-top:8px;font-weight:500}
+
+/* 画面の下の細い進みぐあいのバー（通常の画面でも全画面でも、さわって動かせる） */
+.pbar{position:absolute;left:0;right:0;bottom:0;height:22px;z-index:2;cursor:pointer;touch-action:none;opacity:.55;transition:opacity .15s;--p:0%}
+.pbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22)}
+.pbar i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--gold-400)}
+.pbar:hover,.pbar.on{opacity:1}.pbar:hover::before,.pbar.on::before,.pbar:hover i,.pbar.on i{height:8px}
+.stage.fsx .pbar{position:fixed;height:30px;opacity:.38}.stage.fsx .pbar:hover,.stage.fsx .pbar.on{opacity:1}
+@media (orientation:portrait){.stage.fsx .pbar{right:auto;top:0;bottom:0;width:30px;height:auto}.stage.fsx .pbar::before{right:auto;top:0;bottom:0;width:4px;height:auto}.stage.fsx .pbar i{top:0;bottom:auto;width:4px;height:var(--p)}.stage.fsx .pbar.on::before,.stage.fsx .pbar.on i{width:8px}.stage.fsx .pbar.on::before{height:auto}.stage.fsx .pbar.on i{height:var(--p)}}
+/* PC：少し拡大しても、操作の行が画面の中に残るように、絵の高さを控える */
+@media (min-width:900px) and (min-height:521px){canvas{max-height:calc(100vh - 290px);min-height:220px}.ctl{margin-top:6px}.ctl button{height:36px;min-width:42px}input[type=range]{height:28px}}
+.embed .pbar{height:18px}
+
+footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}.nextup{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--ink)}.nextup a{font-size:16px}
+</style></head>
+<body><div class="wrap">
+<div class="kicker">DETECT, CONTAIN, LEARN</div>
+<h1>監視・障害対応・事後検証。気づく、止める、学ぶ</h1>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="scene" id="scene">&nbsp;</div>
+<div class="cap" id="cap" aria-live="off"></div>
+<div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
+<div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
+<p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
+<p class="note">画面をタップで再生・一時停止。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<footer>
+  <span class="nextup">次は：<a href="../carrier-pro/interconnect.html">▶ 事業者間のつなぎ</a></span><br>
+  ほかの作品：<a href="../carrier-pro/tcu-switchover.html">▶ 切りかえの4つの鍵</a>　｜　<a href="../carrier-pro/signal-storm.html">▶ 制御信号の嵐</a>　｜　<a href="../carrier-pro/provisioning.html">▶ プロビジョニング</a>　｜　<a href="../carrier-pro/pro-map.html">▶ ベテランの地図</a>　｜　<a href="../carrier-pro/failover-recovery.html">▶ 冗長と復旧</a>　｜　<a href="../carrier-pro/policy-design.html">▶ ポリシーとQoSの設計</a>　｜　<a href="../carrier-pro/line-lifecycle.html">▶ 回線のライフサイクル</a>　｜　<a href="../carrier-pro/number-pool.html">▶ 番号と識別子の資源管理</a>　｜　<a href="../carrier-pro/charging-core.html">▶ 課金の骨格</a>　｜　<a href="../carrier-pro/rating-billing.html">▶ 料金計算から請求まで</a>　｜　<a href="../carrier-pro/settlement.html">▶ 事業者間の請求</a>　｜　<a href="../carrier-pro/iot-design.html">▶ IoTの回線設計</a>　｜　<a href="../carrier-pro/fleet-manners.html">▶ 大量端末の作法</a>　｜　<a href="../carrier-pro/esim-ops.html">▶ eSIMと回線管理の運用</a>　｜　<a href="../carrier-pro/interconnect.html">▶ 事業者間のつなぎ</a>　｜　<a href="../carrier-pro/rules-safety.html">▶ 制度と安全（概説）</a><br>
+  <a href="./index.html#ch17">ベテランコーナー 第17章に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
+  © TTJ
+  <p class="analytics-note" data-analytics-note hidden></p>
+</footer>
+</div>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["SGs", "エスジーズ"], ["IMS", "アイエムエス"], ["CS", "シーエス"], ["2G", "ツージー"], ["eCall", "イーコール"], ["TCU", "ティーシーユー"]];</script>
+<script>
+const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
+const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
+const FONT='"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const out=t=>1-Math.pow(1-clamp(t),3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const win=(t,a,b,f=.35)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b));
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+function txt(s,px,py,size,col,o={}){x.save();x.font=`${o.w||500} ${size}px ${FONT}`;x.textAlign=o.al||'center';x.textBaseline=o.bl||'middle';x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function tw(s,size,w=500){x.save();x.font=`${w} ${size}px ${FONT}`;const m=x.measureText(s).width;x.restore();return m}
+function rr(px,py,w,h,r,o={}){x.save();x.globalAlpha*=(o.a??1);x.beginPath();x.roundRect(px,py,w,h,r);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||20}if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.shadowBlur=o.glow?(o.blur||20):0;if(o.dash)x.setLineDash(o.dash);x.strokeStyle=o.stroke;x.lineWidth=o.lw||2;x.stroke()}x.restore()}
+function line(x1,y1,x2,y2,col,lw=2,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore()}
+function circ(px,py,r,col,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.beginPath();x.arc(px,py,r,0,7);if(o.stroke){x.strokeStyle=col;x.lineWidth=o.lw||2;x.stroke()}else{x.fillStyle=col;x.fill()}x.restore()}
+function pill(s,px,py,col,o={}){const size=o.size||18,w=tw(s,size,o.w||700)+26,h=size+16;rr(px-w/2,py-h/2,w,h,h/2,{fill:o.fill||'rgba(6,12,24,.88)',stroke:col,lw:2,a:o.a??1,glow:o.glow});txt(s,px,py+1,size,o.tc||col,{w:o.w||700,a:o.a??1})}
+function along(pts,p){p=clamp(p);let L=0,segs=[];for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);L+=d}let d=p*L;for(let i=0;i<segs.length;i++){if(d<=segs[i]||i===segs.length-1){const f=segs[i]?clamp(d/segs[i]):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=segs[i]}return pts[pts.length-1]}
+function path(pts,p,col,lw,o={}){if(p<=0)return;x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);const N=60;for(let i=1;i<=N*p;i++){const q=along(pts,i/N);x.lineTo(q[0],q[1])}const e=along(pts,p);x.lineTo(e[0],e[1]);x.stroke();x.restore()}
+function packet(pts,p,label,col,o={}){if(p<=0||p>=1)return;const q=along(pts,ease(p));circ(q[0],q[1],9,col,{glow:col,blur:22});circ(q[0],q[1],4,'#fff');if(label)pill(label,q[0],q[1]-34,col,{size:o.size||17})}
+function check(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.22;x.lineCap='round';x.lineJoin='round';x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.moveTo(px-s*.5,py);x.lineTo(px-s*.12,py+s*.38);x.lineTo(px+s*.55,py-s*.42);x.stroke();x.restore()}
+function chip(px,py,s,o={}){const a=o.a??1,on=o.on??1;x.save();x.globalAlpha*=a;const g=x.createLinearGradient(px-s/2,py-s/2,px+s/2,py+s/2);if(on>.5){g.addColorStop(0,'#F4E3A6');g.addColorStop(1,'#B98F22')}else{g.addColorStop(0,'#6b7280');g.addColorStop(1,'#3d4450')}x.beginPath();x.roundRect(px-s/2,py-s/2,s,s,s*.16);if(on>.5&&o.glow!==false){x.shadowColor=GOLD;x.shadowBlur=o.blur||16}x.fillStyle=g;x.fill();x.shadowBlur=0;x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=Math.max(1,s*.035);x.beginPath();x.roundRect(px-s*.2,py-s*.2,s*.4,s*.4,s*.06);x.moveTo(px-s/2,py);x.lineTo(px-s*.2,py);x.moveTo(px+s*.2,py);x.lineTo(px+s/2,py);x.moveTo(px,py-s/2);x.lineTo(px,py-s*.2);x.moveTo(px,py+s*.2);x.lineTo(px,py+s/2);x.stroke();x.restore()}
+function keyIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px-s*.35,py,s*.26,0,7);x.moveTo(px-s*.09,py);x.lineTo(px+s*.6,py);x.moveTo(px+s*.38,py);x.lineTo(px+s*.38,py+s*.24);x.moveTo(px+s*.58,py);x.lineTo(px+s*.58,py+s*.18);x.stroke();x.restore()}
+function lockIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.fillStyle=col;x.strokeStyle=col;x.lineWidth=s*.16;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.roundRect(px-s*.42,py-s*.08,s*.84,s*.6,s*.1);x.fill();x.beginPath();x.arc(px,py-s*.1,s*.26,Math.PI,0);x.stroke();x.restore()}
+function steam(px,py,u,n=14,k=1){for(let i=0;i<n;i++){const life=(u*.33+rnd(i*3.1))%1,xx=px+(rnd(i+9)-.5)*60*k+Math.sin(life*6+i)*14,yy=py-life*170*k;circ(xx,yy,(10+life*28)*k,'#fff',{a:(1-life)*.13})}}
+
+// ---------- backgrounds ----------
+function bgKitchen(dim=1){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070b14');g.addColorStop(1,'#0d0a08');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.055;x.strokeStyle='#fff';x.lineWidth=1;for(let i=0;i<=W;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,520);x.stroke()}for(let j=0;j<=520;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore();
+  for(const lx of[320,640,960]){x.save();const cg=x.createLinearGradient(0,90,0,520);cg.addColorStop(0,`rgba(239,221,154,${.2*dim})`);cg.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=cg;x.beginPath();x.moveTo(lx-22,92);x.lineTo(lx+22,92);x.lineTo(lx+200,520);x.lineTo(lx-200,520);x.closePath();x.fill();x.restore();line(lx,0,lx,70,'#555',2);x.fillStyle='#2a2f3a';x.beginPath();x.moveTo(lx-28,92);x.lineTo(lx-12,68);x.lineTo(lx+12,68);x.lineTo(lx+28,92);x.closePath();x.fill();circ(lx,94,7,GOLD2,{glow:GOLD2,a:dim})}
+  const c2=x.createLinearGradient(0,520,0,H);c2.addColorStop(0,'#2b2118');c2.addColorStop(1,'#0c0907');x.fillStyle=c2;x.fillRect(0,520,W,200);line(0,520,W,520,'rgba(217,184,74,.6)',2)}
+function bgRoad(t){const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,'#04070f');g.addColorStop(1,'#0c1a33');x.fillStyle=g;x.fillRect(0,0,W,540);
+  for(let i=0;i<70;i++){const sx=rnd(i)*W,sy=rnd(i+50)*380,tw_=.35+.65*Math.abs(Math.sin(t*1.3+i));circ(sx,sy,rnd(i+7)*1.6+.4,'#dfe8ff',{a:tw_*.8})}
+  for(let i=0;i<26;i++){const bx=i*52-10,bh=30+rnd(i+200)*95;x.fillStyle='#091322';x.fillRect(bx,540-bh,46,bh);for(let k=0;k<3;k++){if(rnd(i*7+k)>.55){x.fillStyle='rgba(239,221,154,.35)';x.fillRect(bx+8+k*12,540-bh+10+rnd(i+k)*(bh-24),5,5)}}}
+  {const m=x.createRadialGradient(1120,120,10,1120,120,120);m.addColorStop(0,'rgba(239,221,154,.35)');m.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=m;x.fillRect(980,0,300,260);circ(1120,120,26,'#EFE3B8',{glow:GOLD2,blur:30});circ(1110,112,26,'#0a1428');const q=(t*.21)%1;if(q<.25){const k=q/.25;line(200+k*500,60+k*120,140+k*500,46+k*120,'#fff',2,{a:(1-k)*.8,glow:'#fff'})}}x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);
+  const off=(t*170)%90;for(let i=-1;i<16;i++){line(i*90-off,592,i*90-off+46,592,'rgba(245,241,227,.28)',4)}}
+
+// ---------- part 2 stage ----------
+const A=[262,404],T=[610,292];
+function car(cx,gy,o={}){const l=o.lights??0,a=o.a??1;x.save();x.globalAlpha*=a;
+  if(l>0){const g=x.createLinearGradient(cx+158,0,cx+430,0);g.addColorStop(0,`rgba(239,221,154,${.5*l})`);g.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx+156,gy-62);x.lineTo(cx+430,gy-96);x.lineTo(cx+430,gy-6);x.lineTo(cx+156,gy-48);x.closePath();x.fill()}
+  x.beginPath();x.moveTo(cx-150,gy-28);x.lineTo(cx-150,gy-64);x.quadraticCurveTo(cx-146,gy-80,cx-112,gy-84);x.lineTo(cx-74,gy-88);x.quadraticCurveTo(cx-42,gy-130,cx+8,gy-132);x.lineTo(cx+56,gy-130);x.quadraticCurveTo(cx+98,gy-122,cx+120,gy-86);x.quadraticCurveTo(cx+154,gy-80,cx+160,gy-56);x.lineTo(cx+160,gy-28);x.closePath();
+  const bg=x.createLinearGradient(0,gy-132,0,gy-28);bg.addColorStop(0,'#1d3458');bg.addColorStop(1,'#0c1830');x.fillStyle=bg;x.fill();x.strokeStyle=o.sos?RED:'rgba(127,168,245,.9)';x.lineWidth=2.5;x.shadowColor=o.sos?RED:BLUE;x.shadowBlur=12;x.stroke();x.shadowBlur=0;
+  x.fillStyle='rgba(143,176,234,.22)';x.beginPath();x.moveTo(cx-62,gy-90);x.quadraticCurveTo(cx-36,gy-122,cx+6,gy-123);x.lineTo(cx+6,gy-90);x.closePath();x.fill();x.beginPath();x.moveTo(cx+16,gy-123);x.lineTo(cx+52,gy-121);x.quadraticCurveTo(cx+88,gy-114,cx+106,gy-90);x.lineTo(cx+16,gy-90);x.closePath();x.fill();
+  for(const wx of[cx-92,cx+96]){circ(wx,gy-26,27,'#05080e');circ(wx,gy-26,27,'rgba(147,160,181,.8)',{stroke:1,lw:3});circ(wx,gy-26,10,'#39424f')}
+  circ(cx+154,gy-56,6,l>0?GOLD2:'#39424f',l>0?{glow:GOLD2,blur:24}:{});
+  const ax=cx+12,ay=gy-136;line(ax,ay+6,ax,ay-18,'rgba(245,241,227,.9)',3);circ(ax,ay-20,4,o.sos?RED:TEAL,{glow:o.sos?RED:TEAL});
+  x.restore();if(o.chip!==false)chip(cx+4,gy-62,34,{a:a*(o.chipA??1)})}
+function tower(px,gy,h,label,o={}){const a=o.a??1,col=o.col||TEAL,top=gy-h;x.save();x.globalAlpha*=a;x.strokeStyle='rgba(200,214,235,.85)';x.lineWidth=2.5;x.beginPath();x.moveTo(px-26,gy);x.lineTo(px,top);x.lineTo(px+26,gy);for(let i=1;i<5;i++){const yy=gy-h*i/5,ww=26*(1-i/5);x.moveTo(px-ww,yy);x.lineTo(px+ww*(1-1/(5-i+1))*0+ww,yy)}x.stroke();x.restore();
+  for(const s of[-1,1])rr(px+s*14-5,top+4,10,30,3,{fill:col,a:a*(o.on??1),glow:col});circ(px,top,5,col,{glow:col,a:a*(o.on??1)});
+  if(label)txt(label,px,gy+22,17,o.lc||DIM,{a,w:700})}
+function waves(from,to,t,col,a=1,n=3){const ang=Math.atan2(from[1]-to[1],from[0]-to[0]),D=Math.hypot(from[0]-to[0],from[1]-to[1]);for(let i=0;i<n;i++){const p=((t*.55)+i/n)%1,r=20+p*(D-30);x.save();x.globalAlpha*=a*(1-p)*.85;x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(to[0],to[1],r,ang-.36,ang+.36);x.stroke();x.restore()}}
+function box(px,py,w,h,label,col,o={}){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.9)',stroke:col,lw:2.5,a:o.a??1,glow:o.glow?col:null});if(label)txt(label,px+w/2,py+(o.ly??h/2),o.size||20,o.tc||INK,{w:700,a:o.a??1});if(o.sub)txt(o.sub,px+w/2,py+h/2+20,15,DIM,{a:o.a??1})}
+function stage2(t,o={}){const a=o.a??1;car(250,540,Object.assign({a},o.car||{}));tower(T[0],540,248,o.tl??'基地局（LTE）',Object.assign({a},o.tw||{}));if(o.link!==false)line(T[0]+6,T[1]+40,900,420,o.linkCol||'rgba(147,160,181,.5)',3,{a,dash:[2,9]})}
+function fade(u,d,f=.45){return Math.min(seg(u,0,f),1-seg(u,d-f,d))}
+
+function bgPlant(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060d1c');g.addColorStop(1,'#0a1526');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.globalAlpha=.07;x.strokeStyle='#7FA8F5';x.lineWidth=1;const o=(t*20)%64;for(let i=-64;i<=W;i+=64){x.beginPath();x.moveTo(i+o,0);x.lineTo(i+o,H);x.stroke()}for(let j=0;j<=H;j+=64){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore()}
+
+// ---------- film API ----------
+const SC=[],CAP=[],EV=[],CH=[];let _T=0;
+const MOOD={warm:[146.8,174.6,261.6,329.6],road:[110,164.8,246.9,261.6],tense:[82.4,164.8,174.6,246.9],bright:[130.8,196,329.6,392],cool:[123.5,185,246.9,293.7],deep:[98,146.8,220,293.7]};
+function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
+function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s])}
+function ev(a,n){const c=SC[SC.length-1];EV.push([c[0]+a,n])}
+// ---------- extra helpers ----------
+function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,k){const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(k))).join(',')+')'}
+const SKY=[[0,'#141c3a','#b5694f'],[.35,'#12325e','#2f6ea6'],[.7,'#2a1f4d','#c46a45'],[1,'#04070f','#0c1a33']];
+function bgSky(t,k,speed=170){k=clamp(k);let i=0;while(i<SKY.length-2&&k>SKY[i+1][0])i++;const A=SKY[i],B=SKY[i+1],f=(k-A[0])/(B[0]-A[0]);
+  const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,mix(A[1],B[1],f));g.addColorStop(1,mix(A[2],B[2],f));x.fillStyle=g;x.fillRect(0,0,W,540);
+  const st=Math.max(clamp((k-.8)/.2),clamp((.12-k)/.12)*.5);if(st>0)for(let n=0;n<70;n++)circ(rnd(n)*W,rnd(n+50)*380,rnd(n+7)*1.6+.4,'#dfe8ff',{a:st*(.35+.65*Math.abs(Math.sin(t*1.3+n)))*.8});
+  if(k<.78){const q=k/.78,sx=150+q*980,sy=470-250*Math.sin(Math.PI*q);const m=x.createRadialGradient(sx,sy,8,sx,sy,130);m.addColorStop(0,'rgba(255,224,150,.5)');m.addColorStop(1,'rgba(255,224,150,0)');x.fillStyle=m;x.fillRect(sx-130,sy-130,260,260);circ(sx,sy,24,'#FFE9B0',{glow:'#FFD77A',blur:30})}
+  else{const a=clamp((k-.8)/.15);circ(1120,250,22,'#EFE3B8',{glow:GOLD2,blur:30,a});circ(1111,243,22,mix('#2a1f4d','#070d1c',a),{a})}
+  const off2=(t*speed*.25)%52;for(let n=-1;n<27;n++){const bx=n*52-off2,bh=30+rnd(((n+Math.floor(t*speed*.25/52))%400+400)%400+200)*95;x.fillStyle=mix('#0d1c33','#091322',k);x.fillRect(bx,540-bh,46,bh)}
+  x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);const off=(t*speed)%90;for(let n=-1;n<16;n++)line(n*90-off,592,n*90-off+46,592,'rgba(245,241,227,.28)',4)}
+function ant(cx){return[cx+12,384]}
+function pipe(pts,p,col,o={}){const a=o.a??1;if(o.dim){path(pts,p,col,2.5,{a:a*.5,dash:[4,10]});return}path(pts,p,col,18,{a:a*.22});path(pts,p,col,3,{a,glow:col,dash:o.flow?[12,8]:null,off:o.flow?-o.flow*60:0})}
+function banner(s,col,a,y=250,size=32){if(a<=0)return;const w=tw(s,size,900)+90;rr(640-w/2,y-42,w,84,42,{fill:'rgba(6,12,24,.94)',stroke:col,lw:3,a,glow:col,blur:26});txt(s,640,y+1,size,col,{w:900,a})}
+function arrow(x1,y1,x2,y2,col,o={}){const a=o.a??1,an=Math.atan2(y2-y1,x2-x1),h=o.h||12;line(x1,y1,x2,y2,col,o.lw||3,{a,glow:o.glow?col:null,dash:o.dash,off:o.off});line(x2,y2,x2-Math.cos(an-.45)*h,y2-Math.sin(an-.45)*h,col,o.lw||3,{a});line(x2,y2,x2-Math.cos(an+.45)*h,y2-Math.sin(an+.45)*h,col,o.lw||3,{a})}
+function ring(px,py,r,col,a,lw=3){if(a>0)circ(px,py,r,col,{stroke:1,lw,a,glow:col})}
+function meter(px,py,label,v,on){for(let i=0;i<4;i++){const h=8+i*7,lit=v>i/4+.02;rr(px+i*9,py-h,6,h,2,{fill:lit?(on?GREEN:DIM):'#253044'})}txt(label,px+16,py+14,14,on?GREEN:DIM,{w:900})}
+function zz(px,py,u,a=1){for(let i=0;i<3;i++){const p=((u*.4)+i/3)%1;txt('z',px+p*46,py-p*70,20+p*18,DIM,{a:(1-p)*a,w:900})}}
+function title(main,sub,a,o={}){txt(o.k||'',640,o.y?o.y-78:162,24,o.kc||GOLD,{w:700,a,glow:o.kc||GOLD});txt(main,640,o.y||240,o.size||72,INK,{w:900,a,glow:BLUE,blur:30});txt(sub,640,(o.y||240)+70,26,GOLD2,{w:700,a})}
+function endcard(u,t,main,sub){const g=x.createRadialGradient(640,330,40,640,330,720);g.addColorStop(0,'#0f2140');g.addColorStop(1,'#04070f');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<60;i++)circ(rnd(i)*W,rnd(i+50)*H,rnd(i+7)*1.5+.4,'#dfe8ff',{a:(.3+.6*Math.abs(Math.sin(t+i)))*.7});txt(main,640,300,56,INK,{w:900,a:seg(u,.4,1.4),glow:BLUE,blur:26});txt(sub,640,376,26,GOLD2,{w:700,a:seg(u,1.2,2.2)});txt('TTJ',640,640,22,GOLD,{w:900,a:seg(u,2,3)})}
+// ---------- shared pictograms (added for later films) ----------
+function person(px,py,label,col,a=1){circ(px,py-34,18,col,{stroke:1,lw:3,a,glow:col});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px,py+26,34,Math.PI*1.12,Math.PI*1.88);x.stroke();x.restore();if(label)txt(label,px,py+44,18,INK,{w:900,a})}
+function coins(px,py,n,col,a=1){for(let i=0;i<n;i++){x.save();x.globalAlpha*=a;x.fillStyle='rgba(8,16,30,.95)';x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=8;x.beginPath();x.ellipse(px,py-i*9,24,9,0,0,7);x.fill();x.stroke();x.restore()}}
+function bank(px,py,label,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(px-64,py-30);x.lineTo(px,py-66);x.lineTo(px+64,py-30);x.closePath();x.stroke();x.strokeRect(px-60,py+30,120,12);for(let i=0;i<4;i++)x.strokeRect(px-48+i*30,py-24,10,50);x.restore();if(label)txt(label,px,py+64,18,INK,{w:900,a})}
+function axes(x0,y0,w,h,xl,yl,a=1){line(x0,y0,x0,y0-h,DIM,2,{a});line(x0,y0,x0+w,y0,DIM,2,{a});if(xl)txt(xl,x0+w+8,y0-14,15,DIM,{al:'right',w:700,a});if(yl)txt(yl,x0-8,y0-h-16,15,DIM,{al:'left',w:700,a})}
+function curve(fn,x0,x1,col,a=1,lw=4,n=60){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=12;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const px=x0+(x1-x0)*i/n,py=fn(px);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+function card(px,py,w,h,col,a=1,glow=1){rr(px,py,w,h,16,{fill:'rgba(8,16,30,.94)',stroke:col,lw:3,a,glow:glow?col:null,blur:14})}
+function big(s,px,py,size,col,a=1){txt(s,px,py,size,col,{w:900,a,glow:col,blur:20})}
+// ---------- motherboard (PC films) ----------
+const MB={sock:[560,190,130,130],mem:[730,160,120,210],m2:[540,360,190,30],pcie:[470,430,330,26],p24:[862,220,22,110],p8:[470,126,90,22],io:[436,150,26,180],chip:[760,470,70,70]};
+const MBN={sock:'CPUソケット',mem:'メモリスロット',m2:'M.2 スロット',pcie:'拡張スロット',p24:'電源 24ピン',p8:'CPU用電源',io:'背面の端子',chip:'チップセット'};
+function mobo(t,hl,o={}){const a0=o.a??1;rr(430,110,460,480,10,{fill:'#0d2622',stroke:GREEN,lw:3,a:a0});for(let i=0;i<9;i++)line(450+i*50,120,450+i*50,580,'rgba(143,211,166,.08)',1,{a:a0});
+  for(const k in MB){const r=MB[k],on=hl===k||hl==='all',a=a0*(!hl||on?1:.4),c=on?GOLD:'#8793a8',f=o.fill&&o.fill[k];
+    if(k==='mem'){for(let i=0;i<4;i++){rr(r[0]+i*30,r[1],18,r[3],3,{fill:f&&i%2===1?TEAL:'rgba(8,16,30,.95)',stroke:on?GOLD:'#8793a8',lw:2.5,a,glow:on?GOLD:null})}}
+    else rr(r[0],r[1],r[2],r[3],k==='sock'?8:4,{fill:f?f:'rgba(8,16,30,.95)',stroke:c,lw:on?3.5:2.5,a,glow:on?GOLD:null});
+    if(k==='sock'&&!f)for(let i=0;i<6;i++)for(let j=0;j<6;j++)circ(r[0]+20+i*18,r[1]+20+j*18,2,'#8793a8',{a:a*.7})}}
+function mlabel(k,sub,px,py,a=1){pill(MBN[k]+(sub?'：'+sub:''),px,py,GOLD,{a,size:18})}
+function G4(u,C,foot,fc){C.forEach((c,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=100+(i%2)*560,py=150+Math.floor(i/2)*190;card(px,py,520,160,c[2],a);txt(c[0],px+36,py+60,26,c[2],{al:'left',w:900,a});txt(c[1],px+36,py+110,17,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,600,24,INK,{w:900,a:seg(u,9,9.8),glow:fc||GOLD})}
+function R3(u,C,foot,fc,o={}){const st=o.step||2.6,n=C.length,hh=n>3?104:116,gp=n>3?122:140,y0=n>3?110:130;C.forEach((c,i)=>{const a=out(seg(u,.6+i*st,1.4+i*st));card(160,y0+i*gp,960,hh,c[2],a,0);txt(c[0],200,y0+hh*.36+i*gp,n>3?23:26,c[2],{al:'left',w:900,a});txt(c[1],200,y0+hh*.72+i*gp,n>3?16:18,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,n>3?630:600,24,INK,{w:900,a:seg(u,.6+n*st,1.4+n*st),glow:fc||GOLD})}
+function S4(u,S,foot,fc){S.forEach((s,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=70+i*295;card(px,200,265,260,s[3],a);txt(String(i+1),px+34,240,26,s[3],{w:900,a});txt(s[0],px+132,310,25,INK,{w:900,a});txt(s[1],px+132,370,16,s[3],{w:700,a});txt(s[2]||'',px+132,396,16,s[3],{w:700,a});if(i<3)arrow(px+268,330,px+292,330,DIM,{a,lw:4})});if(foot)txt(foot,640,560,22,INK,{w:900,a:seg(u,9.4,10.2),glow:fc||GOLD})}
+
+const TAGI=['DETECT / CONTAIN / LEARN',GOLD];
+function ilNote(s,a=1){txt(s||'数や形は説明用のイメージ',1244,700,14,DIM,{al:'right',w:700,a})}
+function ilBox(px,py,w,h,label,col,a=1,on=0,ls=20){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:on?4:2.5,a,glow:on?col:null});txt(label,px+w/2,py+h/2,ls,on?INK:col,{w:900,a})}
+
+scene(6,'',TAGI,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);
+  const N=[['気づく',TEAL],['止める',RED],['学ぶ',GREEN]],cx=640,cy=480,R=92;
+  circ(cx,cy,R,DIM,{stroke:1,lw:2,a:a*.5});
+  N.forEach((n,i)=>{const an=-Math.PI/2+i*Math.PI*2/3+t*.25,px=cx+Math.cos(an)*R,py=cy+Math.sin(an)*R,b=seg(u,1.2+i*.3,1.8+i*.3);circ(px,py,16,n[1],{a:b,glow:n[1]});txt(n[0],cx+Math.cos(-Math.PI/2+i*Math.PI*2/3)*(R+78),cy+Math.sin(-Math.PI/2+i*Math.PI*2/3)*(R+52),22,n[1],{w:900,a:b})});
+  title('監視・障害対応・事後検証','気づく、止める、学ぶ',a,{y:170,size:76})},'deep');
+cap(1,5.6,'障害は、いつか起きる。気づき、広がりを止め、あとで学ぶ。この輪をどう設計するかの話だ。');ev(.6,'ding');
+
+scene(13,'平均は、異常を隠す',TAGI,(u,d,t)=>{bgPlant(t);
+  const a=out(seg(u,.3,.9));card(40,100,520,330,TEAL,a,0);txt('全体の成功率',300,134,22,TEAL,{w:900,a});axes(80,390,440,200,'時間','',a);
+  const g=seg(u,1,5);const fn=px=>260+Math.sin(px*.08)*3+Math.sin(px*.21)*2;curve(fn,80,80+440*g,TEAL,a,4,60);
+  txt('変わらない',300,200,24,GREEN,{w:900,a:seg(u,5.4,6)});
+  const b=out(seg(u,.6,1.2));card(600,100,640,330,RED,b,0);txt('機種ごとの成功率',920,134,22,RED,{w:900,a:b});line(640,390,1200,390,DIM,2,{a:b});
+  for(let i=0;i<6;i++){const dn=i===5?seg(u,4.2,5.4):0,h=200*seg(u,1.2+i*.15,2+i*.15)*(1-.97*dn);rr(660+i*90,390-h,58,h,4,{fill:i===5?RED:TEAL,a:.9});txt('機種 '+'ABCDEF'[i],689+i*90,410,14,DIM,{w:700,a:b})}
+  txt('この機種だけが、全滅',1110,168,18,RED,{w:900,a:seg(u,5.4,6)});arrow(1139,184,1139,380,RED,{a:seg(u,5.4,6),lw:2.5,h:10,dash:[6,6]});
+  txt('割って見る軸',60,478,19,GOLD,{al:'left',w:900,a:seg(u,6.4,7)});
+  ['機種','地域','出口（APN/DNN）','相手の事業者'].forEach((s,i)=>pill(s,[330,470,665,900][i],478,GOLD,{a:seg(u,6.8+i*.4,7.4+i*.4),size:19}));
+  pill('割る軸を後から足すのは、障害の最中には間に合わない。最初から用意しておく',640,556,RED,{a:seg(u,9.4,10),size:19});ilNote()},'cool');
+cap(.5,6.4,'全体の成功率が変わらなくても、ある機種だけが全滅していることがある。平均は、異常を隠す。');cap(6.7,12.5,'機種、地域、出口、相手の事業者で割って見られるように、集計の軸を、最初から用意しておく。');ev(4.2,'alarm');for(let i=0;i<4;i++)ev(6.8+i*.4,'tick');
+
+scene(12,'指標ごとに、割る軸が違う',TAGI,(u,d,t)=>{bgPlant(t);
+  const AX=['機種','地域','出口','相手の事業者','無線の方式','発着の別'];
+  const M=[['登録の成功率','特定の機種や、相手の網に集中する失敗',[0,1,3]],['セッション確立の成功率','特定の出口や商品での失敗',[2,1]],['ハンドオーバーの成功率','特定の地域や、方式をまたぐ失敗',[1,4]],['呼の成功率','発信だけ、着信だけの失敗',[3,5]],['遅れ','特定の経路や、特定の装置の遅れ',[2,1]],['量（絶対数）','少数の端末による負荷',[0,2]]];
+  AX.forEach((s,j)=>txt(s,430+j*135,116,15,GOLD,{w:900,a:seg(u,.2+j*.1,.8+j*.1)}));
+  M.forEach((m,i)=>{const y=140+i*62,a=out(seg(u,.6+i*.7,1.2+i*.7));rr(40,y,1200,54,10,{fill:'rgba(8,16,30,.92)',stroke:DIM,lw:1.5,a:a*.7});txt(m[0],60,y+19,m[0].length>8?17:19,INK,{al:'left',w:900,a});txt(m[1],60,y+41,12.5,DIM,{al:'left',w:700,a});
+    m[2].forEach(j=>circ(430+j*135,y+27,11,i===5?RED:TEAL,{a:a,glow:i===5?RED:TEAL}))});
+  pill('割合と、絶対数を、両方並べて見る',640,540,GOLD,{a:seg(u,6,6.6),size:19});
+  txt('割合だけだと、利用が少ない時間帯の小さな変動に振り回される',640,588,16,INK,{w:700,a:seg(u,7.2,7.8)});txt('絶対数だけだと、規模が違う網どうしを比べられない',640,618,16,INK,{w:700,a:seg(u,8.4,9)});ilNote('丸は、割ると見える軸の例（考え方の整理）')},'road');
+cap(.5,6,'成功率は、登録、セッション、ハンドオーバー、呼ごとに見る。割る軸は、指標ごとに違う。');cap(6.3,11.5,'割合だけだと小さな変動に振り回され、絶対数だけだと網どうしを比べられない。両方を並べる。');for(let i=0;i<6;i++)ev(.6+i*.7,'blip');ev(6,'ok');
+
+scene(13,'切り分けは、順序を決めて進める',TAGI,(u,d,t)=>{bgPlant(t);
+  const S=[['① 影響の範囲','だれが、どこで、何ができないのか',TEAL,60],['② 直前の変更','障害の多くは、変更が引き金になる',GOLD,48],['③ 面ごとに分ける','無線、コア、外部の順に絞る',BLUE,36],['④ 原因値を読む','網がなぜ拒否したかを示す。面を絞ったあとに効く',GREEN,24]];
+  S.forEach((s,i)=>{const px=40+i*310,a=out(seg(u,.5+i*1.5,1.2+i*1.5));
+    circ(px+145,150,s[3],s[2],{stroke:1,lw:3,a,glow:s[2]});txt(['全部','いくつか','絞れた','原因'][i],px+145,150,i<3?17:15,s[2],{w:700,a});if(i<3)arrow(px+210,150,px+318,150,DIM,{a,lw:3,h:9});
+    card(px,236,290,200,s[2],a,i===Math.min(3,Math.floor((u-.5)/1.5)));txt(s[0],px+145,274,22,s[2],{w:900,a});
+    if(i===3){txt('網がなぜ拒否したかを示す。',px+145,330,16,INK,{w:700,a});txt('面を絞ったあとに効く',px+145,358,16,INK,{w:700,a})}
+    else if(i===2){['無線','コア','外部'].forEach((l,k)=>pill(l,px+60+k*85,340,s[2],{a:seg(u,4.6+k*.3,5.2+k*.3),size:16}));txt('の順に絞る',px+145,390,16,INK,{w:700,a:seg(u,5.6,6.2)})}
+    else{txt(s[1],px+145,340,16,INK,{w:700,a})}});
+  pill('影響の範囲が曖昧なまま原因を探すと、別の問題を追いかける',640,496,RED,{a:seg(u,7.2,7.8),size:18});
+  pill('無線・コア・外部・請求の担当が、同じ時系列と同じ集計を見て話す',640,548,GOLD,{a:seg(u,9,9.6),size:18});
+  txt('共通の言葉で症状を書くことが、最初の仕事。責任の押しつけ合いを避けられる',640,606,16,GREEN,{w:900,a:seg(u,10.4,11)});ilNote('丸の大きさは、疑う範囲のイメージ')},'tense');
+cap(.5,6.4,'順序は 4 つ。影響の範囲、直前の変更、面ごと、そして原因値。原因値は、面を絞ったあとに効く。');cap(6.7,12.5,'範囲が曖昧だと別の問題を追いかける。部門が同じ時系列と集計を見て話せるようにしておく。');for(let i=0;i<4;i++)ev(.5+i*1.5,'tick');ev(7.2,'no');ev(9,'ok');
+
+scene(13,'止血が先。ただし、残してから戻す',TAGI,(u,d,t)=>{bgPlant(t);
+  const X0=100,XF=250,XS=640,base=360,amp=170;
+  const sm=q=>{q=Math.max(0,Math.min(1,q));return q*q*(3-2*q)};const fn=px=>base-amp*(sm((px-XF)/80)-sm((px-XS)/90));
+  axes(X0,base,1100,230,'時間','利用者への影響',seg(u,.2,.8));
+  const g=seg(u,1,7.6);curve(fn,X0,X0+1100*g,RED,1,5,100);
+  [[XF,'障害',RED,1.9],[XS,'止血：切り戻し・迂回',GREEN,4.2]].forEach(e=>{const b=seg(u,e[3],e[3]+.6);line(e[0],130,e[0],base+20,e[2],2.5,{dash:[6,6],a:b});txt(e[1],e[0],114,e[1].length>3?18:20,e[2],{w:900,a:b})});
+  const c=seg(u,2.6,3.2);card(330,410,330,60,GOLD,c,0);txt('止血の前の状態を、ログと集計に残す',495,440,16,GOLD,{w:900,a:c});arrow(600,408,636,376,GOLD,{a:seg(u,3.2,3.8),lw:3,h:10});
+  const h=seg(u,6.2,6.8);rr(760,410,440,52,10,{fill:TEAL,a:.25*h});rr(760,410,440,52,10,{stroke:TEAL,lw:2.5,a:h});txt('原因の究明',980,436,22,INK,{w:900,a:h});txt('出発点：影響の範囲と、直前の変更の記録',980,484,15,TEAL,{w:700,a:seg(u,6.8,7.4)});
+  pill('止血が先。利用者への影響を止めてから、原因を究明する',640,548,GREEN,{a:seg(u,8,8.6),size:19});
+  pill('残さずに戻すと、あとの事後検証の材料が失われる',640,598,RED,{a:seg(u,9.6,10.2),size:19});
+  txt('止血の手段を、先に準備しておくことが、運用の力になる',640,646,17,GOLD,{w:900,a:seg(u,11,11.6)});ilNote('曲線は説明用のイメージ')},'tense');
+cap(.5,6,'障害が起きたら、止血が先だ。切り戻しや迂回で、利用者への影響を止める。原因の究明は、その後になる。');cap(6.3,12.5,'ただし、止血で状況が変わる。止血の前の状態を、ログや集計として残してから戻す。準備も先にしておく。');ev(1.9,'alarm');ev(2.6,'tick');ev(4.2,'ok');ev(6.2,'tick');
+
+scene(13,'沈黙の障害は、能動的に探す',TAGI,(u,d,t)=>{bgPlant(t);
+  const ph=u>6.4?1:0;
+  ['装置：動いている','アラーム：鳴らない','成功率：変わらない'].forEach((s,i)=>pill(s,[250,640,1030][i],122,GREEN,{a:seg(u,.3+i*.3,.9+i*.3)*(ph?.6:1),size:18}));
+  txt(ph?'能動監視：試験の端末と、試験の通信で確かめる':'受け身の監視：何も見えない',640,176,22,ph?GOLD:DIM,{w:900,a:seg(u,.8,1.4)});
+  const LN=[['着信できない',250],['SMS が届かない',320],['課金だけ止まっている',390]];
+  LN.forEach((l,i)=>{const y=l[1],a=seg(u,1+i*.3,1.6+i*.3);txt(l[0],60,y,19,INK,{al:'left',w:900,a});line(300,y,1000,y,DIM,2,{a:a*.5,dash:[4,8]});ilBox(1020,y-24,190,48,'届いた先',DIM,a*.8,0,16);
+    if(!ph){const q=((u*.25)+i*.3)%1;if(u>1.6&&q<.85){const px=300+q*700;circ(px,y,7,GOLD,{a:(1-q)*1.2<1?(1-q)*1.2:1,glow:GOLD})}}
+    else{const p=seg(u,7+i*.8,8.4+i*.8);if(p>0&&p<1)circ(300+p*700,y,8,GOLD,{glow:GOLD,blur:20});if(p>=1){txt('✕',1184,y,26,RED,{w:900});txt('異常',1000,y-22,14,RED,{w:900,al:'right'})}}});
+  if(!ph){txt('装置は動き、アラームは鳴らず、成功率も変わらない',640,452,18,DIM,{w:700,a:seg(u,3,3.6)})}
+  else{txt('着信、SMS、課金の記録の生成を、定期的に確かめる',640,452,19,GOLD,{w:900,a:seg(u,7,7.6)});txt('見る範囲は、利用者の体験を横切る経路ごとに決める',640,484,16,INK,{w:700,a:seg(u,9.4,10)})}
+  pill('課金だけが止まる障害は、苦情として表に出ない。収益の漏れとして、あとから見つかる',640,560,RED,{a:seg(u,10.6,11.2),size:18});
+  pill('第 09 章の収益保証と、運用の監視をつなげておく',640,610,GREEN,{a:seg(u,11.6,12.2),size:18});ilNote('粒の動きは説明用のイメージ')},'cool');
+cap(.5,6.2,'着信できない、SMS が届かない、課金だけ止まっている。装置は動き、アラームは鳴らない。受け身では見えない。');cap(6.5,12.5,'試験用の端末や通信で、着信、SMS、課金の記録の生成を定期的に確かめる。これが能動監視だ。');ev(3,'tick');for(let i=0;i<3;i++)ev(8.4+i*.8,'no');
+
+scene(12,'連絡は 3 方向。数字は条文で確かめる',TAGI,(u,d,t)=>{bgPlant(t);
+  [['社内：段階的な報告',TEAL],['利用者への周知',GOLD],['行政への報告',RED]].forEach((c,i)=>{const a=out(seg(u,.3+i*.5,.9+i*.5));const X=[40,350,660][i],W=[290,290,580][i];card(X,100,W,66,c[1],a,0);txt(c[0],X+W/2,133,22,c[1],{w:900,a})});
+  ['どの状況で、だれに上げるかを','基準として決めておく','','判断を現場の人に','任せきりにしない仕組み'].forEach((s,k)=>txt(s,60,208+k*30,17,INK,{al:'left',w:700,a:seg(u,2+k*.35,2.6+k*.35)}));
+  ['重大な事故を報告する制度が、日本にはある','基準は、障害が続いた時間と、影響を受けた利用者の数','役務の種類で違う','数字は、電気通信事業法と同法施行規則で確認する','この講座では、数字を書かない','基準は改正されることがある。判断のたびに最新の条文を見る'].forEach((s,k)=>txt(s,680,208+k*32,k===3||k===5?17:16,k===3||k===5?GOLD:INK,{al:'left',w:k===3||k===5?900:700,a:seg(u,3.4+k*.5,4+k*.5)}));
+  pill('影響を受けた利用者の見積もりを、障害の早い段階から更新しつづける',640,470,GOLD,{a:seg(u,7.8,8.4),size:18});
+  pill('報告の対象になるか迷うときは、法務や渉外の担当へ、早くつなぐ',640,522,GREEN,{a:seg(u,9.4,10),size:18});
+  txt('報告の判断は、続いた時間と影響の範囲が分からないとできない',640,580,16,DIM,{w:700,a:seg(u,10.6,11.2)})},'warm');
+cap(.5,6.2,'障害の連絡は 3 方向に出る。社内の段階的な報告、利用者への周知、行政への報告だ。');cap(6.5,11.5,'行政への報告は、時間と利用者数で決まる。数字は条文で確かめ、利用者数の見積もりを早くから更新する。');for(let i=0;i<3;i++)ev(.3+i*.5,'tick');ev(7.8,'ok');ev(9.4,'ok');
+
+scene(13,'事後検証：3 つの遅れを、分けて測る',TAGI,(u,d,t)=>{bgPlant(t);
+  txt('時系列を作る',60,112,19,GOLD,{al:'left',w:900,a:seg(u,.2,.8)});
+  const P=[[140,'障害の発生'],[440,'検知'],[760,'判断'],[1140,'復旧']],y=210;
+  line(140,y,1140,y,DIM,3,{a:seg(u,.4,1.2)});
+  P.forEach((p,i)=>{const b=seg(u,.8+i*.4,1.4+i*.4);circ(p[0],y,11,GOLD,{a:b,glow:GOLD});txt(p[1],p[0],y-34,19,INK,{w:900,a:b})});
+  const SP=[['検知の遅れ',TEAL,'監視の問題',0],['判断の遅れ',GOLD,'基準と権限の問題',1],['復旧の遅れ',BLUE,'手順と準備の問題',2]];
+  SP.forEach((s,i)=>{const x0=P[i][0]+14,x1=P[i+1][0]-14,a=seg(u,2.6+i*1.2,3.2+i*1.2);rr(x0,y+30,x1-x0,32,8,{fill:s[1],a:a*.55});txt(s[0],(x0+x1)/2,y+46,17,INK,{w:900,a});
+    const cx=(x0+x1)/2,b=out(seg(u,6.4+i*.8,7+i*.8));card(cx-145,y+120,290,90,s[1],b,0);txt(s[2],cx,y+165,22,s[1],{w:900,a:b});line(cx,y+66,cx,y+118,s[1],2,{a:b*.6,dash:[4,6]})});
+  txt('3 つは、対策が違う',640,y+250,20,GOLD,{w:900,a:seg(u,9.2,9.8)});
+  pill('個人を責めない。責める検証では、次から情報が出なくなる',640,520,GREEN,{a:seg(u,10,10.6),size:19});
+  pill('再発防止は、手順を足すより、しくみで防ぐ。手順が増えるほど、守られない可能性も増える',640,574,TEAL,{a:seg(u,11.2,11.8),size:17});ilNote('時間の長さは説明用のイメージ')},'cool');
+cap(.5,6.4,'事後検証では、時系列を作る。そのうえで、検知の遅れ、判断の遅れ、復旧の遅れを、分けて測る。');cap(6.7,12.5,'3 つは、対策が違う。個人は責めない。再発防止は、手順を足すより、しくみで防ぐ方向で考える。');ev(2.6,'tick');ev(3.8,'tick');ev(5,'tick');ev(10,'ok');
+
+scene(11,'変更管理が、再発防止の中心',TAGI,(u,d,t)=>{bgPlant(t);
+  const a0=seg(u,.2,.8);txt('変更の標準の手順に入れる 3 つ',640,112,22,GOLD,{w:900,a:a0});
+  [['段階的な適用',TEAL],['戻し手順',GOLD],['作業前の確認',GREEN]].forEach((c,i)=>{const px=40+i*410,a=out(seg(u,.5+i*.6,1.1+i*.6));card(px,150,390,250,c[1],a,0);txt(c[0],px+195,188,24,c[1],{w:900,a});
+    const g=seg(u,1.6+i*.6,2.6+i*.6);
+    if(i===0)for(let k=0;k<4;k++)rr(px+50+k*80,350-(k+1)*36*g,60,(k+1)*36*g,5,{fill:c[1],a:.8});
+    if(i===1){circ(px+195,290,52,GOLD,{stroke:1,lw:3,a:g});arrow(px+240,262,px+158,262,GOLD,{a:g,lw:5,h:14});arrow(px+150,318,px+232,318,DIM,{a:g*.6,lw:3,h:10})}
+    if(i===2)for(let k=0;k<3;k++){rr(px+90,236+k*46,36,36,6,{stroke:GREEN,lw:2.5,a:g});check(px+108,254+k*46,18,GREEN,seg(u,2+i*.6+k*.4,2.5+i*.6+k*.4));rr(px+140,246+k*46,150,16,6,{fill:DIM,a:.4*g})}});
+  pill('新しい装置や課金の区分を入れるときは、請求側の受入試験も手順に入れる（第 09 章）',640,456,GOLD,{a:seg(u,5.6,6.2),size:18});
+  pill('第 03 章の計画作業の考え方と同じ',640,508,TEAL,{a:seg(u,7,7.6),size:18});ilNote('図は説明用のイメージ')},'warm');
+cap(.5,5.6,'変更管理は、再発防止の中心だ。段階的な適用、戻し手順、作業前の確認を、標準の手順に入れる。');cap(5.9,10.5,'新しい装置や課金の区分を入れるときは、請求側の受入試験も、手順に入れる。');ev(.5,'tick');ev(1.1,'tick');ev(1.7,'tick');ev(5.6,'ok');
+
+scene(14,'',TAGI,(u,d,t)=>{endcard(u,t,'気づく。止める。学ぶ。','監視・障害対応・事後検証：割る軸を用意し、止血を先に、検証はしくみで')},'bright');
+cap(.8,6.5,'輪は、障害が起きる前に、設計しておく。');ev(2,'big');
+
+const DUR=_T;window.DUR=DUR;CH.sort((a,b)=>a[0]-b[0]);
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1],u=t-s[0],d=s[1]-s[0];x.save();s[2](u,d,t);x.restore();
+  if(s[4])txt(s[4][0],W-56,40,14,s[4][1],{al:'right',w:700,a:.75});
+  const DOM=window.DOMUI;if(DOM){DOM.h.textContent=s[3]||' ';const c=CAP.find(c=>t>=c[0]&&t<c[1]),v=c?c[2]:'';if(DOM.c.textContent!==v)DOM.c.textContent=v}
+  if(window.FSCAP){const c=CAP.find(c=>t>=c[0]&&t<c[1]);if(c){const al=win(t,c[0],c[1],.3);let size=30;while(tw(c[2],size,700)>1120&&size>18)size--;const w=tw(c[2],size,700)+64;rr(640-w/2,648,w,58,16,{fill:'rgba(3,7,14,.84)',a:al});txt(c[2],640,678,size,INK,{w:700,a:al})}}
+  const f=1-fade(u,d);if(f>0){x.fillStyle=`rgba(0,0,0,${f})`;x.fillRect(0,0,W,H)}}
+window.render=render;window.SCENES=SC.map(s=>[s[0],s[1]]);
+
+</script>
+<script>
+window.SND=(function(){
+const S={on:true,vo:true,ctx:null,pad:null,jv:null};
+function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{S.ctx=new C()}catch(e){return null}S.master=S.ctx.createGain();S.master.gain.value=S.on?.9:0;S.master.connect(S.ctx.destination)}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
+function tone(f,dur,o={}){const c=S.ctx;if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol||.12;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);os.connect(g);g.connect(S.master);os.start(t0);os.stop(t0+dur+.05)}
+let nb=null;function noise(dur,f1,f2,vol,at=0){const c=S.ctx;if(!c)return;if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t0=c.currentTime+at,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f);f.connect(g);g.connect(S.master);src.start(t0);src.stop(t0+dur+.05)}
+const FX={
+ tick(){tone(1400,.05,{type:'square',vol:.03})},
+ buzz(){tone(110,.9,{type:'sawtooth',vol:.03});tone(220,.9,{type:'sawtooth',vol:.02})},
+ ding(){tone(1568,.9,{vol:.1});tone(2349,.7,{vol:.05})},
+ ok(){[659,880,1319].forEach((f,i)=>tone(f,.5,{at:i*.09,vol:.1}))},
+ big(){[523,659,784,1047].forEach((f,i)=>tone(f,.9,{at:i*.1,vol:.11,type:'triangle'}))},
+ thud(){tone(140,.25,{to:45,vol:.3});noise(.12,900,200,.12)},
+ press(){tone(190,.09,{to:80,vol:.14});noise(.05,3000,1500,.05)},
+ click(){noise(.04,4000,2500,.12);tone(900,.05,{vol:.05,at:.03})},
+ whoosh(){noise(.7,300,2600,.12)},
+ down(){noise(1.6,2600,200,.1);tone(900,1.6,{to:160,vol:.04})},
+ up(){tone(523,.14,{vol:.08});tone(784,.2,{vol:.08,at:.1})},
+ dn(){tone(784,.14,{vol:.08});tone(523,.2,{vol:.08,at:.1})},
+ blip(){tone(1175,.08,{vol:.06,type:'triangle'})},
+ ping(){tone(1760,.5,{vol:.035})},
+ start(){tone(70,.9,{to:140,type:'sawtooth',vol:.06});noise(.9,200,900,.05)},
+ wake(){[440,554,659,880].forEach((f,i)=>tone(f,.35,{at:i*.07,vol:.1,type:'triangle'}))},
+ alarm(){for(let i=0;i<4;i++){tone(988,.2,{at:i*.5,type:'square',vol:.07});tone(740,.2,{at:i*.5+.25,type:'square',vol:.07})}},
+ drop(){tone(440,.7,{to:180,vol:.1,type:'triangle'})},
+ no(){tone(220,.18,{type:'square',vol:.07});tone(165,.3,{type:'square',vol:.07,at:.18})}
+};
+function chord(t){let c=CH[0];for(const q of CH)if(t>=q[0])c=q;return c||[0,[130.8,196,329.6,392],'']}
+function padOn(t){const c=S.ctx;if(!c||S.pad)return;const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.05,c.currentTime+1.2);const os=chord(t)[1].map((fr,i)=>{const o=c.createOscillator();o.type=i%2?'sine':'triangle';o.frequency.value=fr;o.detune.value=(i-1.5)*5;o.connect(f);o.start();return o});f.connect(g);g.connect(S.master);S.pad={g,os}}
+function padOff(){const c=S.ctx,p=S.pad;if(!c||!p)return;S.pad=null;p.g.gain.cancelScheduledValues(c.currentTime);p.g.gain.setTargetAtTime(.0001,c.currentTime,.08);p.os.forEach(o=>o.stop(c.currentTime+.6))}
+const SAY=(window.SAYX||[]).concat([['VoLTE','ボルテ'],['eSIM','イーシム'],['eUICC','イーユーアイシーシー'],['MQTT','エムキューティーティー'],['SMS','エスエムエス'],['LTE','エルティーイー'],['IMS','アイエムエス'],['MNO','エムエヌオー'],['CMP','シーエムピー'],['APN','エーピーエヌ'],['DNS','ディーエヌエス'],['IP','アイピー'],['4G','フォージー'],['5G','ファイブジー'],['3G','スリージー'],['Ki','ケーアイ'],['「',''],['」','']]);
+const syn=window.speechSynthesis;
+function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
+if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
+function speak(txt){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of SAY)s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=1.15;u.volume=1;syn.speak(u)}catch(e){}}
+function hush(){try{syn&&syn.cancel()}catch(e){}}
+let lastStep=-1;
+return {S,hasVoice:()=>!!syn,
+ start(t){ac();if(syn){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}voices()}padOn(t);lastStep=Math.floor(t*2)},
+ stop(){padOff();hush()},seek(){hush()},
+ frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
+  for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
+  const st=Math.floor(t*2);if(st!==lastStep){lastStep=st;if(cur[2]==='pulse'){if(st%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][st%8]]*2;if(st%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2])},
+ setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
+ setVo(v){S.vo=v;if(!v)hush()}};
+})();
+
+</script>
+<script>
+(function(){const D=window.DUR,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
+const pb=document.getElementById('pbar');pb.setAttribute('aria-valuemax',Math.round(D));
+let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
+function show(){render(!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01));bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t))}
+function loop(now){if(!playing)return;const pt=t;t+=Math.min(.1,(now-last)/1000);last=now;SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}show();if(playing)requestAnimationFrame(loop)}
+function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing;big.textContent=t>=D?'↻':'▶'}
+function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
+pp.onclick=toggle;big.onclick=toggle;cv.onclick=toggle;
+bar.oninput=()=>{t=+bar.value;SND.seek();show();ui()};
+function pseek(e){const r=pb.getBoundingClientRect(),v=st.classList.contains('fsx')&&r.height>r.width;let k=v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;k=Math.max(0,Math.min(1,k));t=k*D;SND.seek();show();ui()}
+let pdn=false;pb.addEventListener('pointerdown',e=>{pdn=true;pb.classList.add('on');try{pb.setPointerCapture(e.pointerId)}catch(_){}pseek(e);e.preventDefault();e.stopPropagation()});
+pb.addEventListener('pointermove',e=>{if(pdn){pseek(e);e.preventDefault()}});
+const pup=e=>{if(pdn){pdn=false;setTimeout(()=>pb.classList.remove('on'),900)}};pb.addEventListener('pointerup',pup);pb.addEventListener('pointercancel',pup);pb.addEventListener('click',e=>e.stopPropagation());
+const snd=document.getElementById('snd'),vo=document.getElementById('vo'),vst=document.getElementById('vst');
+snd.onclick=()=>{const v=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',v);snd.textContent=v?'♪ 音 ON':'♪ 音 OFF';SND.setOn(v)};
+vo.onclick=()=>{const v=vo.getAttribute('aria-pressed')!=='true';vo.setAttribute('aria-pressed',v);vo.textContent=v?'読み上げ ON':'読み上げ OFF';SND.setVo(v)};
+if(!SND.hasVoice()){vo.disabled=true;vo.setAttribute('aria-pressed','false');vo.textContent='読み上げ 不可';vst.textContent='この画面では端末の読み上げが使えません'}
+function setFs(v){st.classList.toggle('fsx',v);window.FSCAP=v;document.documentElement.style.overflow=v?'hidden':'';show()}
+function fsToggle(){const v=!st.classList.contains('fsx');setFs(v);try{if(v){if(st.requestFullscreen)st.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.getElementById('fs').onclick=document.documentElement.classList.contains('embed')?()=>{try{window.open(location.pathname,'_blank')}catch(e){}}:fsToggle;document.getElementById('fsx').onclick=fsToggle;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.classList.contains('fsx'))setFs(false)});
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'&&e.code==='Space'){e.preventDefault();toggle()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;SND.stop();ui()}});
+t=reduce?3:0;show();ui();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);
+})();
+
+</script>
+<script defer src="../analytics.js"></script>
+</body></html>

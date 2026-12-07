@@ -7,18 +7,31 @@ def build(slug, published):
     f=FILMS[slug]; e=html.escape
     fam=lambda s:{'core-network':'tel','esim-rsp':'tel','rates':'fin','idxopt':'fin','ird':'fin'}.get(FILMS[s]['dir'],FILMS[s]['dir'])
     others=([] if fam(slug)!='tel' else [('../esim-rsp/midnight-esim-kitchen.html','MIDNIGHT eSIM KITCHEN')])+[('../'+FILMS[s]['dir']+'/'+s+'.html',FILMS[s]['short']) for s in published if s!=slug and fam(s)==fam(slug)]
-    links='　｜　'.join('<a href="%s">▶ %s</a>'%(u,e(n)) for u,n in others)
+    links='ほかの作品：'+'　｜　'.join('<a href="%s">▶ %s</a>'%(u,e(n)) for u,n in others)
+    # 「次は」: 同じ家族の中で、講座→章の順に並べた次の作品（最後の作品は、最初へ戻る）
+    import re as _re
+    seq=[s for s in published if fam(s)==fam(slug)]
+    if slug not in seq: seq.append(slug)
+    dirs=[]; [dirs.append(FILMS[s]['dir']) for s in seq if FILMS[s]['dir'] not in dirs]
+    def chn(s):
+        m=_re.match(r'ch(\w+?)-title',FILMS[s].get('embed') or '')
+        if not m: return -1
+        v=m.group(1); return 0 if v.startswith('I') else 99 if v.startswith('S') else int(v)
+    seq=sorted(seq,key=lambda s:(dirs.index(FILMS[s]['dir']),chn(s)))
+    if len(seq)>1:
+        i=seq.index(slug); n=seq[(i+1)%len(seq)]
+        links='<span class="nextup">%s<a href="../%s/%s.html">▶ %s</a></span><br>\n  '%('次は：' if i+1<len(seq) else 'これが最後の作品です。最初の作品へ：',FILMS[n]['dir'],n,e(FILMS[n]['short']))+links
     page='''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s | TTJ</title>
 <meta name="description" content="%s">
 <style>%s
-footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}
+footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}.nextup{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--ink)}.nextup a{font-size:16px}
 </style></head>
 <body><div class="wrap">
 <div class="kicker">%s</div>
 <h1>%s</h1>
-<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
 <div class="scene" id="scene">&nbsp;</div>
 <div class="cap" id="cap" aria-live="off"></div>
 <div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
