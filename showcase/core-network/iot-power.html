@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IoTの省電力 — 眠る時間を、網と約束する | TTJ</title>
+<meta name="description" content="電池で長く動く端末のために、眠る時間を網と取り決めるしくみと、その代わりに失うものを描くアニメーション解説。">
+<style>
+:root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 28px}
+.kicker{color:var(--gold-400);font-size:12px;letter-spacing:.2em;font-weight:700}
+h1{font-size:20px;margin:4px 0 10px;text-wrap:balance}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;cursor:pointer}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,7,14,.45);border:0;color:var(--gold-200);font-size:64px;cursor:pointer}
+.big[hidden]{display:none}
+.scene{min-height:1.5em;margin:10px 2px 2px;color:var(--gold-200);font-weight:700;font-size:14px}
+.cap{min-height:3.4em;margin:0 2px;font-size:18px;line-height:1.6;font-weight:700;text-wrap:pretty}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ctl button{flex:none;min-width:48px;height:44px;border-radius:10px;border:1px solid var(--gold-400);background:transparent;color:var(--gold-200);font-size:16px;font-weight:700;cursor:pointer}
+.ctl button:focus-visible,input:focus-visible{outline:2px solid var(--gold-200);outline-offset:2px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
+.ctl button[aria-pressed]{padding:0 14px;font-size:14px}.ctl button[aria-pressed="false"]{border-color:var(--line);color:var(--ink-dim)}
+.time{font-variant-numeric:tabular-nums;color:var(--ink-dim);font-size:13px;flex:none}
+.mute{margin:10px 2px 0;padding:10px 12px;border:1px solid var(--gold-400);border-radius:10px;color:var(--gold-200);font-size:14px;line-height:1.6;font-weight:700}
+.note{color:var(--ink-dim);font-size:13px;line-height:1.7;margin-top:12px}
+.stage:fullscreen{border:0;border-radius:0;display:flex;align-items:center;background:#000}
+@media (orientation:landscape) and (max-height:520px){h1,.kicker,.note,.mute{display:none}.wrap{padding:6px 10px}.cap{font-size:16px;min-height:1.7em}.scene{display:none}canvas{max-height:68vh;width:auto;margin:0 auto}}
+
+.stage.fsx{position:fixed;inset:0;z-index:9999;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage.fsx canvas{width:100vw;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}
+.fsclose{display:none;position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:22px;border:1px solid var(--gold-400);background:rgba(3,7,14,.7);color:var(--gold-200);font-size:22px;cursor:pointer}
+.stage.fsx .fsclose{display:block}
+@media (orientation:portrait){.stage.fsx canvas{width:min(100vh,177.78vw);width:min(100dvh,177.78vw);max-width:none;max-height:none;flex:none;transform:rotate(90deg)}.stage.fsx .big{transform:rotate(90deg)}}
+
+.embed .kicker,.embed h1,.embed .note,.embed footer,.embed .scene{display:none}
+.embed .wrap{padding:0;max-width:none}
+.embed canvas{max-height:none}
+.embed .cap{font-size:16px;min-height:3.3em;margin-top:8px}
+.embed .mute{font-size:12.5px;padding:7px 10px;margin-top:8px;font-weight:500}
+
+footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}
+</style></head>
+<body><div class="wrap">
+<div class="kicker">POWER SAVING FOR IOT</div>
+<h1>IoTの省電力。眠る時間を、網と約束する</h1>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="scene" id="scene">&nbsp;</div>
+<div class="cap" id="cap" aria-live="off"></div>
+<div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
+<div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
+<p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
+<p class="note">画面をタップで再生・一時停止。スマホは横向きにすると細かい文字まで読めます。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<footer>
+  <a href="../esim-rsp/midnight-esim-kitchen.html">▶ MIDNIGHT eSIM KITCHEN</a>　｜　<a href="../core-network/core-network-day.html">▶ コアネットワークの一日</a>　｜　<a href="../core-network/packet-journey.html">▶ データの旅</a>　｜　<a href="../core-network/roaming-border.html">▶ 国境を越えるクルマ</a>　｜　<a href="../esim-rsp/rsp-three-ways.html">▶ eSIMの遠隔書き換え</a>　｜　<a href="../core-network/core-4g-to-5g.html">▶ 4Gから5Gへ</a>　｜　<a href="../core-network/volte-call.html">▶ VoLTEの通話1本</a>　｜　<a href="../core-network/sms-journey.html">▶ SMSの旅</a>　｜　<a href="../core-network/fiveg-register.html">▶ 5Gの登録とセッション</a>　｜　<a href="../core-network/ecall-report.html">▶ eCallの一報</a>　｜　<a href="../core-network/handover.html">▶ ハンドオーバー</a>　｜　<a href="../core-network/auth-keys.html">▶ 認証と鍵</a>　｜　<a href="../core-network/apn-exit.html">▶ APNと出口</a>　｜　<a href="../core-network/sunset-3g.html">▶ 3Gが消える日</a>　｜　<a href="../core-network/net-slice.html">▶ ネットワークスライス</a>　｜　<a href="../core-network/node-roles.html">▶ 4Gコアの登場人物</a>　｜　<a href="../core-network/identifiers.html">▶ 識別子</a>　｜　<a href="../core-network/idle-paging.html">▶ 待ち受けと呼び出し</a>　｜　<a href="../core-network/attach-steps.html">▶ Attachを一手ずつ</a>　｜　<a href="../core-network/bearer-qos.html">▶ ベアラとQoS</a>　｜　<a href="../core-network/sbi-core.html">▶ 5Gコアの考え方</a>　｜　<a href="../core-network/edge-upf.html">▶ エッジとデータの出口</a>　｜　<a href="../core-network/vonr-fallback.html">▶ 5Gの音声</a>　｜　<a href="../core-network/interworking.html">▶ 4Gと5Gを行き来する</a>　｜　<a href="../core-network/charging-policy.html">▶ 課金とポリシー</a>　｜　<a href="../core-network/node-select.html">▶ ノードの選び方</a>　｜　<a href="../core-network/core-redundancy.html">▶ 冗長化と容量</a><br>
+  <a href="./index.html">コアネットワーク講義に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
+  © TTJ
+  <p class="analytics-note" data-analytics-note hidden></p>
+</footer>
+</div>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"]];</script>
+<script>
+const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
+const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
+const FONT='"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const out=t=>1-Math.pow(1-clamp(t),3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const win=(t,a,b,f=.35)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b));
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+function txt(s,px,py,size,col,o={}){x.save();x.font=`${o.w||500} ${size}px ${FONT}`;x.textAlign=o.al||'center';x.textBaseline=o.bl||'middle';x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function tw(s,size,w=500){x.save();x.font=`${w} ${size}px ${FONT}`;const m=x.measureText(s).width;x.restore();return m}
+function rr(px,py,w,h,r,o={}){x.save();x.globalAlpha*=(o.a??1);x.beginPath();x.roundRect(px,py,w,h,r);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||20}if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.shadowBlur=o.glow?(o.blur||20):0;if(o.dash)x.setLineDash(o.dash);x.strokeStyle=o.stroke;x.lineWidth=o.lw||2;x.stroke()}x.restore()}
+function line(x1,y1,x2,y2,col,lw=2,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore()}
+function circ(px,py,r,col,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.beginPath();x.arc(px,py,r,0,7);if(o.stroke){x.strokeStyle=col;x.lineWidth=o.lw||2;x.stroke()}else{x.fillStyle=col;x.fill()}x.restore()}
+function pill(s,px,py,col,o={}){const size=o.size||18,w=tw(s,size,o.w||700)+26,h=size+16;rr(px-w/2,py-h/2,w,h,h/2,{fill:o.fill||'rgba(6,12,24,.88)',stroke:col,lw:2,a:o.a??1,glow:o.glow});txt(s,px,py+1,size,o.tc||col,{w:o.w||700,a:o.a??1})}
+function along(pts,p){p=clamp(p);let L=0,segs=[];for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);L+=d}let d=p*L;for(let i=0;i<segs.length;i++){if(d<=segs[i]||i===segs.length-1){const f=segs[i]?clamp(d/segs[i]):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=segs[i]}return pts[pts.length-1]}
+function path(pts,p,col,lw,o={}){if(p<=0)return;x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);const N=60;for(let i=1;i<=N*p;i++){const q=along(pts,i/N);x.lineTo(q[0],q[1])}const e=along(pts,p);x.lineTo(e[0],e[1]);x.stroke();x.restore()}
+function packet(pts,p,label,col,o={}){if(p<=0||p>=1)return;const q=along(pts,ease(p));circ(q[0],q[1],9,col,{glow:col,blur:22});circ(q[0],q[1],4,'#fff');if(label)pill(label,q[0],q[1]-34,col,{size:o.size||17})}
+function check(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.22;x.lineCap='round';x.lineJoin='round';x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.moveTo(px-s*.5,py);x.lineTo(px-s*.12,py+s*.38);x.lineTo(px+s*.55,py-s*.42);x.stroke();x.restore()}
+function chip(px,py,s,o={}){const a=o.a??1,on=o.on??1;x.save();x.globalAlpha*=a;const g=x.createLinearGradient(px-s/2,py-s/2,px+s/2,py+s/2);if(on>.5){g.addColorStop(0,'#F4E3A6');g.addColorStop(1,'#B98F22')}else{g.addColorStop(0,'#6b7280');g.addColorStop(1,'#3d4450')}x.beginPath();x.roundRect(px-s/2,py-s/2,s,s,s*.16);if(on>.5&&o.glow!==false){x.shadowColor=GOLD;x.shadowBlur=o.blur||16}x.fillStyle=g;x.fill();x.shadowBlur=0;x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=Math.max(1,s*.035);x.beginPath();x.roundRect(px-s*.2,py-s*.2,s*.4,s*.4,s*.06);x.moveTo(px-s/2,py);x.lineTo(px-s*.2,py);x.moveTo(px+s*.2,py);x.lineTo(px+s/2,py);x.moveTo(px,py-s/2);x.lineTo(px,py-s*.2);x.moveTo(px,py+s*.2);x.lineTo(px,py+s/2);x.stroke();x.restore()}
+function keyIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px-s*.35,py,s*.26,0,7);x.moveTo(px-s*.09,py);x.lineTo(px+s*.6,py);x.moveTo(px+s*.38,py);x.lineTo(px+s*.38,py+s*.24);x.moveTo(px+s*.58,py);x.lineTo(px+s*.58,py+s*.18);x.stroke();x.restore()}
+function lockIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.fillStyle=col;x.strokeStyle=col;x.lineWidth=s*.16;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.roundRect(px-s*.42,py-s*.08,s*.84,s*.6,s*.1);x.fill();x.beginPath();x.arc(px,py-s*.1,s*.26,Math.PI,0);x.stroke();x.restore()}
+function steam(px,py,u,n=14,k=1){for(let i=0;i<n;i++){const life=(u*.33+rnd(i*3.1))%1,xx=px+(rnd(i+9)-.5)*60*k+Math.sin(life*6+i)*14,yy=py-life*170*k;circ(xx,yy,(10+life*28)*k,'#fff',{a:(1-life)*.13})}}
+
+// ---------- backgrounds ----------
+function bgKitchen(dim=1){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070b14');g.addColorStop(1,'#0d0a08');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.055;x.strokeStyle='#fff';x.lineWidth=1;for(let i=0;i<=W;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,520);x.stroke()}for(let j=0;j<=520;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore();
+  for(const lx of[320,640,960]){x.save();const cg=x.createLinearGradient(0,90,0,520);cg.addColorStop(0,`rgba(239,221,154,${.2*dim})`);cg.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=cg;x.beginPath();x.moveTo(lx-22,92);x.lineTo(lx+22,92);x.lineTo(lx+200,520);x.lineTo(lx-200,520);x.closePath();x.fill();x.restore();line(lx,0,lx,70,'#555',2);x.fillStyle='#2a2f3a';x.beginPath();x.moveTo(lx-28,92);x.lineTo(lx-12,68);x.lineTo(lx+12,68);x.lineTo(lx+28,92);x.closePath();x.fill();circ(lx,94,7,GOLD2,{glow:GOLD2,a:dim})}
+  const c2=x.createLinearGradient(0,520,0,H);c2.addColorStop(0,'#2b2118');c2.addColorStop(1,'#0c0907');x.fillStyle=c2;x.fillRect(0,520,W,200);line(0,520,W,520,'rgba(217,184,74,.6)',2)}
+function bgRoad(t){const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,'#04070f');g.addColorStop(1,'#0c1a33');x.fillStyle=g;x.fillRect(0,0,W,540);
+  for(let i=0;i<70;i++){const sx=rnd(i)*W,sy=rnd(i+50)*380,tw_=.35+.65*Math.abs(Math.sin(t*1.3+i));circ(sx,sy,rnd(i+7)*1.6+.4,'#dfe8ff',{a:tw_*.8})}
+  for(let i=0;i<26;i++){const bx=i*52-10,bh=30+rnd(i+200)*95;x.fillStyle='#091322';x.fillRect(bx,540-bh,46,bh);for(let k=0;k<3;k++){if(rnd(i*7+k)>.55){x.fillStyle='rgba(239,221,154,.35)';x.fillRect(bx+8+k*12,540-bh+10+rnd(i+k)*(bh-24),5,5)}}}
+  {const m=x.createRadialGradient(1120,120,10,1120,120,120);m.addColorStop(0,'rgba(239,221,154,.35)');m.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=m;x.fillRect(980,0,300,260);circ(1120,120,26,'#EFE3B8',{glow:GOLD2,blur:30});circ(1110,112,26,'#0a1428');const q=(t*.21)%1;if(q<.25){const k=q/.25;line(200+k*500,60+k*120,140+k*500,46+k*120,'#fff',2,{a:(1-k)*.8,glow:'#fff'})}}x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);
+  const off=(t*170)%90;for(let i=-1;i<16;i++){line(i*90-off,592,i*90-off+46,592,'rgba(245,241,227,.28)',4)}}
+
+// ---------- part 2 stage ----------
+const A=[262,404],T=[610,292];
+function car(cx,gy,o={}){const l=o.lights??0,a=o.a??1;x.save();x.globalAlpha*=a;
+  if(l>0){const g=x.createLinearGradient(cx+158,0,cx+430,0);g.addColorStop(0,`rgba(239,221,154,${.5*l})`);g.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx+156,gy-62);x.lineTo(cx+430,gy-96);x.lineTo(cx+430,gy-6);x.lineTo(cx+156,gy-48);x.closePath();x.fill()}
+  x.beginPath();x.moveTo(cx-150,gy-28);x.lineTo(cx-150,gy-64);x.quadraticCurveTo(cx-146,gy-80,cx-112,gy-84);x.lineTo(cx-74,gy-88);x.quadraticCurveTo(cx-42,gy-130,cx+8,gy-132);x.lineTo(cx+56,gy-130);x.quadraticCurveTo(cx+98,gy-122,cx+120,gy-86);x.quadraticCurveTo(cx+154,gy-80,cx+160,gy-56);x.lineTo(cx+160,gy-28);x.closePath();
+  const bg=x.createLinearGradient(0,gy-132,0,gy-28);bg.addColorStop(0,'#1d3458');bg.addColorStop(1,'#0c1830');x.fillStyle=bg;x.fill();x.strokeStyle=o.sos?RED:'rgba(127,168,245,.9)';x.lineWidth=2.5;x.shadowColor=o.sos?RED:BLUE;x.shadowBlur=12;x.stroke();x.shadowBlur=0;
+  x.fillStyle='rgba(143,176,234,.22)';x.beginPath();x.moveTo(cx-62,gy-90);x.quadraticCurveTo(cx-36,gy-122,cx+6,gy-123);x.lineTo(cx+6,gy-90);x.closePath();x.fill();x.beginPath();x.moveTo(cx+16,gy-123);x.lineTo(cx+52,gy-121);x.quadraticCurveTo(cx+88,gy-114,cx+106,gy-90);x.lineTo(cx+16,gy-90);x.closePath();x.fill();
+  for(const wx of[cx-92,cx+96]){circ(wx,gy-26,27,'#05080e');circ(wx,gy-26,27,'rgba(147,160,181,.8)',{stroke:1,lw:3});circ(wx,gy-26,10,'#39424f')}
+  circ(cx+154,gy-56,6,l>0?GOLD2:'#39424f',l>0?{glow:GOLD2,blur:24}:{});
+  const ax=cx+12,ay=gy-136;line(ax,ay+6,ax,ay-18,'rgba(245,241,227,.9)',3);circ(ax,ay-20,4,o.sos?RED:TEAL,{glow:o.sos?RED:TEAL});
+  x.restore();if(o.chip!==false)chip(cx+4,gy-62,34,{a:a*(o.chipA??1)})}
+function tower(px,gy,h,label,o={}){const a=o.a??1,col=o.col||TEAL,top=gy-h;x.save();x.globalAlpha*=a;x.strokeStyle='rgba(200,214,235,.85)';x.lineWidth=2.5;x.beginPath();x.moveTo(px-26,gy);x.lineTo(px,top);x.lineTo(px+26,gy);for(let i=1;i<5;i++){const yy=gy-h*i/5,ww=26*(1-i/5);x.moveTo(px-ww,yy);x.lineTo(px+ww*(1-1/(5-i+1))*0+ww,yy)}x.stroke();x.restore();
+  for(const s of[-1,1])rr(px+s*14-5,top+4,10,30,3,{fill:col,a:a*(o.on??1),glow:col});circ(px,top,5,col,{glow:col,a:a*(o.on??1)});
+  if(label)txt(label,px,gy+22,17,o.lc||DIM,{a,w:700})}
+function waves(from,to,t,col,a=1,n=3){const ang=Math.atan2(from[1]-to[1],from[0]-to[0]),D=Math.hypot(from[0]-to[0],from[1]-to[1]);for(let i=0;i<n;i++){const p=((t*.55)+i/n)%1,r=20+p*(D-30);x.save();x.globalAlpha*=a*(1-p)*.85;x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(to[0],to[1],r,ang-.36,ang+.36);x.stroke();x.restore()}}
+function box(px,py,w,h,label,col,o={}){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.9)',stroke:col,lw:2.5,a:o.a??1,glow:o.glow?col:null});if(label)txt(label,px+w/2,py+(o.ly??h/2),o.size||20,o.tc||INK,{w:700,a:o.a??1});if(o.sub)txt(o.sub,px+w/2,py+h/2+20,15,DIM,{a:o.a??1})}
+function stage2(t,o={}){const a=o.a??1;car(250,540,Object.assign({a},o.car||{}));tower(T[0],540,248,o.tl??'基地局（LTE）',Object.assign({a},o.tw||{}));if(o.link!==false)line(T[0]+6,T[1]+40,900,420,o.linkCol||'rgba(147,160,181,.5)',3,{a,dash:[2,9]})}
+function fade(u,d,f=.45){return Math.min(seg(u,0,f),1-seg(u,d-f,d))}
+
+function bgPlant(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060d1c');g.addColorStop(1,'#0a1526');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.globalAlpha=.07;x.strokeStyle='#7FA8F5';x.lineWidth=1;const o=(t*20)%64;for(let i=-64;i<=W;i+=64){x.beginPath();x.moveTo(i+o,0);x.lineTo(i+o,H);x.stroke()}for(let j=0;j<=H;j+=64){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore()}
+
+// ---------- film API ----------
+const SC=[],CAP=[],EV=[],CH=[];let _T=0;
+const MOOD={warm:[146.8,174.6,261.6,329.6],road:[110,164.8,246.9,261.6],tense:[82.4,164.8,174.6,246.9],bright:[130.8,196,329.6,392],cool:[123.5,185,246.9,293.7],deep:[98,146.8,220,293.7]};
+function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
+function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s])}
+function ev(a,n){const c=SC[SC.length-1];EV.push([c[0]+a,n])}
+// ---------- extra helpers ----------
+function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,k){const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(k))).join(',')+')'}
+const SKY=[[0,'#141c3a','#b5694f'],[.35,'#12325e','#2f6ea6'],[.7,'#2a1f4d','#c46a45'],[1,'#04070f','#0c1a33']];
+function bgSky(t,k,speed=170){k=clamp(k);let i=0;while(i<SKY.length-2&&k>SKY[i+1][0])i++;const A=SKY[i],B=SKY[i+1],f=(k-A[0])/(B[0]-A[0]);
+  const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,mix(A[1],B[1],f));g.addColorStop(1,mix(A[2],B[2],f));x.fillStyle=g;x.fillRect(0,0,W,540);
+  const st=Math.max(clamp((k-.8)/.2),clamp((.12-k)/.12)*.5);if(st>0)for(let n=0;n<70;n++)circ(rnd(n)*W,rnd(n+50)*380,rnd(n+7)*1.6+.4,'#dfe8ff',{a:st*(.35+.65*Math.abs(Math.sin(t*1.3+n)))*.8});
+  if(k<.78){const q=k/.78,sx=150+q*980,sy=470-250*Math.sin(Math.PI*q);const m=x.createRadialGradient(sx,sy,8,sx,sy,130);m.addColorStop(0,'rgba(255,224,150,.5)');m.addColorStop(1,'rgba(255,224,150,0)');x.fillStyle=m;x.fillRect(sx-130,sy-130,260,260);circ(sx,sy,24,'#FFE9B0',{glow:'#FFD77A',blur:30})}
+  else{const a=clamp((k-.8)/.15);circ(1120,250,22,'#EFE3B8',{glow:GOLD2,blur:30,a});circ(1111,243,22,mix('#2a1f4d','#070d1c',a),{a})}
+  const off2=(t*speed*.25)%52;for(let n=-1;n<27;n++){const bx=n*52-off2,bh=30+rnd(((n+Math.floor(t*speed*.25/52))%400+400)%400+200)*95;x.fillStyle=mix('#0d1c33','#091322',k);x.fillRect(bx,540-bh,46,bh)}
+  x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);const off=(t*speed)%90;for(let n=-1;n<16;n++)line(n*90-off,592,n*90-off+46,592,'rgba(245,241,227,.28)',4)}
+function ant(cx){return[cx+12,384]}
+function pipe(pts,p,col,o={}){const a=o.a??1;if(o.dim){path(pts,p,col,2.5,{a:a*.5,dash:[4,10]});return}path(pts,p,col,18,{a:a*.22});path(pts,p,col,3,{a,glow:col,dash:o.flow?[12,8]:null,off:o.flow?-o.flow*60:0})}
+function banner(s,col,a,y=250,size=32){if(a<=0)return;const w=tw(s,size,900)+90;rr(640-w/2,y-42,w,84,42,{fill:'rgba(6,12,24,.94)',stroke:col,lw:3,a,glow:col,blur:26});txt(s,640,y+1,size,col,{w:900,a})}
+function arrow(x1,y1,x2,y2,col,o={}){const a=o.a??1,an=Math.atan2(y2-y1,x2-x1),h=o.h||12;line(x1,y1,x2,y2,col,o.lw||3,{a,glow:o.glow?col:null,dash:o.dash,off:o.off});line(x2,y2,x2-Math.cos(an-.45)*h,y2-Math.sin(an-.45)*h,col,o.lw||3,{a});line(x2,y2,x2-Math.cos(an+.45)*h,y2-Math.sin(an+.45)*h,col,o.lw||3,{a})}
+function ring(px,py,r,col,a,lw=3){if(a>0)circ(px,py,r,col,{stroke:1,lw,a,glow:col})}
+function meter(px,py,label,v,on){for(let i=0;i<4;i++){const h=8+i*7,lit=v>i/4+.02;rr(px+i*9,py-h,6,h,2,{fill:lit?(on?GREEN:DIM):'#253044'})}txt(label,px+16,py+14,14,on?GREEN:DIM,{w:900})}
+function zz(px,py,u,a=1){for(let i=0;i<3;i++){const p=((u*.4)+i/3)%1;txt('z',px+p*46,py-p*70,20+p*18,DIM,{a:(1-p)*a,w:900})}}
+function title(main,sub,a,o={}){txt(o.k||'',640,o.y?o.y-78:162,24,o.kc||GOLD,{w:700,a,glow:o.kc||GOLD});txt(main,640,o.y||240,o.size||72,INK,{w:900,a,glow:BLUE,blur:30});txt(sub,640,(o.y||240)+70,26,GOLD2,{w:700,a})}
+function endcard(u,t,main,sub){const g=x.createRadialGradient(640,330,40,640,330,720);g.addColorStop(0,'#0f2140');g.addColorStop(1,'#04070f');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<60;i++)circ(rnd(i)*W,rnd(i+50)*H,rnd(i+7)*1.5+.4,'#dfe8ff',{a:(.3+.6*Math.abs(Math.sin(t+i)))*.7});txt(main,640,300,56,INK,{w:900,a:seg(u,.4,1.4),glow:BLUE,blur:26});txt(sub,640,376,26,GOLD2,{w:700,a:seg(u,1.2,2.2)});txt('TTJ',640,640,22,GOLD,{w:900,a:seg(u,2,3)})}
+// ---------- shared pictograms (added for later films) ----------
+function person(px,py,label,col,a=1){circ(px,py-34,18,col,{stroke:1,lw:3,a,glow:col});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px,py+26,34,Math.PI*1.12,Math.PI*1.88);x.stroke();x.restore();if(label)txt(label,px,py+44,18,INK,{w:900,a})}
+function coins(px,py,n,col,a=1){for(let i=0;i<n;i++){x.save();x.globalAlpha*=a;x.fillStyle='rgba(8,16,30,.95)';x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=8;x.beginPath();x.ellipse(px,py-i*9,24,9,0,0,7);x.fill();x.stroke();x.restore()}}
+function bank(px,py,label,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(px-64,py-30);x.lineTo(px,py-66);x.lineTo(px+64,py-30);x.closePath();x.stroke();x.strokeRect(px-60,py+30,120,12);for(let i=0;i<4;i++)x.strokeRect(px-48+i*30,py-24,10,50);x.restore();if(label)txt(label,px,py+64,18,INK,{w:900,a})}
+function axes(x0,y0,w,h,xl,yl,a=1){line(x0,y0,x0,y0-h,DIM,2,{a});line(x0,y0,x0+w,y0,DIM,2,{a});if(xl)txt(xl,x0+w+8,y0-14,15,DIM,{al:'right',w:700,a});if(yl)txt(yl,x0-8,y0-h-16,15,DIM,{al:'left',w:700,a})}
+function curve(fn,x0,x1,col,a=1,lw=4,n=60){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=12;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const px=x0+(x1-x0)*i/n,py=fn(px);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+function card(px,py,w,h,col,a=1,glow=1){rr(px,py,w,h,16,{fill:'rgba(8,16,30,.94)',stroke:col,lw:3,a,glow:glow?col:null,blur:14})}
+function big(s,px,py,size,col,a=1){txt(s,px,py,size,col,{w:900,a,glow:col,blur:20})}
+// ---------- motherboard (PC films) ----------
+const MB={sock:[560,190,130,130],mem:[730,160,120,210],m2:[540,360,190,30],pcie:[470,430,330,26],p24:[862,220,22,110],p8:[470,126,90,22],io:[436,150,26,180],chip:[760,470,70,70]};
+const MBN={sock:'CPUソケット',mem:'メモリスロット',m2:'M.2 スロット',pcie:'拡張スロット',p24:'電源 24ピン',p8:'CPU用電源',io:'背面の端子',chip:'チップセット'};
+function mobo(t,hl,o={}){const a0=o.a??1;rr(430,110,460,480,10,{fill:'#0d2622',stroke:GREEN,lw:3,a:a0});for(let i=0;i<9;i++)line(450+i*50,120,450+i*50,580,'rgba(143,211,166,.08)',1,{a:a0});
+  for(const k in MB){const r=MB[k],on=hl===k||hl==='all',a=a0*(!hl||on?1:.4),c=on?GOLD:'#8793a8',f=o.fill&&o.fill[k];
+    if(k==='mem'){for(let i=0;i<4;i++){rr(r[0]+i*30,r[1],18,r[3],3,{fill:f&&i%2===1?TEAL:'rgba(8,16,30,.95)',stroke:on?GOLD:'#8793a8',lw:2.5,a,glow:on?GOLD:null})}}
+    else rr(r[0],r[1],r[2],r[3],k==='sock'?8:4,{fill:f?f:'rgba(8,16,30,.95)',stroke:c,lw:on?3.5:2.5,a,glow:on?GOLD:null});
+    if(k==='sock'&&!f)for(let i=0;i<6;i++)for(let j=0;j<6;j++)circ(r[0]+20+i*18,r[1]+20+j*18,2,'#8793a8',{a:a*.7})}}
+function mlabel(k,sub,px,py,a=1){pill(MBN[k]+(sub?'：'+sub:''),px,py,GOLD,{a,size:18})}
+function G4(u,C,foot,fc){C.forEach((c,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=100+(i%2)*560,py=150+Math.floor(i/2)*190;card(px,py,520,160,c[2],a);txt(c[0],px+36,py+60,26,c[2],{al:'left',w:900,a});txt(c[1],px+36,py+110,17,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,600,24,INK,{w:900,a:seg(u,9,9.8),glow:fc||GOLD})}
+function R3(u,C,foot,fc,o={}){const st=o.step||2.6,n=C.length,hh=n>3?104:116,gp=n>3?122:140,y0=n>3?110:130;C.forEach((c,i)=>{const a=out(seg(u,.6+i*st,1.4+i*st));card(160,y0+i*gp,960,hh,c[2],a,0);txt(c[0],200,y0+hh*.36+i*gp,n>3?23:26,c[2],{al:'left',w:900,a});txt(c[1],200,y0+hh*.72+i*gp,n>3?16:18,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,n>3?630:600,24,INK,{w:900,a:seg(u,.6+n*st,1.4+n*st),glow:fc||GOLD})}
+function S4(u,S,foot,fc){S.forEach((s,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=70+i*295;card(px,200,265,260,s[3],a);txt(String(i+1),px+34,240,26,s[3],{w:900,a});txt(s[0],px+132,310,25,INK,{w:900,a});txt(s[1],px+132,370,16,s[3],{w:700,a});txt(s[2]||'',px+132,396,16,s[3],{w:700,a});if(i<3)arrow(px+268,330,px+292,330,DIM,{a,lw:4})});if(foot)txt(foot,640,560,22,INK,{w:900,a:seg(u,9.4,10.2),glow:fc||GOLD})}
+
+const TAGI=['IOT POWER SAVING',GREEN];
+function ipDev(px,py,s,col,a=1,lvl=1){rr(px-s*.5,py-s*.35,s,s*.7,s*.1,{fill:'rgba(8,16,30,.95)',stroke:col,lw:3,a});line(px,py-s*.35,px,py-s*.55,col,3,{a});circ(px,py-s*.58,s*.05,col,{a});rr(px-s*.3,py-s*.1,s*.6,s*.22,3,{stroke:col,lw:2,a});rr(px-s*.27,py-s*.07,s*.54*lvl,s*.16,2,{fill:col,a});rr(px+s*.3,py-s*.03,s*.05,s*.1,1,{fill:col,a})}
+function ipNode(px,py,w,h,label,col,a=1,o={}){rr(px-w/2,py-h/2,w,h,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:3,a,glow:o.glow?col:null});txt(label,px,py-(o.sub?12:0),o.size||20,INK,{w:900,a});if(o.sub)txt(o.sub,px,py+16,o.ss||14,DIM,{w:700,a})}
+function ipBar(x0,x1,y,h,col,a=1,fill=.9){rr(x0,y,x1-x0,h,4,{fill:col,a:a*fill})}
+function ipClip(x0,x1){x.save();x.beginPath();x.rect(x0,0,Math.max(0,x1-x0),H);x.clip()}
+
+scene(6,'',TAGI,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);[['メーター',330],['センサー',640],['車載機器',950]].forEach((m,i)=>{const b=seg(u,1+i*.3,1.6+i*.3),lv=.9-.12*Math.sin(t*.8+i);ipDev(m[1],500,96,i===1?TEAL:GREEN,b,lv);txt(m[0],m[1],572,18,INK,{w:900,a:b});zz(m[1]+40,470,u+i,b)});title('IoTの省電力','眠る時間を、網と約束する',a,{y:190,size:84})},'deep');
+cap(1,5.6,'電池で何年も動く小さな端末。その電池を守るために、網と「眠る時間」を約束する。');ev(.6,'ding');
+
+scene(12,'IoTの無線 ＝ ねらいのちがう2つの方式',TAGI,(u,d,t)=>{bgPlant(t);pill('少量のデータを、ときどき、低消費電力で。数は非常に多い',640,118,GREEN,{a:seg(u,.4,1),size:19});
+  const C=[['LTE-M（eMTC）',TEAL,60,[['帯域','LTE の帯域内（狭帯域の部分を使う）'],['速度・遅延','NB-IoT より高速、低遅延'],['移動・音声','ハンドオーバーに対応。VoLTE も可能'],['適した用途','トラッカー、ウェアラブル、車載、音声が要る機器']]],['NB-IoT',GOLD,660,[['帯域','180 kHz の狭帯域'],['速度・遅延','低速、遅延は大きめ'],['移動・音声','移動は限定的（再選択が中心）。音声は想定しない'],['適した用途','検針、センサーなど、固定・低頻度・低速']]]];
+  C.forEach((c,i)=>{const a=out(seg(u,1+i*.4,1.7+i*.4));card(c[2],160,560,380,c[1],a,0);txt(c[0],c[2]+30,200,28,c[1],{al:'left',w:900,a});
+    if(i===0){const q=Math.sin(t*1.1)*.5+.5;line(c[2]+380,200,c[2]+520,200,DIM,2,{a,dash:[4,8]});circ(c[2]+380+q*140,200,9,c[1],{glow:c[1],a})}
+    else{rr(c[2]+430,184,60,32,6,{fill:'rgba(8,16,30,.95)',stroke:c[1],lw:2.5,a});txt('0042',c[2]+460,200,14,c[1],{w:900,a});ring(c[2]+460,200,18+((t*.8)%1)*20,c[1],a*(1-((t*.8)%1)),2.5)}
+    c[3].forEach((r,k)=>{const b=seg(u,2.4+k*1.5+i*.3,3+k*1.5+i*.3);txt(r[0],c[2]+30,246+k*72,15,DIM,{al:'left',w:700,a:b});txt(r[1],c[2]+30,274+k*72,19,INK,{al:'left',w:900,a:b})})});
+  pill('コアの視点では、無線の違いより「使い方への配慮」が主題',640,596,GREEN,{a:seg(u,9,9.6),size:19});txt('メーターの表示は説明用のイメージ',1244,692,14,DIM,{al:'right',w:700})},'cool');
+cap(.5,6.4,'IoTの無線は2つある。LTE-Mは、動く物や音声にも向く。NB-IoTは、固定で低速の検針などに向く。');cap(6.7,11.5,'コアから見れば、無線の違いより、省電力・少量・大量接続という使い方への配慮が主題だ。');for(let i=0;i<4;i++)ev(2.4+i*1.5,'tick');
+
+scene(16,'網から「呼べる時間」をタイムラインで見る',TAGI,(u,d,t)=>{bgPlant(t);
+  rr(330,96,26,18,3,{fill:GREEN,a:.85});txt('呼べる（ページングを聞いている）',366,105,15,INK,{al:'left',w:700});rr(660,96,26,18,3,{fill:'#4a5568'});txt('呼べない（眠っている）',696,105,15,INK,{al:'left',w:700});rr(900,96,26,18,3,{fill:BLUE,a:.9});txt('RRC 接続（送受信中）',936,105,15,INK,{al:'left',w:700});
+  const X0=320,X1=1230,cur=X0+(X1-X0)*seg(u,1.2,8);
+  const R=[[193,'通常の DRX',['数百ミリ秒〜2.56 秒ごとに'],DIM],[340,'eDRX',['サイクルを長くする'],TEAL],[535,'PSM',['受信を完全に止める'],GOLD]];
+  R.forEach((r,i)=>{const a=seg(u,.4+i*.5,1+i*.5);txt(r[1],40,r[0]-8,26,r[3]===DIM?INK:r[3],{al:'left',w:900,a});txt(r[2][0],40,r[0]+24,14,DIM,{al:'left',w:700,a})});
+  ipClip(X0,cur);
+  ipBar(X0,X1,175,36,'#4a5568');for(let k=0;k<53;k++)ipBar(X0+k*17+4,X0+k*17+11,175,36,GREEN);
+  ipBar(X0,X1,322,36,'#4a5568');[400,640,880,1120].forEach(p=>ipBar(p,p+36,322,36,GREEN));
+  ipBar(X0,X1,517,36,'#4a5568');ipBar(330,360,517,36,BLUE);ipBar(360,440,517,36,GREEN);ipBar(690,720,517,36,BLUE);ipBar(720,800,517,36,GREEN);ipBar(1050,1080,517,36,BLUE);ipBar(1080,1160,517,36,GREEN);
+  x.restore();
+  if(u>1.2&&u<8.2)line(cur,150,cur,570,GOLD,2,{a:.8,glow:GOLD});
+  txt('短い間隔で聞くので、すぐ届く。そのぶん電力を使う。',X0,236,16,INK,{al:'left',w:700,a:seg(u,3,3.6)});
+  [418,658,898,1138].forEach((p,k)=>txt('PTW',p,378,15,GREEN,{w:900,a:seg(u,3+k*.8,3.6+k*.8)}));
+  const ca=seg(u,5.4,6);arrow(418,405,658,405,TEAL,{a:ca,lw:2.5});arrow(658,405,418,405,TEAL,{a:ca,lw:2.5});txt('eDRX サイクル（数秒〜約 44 分／約 3 時間）',538,430,15,TEAL,{w:700,a:ca});
+  txt('送信',345,497,14,BLUE,{w:900,a:seg(u,5,5.6)});txt('TAU',705,497,14,BLUE,{w:900,a:seg(u,5.8,6.4)});[400,760,1120].forEach((p,k)=>txt('T3324',p,574,14,GREEN,{w:900,a:seg(u,5+k*.8,5.6+k*.8)}));
+  txt('PSM（EMM-REGISTERED のまま、ページングに応答しない）',X0,600,16,INK,{al:'left',w:700,a:seg(u,6.4,7)});txt('T3412（拡張値）で周期が決まる',X0,626,15,DIM,{al:'left',w:700,a:seg(u,7,7.6)});
+  const m1=seg(u,8.6,9.2);if(m1>0){arrow(520,290,520,320,RED,{a:m1,lw:3});txt('下りデータの到着',520,278,15,RED,{w:900,a:m1});txt('→ 次の PTW まで待つ',720,300,15,RED,{al:'left',w:900,a:seg(u,9.6,10.2)})}
+  const m2=seg(u,11,11.6);if(m2>0){arrow(560,480,560,515,RED,{a:m2,lw:3});txt('下りデータの到着 → 呼べない',560,468,15,RED,{w:900,a:m2});txt('端末が次に起きる（T3412 満了の TAU など）まで待つ',X0+470,626,15,RED,{al:'left',w:900,a:seg(u,12,12.6)})}
+  pill('データを送るのが端末側なら、PSM 中でも起きて送れる（上りは自由、下りは待つ）',640,676,GOLD,{a:seg(u,13.4,14),size:17});txt('時間の目盛りは正確ではありません',1244,706,13,DIM,{al:'right',w:700})},'road');
+cap(.5,7.6,'緑が、網から呼べる時間。灰色は眠っている時間。通常は短い間隔で聞くので、すぐ届くが電力を使う。');cap(7.9,12.5,'eDRXは、聞く窓を間引く。PSMは、受信を止める。そのあいだにデータが来ると、待たされる。');cap(12.8,15.5,'逆に、端末から送るのは自由。上りは自由、下りは待つ。');ev(1.2,'tick');ev(8.6,'no');ev(11,'no');ev(13.4,'ok');
+
+scene(12,'データが来たのに、端末は眠っている',TAGI,(u,d,t)=>{bgPlant(t);
+  const N=[[170,'S-GW','中継の装置',BLUE],[640,'MME','登録の係',GOLD],[1110,'端末','眠っている',TEAL]];N.forEach((n,i)=>ipNode(n[0],200,200,100,n[1],n[3],seg(u,.3+i*.3,.9+i*.3),{sub:n[2],glow:i===2&&u>5.5}));
+  ipDev(1110,150,46,TEAL,seg(u,.6,1.2),.7);zz(1130,145,u,seg(u,.6,1.2));
+  line(270,200,540,200,DIM,2,{dash:[4,8]});line(740,200,1010,200,DIM,2,{dash:[4,8]});
+  if(u>1.4)txt('下りデータが届いた',170,300,17,RED,{w:900,a:seg(u,1.4,2)});
+  if(u>2&&u<4.2)packet([[270,200],[540,200]],seg(u,2,4.2),'Downlink Data Notification',BLUE,{size:15});
+  if(u>4.8&&u<6.6)packet([[740,200],[1010,200]],seg(u,4.8,6.6),'ページング',GOLD,{size:15});
+  if(u>6.6){txt('✕',875,200,46,RED,{w:900,a:seg(u,6.6,7)});txt('呼べない',875,246,17,RED,{w:900,a:seg(u,6.6,7)})}
+  if(u>7.2&&u<9.2)packet([[540,200],[270,200]],seg(u,7.2,9.2),'その旨を返す',RED,{size:15});
+  txt('S-GW のバッファの扱いを調整',170,330,16,BLUE,{w:900,a:seg(u,9.2,9.8)});
+  const C=[['eDRX の睡眠中',['MME は、PTW に合わせてページングを送る','睡眠中は、次の PTW まで待つ'],TEAL,2.4],['PSM 中',['端末が次に起きるまで待つ','（T3412 満了の TAU など）'],GOLD,3.4]];
+  C.forEach((c,i)=>{const a=seg(u,c[3],c[3]+.6);card(100+i*600,400,480,150,c[2],a,0);txt(c[0],130+i*600,440,24,c[2],{al:'left',w:900,a});txt(c[1][0],130+i*600,486,17,INK,{al:'left',w:700,a});txt(c[1][1],130+i*600,516,17,INK,{al:'left',w:700,a})});
+  pill('端末から送るなら、PSM 中でも起きて送れる。待たされるのは下りだけ',640,630,GREEN,{a:seg(u,10,10.6),size:18})},'tense');
+cap(.5,7,'中継の装置に、下りのデータが届く。登録の係に知らせるが、端末は眠っていて、呼び出しは届かない。');cap(7.3,11.5,'係は、その旨を中継の装置に返す。データは、端末が起きるまで待つことになる。');ev(2,'whoosh');ev(4.8,'whoosh');ev(6.6,'no');ev(7.2,'tick');
+
+scene(13,'眠る時間は、端末が頼み、網が決める',TAGI,(u,d,t)=>{bgPlant(t);ipNode(170,190,240,110,'端末',TEAL,seg(u,.3,.9),{sub:'要求を出す'});ipNode(1110,190,240,110,'MME',GOLD,seg(u,.3,.9),{sub:'値を確定する'});
+  arrow(300,160,980,160,TEAL,{a:seg(u,1,1.6),lw:3});txt('Attach／TAU Request',640,118,18,TEAL,{w:900,a:seg(u,1,1.6)});txt('T3324 と T3412 の拡張値（PSM）／ eDRX のサイクルと PTW',640,138,15,INK,{w:700,a:seg(u,1.6,2.2)});
+  arrow(980,225,300,225,GOLD,{a:seg(u,4.4,5),lw:3});txt('Accept：確定した値を返す（網が要求を変えることがある）',640,252,16,GOLD,{w:700,a:seg(u,4.4,5)});
+  if(u>1.6&&u<4)packet([[300,160],[980,160]],seg(u,1.6,4),'',TEAL);if(u>5&&u<7)packet([[980,225],[300,225]],seg(u,5,7),'',GOLD);
+  txt('最大値の目安',640,318,22,GREEN,{w:900,a:seg(u,6.6,7.2)});
+  const V=[['PSM：T3324（Active Time）',['最大 186 分'],TEAL],['PSM：T3412 の拡張値',['最大およそ 413 日'],TEAL],['eDRX サイクル',['LTE-M：約 43.7 分（2621.44 秒）','NB-IoT：約 2.9 時間（10485.76 秒）'],GOLD],['PTW（聞く時間）',['LTE-M：1.28 秒刻みで最大 20.48 秒','NB-IoT：2.56 秒刻みで最大 40.96 秒'],GOLD]];
+  V.forEach((v,i)=>{const a=seg(u,7+i*.8,7.6+i*.8),px=60+(i%2)*600,py=350+Math.floor(i/2)*135;card(px,py,560,115,v[2],a,0);txt(v[0],px+24,py+30,21,v[2],{al:'left',w:900,a});v[1].forEach((s,k)=>txt(s,px+24,py+66+k*26,17,INK,{al:'left',w:700,a}))});
+  pill('PTW とサイクルは別。待ち時間の最大はサイクル、聞く時間が PTW',640,650,GREEN,{a:seg(u,11,11.6),size:18})},'cool');
+cap(.5,6.8,'端末は、登録のときに、眠る時間を頼む。網は、確定した値を返す。網が、頼みを変えることもある。');cap(7.1,12.5,'値の最大の目安がこれだ。待ち時間の最大はサイクルで、聞く時間がPTW。この2つは別物である。');ev(1.6,'whoosh');ev(5,'whoosh');for(let i=0;i<4;i++)ev(7+i*.8,'tick');
+
+scene(11,'眠りすぎると、網は忘れる',TAGI,(u,d,t)=>{bgPlant(t);
+  const B=[['T3412（拡張値）','周期を決める',TEAL],['Mobile Reachable Timer','既定は T3412 より 4 分長い',GOLD],['Implicit Detach タイマー','上のタイマーが満了すると始まる',BLUE],['暗黙の Detach','それも満了すると',RED]];
+  B.forEach((b,i)=>{const a=out(seg(u,.4+i*1.1,1+i*1.1)),px=40+i*310,k=seg(u,1.2+i*1.1,2.2+i*1.1);card(px,130,262,130,b[2],a,0);txt(b[0],px+131,172,i===1||i===2?18:21,b[2],{w:900,a});txt(b[1],px+131,206,14,INK,{w:700,a});rr(px+24,230,214,10,5,{fill:'#253044',a});rr(px+24,230,214*k,10,5,{fill:b[2],a});if(i<3)arrow(px+266,195,px+306,195,DIM,{a,lw:3})});
+  txt('MME の側の持ち方',1200,110,15,DIM,{al:'right',w:700,a:seg(u,.4,1)});
+  txt('「着信できない」ときは、順に見る',60,330,22,GOLD,{al:'left',w:900,a:seg(u,5,5.6)});
+  [['PSM 中ではないか'],['eDRX の睡眠中ではないか'],['MME が暗黙の Detach にしていないか']].forEach((r,i)=>{const a=seg(u,5.6+i*1,6.2+i*1);card(60,360+i*72,700,58,GOLD,a,0);big(String(i+1),96,389+i*72,26,GOLD,a);txt(r[0],140,389+i*72,21,INK,{al:'left',w:900,a})});
+  const p=seg(u,9,9.6);card(800,360,420,130,GREEN,p,0);txt('PSM は電源 OFF ではない',1010,400,21,GREEN,{w:900,a:p});txt('EMM-REGISTERED のまま、',1010,440,17,INK,{w:700,a:p});txt('呼べないだけ',1010,466,17,INK,{w:700,a:p});
+  pill('原因は、機器の故障とは限らない',640,600,RED,{a:seg(u,8.6,9.2),size:19})},'tense');
+cap(.5,5,'網の係は、端末が眠っていても、登録を覚えている。ただしタイマーが切れると、暗黙に忘れてしまう。');cap(5.3,10.5,'着信できない原因は、故障とは限らない。PSM中、eDRXの睡眠中、暗黙のDetachの3つを、順に見る。');ev(1.2,'tick');ev(2.3,'tick');ev(3.4,'tick');ev(4.5,'no');
+
+scene(13,'小さなデータを、軽く運ぶ',TAGI,(u,d,t)=>{bgPlant(t);
+  const Rw=[['通常の LTE',['データを送るたびに、Service Request、','無線ベアラ（DRB）の確立、','S1-U の経路付けが必要'],['数十バイトの送信のために、','これは重い手順'],RED,'S-GW'],['制御プレーン最適化',['データを NAS（ESM DATA TRANSPORT）に','載せ、MME 経由で運ぶ。','DRB も S1-U も作らない'],['向く：ごく小さなデータ、まれな送信','代償：MME のデータ処理の負荷が上がる'],TEAL,'MME'],['ユーザープレーン最適化',['RRC 接続を一時停止（suspend）して','コンテキストを保持。再開（resume）で','Service Request を省く'],['向く：送受信が時々ある機器','（ある程度の量や頻度）','代償：基地局が、停止中のコンテキストを','持ち続ける'],GOLD,'']];
+  Rw.forEach((r,i)=>{const y=100+i*152,a=out(seg(u,.4+i*3,1+i*3));card(50,y,1180,138,r[3],a,0);txt(r[0],80,y+30,22,r[3],{al:'left',w:900,a});r[1].forEach((s,k)=>txt(s,80,y+64+k*22,15,INK,{al:'left',w:700,a}));
+    r[2].forEach((s,k)=>txt(s,900,y+30+k*24,15,i===0?RED:INK,{al:'left',w:700,a:a*seg(u,1.8+i*3,2.4+i*3)}));
+    const nx=[600,720,840];ipNode(nx[0],y+69,86,40,'端末',DIM,a,{size:15});ipNode(nx[1],y+69,86,40,'基地局',DIM,a,{size:15});if(r[4])ipNode(nx[2],y+69,86,40,r[4],DIM,a,{size:15});
+    line(643,y+69,677,y+69,DIM,2,{a});if(r[4])line(763,y+69,797,y+69,DIM,2,{a});
+    const g0=1.4+i*3,q=seg(u,g0,g0+1.8);
+    if(i===0){if(q>0&&q<1)packet([[643,y+69],[677,y+69],[797,y+69]],q,'',RED);['①','②','③'].forEach((c,k)=>txt(c,[620,720,820][k],y+104,16,RED,{w:900,a:a*seg(u,g0+.3+k*.5,g0+.8+k*.5)}))}
+    if(i===1&&q>0&&q<1)packet([[643,y+69],[677,y+69],[797,y+69]],q,'',TEAL);
+    if(i===2){const s=seg(u,g0,g0+.8),rs=seg(u,g0+1.4,g0+2.2);if(s>0)pill('停止',660,y+106,GOLD,{a:s*(1-rs),size:14});if(rs>0)pill('再開',780,y+106,GREEN,{a:rs,size:14})}});
+  pill('数十バイトのために、重い手順を毎回通らない',640,632,GREEN,{a:seg(u,10,10.6),size:19})},'bright');
+cap(.5,5.6,'通常のLTEは、送るたびに重い手順が要る。数十バイトの送信には重すぎる。そこで、2つの最適化がある。');cap(5.9,12.5,'1つは、データを制御の手紙に載せて、MME経由で運ぶ。もう1つは、接続を停止して取っておき、再開で手順を省く。それぞれに代償がある。');ev(1.4,'tick');ev(4.4,'tick');ev(7.4,'tick');ev(10,'ok');
+
+scene(12,'IPを使わずに運ぶ ＝ NIDD',TAGI,(u,d,t)=>{bgPlant(t);
+  pill('IP のヘッダの重さは、多くの IoT 機器には無駄',640,110,GOLD,{a:seg(u,.4,1),size:19});
+  const XS=[150,470,790,1110],W=190;
+  const Rw=[[210,'4G',[['機器',TEAL],['MME',GOLD],['SCEF',BLUE]],[['非 IP の','PDN 接続'],['T6a','（Diameter）'],['API（T8）','']],1.2],[390,'5G',[['機器',TEAL],['SMF',GOLD],['NEF',BLUE]],[['Unstructured','PDU セッション'],['N29',''],['','']],4.4]];
+  Rw.forEach((r,i)=>{const a0=seg(u,r[4]-.6,r[4]);txt(r[1],44,r[0]-58,22,i?GREEN:GOLD,{al:'left',w:900,a:a0});
+    r[2].forEach((n,k)=>ipNode(XS[k],r[0],W,86,n[0],n[1],a0));
+    for(let k=0;k<2;k++){const b=seg(u,r[4]+k*1.1,r[4]+.6+k*1.1),x1=XS[k]+W/2+6,x2=XS[k+1]-W/2-6;arrow(x1,r[0],x2,r[0],DIM,{a:b,lw:3});txt(r[3][k][0],(x1+x2)/2,r[0]-32,14,INK,{w:700,a:b});txt(r[3][k][1],(x1+x2)/2,r[0]-16,14,INK,{w:700,a:b})}
+    const q=seg(u,r[4]+2.2,r[4]+4.2);if(q>0&&q<1)packet([[XS[0]+W/2,r[0]],[XS[1]-W/2,r[0]],[XS[1]+W/2,r[0]],[XS[2]-W/2,r[0]]],q,'',i?GREEN:GOLD)});
+  ipNode(XS[3],300,200,230,'アプリケーション',DIM,seg(u,1,1.6),{size:19});arrow(XS[2]+W/2+6,210,XS[3]-100-4,250,DIM,{a:seg(u,3.4,4),lw:3});arrow(XS[2]+W/2+6,390,XS[3]-100-4,350,DIM,{a:seg(u,6.6,7.2),lw:3});
+  pill('監視イベント：PSM 中の機器が「いつ届くようになったか」を知らせる',640,540,TEAL,{a:seg(u,8,8.6),size:18});pill('レート制御：コアを守るため、機器ごとの送信回数を制限する',640,596,GOLD,{a:seg(u,9.6,10.2),size:18});
+  txt('SCEF／NEF：機器の情報を、アプリに公開する窓口の機能',640,652,16,DIM,{w:700,a:seg(u,10.6,11.2)})},'cool');
+cap(.5,6,'4Gでは、非IPの道でデータを運び、SCEFを通してアプリに渡す。5Gでは、SMFとNEFの間を運ぶ。');cap(6.3,11.5,'SCEFやNEFは、PSM中の機器がいつ届くようになったかを、アプリに知らせることもできる。送る回数の制限もある。');ev(1.2,'tick');ev(4.4,'tick');ev(8,'ping');ev(9.6,'ok');
+
+scene(12,'運用で気をつけること',TAGI,(u,d,t)=>{bgPlant(t);
+  const C=[['PSM の同期',['多数の機器が同じ時刻に起きると、','シグナリングが急増する','→ 周期を、機器ごとにずらす'],RED],['3つが一致しているか',['網（MME）の設定、加入データ、','端末の能力のすべてで決まる','網が値を変える、対応しないこともある'],GOLD],['着信のある用途',['「いつまでに届けばよいか」から、','eDRX や PSM の値を決める','（到達遅延が、設計の起点）'],TEAL],['ローミング',['訪問網が PSM／eDRX／CIoT に','対応していないと、期待した省電力にならず、','機器の電池が減る'],BLUE]];
+  C.forEach((c,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=60+(i%2)*600,py=130+Math.floor(i/2)*210;card(px,py,560,185,c[2],a);txt(c[0],px+30,py+40,26,c[2],{al:'left',w:900,a});c[1].forEach((s,k)=>txt(s,px+30,py+86+k*30,17,INK,{al:'left',w:700,a}))});
+  txt('PSM と eDRX の値は、機器まかせにしない',640,590,24,INK,{w:900,a:seg(u,9,9.8),glow:GREEN})},'road');
+cap(.5,6,'運用では、まず同期に注意する。多数の機器が同じ時刻に起きると、信号が急増する。周期は機器ごとにずらす。');cap(6.3,11.5,'網と契約と端末の設定がそろっているか。着信が要る用途は、必要な到達遅延から値を決める。ローミングでは電池が減ることもある。');for(let i=0;i<4;i++)ev(.6+i*2,'tick');
+
+scene(14,'',TAGI,(u,d,t)=>{endcard(u,t,'眠る時間を、網と約束する。','IoTの省電力：電池を守る代わりに、呼べない時間を設計する')},'bright');
+cap(.8,6.5,'眠る時間の長さは、「いつまでに届けばよいか」から決める。');ev(2,'big');
+
+const DUR=_T;window.DUR=DUR;CH.sort((a,b)=>a[0]-b[0]);
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1],u=t-s[0],d=s[1]-s[0];x.save();s[2](u,d,t);x.restore();
+  if(s[4])txt(s[4][0],W-56,40,14,s[4][1],{al:'right',w:700,a:.75});
+  const DOM=window.DOMUI;if(DOM){DOM.h.textContent=s[3]||' ';const c=CAP.find(c=>t>=c[0]&&t<c[1]),v=c?c[2]:'';if(DOM.c.textContent!==v)DOM.c.textContent=v}
+  if(window.FSCAP){const c=CAP.find(c=>t>=c[0]&&t<c[1]);if(c){const al=win(t,c[0],c[1],.3);let size=30;while(tw(c[2],size,700)>1120&&size>18)size--;const w=tw(c[2],size,700)+64;rr(640-w/2,648,w,58,16,{fill:'rgba(3,7,14,.84)',a:al});txt(c[2],640,678,size,INK,{w:700,a:al})}}
+  const f=1-fade(u,d);if(f>0){x.fillStyle=`rgba(0,0,0,${f})`;x.fillRect(0,0,W,H)}}
+window.render=render;window.SCENES=SC.map(s=>[s[0],s[1]]);
+
+</script>
+<script>
+window.SND=(function(){
+const S={on:true,vo:true,ctx:null,pad:null,jv:null};
+function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{S.ctx=new C()}catch(e){return null}S.master=S.ctx.createGain();S.master.gain.value=S.on?.9:0;S.master.connect(S.ctx.destination)}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
+function tone(f,dur,o={}){const c=S.ctx;if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol||.12;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);os.connect(g);g.connect(S.master);os.start(t0);os.stop(t0+dur+.05)}
+let nb=null;function noise(dur,f1,f2,vol,at=0){const c=S.ctx;if(!c)return;if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t0=c.currentTime+at,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f);f.connect(g);g.connect(S.master);src.start(t0);src.stop(t0+dur+.05)}
+const FX={
+ tick(){tone(1400,.05,{type:'square',vol:.03})},
+ buzz(){tone(110,.9,{type:'sawtooth',vol:.03});tone(220,.9,{type:'sawtooth',vol:.02})},
+ ding(){tone(1568,.9,{vol:.1});tone(2349,.7,{vol:.05})},
+ ok(){[659,880,1319].forEach((f,i)=>tone(f,.5,{at:i*.09,vol:.1}))},
+ big(){[523,659,784,1047].forEach((f,i)=>tone(f,.9,{at:i*.1,vol:.11,type:'triangle'}))},
+ thud(){tone(140,.25,{to:45,vol:.3});noise(.12,900,200,.12)},
+ press(){tone(190,.09,{to:80,vol:.14});noise(.05,3000,1500,.05)},
+ click(){noise(.04,4000,2500,.12);tone(900,.05,{vol:.05,at:.03})},
+ whoosh(){noise(.7,300,2600,.12)},
+ down(){noise(1.6,2600,200,.1);tone(900,1.6,{to:160,vol:.04})},
+ up(){tone(523,.14,{vol:.08});tone(784,.2,{vol:.08,at:.1})},
+ dn(){tone(784,.14,{vol:.08});tone(523,.2,{vol:.08,at:.1})},
+ blip(){tone(1175,.08,{vol:.06,type:'triangle'})},
+ ping(){tone(1760,.5,{vol:.035})},
+ start(){tone(70,.9,{to:140,type:'sawtooth',vol:.06});noise(.9,200,900,.05)},
+ wake(){[440,554,659,880].forEach((f,i)=>tone(f,.35,{at:i*.07,vol:.1,type:'triangle'}))},
+ alarm(){for(let i=0;i<4;i++){tone(988,.2,{at:i*.5,type:'square',vol:.07});tone(740,.2,{at:i*.5+.25,type:'square',vol:.07})}},
+ drop(){tone(440,.7,{to:180,vol:.1,type:'triangle'})},
+ no(){tone(220,.18,{type:'square',vol:.07});tone(165,.3,{type:'square',vol:.07,at:.18})}
+};
+function chord(t){let c=CH[0];for(const q of CH)if(t>=q[0])c=q;return c||[0,[130.8,196,329.6,392],'']}
+function padOn(t){const c=S.ctx;if(!c||S.pad)return;const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.05,c.currentTime+1.2);const os=chord(t)[1].map((fr,i)=>{const o=c.createOscillator();o.type=i%2?'sine':'triangle';o.frequency.value=fr;o.detune.value=(i-1.5)*5;o.connect(f);o.start();return o});f.connect(g);g.connect(S.master);S.pad={g,os}}
+function padOff(){const c=S.ctx,p=S.pad;if(!c||!p)return;S.pad=null;p.g.gain.cancelScheduledValues(c.currentTime);p.g.gain.setTargetAtTime(.0001,c.currentTime,.08);p.os.forEach(o=>o.stop(c.currentTime+.6))}
+const SAY=(window.SAYX||[]).concat([['VoLTE','ボルテ'],['eSIM','イーシム'],['eUICC','イーユーアイシーシー'],['MQTT','エムキューティーティー'],['SMS','エスエムエス'],['LTE','エルティーイー'],['IMS','アイエムエス'],['MNO','エムエヌオー'],['CMP','シーエムピー'],['APN','エーピーエヌ'],['DNS','ディーエヌエス'],['IP','アイピー'],['4G','フォージー'],['5G','ファイブジー'],['3G','スリージー'],['Ki','ケーアイ'],['「',''],['」','']]);
+const syn=window.speechSynthesis;
+function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
+if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
+function speak(txt){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of SAY)s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=1.15;u.volume=1;syn.speak(u)}catch(e){}}
+function hush(){try{syn&&syn.cancel()}catch(e){}}
+let lastStep=-1;
+return {S,hasVoice:()=>!!syn,
+ start(t){ac();if(syn){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}voices()}padOn(t);lastStep=Math.floor(t*2)},
+ stop(){padOff();hush()},seek(){hush()},
+ frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
+  for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
+  const st=Math.floor(t*2);if(st!==lastStep){lastStep=st;if(cur[2]==='pulse'){if(st%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][st%8]]*2;if(st%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2])},
+ setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
+ setVo(v){S.vo=v;if(!v)hush()}};
+})();
+
+</script>
+<script>
+(function(){const D=window.DUR,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
+let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
+function show(){render(!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01));bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D)}
+function loop(now){if(!playing)return;const pt=t;t+=Math.min(.1,(now-last)/1000);last=now;SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}show();if(playing)requestAnimationFrame(loop)}
+function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing;big.textContent=t>=D?'↻':'▶'}
+function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
+pp.onclick=toggle;big.onclick=toggle;cv.onclick=toggle;
+bar.oninput=()=>{t=+bar.value;SND.seek();show();ui()};
+const snd=document.getElementById('snd'),vo=document.getElementById('vo'),vst=document.getElementById('vst');
+snd.onclick=()=>{const v=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',v);snd.textContent=v?'♪ 音 ON':'♪ 音 OFF';SND.setOn(v)};
+vo.onclick=()=>{const v=vo.getAttribute('aria-pressed')!=='true';vo.setAttribute('aria-pressed',v);vo.textContent=v?'読み上げ ON':'読み上げ OFF';SND.setVo(v)};
+if(!SND.hasVoice()){vo.disabled=true;vo.setAttribute('aria-pressed','false');vo.textContent='読み上げ 不可';vst.textContent='この画面では端末の読み上げが使えません'}
+function setFs(v){st.classList.toggle('fsx',v);window.FSCAP=v;document.documentElement.style.overflow=v?'hidden':'';show()}
+function fsToggle(){const v=!st.classList.contains('fsx');setFs(v);try{if(v){if(st.requestFullscreen)st.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.getElementById('fs').onclick=document.documentElement.classList.contains('embed')?()=>{try{window.open(location.pathname,'_blank')}catch(e){}}:fsToggle;document.getElementById('fsx').onclick=fsToggle;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.classList.contains('fsx'))setFs(false)});
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'&&e.code==='Space'){e.preventDefault();toggle()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;SND.stop();ui()}});
+t=reduce?3:0;show();ui();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);
+})();
+
+</script>
+<script defer src="../analytics.js"></script>
+</body></html>
