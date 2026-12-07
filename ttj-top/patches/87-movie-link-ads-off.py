@@ -6,7 +6,7 @@
 from helpers import rep
 
 OLD = 'EOhdYILjhJM'
-NEW = 'yX0aIRn-rfo'
+NEW = 'u1Mm9lV96VI'   # 2026-12-07 に作者が差し替え（その前は yX0aIRn-rfo）
 
 
 def apply(s):
