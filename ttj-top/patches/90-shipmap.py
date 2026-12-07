@@ -15,6 +15,7 @@ CSS = r'''<style id="ttj-v50-shipmap">
 .ship::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
   background:repeating-linear-gradient(0deg,var(--df-line) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,var(--df-line) 0 1px,transparent 1px 24px)}
 .ship-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ship-name{position:absolute;left:8px;bottom:6px;z-index:1;font-family:var(--df-font-mono);font-size:10px;line-height:1.2;letter-spacing:.14em;color:var(--df-text-dim);white-space:nowrap;pointer-events:none}
 .ship-svg path{vector-effect:non-scaling-stroke;fill:none;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
 .ship-svg .sv-hull{fill:var(--df-void);stroke:var(--df-line-strong);stroke-width:1.2}
 .ship-svg .sv-inner{stroke:var(--df-line);stroke-dasharray:3 3}
@@ -165,6 +166,8 @@ JS = r'''<script id="ttj-v50-shipmap-js">
     box.setAttribute('aria-label', '館内の見取り図。区画を選ぶと、下に案内が出ます');
     box.appendChild(drawSvg());
     var scan = document.createElement('div'); scan.className = 'ship-scan'; scan.setAttribute('aria-hidden', 'true'); box.appendChild(scan);
+    // 船の名前の小さな銘板（作者の指示 2026-12-07。名前だけを小さく。船の形・区画は独自のまま）
+    var nm = document.createElement('div'); nm.className = 'ship-name'; nm.textContent = '宇宙船 バグズ5号'; box.appendChild(nm);
     var made = [];
     CELLS.forEach(function(c){
       var s = null;
