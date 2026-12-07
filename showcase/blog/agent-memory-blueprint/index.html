@@ -141,6 +141,7 @@ td .en,li .en{margin-top:6px}
 <h2 class="en">The Four Layers of Memory: Why the “Morning Handover” Must Stay Small</h2>
 <p class="ja">Anthropicは、エージェントの記憶を役割の異なる4つの層に整理している。人間の職場に置き換えると、驚くほど腑に落ちる。</p>
 <p class="en">Anthropic organizes agent memory into four layers with different roles. Map them onto a human workplace, and they click into place with surprising ease.</p>
+<figure><img src="img/model-3d.webp" alt="記憶の棚の3Dモデル" style="width:100%;height:auto;border-radius:12px"><figcaption><span class="ja">図1：記憶の棚の3Dモデル。層ごとにファイルを整理する小さなロボットと、オフライン整理（dreaming）を表す金の「Z」。本記事の4層構造を棚に見立てた</span><span class="en">Figure 1: A 3D model of the memory shelves — a small robot filing cards layer by layer, with golden “Z”s for the offline consolidation (dreaming). The article’s four layers, as shelves.</span></figcaption></figure>
 <figure>
 <svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="エージェント記憶の4層地層図。下にトランスクリプト、上に注入コンテキスト、右にdreamingの働き">
 <g font-family="sans-serif">
@@ -174,7 +175,7 @@ td .en,li .en{margin-top:6px}
 <text x="658" y="288" font-size="10.5" fill="#5A6A7D" text-anchor="middle">原典と照合しながら</text>
 <text x="658" y="306" font-size="10.5" fill="#5A6A7D" text-anchor="middle">層の間を往復する</text>
 </g></svg>
-<figcaption><span class="ja">図1：エージェント記憶の4層構造。下の層ほど大きく正確で、最上層の注入コンテキストは「索引」として小さく保たれる。右の dreaming が層の間を行き来して、訂正・構築・昇降格・穴埋めを行う</span><span class="en">Figure 1: The four layers of agent memory. The lower the layer, the larger and more exact it is, while the topmost injected context is kept small as an “index.” On the right, dreaming travels between the layers — correcting, building, promoting and demoting, and filling gaps</span></figcaption>
+<figcaption><span class="ja">図2：エージェント記憶の4層構造。下の層ほど大きく正確で、最上層の注入コンテキストは「索引」として小さく保たれる。右の dreaming が層の間を行き来して、訂正・構築・昇降格・穴埋めを行う</span><span class="en">Figure 2: The four layers of agent memory. The lower the layer, the larger and more exact it is, while the topmost injected context is kept small as an “index.” On the right, dreaming travels between the layers — correcting, building, promoting and demoting, and filling gaps</span></figcaption>
 </figure>
 <p class="ja">この中で、もっとも扱いがデリケートなのが最上層の 注入コンテキスト だ。</p>
 <p class="en">Of these, the most delicate to handle is the topmost layer, the injected context.</p>
@@ -260,7 +261,7 @@ td .en,li .en{margin-top:6px}
 <text x="380" y="342" font-size="13" font-weight="bold" fill="#131A2E" text-anchor="middle">変わったのはモデルの知能ではなく、書き込みのルール</text>
 <text x="380" y="366" font-size="11.5" fill="#5A6A7D" text-anchor="middle">（数字はAnthropicの自社評価、Harvey LABの契約タスク）</text>
 </g></svg>
-<figcaption><span class="ja">図2：「72%→100%」のBefore／After。複数エージェントの同時書き込みによる上書き事故（57件中41件）を、「1契約1ページ・1エージェント・条項は一字一句引用」で解消した（Anthropicの自社評価）</span><span class="en">Figure 2: Before and after the “72% → 100%.” The overwrite accident caused by multiple agents writing simultaneously (41 of 57 facts) was eliminated by “one page per contract, one agent per page, clauses quoted verbatim” (Anthropic’s in-house evaluation)</span></figcaption>
+<figcaption><span class="ja">図3：「72%→100%」のBefore／After。複数エージェントの同時書き込みによる上書き事故（57件中41件）を、「1契約1ページ・1エージェント・条項は一字一句引用」で解消した（Anthropicの自社評価）</span><span class="en">Figure 3: Before and after the “72% → 100%.” The overwrite accident caused by multiple agents writing simultaneously (41 of 57 facts) was eliminated by “one page per contract, one agent per page, clauses quoted verbatim” (Anthropic’s in-house evaluation)</span></figcaption>
 </figure>
 <p class="ja">この設計変更によって共有テーブルの上書き事故は消え、採点基準の100%を満たした。72%→100%は「魔法のアルゴリズム」ではなく、複数人で同じExcelファイルを同時編集してデータを消し合っていた現場に、ちゃんとしたファイル分割ルールを入れた勝利なのである。</p>
 <p class="en">With this design change, the shared table’s overwrite accidents disappeared, and the rubric was fulfilled at 100%. The 72% → 100% was not a “magic algorithm.” It was the victory of bringing a proper file-splitting rule to a workplace where several people had been simultaneously editing the same Excel file and erasing each other’s data.</p>
