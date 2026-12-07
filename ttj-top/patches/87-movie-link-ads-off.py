@@ -21,4 +21,11 @@ def apply(s):
     s = rep(s, '新時代旅客ドライバー（UVER）の仕事を新しいタブで開く', 'JapanUber黎明期を新しいタブで開く', count=2, label='87-hire-aria')
     s = rep(s, '新時代旅客ドライバー（UVER）の仕事 ↗', 'JapanUber黎明期 ↗', count=3, label='87-hire-name')
     assert 'UVER' not in s, '[87] UVER の表記が残っている'
+    # (4) CG の節の「おまけ：映像版『7つのブレーキ』全編版」の 1 行を外す（作者の指示 2026-12-07 夜）
+    a = s.find('<p class="cgf-bonus">')
+    assert a >= 0 and s.count('<p class="cgf-bonus">') == 1, '[87] cgf-bonus の行が 1 つではない'
+    b = s.index('</p>', a) + len('</p>')
+    assert b - a < 900, '[87] cgf-bonus の行が長すぎる（閉じタグの取り違え）'
+    s = s[:a] + s[b:]
+    assert 'yX0aIRn-rfo' not in s, '[87] 外した動画の id が残っている'
     return s
