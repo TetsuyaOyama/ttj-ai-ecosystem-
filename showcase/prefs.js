@@ -39,7 +39,11 @@
   var RXS = [
     [/^(<b>)?読了 (\d+) \/ (\d+) 章(<\/b>)?(?:（公開済みの章が対象。準備中 (\d+) 章）|（公開済み (\d+) 章・準備中 (\d+) 章）)?$/, function (m) {
       return (m[1] || '') + 'Read ' + m[2] + ' / ' + m[3] + ' chapters' + (m[4] || '') + (m[5] !== undefined ? ' (published chapters only; ' + m[5] + ' in preparation)' : m[6] !== undefined ? ' (' + m[6] + ' published · ' + m[7] + ' in preparation)' : ''); }],
+    [/^<b>(正解|不正解（正解は (.)）|未回答（正解は (.)）)<\/b>([\s\S]*)$/, function (m) {
+      var s = T['\u0001' + m[4]]; if (s == null) return null;
+      return '<b>' + (m[1] === '正解' ? 'Correct' : m[1].charAt(0) === '不' ? 'Incorrect (the answer is ' + m[2] + ')' : 'Unanswered (the answer is ' + m[3] + ')') + '</b>' + s; }],
     [/^読了 (\d+) \/ (\d+)$/, function (m) { return 'Read ' + m[1] + ' / ' + m[2]; }],
+    [/^読了 (\d+)\/(\d+)$/, function (m) { return 'Read ' + m[1] + '/' + m[2]; }],
     [/^読了 (\d+) 章$/, function (m) { return 'Read ' + m[1] + ' chapters'; }],
     [/^(.+)：(\d+) 件を採点済み（(\d+) \/ (\d+) 問正解）$/, function (m) { return lab(m[1]) + ': ' + m[2] + ' graded (' + m[3] + ' / ' + m[4] + ' correct)'; }],
     [/^(.+)：まだ受けていません$/, function (m) { return lab(m[1]) + ': not taken yet'; }],
@@ -57,6 +61,16 @@
     if (HAS(T, k)) return T[k];
     if (HAS(COMMON, k)) return COMMON[k];
     for (var i = 0; i < RXS.length; i++) { var m = k.match(RXS[i][0]); if (m) return RXS[i][1](m); }
+    var ns = [], tp = k.replace(/\d[\d,]*(?:\.\d+)?/g, function (x) { ns.push(x); return '{' + ns.length + '}'; });
+    if (ns.length || tp !== k) { }
+    if (HAS(T, '\u0002' + tp)) {
+      return T['\u0002' + tp].replace(/\{(\d+)(?:\*(\d+))?\}/g, function (all, n, mul) {
+        var s = ns[n - 1]; if (s == null) return all;
+        if (!mul) return s;
+        var v = Math.round(parseFloat(s.replace(/,/g, '')) * mul * 100) / 100;
+        return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      });
+    }
     return null;
   }
   function attrs(el) {
