@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博士号は本当に「終わった」のか？ AIが書き、AIが絶賛する全自動研究システム『ScientistTwo』の凄みとツッコミどころ | TTJ Blog 090</title>
+<meta name="description" content="「PhDs are officially cooked」とバズった全自動研究システムScientistTwo（arXivプレプリント）を冷静に解剖。107課題中86件でSOTA超えという数字の裏にある5つの前提――対象はML計算課題のみ、平均+25.2%の裏の中央値+7.7%、審査員もAI、1課題2.5日・3,765ドル――と、それでも笑えない「科学の作法」の閉ループを追う。">
+<meta property="og:title" content="博士号は本当に「終わった」のか？ AIが書き、AIが絶賛する全自動研究システム『ScientistTwo』の凄みとツッコミどころ | TTJ Blog 090">
+<meta property="og:description" content="AIが実験し、論文を書き、AI査読の批判に追加実験で反論する。『博士号は終わった』と騒がれたScientistTwoを、プレプリントという前提と5つの留保つきで検証する。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/scientist-two-autonomous/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#17102B;--hdr2:#3D2A6B;--hdr3:#B98A2F}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 090 · THE AUTONOMOUS SCIENTIST</p>
+<h1><span class="ja">博士号は本当に「終わった」のか？ AIが書き、AIが絶賛する全自動研究システム『ScientistTwo』の凄みとツッコミどころ</span><span class="en">Are PhDs Really "Cooked"? ScientistTwo, the Fully Automated Research System Whose Papers Are Praised by AI Reviewers</span></h1>
+<p class="sub"><span class="ja">AIが問題を受け取り、実験し、論文を書き、AI査読の批判に追加実験で反論する――「博士号は終わった」とバズった全自動研究システムScientistTwoを、プレプリントという前提と5つの留保つきで、冷静に解剖する。</span><span class="en">An AI takes a problem, runs experiments, writes a paper, and answers AI reviewers' criticism with yet more experiments. We calmly dissect ScientistTwo — the fully automated research system behind the viral "PhDs are cooked" post — keeping its preprint status and five major caveats in view.</span></p>
+<p class="meta"><span class="ja">2026年12月8日</span><span class="en">December 8, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">「PhDs are officially cooked（博士号は終わった）」――そんな景気のいい言葉とともに、1つのAI研究システムを紹介するXの投稿（@HowToPrompt__）が19万回以上表示され、タイムラインをざわつかせた。取り上げられたのは、Google Cloud AI ResearchとWaterloo大学のチームが2026年9月17日に発表した論文『ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI』（arXiv:2609.19644）である。</span><span class="en">"PhDs are officially cooked." With that buoyant declaration, a post on X (@HowToPrompt__) introducing an AI research system racked up more than 190,000 views and set timelines buzzing. The system in question comes from a paper published on September 17, 2026 by a team from Google Cloud AI Research and the University of Waterloo: "ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI" (arXiv:2609.19644).</span></p>
+<p><span class="ja">最初に、最も大事な前提をはっきりさせておこう。この論文はarXivに公開されたプレプリントであり、まだ人間の専門家による査読を受けていない。</span><span class="en">First, let us be clear about the most important premise: this paper is a preprint posted on arXiv, and it has not yet undergone peer review by human experts.</span></p>
+<p><span class="ja">SNSの投稿では派手な数字ばかりが踊ったが、論文の中身を丁寧に読むと、そこには「博士号の終わり」と騒ぐには早すぎる重要な留保がいくつも並んでいる。同時に、「どうせいつもの誇大広告だろう」と切り捨てることもできない、自動研究システムとしての決定的な進化も見えてくる。</span><span class="en">The social media post danced with flashy numbers, but a careful reading of the paper reveals a row of important caveats that make talk of "the end of the PhD" far too hasty. At the same time, it also shows a decisive evolution as an automated research system — one that cannot simply be dismissed as another round of hype.</span></p>
+<p><span class="ja">煽りを剥がした先に何が残るのか。検証済みの事実だけを手がかりに、ScientistTwoの実力を冷静に解剖していこう。</span><span class="en">What remains once the hype is stripped away? Using only verified facts as our guide, let us calmly dissect what ScientistTwo can actually do.</span></p>
+<figure><svg viewBox="0 0 760 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ScientistTwoの全自動ループ">
+<rect x="10" y="16" width="160" height="92" rx="8" fill="none" stroke="#B98A2F" stroke-width="2.5"/>
+<text x="90" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">人間が問題を渡す</text>
+<text x="90" y="74" text-anchor="middle" font-size="11.5" fill="currentColor">解くべき課題を設定</text>
+<text x="90" y="93" text-anchor="middle" font-size="10" fill="#8a93a6">A human poses the problem</text>
+<line x1="174" y1="62" x2="188" y2="62" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="186,54 186,70 198,62" fill="#8a93a6"/>
+<rect x="202" y="16" width="162" height="92" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="283" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">① ベースライン確立</text>
+<text x="283" y="74" text-anchor="middle" font-size="11.5" fill="currentColor">人間の最良結果を再現</text>
+<text x="283" y="93" text-anchor="middle" font-size="10" fill="#8a93a6">Baseline establishment</text>
+<line x1="368" y1="62" x2="382" y2="62" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="380,54 380,70 392,62" fill="#8a93a6"/>
+<rect x="396" y="16" width="162" height="92" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="477" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">② 仮説生成</text>
+<text x="477" y="74" text-anchor="middle" font-size="11.5" fill="currentColor">改良のアイデアを提案</text>
+<text x="477" y="93" text-anchor="middle" font-size="10" fill="#8a93a6">Hypothesis generation</text>
+<line x1="562" y1="62" x2="576" y2="62" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="574,54 574,70 586,62" fill="#8a93a6"/>
+<rect x="590" y="16" width="160" height="92" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="670" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">③ 実験</text>
+<text x="670" y="74" text-anchor="middle" font-size="11.5" fill="currentColor">複数データセットで実行</text>
+<text x="670" y="93" text-anchor="middle" font-size="10" fill="#8a93a6">Experiments</text>
+<path d="M283,170 L283,132 L634,132 L634,114" fill="none" stroke="#B3402A" stroke-width="2" stroke-dasharray="5 4"/>
+<polygon points="626,120 642,120 634,108" fill="#B3402A"/>
+<text x="458" y="124" text-anchor="middle" font-size="11" fill="#B3402A">批判を受けたら追加実験へ戻る</text>
+<line x1="706" y1="112" x2="706" y2="156" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="698,154 714,154 706,166" fill="#8a93a6"/>
+<rect x="590" y="170" width="160" height="92" rx="8" fill="none" stroke="#2E7D4F" stroke-width="2"/>
+<text x="670" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">④ アブレーション</text>
+<text x="670" y="228" text-anchor="middle" font-size="11.5" fill="currentColor">部品を外して寄与を検証</text>
+<text x="670" y="247" text-anchor="middle" font-size="10" fill="#8a93a6">Ablation study</text>
+<line x1="586" y1="216" x2="572" y2="216" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="574,208 574,224 562,216" fill="#8a93a6"/>
+<rect x="396" y="170" width="162" height="92" rx="8" fill="none" stroke="#2E7D4F" stroke-width="2"/>
+<text x="477" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">⑤ 論文執筆</text>
+<text x="477" y="228" text-anchor="middle" font-size="11.5" fill="currentColor">結果を論文にまとめる</text>
+<text x="477" y="247" text-anchor="middle" font-size="10" fill="#8a93a6">Paper writing</text>
+<line x1="392" y1="216" x2="378" y2="216" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="380,208 380,224 368,216" fill="#8a93a6"/>
+<rect x="202" y="170" width="162" height="92" rx="8" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<text x="283" y="206" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">⑥ 模擬査読＆リバッタル</text>
+<text x="283" y="228" text-anchor="middle" font-size="11.5" fill="currentColor">AI査読の批判に実験で反論</text>
+<text x="283" y="247" text-anchor="middle" font-size="10" fill="#8a93a6">Simulated review &amp; rebuttal</text>
+<rect x="10" y="170" width="160" height="92" rx="8" fill="none" stroke="#C9A227" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="90" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">完全性チェック内蔵</text>
+<text x="90" y="228" text-anchor="middle" font-size="11" fill="currentColor">再現性・引用の実在・</text>
+<text x="90" y="244" text-anchor="middle" font-size="11" fill="currentColor">コードとの一致を監査</text>
+</svg><figcaption><span class="ja">図1：ScientistTwoの全自動ループ。人間が問題を渡すと、ベースライン確立から模擬査読・リバッタルまでを閉ループで回し、批判を受ければ追加実験に戻る。完全性チェックも内蔵されている。</span><span class="en">Figure 1: ScientistTwo's fully automated loop. Once a human hands over a problem, the system cycles from baseline establishment to simulated review and rebuttal in a closed loop — and returns to additional experiments when criticized. An integrity check is built in.</span></figcaption></figure>
+<h2 class="ja">Xの「博士号は終わった」から抜け落ちた5つの前提</h2><h2 class="en">Five Premises That Fell Out of the "PhDs Are Cooked" Post</h2>
+<p><span class="ja">著者らの報告によれば、ScientistTwoは機械学習のトップ会議（ICLR、ICML、NeurIPS）の採択論文から抽出した107の研究課題に挑み、そのうち86件（80.4%）で人間の最良結果（SOTA）を上回り、86本の論文を自動生成したという。</span><span class="en">According to the authors, ScientistTwo took on 107 research tasks drawn from papers accepted at top machine-learning conferences (ICLR, ICML, NeurIPS), beat the best human results (SOTA) on 86 of them (80.4%), and automatically generated 86 papers.</span></p>
+<p><span class="ja">この数字だけを見れば確かに衝撃的だ。しかし、発端となったXの投稿では、以下の5つの前提がほぼ省略されていた。</span><span class="en">Taken at face value, those numbers are indeed striking. But the X post that started it all omitted almost all of the following five premises.</span></p>
+<h3><span class="ja">前提1：対象は「機械学習の計算課題」だけ</span><span class="en">Premise 1: The Tasks Are Machine-Learning Computation Only</span></h3>
+<p><span class="ja">107の課題はすべて機械学習の計算課題であり、生物学の実験や医療といったウェットラボ（実空間での実験室作業）は一切含まれていない。試験管を振る必要も、試薬の汚染に悩まされる必要もない、完全に計算機の中で完結する領域の話である。デジタルな盤面の上で強いシステムができたからといって、現実世界の実験科学までひとまとめに「終わった」と言うのは飛躍しすぎている。</span><span class="en">All 107 tasks are machine-learning computation problems; none involve wet-lab work — hands-on laboratory experiments in the physical world — such as biology experiments or medicine. There are no test tubes to shake and no reagent contamination to worry about: everything happens entirely inside a computer. Building a strong system on a digital board is no reason to declare the whole of real-world experimental science "cooked" along with it.</span></p>
+<h3><span class="ja">前提2：「平均+25.2%」の裏にある「中央値+7.7%」</span><span class="en">Premise 2: Behind the "Mean +25.2%" Sits a "Median of +7.7%"</span></h3>
+<p><span class="ja">著者らは、人間の最良結果に対する平均の相対改善を+25.2%と報告している。だが、ここで必ず併記すべき数字がある。中央値は+7.7%だ。平均と中央値にこれだけの開きがあるということは、大半の課題では数%台の堅実な上積みにとどまり、一部の課題で出た極端に大きな改善が全体の平均をグイッと引き上げていることを意味する。テストの平均点が跳ね上がったクラスを見たら、大半の生徒は数点しか伸びていなかった、という現象に近い。</span><span class="en">The authors report a mean relative improvement of +25.2% over the best human results. But there is a number that must always be printed alongside it: the median is +7.7%. A gap that large between mean and median means that on most tasks the gains were a solid few percent, while extremely large improvements on a handful of tasks dragged the average upward. It resembles a class whose average test score soars — while most students improved by only a few points.</span></p>
+<h3><span class="ja">前提3：審査員もAI、ベースラインも自前</span><span class="en">Premise 3: The Reviewers Are AI, and the Baselines Are Home-Made</span></h3>
+<p><span class="ja">生成された86本の論文の「質」は、採択済みの人間論文の平均を上回ったと報告されている。ただし、この評価を行ったのは人間の査読者ではなく、AI査読エージェント（ScholarPeerで平均7.5/10・採択率91.9%、Stanford Agentic Reviewerで平均5.7/10・72.1%が合格ライン超え）だ。システム内部で行われる模擬査読もAI同士のやり取りであり、人間の査読を受けたわけではない。さらに、比較対象となった人間の最良結果（ベースライン）自体も、システムが自前で再現したものである。同じ工房のロボットにパンを試食させて「プロ超え」と認定する構造には、一定の割り引きが必要になる。なお、改善幅の算出自体もAIが結果表を読み取る処理に依存しているとの第三者の指摘（longevitydocs）もある。</span><span class="en">The "quality" of the 86 generated papers is reported to exceed the average of accepted human papers. However, that evaluation was performed not by human reviewers but by AI review agents (ScholarPeer: 7.5/10 on average, 91.9% acceptance; Stanford Agentic Reviewer: 5.7/10 on average, 72.1% above the acceptance threshold). The simulated peer review inside the system is likewise an exchange between AIs — the papers have not undergone human peer review. Moreover, the human best results (baselines) used for comparison were themselves reproduced in-house by the system. A structure in which the same workshop's robot taste-tests the bread and certifies it "better than the pros" deserves a certain discount. A third-party analysis (longevitydocs) also notes that the improvement figures themselves were extracted by AI parsing of the result tables.</span></p>
+<h3><span class="ja">前提4：1課題あたり約2.5日・約3,765ドルのコスト</span><span class="en">Premise 4: Each Task Costs About 2.5 Days and About $3,765</span></h3>
+<p><span class="ja">全自動とはいえ、タダで回るわけではない。著者らの報告では、1つの課題につき約2.5日の時間と、約3,765ドルのコストがかかる。</span><span class="en">Fully automated does not mean free. According to the authors, each task takes about 2.5 days and costs about $3,765.</span></p>
+<h3><span class="ja">前提5：著者は「計算基盤を売る側」でもある</span><span class="en">Premise 5: The Authors Also Sell the Computing Infrastructure</span></h3>
+<p><span class="ja">論文の著者はWaterloo大学と、Google Cloud AI Researchだ。システムを動かす計算インフラを提供する側が発表しているという立ち位置は、ゴールドラッシュでつるはしや発電機を売る商店が最新ドリルの性能報告を出す構図に似ている。だからこそ、外部からの独立した検証と査読を待つ姿勢が欠かせない。</span><span class="en">The paper's authors are the University of Waterloo and Google Cloud AI Research. The position of the side that provides the computing infrastructure the system runs on resembles a gold-rush shop that sells pickaxes and generators publishing a performance report on the latest drill. That is exactly why it is essential to wait for independent verification and peer review from the outside.</span></p>
+<figure><img src="img/model-3d.webp" alt="論文を回し読みする円卓をイメージした3Dジオラマ"><figcaption><span class="ja">図2：論文を回し読みする円卓のジオラマ。</span><span class="en">Figure 2: A diorama of a round table where papers circulate for review.</span></figcaption></figure>
+<h2 class="ja">それでも「ただの論文ジェネレーター」と笑えない理由</h2><h2 class="en">Why It Is Still More Than a Mere Paper Generator</h2>
+<p><span class="ja">ここまで読むと、「なんだ、結局はAI同士の身内評価か」と冷めた気持ちになるかもしれない。だが、そこでページを閉じるのはもったいない。上記の留保をすべて差し引いても、ScientistTwoの設計には従来の自動研究システムとは一線を画す本質的な強みがある。</span><span class="en">By this point you may be feeling deflated — "so in the end it is just AIs grading their own kind." But closing the page here would be a waste. Even after subtracting every caveat above, ScientistTwo's design has an essential strength that sets it apart from previous automated research systems.</span></p>
+<p><span class="ja">ScientistTwoは、人間が「問題」を渡すと、以下の工程を人間の介入なしにマルチエージェントの閉ループで回し切る。</span><span class="en">Once a human hands ScientistTwo a "problem," it runs the following steps to completion in a multi-agent closed loop, without human intervention:</span></p>
+<ul class="compact">
+<li><span class="ja">ベースラインの確立</span><span class="en">Establishing the baseline</span></li>
+<li><span class="ja">仮説の生成</span><span class="en">Generating hypotheses</span></li>
+<li><span class="ja">実験の実行</span><span class="en">Running experiments</span></li>
+<li><span class="ja">アブレーション（部品を外して寄与を切り分ける検証）</span><span class="en">Ablation (removing components to isolate their contributions)</span></li>
+<li><span class="ja">論文の執筆</span><span class="en">Writing the paper</span></li>
+<li><span class="ja">模擬査読とリバッタル（反論としての追加実験）</span><span class="en">Simulated peer review and rebuttal (additional experiments as the rebuttal)</span></li>
+</ul>
+<p><span class="ja">注目すべきは、4番目の「アブレーション」と6番目の「リバッタル」だ。</span><span class="en">The steps to watch are the fourth, ablation, and the sixth, rebuttal.</span></p>
+<p><span class="ja">これまでの自動研究システムやAIによる論文生成の多くは、「とりあえずアイデアを出してコードを動かし、スコアが良さそうならそれっぽい論文にまとめる」という一方通行の作業に偏りがちだった。しかし、本当の科学研究で問われるのは「たまたまスコアが上がった」という結果ではない。「提案手法のどの部品が本当に効いたのか」を証明すること、そして「別の条件やツッコミに耐えられるか」を検証することだ。</span><span class="en">Many earlier automated research systems and AI paper generators leaned toward one-way work: toss out an idea, run some code, and if the score looks good, wrap it up in a plausible-looking paper. But real scientific research is not about the result that "the score happened to go up." It is about proving which component of a proposed method actually did the work, and testing whether the claim withstands other conditions and pointed criticism.</span></p>
+<p><span class="ja">ScientistTwoは、部品を1つずつ外して寄与を切り分けるアブレーションをループの中に組み込んだ。さらに驚くべきは、模擬査読で批判を受けた際、文章の言い回しをごまかしてやり過ごすのではなく、反論（リバッタル）のために追加実験まで自動で走らせる点である。口先だけの言い訳をせず、データで殴り返してくる執念深い研究プロセスをシステム化したわけだ。</span><span class="en">ScientistTwo builds ablation — removing components one by one to isolate their contributions — into the loop itself. Even more striking, when the simulated reviewers criticize a paper, the system does not wriggle out with clever wording; it automatically runs additional experiments for its rebuttal. It has systematized a tenacious research process that answers not with excuses, but with data.</span></p>
+<p><span class="ja">もう1つ見逃せないのが、再現性や引用の実在を監査する「完全性チェック」の内蔵である。AIに論文を書かせると、存在しない文献を堂々とでっち上げる（ハルシネーション）問題がつきまとう。しかし著者らの報告によれば、生成された86本の論文に含まれる1,814件の引用のうち、実在しない引用は0件だったという。実在する論文を正しい文脈で使えているかという検証は別途必要だが、「架空の引用をゼロに抑え込む監査ループ」を最初から内蔵した設計は、実務的な完成度の高さを物語っている。</span><span class="en">Another feature not to miss is the built-in "integrity check," which audits reproducibility and whether citations actually exist. AI-written papers are plagued by hallucination — confidently fabricating nonexistent references. Yet according to the authors, of the 1,814 citations contained in the 86 generated papers, zero were fabricated. Whether real papers are being used in the correct context requires separate verification, but a design that builds in an audit loop to keep fabricated citations at zero from the start speaks to a high level of practical polish.</span></p>
+<figure><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ScientistTwoの数字ダッシュボード">
+<rect x="10" y="16" width="360" height="120" rx="10" fill="none" stroke="#C9A227" stroke-width="2"/>
+<text x="190" y="70" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor">86 / 107</text>
+<text x="190" y="98" text-anchor="middle" font-size="12.5" fill="currentColor">課題で人間の最良結果（SOTA）超え ＝ 80.4%</text>
+<text x="190" y="118" text-anchor="middle" font-size="10.5" fill="#8a93a6">Tasks beating human SOTA — 80.4%</text>
+<rect x="390" y="16" width="360" height="120" rx="10" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="570" y="70" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor">+25.2% / +7.7%</text>
+<text x="570" y="98" text-anchor="middle" font-size="12.5" fill="currentColor">人間の最良結果への相対改善：平均 / 中央値</text>
+<text x="570" y="118" text-anchor="middle" font-size="10.5" fill="#8a93a6">Relative improvement — mean / median</text>
+<rect x="10" y="164" width="360" height="120" rx="10" fill="none" stroke="#2E7D4F" stroke-width="2"/>
+<text x="190" y="218" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">1,814件 ・ 架空 0件</text>
+<text x="190" y="246" text-anchor="middle" font-size="12.5" fill="currentColor">86本の論文に含まれる引用の監査結果</text>
+<text x="190" y="266" text-anchor="middle" font-size="10.5" fill="#8a93a6">Citations audited across 86 papers — none fabricated</text>
+<rect x="390" y="164" width="360" height="120" rx="10" fill="none" stroke="#B3402A" stroke-width="2"/>
+<text x="570" y="218" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">約2.5日 ・ 約3,765ドル</text>
+<text x="570" y="246" text-anchor="middle" font-size="12.5" fill="currentColor">1課題あたりの時間とコスト</text>
+<text x="570" y="266" text-anchor="middle" font-size="10.5" fill="#8a93a6">Time and cost per task</text>
+</svg><figcaption><span class="ja">図3：ScientistTwoの数字ダッシュボード（すべて著者らの報告）。平均+25.2%の隣には、必ず中央値+7.7%を並べて読むこと。</span><span class="en">Figure 3: ScientistTwo by the numbers (all as reported by the authors). The mean of +25.2% should always be read alongside the median of +7.7%.</span></figcaption></figure>
+<h2 class="ja">パラダイム転換か、最強の「漸進的改善マシン」か</h2><h2 class="en">A Paradigm Shift, or the Ultimate Incremental-Improvement Machine?</h2>
+<p><span class="ja">では、ScientistTwoは科学の歴史を塗り替えるような大発見を量産できるのか。この点について、著者ら自身は驚くほど冷静な留保をつけている、とTribune紙は要約している。</span><span class="en">So can ScientistTwo mass-produce discoveries that rewrite the history of science? On this point, the authors themselves attach a surprisingly sober caveat, as summarized by the Tribune.</span></p>
+<blockquote><span class="ja">「トップ会議の花形（スポットライトや口頭発表）級の、パラダイム転換的な仕事を安定して生むわけではない」（Tribune紙の要約による）</span><span class="en">"It does not reliably produce paradigm-shifting work of the kind that takes the spotlight or oral-presentation slots at top conferences." (as summarized by the Tribune)</span></blockquote>
+<p><span class="ja">この自己評価は、先ほどの「中央値+7.7%」という数字ときれいに符合する。まったく新しい概念や理論をゼロから生み出すような飛躍ではなく、「問題設定と評価指標が明確な機械学習の計算課題において、既存手法の改良・検証・反論という泥臭いサイクルを、約2.5日と約3,765ドルでひたすら回し続ける」ことこそが、ScientistTwoの現在の正体である。</span><span class="en">This self-assessment lines up neatly with that median of +7.7%. ScientistTwo's current true form is not the leap of creating entirely new concepts or theories from zero. It is the ability to keep turning the unglamorous cycle of improving, verifying, and rebutting existing methods — on machine-learning computation tasks with clear problem settings and evaluation metrics — at about 2.5 days and about $3,765 a turn.</span></p>
+<h2 class="ja">博士号は終わらない。だが、研究の境界線は確実に動く</h2><h2 class="en">PhDs Are Not Finished — But the Boundary of Research Is Surely Moving</h2>
+<p><span class="ja">ScientistTwoのループを動かす最初の引き金は、依然として「人間が問題を渡す」ところにある。何を解くべき課題とみなすのか、どの領域に新しい問いを立てるのかという上流の設計は、まだ人間の手の中にある。ましてや、物理世界を扱うウェットラボの実験や、査読という人間のコミュニティによる厳密な検証を飛び越えたわけでもない。</span><span class="en">The first trigger that sets ScientistTwo's loop in motion is still "a human hands it a problem." The upstream design — what counts as a problem worth solving, and in which fields to pose new questions — remains in human hands. Nor has it leapt over wet-lab experiments in the physical world, or the rigorous verification that is peer review by the human community.</span></p>
+<p><span class="ja">したがって、「博士号は終わった」というSNSの煽りは明らかに過剰だ。</span><span class="en">The social-media hype that "PhDs are cooked" is, therefore, clearly overblown.</span></p>
+<p><span class="ja">しかし同時に、「所詮はAI同士の模擬査読」と鼻で笑うのもまた、現実を見誤る。アブレーションで因果を切り分け、査読のツッコミに対して追加実験を回し、引用の実在を自動で監査する――そんな「科学の作法」そのものが、計算課題の世界ではすでに閉ループとして実装され始めている。</span><span class="en">But sneering that "it is only AIs simulating peer review for each other" equally misreads reality. Dissecting causality through ablation, answering reviewers' pointed criticism with additional experiments, automatically auditing that citations exist — the very etiquette of science itself is already being implemented as a closed loop in the world of computational tasks.</span></p>
+<p><span class="ja">未査読のプレプリントである今こそ、過度な熱狂と過度な冷笑の両方を横に置き、「実験と反論の自動化がここまで来た」という事実を静かに直視するタイミングなのかもしれない。</span><span class="en">Precisely because this is still an unreviewed preprint, now may be the time to set aside both excessive enthusiasm and excessive cynicism, and quietly face the fact: the automation of experiment and rebuttal has come this far.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>煽りを剥がせば残るのは、実験と反論を自動で回し続ける『科学の作法』の閉ループだった。</span><span class="en"><strong>Editor's One-Liner:</strong> Strip away the hype and what remains is a closed loop of the scientific method itself — experiments and rebuttals, run automatically.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Nam, Yoon, Pan, et al.「ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI」arXiv:2609.19644（2026年9月17日、プレプリント・査読未了）</span><span class="en">Nam, Yoon, Pan, et al., "ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI," arXiv:2609.19644 (September 17, 2026; preprint, not yet peer-reviewed)</span> <a href="https://arxiv.org/abs/2609.19644">arxiv.org</a></li>
+<li><span class="ja">The Tribune「Scientist Two and the new knowledge frontier」（著者らの自己評価の要約出典）</span><span class="en">The Tribune, "Scientist Two and the new knowledge frontier" (source of the summary of the authors' self-assessment)</span> <a href="https://tribune.com.pk/story/2641729/scientist-two-and-the-new-knowledge-frontier">tribune.com.pk</a></li>
+<li><span class="ja">ScientistTwo 公式プロジェクトページ</span><span class="en">ScientistTwo official project page</span> <a href="https://scientist-two.github.io/">scientist-two.github.io</a></li>
+<li><span class="ja">@HowToPrompt__ のX投稿（2026年12月7日、「PhDs are officially cooked」）</span><span class="en">@HowToPrompt__'s post on X (December 7, 2026, "PhDs are officially cooked")</span> <a href="https://x.com/howtoprompt__/status/2129871133629370814">x.com</a></li>
+<li><span class="ja">関連記事：<a href="../ai-wetlab-ferroptosis/">Blog 088 ― 安全装置に11回止められたAIロボットが、それでも見つけたもの ― 自律ウェットラボと抗がん剤候補YM155の「別の顔」</a>（AIが物理実験を回す話）／<a href="../cellgemma-cancer/">Blog 031 ― 「デカいモデルが偉い」時代、終了のお知らせ？ ― CellGemmaがGPU 1枚でがん研究を加速する</a>（AIの仮説を実地で検証する大変さの話）</span><span class="en">Related: <a href="../ai-wetlab-ferroptosis/">Blog 088 — Stopped by the Safety Gate 11 Times Out of 12 — What an Autonomous Wet Lab Still Found: A Second Face of Cancer Drug Candidate YM155</a> (on AI running physical experiments) / <a href="../cellgemma-cancer/">Blog 031 — Is the "Bigger Model Wins" Era Over? CellGemma Accelerates Cancer Research on a Single GPU</a> (on how hard it is to validate an AI's hypothesis in the real world)</span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 090 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../kidney-cancer-ct-ai/">Blog 089 ― 「肺のついでに、腎臓も見ておきました」――造影剤なしCTで無症状の腎がんを拾うAI『RADAR』が、検診の常識をひっくり返す日</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../kidney-cancer-ct-ai/">Blog 089 — "While We're at It, Let's Check the Kidneys Too" — The RADAR AI That Catches Silent Kidney Cancer on Non-Contrast CT</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
