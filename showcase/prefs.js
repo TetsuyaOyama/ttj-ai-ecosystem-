@@ -1,6 +1,6 @@
 /* TTJ 表示の設定：字の大きさ（ttj-fs）と英語表示（ttj-lang）。依存なし・外部通信なし。 */
 (function () {
-  var NATIVE = ['top'];
+  var NATIVE = ['top','telecom-flows','learning-map','esim-rsp','cc-platforms','ai-roadmap','grid','carrier-pro','sdv-dojo','piping','claude-api','hire','core-network','pc','ird','idxopt','rates','semi','server','power'];
   var D = document, H = D.documentElement, S = D.currentScript, W = window;
   function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function p(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -34,18 +34,45 @@
   var INL = /^(a|abbr|b|bdi|bdo|br|cite|code|data|dfn|em|i|img|kbd|mark|q|s|samp|small|span|strong|sub|sup|time|tspan|u|var|wbr)$/;
   var JP = /[぀-ヿ㐀-鿿ｦ-ﾟ]/;
   function nk(s) { return s.replace(/\s+/g, ' ').trim(); }
+
+  function lab(x) { return HAS(T, x) ? T[x] : x; }
+  var RXS = [
+    [/^(<b>)?読了 (\d+) \/ (\d+) 章(<\/b>)?(?:（公開済みの章が対象。準備中 (\d+) 章）|（公開済み (\d+) 章・準備中 (\d+) 章）)?$/, function (m) {
+      return (m[1] || '') + 'Read ' + m[2] + ' / ' + m[3] + ' chapters' + (m[4] || '') + (m[5] !== undefined ? ' (published chapters only; ' + m[5] + ' in preparation)' : m[6] !== undefined ? ' (' + m[6] + ' published · ' + m[7] + ' in preparation)' : ''); }],
+    [/^読了 (\d+) \/ (\d+)$/, function (m) { return 'Read ' + m[1] + ' / ' + m[2]; }],
+    [/^読了 (\d+) 章$/, function (m) { return 'Read ' + m[1] + ' chapters'; }],
+    [/^(.+)：(\d+) 件を採点済み（(\d+) \/ (\d+) 問正解）$/, function (m) { return lab(m[1]) + ': ' + m[2] + ' graded (' + m[3] + ' / ' + m[4] + ' correct)'; }],
+    [/^(.+)：まだ受けていません$/, function (m) { return lab(m[1]) + ': not taken yet'; }],
+    [/^(.+)：(\d+) \/ (\d+) ケース正解$/, function (m) { return lab(m[1]) + ': ' + m[2] + ' / ' + m[3] + ' cases correct'; }],
+    [/^(.+)：(\d+) \/ (\d+) 問正解（(.*)）$/, function (m) { return lab(m[1]) + ': ' + m[2] + ' / ' + m[3] + ' correct' + (m[4] ? ' (' + m[4] + ')' : ''); }],
+    [/^結果：(\d+) \/ (\d+) 問正解$/, function (m) { return 'Result: ' + m[1] + ' / ' + m[2] + ' correct'; }],
+    [/^総合：(\d+) \/ (\d+) 問正解$/, function (m) { return 'Total: ' + m[1] + ' / ' + m[2] + ' correct'; }],
+    [/^正解したケース：(\d+) \/ (\d+)（回答済み (\d+)）$/, function (m) { return 'Cases correct: ' + m[1] + ' / ' + m[2] + ' (answered ' + m[3] + ')'; }],
+    [/^不正解（正解は (.)）$/, function (m) { return 'Incorrect (the answer is ' + m[1] + ')'; }],
+    [/^未回答（正解は (.)）$/, function (m) { return 'Unanswered (the answer is ' + m[1] + ')'; }],
+    [/^続きから読む（(.*)）$/, function (m) { return 'Continue reading (' + lab(m[1]) + ')'; }]
+  ];
+  var COMMON = { '正解': 'Correct', '正解です': 'Correct', 'ダークに切替': 'Switch to dark', 'ライトに切替': 'Switch to light', 'ダークテーマに切り替え': 'Switch to dark theme', 'ライトテーマに切り替え': 'Switch to light theme', 'やり直す': 'Retry', '採点する': 'Grade', '答え合わせ': 'Check answers', '最初に戻る': 'Back to start', '一致する行はありません。': 'No matching rows.', '段階は合っています': 'The stage is right', '段階が違います': 'The stage is wrong', '対象は合っています': 'The target is right', '対象が違います': 'The target is wrong', '⏸ 一時停止': '⏸ Pause', '▶ 再生': '▶ Play', '◀ 前へ': '◀ Back', '次へ ▶': 'Next ▶' };
+  function look(k) {
+    if (HAS(T, k)) return T[k];
+    if (HAS(COMMON, k)) return COMMON[k];
+    for (var i = 0; i < RXS.length; i++) { var m = k.match(RXS[i][0]); if (m) return RXS[i][1](m); }
+    return null;
+  }
   function attrs(el) {
     ['title', 'aria-label', 'alt', 'placeholder'].forEach(function (a) {
       if (!el.hasAttribute(a)) return;
       var o = el.getAttribute(a), k = nk(o);
-      if (HAS(T, k)) { store.push([el, 'a:' + a, o]); el.setAttribute(a, T[k]); }
+      var v = look(k);
+      if (v != null) { store.push([el, 'a:' + a, o]); el.setAttribute(a, v); }
       else if (DBG && JP.test(k)) miss.push({ t: 'a', k: k });
     });
   }
   function txt(x) {
     var d = x.data, k = nk(d);
     if (!k) return;
-    if (HAS(T, k)) { var m = d.match(/^(\s*)[\s\S]*?(\s*)$/); store.push([x, 't', d]); x.data = m[1] + T[k] + m[2]; }
+    var v = look(k);
+    if (v != null) { var m = d.match(/^(\s*)[\s\S]*?(\s*)$/); store.push([x, 't', d]); x.data = m[1] + v + m[2]; }
     else if (DBG && JP.test(k)) miss.push({ t: 't', k: k });
   }
   function walk(el) {
@@ -56,7 +83,8 @@
     for (i = 0; i < c.length; i++) if (!INL.test(c[i].localName)) { leaf = 0; break; }
     if (leaf && el.firstChild) {
       var k = nk(el.innerHTML);
-      if (HAS(T, k)) { store.push([el, 'h', el.innerHTML]); el.innerHTML = T[k]; return; }
+      var v = look(k);
+      if (v != null) { store.push([el, 'h', el.innerHTML]); el.innerHTML = v; return; }
       if (DBG && JP.test(k)) miss.push({ t: 'e', k: k });
       if (DBG === 'extract' || !c.length) return;
     }
