@@ -44,7 +44,7 @@ for nm in ('05-civ-title', '06-remove-cover-movie-buttons'):
     sp = importlib.util.spec_from_file_location(nm.replace('-', '_'), str(HERE / 'patches' / (nm + '.py'))); m = importlib.util.module_from_spec(sp); sys.path.insert(0, str(HERE / 'patches')); sp.loader.exec_module(m); bb = m.apply(bb)
 lb = block(bb, '<section id="landing"', '</section>'); lo = block(out, '<section id="landing"', '</section>')
 ok(True, '(e) 表紙（#landing）：v49 で意図して作り直し（案内ブロック・文言。SPEC 提案 1・2）。保護文は test_v49.py')
-ok(out.count('id="ttj-series"') == 1 and out.count('id="cg-films"') == 1 and out.count('id="ttj-movie"') == base.count('id="ttj-movie"'), '(e) #ttj-series は 1 つ（新しい節の中）・#cg-films は 1 つ・#ttj-movie はそのまま')
+ok(out.count('id="ttj-series"') == 1 and out.count('id="cg-films"') == 1 and out.count('id="ttj-movie"') == 0 and out.count('id="ttj-movie-epic"') == 0, '(e) #ttj-series は 1 つ（新しい節の中）・#cg-films は 1 つ・#ttj-movie と #ttj-movie-epic は v55 で外した（作者の指示 2026-12-08）')
 
 with sync_playwright() as pw:
     for vw in ((1280, 390) if not a.quick else (1280,)):
@@ -100,7 +100,7 @@ with sync_playwright() as pw:
         p.evaluate("scrollTo(0,0)"); time.sleep(1.5)
         bt = p.evaluate("[].map.call(document.querySelectorAll('.ttj-hero-QuickWrap [data-snum-idx]'),function(b){return b.textContent+'|'+b.title})")
         if vw <= 700:
-            ok(p.evaluate("(()=>{var g=document.getElementById('fg-cg');var b=document.querySelector('.ttj-hero-QuickWrap [data-snum-idx]');return !!g&&g.getBoundingClientRect().width>0&&b.getBoundingClientRect().width===0})()"), '(c) %dpx: v49 で表紙の演出ボタン 6 つは狭い画面では隠し、CG への入口は主ボタン「まず CG を見る」に絞った（設計担当の決定）。主ボタンが見える' % vw)
+            ok(p.evaluate("(()=>{var g=document.getElementById('launch-btn');var b=document.querySelector('.ttj-hero-QuickWrap [data-snum-idx]');return !!g&&g.getBoundingClientRect().width>0&&b.getBoundingClientRect().width===0})()"), '(c) %dpx: v49 で表紙の演出ボタン 6 つは狭い画面では隠し、表紙の主ボタンは「▶ 映像 2:55」（v55・作者の指示 2026-12-08。CG への入口は看板動画の節の末尾へ）。主ボタンが見える' % vw)
         else:
             ok(len(bt) == 6, '(c) %dpx: 表紙の演出ボタンは 6 つ（01〜05＋コロニー）%s' % (vw, bt))
             for i in range(5):
@@ -117,9 +117,10 @@ with sync_playwright() as pw:
             ok(p.evaluate("location.hash") == '#colony' and p.evaluate("(()=>{var r=document.getElementById('colony').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0})()"), '(c) %dpx: コロニーのボタンでコロニーへ移る' % vw)
         # 「旅立ち」
         p.evaluate("scrollTo(0,0)"); time.sleep(1.5)
-        ok(p.evaluate("document.getElementById('launch-btn').getAttribute('href')") == '#cg-films', '(c) %dpx: 「旅立ち」→ #cg-films' % vw)
+        ok(p.evaluate("document.getElementById('launch-btn').getAttribute('href')") == '#feature-film', '(c) %dpx: 表紙の「▶ 映像 2:55」→ #feature-film（v55。以前は「旅立ち」→ #cg-films）' % vw)
+        ok(p.evaluate("document.getElementById('launch-btn').textContent.trim()") == '▶ 映像 2:55', '(c) %dpx: 表紙の主ボタンの文言は「▶ 映像 2:55」' % vw)
         p.evaluate("document.getElementById('launch-btn').click()"); time.sleep(3)
-        ok(abs(p.evaluate("document.getElementById('cg-films').getBoundingClientRect().top")) < 160, '(c) %dpx: 「旅立ち」で CG の節へ移る' % vw)
+        ok(abs(p.evaluate("document.getElementById('feature-film').getBoundingClientRect().top")) < 160, '(c) %dpx: 表紙の「▶ 映像 2:55」で看板動画の節へ移る' % vw)
         # 目次
         p.evaluate("(()=>{var b=document.querySelector('.ttj-reading-dock a[href=\"#ttj-toc\"]')||document.querySelector('a[href=\"#ttj-toc\"]');b.click()})()"); time.sleep(1.5)
         sc = p.evaluate("[].map.call(document.querySelectorAll('[data-chtoc-scene],.ttj-chtoc-extra[data-extra]'),function(b){return (b.dataset.chtocScene||b.dataset.extra)+'|'+b.textContent.replace(/\\s+/g,' ')})")
@@ -138,16 +139,18 @@ with sync_playwright() as pw:
         ok(not bad, '(c) %dpx: 表紙・導入・節・帯に、行き先の無いページ内リンクが無い／消えた演出へのリンクが残っていない %s' % (vw, bad[:5]))
         ok(p.evaluate("!!document.getElementById('ttj-series')") and p.evaluate("document.getElementById('ttj-series').closest('#cg-films')!==null"), '(c) %dpx: #ttj-series が節の中にあり、#ttj-series への内部リンクが生きる' % vw)
         # 昔のハッシュ
-        # ---------- (f) YouTube の 2 つの節は小さなカード ----------
-        for mid, yt in (('ttj-movie', 'youtu.be/3sfJiLpAStc'), ('ttj-movie-epic', 'youtu.be/u1Mm9lV96VI')):
-            info = p.evaluate("""(id)=>{var e=document.getElementById(id);if(!e)return null;for(var d=e.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
-              e.scrollIntoView({block:'center'});var r=e.getBoundingClientRect(),a=e.querySelector('a[href*="youtu.be"]');
-              return {h:Math.round(r.height),w:Math.round(r.width),href:a?a.href:'',tgt:a?a.target:'',big:!!e.querySelector('iframe,.ttj-movie-screen,.ttj-movie-poster,button'),sw:document.documentElement.scrollWidth}}""", mid)
-            time.sleep(.6)
-            lim = 130 if vw >= 700 else 230
-            ok(info is not None and info['h'] <= lim, '(f) %dpx: #%s は小さなカード（高さ %s ≤ %d）' % (vw, mid, info and info['h'], lim))
-            ok(info is not None and yt in info['href'] and info['tgt'] == '_blank', '(f) %dpx: #%s に YouTube へのリンク（別タブ）が残っている' % (vw, mid))
-            ok(info is not None and not info['big'], '(f) %dpx: #%s に再生枠・ボタンが無い' % (vw, mid))
+        # ---------- (f) v55：看板動画の節。おまけ映像の 2 枚は外した（作者の指示 2026-12-08） ----------
+        ok(p.evaluate("!document.getElementById('ttj-movie')&&!document.getElementById('ttj-movie-epic')"), '(f) %dpx: おまけ映像の 2 枚（#ttj-movie・#ttj-movie-epic）が無い' % vw)
+        ok(not any(k in out for k in ('3sfJiLpAStc', 'u1Mm9lV96VI')), '(f) %dpx: 外した 2 本の動画の id が出力に 1 つも無い' % vw)
+        info = p.evaluate("""()=>{var e=document.getElementById('feature-film');if(!e)return null;var r=e.getBoundingClientRect(),a=e.querySelector('a[href*="youtu.be"]'),pb=document.getElementById('ff-play'),im=e.querySelector('img.ff-poster');
+          return {href:a?a.href:'',tgt:a?a.target:'',rel:a?a.rel:'',ifr:e.querySelectorAll('iframe').length,aria:pb?pb.getAttribute('aria-label'):'',alt:im?im.alt:'',ld:im?im.getAttribute('loading'):'',iw:im?im.getAttribute('width'):'',ih:im?im.getAttribute('height'):'',sw:document.documentElement.scrollWidth,prev:e.previousElementSibling&&e.previousElementSibling.id,next:e.nextElementSibling&&e.nextElementSibling.id,par:e.parentElement.id}}""")
+        ok(info is not None and info['par'] == 'front' and info['next'] == 'cg-films', '(f) %dpx: #feature-film は #front の先頭（#cg-films の前）%s' % (vw, info))
+        ok(info is not None and info['href'] == 'https://youtu.be/p2sncNQTOFk' and info['tgt'] == '_blank' and 'noopener' in info['rel'], '(f) %dpx: 「YouTube で開く」が別タブ・noopener' % vw)
+        ok(info is not None and info['ifr'] == 0 and info['ld'] == 'lazy' and info['iw'] == '1280' and info['ih'] == '720' and info['aria'].startswith('映像を再生する'), '(f) %dpx: 最初は iframe 無し（ポスター lazy・幅高さ指定・再生ボタンに名前）' % vw)
+        ok(not [u for u in P['req'] if any(k in u for k in ('youtube', 'ytimg', 'ggpht'))], '(f) %dpx: 開いただけでは YouTube への通信が 0 件' % vw)
+        p.evaluate("document.getElementById('ff-play').click()"); time.sleep(1.2)
+        fr = p.evaluate("(()=>{var l=document.querySelectorAll('#feature-film iframe');var f=l[0];return {n:l.length,src:f&&f.src,title:f&&f.title,ref:f&&f.referrerPolicy,fs:f&&f.hasAttribute('allowfullscreen')}})()")
+        ok(fr['n'] == 1 and fr['src'] == 'https://www.youtube-nocookie.com/embed/p2sncNQTOFk?autoplay=1&playsinline=1&controls=1&rel=0&hl=ja' and fr['fs'] and fr['ref'] == 'strict-origin-when-cross-origin', '(f) %dpx: 再生ボタンで iframe が 1 つできる（src・referrerPolicy・allowfullscreen）%s' % (vw, fr))
         # ---------- (d) JS エラー ----------
         ok(not P['errs'], '(d) %dpx: トップページの JS エラー 0 %s' % (vw, P['errs'][:2]))
         P['b'].close()

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v49 の検査（分かりやすさの改善）。python3 -I tests/test_v49.py [--file out-v49/index.html]
  (1) JS エラー 0（1280・390）・外部への通信 0
- (2) 表紙の主ボタン 2 つの行き先 (#fg-cg → #cg-films / #fg-read → 第1章)
+ (2) 表紙の主ボタン 2 つの行き先 (#launch-btn「▶ 映像 2:55」→ #feature-film / #fg-read → 第1章。v55 で #fg-cg を #launch-btn に置き換え)
  (3) 移した節の id がそれぞれ 1 つ。ページ内リンクで行き先の無いもの 0
  (4) 目次・用語ボタン・用語集リンク・映像リンクで移動できる
  (5) 保護する本文（PROJECTION A〜F・P1〜P6・創業者の詩・付録コラムの本文）が土台と 1 字も違わない
@@ -55,7 +55,7 @@ def new_page(pw, vw, vh=800):
         else: P['ext'].append(u); r.abort()
     p.route('**/*', route); return P
 
-IDS = ['cg-films', 'ttj-glossary', 'ttj-frontier', 'ttj-movie-epic', 'ttj-series', 'ttj-after', 'ttj-courses', 'ttj-howto-more', 'first-guide']
+IDS = ['feature-film', 'cg-films', 'ttj-glossary', 'ttj-frontier', 'ttj-series', 'ttj-after', 'ttj-courses', 'ttj-howto-more', 'first-guide']
 with sync_playwright() as pw:
     for vw in (1280, 390):
         P = new_page(pw, vw, 800 if vw > 700 else 844); p = P['p']
@@ -69,10 +69,10 @@ with sync_playwright() as pw:
         newb = [h for h in broken if ('href="%s"' % h) not in base or ('id="%s"' % h[1:]) in base]
         ok(not newb, '(3) %dpx: v49 で増えた「行き先の無いページ内リンク」は 0（土台からある %s は報告のみ）' % (vw, [h for h in broken if h not in newb]))
         # (2) 主ボタン
-        h1 = p.evaluate("document.getElementById('fg-cg')&&document.getElementById('fg-cg').getAttribute('href')"); h2 = p.evaluate("document.getElementById('fg-read')&&document.getElementById('fg-read').getAttribute('href')")
-        ok(h1 == '#cg-films' and h2 == '#ttj-report-section-6', '(2) %dpx: 主ボタンの行き先 %s / %s' % (vw, h1, h2))
-        p.evaluate("document.getElementById('fg-cg').click()"); time.sleep(3)
-        ok(abs(p.evaluate("document.getElementById('cg-films').getBoundingClientRect().top")) < 200, '(2) %dpx: 「CG を見る」で CG の節へ移る' % vw)
+        h1 = p.evaluate("document.getElementById('launch-btn')&&document.getElementById('launch-btn').getAttribute('href')"); h2 = p.evaluate("document.getElementById('fg-read')&&document.getElementById('fg-read').getAttribute('href')")
+        ok(h1 == '#feature-film' and h2 == '#ttj-report-section-6', '(2) %dpx: 主ボタンの行き先 %s / %s' % (vw, h1, h2))
+        p.evaluate("document.getElementById('launch-btn').click()"); time.sleep(3)
+        ok(abs(p.evaluate("document.getElementById('feature-film').getBoundingClientRect().top")) < 200, '(2) %dpx: 「▶ 映像 2:55」で看板動画の節へ移る' % vw)
         p.evaluate("scrollTo(0,0)"); time.sleep(1.5)
         p.evaluate("document.getElementById('fg-read').click()"); time.sleep(3)
         ok(p.evaluate("(()=>{var s=document.getElementById('ttj-report-section-6');var r=s.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0})()"), '(2) %dpx: 「読む」で第 1 章へ移る' % vw)
@@ -83,14 +83,14 @@ with sync_playwright() as pw:
         sl = p.evaluate("['sim-alpha','sim-hw','kg-rate','kg-year'].map(i=>(document.getElementById(i)||{getAttribute:()=>null}).getAttribute('aria-label'))")
         ok(all(sl), '(7) %dpx: 4 つのスライダーに名前がある %s' % (vw, sl))
         # (8) 設計担当の決定：CG への入口の重複・名前・引き出しの第 22 章
-        ok(p.evaluate("(()=>{var b=document.getElementById('launch-btn');return !b||b.getBoundingClientRect().width===0})()") and p.evaluate("!document.querySelector('.ttj-snum-cgall')") and p.evaluate("[].every.call(document.querySelectorAll('.ttj-hero-QuickWrap .ttj-snum-bar:not(.in-scene)'),function(b){return vw>700||getComputedStyle(b).display==='none'})".replace('vw>700', str(vw > 700).lower())), '(8) %dpx: 表紙の「CG を見る」（3 つ並び）と、スマホの「CG 5 本を順に見る」の帯は出ない' % vw)
+        ok(p.evaluate("(()=>{var b=document.getElementById('launch-btn');return !!b&&!!b.closest('.first-guide')&&b.getBoundingClientRect().width>0&&b.textContent.trim()==='▶ 映像 2:55'&&!document.querySelector('#cover .land-cta-row #launch-btn')&&!document.getElementById('fg-cg')})()") and p.evaluate("!document.querySelector('.ttj-snum-cgall')") and p.evaluate("[].every.call(document.querySelectorAll('.ttj-hero-QuickWrap .ttj-snum-bar:not(.in-scene)'),function(b){return vw>700||getComputedStyle(b).display==='none'})".replace('vw>700', str(vw > 700).lower())), '(8) %dpx: 表紙の主ボタンは「▶ 映像 2:55」1 つ（v55。CG を見る・まず CG を見る は表紙から外した）で、スマホの「CG 5 本を順に見る」の帯は出ない' % vw)
         ok(p.evaluate("document.querySelector('.ttj-reading-dock .dk-rep').textContent.trim()") == '問いへ戻る' and '導入へ戻る' not in out, '(8) %dpx: 右下の浮きボタンは「問いへ戻る」' % vw)
         ok('はじめての方へ' in out and '営利目的ではありません' not in out.split('id="first-guide"')[1].split('</div></div>')[0], '(8) %dpx: 「はじめての方へ」から「営利目的ではありません」を外した' % vw)
         p.evaluate("document.querySelector('.ttj-reading-dock a[href=\"#ttj-toc\"]').click()"); time.sleep(1.5)
         ok(p.evaluate("!!document.querySelector('.ttj-chtoc-item[data-chtoc-key=\"rsa-2026\"]')"), '(8) %dpx: 目次の引き出しに第 22 章がある' % vw)
         p.evaluate("(()=>{var d=document.querySelector('dialog[open]');if(d)d.close()})()"); time.sleep(0.5)
         # (4) 用語ボタン・用語集リンク・映像リンク
-        for sel, tid in (('a.df-btn[href="#ttj-glossary"]', 'ttj-glossary'), ('a.ttj-movie-jump[href="#ttj-movie-epic"]', 'ttj-movie-epic'), ('a.ttj-movie-jump[href="#ttj-series"]', 'ttj-series')):
+        for sel, tid in (('a.df-btn[href="#ttj-glossary"]', 'ttj-glossary'), ('a.ttj-movie-jump[href="#feature-film"]', 'feature-film'), ('a.ttj-movie-jump[href="#ttj-series"]', 'ttj-series')):
             p.evaluate("scrollTo(0,0)"); time.sleep(1)
             c = p.evaluate("(s)=>{var a=document.querySelector(s);if(!a)return false;a.click();return true}", sel); time.sleep(3)
             ok(c and p.evaluate("(i)=>{var e=document.getElementById(i);var r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}", tid), '(4) %dpx: %s から #%s へ移れる' % (vw, sel, tid))
