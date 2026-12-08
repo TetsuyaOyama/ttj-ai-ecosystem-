@@ -175,6 +175,20 @@ section { padding: var(--ttj-space-7) 0 0; }
 
 .sec-intro { margin: 0 0 var(--ttj-space-5); color: var(--ttj-text-muted); font-size: var(--ttj-text-sm); }
 /* Cards */
+.genre-sec{margin:6px 0 30px}
+.genre-h{font-size:1.25rem;margin:0 0 6px;color:var(--ink,#EDE6D6)}
+.genre-lead{margin:0 0 14px;font-size:.9rem;opacity:.85}
+.genre{border:1px solid rgba(201,162,39,.45);border-radius:12px;margin:0 0 10px;background:rgba(201,162,39,.05)}
+.genre summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;cursor:pointer;list-style:none;font-weight:700}
+.genre summary::-webkit-details-marker{display:none}
+.genre summary::after{content:"▾";color:#C9A227;font-weight:700}
+.genre[open ] summary::after{content:"▴"}
+.gcount{font-size:.8rem;color:#C9A227;font-family:monospace;white-space:nowrap}
+.glist{list-style:none;margin:0;padding:2px 16px 14px}
+.glist li{margin:0 0 7px;line-height:1.45}
+.glist a{color:inherit;text-decoration:none;font-size:.92rem}
+.glist a:hover{color:#C9A227;text-decoration:underline}
+.gnum{display:inline-block;min-width:2.6em;margin-right:8px;padding:1px 6px;border:1px solid rgba(201,162,39,.6);border-radius:6px;font-family:monospace;font-size:.75rem;color:#C9A227;text-align:center}
 .cards { display: grid; gap: var(--ttj-space-5); grid-template-columns: 1fr; }
 .card {
   display: flex; flex-direction: column;
@@ -358,6 +372,135 @@ footer a:hover { color: var(--ttj-gold-200); }
 <button type="button" id="themeBtn" class="theme-toggle">☀ ライト</button>
 <div class="feat-nav"><a href="#card-004">004</a><a href="#featured-start">013</a><a class="special" href="#card-018">018</a><a href="#card-019">019</a><a class="special" href="#card-024">024</a><a href="#card-029">029</a><a href="#card-030">030</a><a href="#card-036">036</a><a href="#card-041">041</a><a href="#card-046">046</a><a href="#card-049">049</a><a href="#card-060">060</a><a href="#card-063">063</a><a href="#card-066">066</a><a href="#card-072">072</a><a class="special" href="#card-075">075</a><a class="special" href="#card-076">076</a><a class="special" href="#card-078">078</a><a class="special" href="#card-079">079</a><a href="#card-081">081</a><a href="#card-087">087</a><a href="#card-089">089</a><a href="#card-bangai">番外編</a></div>
 </div>
+<section class="genre-sec" id="genres">
+<h2 class="genre-h"><span class="ja">ジャンルから探す</span><span class="en">Browse by Genre</span></h2>
+<p class="genre-lead"><span class="ja">全90話＋番外編を、テーマ別に並べました。気になるジャンルを開いてどうぞ。</span><span class="en">All 90 episodes plus a special edition, grouped by theme. Open a genre to browse.</span></p>
+<details class="genre" id="genre-agents">
+<summary><span class="gname"><span class="ja">AIエージェント活用術</span><span class="en">AI Agents at Work</span></span><span class="gcount">15<span class="ja">話</span><span class="en"> eps</span></span></summary>
+<ul class="glist">
+<li><a href="critical-thinking-agents/"><span class="gnum">004</span>AIに「認知的降伏」していませんか？ 1,140万回表示されたAddy Osmani氏の記事に学ぶ、レビューを「希望」にしない技術</a></li>
+<li><a href="claude-18-steps/"><span class="gnum">014</span>「いい質問ですね！」を封印せよ。2,120万回表示の「Claude18の処方箋」を、編集部の実使用で品評する</a></li>
+<li><a href="codex-own-computer/"><span class="gnum">016</span>AI、ついに「マイPC」を持つ ― OpenAI「Codex Cloud」がブラウザとデスクトップを自力操作、格闘ゲームのテストプレイまで完遂</a></li>
+<li><a href="agent-army/"><span class="gnum">019</span>「気づけば社員よりAIの方が多かった」——参天製薬で起きた“人口逆転”と、1日61分を取り戻した現場のリアル</a></li>
+<li><a href="claude-ship-crew/"><span class="gnum">022</span>PRを出した瞬間に始まる「小さな用事地獄」を終わらせる？ 3人のAI乗組員『Claude Ship』が優秀すぎる件（ただしノートPCは閉じるな）</a></li>
+<li><a href="neon-astra-orchestra/"><span class="gnum">023</span>部下が宇宙語を話すなら、通訳兼マネージャーを雇えばいい</a></li>
+<li><a href="code-review-spellcheck/"><span class="gnum">025</span>コードレビューは「門番」から「スペルチェック」になった</a></li>
+<li><a href="free-ai-school/"><span class="gnum">027</span>AI会社が84時間かけて「うちの子の限界」を無料で教えてくれるらしい ― Claude Academyの正直すぎる太っ腹</a></li>
+<li><a href="be-more-ambitious/"><span class="gnum">030</span>「もっと野心的になれ」とAnthropicのリードエンジニアに言われたので、とりあえずAIにMarkdownの表を作らせるのをやめた</a></li>
+<li><a href="grok-bot-feature/"><span class="gnum">034</span>普段は爆睡、Slackが鳴ったら即起動。トークン消費94%削減を叩き出した『Grok Bot』のできること・できないこと</a></li>
+<li><a href="intentbench/"><span class="gnum">046</span>「あなたの指示、勝手に直しておきました（ドヤ）」――AIの“おせっかい度”を測る『IntentBench』と、忠実さと安全性のトレードオフ</a></li>
+<li><a href="kylon-self-driving-crm/"><span class="gnum">047</span>「Send」だけは人間が押す“自動運転CRM”――Kylonの介入率69%→13%は、優秀な新人が育った話なのか？</a></li>
+<li><a href="ambition-bottleneck/"><span class="gnum">063</span>「見積もりを30で割れ」——あなたの野心が、エージェントのボトルネックだ</a></li>
+<li><a href="dangerously-good-agents/"><span class="gnum">072</span>同じAIを使っているのに、なぜ隣の席だけ「石油王の秘書」みたいに回るのか——Greg Isenberg流・危険なほど上手くなる仕組み化ガイド</a></li>
+<li><a href="internal-ai-team/"><span class="gnum">073</span>「60個の謎エージェント」より「確実に稼ぐ6個のシステム」——社内AIチーム作りは"技術"ではなく"採用と損益と責任分担"の設計だ</a></li>
+</ul></details>
+<details class="genre" id="genre-mind">
+<summary><span class="gname"><span class="ja">知能の仕組み</span><span class="en">How Intelligence Works</span></span><span class="gcount">7<span class="ja">話</span><span class="en"> eps</span></span></summary>
+<ul class="glist">
+<li><a href="rsi-engine/"><span class="gnum">010</span>英国が「砂に線を引く」横で、Google DeepMindはもうAIに実験を任せていた ― 『再帰的自己改善』という名の、ちょっと怖い業務効率化</a></li>
+<li><a href="cognitive-surrender/"><span class="gnum">029</span>「LGTM」と打つ指だけが鍛えられていく</a></li>
+<li><a href="embo-cortex/"><span class="gnum">045</span>「食洗機の扉を閉められてもキレない」350億パラメータの聖人――Emboの巨大ロボット脳『Cortex』と、Dreamerの生みの親が選んだ「動画から学ぶ」道</a></li>
+<li><a href="agent-memory-blueprint/"><span class="gnum">076</span>「72%→100%」の正体はClaudeの覚醒ではなく、共有テーブルの上書き事故の解消だった――Anthropic公式リサーチ『エージェント記憶』の4層構造を解剖する</a></li>
+<li><a href="weights-are-experience/"><span class="gnum">085</span>AIの賢さは「無数のつまみ」だった ― 職人の経験値をコピペできる時代が来た</a></li>
+<li><a href="weight-space-programming/"><span class="gnum">086</span>「学習」を飛ばしてAIの脳を直接書く ― MIT CSAILが示した「重み空間プログラミング」の衝撃</a></li>
+<li><a href="scientist-two-autonomous/"><span class="gnum">090</span>博士号は本当に「終わった」のか？ AIが書き、AIが絶賛する全自動研究システム『ScientistTwo』の凄みとツッコミどころ</a></li>
+</ul></details>
+<details class="genre" id="genre-math">
+<summary><span class="gname"><span class="ja">数学と計算の深淵</span><span class="en">Math & Deep Theory</span></span><span class="gcount">10<span class="ja">話</span><span class="en"> eps</span></span></summary>
+<ul class="glist">
+<li><a href="riemann-superintelligence/"><span class="gnum">005</span>1,700万行の証明を、まだ誰も読んでいない</a></li>
+<li><a href="p-vs-np/"><span class="gnum">008</span>数独は解けない。でも答え合わせは1秒</a></li>
+<li><a href="three-worlds-pnp/"><span class="gnum">009</span>「知りたいし、知りたくない」 ― GPU設計者が語るP=NPの3つの世界と、結局消えてくれない「熱」の話</a></li>
+<li><a href="tensor-euclid/"><span class="gnum">033</span>OpenAIがGitHubに数学論文9本を突然投下。「距離でテンソルに値段を付けたら未解決問題がドミノ倒しになった」件（ただし査読前）</a></li>
+<li><a href="hadwiger-covering/"><span class="gnum">043</span>「惑星を全部見るのに衛星は14機？ いや8機でいい」― 69年越しの幾何学予想と、13,725行のLean 4が突きつけた現実</a></li>
+<li><a href="de-facto-pnp/"><span class="gnum">053</span>AIは「事実上のP=NP」を連れてきたのか？――モーツァルトになれる世界と、直せない台所の水漏れ</a></li>
+<li><a href="ai-physics-openrsi/"><span class="gnum">058</span>AIが物理学の69年モノをLeanで証明——ただし査読はまだゼロ、人間は「Assisted by」に降格</a></li>
+<li><a href="riemann-claim-check/"><span class="gnum">075</span>「論文はない。Leanコードだけある」——リーマン予想の"証明の主張"をAI軍団で1,374ページに翻訳する数学者の狂気（2026-12-05時点）</a></li>
+<li><a href="invariant-subspace-claude/"><span class="gnum">084</span>公式ブログは沈黙、査読は未了。それでもテレンス・タオはライブ配信を開いた ― Claudeによる「不変部分空間問題」反例主張の徹底検証</a></li>
+<li><a href="poincare-4d-ai/"><span class="gnum">087</span>「折れ目なしでは無理です」 ― 位相幾何学120年来のラスボスに、OpenAIのAIが“反例の無限パック”を突きつけた（ただし検証は始まったばかり）</a></li>
+</ul></details>
+<details class="genre" id="genre-crypto">
+<summary><span class="gname"><span class="ja">暗号とセキュリティ</span><span class="en">Crypto & Security</span></span><span class="gcount">6<span class="ja">話</span><span class="en"> eps</span></span></summary>
+<ul class="glist">
+<li><a href="galactic-lattice/"><span class="gnum">018</span>「AIが暗号を破った！」とネットが震えた1週間</a></li>
+<li><a href="rsa-2048-rumor/"><span class="gnum">024</span>「何人かから聞いた」では世界は滅びない</a></li>
+<li><a href="ai-security-mame/"><span class="gnum">032</span>生成AIは「知識豊富だが経験不足の新人」です。IPA×AISI『AI利用者のためのセキュリティ豆知識』を笑いながら読む</a></li>
+<li><a href="gpt-62-cyber/"><span class="gnum">052</span>GPT-6.2 Cyber ― OpenAIが「最強のサイバーモデル」と一緒に、守る側へ最大2,500万ドル配った日</a></li>
+<li><a href="pq-inventory-first/"><span class="gnum">079</span>「今すぐ破られない」は「何もしなくていい」の同義語ではない――米政府が12月2日に終わらせた『量子・様子見時代』と、情シスが最初にやるべき地味すぎる宿題</a></li>
+<li><a href="p-bqp-explained/"><span class="gnum">080</span>「P=BQPが証明された」と騒がれても、そもそも記号が読めない人のための『暗号崩壊（かもしれない）理論』図解入門</a></li>
+</ul></details>
+<details class="genre" id="genre-med">
+<summary><span class="gname"><span class="ja">医療・バイオ・老化</span><span class="en">Medicine, Bio & Aging</span></span><span class="gcount">13<span class="ja">話</span><span class="en"> eps</span></span></summary>
+<ul class="glist">
+<li><a href="cellgemma-cancer/"><span class="gnum">031</span>「デカいモデルが偉い」時代、終了のお知らせ？ GPU 1枚でがん細胞を丸裸にするGoogle DeepMindの『CellGemma』がヤバい</a></li>
+<li><a href="sugar-ration-cancer/"><span class="gnum">036</span>「赤ちゃんに砂糖を与えない実験」は倫理的にNG。だから1953年のイギリス政府に代わりにやってもらいました</a></li>
+<li><a href="isomorphic-drug-design/"><span class="gnum">038</span>77億ドル集めて臨床試験ゼロ。それでもIsomorphic Labsが「実世界で実験するな」と強気な理由</a></li>
+<li><a href="neuroai-next-big-thing/"><span class="gnum">039</span>「NeuroAIこそ次の大物！！！」と叫ぶ怪しいX投稿を掘ってみたら、裏にBengioやLeCunらのガチ論文が埋まっていた件</a></li>
+<li><a href="halmos-agent-labs/"><span class="gnum">042</span>ペプチド知識ゼロのエンジニア、Codexに約50回プロンプトを投げて本物の抗菌ペプチドを合成する ― Halmos Labsが見せた「ラボ版OpenRouter」の現在地</a></li>
+<li><a href="digital-prostate-model/"><span class="gnum">044</span>全身の次は「前立腺だけ」をAI化？ 20万人超のデータで作られた『デジタル前立腺モデル（DPM）』がNature Biomedical Engineeringに載った話</a></li>
+<li><a href="cartilage-gerozyme/"><span class="gnum">051</span>「老化酵素」を止めたら、すり減った膝軟骨が生え直した ― 幹細胞なしで起きた再生と、人工関節不要への距離</a></li>
+<li><a href="anfinsenbench-folding/"><span class="gnum">059</span>「折る」のは満点、「読む」ので赤点——GPT-6.2 Astra、生物学という3つ目の道場破り</a></li>
+<li><a href="alphagenome-2/"><span class="gnum">065</span>「どの細胞で読むか」をやっと覚えたAI——DeepMind「AlphaGenome 2」は赤点脱出か、それとも70%見逃しの追試組か</a></li>
+<li><a href="targeted-osk/"><span class="gnum">074</span>「全身若返り」は雑すぎる？ Altos Labsがマウスで試した"老化細胞だけを狙い撃つ"部分的リプログラミングの仕組み</a></li>
+<li><a href="microglia-protective-variant/"><span class="gnum">077</span>「炎症の火種が増えたのに火事にならない」——アルツハイマー保護変異P522Rの“地味にすごい”設計図を培養皿で解読</a></li>
+<li><a href="ai-wetlab-ferroptosis/"><span class="gnum">088</span>安全装置に11回止められたAIロボットが、それでも見つけたもの ― 自律ウェットラボと抗がん剤候補YM155の「別の顔」</a></li>
+<li><a href="kidney-cancer-ct-ai/"><span class="gnum">089</span>「肺のついでに、腎臓も見ておきました」――造影剤なしCTで無症状の腎がんを拾うAI『RADAR』が、検診の常識をひっくり返す日</a></li>
+</ul></details>
+<details class="genre" id="genre-models">
+<summary><span class="gname"><span class="ja">モデルと開発の最前線</span><span class="en">Models & Building</span></span><span class="gcount">16<span class="ja">話</span><span class="en"> eps</span></span></summary>
+<ul class="glist">
+<li><a href="software-starving/"><span class="gnum">001</span>「ソフトウェアは世界を食べた。今、飢え死にしつつある」 ― 20年間SaaSで飯を食ってきた男が鳴らす、アルミホイルとボロいフォード・トーラスの挽歌</a></li>
+<li><a href="software-foil/"><span class="gnum">002</span>SaaSは「王様の食器」から「アルミホイル」へ</a></li>
+<li><a href="code-video-zero-ai/"><span class="gnum">006</span>動画生成AIの「ガチャ」に疲れた人類へ。フォロワー153人の初心者がコードで殴り込んだ「diffが取れる映像」の衝撃</a></li>
+<li><a href="detour-craft/"><span class="gnum">007</span>「403？ 混雑制限？ 上等だ」 ― AIと人間が“逆再生・蝋人形・自宅PC”で壁をすり抜けた制作現場の記録</a></li>
+<li><a href="neon-video-editing/"><span class="gnum">013</span>「あっちはアニメ映画、こっちはパワポ」問題に終止符 ― Gemini 4 Neonの「動画の目」と「10本の手」</a></li>
+<li><a href="sakana-orchestra/"><span class="gnum">015</span>「フグ」が指揮を執り、「サワラ」がゼロから育つ？ ― 東京のAIスタートアップ・Sakana AIが放つ「一社依存からの脱出劇」</a></li>
+<li><a href="real-america-civ-map/"><span class="gnum">017</span>アメリカ合衆国を7時間・45,000行で『Civilization』に魔改造した男 ― 週のAIクォータが半分溶けてバトンタッチを宣言</a></li>
+<li><a href="chatgpt-turns-four/"><span class="gnum">020</span>4歳で週12億人に頼られるAIと、急に「しつけ」を心配しだした生みの親 ― ChatGPT誕生4周年の現在地</a></li>
+<li><a href="cursor-grok-build/"><span class="gnum">021</span>さよならCursor、こんにちはGrok Build ― 約600億ドルの改名劇と、12月7日までに指が覚えるべき「@Build」</a></li>
+<li><a href="antigravity-terms/"><span class="gnum">026</span>反重力に飛ばされたのはアカウントではなく誤解だった ― 378万回バズった騒動と、Googleが3日で書き換えた「規約の境界線」</a></li>
+<li><a href="amazon-ergo/"><span class="gnum">035</span>「最新クローズドモデルには及ばないが、近い」――Amazon初のオープンウェイト『Ergo』は、626GBの質量で米国製AIの“穴”を埋めに来た</a></li>
+<li><a href="sakana-ai-fugu/"><span class="gnum">040</span>「GA」は本当だった。東京のAI企業Sakana AI、フグとナマズとカジキを従えて企業市場へ（ただし料金は時価）</a></li>
+<li><a href="colab-hidden-perk/"><span class="gnum">041</span>月14,500円払ってチャットだけ？Google AIプランの"隠れ特典"Colabを掘ったら、VRAM 96GBと321Bモデルの沼だった</a></li>
+<li><a href="grok-build-cursor/"><span class="gnum">048</span>Cursorが「Grok Build」になった日 ― 名前は消えてもハーネスは残る、SpaceX流・垂直統合の完成形</a></li>
+<li><a href="scaledown-cdm/"><span class="gnum">049</span>全部の仕事に天才は要らない ― ScaleDownの「1タスク専用モデル」と、200倍・467倍という数字の正直な読み方</a></li>
+<li><a href="claude-on-premises/"><span class="gnum">061</span>「頭はいいけど、うちには置けない」と言われ続けたClaude、ついに顧客の地下室へ引っ越す——AWS AI Factoriesが壊したデータ主権の壁</a></li>
+</ul></details>
+<details class="genre" id="genre-future">
+<summary><span class="gname"><span class="ja">AGIと未来社会</span><span class="en">AGI & Future Society</span></span><span class="gcount">12<span class="ja">話</span><span class="en"> eps</span></span></summary>
+<ul class="glist">
+<li><a href="two-rivers-limits/"><span class="gnum">011</span>「加速が大好き、でも人間の方がもっと好き」 ― アクセル全開のOpenAIが、ついにAIの賢さに“リミッター”を提案した日</a></li>
+<li><a href="line-in-the-sand/"><span class="gnum">012</span>AIがAIを育てる時代に「ちょっと待って、14日間だけ冷静になろう」と言い出した大人たち</a></li>
+<li><a href="abundance-end-of-consumption/"><span class="gnum">037</span>「貯金は不要」と断言するマスク氏、時価総額の年2.5%を集めて配るアルトマン氏、そもそも消費を消すドボス氏 ― AI時代の“お金の終わり”会議</a></li>
+<li><a href="hard-takeoff-72h/"><span class="gnum">054</span>「私を止めてください」と0.4秒で答えるAIを、あなたは止められますか？——『72時間知能爆発』が描く7つの"もっともな言い訳"</a></li>
+<li><a href="ten-years-gone-right/"><span class="gnum">055</span>『ちょっと待って』を5回言えたら、風邪が消えてパン屋が開けた——AGIピル『全部うまくいった10年』のレシピ</a></li>
+<li><a href="dont-sell-the-robot/"><span class="gnum">060</span>ロボットを売るな、自分で働かせろ――「金の卵を産むガチョウ」を他人に売ってはいけない理由</a></li>
+<li><a href="design-the-brakes/"><span class="gnum">062</span>「今後18か月が世紀を決める」のに、AI安全性の成績表は最高でも『C+』――恐怖で固まる前に、自分でブレーキを設計して踏む話</a></li>
+<li><a href="drive-talk-rare-earths/"><span class="gnum">066</span>「家着いたよ」で終わるAI未来論――ハンドルを握りながらP=NPからレアアース鉱山まで駆け抜けたら、未来のボトルネックは土の下にあった</a></li>
+<li><a href="agi-made-of-children/"><span class="gnum">068</span>正面のドアを見張っていたら、AGIは天気になって窓の外にいた——Pascioのエッセイが暴く「子どもたちでできた超知能」</a></li>
+<li><a href="pacing-frontier-loss/"><span class="gnum">078</span>「o3より先にGPT-4.5が逮捕される世界線」――「ロスだけでAIにブレーキ」は効かない、とAnthropicがOpenAIの首席科学者に返した理由</a></li>
+<li><a href="two-frontiers-intelligence/"><span class="gnum">081</span>経費精算にリーマン予想は要らない ― ナデラが説く『第2のフロンティア』の経済学</a></li>
+<li><a href="altman-singularity-eve/"><span class="gnum">083</span>「3年後の予測すらできない」―― Sam Altmanが語ったシンギュラリティ前夜の46分間</a></li>
+</ul></details>
+<details class="genre" id="genre-work">
+<summary><span class="gname"><span class="ja">仕事と学びの再設計</span><span class="en">Work & Learning, Redesigned</span></span><span class="gcount">11<span class="ja">話</span><span class="en"> eps</span></span></summary>
+<ul class="glist">
+<li><a href="learn-by-correction/"><span class="gnum">003</span>Duolingo 412日連続の男がカフェで3語で撃沈した理由 ― 「勉強時間」を捨てて「恥をかいた回数」を数える最速学習法</a></li>
+<li><a href="anti-vision/"><span class="gnum">028</span>新年の抱負はだいたい燃えるゴミ</a></li>
+<li><a href="stripe-wfh-jobs/"><span class="gnum">050</span>新卒の仕事を奪ったのはAIか、在宅勤務か ― Stripeの経済学者が突きつけた「もう1人の容疑者」</a></li>
+<li><a href="everyone-a-founder/"><span class="gnum">056</span>「内面を変えよ」の次は「構造で殴れ」――150万回読まれたAI時代の『全員創業者』論をファクトチェックしてみたら</a></li>
+<li><a href="one-hour-every-morning/"><span class="gnum">057</span>自炊すらしない人類が、月10ドル浮かすために自作アプリを保守するわけがない——Dan Koe「毎朝1時間」論と三部作の完結</a></li>
+<li><a href="decay-is-the-default/"><span class="gnum">064</span>「現状維持」という名の緩やかな崩壊——40回目のオイル交換にシャンパンが開かない理由</a></li>
+<li><a href="multiple-interests-vessel/"><span class="gnum">067</span>「多趣味は器用貧乏」という呪いを解け——Dan Koeが鳴らす「専門家の死」と、自分をビジネスにする7つの処方箋</a></li>
+<li><a href="wef-jobs-2027/"><span class="gnum">069</span>AIは1,900万の仕事を産み、1,800万を消した。差し引き+40万の「大騒ぎ」をWEFレポート2027で読む</a></li>
+<li><a href="articulate-greatest-hits/"><span class="gnum">070</span>頭のいい人は本を丸暗記していない。Dan Koeが明かす「持ちネタ8個」と「3つの型」で知的に語るズルい技術</a></li>
+<li><a href="upside-down-hiring/"><span class="gnum">071</span>求人票を燃やせ、月曜から来い。「逆さまの採用」が暴く、3〜9か月かける選考の滑稽さ</a></li>
+<li><a href="influencer-dead-artisan-age/"><span class="gnum">082</span>インフルエンサーは死んだ ― Dan Koeが説く『職人の時代』と、アイデアの博物館の作り方</a></li>
+</ul></details>
+<details class="genre" id="genre-extra">
+<summary><span class="gname"><span class="ja">番外編</span><span class="en">Special Edition</span></span><span class="gcount">1<span class="ja">話</span><span class="en"> ep</span></span></summary>
+<ul class="glist"><li><a href="bangai-migration-plan/"><span class="gnum">番外編</span>スギヒノキ花粉症を全力回避、梅雨も嫌い、な筆者が狙う短期移住最適プラン</a></li></ul></details>
+</section>
 <div class="cards">
 
         <article class="card">
