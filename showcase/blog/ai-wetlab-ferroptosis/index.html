@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安全装置に11回止められたAIロボットが、それでも見つけたもの ― 自律ウェットラボと抗がん剤候補YM155の「別の顔」 | TTJ Blog 088</title>
+<meta name="description" content="Gamow Labsが、AIエージェント主導で仮説→シミュレーション→実機実験→解析の科学ループを端から端までつないだ実験を公表。安全コンパイラに12回中11回弾かれ、5つの見かけのヒットが補正で1つに減る泥臭い過程の末に残ったのは、休眠していた抗がん剤候補YM155だった。ただし査読・独立検証はまだなく、当事者自身も「これで確定とは言わない」と明記している。">
+<meta property="og:title" content="安全装置に11回止められたAIロボットが、それでも見つけたもの ― 自律ウェットラボと抗がん剤候補YM155の「別の顔」 | TTJ Blog 088">
+<meta property="og:description" content="AIが実験を設計し、ロボットが実行し、AIが解析する。その全ループをつないだというGamow Labsの報告を、「12回中11回は安全装置に却下」という泥臭い現実と誠実な留保とともに追う。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/ai-wetlab-ferroptosis/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#26120E;--hdr2:#7A3B1E;--hdr3:#E8A33D}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 088 · THE AUTONOMOUS WET LAB</p>
+<h1><span class="ja">安全装置に11回止められたAIロボットが、それでも見つけたもの ― 自律ウェットラボと抗がん剤候補YM155の「別の顔」</span><span class="en">Stopped by the Safety Gate 11 Times Out of 12 — What an Autonomous Wet Lab Still Found: A Second Face of Cancer Drug Candidate YM155</span></h1>
+<p class="sub"><span class="ja">AIが実験を設計し、ロボットが実行し、AIが結果を解析する。その科学ループを端から端までつないだというGamow Labsの実録を、「12回中11回は安全装置に却下」「5つのヒットが補正で1つに」という泥臭い現実と、当事者の誠実な留保とともに追う。</span><span class="en">An AI designs the experiment, a robot runs it, and an AI analyzes the results. We follow Gamow Labs' field record of connecting that scientific loop end to end — together with the unglamorous reality of "rejected by the safety gate 11 times out of 12" and "five hits shrinking to one surviving candidate after correction," and the principals' honest reservations.</span></p>
+<p class="meta"><span class="ja">2026年12月8日</span><span class="en">December 8, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">「AIが仮説を立て、ロボットが実験し、新発見を成し遂げる」――SFや投資家向けスライドでは何度も見た光景だが、米コロラド州ボルダーにロボット・ウェットラボを構えるAI×ゲノム医療企業Gamow Labsが、そのかなり生々しい実録を公開した。</span><span class="en">"An AI forms the hypothesis, a robot runs the experiment, and a new discovery is made" — a scene seen countless times in science fiction and investor slide decks. But Gamow Labs, an AI × genomic-medicine company with a robotic wet lab in Boulder, Colorado, has now published a strikingly unvarnished field record of exactly that.</span></p>
+<p><span class="ja">公式レポートのタイトルは『Autonomous Sim-to-Real Ferroptosis Screening in Human Fibroblasts』。先に冷静な前提を置いておくと、これは査読論文ではなく、第三者による独立検証も確認できていない。さらに「AIが単独で全部やった」わけでもなく、人間の専門家も関与している。</span><span class="en">The official report is titled "Autonomous Sim-to-Real Ferroptosis Screening in Human Fibroblasts." First, some sober premises: this is not a peer-reviewed paper, and no independent third-party verification has been confirmed. Nor did "the AI do everything alone" — human experts were involved as well.</span></p>
+<p><span class="ja">それでも、このレポートが妙に面白いのは、派手な成功談の裏にある「12回中11回は安全装置に弾かれた」「最初は5つヒットに見えたのに補正したら候補は1つしか残らなかった」という泥臭い現実と、自社結果に対するやけに誠実な留保がそのまま書かれている点だ。</span><span class="en">And yet the report is oddly fascinating precisely because it leaves in the unglamorous reality behind the flashy success story — "rejected by the safety gate 11 times out of 12," "five apparent hits that shrank to one surviving candidate after correction" — together with strikingly honest reservations about the company's own results.</span></p>
+<figure><svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sim-to-Real実験パイプライン">
+<rect x="10" y="20" width="240" height="110" rx="8" fill="none" stroke="#C9A227" stroke-width="2"/>
+<text x="130" y="56" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">① GRETA 実測アトラス</text>
+<text x="130" y="80" text-anchor="middle" font-size="12" fill="currentColor">2,371化合物 × 13,577遺伝子</text>
+<text x="130" y="100" text-anchor="middle" font-size="10.5" fill="#8a93a6">GRETA atlas — IMR-90 lung fibroblasts</text>
+<line x1="254" y1="75" x2="272" y2="75" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="270,67 270,83 282,75" fill="#8a93a6"/>
+<rect x="286" y="20" width="240" height="110" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="406" y="56" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">② ブラインドAI支援スコアリング</text>
+<text x="406" y="80" text-anchor="middle" font-size="12" fill="currentColor">化合物名を伏せ、6つの軸で評価</text>
+<text x="406" y="100" text-anchor="middle" font-size="10.5" fill="#8a93a6">Blind AI-assisted scoring on six axes</text>
+<line x1="530" y1="75" x2="548" y2="75" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="546,67 546,83 558,75" fill="#8a93a6"/>
+<rect x="562" y="20" width="188" height="110" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="656" y="56" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">③ 候補14件</text>
+<text x="656" y="80" text-anchor="middle" font-size="12" fill="currentColor">誘導10 ＋ 保護4</text>
+<text x="656" y="100" text-anchor="middle" font-size="10.5" fill="#8a93a6">14 candidates (10 + 4)</text>
+<line x1="656" y1="134" x2="656" y2="152" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="648,150 664,150 656,162" fill="#8a93a6"/>
+<rect x="562" y="166" width="188" height="130" rx="8" fill="none" stroke="#B3402A" stroke-width="2.5"/>
+<text x="656" y="198" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">④ MuJoCoツイン＋安全確認</text>
+<text x="656" y="222" text-anchor="middle" font-size="12" fill="currentColor">12回中11回を棄却</text>
+<text x="656" y="242" text-anchor="middle" font-size="12" fill="currentColor">通過はGemini 4 Carbonの1回</text>
+<text x="656" y="264" text-anchor="middle" font-size="10.5" fill="#8a93a6">Safety gate — 11 of 12 rejected</text>
+<line x1="558" y1="231" x2="540" y2="231" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="542,223 542,239 530,231" fill="#8a93a6"/>
+<rect x="286" y="166" width="240" height="130" rx="8" fill="none" stroke="#2E7D4F" stroke-width="2"/>
+<text x="406" y="198" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">⑤ 物理ワークセル無人実行</text>
+<text x="406" y="222" text-anchor="middle" font-size="12" fill="currentColor">装置7台・384ウェルプレート2枚</text>
+<text x="406" y="242" text-anchor="middle" font-size="12" fill="currentColor">生きた肺線維芽細胞で実施</text>
+<text x="406" y="264" text-anchor="middle" font-size="10.5" fill="#8a93a6">Unattended run — 7 instruments, 2 plates</text>
+<line x1="282" y1="231" x2="264" y2="231" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="266,223 266,239 254,231" fill="#8a93a6"/>
+<rect x="10" y="166" width="240" height="130" rx="8" fill="none" stroke="#C9A227" stroke-width="2"/>
+<text x="130" y="198" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">⑥ 測定と判定</text>
+<text x="130" y="222" text-anchor="middle" font-size="12" fill="currentColor">16時間後 CellTiter-Glo測定</text>
+<text x="130" y="242" text-anchor="middle" font-size="12" fill="currentColor">Fer-1併用で回復するかも判定</text>
+<text x="130" y="264" text-anchor="middle" font-size="10.5" fill="#8a93a6">Readout at 16 h — viability + Fer-1 rescue</text>
+</svg><figcaption><span class="ja">図1：Sim-to-Real実験パイプライン。実測アトラスから候補を絞り、シミュレーションの関所を通った計画だけが実機に進む。</span><span class="en">Figure 1: The sim-to-real experiment pipeline. Candidates are narrowed down from a measured atlas, and only the plan that clears the simulation checkpoint advances to the real hardware.</span></figcaption></figure>
+<h2 class="ja">覆面オーディション：2,371剤から選ばれた14の候補</h2><h2 class="en">A Masked Audition: 14 Candidates Chosen from 2,371 Compounds</h2>
+<p><span class="ja">出発点は、Gamow Labsの自社データセット「GRETA」である。初代ヒトIMR-90肺線維芽細胞を使い、2,371種の低分子化合物に対して13,577遺伝子の応答をプロファイリングした実測アトラスだ。</span><span class="en">The starting point is Gamow Labs' in-house dataset, GRETA — a measured atlas profiling the responses of 13,577 genes to 2,371 small-molecule compounds in primary human IMR-90 lung fibroblasts.</span></p>
+<p><span class="ja">ここでの候補選定は、化合物名を伏せた「ブラインド」で行われた。いわば履歴書を隠した覆面オーディションである。フェロトーシス（Dixon et al., Cell 2012で提唱された、鉄依存性の非アポトーシス型プログラム細胞死）の代表的な誘導剤であるRSL3と、スタウロスポリンをアンカーに据え、6つの細胞死・酸化ストレス軸で全2,371剤をAI支援スコアリングした。</span><span class="en">Candidate selection here was done "blind," with compound names withheld — a masked audition with the résumés hidden, so to speak. Anchoring on RSL3, a representative inducer of ferroptosis (the iron-dependent, non-apoptotic form of programmed cell death proposed by Dixon et al. in Cell, 2012), and staurosporine, the team scored all 2,371 compounds with AI assistance across six cell-death and oxidative-stress axes.</span></p>
+<p><span class="ja">その結果、フェロトーシス誘導候補が10件、逆に細胞を守る保護候補が4件選ばれた。なお、このプロセスには人間の専門家も関与しており、完全放置の魔法ではない。</span><span class="en">The result: 10 candidate ferroptosis inducers, and 4 protective candidates that might shield cells instead. Human experts were part of this process too — it is not the magic of total hands-off automation.</span></p>
+<h2 class="ja">物理エンジンの関所：12回中11回が門前払い</h2><h2 class="en">The Physics-Engine Checkpoint: Turned Away 11 Times Out of 12</h2>
+<p><span class="ja">選んだ14候補を、いよいよ生きた細胞に試す段階になる。だが、AIにいきなり実機のロボットアームや分注機を触らせるのは怖い。そこで登場するのが、物理エンジン「MuJoCo」上のデジタルツインと「安全コンパイラ」だ。</span><span class="en">Now comes the stage of testing the 14 chosen candidates on living cells. But letting an AI touch a real robot arm or liquid handler straight away is frightening. Enter the digital twin on the MuJoCo physics engine, and the "safety compiler."</span></p>
+<p><span class="ja">AIが立てたロボット手順をデジタルツイン上でシミュレーションし、安全コンパイラが軌道を装置コマンドに変換しながら物理的不変条件をチェックする。危ない計画は、ハードウェアのドライランにすら進ませず自動棄却される。</span><span class="en">The robot procedure the AI devises is simulated on the digital twin, while the safety compiler converts trajectories into device commands and checks physical invariants. A dangerous plan is rejected automatically — it never even reaches a hardware dry run.</span></p>
+<p><span class="ja">ここで笑える裏話がレポートに載っている。シミュレーション読み取りロールアウトを12回試したところ、安全コンパイルとドライランを無事に通過できたのは、Gemini 4 Carbonの1回だけだったというのだ。12打数1安打である。自律ラボの現実は、華麗な全自動というより「鬼教官の関所をくぐり抜けるサバイバル」に近い。</span><span class="en">Here the report includes a backstage detail worth a laugh. Of 12 simulated readout rollouts attempted, only one — by Gemini 4 Carbon — passed both safety compilation and the dry run. One hit in twelve at-bats. The reality of the autonomous lab is less "sleek full automation" and more "a survival run through a drill sergeant's checkpoint."</span></p>
+<p><span class="ja">この関所を通過した計画だけが、物理ワークセルでの無人実行に進んだ。稼働したのは装置7台、対象は生きた肺線維芽細胞が入った384ウェルプレート2枚である。</span><span class="en">Only the plan that cleared this checkpoint advanced to unattended execution on the physical workcell: seven instruments in motion, and two 384-well plates containing living lung fibroblasts.</span></p>
+<figure><img src="img/model-3d.webp" alt="無人で動くロボット・ワークセルをイメージした3Dジオラマ"><figcaption><span class="ja">図2：無人で動くロボット・ワークセルと、光る384ウェルプレート。</span><span class="en">Figure 2: An unattended robotic workcell, and a glowing 384-well plate.</span></figcaption></figure>
+<h2 class="ja">5ヒットが1ヒットに激減 ― 生き残ったYM155</h2><h2 class="en">Five Hits Collapse to One — YM155, the Survivor</h2>
+<p><span class="ja">薬剤を曝露してから16時間後、CellTiter-Gloで細胞の生存率を測定した。さらに、フェロトーシス阻害剤であるFerrostatin-1（Fer-1）を併用したときに細胞死が回復するかも同時に見ている。</span><span class="en">Sixteen hours after drug exposure, cell viability was measured with CellTiter-Glo. In parallel, they checked whether the cell death would recover when Ferrostatin-1 (Fer-1), a ferroptosis inhibitor, was co-administered.</span></p>
+<p><span class="ja">生データをパッと見た段階では、5つの化合物がヒットに見えた。ここで祝杯を挙げたくなるのが人情だが、生データにはプレート上の位置に由来する「空間アーティファクト」が紛れ込んでいた。傾いた体重計で測ったようなノイズを2次元空間デトレンドで補正した結果、見かけのヒットは次々と脱落する。</span><span class="en">At first glance at the raw data, five compounds looked like hits. The human urge is to pop the champagne — but the raw data harbored "spatial artifacts" arising from positions on the plate. Correcting that noise, like readings from a tilted scale, with two-dimensional spatial detrending made the apparent hits drop away one after another.</span></p>
+<p><span class="ja">すべてのチェックを通過して生き残ったのは、陽性対照のRSL3（EC50 0.055 µM）と、候補化合物のYM155（EC50 0.78 µM、R² 0.96、デトレンド後Z +6.76）の2つだけだった。一方、保護候補の4件はいずれも再現性のある救済を示さなかった。うまくいかなかった陰性結果も隠さず開示している点は好感が持てる。</span><span class="en">Only two survived every check: the positive control RSL3 (EC50 0.055 µM) and the candidate YM155 (EC50 0.78 µM, R² 0.96, post-detrend Z +6.76). Meanwhile, none of the four protective candidates showed reproducible rescue. That the unsuccessful negative results are disclosed without concealment is a point in the report's favor.</span></p>
+<p><span class="ja">では、生き残ったYM155（sepantronium bromide）とは何者か。アステラス製薬がサバイビン抑制剤として開発した臨床段階の抗がん剤候補である（2007年 Cancer Research）。その後、毒性はSLC35F2を介したDNA損傷によるものだと説明する研究も出ている（2014年 Nature Chemical Biology）。これまでに臨床試験は12件行われたが、第III相試験は0件で未承認、現在募集中の試験もない。フェロトーシスとの関連については先行報告が乏しかった。</span><span class="en">So who is the survivor, YM155 (sepantronium bromide)? It is a clinical-stage anticancer drug candidate developed by Astellas Pharma as a survivin suppressant (Cancer Research, 2007). Later research proposed that its toxicity is explained by DNA damage mediated by SLC35F2 (Nature Chemical Biology, 2014). Twelve clinical trials have been conducted to date, but there has been no Phase III trial, the drug remains unapproved, and no trial is currently recruiting. Prior reports linking it to ferroptosis were scarce.</span></p>
+<figure><svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="YM155の履歴と、まだ足りない確定テスト">
+<line x1="30" y1="120" x2="730" y2="120" stroke="#8a93a6" stroke-width="2"/>
+<circle cx="80" cy="120" r="7" fill="#C9A227"/>
+<text x="80" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2007</text>
+<text x="80" y="74" text-anchor="middle" font-size="11.5" fill="currentColor">サバイビン抑制剤として開発</text>
+<text x="80" y="92" text-anchor="middle" font-size="11.5" fill="currentColor">（アステラス）</text>
+<text x="80" y="150" text-anchor="middle" font-size="10" fill="#8a93a6">Developed as a survivin</text>
+<text x="80" y="166" text-anchor="middle" font-size="10" fill="#8a93a6">suppressant (Astellas)</text>
+<circle cx="230" cy="120" r="7" fill="#3E7CB1"/>
+<text x="230" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2014</text>
+<text x="230" y="172" text-anchor="middle" font-size="11.5" fill="currentColor">SLC35F2を介した</text>
+<text x="230" y="190" text-anchor="middle" font-size="11.5" fill="currentColor">DNA損傷説が提示される</text>
+<text x="230" y="60" text-anchor="middle" font-size="10" fill="#8a93a6">SLC35F2-mediated DNA</text>
+<text x="230" y="76" text-anchor="middle" font-size="10" fill="#8a93a6">damage proposed</text>
+<circle cx="380" cy="120" r="7" fill="#3E7CB1"/>
+<text x="380" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">臨床試験</text>
+<text x="380" y="74" text-anchor="middle" font-size="11.5" fill="currentColor">12件・第III相0件</text>
+<text x="380" y="92" text-anchor="middle" font-size="11.5" fill="currentColor">未承認のまま休眠</text>
+<text x="380" y="150" text-anchor="middle" font-size="10" fill="#8a93a6">12 trials, no Phase III,</text>
+<text x="380" y="166" text-anchor="middle" font-size="10" fill="#8a93a6">unapproved and dormant</text>
+<circle cx="530" cy="120" r="7" fill="#2E7D4F"/>
+<text x="530" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">2026 今回の報告</text>
+<text x="530" y="172" text-anchor="middle" font-size="11.5" fill="currentColor">生存率プレート＋Fer-1回復で</text>
+<text x="530" y="190" text-anchor="middle" font-size="11.5" fill="currentColor">全チェックを通過</text>
+<text x="530" y="60" text-anchor="middle" font-size="10" fill="#8a93a6">This report — passes viability</text>
+<text x="530" y="76" text-anchor="middle" font-size="10" fill="#8a93a6">+ Fer-1 rescue checks</text>
+<circle cx="680" cy="120" r="7" fill="#B3402A"/>
+<text x="680" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#B3402A">未確定</text>
+<text x="680" y="74" text-anchor="middle" font-size="11.5" fill="currentColor">脂質過酸化の直接測定が必要</text>
+<text x="680" y="92" text-anchor="middle" font-size="11.5" fill="currentColor">査読・独立検証は未確認</text>
+<text x="680" y="150" text-anchor="middle" font-size="10" fill="#8a93a6">Direct lipid-peroxidation assay</text>
+<text x="680" y="166" text-anchor="middle" font-size="10" fill="#8a93a6">needed; peer review pending</text>
+</svg><figcaption><span class="ja">図3：YM155の履歴と、まだ足りない確定テスト。2007年に生まれた化合物が、2026年に新しい仮説を得た。ただし確定にはあと一歩が残る。</span><span class="en">Figure 3: YM155's history, and the confirmation test still missing. A compound born in 2007 gained a new hypothesis in 2026 — but one more step remains before it is confirmed.</span></figcaption></figure>
+<h2 class="ja">「これで確定とは言わない」 ― 当事者の温度差と誠実な留保</h2><h2 class="en">"We Won't Call This Settled" — The Principals' Mixed Temperatures and Honest Reservations</h2>
+<p><span class="ja">この結果に対して、当事者からは強気な声と慎重な声の両方が出ている。</span><span class="en">In response to these results, the principals have voiced both bold and cautious notes.</span></p>
+<p><span class="ja">Ben Reilly氏は「世界初かもしれない（we believe may be a world's first）」と留保をつけつつ語り、Daniel McKinnon氏は「RSI for biology has arrived（生物学版の再帰的自己改善が来た）」と表現している。さらにMcKinnon氏は、実験コストは「数千ドル」、人手は「数時間」だったと述べている（ただし、コストと人手時間の具体的な数字は公式レポートには記載がない）。</span><span class="en">Ben Reilly spoke with a hedge — "we believe may be a world's first" — while Daniel McKinnon put it as "RSI for biology has arrived." McKinnon also stated that the experiment cost "a few thousand dollars" and took "a few hours" of human time (though the official report itself contains no specific figures for cost or human hours).</span></p>
+<p><span class="ja">一方で、Gamow Labs自身はレポートの中で明確なブレーキを踏んでいる。「Fer-1は非フェロトーシス性の酸化ストレスも消しうるため、1枚の生存率プレートだけでフェロトーシス確定とは言わない。機序の確定には鉄依存性脂質過酸化の直接測定が必要」と明記しているのだ。</span><span class="en">Gamow Labs itself, however, applies a clear brake within the report: because Fer-1 can also erase non-ferroptotic oxidative stress, the company states it will not call ferroptosis confirmed on the basis of a single viability plate alone — confirming the mechanism requires direct measurement of iron-dependent lipid peroxidation.</span></p>
+<p><span class="ja">査読も第三者の独立検証もまだこれからであり、YM155が本当に鉄依存性の脂質過酸化を起こしているのかは追加の直接測定を待つ必要がある。それでも、安全コンパイラに11回弾かれながら12回目で実機を動かし、空間アーティファクトを削ぎ落とした末に、休眠状態だった抗がん剤候補の新しい仮説を掘り当てた一連のプロセスは、AI時代のウェットラボがどこまで来ていて、何がまだ足りないのかを過不足なく映し出している。</span><span class="en">Peer review and independent third-party verification are still to come, and whether YM155 truly induces iron-dependent lipid peroxidation awaits further direct measurement. Even so, the whole process — rejected by the safety compiler 11 times, running the real hardware on the twelfth attempt, and, after shaving away spatial artifacts, digging up a new hypothesis for a dormant drug candidate — reflects exactly how far the AI-era wet lab has come, and what is still missing.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>自律ラボの第一歩は、派手な全自動ではなく、眠っていた化合物に新しい仮説が立つ瞬間だった。</span><span class="en"><strong>Editor's One-Liner:</strong> The first step of the autonomous lab was not sleek full automation — it was the moment a dormant compound gained a brand-new hypothesis.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">Gamow Labs公式レポート「Autonomous Sim-to-Real Ferroptosis Screening in Human Fibroblasts」（本記事の一次ソース）</span><span class="en">Gamow Labs official report, "Autonomous Sim-to-Real Ferroptosis Screening in Human Fibroblasts" (the primary source for this article)</span> <a href="https://gamowlabs.com/verifiable-sim-to-real-ferroptosis-rollout">gamowlabs.com</a></li>
+<li><span class="ja">Daniel McKinnon のX投稿（2026年12月7日）</span><span class="en">Daniel McKinnon's post on X (December 7, 2026)</span> <a href="https://x.com/danielmckinn0n/status/2130044213354172653">x.com</a></li>
+<li><span class="ja">Ben Reilly（@zdql__）のX投稿（2026年12月7日）</span><span class="en">Ben Reilly's (@zdql__) post on X (December 7, 2026)</span> <a href="https://x.com/zdql__/status/2130039456724131908">x.com</a></li>
+<li><span class="ja">Dixon SJ, et al.「Ferroptosis: an iron-dependent form of nonapoptotic cell death」Cell 2012（フェロトーシスの原典）</span><span class="en">Dixon SJ, et al., "Ferroptosis: an iron-dependent form of nonapoptotic cell death," Cell 2012 (the original ferroptosis paper)</span> <a href="https://doi.org/10.1016/j.cell.2012.03.042">doi.org</a></li>
+<li><span class="ja">Nakahara T, et al. YM155（サバイビン抑制剤）の原典論文, Cancer Research 2007</span><span class="en">Nakahara T, et al., the original paper on YM155 (survivin suppressant), Cancer Research 2007</span> <a href="https://doi.org/10.1158/0008-5472.CAN-07-1343">doi.org</a></li>
+<li><span class="ja">Winter GE, et al.「The solute carrier SLC35F2 enables YM155-mediated DNA damage toxicity」Nature Chemical Biology 2014</span><span class="en">Winter GE, et al., "The solute carrier SLC35F2 enables YM155-mediated DNA damage toxicity," Nature Chemical Biology 2014</span> <a href="https://doi.org/10.1038/nchembio.1590">doi.org</a></li>
+<li><span class="ja">YM155（sepantronium）の臨床試験集計 ― 12件・第III相0件・募集中0件</span><span class="en">Clinical trial records for YM155 (sepantronium) — 12 trials, no Phase III, none recruiting</span> <a href="https://clinicaltrials.gg/interventions/sepantronium">clinicaltrials.gg</a></li>
+<li><span class="ja">関連記事：<a href="../cellgemma-cancer/">Blog 031 ― 「デカいモデルが偉い」時代、終了のお知らせ？ ― CellGemmaがGPU 1枚でがん研究を加速する</a>（AIが実験の当たりをつける話）／<a href="../targeted-osk/">Blog 074 ― 「全身若返り」は雑すぎる？ Altos Labsが試した部分的リプログラミング</a></span><span class="en">Related: <a href="../cellgemma-cancer/">Blog 031 — Is the "Bigger Model Wins" Era Over? CellGemma Accelerates Cancer Research on a Single GPU</a> (on AI spotting where experiments are likely to pay off) / <a href="../targeted-osk/">Blog 074 — Is "Whole-Body Rejuvenation" Too Crude? Altos Labs' Targeted Partial Reprogramming</a></span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 088 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../poincare-4d-ai/">Blog 087 ― 「折れ目なしでは無理です」 ― 位相幾何学120年来のラスボスに、OpenAIのAIが“反例の無限パック”を突きつけた（ただし検証は始まったばかり）</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../poincare-4d-ai/">Blog 087 — "No Smoothing This One Out" — OpenAI's AI Claims a Shot at Topology's 120-Year Final Boss with an Infinite Pack of Counterexamples (Verification Has Only Just Begun)</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
