@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆「肺のついでに、腎臓も見ておきました」――造影剤なしCTで無症状の腎がんを拾うAI『RADAR』が、検診の常識をひっくり返す日 | TTJ Blog 089</title>
+<meta name="description" content="早期の87%が無症状で、血液・尿バイオマーカーでも見つからない腎がん。肺がん検診で使う低線量・造影剤なしCTを腹部まで広げ、その「沈黙のがん」を拾うAI『RADAR』（Nature Health、2026年12月4日）。低線量では放射線科医の平均感度を+13.9ポイント上回り、3,999人の実地検診では腎がん13件を全例検出。ただし分母は13件、通常線量では専門医を上回っていない。論文の数字を条件とセットで冷静に読み解く。">
+<meta property="og:title" content="🏆「肺のついでに、腎臓も見ておきました」――造影剤なしCTで無症状の腎がんを拾うAI『RADAR』が、検診の常識をひっくり返す日 | TTJ Blog 089">
+<meta property="og:description" content="肺がん検診の低線量CTを少し下に伸ばし、造影剤なしで無症状の腎がんを拾うAI『RADAR』。低線量での医師との直接対決、3,999人の実地検診、そして「全例検出」の分母13件という留保まで、論文を正直に読み解く。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/kidney-cancer-ct-ai/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B2231;--hdr2:#14606E;--hdr3:#2EC4B6}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 089 · THE PIGGYBACK SCREENING</p>
+<h1><span class="ja">🏆「肺のついでに、腎臓も見ておきました」――造影剤なしCTで無症状の腎がんを拾うAI『RADAR』が、検診の常識をひっくり返す日</span><span class="en">🏆"While We're at It, Let's Check the Kidneys Too" — The RADAR AI That Catches Silent Kidney Cancer on Non-Contrast CT</span></h1>
+<p class="sub"><span class="ja">早期の87%が無症状で、血液検査でも尿検査でも見つからない腎がん。肺がん検診の低線量CTを腹部まで少し広げ、造影剤なしでその「沈黙のがん」を拾うAI「RADAR」の論文を、「上回った」条件と「全例検出」の分母を正直に添えて読み解く。</span><span class="en">Kidney cancer is silent in 87% of early cases and invisible to blood and urine tests. We read the paper on RADAR — an AI that extends the low-dose lung-screening CT a little further down to catch that silent cancer without contrast dye — with the conditions behind "outperformed" and the denominator behind "detected every case" stated honestly.</span></p>
+<p class="meta"><span class="ja">2026年12月8日</span><span class="en">December 8, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">腎がんは、沈黙のうちに進行する病気だ。</span><span class="en">Kidney cancer is a disease that advances in silence.</span></p>
+<p><span class="ja">世界で7番目に死亡者数の多いがんであり、2020年だけで43万1,300人が診断され、17万9,400人が命を落としている。予後は腫瘍の大きさによって大きく左右されるにもかかわらず、早期（T1a）の段階では実に87%が無症状だという。さらに厄介なことに、検診に使える血液や尿のバイオマーカーは存在しない。つまり、痛くも痒くもないまま静かに育ち、気づいたときには大きくなっている——そんな理不尽な構造を抱えている。</span><span class="en">It is the seventh deadliest cancer in the world: in 2020 alone, 431,300 people were diagnosed and 179,400 lost their lives. Even though prognosis depends heavily on tumor size, a full 87% of cases are asymptomatic at the early T1a stage. Worse still, there is no blood or urine biomarker that can be used for screening. In other words, it grows quietly — no pain, no itch — and by the time it is noticed, it has already grown large. That is the unfair structure built into this disease.</span></p>
+<p><span class="ja">もし、別の検診を受ける「ついで」に、特別な注射も追加の大きな負担もなく、その沈黙のがんを早期に拾い上げられるとしたらどうだろうか。</span><span class="en">What if, "while you are at it" during another screening — with no special injection and no major added burden — that silent cancer could be picked up early?</span></p>
+<p><span class="ja">2026年12月4日、ケンブリッジ大学などの研究チームが医学誌『Nature Health』に発表したAIシステム「RADAR」の研究は、まさにその問いに正面から挑んだものだ。</span><span class="en">The study of an AI system called "RADAR," published in the medical journal Nature Health on December 4, 2026 by a research team including the University of Cambridge, takes that question head-on.</span></p>
+<figure><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RADARの学習法：造影CTの手がかりを非造影CTへ転移">
+<rect x="10" y="24" width="362" height="252" rx="10" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="191" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">学習時：ペアで特訓</text>
+<text x="191" y="74" text-anchor="middle" font-size="10.5" fill="#8a93a6">Training — learning from paired scans</text>
+<rect x="26" y="88" width="158" height="84" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="105" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">造影CT</text>
+<text x="105" y="140" text-anchor="middle" font-size="12" fill="currentColor">病変がくっきり映る</text>
+<text x="105" y="160" text-anchor="middle" font-size="10" fill="#8a93a6">Contrast CT — lesions stand out</text>
+<text x="191" y="138" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">＋</text>
+<rect x="198" y="88" width="158" height="84" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="277" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">非造影CT</text>
+<text x="277" y="140" text-anchor="middle" font-size="12" fill="currentColor">同じ患者のペア画像</text>
+<text x="277" y="160" text-anchor="middle" font-size="10" fill="#8a93a6">Non-contrast CT — the paired scan</text>
+<line x1="191" y1="176" x2="191" y2="192" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="183,190 199,190 191,202" fill="#8a93a6"/>
+<rect x="56" y="206" width="270" height="56" rx="8" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+<text x="191" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">RADAR事前学習</text>
+<text x="191" y="250" text-anchor="middle" font-size="11.5" fill="currentColor">病変の手がかりを非造影側へ転移</text>
+<line x1="378" y1="150" x2="396" y2="150" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="394,142 394,158 406,150" fill="#8a93a6"/>
+<rect x="412" y="24" width="338" height="252" rx="10" fill="none" stroke="#2E7D4F" stroke-width="2"/>
+<text x="581" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">本番：非造影CTのみ</text>
+<text x="581" y="74" text-anchor="middle" font-size="10.5" fill="#8a93a6">Deployment — non-contrast CT only</text>
+<rect x="456" y="88" width="250" height="72" rx="8" fill="none" stroke="#2E7D4F" stroke-width="2"/>
+<text x="581" y="118" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">非造影CTだけを入力</text>
+<text x="581" y="140" text-anchor="middle" font-size="12" fill="currentColor">造影剤なし・低線量</text>
+<line x1="581" y1="164" x2="581" y2="180" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="573,178 589,178 581,190" fill="#8a93a6"/>
+<rect x="456" y="194" width="250" height="68" rx="8" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+<text x="581" y="222" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">小さな病変を検出</text>
+<text x="581" y="244" text-anchor="middle" font-size="11.5" fill="currentColor">答え合わせなしで見つけ出す</text>
+</svg><figcaption><span class="ja">図1：RADARの学習法。造影CTで見える病変の手がかりを、ペアになった非造影CTへ転移させる事前学習。本番では非造影CTだけで検出する。</span><span class="en">Figure 1: How RADAR learns. In pre-training, the lesion cues visible on contrast-enhanced CT are transferred to the paired non-contrast CT; at deployment, it detects lesions from non-contrast CT alone.</span></figcaption></figure>
+<h2 class="ja">「肺がん検診のCTを、少し下に伸ばす」という逆転の発想</h2><h2 class="en">The Flip: "Just Extend the Lung Screening CT a Little Further Down"</h2>
+<p><span class="ja">腎臓の病変を調べる際、医療現場の標準は造影剤を使ったCT検査だ。しかし、症状のない一般の人に大規模検診として造影CTを行うのは、コストや身体への負担を考えると現実的ではない。</span><span class="en">When clinicians examine kidney lesions, the standard is a CT scan using contrast dye. But performing contrast-enhanced CT as mass screening on asymptomatic members of the general public is unrealistic, given both the cost and the burden on the body.</span></p>
+<p><span class="ja">そこで研究チームが目をつけたのが、すでに肺がん検診で使われている「低線量・造影剤なしCT（NCCT）」である。肺を撮影する範囲を腹部まで少し広げ、腎がんも一緒に探してしまおうという発想だ。リビングを掃除するついでに、隣の物置のドアも開けて確認するような合理性がある。</span><span class="en">So the team turned its attention to the "low-dose, non-contrast CT" (NCCT) already used in lung cancer screening. The idea: widen the scanned range from the lungs a little further down into the abdomen, and look for kidney cancer at the same time. It has the same practical logic as opening the door of the storage room next door to check inside while you are already cleaning the living room.</span></p>
+<p><span class="ja">ただし、ここには高い壁があった。造影剤を使わず、しかも被ばくを抑えた低線量のCT画像は、腎臓の小さな腫瘍を見つけるにはあまりに「見えにくい」。霧のかかった夜道で、ヘッドライトを弱めたまま黒い猫を探すようなものだ。非造影CTはそもそも腎評価の標準手法ではない。</span><span class="en">But there was a tall wall in the way. CT images taken without contrast dye, and at low dose to keep radiation exposure down, are simply too "hard to see" for spotting small kidney tumors — like searching for a black cat on a foggy night road with your headlights dimmed. Non-contrast CT is not the standard method for evaluating the kidneys in the first place.</span></p>
+<p><span class="ja">この悪条件を突破するために開発されたのが、2段階の3D U-Net系パイプラインで構成されるAI「RADAR」である。</span><span class="en">The AI developed to break through these harsh conditions is RADAR, built as a two-stage pipeline based on 3D U-Net architectures.</span></p>
+<h2 class="ja">造影CTの"答え"を記憶させる事前学習</h2><h2 class="en">Pre-Training That Memorizes the "Answers" from Contrast CT</h2>
+<p><span class="ja">RADARの核心は、そのユニークな学習法にある。</span><span class="en">The core of RADAR lies in its unique way of learning.</span></p>
+<p><span class="ja">研究チームは1,329スキャンの学習データを用い、位置合わせした「造影CT」と「非造影CT」のペアを用意した。造影CTにはくっきりと病変が映る。RADARは事前学習の段階で、「造影CTで見える病変の手がかり」を非造影CT側へと転移させる訓練を受けた。</span><span class="en">Using training data of 1,329 scans, the team prepared aligned pairs of "contrast-enhanced CT" and "non-contrast CT." Lesions show up crisply on contrast-enhanced CT. In the pre-training stage, RADAR was trained to transfer "the lesion cues visible on contrast-enhanced CT" over to the non-contrast side.</span></p>
+<p><span class="ja">いわば、答え合わせ用の赤シート付き参考書で徹底的に特訓し、本番では赤シートなし（非造影CTのみ）でも問題文のわずかな違和感から正解を導き出せるように鍛え上げたのである。小さく目立たない病変に対する感度を底上げするための、極めて理にかなったアプローチだ。</span><span class="en">In other words, it was drilled relentlessly with a workbook whose answer key was visible, so that on the real test — non-contrast CT only, no answer key — it could still derive the correct answer from the slightest irregularity in the image. It is an eminently sensible approach for raising sensitivity to small, inconspicuous lesions.</span></p>
+<figure><img src="img/model-3d.webp" alt="CTスキャナのリングと腎臓をイメージした3Dジオラマ"><figcaption><span class="ja">図2：CTスキャナのリングと腎臓のジオラマ。</span><span class="en">Figure 2: A diorama of a CT scanner ring and a kidney.</span></figcaption></figure>
+<h2 class="ja">放射線科医5人との直接対決と、見落としてはいけない「条件」</h2><h2 class="en">A Head-to-Head with Five Radiologists — and the "Conditions" You Must Not Miss</h2>
+<p><span class="ja">論文公開後、SNS（X）では著名な医師であるEric Topol氏が「4,000人の実地検診で腎がん全例を検出し放射線科医を上回った」と紹介し、Y Combinator代表のGarry Tan氏も「医療でAIの実益が見え始めた。まだ表面をなぞっただけ」とコメントするなど、大きな反響を呼んだ。</span><span class="en">After the paper was published, it drew a major response on social media (X): prominent physician Eric Topol introduced it as having "detected every case of kidney cancer in a real-world screening of 4,000 people, outperforming radiologists," and Garry Tan, CEO of Y Combinator, commented that AI's real-world benefits are starting to show in healthcare — "just scratching the surface."</span></p>
+<p><span class="ja">しかし、こうした熱狂的な見出しだけを鵜呑みにするのは危険だ。論文のデータを冷静に読み解くと、RADARの「本当の強み」と「明確な限界」の両方が浮かび上がってくる。</span><span class="en">But swallowing such enthusiastic headlines whole is dangerous. Read the paper's data calmly, and both RADAR's "real strengths" and its "clear limits" come into view.</span></p>
+<p><span class="ja">まず、患者94人（腫瘍のある腎59）を対象に放射線科医5人と直接対決した内部テストの結果を見てみよう。</span><span class="en">First, let us look at the internal test, in which RADAR went head-to-head against five radiologists on 94 patients (59 kidneys with tumors).</span></p>
+<p><span class="ja">低線量条件において、RADARはAUC 0.939を記録した。放射線科医の平均特異度（96.3%）に条件をそろえた場合、RADARの感度は84.7%に達し、放射線科医の平均を+13.9ポイント上回った（P=0.008）。さらに、放射線科医5人全員が見逃した13の腫瘍を追加で発見している。</span><span class="en">Under low-dose conditions, RADAR recorded an AUC of 0.939. With conditions matched to the radiologists' mean specificity (96.3%), RADAR's sensitivity reached 84.7%, beating the radiologists' average by +13.9 points (P = 0.008). It also found 13 additional tumors that all five radiologists had missed.</span></p>
+<p><span class="ja">だが、ここで絶対に隠してはならない事実がある。通常線量条件では、RADARは専門医（consultant）を上回らなかったのだ。</span><span class="en">But here is a fact that must absolutely not be hidden: under standard-dose conditions, RADAR did not outperform the consultant radiologists.</span></p>
+<p><span class="ja">つまり、RADARは「あらゆる条件で人間の医師を凌駕する万能AI」ではない。画質が粗く、人間の視覚が限界を迎えやすい「低線量・非造影」という悪条件だからこそ、真価を発揮するツールなのである。</span><span class="en">In other words, RADAR is not an all-purpose AI that surpasses human doctors under every condition. It is a tool that shows its true worth precisely under the harsh conditions of "low-dose, non-contrast" imaging — coarse images where human vision reaches its limits most easily.</span></p>
+<figure><svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RADARの成績まとめ：内部テストと外部検証">
+<rect x="10" y="16" width="365" height="248" rx="10" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="192" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">内部テスト（直接対決）</text>
+<text x="192" y="70" text-anchor="middle" font-size="11" fill="#8a93a6">患者94人・放射線科医5人</text>
+<text x="30" y="106" font-size="12.5" fill="currentColor">低線量： AUC 0.939</text>
+<text x="30" y="132" font-size="12.5" fill="currentColor">感度84.7% ― 放射線科医の平均より</text>
+<text x="30" y="154" font-size="12.5" fill="currentColor">+13.9ポイント（P=0.008）</text>
+<text x="30" y="180" font-size="12.5" fill="currentColor">全員が見逃した13腫瘍を追加で発見</text>
+<text x="30" y="222" font-size="12.5" font-weight="700" fill="#B3402A">ただし通常線量では、専門医を</text>
+<text x="30" y="244" font-size="12.5" font-weight="700" fill="#B3402A">上回らなかった</text>
+<rect x="385" y="16" width="365" height="248" rx="10" fill="none" stroke="#2E7D4F" stroke-width="2"/>
+<text x="567" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">外部検証（実地検診YKST）</text>
+<text x="567" y="70" text-anchor="middle" font-size="11" fill="#8a93a6">External validation — real-world screening</text>
+<text x="405" y="106" font-size="12.5" fill="currentColor">無症状の参加者3,999人・4,001スキャン</text>
+<text x="405" y="132" font-size="12.5" fill="currentColor">腎がん13件（腎腫瘤26件中）を全例検出</text>
+<text x="405" y="158" font-size="12.5" fill="currentColor">特異度93.4%</text>
+<text x="405" y="184" font-size="12.5" fill="currentColor">標準読影で報告されなかった1件も発見</text>
+<text x="405" y="226" font-size="12.5" font-weight="700" fill="#B3402A">※「全例検出」の分母は13件と小さい</text>
+</svg><figcaption><span class="ja">図3：RADARの成績まとめ。「上回った」にも「全例検出」にも、条件と分母が付いている。</span><span class="en">Figure 3: RADAR's scorecard. Both "outperformed" and "detected every case" come with conditions and denominators attached.</span></figcaption></figure>
+<h2 class="ja">3,999人の実地検診で「全例検出」——ただし分母は13件</h2><h2 class="en">"Every Case Detected" in a Real-World Screening of 3,999 — but the Denominator Is 13</h2>
+<p><span class="ja">次に、イギリスの実地検診データであるYorkshire Kidney Screening Trial（YKST）を使った外部検証の結果を見てみよう。</span><span class="en">Next, let us look at the external validation, which used data from the Yorkshire Kidney Screening Trial (YKST), a real-world screening program in the UK.</span></p>
+<p><span class="ja">無症状の参加者3,999人（4,001スキャン）を解析したところ、RADARは腎がん13件（腎腫瘤26件中）を全例検出した。治療対象となったケースでの特異度は93.4%であり、標準読影では報告されなかった腎腫瘤1件も新たに見つけ出している。</span><span class="en">Analyzing 3,999 asymptomatic participants (4,001 scans), RADAR detected all 13 cases of kidney cancer (out of 26 renal masses). Specificity was 93.4% among cases proceeding to curative treatment, and it also newly found one renal mass that had not been reported in standard reading.</span></p>
+<p><span class="ja">「全例検出」という響きは強烈だが、論文を読む上で忘れてはならないのは、分母が13件と小さいことだ。野球に例えるなら、公式戦13打席で13安打という驚異的なスタートだが、シーズン通算の実力を確定させるにはまだ打席数が足りない。</span><span class="en">"Every case detected" is a powerful phrase — but what must not be forgotten when reading this paper is that the denominator is only 13 cases. In baseball terms, it is an astonishing start — 13 hits in 13 official at-bats — but there are not yet enough at-bats to establish what a full season would look like.</span></p>
+<p><span class="ja">さらに論文自身も、学習データが確定がん中心であるため、実際の検診集団に現れるより微妙な腫瘤に対しては感度が下がりうるという限界を明記している。非造影CTが腎評価の標準ではないという臨床上の前提も含め、過度な誇張は禁物だ。</span><span class="en">The paper itself also states this limitation plainly: because the training data centered on confirmed cancers, sensitivity may fall for the subtler masses that appear in a real screening population. Together with the clinical premise that non-contrast CT is not the standard for kidney evaluation, excessive hype is strictly off-limits here.</span></p>
+<h2 class="ja">経済シミュレーションが示す「医師とAIの分業モデル」</h2><h2 class="en">The Doctor–AI Division of Labor, Shown by an Economic Simulation</h2>
+<p><span class="ja">では、この技術は実際の医療現場にどのような変化をもたらすのか。</span><span class="en">So what change might this technology bring to actual clinical practice?</span></p>
+<p><span class="ja">研究チームはモデル計算による経済シミュレーションも実施している。その結果、最も費用対効果が高かったのは「AIが一次トリアージを行い、疑わしい症例を放射線科医が確認する」という分業方式だった。</span><span class="en">The team also conducted an economic simulation based on model calculations. The most cost-effective arrangement turned out to be a division of labor: "the AI performs the first-pass triage, and radiologists review the suspicious cases."</span></p>
+<p><span class="ja">シミュレーションでは、放射線科医のみがすべてを読影する場合と比べて、検診コストが44%減、被ばくが29%減になるという試算が出ている（あくまでモデル計算であり、実測値ではない点には注意が必要だ）。</span><span class="en">In the simulation, compared with radiologists reading everything on their own, screening costs fell by 44% and radiation exposure by 29% (it should be noted that these are model calculations, not measured values).</span></p>
+<p><span class="ja">空港の手荷物検査で、機械が怪しい荷物だけを弾き、熟練の検査官が中身を最終確認するように、膨大な正常画像の中から怪しい影だけをAIが拾い上げ、人間の専門家が最終判断に集中する。AIが医師を代替するのではなく、検診という仕組みそのものを現実的なコストと安全性の範囲に収めるための「鍵」として機能する姿が見えてくる。</span><span class="en">Just as at airport baggage screening — where machines flag only the suspicious bags and veteran inspectors make the final check of the contents — the AI picks out only the suspicious shadows from a vast pile of normal images, letting human specialists concentrate on the final judgment. Rather than replacing doctors, the AI emerges here as a "key" that keeps the screening system itself within realistic bounds of cost and safety.</span></p>
+<h2 class="ja">誰の、何を救うためのAIなのか</h2><h2 class="en">Whose Problem Is This AI Meant to Solve — and What Does It Save?</h2>
+<p><span class="ja">医療AIのニュースは往々にして、「AI対医師」の勝敗ばかりが注目されがちだ。しかし、RADARの研究が本当に問いかけているのは、そんな勝ち負けの話ではない。</span><span class="en">News about medical AI tends to fixate on the win–loss record of "AI versus doctors." But that is not really the question the RADAR study is asking.</span></p>
+<p><span class="ja">早期の87%が無症状のまま進み、血液検査でも尿検査でも見つけられない腎がん。その沈黙の病を、肺がん検診という既存の入り口の「ついで」に、少しでも早く見つけ出すこと——。それが、この研究が救おうとしている人間の現実である。</span><span class="en">Kidney cancer advances without symptoms in 87% of early cases, and neither blood tests nor urine tests can find it. To catch that silent disease even a little earlier, "while you are at it," through the existing doorway of lung cancer screening — that is the human reality (the stakes) this research is trying to save.</span></p>
+<p><span class="ja">通常線量では専門医を上回らず、外部検証の分母もまだ13件にすぎない。実用化に向けて検証すべき課題は残っている。それでも、「見えにくい低線量・非造影CT」という制約を逆手に取り、検診の死角に光を当てたRADARのアプローチは、医療におけるAIの実益がようやく具体的な輪郭を持ち始めたことを静かに示している。</span><span class="en">It did not outperform the consultants at standard dose, and the external validation still rests on only 13 cases; challenges remain to be worked through before practical use. Even so, RADAR's approach — turning the constraint of "hard-to-see, low-dose, non-contrast CT" into an advantage and shining a light into screening's blind spot — quietly shows that the real-world benefits of AI in medicine are finally beginning to take on a concrete shape.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>腎がん検診の答えは、新しい検査ではなく、肺がん検診のCTを少し下に伸ばすことだったのかもしれない。</span><span class="en"><strong>Editor's One-Liner:</strong> The answer for kidney cancer screening may not be a new test at all — just extending the lung screening CT a little further down.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">「Deep learning for kidney cancer screening using non-contrast computed tomography」Nature Health（2026年12月4日公開、本記事の一次ソース）</span><span class="en">"Deep learning for kidney cancer screening using non-contrast computed tomography," Nature Health (published December 4, 2026; the primary source for this article)</span> <a href="https://www.nature.com/articles/s44360-026-00223-w">nature.com</a></li>
+<li><span class="ja">Eric Topol のX投稿（腎がん検診AIの紹介）</span><span class="en">Eric Topol's post on X (introducing the kidney cancer screening AI)</span> <a href="https://x.com/EricTopol/status/2128858987504505207">x.com</a></li>
+<li><span class="ja">Garry Tan のX投稿（「医療でAIの実益が見え始めた」）</span><span class="en">Garry Tan's post on X ("AI has real world benefits and we are seeing it in healthcare now")</span> <a href="https://x.com/garrytan/status/2129937329930518559">x.com</a></li>
+<li><span class="ja">関連記事：<a href="../cellgemma-cancer/">Blog 031 ― 「デカいモデルが偉い」時代、終了のお知らせ？ ― CellGemmaがGPU 1枚でがん研究を加速する</a>（AIががん研究の当たりをつける話）／<a href="../ai-wetlab-ferroptosis/">Blog 088 ― 安全装置に11回止められたAIロボットが、それでも見つけたもの ― 自律ウェットラボと抗がん剤候補YM155の「別の顔」</a>（AIが実験そのものを回す話）</span><span class="en">Related: <a href="../cellgemma-cancer/">Blog 031 — Is the "Bigger Model Wins" Era Over? CellGemma Accelerates Cancer Research on a Single GPU</a> (on AI spotting promising directions in cancer research) / <a href="../ai-wetlab-ferroptosis/">Blog 088 — Stopped by the Safety Gate 11 Times Out of 12 — What an Autonomous Wet Lab Still Found: A Second Face of Cancer Drug Candidate YM155</a> (on AI running the experiments themselves)</span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 089 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../ai-wetlab-ferroptosis/">Blog 088 ― 安全装置に11回止められたAIロボットが、それでも見つけたもの ― 自律ウェットラボと抗がん剤候補YM155の「別の顔」</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../ai-wetlab-ferroptosis/">Blog 088 — Stopped by the Safety Gate 11 Times Out of 12 — What an Autonomous Wet Lab Still Found: A Second Face of Cancer Drug Candidate YM155</a></span></div></footer>
+<script>
+(function(){
+  try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+       var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+  function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+    var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+  document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+  var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+  sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
