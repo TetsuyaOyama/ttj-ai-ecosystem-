@@ -72,9 +72,8 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 .big.pz{background:rgba(3,7,14,.15);font-size:40px}
 @media (max-width:600px){.big.pz{font-size:34px}}
 /* 字幕：場面の最初から、その場面の字幕を絵の左上に小さく並べる（右上の場面札の分を空ける）。読み上げ中の1本だけ少し明るい */
-.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 20cqw .55em .7em;font-size:calc(7px + .385cqw);line-height:1.35;font-weight:500;text-align:left;text-wrap:pretty;color:#a9b3c1;background:linear-gradient(rgba(3,7,14,.22),rgba(3,7,14,.14) 65%,rgba(3,7,14,0));text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 2px #000;pointer-events:none}
+.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 20cqw .55em .7em;font-size:5px;line-height:1.35;font-weight:500;text-align:left;text-wrap:pretty;color:#8f9aa9;background:linear-gradient(rgba(3,7,14,.18),rgba(3,7,14,.1) 65%,rgba(3,7,14,0));text-shadow:0 0 2px #000,0 0 1px #000;pointer-events:none}
 .hl .cap:empty{display:none}
-.stage.fsx .hl .cap{font-size:calc(5.5px + .51cqw)}
 .hl .hlist{position:relative;max-height:10.8cqw;overflow-y:auto;scrollbar-width:none;font-size:1em}
 .hl.hold .hlist.sc{pointer-events:auto;scrollbar-width:thin}
 .hl .hlist i{font-style:normal;opacity:.55}
@@ -92,7 +91,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 <div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
 <div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
 <p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
-<p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きにすると細かい文字まで読めます。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きや全画面にすると読みやすくなります。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
 <footer>
   <span class="nextup">次は：<a href="../idxopt/option-payoff.html">▶ オプションの損益図</a></span><br>
   ほかの作品：<a href="../rates/rates-basics.html">▶ 金利とは何か</a>　｜　<a href="../rates/bond-basics.html">▶ 国債のしくみ</a>　｜　<a href="../idxopt/option-payoff.html">▶ オプションの損益図</a>　｜　<a href="../ird/rate-swap.html">▶ 金利スワップ</a>　｜　<a href="../idxopt/straddle-range.html">▶ 組み合わせの損益図</a>　｜　<a href="../ird/order-clearing.html">▶ 注文が約定して、清算されるまで</a><br>
@@ -335,11 +334,11 @@ function capUI(tt){
   if(!window.SCENES)return;
   const si=sceneAt(tt),fsx=st.classList.contains('fsx'),w=hl.clientWidth;
   if(si!==cs.si||fsx!==cs.fs||w!==cs.w||cs.force){
-    cs.si=si;cs.fs=fsx;cs.w=w;cs.force=0;cs.cur=-2;cs.user=0;cs.caps=sceneCaps(si);cs.spans=[];cs.box=null;capEl.textContent='';
+    cs.si=si;cs.fs=fsx;cs.w=w;cs.force=0;cs.cur=-2;cs.user=0;cs.caps=sceneCaps(si);cs.spans=[];cs.box=null;capEl.textContent='';capEl.style.fontSize=Math.max(5,Math.min(11,w*.0105)).toFixed(2)+'px';// 絵の中の小さい字（札の14px＝幅の1.1%）と同じ比率
     if(cs.caps.length){const box=document.createElement('div');box.className='hlist';
       cs.caps.forEach((c,i)=>{if(i){const m=document.createElement('i');m.textContent=' ／ ';box.appendChild(m)}const sp=document.createElement('span');sp.textContent=c[2];box.appendChild(sp);cs.spans.push(sp)});
       ['pointerdown','wheel','touchstart'].forEach(k=>box.addEventListener(k,()=>{cs.user=1},{passive:true}));
-      capEl.appendChild(box);cs.box=box;const f0=parseFloat(getComputedStyle(box).fontSize);let f=f0;while(box.scrollHeight>box.clientHeight+1&&f>Math.max(7.5,f0*.75)){f=Math.max(7.5,f-.5);box.style.fontSize=f+'px'}box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
+      capEl.appendChild(box);cs.box=box;box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
   const cur=hd?-1:cs.caps.findIndex(c=>tt>=c[0]&&tt<c[1]);
   if(cur!==cs.cur){cs.spans.forEach((sp,i)=>sp.classList.toggle('now',i===cur));cs.cur=cur;const b=cs.box;
     if(cur>=0&&b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const sp=cs.spans[cur];b.scrollTop=Math.max(0,sp.offsetTop-parseFloat(getComputedStyle(b).lineHeight||0))}}}

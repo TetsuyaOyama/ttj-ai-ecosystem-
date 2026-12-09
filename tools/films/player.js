@@ -24,11 +24,11 @@ function capUI(tt){
   if(!window.SCENES)return;
   const si=sceneAt(tt),fsx=st.classList.contains('fsx'),w=hl.clientWidth;
   if(si!==cs.si||fsx!==cs.fs||w!==cs.w||cs.force){
-    cs.si=si;cs.fs=fsx;cs.w=w;cs.force=0;cs.cur=-2;cs.user=0;cs.caps=sceneCaps(si);cs.spans=[];cs.box=null;capEl.textContent='';
+    cs.si=si;cs.fs=fsx;cs.w=w;cs.force=0;cs.cur=-2;cs.user=0;cs.caps=sceneCaps(si);cs.spans=[];cs.box=null;capEl.textContent='';capEl.style.fontSize=Math.max(5,Math.min(11,w*.0105)).toFixed(2)+'px';// 絵の中の小さい字（札の14px＝幅の1.1%）と同じ比率
     if(cs.caps.length){const box=document.createElement('div');box.className='hlist';
       cs.caps.forEach((c,i)=>{if(i){const m=document.createElement('i');m.textContent=' ／ ';box.appendChild(m)}const sp=document.createElement('span');sp.textContent=c[2];box.appendChild(sp);cs.spans.push(sp)});
       ['pointerdown','wheel','touchstart'].forEach(k=>box.addEventListener(k,()=>{cs.user=1},{passive:true}));
-      capEl.appendChild(box);cs.box=box;const f0=parseFloat(getComputedStyle(box).fontSize);let f=f0;while(box.scrollHeight>box.clientHeight+1&&f>Math.max(7.5,f0*.75)){f=Math.max(7.5,f-.5);box.style.fontSize=f+'px'}box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
+      capEl.appendChild(box);cs.box=box;box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
   const cur=hd?-1:cs.caps.findIndex(c=>tt>=c[0]&&tt<c[1]);
   if(cur!==cs.cur){cs.spans.forEach((sp,i)=>sp.classList.toggle('now',i===cur));cs.cur=cur;const b=cs.box;
     if(cur>=0&&b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const sp=cs.spans[cur];b.scrollTop=Math.max(0,sp.offsetTop-parseFloat(getComputedStyle(b).lineHeight||0))}}}

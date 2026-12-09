@@ -68,9 +68,8 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 .big.pz{background:rgba(3,7,14,.15);font-size:40px}
 @media (max-width:600px){.big.pz{font-size:34px}}
 /* 字幕：場面の最初から、その場面の字幕を絵の左上に小さく並べる（右上の場面札の分を空ける）。読み上げ中の1本だけ少し明るい */
-.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 20cqw .55em .7em;font-size:calc(7px + .385cqw);line-height:1.35;font-weight:500;text-align:left;text-wrap:pretty;color:#a9b3c1;background:linear-gradient(rgba(3,7,14,.22),rgba(3,7,14,.14) 65%,rgba(3,7,14,0));text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 2px #000;pointer-events:none}
+.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 20cqw .55em .7em;font-size:5px;line-height:1.35;font-weight:500;text-align:left;text-wrap:pretty;color:#8f9aa9;background:linear-gradient(rgba(3,7,14,.18),rgba(3,7,14,.1) 65%,rgba(3,7,14,0));text-shadow:0 0 2px #000,0 0 1px #000;pointer-events:none}
 .hl .cap:empty{display:none}
-.stage.fsx .hl .cap{font-size:calc(5.5px + .51cqw)}
 .hl .hlist{position:relative;max-height:10.8cqw;overflow-y:auto;scrollbar-width:none;font-size:1em}
 .hl.hold .hlist.sc{pointer-events:auto;scrollbar-width:thin}
 .hl .hlist i{font-style:normal;opacity:.55}
