@@ -33,14 +33,17 @@ function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.te
 if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
 function speak(txt){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of SAY)s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=1.15;u.volume=1;syn.speak(u)}catch(e){}}
 function hush(){try{syn&&syn.cancel()}catch(e){}}
-let lastStep=-1;
+let acc=0,ms=0;
+function arp(t){const cur=chord(t),ch=cur[1];if(cur[2]==='pulse'){if(ms%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][ms%8]]*2;if(ms%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+function beat(d,t){acc+=Math.max(0,Math.min(d,.25));while(acc>=.5){acc-=.5;ms++;arp(t)}}
 return {S,hasVoice:()=>!!syn,
- start(t){ac();if(syn){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}voices()}padOn(t);lastStep=Math.floor(t*2)},
+ start(t){ac();if(syn){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}voices()}padOn(t);acc=0;ms=Math.floor(t*2)},
  stop(){padOff();hush()},seek(){hush()},
  frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
   for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
-  const st=Math.floor(t*2);if(st!==lastStep){lastStep=st;if(cur[2]==='pulse'){if(st%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][st%8]]*2;if(st%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+  beat(t-pt,t);
   for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2])},
+ bgm(dt,t){if(S.ctx)beat(dt,t)},// 場面末の保持中：絵の時間は止まるが、BGM（アルペジオ・パルス）は進め続ける
  setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
  setVo(v){S.vo=v;if(!v)hush()}};
 })();

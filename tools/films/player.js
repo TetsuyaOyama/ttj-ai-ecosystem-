@@ -5,7 +5,7 @@ const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.m
 let ct=0;
 function show(){fit();ct=!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01);render(ct);capUI(ct);bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t))}
 // 場面の終わりの保持：再生が自然に場面の終わりへ着いたとき、絵を止めて秒数と字幕の一覧を出す（最後の場面は止めない）
-const HK='ttj-film-hold',capEl=document.getElementById('cap');let HS=10,hd=null,fp=-1;
+const HK='ttj-film-hold2',capEl=document.getElementById('cap');let HS=5,hd=null,fp=-1;
 try{const r=localStorage.getItem(HK);if(r==='5'||r==='0'||r==='10')HS=+r}catch(e){}
 const hl=document.createElement('div');hl.className='hl';
 hl.innerHTML='<div class="hbot"><button class="hcd" id="hcd" type="button" hidden><span>次へ ▶</span><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="ar" cx="18" cy="18" r="15"/></svg><b></b></button></div>';
@@ -28,7 +28,7 @@ function capUI(tt){
     if(cs.caps.length){const box=document.createElement('div');box.className='hlist';
       cs.caps.forEach((c,i)=>{if(i){const m=document.createElement('i');m.textContent=' ／ ';box.appendChild(m)}const sp=document.createElement('span');sp.textContent=c[2];box.appendChild(sp);cs.spans.push(sp)});
       ['pointerdown','wheel','touchstart'].forEach(k=>box.addEventListener(k,()=>{cs.user=1},{passive:true}));
-      capEl.appendChild(box);cs.box=box;const f0=parseFloat(getComputedStyle(box).fontSize);let f=f0;while(box.scrollHeight>box.clientHeight+1&&f>Math.max(8,f0*.75)){f=Math.max(8,f-.5);box.style.fontSize=f+'px'}box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
+      capEl.appendChild(box);cs.box=box;const f0=parseFloat(getComputedStyle(box).fontSize);let f=f0;while(box.scrollHeight>box.clientHeight+1&&f>Math.max(7.5,f0*.75)){f=Math.max(7.5,f-.5);box.style.fontSize=f+'px'}box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
   const cur=hd?-1:cs.caps.findIndex(c=>tt>=c[0]&&tt<c[1]);
   if(cur!==cs.cur){cs.spans.forEach((sp,i)=>sp.classList.toggle('now',i===cur));cs.cur=cur;const b=cs.box;
     if(cur>=0&&b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const sp=cs.spans[cur];b.scrollTop=Math.max(0,sp.offsetTop-parseFloat(getComputedStyle(b).lineHeight||0))}}}
@@ -41,9 +41,9 @@ function endHold(cut){if(!hd)return;const e=hd.e;hd=null;window.HOLD=0;holdUI();
 hcd.onclick=e=>{e.stopPropagation();endHold(true)};
 const hb=document.createElement('button');hb.id='hold';hb.type='button';vst.parentNode.insertBefore(hb,vst);
 function hbUI(){const v=HS?HS+'秒':'なし';hb.textContent='止め '+v;hb.dataset.v=HS;hb.setAttribute('aria-label','場面の終わりで画面を止める時間。いまは'+v+'。押すと切りかえ')}
-hb.onclick=()=>{HS=HS===10?5:HS===5?0:10;try{localStorage.setItem(HK,HS)}catch(e){}hbUI();if(hd&&!HS)endHold(true)};hbUI();
+hb.onclick=()=>{HS=HS===5?10:HS===10?0:5;try{localStorage.setItem(HK,HS)}catch(e){}hbUI();if(hd&&!HS)endHold(true)};hbUI();
 function loop(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last=now;
-  if(hd){hd.l-=dt;if(hd.l>0){holdUI();requestAnimationFrame(loop);return}endHold(false)}
+  if(hd){hd.l-=dt;if(hd.l>0){SND.bgm(dt,t);holdUI();requestAnimationFrame(loop);return}endHold(false)}
   const pt=fp>=0?fp:t,e=fp>=0?0:holdAt(pt,t+dt);fp=-1;t+=dt;if(e)t=Math.max(pt,e-.02);SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}if(e)startHold(e);show();if(playing)requestAnimationFrame(loop)}
 function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing||!!hd;big.textContent=t>=D?'↻':'▶';big.classList.toggle('pz',!playing&&t>0&&t<D)}
 function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
