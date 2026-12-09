@@ -2,7 +2,8 @@
 const pb=document.getElementById('pbar'),vst=document.getElementById('vst');pb.setAttribute('aria-valuemax',Math.round(D));
 let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
-function show(){fit();render(!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01));bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t))}
+let ct=0;
+function show(){fit();ct=!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01);render(ct);capUI(ct);bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t))}
 // 場面の終わりの保持：再生が自然に場面の終わりへ着いたとき、絵を止めて秒数と字幕の一覧を出す（最後の場面は止めない）
 const HK='ttj-film-hold',capEl=document.getElementById('cap');let HS=10,hd=null,fp=-1;
 try{const r=localStorage.getItem(HK);if(r==='5'||r==='0'||r==='10')HS=+r}catch(e){}
@@ -10,18 +11,31 @@ const hl=document.createElement('div');hl.className='hl';
 hl.innerHTML='<div class="hbot"><button class="hcd" id="hcd" type="button" hidden><span>次へ ▶</span><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="ar" cx="18" cy="18" r="15"/></svg><b></b></button></div>';
 st.appendChild(hl);hl.insertBefore(capEl,hl.firstChild);// 字幕（#cap）は絵の上端に重ねる
 function fit(){if(st.classList.contains('fsx')){if(hl.getAttribute('style'))hl.removeAttribute('style');return}const r=cv.getBoundingClientRect(),q=st.getBoundingClientRect(),w=Math.min(r.width,r.height*16/9);if(!w)return;hl.style.cssText='left:'+(r.left-q.left+(r.width-w)/2).toFixed(1)+'px;top:'+(r.top-q.top).toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+(w*9/16).toFixed(1)+'px'}
-addEventListener('resize',()=>{fit();if(hd){hd.built=0;holdUI()}});
+addEventListener('resize',()=>{fit();cs.force=1;capUI(ct);holdUI()});
 const hbot=hl.querySelector('.hbot'),hcd=hbot.firstChild,har=hcd.querySelector('.ar'),hnum=hcd.querySelector('b');
-function holdAt(pt,nt){if(!HS||!window.SCENES)return 0;for(let i=0;i<SCENES.length-1;i++){const s=SCENES[i];if(pt>=s[0]&&pt<s[1])return nt>=s[1]?s[1]:0}return 0}
-function startHold(e){const s=SCENES.find(s=>s[1]===e),caps=CAP.filter(c=>c[0]>=s[0]&&c[0]<e).map(c=>c[2]),n=caps.length?HS:Math.min(HS,3);hd={e,l:n,n,caps};window.HOLD=1;holdUI();ui()}
+// 題字の場面（最初の場面、または字幕が1本もない場面）は保持しない
+const sceneCaps=i=>{const s=SCENES[i];return CAP.filter(c=>c[0]>=s[0]&&c[0]<s[1])};
+function holdAt(pt,nt){if(!HS||!window.SCENES)return 0;for(let i=0;i<SCENES.length-1;i++){const s=SCENES[i];if(pt>=s[0]&&pt<s[1])return i>0&&nt>=s[1]&&sceneCaps(i).length?s[1]:0}return 0}
+function startHold(e){hd={e,l:HS,n:HS};window.HOLD=1;hl.classList.add('hold');capUI(ct);holdUI();ui()}
+// 字幕：場面の最初から、その場面の字幕を全部「／」でつないで左上に出す。読み上げ中の1本だけ少し明るい
+const cs={si:-2,fs:null,w:0,force:1,caps:[],spans:[],box:null,cur:-2,user:0};
+function sceneAt(tt){const i=SCENES.findIndex(s=>tt>=s[0]&&tt<s[1]);return i<0?SCENES.length-1:i}
+function capUI(tt){
+  if(!window.SCENES)return;
+  const si=sceneAt(tt),fsx=st.classList.contains('fsx'),w=hl.clientWidth;
+  if(si!==cs.si||fsx!==cs.fs||w!==cs.w||cs.force){
+    cs.si=si;cs.fs=fsx;cs.w=w;cs.force=0;cs.cur=-2;cs.user=0;cs.caps=sceneCaps(si);cs.spans=[];cs.box=null;capEl.textContent='';
+    if(cs.caps.length){const box=document.createElement('div');box.className='hlist';
+      cs.caps.forEach((c,i)=>{if(i){const m=document.createElement('i');m.textContent=' ／ ';box.appendChild(m)}const sp=document.createElement('span');sp.textContent=c[2];box.appendChild(sp);cs.spans.push(sp)});
+      ['pointerdown','wheel','touchstart'].forEach(k=>box.addEventListener(k,()=>{cs.user=1},{passive:true}));
+      capEl.appendChild(box);cs.box=box;const f0=parseFloat(getComputedStyle(box).fontSize);let f=f0;while(box.scrollHeight>box.clientHeight+1&&f>Math.max(8,f0*.75)){f=Math.max(8,f-.5);box.style.fontSize=f+'px'}box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
+  const cur=hd?-1:cs.caps.findIndex(c=>tt>=c[0]&&tt<c[1]);
+  if(cur!==cs.cur){cs.spans.forEach((sp,i)=>sp.classList.toggle('now',i===cur));cs.cur=cur;const b=cs.box;
+    if(cur>=0&&b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const sp=cs.spans[cur];b.scrollTop=Math.max(0,sp.offsetTop-parseFloat(getComputedStyle(b).lineHeight||0))}}}
 function holdUI(){
-  if(!hd){hcd.hidden=true;if(capEl.querySelector('.hlist'))capEl.textContent='';return}
+  if(!hd){hcd.hidden=true;hl.classList.remove('hold');return}
   const k=Math.ceil(hd.l);hcd.hidden=false;hnum.textContent=k;har.style.strokeDashoffset=(94.25*(1-Math.max(0,hd.l/hd.n))).toFixed(1);hcd.setAttribute('aria-label','次の場面へ（あと'+k+'秒）');
-  if(hd.built){if(hd.box&&hd.box.scrollHeight>hd.box.clientHeight+1&&!hd.user){const q=Math.max(0,Math.min(1,(1-hd.l/hd.n-.1)/.75));hd.box.scrollTop=q*(hd.box.scrollHeight-hd.box.clientHeight)}return}
-  hd.built=1;const n=hd.caps.length,box=document.createElement('div');box.className='hlist';hd.box=n?box:null;
-  hd.caps.forEach((c,i)=>{if(i){const m=document.createElement('i');m.textContent=' ／ ';box.appendChild(m)}const sp=document.createElement('span');sp.textContent=c;box.appendChild(sp)});
-  ['pointerdown','wheel','touchstart'].forEach(k=>box.addEventListener(k,()=>{if(hd)hd.user=1},{passive:true}));
-  capEl.textContent='';if(n){capEl.appendChild(box);const f0=parseFloat(getComputedStyle(box).fontSize);let f=f0;while(box.scrollHeight>box.clientHeight+1&&f>Math.max(9,f0*.75)){f=Math.max(9,f-.5);box.style.fontSize=f+'px'}box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
+  const b=cs.box;if(b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const q=Math.max(0,Math.min(1,(1-hd.l/hd.n-.1)/.75));b.scrollTop=q*(b.scrollHeight-b.clientHeight)}}
 function cancelHold(){hd=null;fp=-1;window.HOLD=0;holdUI()}
 function endHold(cut){if(!hd)return;const e=hd.e;hd=null;window.HOLD=0;holdUI();fp=t;t=e;if(cut)SND.seek();show();ui()}
 hcd.onclick=e=>{e.stopPropagation();endHold(true)};
@@ -31,7 +45,7 @@ hb.onclick=()=>{HS=HS===10?5:HS===5?0:10;try{localStorage.setItem(HK,HS)}catch(e
 function loop(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last=now;
   if(hd){hd.l-=dt;if(hd.l>0){holdUI();requestAnimationFrame(loop);return}endHold(false)}
   const pt=fp>=0?fp:t,e=fp>=0?0:holdAt(pt,t+dt);fp=-1;t+=dt;if(e)t=Math.max(pt,e-.02);SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}if(e)startHold(e);show();if(playing)requestAnimationFrame(loop)}
-function ui(){wake();pp.textContent=playing?'❚❚':'▶';big.hidden=playing||!!hd;big.textContent=t>=D?'↻':'▶';big.classList.toggle('pz',!playing&&t>0&&t<D)}
+function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing||!!hd;big.textContent=t>=D?'↻':'▶';big.classList.toggle('pz',!playing&&t>0&&t<D)}
 function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
 pp.onclick=toggle;
 // 絵をタップ：1回で再生・一時停止。指で2回すばやく：左半分は3秒戻る、右半分は3秒進む
@@ -46,7 +60,7 @@ function tap(e){if(e.pointerType!=='touch'&&e.pointerType!=='pen'){toggle();retu
   tapT=now;tapS=sd;clearTimeout(tapH);tapH=setTimeout(()=>{tapT=0;toggle()},330)}
 big.onclick=tap;cv.onclick=tap;
 // マウスのダブルクリック：1回目で絵の上に #big が出て宛先が変わるので、絵ではなく stage 全体で受ける。2回のクリックで再生状態は元に戻っているので、送り戻しだけ行う
-st.addEventListener('dblclick',e=>{if(performance.now()-lastTouch<1200||e.target.closest('.hcd,.hband,.hlist,.pbar,.fsclose'))return;skip(side(e))});
+st.addEventListener('dblclick',e=>{if(performance.now()-lastTouch<1200||e.target.closest('.hcd,.hlist,.pbar,.fsclose'))return;skip(side(e))});
 
 bar.oninput=()=>{cancelHold();t=+bar.value;SND.seek();show();ui()};
 function pseek(e){const r=pb.getBoundingClientRect(),v=st.classList.contains('fsx')&&r.height>r.width;let k=v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;k=Math.max(0,Math.min(1,k));cancelHold();t=k*D;SND.seek();show();ui()}
@@ -57,15 +71,9 @@ const snd=document.getElementById('snd'),vo=document.getElementById('vo');
 snd.onclick=()=>{const v=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',v);snd.textContent=v?'♪ 音 ON':'♪ 音 OFF';SND.setOn(v)};
 vo.onclick=()=>{const v=vo.getAttribute('aria-pressed')!=='true';vo.setAttribute('aria-pressed',v);vo.textContent=v?'読み上げ ON':'読み上げ OFF';SND.setVo(v)};
 if(!SND.hasVoice()){vo.disabled=true;vo.setAttribute('aria-pressed','false');vo.textContent='読み上げ 不可';vst.textContent='この画面では端末の読み上げが使えません'}
-// 全画面：操作の行を、絵の下端に重ねる帯へ移す。しばらく触らないと帯だけ引っこむ（再生中のみ）
-const ctls=[].slice.call(document.querySelectorAll('.ctl')),band=document.createElement('div'),ph2=document.createComment('');band.className='hband';
-let idleH=0;
-function wake(){st.classList.remove('idle');clearTimeout(idleH);if(st.classList.contains('fsx')&&playing&&!hd)idleH=setTimeout(()=>st.classList.add('idle'),3000)}
-['pointermove','pointerdown','touchstart','keydown'].forEach(n=>document.addEventListener(n,wake,{passive:true}));
+// 全画面：絵と × と下端の細い進行バーだけ（操作の行は絵の下に残り、全画面の幕に隠れる）
 function setFs(v){if(v===st.classList.contains('fsx'))return;
-  if(v){ctls[0].before(ph2);ctls.forEach(c=>band.appendChild(c));hbot.appendChild(band)}
-  else{band.remove();ctls.forEach(c=>ph2.before(c));ph2.remove()}
-  st.classList.toggle('fsx',v);document.documentElement.style.overflow=v?'hidden':'';wake();if(hd)hd.built=0;holdUI();show()}
+  st.classList.toggle('fsx',v);document.documentElement.style.overflow=v?'hidden':'';cs.force=1;holdUI();show()}
 function fsToggle(){const v=!st.classList.contains('fsx');setFs(v);try{if(v){if(st.requestFullscreen)st.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 document.getElementById('fs').onclick=document.documentElement.classList.contains('embed')?()=>{try{window.open(location.pathname,'_blank')}catch(e){}}:fsToggle;document.getElementById('fsx').onclick=fsToggle;
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.classList.contains('fsx'))setFs(false)});

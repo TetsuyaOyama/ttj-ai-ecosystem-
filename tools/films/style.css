@@ -62,20 +62,18 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 .hcd b{position:absolute;right:0;top:0;line-height:28px;width:28px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
 .hcd span{white-space:nowrap}
 .ctl button#hold{padding:0 12px;font-size:13px}.ctl button#hold[data-v="0"]{border-color:var(--line);color:var(--ink-dim)}
-/* 全画面の字幕（#cap をここへ移す）と操作の帯 */
+/* 全画面：進行バー(#pbar)と字幕と秒数だけ */
 .stage.fsx .hbot{bottom:30px;padding:0 1.5%}
-.hband{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 8px;border-radius:10px;background:rgba(3,7,14,.74);pointer-events:auto;transition:opacity .25s}
-.hband .ctl{display:contents}
-.hband button{height:34px;min-width:34px;font-size:13px}.hband input[type=range]{height:28px;flex:1 1 120px;min-width:80px}.hband .time{font-size:12px}
-.stage.fsx.idle .hband{opacity:0;pointer-events:none}.stage.fsx.idle canvas{cursor:none}
 /* 一時停止中：三角は小さく、幕は薄く（図と文字を読めるように）。未再生・終了後の大ボタンは従来どおり */
 .big.pz{background:rgba(3,7,14,.15);font-size:40px}
 @media (max-width:600px){.big.pz{font-size:34px}}
-/* 字幕：絵の上端に小さく重ねる（右上の場面札の分を空ける）。保持中はその場面の字幕を同じ場所に並べる */
-.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 18cqw .55em .7em;font-size:calc(9.2px + .35cqw);line-height:1.35;font-weight:700;text-align:left;text-wrap:pretty;color:var(--ink);background:linear-gradient(rgba(3,7,14,.35),rgba(3,7,14,.22) 65%,rgba(3,7,14,0));text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 2px #000;pointer-events:none}
+/* 字幕：場面の最初から、その場面の字幕を絵の左上に小さく並べる（右上の場面札の分を空ける）。読み上げ中の1本だけ少し明るい */
+.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 18cqw .55em .7em;font-size:calc(7.5px + .385cqw);line-height:1.35;font-weight:700;text-align:left;text-wrap:pretty;color:#b9c2cf;background:linear-gradient(rgba(3,7,14,.22),rgba(3,7,14,.14) 65%,rgba(3,7,14,0));text-shadow:0 0 3px #000,0 0 2px #000,1px 1px 2px #000;pointer-events:none}
 .hl .cap:empty{display:none}
-.stage.fsx .hl .cap{font-size:calc(6.3px + .68cqw)}
-.hl .hlist{max-height:10.8cqw;overflow-y:auto;pointer-events:auto;scrollbar-width:thin;font-size:1em}
+.stage.fsx .hl .cap{font-size:calc(6px + .545cqw)}
+.hl .hlist{position:relative;max-height:10.8cqw;overflow-y:auto;scrollbar-width:none;font-size:1em}
+.hl.hold .hlist.sc{pointer-events:auto;scrollbar-width:thin}
+.hl .hlist span.now{color:#dfe5ee}
 .hl .hlist i{font-style:normal;opacity:.55}
 .hl .hlist.sc{-webkit-mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent)}
 .scene{margin:6px 2px 0;min-height:1.3em}
