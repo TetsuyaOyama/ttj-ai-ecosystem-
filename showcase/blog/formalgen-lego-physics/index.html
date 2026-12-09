@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理法則をLEGOブロックにするAI「FormalGen」登場――ヒマワリと竹を合体させたら剛性2.45倍（※ただし画面の中） | TTJ Blog 093</title>
+<meta name="description" content="物理法則をLEGOブロックにするAI「FormalGen」登場――ヒマワリと竹を合体させたら剛性2.45倍（※ただし画面の中）。MITのBuehler研究室がarXivへ投稿した査読未了のプレプリント（arXiv:2611.41809）をもとに、Leanによる検証の正確な射程と、論文の一次数値を正直な留保つきで読み解く。">
+<meta property="og:title" content="物理法則をLEGOブロックにするAI「FormalGen」登場――ヒマワリと竹を合体させたら剛性2.45倍（※ただし画面の中） | TTJ Blog 093">
+<meta property="og:description" content="証明できる組み合わせは爆発的に増える。でも、硬くなったヒマワリ竹は、まだ画面の中にいる。FormalGenの論文とSNSポストの温度差を、一次情報だけで読み解く。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/formalgen-lego-physics/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0B1226;--hdr2:#1D3557;--hdr3:#F4A950}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 093 · FORMAL METHODS MEET PHYSICS</p>
+<h1><span class="ja">🏆物理法則をLEGOブロックにするAI「FormalGen」登場――ヒマワリと竹を合体させたら剛性2.45倍（※ただし画面の中）</span><span class="en">FormalGen, the AI That Turns Physical Laws into LEGO Blocks — A Sunflower-Bamboo Hybrid Got 2.45x Stiffer (On Screen, That Is)</span></h1>
+<p class="sub"><span class="ja">物理法則を「入力・出力・成立条件」のブロックに変え、Leanの検算を通った組み合わせだけを数えていくMITの新フレームワーク。証明は約4倍、認証できる組み合わせは27倍に増えた（いずれも順序を変えた1,000通りの試行の中央値）。ただし、それは「6万件の新発見」とは違うし、硬くなった茎はまだ画面の中にいる。</span><span class="en">MIT's new framework turns physical laws into blocks with inputs, outputs, and domains of validity, and counts only the combinations that pass Lean's checking. Proofs grew about 4x while certifiable combinations grew 27x (both medians over 1,000 orderings). But that is not "60,000 discoveries" — and the stiffened stem still lives on a screen.</span></p>
+<p class="meta"><span class="ja">2026年12月9日</span><span class="en">December 9, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">「科学的発見をLEGOゲームに変えるAI」。そんな景気のいいフレーズが、MITのMarkus J. Buehler教授のSNSポストに躍った。同研究室の大学院生Lee Marom氏とBuehler教授が発表した新フレームワーク「FormalGen」を紹介する一文だ。2026年11月30日にarXivへ投稿されたプレプリント（arXiv:2611.41809）であり、現時点では査読未了の段階にある。</span><span class="en">"An AI that turns scientific discovery into a LEGO game." That exuberant phrase leapt out of a social-media post by MIT professor Markus J. Buehler, introducing FormalGen, a new framework released by Lee Marom, a graduate student in his laboratory, together with Buehler himself. It is a preprint posted to arXiv on November 30, 2026 (arXiv:2611.41809), and at this stage it has not yet undergone peer review.</span></p>
+<p><span class="ja">「AIが科学論文を読み漁って新発見をする」という話自体は珍しくなくなってきたが、FormalGenの面白いところは、そこに「圏論」と「証明支援系Lean」を持ち込んだ点にある。つまり、AIのノリと勢いで「これとこれを混ぜたら凄そう！」と提案させるのではなく、物理法則をカチッと規格化されたブロックに変換し、数学的に矛盾なく繋がる組み合わせだけを機械的に認証してしまおうという発想だ。</span><span class="en">Stories of AI reading through scientific papers and making new discoveries are no longer rare. What makes FormalGen interesting is that it brings category theory and the Lean proof assistant into the picture. Instead of letting an AI propose, on vibes and momentum, "mix this with that and something amazing might happen!", the idea is to convert physical laws into neatly standardized blocks, and to mechanically certify only those combinations that connect without mathematical contradiction.</span></p>
+<p><span class="ja">聞いているだけでワクワクする。だが、論文の中身を丁寧に追っていくと、このシステムが本当に達成したことと、SNSポストで語られている壮大なビジョンのあいだには、なかなかに味わい深い温度差があることも見えてくる。</span><span class="en">Just hearing about it is exciting. But if you follow the paper carefully, you also start to see a rather delicious gap in temperature between what this system actually achieved and the grand vision told in the social-media post.</span></p>
+<h2 class="ja">4段階のマルチエージェントと、ズルを許さない修復係</h2><h2 class="en">Four Stages of Agents — and a Repair Agent That Allows No Cheating</h2>
+<p><span class="ja">FormalGenは、4つの段階からなるマルチエージェント・フレームワークだ。論文のMethodsに明記されている通り、全工程で使われているLLMは「gpt-6-astra」である。</span><span class="en">FormalGen is a multi-agent framework made of four stages. As the paper's Methods section states, the LLM used throughout the entire process is "gpt-6-astra."</span></p>
+<ul class="compact">
+<li><span class="ja"><strong>① corpus（論文コーパス）</strong>：まずは材料集め。生体・生体模倣構造の論文1,362本と、刺激応答性材料・力学の論文863本、合計2,225本をコーパスとして用意する。</span><span class="en"><strong>1. corpus (the paper corpus)</strong>: First, gather the materials. The corpus consists of 1,362 papers on biological and bio-inspired structures and 863 papers on stimulus-responsive materials and mechanics — 2,225 papers in total.</span></li>
+<li><span class="ja"><strong>② compose（形式化と合成）</strong>：ここが心臓部だ。各物理法則を「入力・出力・成立条件」を持つ圏論の射（ブロック）として形式化し、string diagramへと合成する。ブロックとして受け入れられるためのハードルは高く、「原典照合（ソースレビュー）」と「Leanでチェックされた証明書」の両方が必須条件となっている。</span><span class="en"><strong>2. compose (formalization and composition)</strong>: This is the heart of the system. Each physical law is formalized as a morphism in category theory — a block carrying "inputs, outputs, and conditions of validity" — and the blocks are composed into string diagrams. The bar for a block to be accepted is high: both a source review (checking against the original papers) and a Lean-checked certificate are mandatory.</span></li>
+<li><span class="ja"><strong>③ discover（探索）</strong>：形式化されたメカニズムを、追加・置換・交叉という遺伝的オペレータで変異させ、新しい組み合わせを探索する。</span><span class="en"><strong>3. discover (exploration)</strong>: The formalized mechanisms are mutated with genetic operators — addition, substitution, and crossover — to explore new combinations.</span></li>
+<li><span class="ja"><strong>④ test（シミュレーション評価）</strong>：見つけた候補を、有限要素シミュレーションで評価する。</span><span class="en"><strong>4. test (simulation evaluation)</strong>: The candidates found are evaluated with finite-element simulations.</span></li>
+</ul>
+<figure><svg viewBox="0 0 760 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FormalGenの4段階パイプライン">
+<rect x="10" y="26" width="168" height="104" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="94" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">① corpus</text>
+<text x="94" y="82" text-anchor="middle" font-size="11" fill="currentColor">論文コーパス</text>
+<text x="94" y="100" text-anchor="middle" font-size="11" fill="currentColor">2,225本を用意</text>
+<text x="94" y="118" text-anchor="middle" font-size="9" fill="#8a93a6">Paper corpus: 2,225 papers</text>
+<line x1="182" y1="78" x2="194" y2="78" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="192,70 192,86 204,78" fill="#8a93a6"/>
+<rect x="198" y="26" width="168" height="104" rx="8" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+<text x="282" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">② compose</text>
+<text x="282" y="82" text-anchor="middle" font-size="11" fill="currentColor">法則を射（ブロック）に</text>
+<text x="282" y="100" text-anchor="middle" font-size="11" fill="currentColor">string diagramへ合成</text>
+<text x="282" y="118" text-anchor="middle" font-size="9" fill="#8a93a6">Morphisms → string diagrams</text>
+<line x1="370" y1="78" x2="382" y2="78" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="380,70 380,86 392,78" fill="#8a93a6"/>
+<rect x="386" y="26" width="168" height="104" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2"/>
+<text x="470" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">③ discover</text>
+<text x="470" y="82" text-anchor="middle" font-size="11" fill="currentColor">遺伝的オペレータで変異</text>
+<text x="470" y="100" text-anchor="middle" font-size="11" fill="currentColor">追加・置換・交叉</text>
+<text x="470" y="118" text-anchor="middle" font-size="9" fill="#8a93a6">Add · substitute · crossover</text>
+<line x1="558" y1="78" x2="570" y2="78" stroke="#8a93a6" stroke-width="2"/>
+<polygon points="568,70 568,86 580,78" fill="#8a93a6"/>
+<rect x="574" y="26" width="176" height="104" rx="8" fill="none" stroke="#2E7D4F" stroke-width="2"/>
+<text x="662" y="56" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">④ test</text>
+<text x="662" y="82" text-anchor="middle" font-size="11" fill="currentColor">有限要素法で評価</text>
+<text x="662" y="100" text-anchor="middle" font-size="11" fill="currentColor">FEシミュレーション</text>
+<text x="662" y="118" text-anchor="middle" font-size="9" fill="#8a93a6">Finite-element simulation</text>
+<line x1="282" y1="130" x2="282" y2="146" stroke="#8a93a6" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="10" y="146" width="740" height="46" rx="8" fill="none" stroke="#3E7CB1" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="380" y="166" text-anchor="middle" font-size="11.5" fill="currentColor">②の門番その1 ― Leanの検証範囲：明示された仮定の下での数学的整合・ドメイン条件・可換性・応答の主張</text>
+<text x="380" y="182" text-anchor="middle" font-size="9.5" fill="#8a93a6">Gatekeeper 1 at compose — Lean checks mathematical consistency, domain conditions, commutativity, and response claims, under stated assumptions</text>
+<rect x="10" y="204" width="740" height="46" rx="8" fill="none" stroke="#B3402A" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="380" y="224" text-anchor="middle" font-size="11.5" fill="currentColor">②の門番その2 ― Leanの対象外：物理現象→数理表現への翻訳の正しさ（担保はAIエージェントのソースレビュー）</text>
+<text x="380" y="240" text-anchor="middle" font-size="9.5" fill="#8a93a6">Gatekeeper 2 — outside Lean's scope: whether physics was translated into mathematics correctly (covered by the AI agents' source review)</text>
+<rect x="10" y="262" width="740" height="44" rx="8" fill="none" stroke="#C9A227" stroke-width="2"/>
+<text x="380" y="282" text-anchor="middle" font-size="11.5" fill="currentColor">全工程のLLM：gpt-6-astra（再構成・合成・ソースレビュー・証明修復・監督）</text>
+<text x="380" y="298" text-anchor="middle" font-size="9.5" fill="#8a93a6">The LLM used at every stage: gpt-6-astra</text>
+</svg><figcaption><span class="ja">図1：FormalGenの4段階。論文コーパスから法則を射（ブロック）として形式化し、遺伝的オペレータで組み合わせを探索して、有限要素シミュレーションで評価する。肝心なのは②composeの二重の門番で、Leanが検算するのは数式の世界の内側だけであり、現実の物理を数式へ翻訳する入り口はAI自身のソースレビューが守っている。</span><span class="en">Figure 1: The four stages of FormalGen. Laws are formalized from a paper corpus as morphisms (blocks), combinations are explored with genetic operators, and candidates are evaluated by finite-element simulation. The crucial point is the double gate at compose: Lean checks only the inside of the mathematical world, while the entrance — translating real physics into mathematics — is guarded by the AI's own source review.</span></figcaption></figure>
+<p><span class="ja">しかも、もし証明が失敗しても、修復エージェントは「定義・仮定・定理文」を固定したまま証明だけを直す仕様になっている。要するに、「問題が解けないから問題文のほうを都合よく書き換えちゃえ」というテストの禁じ手を封じているわけだ。</span><span class="en">What is more, even when a proof fails, the repair agent is designed to fix only the proof, keeping the definitions, assumptions, and theorem statements fixed. In other words, the forbidden move on an exam — "I can't solve the problem, so I'll just rewrite the problem to suit myself" — is sealed off.</span></p>
+<p><span class="ja">ここで効いてくるのが、物理インターフェースと成立条件による絞り込みだ。単に「繋がりそうか（接続性）」だけでランキングした場合と比べ、物理インターフェースと成立条件で候補を絞ると、検証済みの接続100件を見つけるのに必要な候補数が平均97%も少なく済んだという。当てずっぽうにブロックをぶつけ合うのではなく、凹凸の形が合うものだけを効率よく拾い上げている計算になる。</span><span class="en">This is where narrowing candidates by physical interfaces and conditions of validity pays off. Compared with ranking purely by "does it look connectable" (connectivity), filtering candidates by physical interfaces and validity conditions reduced the number of candidates needed to find 100 verified connections by an average of 97%. Rather than smashing blocks together at random, the system efficiently picks up only those whose bumps and dents actually fit.</span></p>
+<h2 class="ja">「59,653本」は6万件の新発見ではない</h2><h2 class="en">"59,653 Chains" Does Not Mean 60,000 New Discoveries</h2>
+<p><span class="ja">論文の中で目を引くのが、組み合わせの増え方だ。</span><span class="en">What catches the eye in the paper is how the combinations multiply.</span></p>
+<p><span class="ja">32個のメカニズムを収めたレジストリにおいて、既存の証明を組み立てることで「追加の証明探索なしに認証できるチェーン」は合計59,653本に達した。内訳は、2メカニズムのチェーンが4,766本、3メカニズムが14,872本、4メカニズムが40,015本である。</span><span class="en">In a registry holding 32 mechanisms, the chains that can be certified — by assembling existing proofs, with no additional proof search — reached a total of 59,653. The breakdown: 4,766 two-mechanism chains, 14,872 three-mechanism chains, and 40,015 four-mechanism chains.</span></p>
+<p><span class="ja">さらに、ライブラリを8メカニズムから32メカニズムへと4倍に拡張したときの変化（いずれも1,000通りの順序に対する中央値）を見ると、個別法則の証明数は58から234へと約4倍にとどまるのに対し、認証できる2メカニズムチェーンは175から4,766へと一気に27倍へ跳ね上がった。個別の部品を少しずつ増やすだけで、証明済みの組み合わせが爆発的に増えていく構造だ。</span><span class="en">And when the library was expanded fourfold, from 8 mechanisms to 32 (medians over 1,000 orderings in both cases), the number of proofs of individual laws grew only about 4x, from 58 to 234 — while certifiable two-mechanism chains leapt 27x, from 175 to 4,766. Add parts one by one, and the certified combinations explode: that is the structure at work here.</span></p>
+<figure><svg viewBox="0 0 760 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FormalGenのスケーリング：証明とチェーンの伸び">
+<text x="190" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">個別法則の証明（中央値）</text>
+<text x="190" y="46" text-anchor="middle" font-size="9.5" fill="#8a93a6">Proofs of individual laws (median)</text>
+<text x="570" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">認証できる2メカニズムチェーン（中央値）</text>
+<text x="570" y="46" text-anchor="middle" font-size="9.5" fill="#8a93a6">Certifiable two-mechanism chains (median)</text>
+<text x="190" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#B3402A">約4倍</text>
+<text x="570" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#B3402A">27倍</text>
+<text x="147" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">58</text>
+<rect x="118" y="210" width="58" height="42" fill="#8a93a6"/>
+<text x="233" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">234</text>
+<rect x="204" y="82" width="58" height="170" fill="#C9A227"/>
+<text x="527" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">175</text>
+<rect x="498" y="246" width="58" height="6" fill="#8a93a6"/>
+<text x="613" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">4,766</text>
+<rect x="584" y="82" width="58" height="170" fill="#C9A227"/>
+<line x1="40" y1="252" x2="720" y2="252" stroke="#8a93a6" stroke-width="2"/>
+<text x="147" y="270" text-anchor="middle" font-size="11" fill="currentColor">8メカニズム</text>
+<text x="233" y="270" text-anchor="middle" font-size="11" fill="currentColor">32メカニズム</text>
+<text x="527" y="270" text-anchor="middle" font-size="11" fill="currentColor">8メカニズム</text>
+<text x="613" y="270" text-anchor="middle" font-size="11" fill="currentColor">32メカニズム</text>
+<text x="147" y="286" text-anchor="middle" font-size="9" fill="#8a93a6">8 mechanisms</text>
+<text x="233" y="286" text-anchor="middle" font-size="9" fill="#8a93a6">32 mechanisms</text>
+<text x="527" y="286" text-anchor="middle" font-size="9" fill="#8a93a6">8 mechanisms</text>
+<text x="613" y="286" text-anchor="middle" font-size="9" fill="#8a93a6">32 mechanisms</text>
+<rect x="10" y="300" width="740" height="40" rx="8" fill="none" stroke="#C9A227" stroke-width="2"/>
+<text x="380" y="318" text-anchor="middle" font-size="11" fill="currentColor">32メカニズムで認証できるチェーン合計59,653本（2メカニズム：4,766／3メカニズム：14,872／4メカニズム：40,015）</text>
+<text x="380" y="334" text-anchor="middle" font-size="9.5" fill="#8a93a6">Total certifiable chains with 32 mechanisms: 59,653 (two-mechanism: 4,766 / three: 14,872 / four: 40,015)</text>
+</svg><figcaption><span class="ja">図2：ライブラリを8メカニズムから32メカニズムへ増やしたときの伸び（いずれも1,000通りの順序に対する中央値）。部品の証明は約4倍でも、組み合わせの認証は27倍に跳ねる。ただし59,653本は「認証できるチェーンの数」であって、新発見の件数ではない。</span><span class="en">Figure 2: Growth when the library expands from 8 to 32 mechanisms (medians over 1,000 orderings in both cases). Proofs of the parts grow about 4x, but certifiable combinations leap 27x. Note, however, that 59,653 is the number of chains that can be certified — not the number of new discoveries.</span></figcaption></figure>
+<figure>
+<img src="img/model-3d.webp" alt="記事のイメージアート" loading="lazy">
+<figcaption><span class="ja">図3：ネオンの縁取りをしたLEGO風ブロックの塔のてっぺんに歯車のヒマワリが咲き、そばに竹が立つ。組み合わせは画面の中で爆発的に増える――実物になるかどうかは、これから確かめる話。</span><span class="en">Figure 3: A gear-work sunflower blooms atop a tower of neon-edged LEGO-like blocks, with bamboo standing by. Combinations explode on screen — whether they become real is a question still to be tested.</span></figcaption>
+</figure>
+<p><span class="ja">ただし、ここで冷静になっておきたい。59,653本というのは、あくまで「既存の証明を組み立てて認証できるチェーンの数」であって、「AIが6万件の世紀の新発見を成し遂げた」という意味ではない。32種類の食材から作れる組み合わせのパターンが約6万通りある、という話と、その6万通りすべてが三つ星レストランの新メニューになる、という話はまったく別物である。</span><span class="en">Here, though, let us stay calm. The figure 59,653 is strictly "the number of chains that can be certified by assembling existing proofs." It does not mean "the AI made 60,000 discoveries of the century." Saying that 32 ingredients yield some 60,000 possible combinations, and saying that all 60,000 will become new dishes at a three-star restaurant, are entirely different claims.</span></p>
+<h2 class="ja">ヒマワリ×竹の奇跡（※ただし画面の中）</h2><h2 class="en">The Sunflower × Bamboo Miracle (On Screen, That Is)</h2>
+<p><span class="ja">では、実際にどんな組み合わせが出てきたのか。論文が挙げる代表的な事例が「ヒマワリの光屈性」と「竹の勾配壁力学」のハイブリッドだ。</span><span class="en">So what combinations actually came out of it? The paper's representative example is a hybrid of "sunflower phototropism" and "the graded-wall mechanics of bamboo."</span></p>
+<p><span class="ja">エージェントが提案したのは、「曲がることで繊維が軸方向に回転し、曲げ剛性が上がる」という未報告のメカニズムである。普通、ものが曲がればそのまま折れそうになるものだが、曲がる力を使って繊維の向きを揃え、かえって硬くしてしまおうという発想だ。</span><span class="en">What the agents proposed was a previously unreported mechanism: "as the stem bends, its fibers rotate toward the axial direction, and its flexural rigidity rises." Normally, when something bends, it is on its way to breaking; the idea here is to use the bending force itself to align the fibers and make the stem stiffer instead.</span></p>
+<p><span class="ja">形式化モデルによる予測では、繊維が53°から0°の規定配向へ回転したとき、曲げ剛性は2.46倍（6,049から14,882 N·m²）になると弾き出された。そして、エージェントが有限要素シミュレーション（CalculiX）を実行したところ、結果は2.45倍。モデル予測とシミュレーションがほぼピタリと一致した。</span><span class="en">The formalized model predicted that when the fibers rotate from 53° to the prescribed orientation of 0°, flexural rigidity would increase 2.46-fold (from 6,049 to 14,882 N·m²). When the agents then ran a finite-element simulation (CalculiX), the result was 2.45x — the model prediction and the simulation matched almost exactly.</span></p>
+<p><span class="ja">見事な数字である。……と拍手したくなるところだが、ここにも大きな留保がつく。2.46倍も2.45倍も、あくまで「明示された仮定の下でのモデル予測とシミュレーション」にすぎず、実物実験は未実施なのだ。論文自身も、繊維が実際にそこまで回転するかどうかは実物で確かめる必要がある、と正直に明記している。画面の中で完璧に硬くなったヒマワリ竹が、現実の実験室でも同じように振る舞ってくれる保証はまだない。</span><span class="en">A splendid pair of numbers. You want to applaud — but a large caveat attaches. Both 2.46x and 2.45x are, in the end, "a model prediction and a simulation under explicitly stated assumptions"; no physical experiment has been performed. The paper itself honestly states that whether the fibers actually rotate that far must be checked with a real specimen. There is as yet no guarantee that the sunflower-bamboo that stiffened so perfectly on screen will behave the same way in a real laboratory.</span></p>
+<h2 class="ja">Leanが保証すること、保証しないこと</h2><h2 class="en">What Lean Guarantees — and What It Does Not</h2>
+<p><span class="ja">FormalGenを評価するうえで最も重要なのが、「検証」の射程を正確に見極めることだ。</span><span class="en">The most important thing in evaluating FormalGen is to pin down exactly what its "verification" covers.</span></p>
+<p><span class="ja">Leanという証明支援系が登場すると、つい「物理法則として100%正しいことが数学的に証明された！」と誤解したくなる。しかし、Leanが検証しているのは、形式化された命題が「明示された仮定と定義の下で」数学的に従うこと、そしてドメイン条件の整合性や可換性までである。</span><span class="en">When a proof assistant like Lean enters the story, it is tempting to misunderstand: "It has been mathematically proven 100% correct as a physical law!" But what Lean actually verifies is that the formalized propositions follow mathematically "under the explicitly stated assumptions and definitions," together with the consistency of domain conditions and commutativity — and no more.</span></p>
+<p><span class="ja">つまり、「現実の物理現象を、正しく数理表現へ翻訳できているか（形式化そのものの正しさ）」は、Leanの検証対象の外側にある。</span><span class="en">In other words, "whether real physical phenomena have been correctly translated into mathematical representations — the correctness of the formalization itself" — lies outside what Lean verifies.</span></p>
+<p><span class="ja">論文では、その翻訳の正しさを担保する仕組みとして「原典照合（ソースレビュー）」を組み込んでいる。だが、そのソースレビューを実行しているのも同じAIエージェント（gpt-6-astra）であり、人間の専門家による独立した検証ではない。数式の世界の内側はLeanという鉄壁の検算係が守っているが、現実世界と数式の世界を繋ぐ入り口の門番は、まだAI自身が務めている状態なのだ。</span><span class="en">The paper builds in a "source review" — checking against the original papers — as the mechanism meant to secure the correctness of that translation. But the source review is also performed by the same AI agents (gpt-6-astra); it is not independent verification by human experts. The inside of the mathematical world is guarded by Lean, an ironclad checker of arithmetic. But the gatekeeper at the entrance connecting the real world to the world of formulas is still the AI itself.</span></p>
+<h2 class="ja">論文の堅実さと、SNSポストのロマン</h2><h2 class="en">The Paper's Sobriety and the Post's Romance</h2>
+<p><span class="ja">もうひとつ面白いのが、論文の記述とBuehler教授本人のSNSポストのギャップである。</span><span class="en">One more interesting thing is the gap between what the paper says and Buehler's own social-media post.</span></p>
+<p><span class="ja">ポストでは、「2,225本を形式化すれば1億チェーン超、10,000メカニズムで数十億」「健全性が保証される（guaranteed to be sound）」「数十億年の進化を数週間に圧縮」といった勇ましい言葉が並んでいる。しかし、これらの外挿や主張は論文には書かれておらず、計算根拠も示されていない。</span><span class="en">The post lines up bold phrases: "formalize the 2,225 papers and you get over 100 million chains; a library of 10,000 mechanisms yields billions," "guaranteed to be sound," and "billions of years of evolution compressed into weeks." But none of these extrapolations or claims appears in the paper, and no calculations backing them are shown.</span></p>
+<p><span class="ja">査読未了のプレプリントである論文自体は、32メカニズムのレジストリで何ができたか、どこまでが仮定つきのシミュレーションで、何が実物未検証かを淡々と記している。物理法則を圏論とLeanで繋ぎ、既存の証明を再利用して探索空間を劇的に絞り込むというアイデアは十分に野心的で、計算機上での噛み合い方も鮮やかだ。</span><span class="en">The paper itself — a preprint not yet peer-reviewed — plainly records what was achieved with a registry of 32 mechanisms, how far the results are assumption-laden simulations, and what remains physically unverified. The idea of connecting physical laws with category theory and Lean, and of dramatically narrowing the search space by reusing existing proofs, is ambitious enough, and the way the pieces mesh on the computer is elegant.</span></p>
+<p><span class="ja">だからこそ、「1億チェーン」や「数十億年の進化の圧縮」といったSNS上のロマンに目を奪われる前に、まずはヒマワリと竹の繊維が現実世界で本当に53°から0°まで素直に回ってくれるのか、その実物実験の続報を気長に待つのが、科学ブログ読者としてのちょうどいい距離感だろう。</span><span class="en">That is exactly why, before being dazzled by the romance on social media — "100 million chains," "billions of years of evolution compressed" — the right distance for a science-blog reader is to wait patiently for the follow-up: the physical experiment showing whether sunflower-and-bamboo fibers really do rotate obediently from 53° to 0° in the real world.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>証明できる組み合わせは爆発的に増える。でも、硬くなったヒマワリ竹は、まだ画面の中にいる。</span><span class="en"><strong>Editor's One-Liner:</strong> Certifiable combinations explode. But the stiffened sunflower-bamboo still lives on a screen.</span></div>
+<h2 class="ja">出典・参考</h2>
+<h2 class="en">Sources</h2>
+<ul class="src">
+<li><span class="ja">論文「FormalGen: Agentic formalization and verification of physical mechanisms for compositional design」（Lee Marom, Markus J. Buehler、arXiv:2611.41809、2026年11月30日投稿、査読未了のプレプリント）</span><span class="en">Paper, "FormalGen: Agentic formalization and verification of physical mechanisms for compositional design" (Lee Marom and Markus J. Buehler, arXiv:2611.41809, submitted November 30, 2026; a preprint not yet peer-reviewed)</span> <a href="https://arxiv.org/abs/2611.41809">arxiv.org</a></li>
+<li><span class="ja">同論文HTML版（全文。本記事の数値の主要な出所）</span><span class="en">The same paper, HTML version (full text; the primary source for the numbers in this article)</span> <a href="https://arxiv.org/html/2611.41809v1">arxiv.org</a></li>
+<li><span class="ja">Markus J. Buehler氏のXポスト（発表ポスト）</span><span class="en">Markus J. Buehler's announcement post on X</span> <a href="https://x.com/ProfBuehlerMIT/status/2130251572093276311">x.com</a></li>
+<li><span class="ja">Papers With Leanによる要約ページ（FormalGen）</span><span class="en">Papers With Lean summary page on FormalGen</span> <a href="https://paperswithlean.com/paper/2611.41809.html">paperswithlean.com</a></li>
+<li><span class="ja">関連記事：<a href="../riemann-claim-check/">Blog 075 ― 【特選記事】「論文はない。Leanコードだけある」——リーマン予想の"証明の主張"をAI軍団で1,374ページに翻訳する数学者の狂気（2026-12-05時点）</a>（Leanによる「証明の主張」の読み方）／<a href="../poincare-4d-ai/">Blog 087 ― 🏆「折れ目なしでは無理です」 ― 位相幾何学120年来のラスボスに、OpenAIのAIが“反例の無限パック”を突きつけた（ただし検証は始まったばかり）</a>（AIの数学的主張と検証の現在地）／<a href="../invariant-subspace-claude/">Blog 084 ― 公式ブログは沈黙、査読は未了。それでもテレンス・タオはライブ配信を開いた ― Claudeによる「不変部分空間問題」反例主張の徹底検証</a>（反例主張をどう検証するか）</span><span class="en">Related: <a href="../riemann-claim-check/">Blog 075 — No Paper, Only Lean Code — The “Proof Claim” for the Riemann Hypothesis, Translated into 1,374 Pages by an Army of AIs (as of Dec 5, 2026)</a> (how to read a Lean "proof claim") / <a href="../poincare-4d-ai/">Blog 087 — 🏆“No Smoothing This One Out” — OpenAI's AI Claims a Shot at Topology's 120-Year Final Boss with an Infinite Pack of Counterexamples (Verification Has Only Just Begun)</a> (where verification of AI math claims stands) / <a href="../invariant-subspace-claude/">Blog 084 — No Blog Post, No Peer Review — Yet Terence Tao Opened a Livestream: Verifying Claude's Claimed Counterexample to the Invariant Subspace Problem</a> (how a claimed counterexample gets checked)</span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 093 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../quickbooks-in-claude/">Blog 092 ― AIがついに「総勘定元帳」のペンを握った――ただし、ハンコを押すのはまだ人間である</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../quickbooks-in-claude/">Blog 092 — The AI Now Holds the Pen Over the General Ledger — But the Seal Is Still Pressed by a Human Hand</a></span></div></footer>
+<script>
+(function(){
+try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
