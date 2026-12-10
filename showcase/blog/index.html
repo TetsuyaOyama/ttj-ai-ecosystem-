@@ -345,16 +345,22 @@ footer a:hover { color: var(--ttj-gold-200); }
 .room-head h1{font-size:2rem;margin:6px 0 10px}
 .room-head p{color:var(--muted,#8CA3C4);max-width:640px;line-height:1.8}
 .backlink{display:inline-block;margin:18px 0 30px;color:var(--gold-l,#EEDDA0)}
-.featured-link{display:inline-block;margin:0 0 30px 14px;padding:9px 20px;border-radius:999px;background:linear-gradient(135deg,#C9A227,#E8C95A);color:#14213D;font-weight:700;text-decoration:none;box-shadow:0 0 14px rgba(232,201,90,.55);transition:box-shadow .2s,transform .2s}
-.featured-link:hover{box-shadow:0 0 24px rgba(232,201,90,.9);transform:translateY(-1px)}
+.featured-link{display:inline-block;margin:2px 0 22px 2px;padding:5px 2px;background:none;color:#CDB872;font-weight:600;font-size:.86rem;letter-spacing:.14em;text-decoration:none;border-bottom:1px solid rgba(205,184,114,.5);transition:color .2s,border-color .2s}
+.featured-link:hover{color:#EEDDA0;border-bottom-color:#EEDDA0}
+html[data-theme="light"] .featured-link{color:#8A6D1F;border-bottom-color:rgba(138,109,31,.5)}
+html[data-theme="light"] .featured-link:hover{color:#6E560F;border-bottom-color:#6E560F}
 .cards .thumb svg{height:118px}
 .theme-toggle{position:absolute;top:58px;right:0;padding:5px 14px;border:1px solid rgba(201,162,39,.65);border-radius:999px;background:transparent;color:var(--gold-l,#8F7010);font-size:.85rem;cursor:pointer}
 .theme-toggle:hover{background:rgba(201,162,39,.18)}
-.feat-nav{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 28px}
-.feat-nav a{padding:5px 12px;border:1px solid #C9A227;border-radius:999px;background:linear-gradient(180deg,#F5D67B,#D9A92F);color:#231A02;font-weight:700;text-decoration:none;font-size:.82rem;font-family:monospace;box-shadow:0 0 10px rgba(217,169,47,.5)}
-.feat-nav a:hover{background:linear-gradient(180deg,#FFE89A,#E9BC45);box-shadow:0 0 16px rgba(217,169,47,.75)}
-.feat-nav a.special{background:linear-gradient(180deg,#FFD3E9,#F472B6);border-color:#EC4899;color:#42051F;box-shadow:0 0 12px rgba(244,114,182,.65)}
-.feat-nav a.special:hover{background:linear-gradient(180deg,#FFE0F1,#F98AC2);box-shadow:0 0 18px rgba(244,114,182,.85)}
+.feat-nav{display:flex;flex-wrap:wrap;gap:5px;margin:-10px 0 26px}
+.feat-nav a{padding:3px 9px;border:1px solid rgba(205,184,114,.38);border-radius:999px;background:rgba(205,184,114,.04);color:#C4B083;font-weight:500;text-decoration:none;font-size:.72rem;font-family:monospace;letter-spacing:.08em;transition:border-color .2s,color .2s,background .2s}
+.feat-nav a:hover{background:rgba(205,184,114,.12);color:#EEDDA0;border-color:rgba(238,221,160,.7)}
+.feat-nav a.special{background:none;border-color:rgba(232,164,196,.55);color:#E3A7C3}
+.feat-nav a.special:hover{background:rgba(232,164,196,.10);color:#F6C6DA;border-color:rgba(246,198,218,.8)}
+html[data-theme="light"] .feat-nav a{border-color:rgba(138,109,31,.4);color:#7A5D10;background:rgba(201,162,39,.05)}
+html[data-theme="light"] .feat-nav a:hover{color:#5E4708;border-color:rgba(94,71,8,.65);background:rgba(201,162,39,.12)}
+html[data-theme="light"] .feat-nav a.special{border-color:rgba(190,60,120,.45);color:#B03070;background:none}
+html[data-theme="light"] .feat-nav a.special:hover{color:#8F2456;border-color:rgba(143,36,86,.7);background:rgba(244,114,182,.08)}
 </style>
 </head>
 <body>
@@ -368,7 +374,7 @@ footer a:hover { color: var(--ttj-gold-200); }
 <p class="tagline" style="font-weight:700;font-size:1.08em;margin:.3em 0 .6em">忙しい方に、科学系バズツイートを厳選して解説</p>
 
 <a class="backlink" href="../">← Showcase トップへ戻る</a>
-<a class="featured-link" href="#featured-start">⭐ 厳選記事へ ― まず読むならこちら</a>
+<a class="featured-link" href="#featured-start">✦ 厳選記事 ― まず読むならこちら</a>
 <button type="button" id="themeBtn" class="theme-toggle">☀ ライト</button>
 <div class="feat-nav"><a href="#card-004">004</a><a href="#featured-start">013</a><a class="special" href="#card-018">018</a><a href="#card-019">019</a><a class="special" href="#card-024">024</a><a href="#card-029">029</a><a href="#card-030">030</a><a href="#card-036">036</a><a href="#card-041">041</a><a href="#card-046">046</a><a href="#card-049">049</a><a href="#card-060">060</a><a href="#card-063">063</a><a href="#card-066">066</a><a href="#card-072">072</a><a class="special" href="#card-075">075</a><a class="special" href="#card-076">076</a><a class="special" href="#card-078">078</a><a class="special" href="#card-079">079</a><a href="#card-081">081</a><a href="#card-087">087</a><a href="#card-089">089</a><a href="#card-093">093</a><a href="#card-bangai">番外編</a></div>
 </div>
