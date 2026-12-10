@@ -100,7 +100,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
   <p class="analytics-note" data-analytics-note hidden></p>
 </footer>
 </div>
-<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["SGs", "エスジーズ"], ["IMS", "アイエムエス"], ["CS", "シーエス"], ["2G", "ツージー"], ["eCall", "イーコール"], ["TCU", "ティーシーユー"]];</script>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["SGs", "エスジーズ"], ["IMS", "アイエムエス"], ["CS", "シーエス"], ["2G", "ツージー"], ["eCall", "イーコール"], ["TCU", "ティーシーユー"], ["PSM", "ピーエスエム"], ["eDRX", "イーディーアールエックス"], ["NIDD", "エヌアイディーディー"], ["NB-IoT", "エヌビーアイオーティー"], ["LTE-M", "エルティーイーエム"]];</script>
 <script>
 const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
 const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
@@ -206,126 +206,267 @@ function R3(u,C,foot,fc,o={}){const st=o.step||2.6,n=C.length,hh=n>3?104:116,gp=
 function S4(u,S,foot,fc){S.forEach((s,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=70+i*295;card(px,200,265,260,s[3],a);txt(String(i+1),px+34,240,26,s[3],{w:900,a});txt(s[0],px+132,310,25,INK,{w:900,a});txt(s[1],px+132,370,16,s[3],{w:700,a});txt(s[2]||'',px+132,396,16,s[3],{w:700,a});if(i<3)arrow(px+268,330,px+292,330,DIM,{a,lw:4})});if(foot)txt(foot,640,560,22,INK,{w:900,a:seg(u,9.4,10.2),glow:fc||GOLD})}
 
 const TAGI=['IOT LINE DESIGN',GREEN];
-function idBox(px,py,w,h,col,a=1,glow=0){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:3,a,glow:glow?col:null,blur:16})}
-function idDev(px,py,s,col,a=1){rr(px-s/2,py-s*.35,s,s*.7,s*.1,{fill:'rgba(8,16,30,.95)',stroke:col,lw:2.5,a});line(px,py-s*.35,px,py-s*.52,col,2.5,{a});circ(px,py-s*.55,s*.05,col,{a});circ(px,py,s*.12,col,{a:a*.8})}
+// ---------- 台本内の小さな部品（ds 接頭辞）----------
+const dsL=(a,b,k)=>a+(b-a)*k;
+function dsNote(a=1,s='図は説明用のイメージ'){txt(s,1244,702,16,DIM,{al:'right',w:700,a})}
+function dsBox(px,py,w,h,col,label,a=1,hl=0,size=30,sub){rr(px-w/2,py-h/2,w,h,14,{fill:'rgba(8,16,30,.96)',stroke:col,lw:hl?4:2.8,a,glow:hl?col:null,blur:16});txt(label,px,py-(sub?12:0),size,INK,{w:900,a});if(sub)txt(sub,px,py+24,26,col,{w:700,a})}
+function dsMeter(px,py,s,col,a=1,o={}){rr(px-s/2,py-s*.36,s,s*.72,s*.1,{fill:'rgba(8,16,30,.96)',stroke:col,lw:3,a,glow:o.glow?col:null,blur:14});line(px,py-s*.36,px,py-s*.58,col,3,{a});circ(px,py-s*.61,s*.05,o.on===0?DIM:col,{a,glow:o.on===0?null:col});rr(px-s*.3,py-s*.1,s*.6,s*.22,4,{stroke:col,lw:2.2,a});rr(px-s*.27,py-s*.07,s*.54*(o.lv??.8),s*.16,2,{fill:col,a:a*.9});rr(px+s*.3,py-s*.03,s*.05,s*.1,1,{fill:col,a})}
+function dsHome(px,py,s,col,a=1,lit=0){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3.2;x.lineJoin='round';if(lit>0){x.shadowColor='#FFE2A0';x.shadowBlur=22*lit}
+  x.fillStyle='rgba(8,16,30,.96)';x.beginPath();x.roundRect(px-s*.5,py-s*.3,s,s*.7,6);x.fill();x.stroke();x.shadowBlur=0;
+  x.beginPath();x.moveTo(px-s*.62,py-s*.3);x.lineTo(px,py-s*.8);x.lineTo(px+s*.62,py-s*.3);x.stroke();
+  x.fillStyle=lit>0?`rgba(255,226,150,${.25+.7*lit})`:'#0b1220';x.fillRect(px-s*.38,py-s*.12,s*.3,s*.28);x.strokeRect(px-s*.38,py-s*.12,s*.3,s*.28);
+  x.strokeRect(px+s*.12,py+s*.02,s*.26,s*.38);circ(px+s*.17,py+s*.22,s*.02,col);x.restore()}
+function dsCall(px,y,col,a=1){for(let k=0;k<3;k++){x.save();x.globalAlpha*=a*(1-k*.3);x.strokeStyle=col;x.lineWidth=4.5;x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px-k*20,y,24,-.85,.85);x.stroke();x.restore()}}
+function dsDial(px,py,r,p,col,a=1,over=0){const c=over?RED:col;circ(px,py,r,DIM,{stroke:1,lw:12,a:a*.35});x.save();x.globalAlpha*=a;x.strokeStyle=c;x.lineWidth=12;x.lineCap='round';x.shadowColor=c;x.shadowBlur=14;x.beginPath();x.arc(px,py,r,-Math.PI/2,-Math.PI/2+p*Math.PI*2);x.stroke();x.restore();
+  const an=-Math.PI/2+p*Math.PI*2;if(p<1){line(px,py,px+Math.cos(an)*(r-16),py+Math.sin(an)*(r-16),INK,4,{a});circ(px,py,7,INK,{a})}line(px,py-r-12,px,py-r+12,INK,3,{a:a*.6})}
+function dsBall(pts,p,col,a=1){if(p<=0||p>=1)return;const q=along(pts,p);circ(q[0],q[1],13,col,{glow:col,blur:18,a});circ(q[0]-3,q[1]-3,4,'#fff',{a:a*.8})}
+function dsTube(x1,x2,y,col,a=1,h=22){if(x2-x1<3)return;rr(x1,y-h/2,x2-x1,h,h/2,{fill:col,a:a*.18});rr(x1,y-h/2,x2-x1,h,h/2,{stroke:col,lw:2.8,a,glow:col,blur:10})}
+function dsSteps(u,names,cur,y,t0){names.forEach((n,i)=>{const px=250+i*260,a=seg(u,t0,t0+.5),on=i===cur,done=i<cur;if(i<3)line(px+18,y,px+242,y,done?TEAL:DIM,3,{a:a*.6});circ(px,y,16,on?GOLD:(done?TEAL:'#2a3447'),{a,glow:on?GOLD:null});txt(String(i+1),px,y+1,18,on||done?'#0b1220':DIM,{w:900,a});txt(n,px,y+34,26,on?INK:DIM,{w:700,a})})}
 
+// ===== 1 題 =====
 scene(6,'',TAGI,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);
-  rr(540,450,170,70,12,{stroke:GREEN,lw:4,a:a*seg(u,1,1.6)});rr(712,470,14,30,4,{fill:GREEN,a:a*seg(u,1,1.6)});
-  for(let i=0;i<4;i++)rr(554+i*38,464,30,42,5,{fill:GREEN,a:a*seg(u,1.4+i*.3,1.8+i*.3)*.85});
-  title('IoT の回線設計','何を取り、何をあきらめるかを、用途から選ぶ',a,{y:240,size:84,k:'DESIGNING LINES FOR IOT'})},'deep');
+  const I=[[330,'電池',GREEN],[640,'届きやすさ',GOLD],[950,'運び方',TEAL]];
+  I.forEach((m,i)=>{const b=seg(u,1.2+i*.35,1.8+i*.35),px=m[0],py=490,col=m[2];
+    if(i===0){rr(px-48,py-24,90,48,8,{stroke:col,lw:4,a:b});rr(px+42,py-10,10,20,3,{fill:col,a:b});for(let k=0;k<4;k++)rr(px-40+k*20,py-16,15,32,3,{fill:col,a:b*(.5+.4*Math.sin(t*2+k))})}
+    if(i===1){x.save();x.globalAlpha*=b;x.strokeStyle=col;x.lineWidth=4;x.shadowColor=col;x.shadowBlur=12;x.beginPath();x.arc(px,py-6,32,Math.PI,0);x.lineTo(px+32,py+18);x.lineTo(px-32,py+18);x.closePath();x.stroke();x.restore();circ(px,py+28,7,col,{a:b});const sw=Math.sin(t*5)*.5;for(const s of[-1,1])line(px+s*46,py-16+sw*4,px+s*58,py-24+sw*4,col,3.5,{a:b*.9})}
+    if(i===2){rr(px-34,py-26,68,52,6,{stroke:col,lw:4,a:b});line(px,py-26,px,py+26,col,3.5,{a:b});line(px-34,py,px+34,py,col,3.5,{a:b})}
+    txt(m[1],px,py+78,34,INK,{w:900,a:b})});
+  title('IoT の回線設計','何を取り、何をあきらめるかを、用途から選ぶ',a,{y:250,size:84,k:'DESIGNING LINES FOR IOT'})},'deep');
 cap(1,5.6,'電池、届きやすさ、データの運び方。何を取り、何をあきらめるかの選び方だ。');ev(.6,'ding');
 
-scene(13,'PSM と eDRX：何を犠牲にして、電力を稼ぐか',TAGI,(u,d,t)=>{bgPlant(t);
-  const X0=360,X1=1200,W=X1-X0,cx=X0+seg(u,1.6,9.4)*W,a0=out(seg(u,.3,.9)),XC=650;
-  pill('何を犠牲にして電力を稼ぐのか。商品の約束と並べて決める',640,96,GOLD,{a:a0,size:19});
-  txt('PSM',60,205,28,TEAL,{al:'left',w:900,a:a0});txt('眠っているあいだ、着信できない',60,240,16,INK,{al:'left',w:700,a:a0});
-  txt('eDRX',60,345,28,BLUE,{al:'left',w:900,a:a0});txt('待ち受けの間隔を延ばす',60,380,16,INK,{al:'left',w:700,a:a0});
-  rr(X0,190,40,30,4,{fill:GREEN,a:a0});rr(X0+40,190,W-80,30,4,{fill:'rgba(147,160,181,.22)',stroke:DIM,lw:2,a:a0});rr(X1-40,190,40,30,4,{fill:GREEN,a:a0});
-  txt('起きている',X0+20,172,14,GREEN,{w:700,a:a0});txt('位置更新',X1-20,172,14,GREEN,{w:700,a:a0});txt('眠っている',880,205,16,DIM,{w:700,a:a0});
-  rr(X0,330,W,30,4,{fill:'rgba(127,168,245,.14)',stroke:BLUE,lw:2,a:a0});for(let k=0;k<7;k++)rr(X0+k*120,326,18,38,3,{fill:GREEN,a:a0});
-  txt('待ち受け',X0+9,310,14,GREEN,{w:700,a:a0});
-  const run=seg(u,1.6,1.9)*(1-seg(u,9.4,9.8));line(cx,150,cx,372,GOLD,2,{a:run});
-  const c=cx>=XC?1:0;
-  if(c){const q=seg(u,1.6+(XC-X0)/W*7.8,1.6+(XC-X0)/W*7.8+.5);pill('サーバーから呼ぶ',XC,138,GOLD,{a:q,size:15});arrow(XC,156,XC,186,GOLD,{a:q,lw:3});arrow(XC,268,XC,326,GOLD,{a:q,lw:3});
-    txt('×',XC,205,30,RED,{w:900,a:q});txt('届かない',XC,246,17,RED,{w:900,a:q});txt('呼び出し',XC,252,0.1,GOLD,{a:0});
-    line(XC,345,720,345,GOLD,3,{dash:[5,5],a:q});if(cx>=720){const r=Math.min(1,(cx-720)/30);check(720,383,24,GREEN,r);txt('次の待ち受けで届く',830,383,17,GREEN,{w:900,a:r})}}
-  txt('呼び出しは届かない',900,244,16,DIM,{w:700,a:seg(u,5,5.6)});
-  txt('間隔の分だけ、着信が遅れる',900,420,16,DIM,{w:700,a:seg(u,9,9.6)});
-  pill('着信の遅れを許せるか、そもそも着信が要るかが、2 つを分ける軸',640,510,GOLD,{a:seg(u,9.8,10.4),size:19});
-  pill('PSM の位置更新の周期は、機器が「生きている」ことを網に知らせる周期でもある',640,570,TEAL,{a:seg(u,11,11.6),size:17})},'cool');
-cap(.5,6.4,'PSM は眠って着信できない。eDRX は待ち受けの間隔を延ばして、遅れて受ける。');cap(6.7,12.5,'着信の遅れを許せるか、そもそも着信が要るか。商品の約束と並べて決める。');ev(1.6,'tick');ev(5,'no');ev(7.8,'ok');ev(9.8,'ding');
+// ===== 2 入口：呼んだのに出ない（PSM と eDRX）=====
+const DS2={L1:330,L2:565,XS:290,XD:985};
+scene(14,'呼んだのに、出ない ＝ 眠る家の呼び鈴',TAGI,(u,d,t)=>{bgPlant(t);
+  const {L1,L2,XS,XD}=DS2,a=out(seg(u,.3,.9));
+  dsBox(150,447,200,92,GOLD,'サーバー',a,0,30);
+  [L1,L2].forEach(y=>{line(XS,y,XD,y,DIM,2,{a:a*.45,dash:[3,9]});line(250,447,XS,y,DIM,2,{a:a*.35,dash:[3,9]})});
+  txt('PSM',300,L1-84,44,TEAL,{al:'left',w:900,a});txt('眠る間は、着信できない',440,L1-80,28,INK,{al:'left',w:700,a});
+  txt('eDRX',300,L2-104,44,BLUE,{al:'left',w:900,a});txt('待ち受けの間隔を延ばす',460,L2-100,28,INK,{al:'left',w:700,a});
+  const litP=win(u,9.0,10.8,.3),pk=[2.0,6.4,10.8],litE=Math.max(...pk.map(p=>win(u,p,p+.7,.2)));
+  dsHome(1090,L1,120,TEAL,a,litP);dsHome(1090,L2,120,BLUE,a,litE);
+  if(litP<.05)zz(1150,L1-70,u,a);
+  // PSM：呼んでも出ない。未応答が積み上がる
+  const PC=[[1.0,2.6],[3.6,5.2],[6.2,7.8]];let n=0;
+  PC.forEach(c=>{const p=seg(u,c[0],c[1]);if(p>0&&p<1)dsCall(dsL(XS,XD-14,p),L1,GOLD,a);if(u>=c[1]){n++;const f=1-seg(u,c[1]+.4,c[1]+1);if(f>0)txt('×',XD+10,L1-6,50,RED,{w:900,a:f})}});
+  for(let k=0;k<n;k++){const s=out(seg(u,PC[k][1],PC[k][1]+.3));rr(1208,372-k*34-13,26,26,5,{fill:RED,a:.9*s,glow:RED,blur:8})}
+  if(n)txt('未応答',1221,404,26,RED,{w:900,a:Math.min(1,n)});
+  // eDRX：窓が時々開く。呼び出しは戸口で待つ
+  const p2=seg(u,3.4,5.0);if(p2>0&&p2<1)dsCall(dsL(XS,XD-14,p2),L2,GOLD,a);
+  if(u>=5.0&&u<6.4)dsCall(XD-14,L2,GOLD,a*(.55+.45*Math.sin(u*9)));
+  const wv=seg(u,5.0,6.4),wf=1-seg(u,10.8,11.3);
+  rr(560,L2+60,380,20,6,{stroke:DIM,lw:2,a:a*seg(u,4.8,5.2)*wf});if(wv>0)rr(560,L2+60,380*wv,20,6,{fill:GOLD,a:.9*wf});
+  txt('間隔の分だけ遅れる',750,L2+104,30,GOLD,{w:900,a:seg(u,5.4,6)*wf});
+  if(u>=6.4){const k=out(seg(u,6.4,6.8));check(XD-4,L2-62,36,GREEN,k)}
+  if(u>6.4&&u<7.9)packet([[XD-20,L2+24],[250,447]],seg(u,6.4,7.9),'応えた',GREEN,{size:26});
+  txt('遅れて届く',640,L2-30,30,GREEN,{w:900,a:seg(u,7.4,8)*(1-seg(u,11,11.5))});
+  // PSM が起きて「生きてます」を知らせる
+  if(u>9.2&&u<10.8)packet([[XD-20,L1+30],[250,447]],seg(u,9.2,10.8),'生きてます',TEAL,{size:26});
+  pill('着信の遅れを許せるか。そもそも着信が要るか',640,668,GOLD,{a:seg(u,11.6,12.2),size:28});dsNote(seg(u,1,1.6))},'warm');
+cap(.5,5.4,'呼んでも出ない。省電力モード（PSM）の機器は、眠る間、着信できない。');
+cap(5.7,9.6,'待ち受けの間隔を延ばす方式（eDRX）なら、間隔の分だけ遅れて届く。');
+cap(9.9,13.6,'PSM が起きて送る位置更新は、「生きている」の合図でもある。');
+ev(.6,'ding');ev(1,'whoosh');ev(2.6,'no');ev(3.4,'whoosh');ev(3.6,'whoosh');ev(5.2,'no');ev(6.2,'whoosh');ev(6.4,'ok');ev(7.8,'no');ev(9,'wake');ev(9.4,'ping');ev(11.6,'ding');
 
+// ===== 3 希望値と付与値：2 つの文字盤 =====
 scene(13,'希望値と付与値は、同じとはかぎらない',TAGI,(u,d,t)=>{bgPlant(t);
-  const a0=out(seg(u,.3,.9));
-  idBox(40,140,260,170,BLUE,a0);txt('IoT 機器',170,185,24,INK,{w:900,a:a0});txt('「この値で動く」と',170,240,16,RED,{w:700,a:seg(u,3.4,4)});txt('決め打ちしている',170,264,16,RED,{w:700,a:seg(u,3.4,4)});
-  idBox(980,140,260,170,TEAL,a0);txt('網',1110,185,24,INK,{w:900,a:a0});txt('実際に与える値を決める',1110,250,16,INK,{w:700,a:a0});
-  const b1=seg(u,1,2),b2=seg(u,2.2,3.2);
-  txt('機器が要求した値',340,172,16,GOLD,{al:'left',w:900,a:seg(u,1,1.5)});rr(340,188,540*b1+1,34,8,{fill:GOLD,a:.9});
-  txt('網が返した値',340,252,16,TEAL,{al:'left',w:900,a:seg(u,2.2,2.7)});rr(340,268,330*b2+1,34,8,{fill:TEAL,a:.9});
-  txt('≠',930,236,40,RED,{w:900,a:seg(u,3.2,3.8)});
-  const A=[['サーバーは呼ぶ。機器は眠っている',['機器が起きている前提で呼ぶのに、','機器は眠っている']],['機器は生きているつもり。網は過ぎたと見る',['機器は生存確認を打つつもりなのに、','網は位置更新の周期を過ぎたとして扱う']]];
-  A.forEach((c,i)=>{const a=out(seg(u,4.4+i*1,5+i*1)),px=60+i*600;card(px,350,560,124,RED,a,0);txt(c[0],px+280,382,21,RED,{w:900,a});c[1].forEach((l,k)=>txt(l,px+280,422+k*26,16,INK,{w:700,a}))});
-  pill('原因は、設計書の値ではなく、網が返した値を機器が読んでいないこと',640,530,RED,{a:seg(u,7,7.6),size:19});
-  pill('受け入れ試験：要求した値と、網が返した値の、両方を記録して比べる',640,590,GREEN,{a:seg(u,9,9.6),size:19})},'tense');
-cap(.5,5.4,'端末は希望を出す。網は、与える値を決める。二つは、同じとはかぎらない。');cap(5.7,12.5,'機器が決め打ちだと、ずれたまま動く。受け入れ試験では、両方の値を記録して比べる。');ev(3.2,'no');ev(4.4,'tick');ev(5.4,'tick');ev(9,'ok');
+  const a0=out(seg(u,.3,.9)),BX=300,LR=700,LG=440;
+  const r=out(seg(u,.8,2));rr(BX,190,LR*r+1,50,10,{fill:GOLD,a:.92});txt('機器が頼んだ値',BX+16,216,28,'#0b1220',{al:'left',w:900,a:seg(u,1.4,1.9)});
+  const g=ease(seg(u,2.6,3.7)),gl=dsL(LR,LG,g);if(u>2.4){rr(BX,262,gl,50,10,{fill:TEAL,a:.92});if(g>.2)rr(BX+LG,262,LR-LG,50,10,{stroke:RED,lw:2.5,dash:[8,6],a:.7*seg(u,3.4,3.9)});txt('網が返した値',BX+16,288,28,'#0b1220',{al:'left',w:900,a:seg(u,3.2,3.7)})}
+  txt('≠',1140,250,72,RED,{w:900,a:seg(u,3.5,4),glow:RED});
+  txt('機器',150,215,30,GOLD,{w:900,a:a0});txt('網',150,287,30,TEAL,{w:900,a:a0});
+  const DLc=[380,525],DRc=[900,525],pL=seg(u,4.4,8.0),pR=seg(u,4.4,6.67),aD=out(seg(u,3.8,4.4));
+  txt('機器が思う周期',380,382,30,GOLD,{w:900,a:aD});txt('網が持つ周期',900,382,30,TEAL,{w:900,a:aD});
+  dsDial(DLc[0],DLc[1],100,pL,GOLD,aD);dsDial(DRc[0],DRc[1],100,pR,TEAL,aD,pR>=1?1:0);
+  if(u>6.7){const f=seg(u,6.7,7.1);txt('過ぎた',900,525,40,RED,{w:900,a:f,glow:RED});if(u<8.0)txt('まだ',380,525,40,GREEN,{w:900,a:f,glow:GREEN});pill('この間が、ずれ',640,525,RED,{a:f*(1-seg(u,8.1,8.5)),size:30})}
+  pill('原因は、網が返した値を、機器が読んでいないこと',640,656,RED,{a:win(u,8.6,10.4,.3),size:28});
+  pill('受け入れ試験：頼んだ値と返った値を、両方記録する',640,656,GREEN,{a:seg(u,10.5,11.1),size:28});dsNote(seg(u,4,4.6))},'tense');
+cap(.5,5,'端末は眠る時間を頼む。網が返す値は、同じとはかぎらない。');
+cap(5.3,9.4,'決め打ちの機器は、網がもう過ぎたと見ても、まだのつもりで動く。');
+cap(9.7,12.6,'受け入れ試験では、頼んだ値と返った値の両方を記録して比べる。');
+ev(.8,'tick');ev(2.6,'whoosh');ev(3.5,'no');ev(4.4,'tick');ev(6.7,'alarm');ev(8.6,'no');ev(10.5,'ok');
 
-scene(13,'到達性：「呼べること」は、商品の約束か',TAGI,(u,d,t)=>{bgPlant(t);
-  const a0=out(seg(u,.3,.9));idBox(390,110,500,64,GOLD,a0,1);txt('「呼べること」は、商品の約束か',640,142,24,INK,{w:900,a:a0});
-  const l=out(seg(u,1.2,1.9)),r=out(seg(u,2.8,3.5));
-  arrow(560,176,260,246,DIM,{a:l,lw:3});txt('約束でない',330,205,17,GREEN,{w:900,a:l});
-  arrow(720,176,690,246,DIM,{a:r,lw:3});arrow(760,176,1030,246,DIM,{a:r,lw:3});txt('約束である',1000,205,17,GOLD,{w:900,a:r});
-  idBox(40,250,420,150,GREEN,l);txt('機器が起きたときに送る',250,285,22,GREEN,{w:900,a:l});txt('いちばん単純で、',250,330,17,INK,{w:700,a:l});txt('運用しやすい設計',250,358,17,INK,{w:700,a:l});
-  idBox(520,250,330,150,TEAL,r);txt('機器が起きたときに送る方式',685,278,18,TEAL,{w:900,a:r});['下りのデータを、網がためておく','到達可能になったことを、','サーバーへ知らせる'].forEach((q,i)=>txt(q,685,318+i*26,15,INK,{w:700,a:seg(u,3.6+i*.4,4.2+i*.4)}));
-  idBox(880,250,330,150,BLUE,r);txt('SMS を使う方式',1045,285,22,BLUE,{w:900,a:r});['保持の期限のうちなら、','機器が起きたときに届く'].forEach((q,i)=>txt(q,1045,330+i*28,16,INK,{w:700,a:seg(u,4.4+i*.4,5+i*.4)}));
-  txt('「呼んだのに届かない」ときの扱いを、先に決める',640,450,22,GOLD,{w:900,a:seg(u,6.4,7)});
-  ['再試行する間隔','あきらめる条件','利用者への見せ方'].forEach((s,i)=>pill(s,380+i*260,505,GOLD,{a:seg(u,7+i*.4,7.6+i*.4),size:19}));
-  pill('決めずに出すと、再試行が同期の問題を呼ぶ（第12章）',640,570,RED,{a:seg(u,9.4,10),size:18})},'warm');
-cap(.5,5.4,'まず、呼べることが約束かを決める。約束でなければ、起きたときに送るのが単純だ。');cap(5.7,10.3,'呼ぶなら、起きたとき送るか、SMS。届かないときの扱いは、先に決める。');cap(10.5,12.9,'決めずに出すと、再試行が同期を呼ぶ。');ev(1.2,'tick');ev(2.8,'tick');ev(9.4,'no');
+// ===== 4 到達性：玉が分岐を転がる =====
+const DS4={L:[[640,240],[640,300],[330,380],[330,462]],R1:[[640,240],[640,300],[960,380],[810,462]],R2:[[640,240],[640,300],[960,380],[1110,462]]};
+scene(13,'到達性 ＝ 「呼べること」は、商品の約束か',TAGI,(u,d,t)=>{bgPlant(t);
+  const a0=out(seg(u,.3,.9)),k=out(seg(u,.5,1.4));
+  pill('「呼べること」は、商品の約束か',640,190,GOLD,{a:a0,size:28});
+  pipe(DS4.L,k,GREEN,{a:.9});pipe(DS4.R1,k,GOLD,{a:.9});pipe(DS4.R2,k,GOLD,{a:.9});
+  txt('約束でない',420,300,30,GREEN,{w:900,a:seg(u,1,1.6)});txt('約束である',880,306,30,GOLD,{w:900,a:seg(u,1,1.6)});
+  const SL=[1.6,2.3,3.0],SR=[4.2,4.9,5.6,6.3,7.0,7.7],RP=[DS4.R1,DS4.R2];
+  SL.forEach(s=>dsBall(DS4.L,seg(u,s,s+1.2),GREEN,a0));
+  SR.forEach((s,i)=>dsBall(RP[i%2],seg(u,s,s+1.3),i%2?TEAL:GOLD,a0));
+  const nL=SL.filter(s=>u>=s+1.2).length,n1=SR.filter((s,i)=>i%2===0&&u>=s+1.3).length,n2=SR.filter((s,i)=>i%2===1&&u>=s+1.3).length;
+  const bo=seg(u,1.2,1.8);
+  dsBox(330,514,330,104,GREEN,'起きたときに送る',bo,nL>0,28,'単純で運用しやすい');
+  dsBox(810,514,270,104,GOLD,'起きたとき送る',seg(u,3.8,4.4),n1>0,28,'ためる／知らせる');
+  dsBox(1110,514,240,104,TEAL,'SMS',seg(u,3.8,4.4),n2>0,34,'期限内なら届く');
+  for(let q=0;q<nL;q++)circ(205+q*28,588,9,GREEN,{glow:GREEN,a:.9});for(let q=0;q<n1;q++)circ(720+q*28,588,9,GOLD,{glow:GOLD,a:.9});for(let q=0;q<n2;q++)circ(1040+q*28,588,9,TEAL,{glow:TEAL,a:.9});
+  const w1=seg(u,8.4,9),w2=seg(u,10.8,11.4);
+  txt('「呼んだのに届かない」ときの扱いを、先に決める',640,628,28,GOLD,{w:900,a:w1*(1-w2)});
+  pill('決めずに出すと、再試行が同期を呼ぶ（第12章）',640,628,RED,{a:w2,size:28});
+  ['再試行の間隔','あきらめる条件','利用者への見せ方'].forEach((s,i)=>pill(s,330+i*310,672,GOLD,{a:seg(u,9.2+i*.4,9.8+i*.4),size:28}))},'warm');
+cap(.5,5.2,'まず、呼べることが商品の約束かを決める。約束でなければ、起きたときに送るのが単純だ。');
+cap(5.5,9.4,'呼ぶなら、網がデータをためておくか、SMS。SMS は、保持の期限のうちなら届く。');
+cap(9.7,12.9,'届かないときの再試行・あきらめ・見せ方を先に決める。決めないと、同期を呼ぶ。');
+ev(.5,'tick');ev(1.6,'tick');ev(4.2,'tick');ev(4.9,'tick');ev(8.4,'ding');ev(10.8,'no');
 
-scene(13,'運び方は、用途から入って選ぶ',TAGI,(u,d,t)=>{bgPlant(t);
-  ['データの大きさと頻度','機器を呼ぶ必要の有無','サーバー側の受け口の作り'].forEach((s,i)=>pill(s,260+i*380,100,GOLD,{a:seg(u,.4+i*.4,1+i*.4),size:19}));
-  arrow(640,128,640,168,DIM,{a:seg(u,1.8,2.4),lw:3});txt('そのうえで、網で使える運び方に当てはめる',640,190,19,GOLD,{w:900,a:seg(u,2,2.6)});
-  const C=[['IP','出口の名前で行き先を決める',['サーバーとの','通常のデータ交換'],['アドレス変換の保持','時間と、機器の生存','確認の間隔が絡む'],BLUE],['SMS','',['機器を起こすきっかけ','IP が使えないときの','別の道'],['保持の期限のうちなら','起きたときに届く。','期限後は設計で決める'],TEAL],['NIDD','IP を使わない小さなデータ',['小さなデータを、','IP の層を持たずに','運びたい機器'],['網と機器の対応を','先に確かめる。','サーバー側の受け口も別'],GREEN],['制御面の最適化','制御面でデータを運ぶ',['データが小さく、','通信の回数が少ない','機器'],['数が増えたときの','負荷を、第02章の','考え方で見積もる'],GOLD]];
-  C.forEach((c,i)=>{const a=out(seg(u,3+i*1.1,3.7+i*1.1)),px=40+i*305,cx=px+142;card(px,225,285,320,c[4],a,0);txt(c[0],cx,258,c[0].length>4?21:26,c[4],{w:900,a});if(c[1])txt(c[1],cx,286,13,DIM,{w:700,a});
-    txt('向く用途',px+20,318,13,DIM,{al:'left',w:700,a});c[2].forEach((l,k)=>txt(l,px+20,342+k*22,16,INK,{al:'left',w:900,a}));
-    txt('注意',px+20,424,13,DIM,{al:'left',w:700,a});c[3].forEach((l,k)=>txt(l,px+20,448+k*22,15,INK,{al:'left',w:700,a}))});
-  pill('実際に使えるかは、網と機器の対応で決まる。設計の初めに、両方を確かめる',640,600,GREEN,{a:seg(u,8.6,9.2),size:19})},'cool');
-cap(.5,6,'選ぶ順序は、用途から。データの大きさと頻度、呼ぶ必要、サーバーの受け口を並べる。');cap(6.3,12.5,'そのうえで、IP、SMS、NIDD、制御面の最適化に当てはめる。使えるかは網と機器しだい。');ev(.4,'tick');for(let i=0;i<4;i++)ev(3+i*1.1,'tick');ev(8.6,'ok');
+// ===== 5 運び方：仕分け機 =====
+scene(12,'運び方は、用途から入って選ぶ',TAGI,(u,d,t)=>{bgPlant(t);
+  ['大きさと頻度','呼ぶ必要','サーバーの受け口'].forEach((s,i)=>pill(s,330+i*310,196,GOLD,{a:seg(u,.4+i*.4,.9+i*.4),size:28}));
+  const BY=300,off=(u*60)%40;rr(60,BY-8,1140,16,8,{fill:'rgba(147,160,181,.18)',stroke:DIM,lw:2,a:seg(u,.8,1.4)});for(let i=0;i<29;i++)line(70+i*40+off-40,BY,86+i*40+off-40,BY,'rgba(245,241,227,.25)',3,{a:seg(u,.8,1.4)*(70+i*40+off-40>60&&86+i*40+off-40<1200?1:0)});
+  const B=[[190,'IP',BLUE,'通常のデータ交換',['保持時間と','生存確認が絡む'],'通常のデータ交換',2.2],[480,'SMS',TEAL,'機器を起こす',['期限内なら届く','期限後は設計で決める'],'起こすきっかけ',4.0],[770,'NIDD',GREEN,'IP の層を持たない',['網と機器の対応を','先に確かめる'],'小さなデータ',5.8],[1060,'制御面',GOLD,'小さく、回数が少ない',['数が増えたときの','負荷を見積もる'],'小さく、少ない回数',7.6]];
+  B.forEach((b,i)=>{const cx=b[0],col=b[2],s=b[6],ba=seg(u,.8+i*.2,1.4+i*.2),arr=u>=s+1.9;
+    line(cx-30,BY+8,cx-30,420,col,3,{a:ba*.7});line(cx+30,BY+8,cx+30,420,col,3,{a:ba*.7});
+    rr(cx-137,430,274,184,14,{fill:'rgba(8,16,30,.96)',stroke:col,lw:arr?4:2.6,a:ba,glow:arr?col:null,blur:16});
+    txt(b[1],cx,462,36,col,{w:900,a:ba});txt(b[3],cx,500,25,INK,{w:700,a:ba});
+    b[4].forEach((l,k)=>txt(l,cx,544+k*32,24,col,{w:700,a:seg(u,s+1.9+k*.2,s+2.4+k*.2)}));
+    // 荷
+    const p1=ease(seg(u,s,s+1.4)),p2=seg(u,s+1.4,s+1.9),px=dsL(60,cx,p1),py=p2>0?dsL(BY-26,520+(i%2)*0,p2*p2):BY-26;
+    if(u>s&&u<s+1.95){const al=1-seg(u,s+1.75,s+1.95);
+      if(i===0){rr(px-44,py-32,88,64,8,{stroke:col,lw:4,a:al,fill:'rgba(127,168,245,.15)'});circ(px,py,13,GOLD,{a:al,glow:GOLD})}
+      else if(i===1){rr(px-36,py-24,72,48,5,{stroke:col,lw:4,a:al,fill:'rgba(92,195,199,.2)'});line(px-36,py-24,px,py+2,col,3,{a:al});line(px+36,py-24,px,py+2,col,3,{a:al});}
+      else if(i===2)circ(px,py,15,GOLD,{a:al,glow:GOLD,blur:14});
+      else{circ(px,py,15,GOLD,{a:al,glow:GOLD,blur:14});circ(px,py,26,col,{stroke:1,lw:3,a:al*.6})}
+      if(p2<.2)pill(b[5],Math.max(135,px),py-66,col,{a:al*(1-p2*5),size:26})}});
+  pill('使えるかは、網と機器の対応しだい。初めに両方確かめる',640,660,GREEN,{a:seg(u,10,10.6),size:28})},'cool');
+cap(.5,5,'運び方は、用途から入る。大きさと頻度、呼ぶ必要、サーバーの受け口を先に並べる。');
+cap(5.3,10.2,'そのうえで、IP、SMS、IP を使わない配送（NIDD）、制御面の最適化に当てはめる。');
+cap(10.4,11.8,'使えるかは、網と機器しだいだ。');
+ev(.4,'tick');ev(3.9,'thud');ev(5.7,'thud');ev(7.5,'thud');ev(9.5,'thud');ev(10,'ok');
 
-scene(11,'無線方式：移動するか、音声が要るか',TAGI,(u,d,t)=>{bgPlant(t);
-  const U=[['移動する（クルマなど）',GOLD],['音声が要る',GOLD],['止まって使う',GOLD]],UY=[150,260,370];
-  U.forEach((q,i)=>{const a=out(seg(u,.4+i*.5,1+i*.5));idBox(60,UY[i],400,80,q[1],a);txt(q[0],260,UY[i]+40,24,INK,{w:900,a})});
-  const a1=out(seg(u,1.8,2.4));idBox(900,150,300,130,GREEN,a1);txt('LTE-M',1050,190,28,GREEN,{w:900,a:a1});txt('移動と音声に対応',1050,236,17,INK,{w:700,a:a1});
-  const a2=out(seg(u,2.4,3));idBox(900,340,300,130,TEAL,a2);txt('NB-IoT',1050,380,28,TEAL,{w:900,a:a2});txt('帯域が狭い。止まって使う',1050,424,16,INK,{w:700,a:a2});txt('機器に向く',1050,446,16,INK,{w:700,a:a2});
-  arrow(462,185,898,205,GREEN,{a:seg(u,3.4,4.2),lw:3.5});arrow(462,290,898,235,GREEN,{a:seg(u,4.2,5),lw:3.5});arrow(462,410,898,408,TEAL,{a:seg(u,5,5.8),lw:3.5});
-  const r=seg(u,6.2,7);arrow(462,205,880,350,RED,{dash:[8,6],a:r,lw:3});txt('×',690,282,36,RED,{w:900,a:r});
-  pill('移動中の接続で、問題になる',680,500,RED,{a:seg(u,7,7.6),size:18});
-  pill('クルマは移動する。通常の LTE／5G か、LTE-M が前提になる',640,580,GREEN,{a:seg(u,8.4,9),size:19})},'road');
-cap(.5,5.4,'LTE-M は移動と音声に対応する。NB-IoT は帯域が狭く、止まって使う機器に向く。');cap(5.7,10.5,'クルマは移動する。止まって使う感覚で NB-IoT を選ぶと、移動中に問題になる。');ev(3.4,'tick');ev(4.2,'tick');ev(5,'tick');ev(6.4,'no');ev(8.4,'ok');
+// ===== 6 無線方式：移動する荷物の無線 =====
+const DS6={T:[250,560,870],GY:660,TG:560,TH:200};
+scene(10,'無線方式 ＝ 移動するか、音声が要るか',TAGI,(u,d,t)=>{bgPlant(t);
+  const {T,GY,TG,TH}=DS6,a=out(seg(u,.3,.9));
+  rr(0,GY+4,W,44,0,{fill:'rgba(8,16,30,.7)'});line(0,GY+4,W,GY+4,DIM,2,{a:.5});
+  T.forEach((px,i)=>tower(px,TG,TH,null,{a,col:TEAL}));
+  // 止まって使う機器（NB-IoT）
+  const ma=seg(u,.5,1.2);dsMeter(1120,610,96,GOLD,ma);line(1090,562,886,384,GOLD,2,{a:ma*.8,dash:[3,6]});
+  txt('止まって使う',1120,534,28,GOLD,{w:900,a:ma});pill('NB-IoT',1010,470,GOLD,{a:ma,size:26});check(1200,560,30,GREEN,seg(u,1,1.5));
+  // 車
+  const A1=seg(u,1.3,4.4),B1=seg(u,5.8,9.1);
+  let cx=null,mode=0;if(u<5.2){cx=dsL(90,640,A1);mode=1}else if(u>=5.6){cx=dsL(90,940,ease(B1));mode=2}
+  const fa=mode===1?1-seg(u,4.8,5.2):seg(u,5.6,6);
+  if(cx!==null){const ax=cx+6,ay=GY-78;let k=0,bd=1e9;T.forEach((px,i)=>{const dd=Math.abs(cx-px);if(dd<bd){bd=dd;k=i}});
+    x.save();x.globalAlpha=fa;x.translate(cx,GY);x.scale(.5,.5);car(0,0,{chip:false});x.restore();
+    if(mode===1){const dist=Math.abs(cx-T[0]),bk=seg(dist,150,200);
+      if(bk<1){const fl=bk>0?(.45+.55*Math.sin(u*40)):1;line(ax,ay,T[0],TG-TH+6,TEAL,2.2,{a:fa*fl*(1-bk*.4),glow:TEAL})}
+      else{line(ax,ay,dsL(T[0],ax,.5),dsL(TG-TH+6,ay,.5),RED,3,{dash:[5,7],a:fa});txt('×',dsL(T[0],ax,.5),dsL(TG-TH+6,ay,.5)-4,54,RED,{w:900,a:fa});}
+      pill('NB-IoT',cx,GY-122,GOLD,{a:fa,size:28})}
+    else{line(ax,ay,T[k],TG-TH+6,TEAL,3.5,{a:fa,glow:TEAL});const q=(t*.9)%1;circ(dsL(ax,T[k],q),dsL(ay,TG-TH+6,q),6,INK,{a:fa,glow:TEAL});
+      pill('LTE-M',cx,GY-122,TEAL,{a:fa,size:28});
+      T.forEach((px,i)=>{if(i>0&&Math.abs(cx-(T[i]+T[i-1])/2)<28)dsHO(cx,GY-100,fa)})}}
+  if(u>3.4&&u<5.3)pill('移動中に、つながらない',360,230,RED,{a:win(u,3.4,5.3,.3),size:30});
+  if(u>6.6)pill('基地局を渡り歩ける',860,262,GREEN,{a:seg(u,6.6,7.2),size:30});
+  pill('クルマは移動する。LTE-M か、通常の LTE／5G が前提',640,195,GOLD,{a:seg(u,8,8.6),size:28})},'road');
+function dsHO(px,py,a){circ(px,py,36,GREEN,{stroke:1,lw:3,a:a*.8,glow:GREEN})}
+cap(.5,5.2,'NB-IoT は帯域が狭く、止まって使う機器に向く。移動中に使うと、つながらなくなる。');
+cap(5.5,9.6,'LTE-M は移動と音声に対応。クルマは、これか通常の LTE／5G が前提だ。');
+ev(1.3,'tick');ev(3.5,'no');ev(5.8,'tick');ev(7.2,'ok');ev(8,'ding');
 
+// ===== 7 IP で運ぶなら：庭の柵 =====
+function dsFence(p,col){const R=26,pp=new Path2D();pp.moveTo(720,368);pp.lineTo(720,230+R);pp.arcTo(720,230,720-R,230,R);pp.lineTo(100+R,230);pp.arcTo(100,230,100,230+R,R);pp.lineTo(100,572-R);pp.arcTo(100,572,100+R,572,R);pp.lineTo(720-R,572);pp.arcTo(720,572,720,572-R,R);pp.lineTo(720,468);
+  x.save();x.strokeStyle=col;x.lineWidth=6;x.lineCap='round';x.shadowColor=col;x.shadowBlur=14;x.setLineDash([1800*p,4000]);x.stroke(pp);x.restore()}
 scene(11,'IP で運ぶなら、四つを商品として決める',TAGI,(u,d,t)=>{bgPlant(t);
-  const C=[['固定のアドレス',BLUE],['閉じた網',TEAL],['機器どうしの遮断',RED],['名前解決',GOLD]];
-  C.forEach((c,i)=>{const a=out(seg(u,.5+i*1.1,1.2+i*1.1)),px=60+(i%2)*600,py=130+Math.floor(i/2)*190,ix=px+100,iy=py+95;card(px,py,560,165,c[1],a,0);
-    if(i===0){idDev(ix,iy,70,c[1],a);pill('固定',ix,iy+52,c[1],{a,size:14})}
-    if(i===1){ring(ix,iy,62,c[1],a*.8,3);[[-24,-12],[20,-18],[0,22]].forEach(q=>idDev(ix+q[0],iy+q[1],26,c[1],a))}
-    if(i===2){idDev(ix-48,iy,40,c[1],a);idDev(ix+48,iy,40,c[1],a);rr(ix-5,iy-48,10,96,2,{fill:c[1],a:a*.8});txt('×',ix,iy,28,INK,{w:900,a})}
-    if(i===3){txt('名前',ix-36,iy,19,c[1],{w:900,a});arrow(ix-8,iy,ix+22,iy,c[1],{a,lw:3});txt('行き先',ix+54,iy,19,c[1],{w:900,a})}
-    txt(c[0],px+210,py+62,26,c[1],{al:'left',w:900,a});txt('商品として決める',px+210,py+104,17,INK,{al:'left',w:700,a})});
-  txt('機器どうしを遮断するかどうかは、',640,552,20,INK,{w:900,a:seg(u,5.4,6)});
-  pill('セキュリティの設計',470,596,RED,{a:seg(u,6,6.6),size:19});pill('障害切り分けのしやすさ',800,596,RED,{a:seg(u,6.6,7.2),size:19});txt('にも効く',1000,596,19,INK,{w:900,a:seg(u,6.6,7.2)})},'warm');
-cap(.5,5.6,'IP で運ぶなら、固定のアドレス、閉じた網、機器どうしの遮断、名前解決を決める。');cap(5.9,10.3,'機器どうしの遮断は、セキュリティの設計であり、障害の切り分けにも効く。');for(let i=0;i<4;i++)ev(.5+i*1.1,'tick');ev(6,'ok');
+  const a0=out(seg(u,.3,.9)),A=[220,335],Bd=[220,480],SV=[1050,418],NT=[585,335];
+  const fp=seg(u,2.4,3.8);dsFence(fp,TEAL);
+  if(fp>=1){line(710,368,730,368,TEAL,8);line(710,468,730,468,TEAL,8)}
+  txt('閉じた網',400,262,34,TEAL,{w:900,a:seg(u,3.2,3.8)});
+  dsMeter(A[0],A[1],84,BLUE,a0);dsMeter(Bd[0],Bd[1],84,BLUE,a0);dsBox(SV[0],SV[1],220,100,GOLD,'サーバー',a0,0,30);
+  // ① 固定のアドレス
+  [A,Bd].forEach((q,i)=>{const s=out(seg(u,.8+i*.3,1.4+i*.3));rr(284,q[1]-20-(1-s)*30,108,40,8,{fill:'rgba(8,16,30,.96)',stroke:BLUE,lw:2.5,a:s});txt('固定',338,q[1]-20-(1-s)*30+21,26,BLUE,{w:900,a:s})});
+  // ③ 機器どうしの遮断
+  const wy=(A[1]+Bd[1])/2+8,wa=seg(u,4.2,4.8);rr(140,wy-7,160,14,3,{fill:RED,a:wa,glow:RED,blur:12});
+  if(u>4.8&&u<6.2){const p=seg(u,4.8,5.6),y=dsL(A[1]+46,wy-18,ease(p));circ(A[0],y,10,GOLD,{a:1-seg(u,5.6,6.1),glow:GOLD});if(p>=1)txt('×',A[0],y+34,50,RED,{w:900,a:1-seg(u,5.8,6.2)})}
+  txt('遮断',380,wy,34,RED,{w:900,a:seg(u,5.2,5.8)});
+  // 外のサーバーへは届く
+  if(u>6.0&&u<7.2){packet([[262,A[1]],[720,404],[940,418]],seg(u,6.0,7.2),null,GOLD);packet([[262,Bd[1]],[720,432],[940,418]],seg(u,6.1,7.3),null,GOLD)}
+  // ④ 名前解決
+  dsBox(NT[0],NT[1],190,58,GREEN,'名前の表',seg(u,7.2,7.8),0,28);
+  if(u>7.4&&u<8.2)packet([[262,A[1]-8],[NT[0]-96,NT[1]]],seg(u,7.4,8.2),'名前',GOLD,{size:26});
+  if(u>8.2&&u<9)packet([[NT[0]-96,NT[1]+12],[262,A[1]+6]],seg(u,8.2,9),'行き先',GREEN,{size:26});
+  if(u>9&&u<10)packet([[262,A[1]],[720,404],[940,418]],seg(u,9,10),null,GOLD);
+  pill('遮断は、安全の設計であり、障害の切り分けにも効く',640,614,RED,{a:seg(u,9.2,9.8),size:26});
+  const cur=u<2.4?0:u<4.2?1:u<7.2?2:3;dsSteps(u,['固定のアドレス','閉じた網','機器どうしの遮断','名前解決'],cur,656,.6)},'warm');
+cap(.5,5.2,'IP で運ぶなら、固定のアドレス、閉じた網、機器どうしの遮断、名前解決を決める。');
+cap(5.5,10.4,'機器どうしを遮断するかは、セキュリティの設計。障害の切り分けにも効く。');
+ev(.8,'tick');ev(1.1,'tick');ev(2.4,'whoosh');ev(4.4,'thud');ev(5.6,'no');ev(6.2,'ok');ev(7.4,'tick');ev(8.2,'ping');ev(9.2,'ok');
 
-scene(13,'保持時間と生存確認の間隔：いたちごっこ',TAGI,(u,d,t)=>{bgPlant(t);
-  const X0=250,X1=1210,HW=230,cx=X0+seg(u,1.4,10)*(X1-X0),a0=out(seg(u,.3,.9));
-  txt('A',50,205,32,RED,{al:'left',w:900,a:a0});txt('間隔が、',90,196,16,INK,{al:'left',w:700,a:a0});txt('保持時間より長い',90,220,16,INK,{al:'left',w:700,a:a0});
-  txt('B',50,345,32,GREEN,{al:'left',w:900,a:a0});txt('間隔が、',90,336,16,INK,{al:'left',w:700,a:a0});txt('保持時間より短い',90,360,16,INK,{al:'left',w:700,a:a0});
-  line(X0,215,X1,215,DIM,2,{a:a0*.6});line(X0,355,X1,355,DIM,2,{a:a0*.6});
-  const seg2=(x1,x2,y,col,a)=>{const e=Math.min(x2,cx);if(e>x1)rr(x1,y-13,e-x1,26,5,{fill:col,a})};
-  [250,750].forEach(x0=>seg2(x0,x0+HW,215,GREEN,.5));if(cx>480)rr(480,202,Math.min(cx,750)-480,26,5,{stroke:RED,lw:2,dash:[6,5],a:.9});if(cx>560)txt('対応が消える',692,215,15,RED,{w:900,a:Math.min(1,(cx-560)/30)});
-  [250,750].forEach(x0=>{if(cx>=x0)circ(x0,190,7,GOLD,{glow:GOLD})});txt('生存確認',250,166,14,GOLD,{w:700,a:seg(u,1.6,2.2)});
-  seg2(X0,X1,355,GREEN,.5);[250,440,630,820,1010].forEach(x0=>{if(cx>=x0)circ(x0,330,7,GOLD,{glow:GOLD})});
-  txt('保持時間',365,254,14,GREEN,{w:700,a:seg(u,2.4,3)});line(250,244,480,244,GREEN,2,{a:seg(u,2.4,3)});
-  if(cx>=600){const q=Math.min(1,(cx-600)/25);pill('サーバーからの通信',600,128,GOLD,{a:q,size:14});arrow(600,146,600,196,GOLD,{a:q,lw:3});txt('×',600,243,28,RED,{w:900,a:q});txt('届かない',600,276,16,RED,{w:900,a:q});
-    pill('サーバーからの通信',600,262+0,GOLD,{a:0,size:14});arrow(600,300,600,338,GOLD,{a:q,lw:3});check(660,372,24,GREEN,q);txt('届く',705,372,16,GREEN,{w:900,a:q})}
-  txt('ただし、間隔を短くすれば、電池を食う',900,420,18,RED,{w:900,a:seg(u,9.6,10.2)});
-  pill('どこで折り合うかを、商品と機器の設計者で決める',640,500,GOLD,{a:seg(u,10.6,11.2),size:20});
-  txt('通信がないときに、対応関係を保つ時間と、機器の生存確認の間隔',640,556,17,DIM,{w:700,a:seg(u,11.4,12)})},'tense');
-cap(.5,6.4,'網は、通信がないとき、対応を保つ時間を持つ。生存確認の間隔が長いと、対応が消える。');cap(6.7,12.5,'間隔を短くすれば保てるが、電池を食う。折り合いは、商品と機器の設計者で決める。');ev(1.6,'tick');ev(5.6,'no');ev(9.6,'tick');ev(10.6,'ok');
+// ===== 8 見せ場：のこぎりの歯（保持時間と生存確認）=====
+const DS8={X0:310,PX:62,H:3,HS:30,TMAX:9.6,rows:[{y:300,iv:1.0,name:'こまめに',sub:'電池が減る',col:GOLD},{y:455,iv:4.2,name:'ゆったり',sub:'対応が切れる',col:RED},{y:610,iv:2.2,name:'折り合い',sub:'電池も守る',col:GREEN}]};
+function ds8X(tm){return DS8.X0+DS8.PX*tm}
+function ds8Saw(iv,tc){const al=[],de=[];let dead=false,deathT=null;for(let tm=0;tm<=tc+1e-9;tm+=.05){const lp=Math.floor(tm/iv+1e-9)*iv;let rem=DS8.H-(tm-lp);if(!dead&&rem<=0){dead=true;deathT=tm}if(dead){rem=0;de.push([tm,0])}else al.push([tm,rem])}return{al,de,deathT}}
+function ds8Poly(pts,fy,col,lw){if(pts.length<2)return;x.save();x.strokeStyle=col;x.lineWidth=lw;x.lineJoin='round';x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();pts.forEach((p,i)=>{const px=ds8X(p[0]),py=fy-p[1]*DS8.HS;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();x.restore()}
+scene(15,'保持時間と生存確認の間隔：いたちごっこ',TAGI,(u,d,t)=>{bgPlant(t);
+  const a0=out(seg(u,.3,.9)),tc=DS8.TMAX*seg(u,1.8,11.2),CALL=7.4;
+  txt('電池',1170,200,28,DIM,{w:700,a:a0});
+  DS8.rows.forEach((r,ri)=>{const fy=r.y,top=fy-DS8.H*DS8.HS;
+    txt(r.name,30,fy-62,32,r.col,{al:'left',w:900,a:a0});txt(r.sub,30,fy-26,26,INK,{al:'left',w:700,a:a0});
+    line(ds8X(0),fy,ds8X(DS8.TMAX),fy,DIM,2,{a:a0*.7});line(ds8X(0),top,ds8X(DS8.TMAX),top,DIM,1.5,{a:a0*.5,dash:[5,6]});
+    if(ri===0)txt('保持時間',ds8X(0)+8,top-16,26,DIM,{al:'left',w:700,a:a0});
+    const sw=ds8Saw(r.iv,tc);ds8Poly(sw.al,fy,TEAL,4);ds8Poly(sw.de,fy,RED,5);
+    // 生存確認のしるし
+    let used=0;for(let k=1;k*r.iv<=DS8.TMAX+1e-9;k++){const pt=k*r.iv;if(pt<=tc){used++;const px=ds8X(pt);x.save();x.fillStyle=GOLD;x.shadowColor=GOLD;x.shadowBlur=8;x.beginPath();x.moveTo(px,fy+7);x.lineTo(px-8,fy+22);x.lineTo(px+8,fy+22);x.closePath();x.fill();x.restore()}}
+    for(let k=1;k*r.iv<=DS8.TMAX+1e-9;k++){const pt=k*r.iv,dt=tc-pt;if(dt>=0&&dt<.5){const alive=!(sw.deathT!==null&&pt>sw.deathT);if(alive)circ(ds8X(pt),fy-DS8.H*DS8.HS,8+dt*70,GOLD,{stroke:1,lw:3,a:1-dt/.5,glow:GOLD})}}
+    if(ri===0)txt('生存確認',ds8X(1)+4,fy+44,26,GOLD,{al:'left',w:700,a:seg(u,2.2,2.8)});
+    if(sw.deathT!==null){const px=ds8X(sw.deathT);circ(px,fy,9,RED,{glow:RED});txt('対応が消えた',px+18,fy-36,26,RED,{al:'left',w:900,a:seg(tc,sw.deathT,sw.deathT+.3)})}
+    // 電池の目盛り（使った分が積み上がる）
+    for(let k=0;k<10;k++){const cx=1112+k*14,usedc=k<used,rem=10-used;rr(cx,fy-36,10,32,2,{fill:usedc?'#303a4b':(rem<=2?RED:GREEN),stroke:usedc?'#4a5568':null,lw:1,a:a0*(usedc?1:.9)})}
+    // 呼び出しの結果
+    const ok=!(sw.deathT!==null&&sw.deathT<CALL),rs=seg(tc,CALL,CALL+.5);
+    if(rs>0){if(ok){check(1010,fy-30,32,GREEN,rs)}else{txt('×',1010,fy-30,48,RED,{w:900,a:rs})}}});
+  // 呼び出しの線
+  if(tc>0){line(ds8X(tc),205,ds8X(tc),646,GOLD,2,{a:.65,glow:GOLD})}
+  if(tc>=CALL){const cxp=ds8X(CALL);line(cxp,205,cxp,646,GOLD,2.5,{dash:[7,6],a:.9});pill('サーバーから呼ぶ',cxp,184,GOLD,{a:seg(tc,CALL,CALL+.3),size:26});txt('届く？',1010,205,28,INK,{w:700,a:seg(tc,CALL,CALL+.3)})}
+  pill('間隔が保持時間を超えると、床に落ちる',640,672,RED,{a:win(u,11.4,13,.3),size:30});
+  pill('どこで折り合うかは、商品と機器の設計者で決める',640,672,GOLD,{a:seg(u,13.1,13.7),size:30});dsNote(seg(u,1,1.6))},'tense');
+cap(.5,4.6,'通信がない間、網が対応を覚えておく時間（保持時間）は減り続ける。');
+cap(4.8,10.4,'間隔が保持時間より長いと、対応が消え、呼び出しが届かない。');
+cap(10.6,14.6,'間隔を短くすれば保てるが、電池を食う。折り合いは設計者が決める。');
+ev(1.8,'tick');ev(4.7,'no');ev(9.05,'ding');ev(9.6,'ok');ev(9.7,'no');ev(11.4,'alarm');ev(13.1,'ok');
 
+// ===== 9 つながっているつもり：切れた綱 =====
 scene(12,'「つながっているつもり」を、機器の設計で防ぐ',TAGI,(u,d,t)=>{bgPlant(t);
-  const a0=out(seg(u,.3,.9)),br=u>3.8;
-  idBox(60,190,220,110,BLUE,a0);txt('機器',170,245,26,INK,{w:900,a:a0});pill('「つながっているつもり」',170,160,GREEN,{a:seg(u,.8,1.4),size:15});
-  idBox(1000,190,220,110,br?RED:TEAL,a0);txt('網',1110,225,26,INK,{w:900,a:a0});txt('接続は、すでに消えている',1110,266,14,RED,{w:900,a:seg(u,4,4.6)});
-  line(282,245,br?640:998,245,br?GREEN:GREEN,3,{a:a0*.8});
-  if(br){line(640,245,998,245,RED,3,{dash:[6,8],a:seg(u,3.8,4.4)});txt('×',640,245,34,RED,{w:900,a:seg(u,3.8,4.4)});txt('無通信を監視するタイマが切れ、',820,292,16,RED,{w:900,a:seg(u,4.4,5)});txt('網の側では接続が消えている',820,316,16,RED,{w:900,a:seg(u,4.4,5)})}
-  const endX=br?640:998;if(u>1.6)for(let i=0;i<4;i++){const p=((t*.45)+i/4)%1,dx=282+p*(endX-282);circ(dx,245,6,GOLD,{glow:GOLD,a:br?1-seg(p,.88,1):1})}
-  txt('送り続ける',460,222,16,GOLD,{w:700,a:seg(u,2,2.6)});
-  txt('機器の設計に入れておく',640,372,22,GOLD,{w:900,a:seg(u,5.8,6.4)});
-  const C=[['接続の状態を、自分で確かめる手段',TEAL],['再接続を始める条件',BLUE]];
-  C.forEach((c,i)=>{const a=out(seg(u,6.4+i*.8,7+i*.8)),px=60+i*600;card(px,400,560,90,c[1],a,0);txt(c[0],px+280,445,23,c[1],{w:900,a})});
-  pill('網が返した値を機器が読み、その値でタイマを動かす。受け入れ試験で確かめる',640,560,GREEN,{a:seg(u,9.2,9.8),size:18})},'cool');
-cap(.5,5.6,'無通信を監視するタイマで、網は接続を消す。機器は気づかず、送り続ける。');cap(5.9,11.5,'接続を自分で確かめる手段と、再接続の条件を、機器の設計に入れておく。');ev(3.8,'no');ev(6.4,'tick');ev(7.2,'tick');ev(9.2,'ok');
+  const a0=out(seg(u,.3,.9)),DV=[210,420],NW=[1070,420],XL=330,XR=950,CUT=640,Y=420;
+  dsMeter(DV[0],DV[1],120,GREEN,a0,{glow:u>3.8&&u<10});dsBox(NW[0],NW[1],220,110,TEAL,'網',a0,0,40);
+  // 綱：切れる／つなぎ直す
+  const snap=seg(u,3.8,4.1),re=ease(seg(u,8.8,9.8));
+  if(snap<=0)dsTube(XL,XR,Y,TEAL,a0);
+  else{const gl=60*snap*(1-re);dsTube(XL,CUT-gl,Y,TEAL,a0);dsTube(CUT+gl,XR,Y,TEAL,a0);
+    if(u<4.8)circ(CUT,Y,10+(u-3.8)*60,RED,{stroke:1,lw:3,a:Math.max(0,1-(u-3.8))})}
+  if(u<1.4)for(let i=0;i<4;i++){const p=((t*.5)+i/4)%1;circ(dsL(XL,XR,p),Y,6,GOLD,{a:a0*.9,glow:GOLD})}
+  // 網のタイマ：無通信で進む。つなぎ直すと戻る
+  const rs=u>=9.2,tg=rs?seg(u,9.2,9.6)*.0:seg(u,1.6,3.8),tm=tg>=1;txt('網のタイマ',1070,230,28,tm?RED:TEAL,{w:900,a:seg(u,1.2,1.8)});
+  const gx=1070,gy=305;circ(gx,gy,40,DIM,{stroke:1,lw:9,a:seg(u,1.2,1.8)*.4});
+  if(tg>0){x.save();x.strokeStyle=tm?RED:TEAL;x.lineWidth=9;x.lineCap='round';x.shadowColor=tm?RED:TEAL;x.shadowBlur=12;x.beginPath();x.arc(gx,gy,40,-Math.PI/2,-Math.PI/2+tg*Math.PI*2);x.stroke();x.restore()}
+  txt('通信がない',640,372,28,DIM,{w:700,a:win(u,1.6,3.8,.3)});
+  txt('接続は、すでに消えた',1070,500,26,RED,{w:900,a:seg(u,4,4.6)*(1-seg(u,9.2,9.8))});txt('接続あり',1070,500,26,GREEN,{w:900,a:seg(u,9.6,10.2)});
+  const sure=u>=11.4;pill(sure?'確かめた：接続中':'つながっているつもり',210,300,GREEN,{a:seg(u,.8,1.4),size:26});
+  // 気づかず送り続ける（穴で消える）
+  if(u>4.4&&u<7.4)for(let i=0;i<4;i++){const s=4.4+i*.75,p=seg(u,s,s+1.2);if(p>0&&p<1){const px=dsL(XL,CUT-24,p);circ(px,Y,9,GOLD,{a:1-seg(p,.85,1),glow:GOLD});if(p>.9)txt('×',CUT-14,Y-36,36,RED,{w:900,a:1-seg(p,.95,1)})}}
+  txt('気づかず送り続ける',640,356,28,GOLD,{w:900,a:win(u,4.6,7.4,.3)});
+  // 自分で確かめる（失敗）
+  if(u>7.4&&u<8.5){const p=seg(u,7.4,8.2);if(p<1)packet([[XL,Y],[CUT-30,Y]],p,'確認',GOLD,{size:26})}
+  txt('自分で確かめる手段',640,356,30,GOLD,{w:900,a:win(u,7.2,8.8,.25)});
+  if(u>7.9&&u<9){const w=seg(u,7.9,8.8);x.save();x.strokeStyle=RED;x.lineWidth=5;x.shadowColor=RED;x.shadowBlur=10;x.beginPath();x.arc(DV[0],DV[1],84,-Math.PI/2,-Math.PI/2+w*Math.PI*2);x.stroke();x.restore()}
+  txt('返事なし',210,516,30,RED,{w:900,a:win(u,8.4,9.8,.25)});
+  txt('再接続を始める条件',640,356,30,BLUE,{w:900,a:win(u,8.8,10.2,.3)});
+  if(u>10.1&&u<11.6){const p=seg(u,10.1,11.1);if(p<1)packet([[XL,Y],[XR,Y]],p,'確認',GOLD,{size:26});else{const q=seg(u,11.1,11.6);if(q<1)packet([[XR,Y],[XL,Y]],q,'返事',GREEN,{size:26})}}
+  if(u>11.2)check(210,516,34,GREEN,seg(u,11.2,11.7));
+  // 同じ時間の、2 つの見方
+  const BX0=330,BX1=1090,cur=dsL(BX0,BX1,seg(u,.9,11.4)),ba=seg(u,.6,1.2);
+  txt('機器の見方',170,578,26,INK,{w:900,a:ba});txt('網の見方',170,624,26,INK,{w:900,a:ba});
+  const band=(y,segs)=>segs.forEach(s=>{const a1=dsL(BX0,BX1,seg(s[0],.9,11.4)),b1=Math.min(cur,dsL(BX0,BX1,seg(s[1],.9,11.4)));if(b1>a1){rr(a1,y-16,b1-a1,32,6,{fill:s[2],a:.85*ba});if(s[3]&&b1-a1>150)txt(s[3],(a1+b1)/2,y+1,24,'#0b1220',{w:900,a:ba})}});
+  band(578,[[.9,8.8,GREEN,'つながっているつもり'],[8.8,10.2,BLUE,'つなぎ直し'],[10.2,11.4,GREEN,'接続中']]);
+  band(624,[[.9,3.9,GREEN,'接続あり'],[3.9,9.8,RED,'接続は、すでに消えた'],[9.8,11.4,GREEN,'接続あり']]);
+  const gp=seg(u,4.6,5.2)*(1-seg(u,8.6,9));txt('食い違い',(dsL(BX0,BX1,seg(5.6,.9,11.4))+dsL(BX0,BX1,seg(8.2,.9,11.4)))/2,598,26,GOLD,{w:900,a:gp});
+  pill('網が返した値を機器が読み、その値でタイマを動かす',640,676,GREEN,{a:seg(u,9.4,10),size:26})},'cool');
+cap(.5,4.4,'通信がない間、網のタイマが進む。切れると、網の側では接続が消える。');
+cap(4.6,8.6,'機器は気づかない。つながっているつもりで、送り続ける。');
+cap(8.8,11.9,'自分で確かめ、再接続の条件を満たしたら、つなぎ直す。');
+ev(1.6,'tick');ev(3.8,'no');ev(4.4,'tick');ev(7.4,'tick');ev(8.6,'no');ev(9.8,'ok');ev(11.1,'ok');
 
+// ===== 10 終 =====
 scene(14,'',TAGI,(u,d,t)=>{endcard(u,t,'用途から入り、約束から決める。','IoTの回線設計：省電力・到達性・運び方')},'bright');
 cap(.8,6.5,'何を犠牲にして電力を稼ぐのか。呼べることは約束か。先に決める。');cap(7,12.8,'網が返した値を読み、運び方は用途から選び、接続は機器が自分で確かめる。');ev(2,'big');
 
