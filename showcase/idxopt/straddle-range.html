@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>組み合わせの損益図 — ストラドル、ストラングル、バタフライ | TTJ</title>
-<meta name="description" content="コールとプットの買い・売りを部品として組み合わせ、ストラドル、ストラングル、売りの形、バタフライの損益図と、利益の出る範囲、値動きの見方との関係を描くアニメーション解説。">
+<meta name="description" content="コールとプットの買い・売りを部品として組み合わせ、ストラドル、ストラングル、売りの形、バタフライの損益図と、利益の出る範囲を、券の足し算として描くアニメーション解説。前作を見ていなくても入れます。">
 <style>
 :root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
 *{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
@@ -100,7 +100,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
   <p class="analytics-note" data-analytics-note hidden></p>
 </footer>
 </div>
-<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["指数X", "しすうエックス"], ["1,000", "せん"]];</script>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["指数X", "しすうエックス"], ["78,000円", "7万8千円"], ["9,750円", "9千7百50円"], ["40,250円", "4万250円"], ["922,000円", "92万2千円"], ["1,000", "せん"]];</script>
 <script>
 const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
 const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
@@ -205,53 +205,168 @@ function G4(u,C,foot,fc){C.forEach((c,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px
 function R3(u,C,foot,fc,o={}){const st=o.step||2.6,n=C.length,hh=n>3?104:116,gp=n>3?122:140,y0=n>3?110:130;C.forEach((c,i)=>{const a=out(seg(u,.6+i*st,1.4+i*st));card(160,y0+i*gp,960,hh,c[2],a,0);txt(c[0],200,y0+hh*.36+i*gp,n>3?23:26,c[2],{al:'left',w:900,a});txt(c[1],200,y0+hh*.72+i*gp,n>3?16:18,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,n>3?630:600,24,INK,{w:900,a:seg(u,.6+n*st,1.4+n*st),glow:fc||GOLD})}
 function S4(u,S,foot,fc){S.forEach((s,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=70+i*295;card(px,200,265,260,s[3],a);txt(String(i+1),px+34,240,26,s[3],{w:900,a});txt(s[0],px+132,310,25,INK,{w:900,a});txt(s[1],px+132,370,16,s[3],{w:700,a});txt(s[2]||'',px+132,396,16,s[3],{w:700,a});if(i<3)arrow(px+268,330,px+292,330,DIM,{a,lw:4})});if(foot)txt(foot,640,560,22,INK,{w:900,a:seg(u,9.4,10.2),glow:fc||GOLD})}
 
-const TAGO=['COMBINING OPTIONS',GREEN],OX=200,OY=430,OW=880,K=1000;
-const sx=S=>OX+(S-900)/200*OW,sy=v=>OY-v*3.2;
-function grid(a=1,o={}){line(OX,sy(0),OX+OW,sy(0),INK,2,{a});line(OX,sy(-50),OX,sy(80),DIM,2,{a});[900,950,1000,1050,1100].forEach(S=>{line(sx(S),sy(0)-6,sx(S),sy(0)+6,DIM,2,{a});txt(String(S),sx(S),sy(0)+ (o.lblUp?-22:24),15,S===K?GOLD2:DIM,{w:700,a})});txt('満期の指数X',OX+OW+10,sy(0)-22,15,DIM,{al:'right',w:700,a});txt('利益',OX-12,sy(60),15,GREEN,{al:'right',w:700,a});txt('損失',OX-12,sy(-40),15,RED,{al:'right',w:700,a});line(sx(K),sy(-50),sx(K),sy(80),'rgba(239,221,154,.3)',1.5,{a,dash:[4,8]});txt('権利行使価格',sx(K),sy(80)-16,15,GOLD2,{w:700,a})}
-function pay(fn,p,col,a=1,lw=5,lo=-55){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=14;x.lineJoin='round';x.beginPath();const n=Math.floor(200*p);for(let i=0;i<=n;i++){const S=900+i,py=sy(clamp(fn(S),lo,85));i?x.lineTo(sx(S),py):x.moveTo(sx(S),py)}x.stroke();x.restore()}
-function cursor(fn,S,col){const v=fn(S);line(sx(S),sy(0),sx(S),sy(v),v>=0?GREEN:RED,3,{dash:[4,6]});circ(sx(S),sy(v),9,col,{glow:col});pill((v>=0?'＋':'−')+Math.abs(Math.round(v)),sx(S),sy(clamp(v,-50,80))-30,v>=0?GREEN:RED,{size:17})}
-const callB=S=>Math.max(S-K,0)-20,putB=S=>Math.max(K-S,0)-20,callS=S=>-callB(S),tv=(S,w)=>.5*((S-K)+Math.sqrt((S-K)*(S-K)+w*w))-20;
-const NT=()=>txt('架空の指数Xによる説明用の例',1230,696,14,DIM,{al:'right'});
+const TAGO=['COMBINING OPTIONS',GREEN];
+// ---------- この作品だけの部品（接頭辞 sr） ----------
+const KK=1000,X0=850,X1=1150,OX=110,OW=1060,OY=408,VS=2.1,NL=624;
+const sx=S=>OX+(S-X0)/(X1-X0)*OW,sy=v=>OY-v*VS;
+const fm=n=>{n=Math.round(n);return n>=1000?Math.floor(n/1000)+','+String(n%1000).padStart(3,'0'):String(n)};
+const PC=GOLD,PP=TEAL,PS=GREEN,PU='#c9a0ff';
+const cB=S=>Math.max(S-KK,0)-40,pB=S=>Math.max(KK-S,0)-38,strd=S=>cB(S)+pB(S);
+const strg=(S,g)=>Math.max(S-(KK+g),0)+Math.max(KK-g-S,0)-(78-.7*g);
+const L1=S=>Math.max(S-950,0),L2=S=>-2*Math.max(S-KK,0),L3=S=>Math.max(S-1050,0),tent=S=>L1(S)+L2(S)+L3(S),fly=S=>tent(S)-9.75;
+const srNote=(a=1)=>txt('図は説明用のイメージ（架空の指数X）',24,176,20,DIM,{al:'left',w:700,a});
+function srNL(a=1,lab=1){line(sx(X0),NL,sx(X1),NL,DIM,3,{a});for(let S=X0;S<=X1;S+=50){line(sx(S),NL-8,sx(S),NL+8,DIM,2,{a});txt(fm(S),sx(S),NL+30,24,S===KK?GOLD2:DIM,{w:700,a})}if(lab)txt('満期の日の指数X',sx(X1),NL-30,22,DIM,{al:'right',w:700,a})}
+function srGrid(a=1,o={}){line(OX,sy(0),OX+OW,sy(0),INK,2,{a});line(sx(KK),o.top||236,sx(KK),NL,'rgba(239,221,154,.3)',1.5,{a,dash:[4,8]});txt('利益',OX-10,sy(55),24,GREEN,{al:'right',w:900,a});txt('損失',OX-10,sy(-55),24,RED,{al:'right',w:900,a})}
+function srPay(fn,p,col,a=1,lw=6,o={}){if(p<=0)return;const lo=o.lo??-84,hi=o.hi??95,S0=o.from??X0,S1=o.to??X1,n=Math.floor((S1-S0)*p);x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=14;x.lineJoin='round';x.lineCap='round';x.beginPath();let pen=false;for(let i=0;i<=n;i++){const S=S0+i,v0=fn(S);if(o.cut&&(v0<lo||v0>hi)){pen=false;continue}const v=clamp(v0,lo,hi);pen?x.lineTo(sx(S),sy(v)):x.moveTo(sx(S),sy(v));pen=true}x.stroke();x.restore()}
+function srPtr(S,col,a=1,top=200){line(sx(S),top,sx(S),NL,col,2.5,{a:a*.6,dash:[3,7]});x.save();x.globalAlpha*=a;x.fillStyle=col;x.beginPath();x.moveTo(sx(S),NL-2);x.lineTo(sx(S)-13,NL-24);x.lineTo(sx(S)+13,NL-24);x.closePath();x.fill();x.restore();pill('指数 '+fm(S),sx(S),NL+66,col,{size:28,a})}
+function srDot(S,v,col,a=1){circ(sx(S),sy(v),10,col,{glow:col,a});circ(sx(S),sy(v),4,'#fff',{a})}
+function srBar(S,v0,v1,col,a=1,w=30){const ya=sy(v0),yb=sy(v1);rr(sx(S)-w/2,Math.min(ya,yb),w,Math.abs(ya-yb),4,{fill:col,a:a*.9,glow:col,blur:10});rr(sx(S)-w/2,Math.min(ya,yb),w,Math.abs(ya-yb),4,{stroke:'#fff',lw:1.2,a:a*.5})}
+function srLeg(items,y,a=1){items.forEach(it=>{rr(it[0],y-9,18,18,4,{fill:it[2],a});txt(it[1],it[0]+28,y+1,26,it[2],{al:'left',w:900,a})})}
+function srTicket(px,py,w,h,col,ttl,sub,cost,a,on){rr(px,py,w,h,18,{fill:'rgba(8,16,30,.95)',stroke:col,lw:3,a,glow:on?col:null,blur:22});circ(px,py+h/2,14,'#0a1424',{a});circ(px+w,py+h/2,14,'#0a1424',{a});line(px+w-150,py+14,px+w-150,py+h-14,col,2,{a:a*.7,dash:[5,7]});txt(ttl,px+22,py+40,34,col,{al:'left',w:900,a});txt(sub,px+22,py+88,22,INK,{al:'left',w:700,a});txt('券代',px+w-75,py+38,22,DIM,{w:700,a});txt(String(cost),px+w-75,py+82,46,INK,{w:900,a})}
+const BASE=552,KS=1.5;
+function srCol(cx,gain,cost,col,a){const cw=100;rr(cx-cw/2,BASE-cost*KS,cw,cost*KS,6,{fill:'rgba(240,117,106,.16)',a});if(gain>0)rr(cx-cw/2,BASE-gain*KS,cw,gain*KS,6,{fill:col,a:a*.85,glow:col,blur:10});rr(cx-cw/2,BASE-cost*KS,cw,cost*KS,6,{stroke:RED,lw:3,dash:[8,6],a});line(cx-cw/2-14,BASE,cx+cw/2+14,BASE,INK,2.5,{a});txt('券代',cx-cw/2-12,BASE-cost*KS/2,24,RED,{al:'right',w:900,a});const v=gain-cost;txt('差し引き',cx+cw/2+26,BASE-128,26,DIM,{al:'left',w:700,a});txt((v>=0?'＋':'−')+Math.abs(Math.round(v)),cx+cw/2+26,BASE-84,50,v>=0?GREEN:RED,{al:'left',w:900,a,glow:v>=0?GREEN:RED,blur:12})}
+function srRow(px,py,w,label,col,a=1,dead=0){rr(px,py,w,40,10,{fill:'rgba(8,16,30,.95)',stroke:dead?DIM:col,lw:2.5,a});rr(px,py,10,40,5,{fill:dead?DIM:col,a});txt(label,px+26,py+21,24,dead?DIM:INK,{al:'left',w:900,a});if(dead){line(px+16,py+21,px+w-16,py+21,RED,3,{a:a*dead});pill('決済',px+w-58,py+20,RED,{size:20,a:a*dead})}}
 
+// ===== 1 題 =====
+scene(6,'',TAGO,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);x.save();x.globalAlpha=.5*a;x.translate(0,70);srPay(strd,1,PS,1,8);x.restore();title('組み合わせの損益図','ストラドル、ストラングル、バタフライ',a,{y:200,size:76})},'cool');
+cap(1,5.6,'券を2枚、3枚と組み合わせると、損と得の形が変わる。足し算で、順に見ていこう。');ev(.6,'ding');
 
-const putS=S=>-putB(S),strad=S=>callB(S)+putB(S),strang=S=>Math.max(S-1040,0)+Math.max(960-S,0)-16,fly=S=>Math.max(S-960,0)-2*Math.max(S-1000,0)+Math.max(S-1040,0)-12;
-function band(fn,col,y,a=1){let on=false,st=0;for(let S=900;S<=1100;S++){const p=fn(S)>0;if(p&&!on){st=S;on=true}if((!p||S===1100)&&on){rr(sx(st),y,sx(S)-sx(st),14,7,{fill:col,a,glow:col});on=false}}}
+// ===== 2 入口：2種類の券 =====
+scene(12,'オプションは「券」 ＝ 買える券と、売れる券',TAGO,(u,d,t)=>{bgPlant(t);
+  const S=u<1.5?KK:u<4.5?KK-140*ease(seg(u,1.5,4.5)):u<5.5?KK-140:u<9?KK-140+280*ease(seg(u,5.5,9)):KK+140-140*ease(seg(u,9,11.5));
+  const a1=out(seg(u,.3,1)),a2=out(seg(u,.8,1.5));
+  srTicket(70,196,530,118,PC,'コール：買える券','決めた値段 1,000 で買える',40,a1,S>KK+1);
+  srTicket(680,196,530,118,PP,'プット：売れる券','決めた値段 1,000 で売れる',38,a2,S<KK-1);
+  const ca=seg(u,1.2,2);srCol(230,Math.max(S-KK,0),40,PC,ca);srCol(840,Math.max(KK-S,0),38,PP,ca);
+  srNL(1);srPtr(S,INK,seg(u,1,1.6),BASE+30);
+  {const h1=seg(u,2.4,3)*(1-seg(u,5,5.6)),h2=seg(u,6.6,7.2);txt('指数が動くと、',640,432,30,INK,{w:900,a:h1});txt('色の柱が伸びる',640,470,30,INK,{w:900,a:h1});txt('柱が枠を超えた',640,432,30,GREEN,{w:900,a:h2});txt('ぶんが、利益',640,470,30,GREEN,{w:900,a:h2})}
+  srNote()},'warm');
+cap(.5,5,'オプションは「券」のようなもの。決めた値段で買える券がコール、売れる券がプット。');cap(5.3,11.7,'券代を払って持つ。満期の日の指数が動いて、得したぶんが券代を超えれば、利益になる。');ev(.5,'tick');ev(.9,'tick');ev(2,'whoosh');ev(6,'tick');
 
-scene(6,'',TAGO,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);x.save();x.globalAlpha=.5*a;x.translate(0,170);pay(strad,1,GREEN);x.restore();title('組み合わせの損益図','ストラドル、ストラングル、バタフライ',a,{y:200,size:76})},'cool');
-cap(1,5.6,'オプションは、組み合わせると別の形になる。部品は4つ。足し算のしかたで、ねらいが変わる。');ev(.6,'ding');
+// ===== 3 1枚ずつの損益線 =====
+scene(10,'1枚ずつの損益 ＝ 得した分 − 券代',TAGO,(u,d,t)=>{bgPlant(t);
+  const q=ease(seg(u,1,6.5)),S=X0+300*q;srGrid(1);srNL(1);
+  txt('決めた値段 1,000（権利行使価格）',sx(KK),204,26,GOLD2,{w:900,a:seg(u,5.4,6.2)});
+  srPay(cB,q,PC,1,7);srPay(pB,q,PP,1,7);
+  if(u>=1&&u<7){srPtr(S,INK,1,236);srDot(S,cB(S),PC);srDot(S,pB(S),PP)}
+  pill('コール：損は券代 40 まで',sx(900),sy(-40)+46,PC,{a:seg(u,6.8,7.4),size:26});
+  pill('プット：損は券代 38 まで',sx(1100),sy(-38)+46,PP,{a:seg(u,7.8,8.4),size:26});
+  srNote()},'road');
+cap(.5,6,'指数が動くと損益は変わる。コールは、1,000を超えたぶん得をする。プットは逆だ。');cap(6.3,9.6,'どちらも、損は券代まで。決めた値段の1,000を、権利行使価格という。');ev(1,'whoosh');ev(5.6,'tick');ev(7,'ok');ev(8,'ok');
 
-scene(13,'部品は4つ',TAGO,(u,d,t)=>{bgPlant(t);const P=[['コールの買い',callB,GOLD],['コールの売り',callS,RED],['プットの買い',putB,TEAL],['プットの売り',putS,'#c9a0ff']];P.forEach((p,i)=>{const a=out(seg(u,.6+i*1.6,1.3+i*1.6)),px=60+i*295;card(px,180,270,300,p[2],a,0);txt(p[0],px+135,220,22,INK,{w:900,a});x.save();x.globalAlpha=a;x.beginPath();x.rect(px+12,244,246,226);x.clip();x.translate(px+135-(OX+OW/2)*.26,150);x.scale(.26,.5);line(OX,sy(0),OX+OW,sy(0),DIM,4);pay(p[1],1,p[2],1,12,-70);x.restore()});
-  txt('買いは「損が限られる」、売りは「利益が限られる」',640,560,24,INK,{w:900,a:seg(u,8,8.8)});NT()},'cool');
-cap(.5,7,'部品は、コールとプットの、買いと売り。4つの折れ線だ。');cap(7.3,12.5,'買いは、損が払った代金までに限られる。売りは、利益が受け取った代金までに限られる。');for(let i=0;i<4;i++)ev(.6+i*1.6,'tick');ev(8,'ok');
+// ===== 4 ストラドル（見せ場）=====
+scene(15,'ストラドル ＝ 同じ値段のコールとプットを、1枚ずつ買う',TAGO,(u,d,t)=>{bgPlant(t);
+  const S=u<1.5?X0:u<9?X0+300*ease(seg(u,1.5,9)):1150-150*ease(seg(u,9,11.5)),p=u<9?(S-X0)/300:1;
+  srGrid(1,{top:236});srNL(1);srLeg([[130,'コールの損益',PC],[400,'プットの損益',PP],[670,'合計',PS]],206,seg(u,.8,1.4));
+  srPay(cB,1,PC,.3,3);srPay(pB,1,PP,.3,3);srPay(strd,p,PS,1,8);
+  const ba=seg(u,1,1.6),c=cB(S),pv=pB(S);
+  srPtr(S,INK,ba,236);srBar(S,0,c,PC,ba,60);srBar(S,c,c+pv,PP,ba,60);srDot(S,c+pv,PS,ba);
+  const sh=u>=9||S>922?1:0,sh2=u>=9||S>1078?1:0;
+  circ(sx(922),OY,8,PS,{a:sh,glow:PS});circ(sx(1078),OY,8,PS,{a:sh2,glow:PS});
+  txt('922',sx(922)-12,OY+28,30,PS,{al:'right',w:900,a:sh});txt('1,078',sx(1078)+12,OY+28,30,PS,{al:'left',w:900,a:sh2});
+  const e=seg(u,11.6,12.3);txt('−40',sx(S),(sy(0)+sy(c))/2,28,'#06101c',{w:900,a:e});txt('−38',sx(S),(sy(c)+sy(c+pv))/2,28,'#06101c',{w:900,a:e});txt('損益分岐点',sx(922)-12,OY+62,24,DIM,{al:'right',w:700,a:sh});txt('損益分岐点',sx(1078)+12,OY+62,24,DIM,{al:'left',w:700,a:sh2});
+  pill('最大の損失 −78（＝−78,000円）',960,540,RED,{a:seg(u,12.4,13.1),size:26});
+  srNote()},'road');
+cap(.5,6,'同じ決めた値段のコールとプットを、1枚ずつ買う。これがストラドル。');cap(6.3,11,'指数の位置ごとに、2枚の損益を足していく。足した点をつなぐと、V字になる。');cap(11.3,14.6,'どちらの券も使われない1,000が、損のいちばん深い所。券代の合計までで止まる。');ev(1.5,'whoosh');ev(7.2,'tick');ev(8.6,'tick');ev(11.8,'drop');ev(12.5,'big');
 
-scene(15,'ストラドル ＝ 同じ値段のコールとプットを、両方買う',TAGO,(u,d,t)=>{bgPlant(t);grid();pay(callB,1,GOLD,.3,3);pay(putB,1,TEAL,.3,3);const p=ease(seg(u,2,5));pay(strad,p,GREEN);if(u>6)cursor(strad,900+200*(.5+.5*Math.sin((u-6)*.8)),GREEN);
-  pill('代金は2つぶん：40',sx(1000),sy(-40)+34,RED,{a:seg(u,5,5.6),size:17});circ(sx(960),sy(0),7,GREEN,{a:seg(u,5.6,6.2)});circ(sx(1040),sy(0),7,GREEN,{a:seg(u,5.6,6.2)});txt('960',sx(960),sy(0)-22,16,GREEN,{w:900,a:seg(u,5.6,6.2)});txt('1,040',sx(1040),sy(0)-22,16,GREEN,{w:900,a:seg(u,5.6,6.2)});
-  pill('上でも下でも、大きく動けば利益',640,664,GREEN,{a:seg(u,9.6,10.2),size:20});NT()},'road');
-cap(.5,6,'権利行使価格が同じコールとプットを、両方買う。図を足すと、V字になる。これがストラドル。');cap(6.3,14.5,'代金は2つぶんかかる。そのかわり、上でも下でも、大きく動けば利益になる。動かなければ、代金のぶんだけ損だ。');ev(2,'whoosh');ev(5,'tick');ev(9.6,'ok');
+// ===== 5 ストラングル =====
+scene(10,'ストラングル ＝ 少し離して、安く買う',TAGO,(u,d,t)=>{bgPlant(t);
+  const g=40*ease(seg(u,2,6)),p=78-.7*g,lo=KK-g-p,hi=KK+g+p;
+  srGrid(1,{top:236});srNL(1);srPay(strd,1,PS,.3,4);
+  txt('ストラドル',sx(1150),sy(strd(1150))-28,24,PS,{al:'right',w:900,a:.7});
+  srPay(S=>strg(S,g),1,BLUE,1,8);
+  line(sx(lo),OY,sx(hi),OY,RED,9,{glow:RED});circ(sx(lo),OY,8,INK);circ(sx(hi),OY,8,INK);
+  txt('損になる範囲',sx(KK),OY-30,26,RED,{w:900,a:seg(u,.6,1.2)});
+  for(const [S,col] of [[KK+g,PC],[KK-g,PP]]){x.save();x.fillStyle=col;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(sx(S),NL-4);x.lineTo(sx(S)-13,NL-26);x.lineTo(sx(S)+13,NL-26);x.closePath();x.fill();x.restore()}
+  const la=seg(u,6,6.6);pill('コール 1,040',sx(KK+40),NL-58,PC,{size:22,a:la});pill('プット 960',sx(KK-40),NL-58,PP,{size:22,a:la});
+  pill('券代は安くなる',640,262,BLUE,{a:seg(u,6.6,7.2),size:30});pill('利益の出る点は、外側へ',640,318,BLUE,{a:seg(u,8,8.6),size:30});
+  srNote()},'road');
+cap(.5,5.6,'コールは少し高い値段、プットは少し低い値段にずらす。これがストラングル。');cap(5.9,9.6,'2枚とも安くなる。そのかわり、損になる範囲が広がり、利益の出る点は外側へ動く。');ev(2,'whoosh');ev(6.6,'tick');ev(8,'ok');
 
-scene(13,'ストラングル ＝ 少し離して、安く買う',TAGO,(u,d,t)=>{bgPlant(t);grid();pay(strad,1,GREEN,.3,3);pay(strang,ease(seg(u,2,5)),BLUE);txt('ストラドル',sx(930),sy(strad(930))-20,16,GREEN,{w:900});txt('ストラングル',sx(915),sy(strang(915))+26,16,BLUE,{w:900,a:seg(u,5,5.6)});
-  pill('代金は安い：16',sx(1000),sy(-16)+34,BLUE,{a:seg(u,5,5.6),size:17});pill('そのかわり、もっと大きく動かないと利益にならない',640,610,BLUE,{a:seg(u,7.6,8.2),size:19});NT()},'road');
-cap(.5,6,'コールは少し高い値段、プットは少し低い値段のものを買う。これがストラングル。');cap(6.3,12.5,'どちらも安いので、代金は少なくてすむ。そのかわり、もっと大きく動かないと利益にならない。');ev(2,'whoosh');ev(5,'tick');ev(7.6,'ok');
+// ===== 6 売る向き =====
+scene(12,'売る向き ＝ 上下がひっくり返る',TAGO,(u,d,t)=>{bgPlant(t);
+  const f=ease(seg(u,1.5,4.5)),fn=S=>strd(S)*Math.cos(Math.PI*f),col=mix(PS,RED,f);
+  srGrid(1,{top:236});srNL(1,0);srPay(strd,1,PS,.25,4);srPay(fn,1,col,1,8,{lo:-120});
+  txt(f>.5?'ストラドルの売り':'ストラドルの買い',640,352,30,f>.5?RED:PS,{w:900});
+  pill('上下をひっくり返す',360,290,INK,{a:win(u,1,4.8,.3),size:28});
+  pill('利益は最大 78（受け取った代金）',350,262,GREEN,{a:seg(u,4.8,5.4),size:26});
+  const Sd=u<5.5?KK:KK+150*ease(seg(u,5.5,9)),v=-strd(Sd);
+  if(u>5.5){srDot(Sd,v,RED);pill((v>=0?'＋':'−')+Math.abs(Math.round(v)),sx(Sd),sy(v)-44,v>=0?GREEN:RED,{size:28})}
+  const r=seg(u,8.6,9.4);arrow(sx(1150),sy(-72),1264,sy(-72)+66,RED,{a:r,lw:5,dash:[2,9],glow:1});arrow(sx(850),sy(-72),30,sy(-72)+40,RED,{a:seg(u,9.6,10.4),lw:5,dash:[2,9],glow:1});
+  pill('上は、どこまでも損が増える',870,590,RED,{a:r,size:26});pill('下は、指数0で止まる。それでも −922,000円',372,590,RED,{a:seg(u,9.8,10.6),size:26});
+  srNote()},'tense');
+cap(.5,5.5,'同じ2枚を売る向きにすると、図は上下がひっくり返る。山の形になる。');cap(5.8,8.8,'利益は、受け取った代金まで。上は、指数が上がるほど損が増え、終わりがない。');cap(9.1,11.7,'下は、指数が0になると止まる。ただし、それでも大きな額だ。');ev(2,'whoosh');ev(4.6,'ok');ev(8.7,'no');ev(9.8,'no');
 
-scene(14,'売る側 ＝ 動かなければ利益',TAGO,(u,d,t)=>{bgPlant(t);grid();const f=ease(seg(u,2.4,5.4));pay(S=>strad(S)*(1-2*f),1,f>.5?RED:GREEN,1,5,-90);if(u>6.4)cursor(S=>-strad(S),900+200*(.5+.5*Math.sin((u-6.4)*.8)),RED);
-  txt(f>.5?'ストラドルの売り':'ストラドルの買い',330,196,24,f>.5?RED:GREEN,{w:900});card(140,62,820,70,RED,seg(u,9,9.6));txt('動かなければ、受け取った代金が利益。',400,98,20,GREEN,{w:900,a:seg(u,9,9.6)});txt('大きく動くと、損がふくらむ。',790,98,20,RED,{w:900,a:seg(u,10,10.6)});NT()},'tense');
-cap(.5,6.2,'売る側の図は、上下が逆になる。山の形だ。');cap(6.5,13.5,'指数が動かなければ、受け取った代金がそのまま利益になる。けれど大きく動くと、損はどこまでもふくらむ。');ev(2.4,'whoosh');ev(5.4,'no');ev(9,'tick');ev(10,'no');
+// ===== 7 バタフライ（見せ場）=====
+scene(14,'バタフライ ＝ 3つの値段で、買い1・売り2・買い1',TAGO,(u,d,t)=>{bgPlant(t);
+  const S=X0+300*ease(seg(u,4,7.5)),sh=9.75*ease(seg(u,8.6,10.4)),la=1-.75*seg(u,8.4,10);
+  srGrid(1,{top:240});srNL(1);
+  for(const [S0,c] of [[950,PC],[KK,RED],[1050,PP]])line(sx(S0),240,sx(S0),NL,'rgba(245,241,227,.18)',1.5,{dash:[3,8]});
+  srPay(L1,seg(u,.8,1.8),PC,.85*la,5,{cut:1,lo:-70});srPay(L2,seg(u,1.8,2.8),RED,.85*la,5,{cut:1,lo:-70});srPay(L3,seg(u,2.8,3.8),PP,.85*la,5,{cut:1,lo:-70});
+  pill('買 ×1',sx(950),222,PC,{size:26,a:seg(u,.8,1.4)});pill('売 ×2',sx(KK),222,RED,{size:26,a:seg(u,1.8,2.4)});pill('買 ×1',sx(1050),222,PP,{size:26,a:seg(u,2.8,3.4)});
+  const q=u<4?0:(S-X0)/300;
+  srPay(S1=>tent(S1)-sh,q,PU,1,9);
+  if(u>=4&&u<7.7){srDot(S,tent(S),PU)}
+  const on=seg(u,8.6,9.4);
+  circ(sx(959.75),OY,8,PS,{a:on,glow:PS});circ(sx(1040.25),OY,8,PS,{a:on,glow:PS});
+  txt('959.75',sx(959.75)-12,OY-26,26,PS,{al:'right',w:900,a:on});txt('1,040.25',sx(1040.25)+12,OY-26,26,PS,{al:'left',w:900,a:on});
+  txt('1 − 2 ＋ 1 ＝ 0',290,320,36,INK,{w:900,a:seg(u,7.4,8.2),glow:PU,blur:14});
+  txt('右の端は水平',1010,486,28,PU,{w:900,a:seg(u,7.6,8.4)});arrow(1010,462,1010,440,PU,{a:seg(u,7.6,8.4),lw:4});
+  pill('代金ぶん下げる',290,368,GOLD,{a:win(u,8.4,10.6,.3),size:26});
+  pill('最大の利益 40,250円',640,sy(40.25)-34,PS,{a:seg(u,10.2,10.9),size:28});
+  pill('最大の損失 9,750円',270,sy(-9.75)+44,RED,{a:seg(u,11.2,11.9),size:28});
+  srNote()},'cool');
+cap(.5,4,'コールを3つの値段で持つ。外側は1本ずつ買い、まん中を2本売る。これがバタフライ。');cap(4.3,8.4,'買い1、売り2、買い1で、本数の合計はゼロ。だから足した線の右の端は、水平になる。');cap(8.7,13.6,'代金のぶん下げたものが、損益の線。最大の損失は9,750円、最大の利益は40,250円。');ev(.8,'tick');ev(1.8,'tick');ev(2.8,'tick');ev(4,'whoosh');ev(8.6,'drop');ev(10.2,'ok');ev(11.2,'tick');
 
-scene(15,'バタフライ ＝ 山の両すそを、切り落とす',TAGO,(u,d,t)=>{bgPlant(t);grid();pay(S=>-strad(S),1,RED,.3,3,-90);pay(fly,ease(seg(u,2.4,6)),'#c9a0ff');txt('売りの山',sx(1000),sy(40)-22,16,RED,{w:900});
-  pill('両側に、遠いオプションを買い足す',640,110,'#c9a0ff',{a:seg(u,1,1.6),size:19});pill('損の上限：12',sx(930),sy(-12)+34,'#c9a0ff',{a:seg(u,6.2,6.8),size:17});pill('動かなければ利益。大きく動いても、損は限られる',640,610,'#c9a0ff',{a:seg(u,9,9.6),size:19});NT()},'road');
-cap(.5,6.4,'売りの山は、損が大きくなるのがこわい。そこで、両側に遠いオプションを買い足す。');cap(6.7,14.5,'山の両すそが切り落とされて、損に上限ができる。動かなければ利益、大きく動いても傷は浅い。これがバタフライ。');ev(1,'tick');ev(2.4,'whoosh');ev(6.2,'ok');
+// ===== 8 現場：脚の一覧 =====
+scene(11,'現場の目 ＝ 脚（1本ごとの券）の一覧を見る',TAGO,(u,d,t)=>{bgPlant(t);
+  const m=ease(seg(u,5.4,7.4)),dead=seg(u,4.2,4.8);
+  const fn=S=>S<=1050?fly(S):fly(1050)-m*(S-1050);
+  srGrid(1,{top:380});srNL(1);
+  srPay(fly,1,PU,1,9,{to:1050});
+  if(m>0)srPay(fn,1,RED,1,9,{from:1050,lo:-84,cut:1});else srPay(fly,1,PU,1,9,{from:1050});
+  txt('脚の一覧',130,212,26,GOLD2,{al:'left',w:900,a:seg(u,.4,1)});
+  srRow(130,234,360,'買  コール  950  ×1',PC,seg(u,.6,1.2));srRow(130,280,360,'売  コール  1,000  ×2',RED,seg(u,1.1,1.7));srRow(130,326,360,'買  コール  1,050  ×1',PP,seg(u,1.6,2.2),dead);
+  if(m>0){circ(sx(1050),sy(fly(1050)),14,RED,{stroke:1,lw:4,a:seg(u,5.4,6),glow:RED})}
+  pill('上は、損に歯止めがない',930,300,RED,{a:seg(u,7.4,8.1),size:28});
+  pill('名前でなく、脚の一覧で確かめる',640,560,GOLD,{a:seg(u,9,9.7),size:28});
+  srNote()},'deep');
+cap(.5,4,'現場では、合成の線だけでなく、脚の一覧も見る。脚とは、1本ごとの券のこと。');cap(4.3,8.8,'もし1本だけ決済されると、右の端は水平でなくなる。損に歯止めのない形が、残ることがある。');cap(9,10.6,'名前でなく、脚の一覧で確かめる。');ev(1,'tick');ev(4.4,'no');ev(6,'down');ev(9,'ok');
 
-scene(14,'利益の出る範囲を、並べてみる',TAGO,(u,d,t)=>{bgPlant(t);const R=[['ストラドルの買い',strad,GREEN],['ストラングルの買い',strang,BLUE],['ストラドルの売り',S=>-strad(S),RED],['バタフライ',fly,'#c9a0ff']];[900,950,1000,1050,1100].forEach(S=>{line(sx(S),150,sx(S),520,'rgba(245,241,227,.12)',1.5);txt(String(S),sx(S),548,15,S===1000?GOLD2:DIM,{w:700})});txt('満期の指数X',sx(1100),580,15,DIM,{al:'right',w:700});
-  R.forEach((r,i)=>{const a=seg(u,.8+i*2,1.4+i*2),y=190+i*84;txt(r[0],sx(900)-14,y+7,17,r[2],{al:'right',w:900,a});rr(sx(900),y,OW,14,7,{fill:'#141d2c',a});band(r[1],r[2],y,a)});
-  pill('色のついた所が、利益の出る範囲',640,110,GOLD,{a:seg(u,.4,1),size:19});pill('買いは「外側」、売りは「まん中」',640,630,INK,{a:seg(u,9.6,10.2),size:19});NT()},'cool');
-cap(.5,7.6,'利益の出る範囲を並べると、違いがよくわかる。買いは外側、売りはまん中だ。');cap(7.9,13.5,'バタフライはまん中だけ。範囲は狭いが、損も小さい。形を見れば、何に賭けているかが読める。');for(let i=0;i<4;i++)ev(.8+i*2,'tick');ev(9.6,'ok');
+// ===== 9 限定されても小さいとは限らない =====
+scene(10,'限定される ≠ 小さい',TAGO,(u,d,t)=>{bgPlant(t);
+  const f=ease(seg(u,1.5,4)),fn=S=>fly(S)*Math.cos(Math.PI*f),col=mix(PU,RED,f);
+  srGrid(1,{top:260});srNL(1);srPay(fly,1,PU,.25,4);srPay(fn,1,col,1,9,{lo:-84});
+  txt(f>.5?'バタフライの売り':'バタフライの買い',640,300,30,f>.5?RED:PU,{w:900});
+  const a=seg(u,4.6,5.4),b=seg(u,5.4,6.4),gw=98*out(seg(u,4.6,5.6)),rw=402*out(seg(u,5.6,6.8));
+  rr(200,508,gw,36,6,{fill:GREEN,a,glow:GREEN,blur:10});txt('利益は最大 9,750円',200+gw+18,527,30,GREEN,{al:'left',w:900,a});
+  rr(200,556,rw,36,6,{fill:RED,a:b,glow:RED,blur:10});txt('損失は最大 40,250円',200+rw+18,575,30,RED,{al:'left',w:900,a:b});
+  pill('限られていても、小さいとは限らない',640,214,INK,{a:seg(u,7.4,8.2),size:30});
+  srNote()},'deep');
+cap(.5,4.6,'バタフライを、売る向きにしてみる。線は上下に反転する。');cap(4.9,8.6,'損失は40,250円までと限られる。それでも、利益の最大9,750円より、ずっと大きい。');cap(8.8,9.8,'限られることと、小さいことは別だ。');ev(1.5,'whoosh');ev(5,'tick');ev(5.6,'no');ev(7.4,'big');
 
-scene(13,'賭けているのは、方向ではなく「動きの大きさ」',TAGO,(u,d,t)=>{bgPlant(t);for(const s of[0,1]){const ox=80+s*600,c=s?RED:GREEN,a=seg(u,.5+s*4.6,1.1+s*4.6);card(ox,150,520,360,c,a,0);txt(s?'売り':'買い',ox+260,200,34,c,{w:900,a});txt(s?'「あまり動かない」と見ている':'「大きく動く」と見ている',ox+260,270,22,INK,{w:900,a});txt(s?'時間がたつほど有利':'時間がたつほど不利',ox+260,340,19,INK,{w:700,a});txt(s?'値動きが荒くなると不利':'値動きが荒くなると有利',ox+260,390,19,INK,{w:700,a});txt(s?'損が大きくなりうる。証拠金が要る':'損は代金まで',ox+260,450,18,c,{w:900,a})}
-  txt('上がるか下がるかは、問わない',640,580,26,INK,{w:900,a:seg(u,9.4,10.2),glow:GOLD});NT()},'deep');
-cap(.5,6.2,'この組み合わせが賭けているのは、上か下かではない。動きの大きさだ。');cap(6.5,12.5,'買いは「大きく動く」、売りは「あまり動かない」という見方。時間がたつほど、売りが有利になっていく。');ev(.5,'tick');ev(5.1,'tick');ev(9.4,'ok');
+// ===== 10 利益の出る範囲 =====
+scene(11,'利益の出る範囲を、並べてみる',TAGO,(u,d,t)=>{bgPlant(t);
+  const bx=S=>330+(S-850)/300*880,Y=[262,352,442,532],NB=590;
+  const R=[['ストラドル（買い）',S=>strd(S)>0],['ストラングル（買い）',S=>strg(S,40)>0],['ストラドル（売り）',S=>strd(S)<0],['バタフライ（買い）',S=>fly(S)>0]];
+  const P=u<1?850:u<7?850+300*ease(seg(u,1,7)):1150-150*ease(seg(u,7.4,9.6)),done=u>=7?1150:P;
+  line(bx(850),NB,bx(1150),NB,DIM,3);for(let S=850;S<=1150;S+=50){line(bx(S),NB-8,bx(S),NB+8,DIM,2);txt(fm(S),bx(S),NB+30,24,S===KK?GOLD2:DIM,{w:700})}
+  srLeg([[1000,'利益',GREEN],[1120,'損失',RED]],206);
+  R.forEach((r,i)=>{const a=seg(u,.3+i*.2,.8+i*.2);txt(r[0],20,Y[i],30,INK,{al:'left',w:900,a});rr(bx(850),Y[i]-22,880,44,10,{fill:'#141d2c',a});
+    {let st=850,cur=r[1](850.5);const run=en=>{if(en>st)rr(bx(st),Y[i]-22,bx(en)-bx(st),44,0,{fill:cur?GREEN:RED,a:.85*a})};for(let S=851;S<done;S++){const c2=r[1](S+.5);if(c2!==cur){run(S);st=S;cur=c2}}run(done)}
+    rr(bx(850),Y[i]-22,880,44,10,{stroke:DIM,lw:2,a:a*.6})});
+  line(bx(P),230,bx(P),NB,INK,2.5,{a:.7,dash:[3,7]});
+  x.save();x.fillStyle=INK;x.beginPath();x.moveTo(bx(P),NB-2);x.lineTo(bx(P)-13,NB-24);x.lineTo(bx(P)+13,NB-24);x.closePath();x.fill();x.restore();
+  R.forEach((r,i)=>{const on=r[1](P);circ(bx(P),Y[i],23,on?GREEN:RED,{glow:on?GREEN:RED});txt(on?'利益':'損失',bx(P),Y[i]+1,21,'#06101c',{w:900})});
+  pill('指数 '+fm(P),bx(P),NB+68,INK,{size:28});
+  pill('買いは外側、売りとバタフライは、まん中',450,206,GOLD,{a:seg(u,9.2,9.9),size:26});
+  txt('ストラングルの幅は説明用のイメージ',1250,700,20,DIM,{al:'right',w:700});
+  },'cool');
+cap(.5,6.6,'指数の位置を動かすと、4つの形で、利益と損失が入れかわる。');cap(6.9,10.6,'買いのストラドルとストラングルは外側、売りのストラドルとバタフライは、まん中で利益になる。');for(let i=0;i<4;i++)ev(.4+i*.2,'tick');ev(7.4,'whoosh');ev(9.2,'ok');
 
-scene(8,'',TAGO,(u,d,t)=>{endcard(u,t,'形を足せば、ねらいが作れる。','組み合わせの損益図：しくみの説明であり、投資の助言ではありません')},'bright');
-cap(.8,7.5,'4つの部品の足し算で、ねらいに合った形が作れる。図が読めれば、リスクも読める。');ev(2,'big');
+// ===== 11 しめ =====
+scene(8,'',TAGO,(u,d,t)=>{endcard(u,t,'形を足せば、損益の形が読める。','組み合わせの損益図：しくみの説明であり、投資の助言ではありません')},'bright');
+cap(.8,7.5,'券の足し算で、形が決まる。図に、上がるか下がるかの見通しは入っていない。');ev(2,'big');
 
 const DUR=_T;window.DUR=DUR;CH.sort((a,b)=>a[0]-b[0]);
 function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
