@@ -100,7 +100,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
   <p class="analytics-note" data-analytics-note hidden></p>
 </footer>
 </div>
-<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["SGs", "エスジーズ"], ["IMS", "アイエムエス"], ["CS", "シーエス"], ["2G", "ツージー"], ["eCall", "イーコール"], ["TCU", "ティーシーユー"]];</script>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["SGs", "エスジーズ"], ["CS", "シーエス"], ["2G", "ツージー"], ["eCall", "イーコール"], ["TCU", "ティーシーユー"], ["IMSI", "イムジー"], ["MSISDN", "エムエスアイエスディーエヌ"], ["ICCID", "アイシーシーアイディー"], ["IMEI", "アイミー"], ["EID", "イーアイディー"], ["EIR", "イーアイアール"], ["IR.21", "アイアールにじゅういち"], ["IPv6", "アイピーブイシックス"], ["DNN", "ディーエヌエヌ"], ["SIM", "シム"], ["IoT", "アイオーティー"]];</script>
 <script>
 const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
 const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
@@ -206,135 +206,287 @@ function R3(u,C,foot,fc,o={}){const st=o.step||2.6,n=C.length,hh=n>3?104:116,gp=
 function S4(u,S,foot,fc){S.forEach((s,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=70+i*295;card(px,200,265,260,s[3],a);txt(String(i+1),px+34,240,26,s[3],{w:900,a});txt(s[0],px+132,310,25,INK,{w:900,a});txt(s[1],px+132,370,16,s[3],{w:700,a});txt(s[2]||'',px+132,396,16,s[3],{w:700,a});if(i<3)arrow(px+268,330,px+292,330,DIM,{a,lw:4})});if(foot)txt(foot,640,560,22,INK,{w:900,a:seg(u,9.4,10.2),glow:fc||GOLD})}
 
 const TAGN=['NUMBERS AS A RESOURCE',TEAL];
+// ---------- 台本内の小さな部品（np 接頭辞）----------
+const npL=(a,b,k)=>a+(b-a)*k;
 function npBox(px,py,w,h,label,col,a=1,o={}){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:o.lw||3,a,glow:o.glow?col:null,dash:o.dash});if(label)txt(label,px+w/2,py+h/2-(o.sub?11:0),o.size||19,o.tc||INK,{w:900,a});if(o.sub)txt(o.sub,px+w/2,py+h/2+16,o.ss||14,o.sc||DIM,{w:700,a})}
-function npNote(a=1){txt('数や形は説明用のイメージ',1244,700,14,DIM,{al:'right',w:700,a})}
 function npCell(px,py,col,a=1,o={}){rr(px,py,26,20,4,{fill:o.fill||col,stroke:col,lw:1.5,a:a*(o.fa??.7),dash:o.dash})}
+function npNote(a=1){txt('図は説明用のイメージ',1244,700,14,DIM,{al:'right',w:700,a})}
+function npEnv(px,py,col,a=1){rr(px-20,py-14,40,28,5,{fill:'#1c2431',stroke:col,lw:2.5,a,glow:col,blur:10});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(px-20,py-14);x.lineTo(px,py+2);x.lineTo(px+20,py-14);x.stroke();x.restore()}
+function npPhone(px,py,col,a=1,label,on=0){rr(px-34,py-56,68,112,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:3,a,glow:on?col:null,blur:16});if(label)txt(label,px,py-4,34,col,{w:900,a});circ(px,py+44,3.5,col,{a:a*.8})}
+function npBlk(px,py,col,a=1,s=1){rr(px-14*s,py-10*s,28*s,20*s,5,{fill:col,a:a*.9,glow:col,blur:8});rr(px-14*s,py-10*s,28*s,20*s,5,{stroke:'#fff',lw:1.2,a:a*.5})}
+// 門。open 0=閉 1=開
+function npGate(gx,y,open,a=1,hh=42){const h=8+2*hh*(1-open);rr(gx-14,y-hh-8,28,8,3,{fill:DIM,a});rr(gx-14,y+hh,28,8,3,{fill:DIM,a});rr(gx-6,y-hh,12,h,3,{fill:mix(RED,GREEN,open),a,glow:open<.5?RED:GREEN,blur:10})}
+// 区切りつきの補間。K=[[秒,x,y],…]
+function npKey(u,K){if(u<=K[0][0])return[K[0][1],K[0][2]];for(let i=0;i<K.length-1;i++){if(u<K[i+1][0]){const f=ease(seg(u,K[i][0],K[i+1][0]));return[K[i][1]+(K[i+1][1]-K[i][1])*f,K[i][2]+(K[i+1][2]-K[i][2])*f]}}const L=K[K.length-1];return[L[1],L[2]]}
+function npTruck(px,py,col,a=1){rr(px-8,py-28,54,38,5,{fill:'rgba(8,16,30,.95)',stroke:col,lw:2.5,a,glow:col,blur:10});for(let i=0;i<3;i++)rr(px-2+i*16,py-22,12,22,3,{fill:col,a:a*.7});rr(px-46,py-14,36,24,5,{fill:'rgba(8,16,30,.95)',stroke:col,lw:2.5,a});circ(px-30,py+14,8,'#05080e',{a});circ(px-30,py+14,8,col,{stroke:1,lw:2,a});circ(px+30,py+14,8,'#05080e',{a});circ(px+30,py+14,8,col,{stroke:1,lw:2,a})}
+function npWaves(px,py,t,col,a=1){for(let i=0;i<3;i++){const p=((t*.7)+i/3)%1;x.save();x.globalAlpha*=a*(1-p);x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=8;x.beginPath();x.arc(px,py,14+p*34,-Math.PI*.85,-Math.PI*.15);x.stroke();x.restore()}}
 
+// 1 題：6 つの識別子が、プールの皿に落ちて弾む
 scene(6,'',TAGN,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);
   const L=['IMSI','MSISDN','ICCID','IMEI','EID','IP'],C=[GOLD,TEAL,BLUE,GREEN,GOLD,TEAL];
-  L.forEach((s,i)=>{const b=seg(u,1+i*.25,1.6+i*.25);npBox(150+i*170,400,140,56,s,C[i],b,{size:19})});
+  rr(120,470,1040,110,28,{stroke:DIM,lw:2.5,a:seg(u,.3,1),dash:[8,8]});txt('限りある資源',640,620,26,GOLD2,{w:700,a:seg(u,2.4,3.2)});
+  L.forEach((s,i)=>{const tt=u-(1+i*.3);if(tt<0)return;const px=215+i*170,k=seg(tt,0,.45),y=tt<.45?npL(300,520,k*k):520-Math.abs(Math.sin((tt-.45)*9))*28*Math.exp(-(tt-.45)*2.6);pill(s,px,y,C[i],{size:24,a:seg(tt,0,.15)})});
   title('番号と識別子の資源管理','採番・再利用・経路',a,{y:190,size:76})},'deep');
-cap(1,5.6,'番号や識別子は、限りのある資源だ。採番、返却、寝かせ、再利用、経路を、どう管理するかの話だ。');ev(.6,'ding');
+cap(1,5.6,'番号や識別子は、限りのある資源だ。採番から再利用、経路までを、どう管理するかの話だ。');for(let i=0;i<6;i++)ev(1.45+i*.3,'blip');ev(.6,'ding');
 
-scene(14,'識別子ごとに、3 つを分けて考える',TAGN,(u,d,t)=>{bgPlant(t);
-  const I=[['IMSI',['国の番号 ＋ 事業者の番号','＋ 加入者の番号'],GOLD],['MSISDN',['電話番号',''],TEAL],['ICCID',['SIM カードの番号',''],BLUE],['IMEI',['端末の番号',''],GREEN],['EID',['eSIM のチップの番号',''],GOLD],['IP アドレス',['出口ごとの在庫',''],TEAL]];
-  I.forEach((c,i)=>{const a=out(seg(u,.3+i*.35,.9+i*.35)),px=60+(i%3)*400,py=110+Math.floor(i/3)*120;card(px,py,370,100,c[2],a,0);txt(c[0],px+185,py+32,26,c[2],{w:900,a});txt(c[1][0],px+185,py+66,16,INK,{w:700,a});if(c[1][1])txt(c[1][1],px+185,py+86,16,INK,{w:700,a})});
-  const Q=[['だれが発番するか','別の部門',GOLD],['だれが枯渇を心配するか','在庫の担当',TEAL],['何の経路を決めるか','網の担当',BLUE]];
-  txt('種類ごとに、この 3 点を分ける',640,370,19,DIM,{w:900,a:seg(u,4.2,4.8)});
-  Q.forEach((q,i)=>{const a=out(seg(u,5+i*1.4,5.7+i*1.4)),px=60+i*400;card(px,400,370,110,q[2],a,0);txt(q[0],px+185,435,22,q[2],{w:900,a});txt('→ '+q[1],px+185,481,26,INK,{w:900,a:seg(u,5.8+i*1.4,6.4+i*1.4)})});
-  pill('発番・枯渇・経路を分けると、担当部門とつなぎ目が見える',640,590,GOLD,{a:seg(u,10.6,11.2),size:20})},'warm');
-cap(.5,4.6,'識別子は種類が多い。IMSI、電話番号、ICCID、IMEI、EID、IPアドレス。発番する者も、それぞれ違う。');
-cap(4.9,12.5,'だれが発番し、だれが枯渇を心配し、何の経路を決めるか。普通は、別の部門、在庫の担当、網の担当に分かれる。');for(let i=0;i<6;i++)ev(.3+i*.35,'blip');for(let i=0;i<3;i++)ev(5+i*1.4,'tick');
+// 2 識別子は、発番・在庫・経路の 3 つの持ち場を通る。持ち場は別の人
+scene(10,'識別子ごとに、3 つを分けて考える',TAGN,(u,d,t)=>{bgPlant(t);
+  const a0=out(seg(u,.2,.8)),BY=450,SX=[260,640,1020],S0=1.1,GAP=.85,V=200;
+  const TK=['IMSI','MSISDN','ICCID','IMEI','EID','IP'],TC=[GOLD,TEAL,BLUE,GREEN,GOLD,TEAL];
+  rr(70,BY-14,1140,28,14,{fill:'rgba(147,160,181,.08)',stroke:'rgba(147,160,181,.45)',lw:2,a:a0});
+  line(90,BY,1190,BY,'rgba(147,160,181,.35)',2,{a:a0,dash:[10,14],off:-u*50});
+  const ST=[['発番',GOLD,'別の部門'],['在庫',TEAL,'在庫の担当'],['経路',BLUE,'網の担当']];
+  ST.forEach((s,i)=>{const a=out(seg(u,.4+i*.3,1+i*.3)),px=SX[i];card(px-105,225,210,160,s[1],a,0);txt(s[0],px,258,32,s[1],{w:900,a});
+    line(px,BY+16,px,494,s[1],2,{a:a*.6,dash:[3,7]});person(px,548,'',s[1],a);txt(s[2],px,622,26,INK,{w:900,a})});
+  // 発番：押印の輪
+  const a1=out(seg(u,.4,1));circ(260,320,24,GOLD,{stroke:1,lw:3,a:a1,glow:GOLD});txt('＋',260,321,30,GOLD,{w:900,a:a1});
+  TK.forEach((s,i)=>{const p=seg(u,S0+i*GAP-.1,S0+i*GAP+.5);if(p>0&&p<1)ring(260,320,26+p*22,GOLD,1-p,3)});
+  // 在庫：枠が 1 つずつ減る
+  for(let k=0;k<12;k++){const gone=k<6&&u>S0+k*GAP+(640-260)/V;npCell(547+(k%6)*32,300+Math.floor(k/6)*28,TEAL,a0*seg(u,.8,1.4),{dash:gone?[3,3]:null,fill:gone?'rgba(147,160,181,.15)':null,fa:gone?1:.8})}
+  // 経路：分かれ道と、通るたびに灯るランプ
+  const lamp=Math.max(...TK.map((s,i)=>win(u,S0+i*GAP+(1020-260)/V-.1,S0+i*GAP+(1020-260)/V+.3,.12)));
+  circ(1020,320,24,BLUE,{stroke:1,lw:3,a:out(seg(u,.7,1.3)),glow:lamp>.3?BLUE:null});circ(1020,320,12,BLUE,{a:out(seg(u,.7,1.3))*(.25+.75*lamp)});
+  line(1020,346,992,376,BLUE,3,{a:a0});line(1020,346,1048,376,BLUE,3,{a:a0});
+  // 識別子（札）が帯を流れる
+  TK.forEach((s,i)=>{const s0=S0+i*GAP;if(u<s0)return;const px=260+(u-s0)*V;if(px>1190)return;pill(s,px,BY,TC[i],{size:22,a:seg(u,s0,s0+.2)*(1-seg(px,1130,1190))})});
+  // つなぎ目
+  const sm=seg(u,6.2,7);[450,830].forEach(px=>{line(px,222,px,500,RED,2.5,{a:sm,dash:[7,7]});pill('つなぎ目',px,200,RED,{size:20,a:sm})})},'warm');
+cap(.4,5,'電話番号（MSISDN）、SIM の番号（ICCID）、端末の番号（IMEI）などがある。');
+cap(5.1,9.6,'発番、在庫、経路。3 点を分けると、担当部門とつなぎ目が見える。');
+for(let i=0;i<6;i++)ev(1.1+i*.85,'blip');ev(6.2,'tick');
 
-scene(13,'IMSI と電話番号は、一対一とはかぎらない',TAGN,(u,d,t)=>{bgPlant(t);
-  const R=[['音声のある回線','電話番号',GREEN,0],['電話番号を持たない回線','電話番号なし',DIM,1],['機器向けの番号帯を使う回線','機器向けの番号帯',TEAL,1]];
-  const phase2=u>=8.6;
-  pill(phase2?'電話番号は、任意の項目にする':'システムの前提：1 回線に 1 つの電話番号',640,108,phase2?GREEN:RED,{a:seg(u,.3,.9),size:21});
-  R.forEach((r,i)=>{const y=170+i*130,a=out(seg(u,.5+i*.8,1.2+i*.8));
-    txt(r[0],50,y+20,18,INK,{al:'left',w:900,a});
-    npBox(50,y+40,150,56,'IMSI',GOLD,a,{size:21});
-    line(204,y+68,400,y+68,r[3]?DIM:GREEN,3,{a:a*(r[3]?.5:1),dash:r[3]?[3,8]:null});
-    npBox(400,y+40,260,56,r[1],r[2],a,{size:r[3]?18:21,dash:r[1]==='電話番号なし'?[6,6]:null});
-    arrow(664,y+68,860,y+68,DIM,{a,lw:3,h:10});
-    const okc=i===0?u>3:phase2,bad=i>0&&u>4+i*.6&&!phase2;
-    npBox(864,y+40,170,56,'登録',bad?RED:(okc?GREEN:BLUE),a,{size:21,glow:bad||okc});
-    if(bad){txt('✕',1100,y+68,34,RED,{w:900,a:seg(u,4+i*.6,4.5+i*.6)});txt('止まる',1170,y+68,20,RED,{w:900,a:seg(u,4.4+i*.6,5+i*.6)})}
-    if(okc)check(1100,y+68,32,GREEN,seg(u,i?8.8+i*.4:3,i?9.4+i*.4:3.5))});
-  pill('データ専用や IoT の回線を入れた時点で、1 対 1 の設計は崩れる',640,590,RED,{a:seg(u,6.4,7)*(1-seg(u,8.4,8.8)),size:19});
-  pill('電話番号がなくても、開通できる',640,590,GREEN,{a:seg(u,10.6,11.2),size:20})},'tense');
-cap(.5,6.4,'音声のある回線は、IMSIと電話番号が対に見える。だが、電話番号を持たない回線も、機器向けの番号帯の回線もある。');
-cap(6.7,12.5,'1回線に1つの電話番号を前提にすると、登録で止まる。電話番号は、任意の項目として扱う。');ev(3,'ok');ev(4.6,'no');ev(5.2,'no');ev(9,'ok');ev(9.4,'ok');
+// 3 1 回線に 1 つの電話番号を前提にした門で、列が詰まる
+const NP3=[{y:300,lab:'音声のある回線',tag:['電話番号',GREEN],blk:0,n:7},{y:440,lab:'データ専用の回線',tag:null,blk:1,n:6},{y:580,lab:'IoT の回線',tag:['機器向け番号帯',TEAL],blk:1,n:6}];
+const NP3R=7.4,NP3V=230;
+function np3S(L,j){return j<4||!L.blk?.6+j*1.1:NP3R+1.6+(j-4)*1.0}
+function np3X(L,j,u){const s=np3S(L,j);if(u<s)return null;const free=110+(u-s)*NP3V;if(!L.blk||j>=4)return free;const stop=650-j*150,ta=s+(stop-110)/NP3V,tl=NP3R+j*.3;if(u<ta)return free;if(u<tl)return stop;return stop+(u-tl)*360}
+scene(12,'IMSI と電話番号は、一対一とはかぎらない',TAGN,(u,d,t)=>{bgPlant(t);
+  const a0=out(seg(u,.2,.8)),ph2=u>=NP3R;
+  pill('システムの前提：1 回線に 1 つの電話番号',640,190,RED,{a:seg(u,.3,.9)*(1-seg(u,NP3R-.4,NP3R)),size:22});
+  pill('電話番号を、任意の項目にする',640,190,GREEN,{a:seg(u,NP3R,NP3R+.5),size:22});
+  NP3.forEach((L,i)=>{const y=L.y;
+    txt(L.lab,60,y-52,26,INK,{al:'left',w:900,a:a0});
+    rr(60,y-6,1000,12,6,{fill:'rgba(147,160,181,.08)',stroke:'rgba(147,160,181,.35)',lw:1.5,a:a0});
+    const open=L.blk?seg(u,NP3R-.3,NP3R+.3):1;npGate(720,y,open,a0);
+    let any=0;
+    for(let j=0;j<L.n;j++){const px=np3X(L,j,u);if(px===null||px>1100)continue;
+      const s=np3S(L,j),stop=650-j*150,ta=s+(stop-110)/NP3V,stuck=L.blk&&j<4&&u>=ta&&u<NP3R+j*.3,al=seg(u,s,s+.25)*(1-seg(px,1010,1090));
+      if(px>980&&px<1090)any=1;
+      rr(px-42,y-19,84,38,9,{fill:'rgba(8,16,30,.95)',stroke:stuck?RED:GOLD,lw:2.5,a:al,glow:stuck?RED:GOLD,blur:10});txt('IMSI',px,y,22,INK,{w:900,a:al});
+      if(L.tag)pill(L.tag[0],px,y+38,L.tag[1],{size:16,a:al});else txt('番号なし',px,y+38,18,DIM,{w:700,a:al})}
+    npBox(1090,y-30,150,60,'登録',any?GREEN:BLUE,a0,{size:22,glow:any});
+    if(L.blk&&!ph2){const k=seg(u,3.6+i*.3,4.1+i*.3);txt('✕',830,y,40,RED,{w:900,a:k});txt('止まる',925,y,24,RED,{w:900,a:k})}});
+  txt('登録の門',720,238,20,DIM,{w:700,a:a0});
+  txt('開通',1165,664,22,GREEN,{w:900,a:seg(u,9.4,10)})},'tense');
+cap(.4,4.4,'音声の回線は電話番号と対に見える。データ専用や IoT は違う。');
+cap(4.6,7.2,'「1 回線に 1 つ」を前提にすると、登録で止まる。');
+cap(7.6,11.6,'電話番号を任意の項目にすれば、電話番号のない回線も開通できる。');
+ev(3.4,'no');ev(3.7,'no');ev(NP3R,'ok');ev(8.4,'tick');ev(9.4,'ok');
 
-scene(14,'在庫は、いまの数ではなく見通しで',TAGN,(u,d,t)=>{bgPlant(t);
-  const a0=out(seg(u,.3,1));txt('番号のブロック',320,118,20,GOLD,{w:900,a:a0});
-  for(let r=0;r<3;r++)for(let c=0;c<10;c++){const idx=r*10+c,rest=idx>=24&&idx<30,a=seg(u,.6+idx*.02,1+idx*.02);npCell(60+c*32,140+r*28,rest?DIM:GOLD,a,{dash:rest?[3,3]:null,fill:rest?'rgba(147,160,181,.25)':null,fa:rest?1:.7})}
-  txt('国からの割り当てを受けて、ブロックで管理',320,238,15,DIM,{w:700,a:seg(u,1.4,2)});
-  const b0=seg(u,2,2.6);txt('機器向けの番号帯 ＝ 通常の番号と分けて持つ',320,292,17,TEAL,{w:900,a:b0});
-  for(let r=0;r<2;r++)for(let c=0;c<10;c++)npCell(60+c*32,314+r*28,TEAL,seg(u,2.2+(r*10+c)*.02,2.6+(r*10+c)*.02));
-  const c0=seg(u,3.4,4);rr(60+4*32,140+2*28-1,32*6-4,22,5,{stroke:DIM,lw:2,a:c0,dash:[4,4]});pill('寝かせ期間の番号は、在庫に数えない',320,430,GREEN,{a:c0,size:17});
-  // 右：在庫の見通し
-  const X0=700,Y0=500,Wd=500,Hd=300,xx=f=>X0+Wd*f,yy=s=>Y0-Hd*s;
-  const ax=seg(u,4.2,4.8);axes(X0,Y0,Wd,Hd,'','在庫',ax);txt('時間 →',X0+Wd,Y0+18,15,DIM,{al:'right',w:700,a:ax});
-  const lim=seg(u,4.8,5.4);line(X0,yy(.12),X0+Wd,yy(.12),RED,2,{dash:[8,6],a:lim});txt('枯渇',X0+8,yy(.12)-14,15,RED,{al:'left',w:900,a:lim});
-  const st=f=>f<.5?.88-.5*f:.14-.14*(f-.5)/.5-.0;
-  const p=seg(u,5.4,8.2);if(p>0){x.save();x.beginPath();x.rect(X0-4,0,Wd*p+8,H);x.clip();curve(px=>{const f=(px-X0)/Wd;return f<.5?yy(.88-.5*f):yy(.2-.3*(f-.5))},X0,X0+Wd*.5-.01,GOLD,1,4,40);curve(px=>{const f=(px-X0)/Wd;return yy(.2-.3*(f-.5))},X0+Wd*.5,X0+Wd,GOLD,1,4,40);line(xx(.5),yy(.63),xx(.5),yy(.2),GOLD,4);x.restore()}
-  const e=seg(u,6.6,7.2);txt('大口の契約が、ある日いっぺんに',xx(.5),yy(.95)+4,16,GOLD,{w:900,a:e});arrow(xx(.5),yy(.95)+16,xx(.5),yy(.7),GOLD,{a:e,lw:2.5,h:9});
-  const br=(f0,f1,yv,col,lab,a)=>{line(xx(f0),yv,xx(f1),yv,col,4,{a});line(xx(f0),yv-8,xx(f0),yv+8,col,3,{a});line(xx(f1),yv-8,xx(f1),yv+8,col,3,{a});txt(lab,(xx(f0)+xx(f1))/2,yv+22,15,col,{w:900,a})};
-  br(.5,.85,556,RED,'国の割り当てを待つ間に、枯渇',seg(u,8.4,9));
-  br(.1,.44,598,GREEN,'早めに動けば、間に合う',seg(u,10.4,11));
-  pill('いまの数ではなく、先の見通しで管理する',640,656,GOLD,{a:seg(u,12,12.6),size:19});npNote(1)},'cool');
-cap(.5,5.4,'電話番号は、ブロックで管理する。機器向けの番号帯は別に持つ。寝かせ期間の番号は、在庫に数えない。');
-cap(5.7,13.5,'在庫は見通しで見る。IoTの大口の契約は、ある日いっぺんに数が動く。割り当てを待つ間に枯渇しないよう、早めに動く。');ev(3.4,'tick');ev(6.6,'alarm');ev(8.4,'no');ev(10.4,'ok');
+// 4 数える在庫と、数えない番号
+scene(8,'数える在庫と、数えない番号',TAGN,(u,d,t)=>{bgPlant(t);
+  const a0=out(seg(u,.2,.8));
+  rr(50,215,520,350,16,{stroke:DIM,lw:2.5,a:a0});txt('通常の番号',80,250,26,GOLD,{al:'left',w:900,a:a0});
+  const AS=k=>[104+(k%8)*58,303+Math.floor(k/8)*38],BS=k=>[124+k*56,494];
+  const arrived=[0,1,2].filter(r=>u>=4.4+r*.5+.7).length,N=20+arrived;
+  txt('数える在庫',372,250,22,INK,{al:'right',w:700,a:a0});txt(String(N),392,250,40,GOLD,{al:'left',w:900,a:a0,glow:arrived&&u<6.6?GOLD:null});
+  for(let k=0;k<24;k++){const c=AS(k),lit=k<20;rr(c[0]-24,c[1]-15,48,30,6,{fill:lit?'rgba(217,184,74,.55)':null,stroke:GOLD,lw:lit?1.5:1.5,dash:lit?null:[4,4],a:a0*seg(u,.4+k*.01,.9+k*.01)*(lit?1:.55)})}
+  rr(70,425,480,120,12,{stroke:GREEN,lw:2.5,a:a0,dash:[8,6]});txt('寝かせ期間',92,448,24,GREEN,{al:'left',w:900,a:a0});txt('在庫に数えない',280,448,20,GREEN,{al:'left',w:700,a:a0});
+  for(let k=0;k<8;k++){const c=BS(k);rr(c[0]-24,c[1]-15,48,30,6,{stroke:DIM,lw:1.5,dash:[4,4],a:a0*.5})}
+  npBox(590,420,100,54,'解約',RED,a0,{size:22});
+  for(let r=0;r<3;r++){const ra=1+r*.5,lt=4.4+r*.5;let c;
+    if(u<ra-.7)continue;
+    if(u<ra)c=[npL(640,BS(r)[0],ease((u-(ra-.7))/.7)),npL(447,BS(r)[1],ease((u-(ra-.7))/.7))];
+    else if(u<lt)c=BS(r);else c=[npL(BS(r)[0],AS(20+r)[0],ease(seg(u,lt,lt+.7))),npL(BS(r)[1],AS(20+r)[1],ease(seg(u,lt,lt+.7)))];
+    const k=seg(u,lt-.1,lt+.7),col=mix(DIM,GOLD,k);
+    rr(c[0]-24,c[1]-15,48,30,6,{fill:mix('#2a3447',GOLD,k*.8),stroke:col,lw:2.5,glow:k>.3?GOLD:null,blur:12,a:a0});
+    if(u>=ra&&u<lt){rr(c[0]-22,c[1]+19,44,6,3,{fill:'#253044'});rr(c[0]-22,c[1]+19,44*seg(u,ra,lt),6,3,{fill:GREEN})}}
+  // 右：機器向けの番号帯は、別に持つ
+  rr(720,215,510,350,16,{stroke:TEAL,lw:2.5,a:a0});txt('機器向けの番号帯',752,250,26,TEAL,{al:'left',w:900,a:a0});txt('通常の番号とは、分けて持つ',752,284,20,INK,{al:'left',w:700,a:seg(u,1.4,2)});
+  for(let k=0;k<28;k++){const gx=758+(k%7)*62,gy=330+Math.floor(k/7)*46;rr(gx,gy,52,34,7,{fill:'rgba(92,195,199,'+(.28+.18*Math.sin(t*2+k))+')',stroke:TEAL,lw:1.5,a:a0*seg(u,.8+k*.015,1.3+k*.015)})}
+  npNote(seg(u,1,1.6))},'cool');
+cap(.4,4.2,'電話番号はブロックで管理する。機器向けの番号帯は、別に持つ。');
+cap(4.5,7.6,'寝かせ期間の番号は、在庫に数えない。');
+ev(1,'drop');ev(1.5,'drop');ev(2,'drop');ev(5.1,'up');ev(5.6,'up');ev(6.1,'up');
 
-scene(13,'番号だけでは、事業者が決まらない',TAGN,(u,d,t)=>{bgPlant(t);
-  pill('番号を見ても、どの事業者の番号か分からない。経路の前に、照会する',640,108,GOLD,{a:seg(u,.3,.9),size:19});
-  const a=out(seg(u,.5,1.2));npBox(50,215,150,70,'着信',BLUE,a,{sub:'音声・SMS',size:22});
-  npBox(330,200,300,100,'照会のデータベース',GOLD,a,{size:21,sub:'どの事業者の番号か'});
-  npBox(860,170,200,56,'事業者 A',DIM,a,{size:19});npBox(860,274,200,56,'事業者 B',TEAL,a,{size:19,glow:u>3.6});
-  arrow(204,250,326,250,DIM,{a,lw:3,h:10});arrow(634,236,856,198,DIM,{a:a*.5,lw:2.5,h:9});arrow(634,264,856,302,TEAL,{a:a*.9,lw:3,h:10});
-  if(u>1.6&&u<3.6)packet([[204,250],[326,250]],seg(u,1.6,3.6),'番号',BLUE,{size:15});if(u>3.6&&u<5.4)packet([[634,264],[856,302]],seg(u,3.6,5.4),'経路',TEAL,{size:15});
-  const b=out(seg(u,6.4,7.2));txt('ところが、2 つの台帳がずれると',640,372,20,RED,{w:900,a:b});
-  npBox(220,410,320,80,'照会のデータベース',GOLD,b,{sub:'番号を移した、と記録',size:20});npBox(740,410,320,80,'回線の台帳',BLUE,b,{sub:'まだ持っている、と記録',size:20});
-  txt('≠',640,450,52,RED,{w:900,a:seg(u,7.6,8.2),glow:RED});
-  pill('番号を移したはずの利用者に、着信が届かなくなる',640,560,RED,{a:seg(u,9,9.6),size:20});
-  pill('音声と SMS の到達に効く',640,612,GOLD,{a:seg(u,10.4,11),size:18})},'road');
-cap(.5,6.2,'番号ポータビリティがあると、番号だけでは事業者が決まらない。経路の前に、どの事業者かを照会する。');
-cap(6.5,12.5,'照会のデータベースと、回線の台帳がずれると、番号を移したはずの利用者に着信が届かない。');ev(1.6,'whoosh');ev(3.6,'whoosh');ev(7.6,'no');ev(9,'no');
+// 5 在庫は、先の見通しで：同じ大口契約でも、動き出す時点で結果が分かれる
+const NP5=[{y:340,lab:'いまの数を見て動く',col:RED,leave:4.1},{y:550,lab:'先の見通しで動く',col:GREEN,leave:.4}],NP5T=4.4;
+function np5Base(u){return u<3?.8-.04*u:u<3.5?npL(.68,.2,ease((u-3)/.5)):Math.max(0,.2-.07*(u-3.5))}
+function np5Lev(u,arr){return u<arr?np5Base(u):Math.min(1,np5Base(arr)+.8*seg(u,arr,arr+.9))}
+scene(12,'在庫は、いまの数ではなく見通しで',TAGN,(u,d,t)=>{bgPlant(t);const a0=out(seg(u,.2,.8));
+  NP5.forEach((R,i)=>{const y=R.y,arr=R.leave+NP5T,lev=np5Lev(u,arr),n=Math.ceil(lev*15-.001),empty=lev<.01&&u<arr&&u>3;
+    txt(R.lab,90,y-62,26,R.col,{al:'left',w:900,a:a0});
+    rr(80,y-34,330,68,12,{fill:'rgba(8,16,30,.95)',stroke:empty?RED:(lev<.2?GOLD:DIM),lw:3,a:a0,glow:empty?RED:null});
+    for(let k=0;k<15;k++)rr(92+k*21,y-22,18,44,4,{fill:k<n?(lev<.2?RED:GOLD):'rgba(147,160,181,.12)',a:a0*(k<n?.85:1)});
+    if(empty)txt('枯渇',245,y,36,RED,{w:900,a:.6+.4*Math.sin(u*9),glow:RED});
+    // 大口の契約
+    const ct=win(u,2.6,4.2,.3);if(ct>0){pill('大口の契約が、いっぺんに',600,y-62,GOLD,{size:20,a:ct});arrow(470,y-44,360,y-20,GOLD,{a:ct,lw:2.5,h:9})}
+    // 道とトラック
+    line(470,y+27,1220,y+27,'rgba(147,160,181,.4)',2,{a:a0,dash:[6,8]});
+    txt('国からの割り当て',1220,y-52,20,DIM,{al:'right',w:700,a:a0});
+    const p=seg(u,R.leave,R.leave+NP5T),tx=npL(1180,470,p),ta=u<R.leave?.35:1-seg(u,arr+.9,arr+1.6);
+    if(ta>0)npTruck(tx+20,y,i?GREEN:RED,a0*ta);
+    if(u>arr+.5)check(445,y,30,GREEN,seg(u,arr+.5,arr+1));
+    if(u>R.leave&&u<R.leave+.5)ring(1180,y,20+seg(u,R.leave,R.leave+.5)*30,i?GREEN:RED,1-seg(u,R.leave,R.leave+.5),3)});
+  pill('いまの数ではなく、先の見通しで管理する',640,665,GOLD,{a:seg(u,10.2,10.8),size:22});npNote(1)},'cool');
+cap(.4,5.2,'大口の契約で、数はある日いっぺんに動く。在庫は、先の見通しで管理する。');
+cap(5.5,11.6,'国からの割り当てを待つ間に枯渇しないよう、早めに動く。');
+ev(3,'thud');ev(.5,'whoosh');ev(4.2,'whoosh');ev(6.4,'alarm');ev(4.9,'ok');ev(9.4,'ok');
 
-scene(14,'IMSI の範囲を足すと、相手に作業が出る',TAGN,(u,d,t)=>{bgPlant(t);
-  const a=out(seg(u,.3,1));card(50,200,300,230,GOLD,a,0);txt('自分の IMSI の範囲',200,236,21,GOLD,{w:900,a});
-  rr(80,264,240,44,8,{fill:'rgba(217,184,74,.25)',stroke:GOLD,lw:2,a});txt('これまでの範囲',200,286,17,INK,{w:700,a});
-  const n=seg(u,1.4,2.2);rr(80,330,240,44,8,{fill:'rgba(240,248,255,.15)',stroke:INK,lw:3,a:n,glow:INK});txt('新しい範囲',200,352,19,INK,{w:900,a:n});txt('先の見通しで、割り振る',200,402,15,DIM,{w:700,a:seg(u,2.4,3)});
-  const F=[6.4,7.4,8.8,9.8,11,12],P=[0,1,2,3,4,5];
-  P.forEach(i=>{const px=520+(i%3)*240,py=160+Math.floor(i/3)*190,aa=out(seg(u,2.4+i*.2,3+i*.2)),done=u>F[i];line(354,315,px,py+50,done?GREEN:DIM,2,{a:aa*.5,dash:[3,8]})});
-  P.forEach(i=>{const px=520+(i%3)*240,py=160+Math.floor(i/3)*190,aa=out(seg(u,2.4+i*.2,3+i*.2)),done=u>F[i];
-    npBox(px,py,210,120,'',done?GREEN:BLUE,aa);txt('相手の事業者',px+105,py+26,17,INK,{w:900,a:aa});
-    txt(done?'設定完了':'設定の作業中',px+105,py+66,16,done?GREEN:GOLD,{w:900,a:aa});txt(done?'つながる':'つながらない',px+105,py+94,18,done?GREEN:RED,{w:900,a:aa})});
-  if(u>3&&u<5.2)packet([[354,315],[520,210]],seg(u,3,5.2),'範囲の追加を知らせる文書',GOLD,{size:15});
-  pill('相手の全事業者に、作業が発生する',640,540,GOLD,{a:seg(u,5.6,6.2),size:20});
-  pill('終わるまで、その範囲の SIM がつながらない網が残る',640,590,RED,{a:seg(u,8,8.6)*(1-seg(u,12.2,12.6)),size:19});
-  pill('範囲の割り振りは、先の見通しをもって決める',640,590,GREEN,{a:seg(u,12.6,13.2),size:20});npNote(1)},'cool');
-cap(.5,5.6,'ローミングの相手は、IMSIの範囲を単位に経路を設定する。範囲を足すと、相手の全事業者に作業が出る。');
-cap(5.9,13.5,'相手の設定が終わるまで、その範囲のSIMがつながらない網が残る。範囲は、先の見通しをもって決める。');ev(3,'whoosh');for(let i=0;i<6;i++)ev(6.4+[0,1,2.4,3.4,4.6,5.6][i],'tick');
+// 6 番号だけでは、事業者が決まらない：照会で道が切りかわり、台帳がずれると門で跳ね返される
+const NP6=[[190,395],[360,395],[600,395],[680,395],[780,475],[1100,475],[1190,475]],NP6D=[0,170,410,490,618,938,1028];
+function np6At(d){for(let i=0;i<NP6.length-1;i++){if(d<=NP6D[i+1]){const f=(d-NP6D[i])/(NP6D[i+1]-NP6D[i]);return[npL(NP6[i][0],NP6[i+1][0],f),npL(NP6[i][1],NP6[i+1][1],f)]}}return NP6[NP6.length-1]}
+function np6D(u,K){if(u<=K[0][0])return null;for(let i=0;i<K.length-1;i++){if(u<K[i+1][0]){return K[i][1]+(K[i+1][1]-K[i][1])*ease(seg(u,K[i][0],K[i+1][0]))}}return K[K.length-1][1]}
+scene(12,'番号だけでは、事業者が決まらない',TAGN,(u,d,t)=>{bgPlant(t);const a0=out(seg(u,.2,.8)),led=seg(u,5.6,6.2),gOpen=1-seg(u,6.2,6.8);
+  pill('番号を見ても、どの事業者か分からない',640,190,GOLD,{a:seg(u,.3,.9)*(1-seg(u,5.4,5.8)),size:22});
+  pill('ところが、2 つの台帳がずれると',640,190,RED,{a:seg(u,5.8,6.3),size:22});
+  npBox(40,365,150,60,'着信',BLUE,a0,{size:24});
+  npBox(360,290,240,150,'',GOLD,a0,{glow:win(u,1.6,3,.2)>.3});txt('照会のデータベース',480,320,22,GOLD,{w:900,a:a0});txt('どの事業者の番号か',480,350,20,DIM,{w:700,a:a0});
+  // 道とポイント
+  const lev=u<2.2?-1:ease(seg(u,2.2,2.8))*2-1;  // -1=A 側 +1=B 側
+  const cols=[DIM,TEAL];
+  path([[680,395],[780,315],[930,315]],1,DIM,3,{a:a0*(lev>0?.35:.9)});path([[680,395],[780,475],[930,475]],1,TEAL,3,{a:a0*(lev>0?.95:.35)});
+  line(600,395,680,395,DIM,3,{a:a0});
+  const ang=lev<0?-Math.atan2(80,100):Math.atan2(80,100);const ang2=npL(-Math.atan2(80,100),Math.atan2(80,100),(lev+1)/2);
+  line(680,395,680+Math.cos(ang2)*70,395+Math.sin(ang2)*70,GOLD,6,{a:a0,glow:GOLD});circ(680,395,9,GOLD,{a:a0});
+  npBox(930,285,170,60,'事業者 A',DIM,a0,{size:20});npBox(930,445,170,60,'事業者 B',TEAL,a0,{size:20,glow:u>4&&u<5.2});
+  // 門（台帳）
+  npGate(1130,475,gOpen,a0);
+  // 端末
+  const ringT=u>4.5&&u<5.5?1:0;npPhone(1215,475,TEAL,a0,'',ringT);if(ringT)npWaves(1215,455,t,TEAL,1);
+  // 1 回目：届く
+  const d1=np6D(u,[[.9,0],[1.7,290],[2.8,290],[3.8,618],[4.6,938],[4.9,1028]]);
+  if(d1!==null&&u<5.2){const q=np6At(d1);circ(q[0],q[1],10,BLUE,{glow:BLUE,blur:22,a:1-seg(u,4.9,5.2)});circ(q[0],q[1],4,'#fff',{a:1-seg(u,4.9,5.2)});if(d1<150)pill('着信',q[0],q[1]-34,BLUE,{size:17})}
+  if(u>=1.7&&u<2.8)ring(480,395,20+seg(u,1.7,2.8)*30,GOLD,1-seg(u,1.7,2.8),3);
+  if(u>4.8&&u<5.8)check(1215,400,32,GREEN,seg(u,4.8,5.1));
+  // 2 回目：ずれていて跳ね返される
+  const d2=np6D(u,[[6.4,0],[7.2,290],[7.5,290],[8.4,618],[9.2,946],[9.6,946],[10.4,760]]);
+  if(d2!==null&&u<10.8){const q=np6At(d2),bad=d2>=940;circ(q[0],q[1],10,bad?RED:BLUE,{glow:bad?RED:BLUE,blur:22,a:1-seg(u,10.2,10.8)});circ(q[0],q[1],4,'#fff',{a:1-seg(u,10.2,10.8)})}
+  if(u>9.2)txt('✕',1145,420,40,RED,{w:900,a:win(u,9.2,11.8,.3)});
+  if(u>9.6)txt('届かない',1205,392,22,RED,{w:900,a:seg(u,9.6,10)});
+  // 2 枚の台帳
+  npBox(150,545,380,70,'',GOLD,led,{});txt('照会のデータベース',340,566,19,GOLD,{w:900,a:led});txt('番号を移した、と記録',340,594,19,INK,{w:700,a:led});
+  npBox(750,545,380,70,'',BLUE,led,{});txt('回線の台帳',940,566,19,BLUE,{w:900,a:led});txt('まだ持っている、と記録',940,594,19,INK,{w:700,a:led});
+  txt('≠',640,580,56,RED,{w:900,a:led,glow:RED});
+  line(1060,545,1128,505,RED,2.5,{a:led,dash:[4,6]})},'road');
+cap(.4,5.2,'番号ポータビリティがあると、番号だけでは事業者が決まらない。先に照会する。');
+cap(5.6,11.6,'照会のデータベースと回線の台帳がずれると、着信が届かなくなる。');
+ev(1.7,'ping');ev(2.5,'click');ev(4.9,'ok');ev(6.3,'no');ev(9.6,'no');
 
-scene(13,'返されたアドレスを、すぐ使い回さない',TAGN,(u,d,t)=>{bgPlant(t);
-  const a=out(seg(u,.3,1));npBox(60,250,170,80,'端末 A',BLUE,a,{size:22});npBox(1050,250,170,80,'端末 B',TEAL,a,{size:22});
-  card(400,200,480,150,GOLD,a,0);txt('出口（APN/DNN）ごとの在庫',640,230,20,GOLD,{w:900,a});
-  for(let i=0;i<5;i++)rr(430+i*86,270,76,40,8,{fill:i===0?'rgba(8,16,30,.95)':'rgba(217,184,74,.15)',stroke:i===0?DIM:GOLD,lw:2,a,dash:i===0?[4,5]:null});
-  const home=[468,290],A=[300,290],B=[980,290];let pp=home;
-  const lerp=(p,q,k)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k];
-  if(u>=1.4&&u<3)pp=lerp(home,A,seg(u,1.4,2.4));else if(u>=3&&u<3.8)pp=A;else if(u>=3.8&&u<4.8)pp=lerp(A,home,seg(u,3.8,4.8));else if(u>=4.8&&u<5.6)pp=home;else if(u>=5.6&&u<6.8)pp=lerp(home,B,seg(u,5.6,6.8));else if(u>=6.8)pp=B;
-  if(u>=1.4){rr(pp[0]-38,pp[1]-20,76,40,8,{fill:'rgba(8,16,30,.95)',stroke:GOLD,lw:3,glow:GOLD});txt('X',pp[0],pp[1],20,GOLD,{w:900})}
-  if(u>2.6&&u<3.8)txt('A が使用中',150,360,16,BLUE,{w:900,a:seg(u,2.6,3)});
-  if(u>=3.8&&u<5.6)txt('返却',360,262,18,GREEN,{w:900,a:seg(u,3.8,4.2)});
-  if(u>3&&u<7.4){const q=seg(u,3.6,7.4),p2=along([[140,140],[960,140],[1000,290]],q);if(q>0&&q<1){circ(p2[0],p2[1],9,RED,{glow:RED});pill('A あての通信',p2[0],p2[1]-32,RED,{size:15})}}
-  if(u>7.4)txt('✕',1135,205,36,RED,{w:900,a:seg(u,7.4,7.8)});
-  if(u>7.6)pill('前の端末あての通信が、次の端末に届く',640,440,RED,{a:seg(u,7.6,8.2),size:20});
-  if(u>9.4)pill('すぐに再利用しない',640,510,GREEN,{a:seg(u,9.4,10),size:21});
-  pill('固定で渡す番号は、台帳で管理する',400,580,GOLD,{a:seg(u,10.6,11.2),size:17});pill('IPv6 の扱いも決める',880,580,TEAL,{a:seg(u,11.4,12),size:17});npNote(1)},'warm');
-cap(.5,5.6,'IPアドレスは、出口ごとに在庫を持つ。端末Aが使っていたアドレスが、在庫へ返される。');
-cap(5.9,10.6,'すぐ別の端末へ渡すと、前の端末あての通信が、次の端末に届いてしまう。すぐには再利用しない。');cap(10.9,12.6,'固定で渡す番号は台帳で管理し、IPv6の扱いも決める。');ev(1.6,'tick');ev(3.8,'tick');ev(5.6,'whoosh');ev(7.4,'no');ev(9.4,'ok');
+// 7 IMSI の範囲を足すと、相手に作業が出る：相手の門が順に開く
+const NP7F=[5.8,7,8.2,9.2,10.4,11.4],NP7Y=i=>215+i*66;
+scene(13,'IMSI の範囲を足すと、相手に作業が出る',TAGN,(u,d,t)=>{bgPlant(t);const a0=out(seg(u,.2,.8));
+  card(40,225,300,330,GOLD,a0,0);txt('IMSI の範囲',190,258,26,GOLD,{w:900,a:a0});
+  rr(70,290,240,48,8,{fill:'rgba(217,184,74,.25)',stroke:GOLD,lw:2,a:a0});txt('これまでの範囲',190,314,19,INK,{w:700,a:a0});
+  const nw=out(seg(u,1,1.8));rr(70+(1-nw)*200,360,240,48,8,{fill:'rgba(240,248,255,.2)',stroke:INK,lw:3,a:nw,glow:INK});txt('新しい範囲',190+(1-nw)*200,384,22,INK,{w:900,a:nw});
+  txt('その SIM',190,445,20,DIM,{w:700,a:nw});chip(190,490,40,{a:nw});
+  const lone=Math.max(0,1-NP7F.filter(f=>u>f).length/6);txt('つながらない網が残る',190,600,22,RED,{w:900,a:seg(u,6.4,7)*(lone>0?1:0)});
+  for(let i=0;i<6;i++){const y=NP7Y(i),ok=u>NP7F[i],op=seg(u,NP7F[i]-.3,NP7F[i]+.3);
+    line(345,384,892,y,'rgba(147,160,181,.22)',1.5,{a:a0,dash:[3,8]});
+    npGate(900,y,op,a0,20);
+    rr(980,y-26,230,52,10,{fill:'rgba(8,16,30,.95)',stroke:ok?GREEN:BLUE,lw:3,a:a0,glow:ok?GREEN:null});
+    txt('相手 '+(i+1),998,y,24,INK,{al:'left',w:900,a:a0});txt(ok?'設定完了':'作業中',1196,y,20,ok?GREEN:GOLD,{al:'right',w:900,a:a0});
+    // 文書の配達
+    const tt=u-(2.2+i*.18),q=seg(tt,0,1.1);if(q>0&&q<1){npEnv(npL(330,990,ease(q)),npL(300,y,ease(q)),GOLD,a0)}}
+  pill('技術情報の交換の文書（IR.21）で知らせる',640,190,GOLD,{a:win(u,1.8,5.4,.4),size:21});
+  // SIM の試行
+  for(let k=0;k<26;k++){const tau=3.6+k*.42,i=k%6,du=u-tau;if(du<0||du>1.3)continue;const gx=900,y=NP7Y(i),open=(tau+.55)>NP7F[i];let px,py,al=1;
+    if(du<.55){const q=ease(du/.55);px=npL(345,gx-20,q);py=npL(384,y,q)}
+    else if(open){const q=seg(du,.55,.9);px=npL(gx-20,955,q);py=y;al=1-seg(du,.75,1.05);}
+    else{const q=ease(seg(du,.55,1.1));px=npL(gx-20,345,q);py=npL(y,384,q);al=1-seg(du,1,1.3);txt('✕',gx-42,y,28,RED,{w:900,a:win(du,.5,.95,.1)})}
+    chip(px,py,32,{a:al,on:1,blur:10})}
+  pill('範囲の割り振りは、先の見通しをもって決める',640,650,GREEN,{a:seg(u,11.6,12.2),size:22})},'cool');
+cap(.4,4.2,'ローミングの相手は、IMSI の範囲を単位に経路を設定する。');
+cap(4.4,8.4,'範囲を足すと、相手の全事業者に作業が出る。');
+cap(8.7,12.6,'設定が終わるまで、その範囲の SIM がつながらない網が残る。');
+ev(1.4,'tick');for(let i=0;i<6;i++)ev(2.2+i*.18+.9,'blip');for(let i=0;i<6;i++)ev(NP7F[i],'ok');
 
-scene(12,'端末の番号は、止める・組を見る',TAGN,(u,d,t)=>{bgPlant(t);
-  const a=out(seg(u,.3,1));txt('盗難端末を止める',330,130,24,RED,{w:900,a});txt('回線と端末の組を見る',930,130,24,TEAL,{w:900,a});line(640,115,640,560,DIM,1.5,{a:a*.4,dash:[4,8]});
-  npBox(50,290,140,70,'端末',BLUE,a,{sub:'IMEI',size:21});npBox(260,270,170,110,'EIR',GOLD,a,{sub:'機器識別の登録装置',ss:13,size:26});
-  arrow(194,325,256,325,DIM,{a,lw:3,h:10});
-  if(u>1.4&&u<3.2)packet([[194,325],[256,325]],seg(u,1.4,3.2),'照会',GOLD,{size:15});
-  const s=out(seg(u,3.4,4.2));npBox(480,215,140,60,'盗難',RED,s,{size:21});npBox(480,380,140,60,'それ以外',GREEN,s,{size:19});
-  arrow(434,300,476,250,RED,{a:s,lw:3,h:9});arrow(434,350,476,400,GREEN,{a:s,lw:3,h:9});
-  txt('接続を止める',550,300,17,RED,{w:900,a:seg(u,4.4,5)});txt('接続を許す',550,466,17,GREEN,{w:900,a:seg(u,4.8,5.4)});
-  // 右：組の検査
-  const p=out(seg(u,.8,1.6));chip(720,330,64,{a:p});txt('IoT の SIM',720,380,16,INK,{w:700,a:p});
-  npBox(960,215,220,64,'機器 A',GREEN,p,{size:20,sub:'登録された組',ss:14});npBox(960,380,220,64,'機器 B',BLUE,p,{size:20});
-  const mv=seg(u,6,7.4),bad=u>7.4;
-  line(756,320,956,255,bad?DIM:GREEN,3,{a:p*(bad?.4:1),dash:bad?[3,8]:null});
-  if(u>6&&u<7.4){const q=along([[756,335],[956,410]],mv);circ(q[0],q[1],8,GOLD,{glow:GOLD})}
-  if(bad){line(756,345,956,410,RED,3,{a:.9});txt('✕',860,385,34,RED,{w:900,a:seg(u,7.4,7.8)});txt('組が違う → 止める',1070,470,19,RED,{w:900,a:seg(u,7.8,8.4)})}
-  pill('別の機器への差しかえの悪用を、防げる',930,540,GREEN,{a:seg(u,9,9.6),size:19});
-  pill('IMEI は、端末の台帳で管理する',330,540,GOLD,{a:seg(u,9.8,10.4),size:19})},'tense');
-cap(.5,5.6,'IMEIは、端末の台帳で管理する。盗難端末は、EIRで照会して、接続を止められる。');
-cap(5.9,11.5,'回線と端末の組を検査すれば、IoTのSIMを別の機器へ差しかえる悪用を防げる。');ev(1.4,'whoosh');ev(4.4,'no');ev(7.4,'no');ev(9,'ok');
+// 8・9 返されたアドレスを、すぐ使い回さない
+// 道（パイプ）を、アドレス X あての通信が流れる。持ち主は A → B
+const NPY=455;
+function np8Base(u,c){const V=c.V,y=NPY,own=c.own;
+  rr(30,y-34,128,68,14,{stroke:DIM,lw:2.5});txt('相手',94,y,26,DIM,{w:900});
+  rr(170,y-28,830,56,28,{fill:'rgba(147,160,181,.07)',stroke:'rgba(147,160,181,.45)',lw:2});line(1000,y,1110,y,'rgba(147,160,181,.4)',2,{dash:[4,8]});
+  // 出口ごとの在庫
+  rr(790,200,330,96,14,{stroke:GOLD,lw:2.5});txt('出口ごとの在庫',955,224,22,GOLD,{w:900});
+  // 端末
+  const aA=1-seg(u,c.Lt,c.Lt+.6),aB=seg(u,c.Bt-.9,c.Bt-.3);
+  if(aA>0)npPhone(1170,y+ease(seg(u,c.Lt,c.Lt+.6))*90,GOLD,aA,'A',own(u)==='A');
+  if(aB>0)npPhone(1170,y-(1-aB)*90,TEAL,aB,'B',own(u)==='B');
+  // 札（アドレス X）
+  const pl=npKey(u,c.plate);rr(pl[0]-40,pl[1]-27,80,54,10,{fill:'rgba(8,16,30,.95)',stroke:GOLD2,lw:3,glow:GOLD2,blur:14});txt('X',pl[0],pl[1]+1,34,GOLD2,{w:900});
+  pill('IP アドレス X',1060,y-74,GOLD2,{size:20,a:win(u,.3,2.2,.3)});
+  // 通信
+  let bad=0,good=0;
+  c.pk.forEach(([s,who])=>{const tc=s+(1000-170)/V,tp=s+(1085-170)/V;if(u<s)return;const o=own(tc),col=who==='A'?GOLD:TEAL;
+    if(u<tc){npBlk(170+(u-s)*V,y,col,1,1.5);return}
+    if(!o){const dt=u-tc;if(dt<.8)npBlk(1000+dt*70,y+dt*dt*420,col,1-seg(dt,.2,.8),1.5);return}
+    const miss=o!==who;if(u<tp)npBlk(npL(1000,1085,(u-tc)/(tp-tc)),y,miss?RED:col,1,1.5);
+    else{const k=seg(u,tp,tp+.5);if(k<1){ring(1170,y,36+k*40,miss?RED:GREEN,1-k,3)}if(miss)bad++;else if(who==='B')good++}});
+  return{bad,good}}
+function np8Legend(a=1){npBlk(90,625,GOLD,a,1.1);txt('A あての通信',125,625,22,GOLD,{al:'left',w:900,a});npBlk(360,625,TEAL,a,1.1);txt('B あての通信',395,625,22,TEAL,{al:'left',w:900,a})}
+// 8：すぐ渡すと、道に残った A あての通信が B に届く
+scene(11,'返されたアドレスを、すぐ使い回さない',TAGN,(u,d,t)=>{bgPlant(t);
+  const c={V:200,Lt:3.2,Bt:4.8,own:q=>q<3.2?'A':(q<4.8?null:'B'),
+    plate:[[0,1060,NPY],[3.2,1060,NPY],[3.9,955,262],[4.1,955,262],[4.8,1060,NPY]],
+    pk:[[-3.8,'A'],[-3.2,'A'],[.7,'A'],[1.2,'A'],[1.7,'A'],[2.2,'A'],[2.7,'A']]};
+  const r=np8Base(u,c);np8Legend(1);
+  pill('A が使用中',1170,NPY-98,GOLD,{size:20,a:win(u,.3,3,.3)});
+  txt('返却',1010,360,26,GREEN,{w:900,a:win(u,3.2,4.4,.3)});
+  if(r.bad>0){txt('身に覚えのない通信',1090,570,28,RED,{al:'right',w:900,glow:RED});txt(String(r.bad),1115,570,56,RED,{al:'left',w:900,glow:RED});txt('✕',1170,NPY-100,56,RED,{w:900,a:.5+.5*Math.sin(u*14)})}
+  npNote(1)},'warm');
+cap(.4,4.4,'IP アドレスは、出口（APN/DNN）ごとの在庫から渡す。返すと在庫へ戻る。');
+cap(4.8,10.6,'すぐ別の端末へ渡すと、道に残っていた前の端末あての通信が、次の端末に届く。');
+ev(3.2,'tick');ev(4.8,'click');for(let i=0;i<5;i++)ev(5.9+i*.5+.9,'no');
 
+// 9：寝かせてから渡す。道に残った通信は行き先がなく落ち、空になってから B へ
+scene(12,'返されたアドレスは、寝かせてから渡す',TAGN,(u,d,t)=>{bgPlant(t);
+  const c={V:330,Lt:1.4,Bt:5.3,own:q=>q<1.4?'A':(q<5.3?null:'B'),
+    plate:[[0,1060,NPY],[1.4,1060,NPY],[2,955,262],[2.1,955,262],[2.5,1075,360],[4.6,1075,360],[5.3,1060,NPY]],
+    pk:[[-2.6,'A'],[-2,'A'],[-.2,'A'],[.2,'A'],[.6,'A'],[1,'A'],[5.3,'B'],[5.8,'B'],[6.3,'B']]};
+  const r=np8Base(u,c);np8Legend(1);
+  // 寝かせの棚
+  const sl=seg(u,1.9,2.4);rr(790,320,330,80,14,{stroke:GREEN,lw:2.5,dash:[8,6],a:sl});txt('寝かせ',812,360,26,GREEN,{al:'left',w:900,a:sl});rr(900,350,120,22,6,{stroke:DIM,lw:2,a:sl});rr(900,350,120*seg(u,2.5,4.6),22,6,{fill:GREEN,a:sl});
+  // 道が空になる
+  txt('道に残った通信は、行き先がなく落ちる',500,350,26,RED,{w:900,a:win(u,2.4,3.8,.3)});
+  txt('道は空になった',500,350,28,GREEN,{w:900,a:win(u,3.9,5.4,.3)});
+  if(r.good>0){txt('自分あての通信だけ',1090,570,28,GREEN,{al:'right',w:900});txt(String(r.good),1115,570,56,GREEN,{al:'left',w:900})}
+  pill('固定の番号は台帳',360,680,GOLD,{a:seg(u,9,9.6),size:22});pill('IPv6 の扱い',900,680,TEAL,{a:seg(u,9.8,10.4),size:22});
+  npNote(1)},'warm');
+cap(.4,4.6,'返されたアドレスは、すぐには再利用しない。寝かせる。');
+cap(4.9,8.6,'道が空になってから渡せば、次の端末には自分あての通信だけが届く。');
+cap(8.8,11.8,'固定で渡す番号は台帳で管理し、IPv6 の扱いも決める。');
+ev(1.4,'tick');ev(2,'drop');ev(2.8,'down');ev(3.1,'down');ev(3.4,'down');ev(5.3,'click');ev(8.2,'ok');ev(8.7,'ok');ev(9.2,'tick');
+
+// 10 端末の番号は、止める・組を見る
+scene(12,'端末の番号は、止める・組を見る',TAGN,(u,d,t)=>{bgPlant(t);const a0=out(seg(u,.2,.8)),BY=480;
+  txt('盗難端末を止める',330,200,30,RED,{w:900,a:a0});txt('回線と端末の組を見る',930,200,30,TEAL,{w:900,a:a0});line(640,185,640,650,DIM,1.5,{a:a0*.4,dash:[4,8]});
+  // 左：EIR の門
+  line(50,BY+44,610,BY+44,'rgba(147,160,181,.45)',3,{a:a0,dash:[10,12],off:-u*50});
+  npBox(180,255,220,100,'EIR',GOLD,a0,{size:34,sub:'機器識別の登録装置',ss:16});
+  npGate(430,BY,seg(u,4.6,5)<.5?1:0,a0,56);
+  npWaves(575,BY-50,t,GREEN,a0*seg(u,2,2.6));txt('つながる',575,BY-110,24,GREEN,{w:900,a:seg(u,2.4,3)});
+  [[.6,0],[2,0],[3.4,1]].forEach(([s,st],i)=>{if(u<s)return;let px=60+(u-s)*170;if(st)px=Math.min(px,355);if(px>600)return;
+    const near=px>250&&px<400,al=seg(u,s,s+.3)*(1-seg(px,520,600)),sh=st&&u>5.2?Math.sin(u*30)*3:0;
+    if(near&&(!st||u<5.6)){line(290,360,px,BY-50,GOLD,2,{a:.8,dash:[4,5]});ring(px,BY-50,18+((u*2)%1)*14,GOLD,1-((u*2)%1),2)}
+    rr(px-26+sh,BY-48,52,84,10,{fill:'rgba(8,16,30,.95)',stroke:st?RED:BLUE,lw:3.5,a:al,glow:st?RED:null});circ(px+sh,BY+26,3.5,st?RED:BLUE,{a:al});txt('IMEI',px+sh,BY+68,18,DIM,{w:700,a:al});
+    if(!st&&px>300&&px<460)check(px,BY-84,26,GREEN,al)});
+  if(u>5.2){pill('盗難',290,395,RED,{a:seg(u,5.2,5.6),size:22});txt('✕',355,BY-100,52,RED,{w:900,a:seg(u,5.3,5.7)});txt('接続を止める',300,BY+110,28,RED,{w:900,a:seg(u,5.6,6.2)})}
+  // 右：回線と端末の組
+  tower(940,405,130,'',{col:TEAL,a:a0});
+  const chipPos=npKey(u,[[0,790,480],[7.4,790,480],[8,790,375],[8.7,1090,375],[9.2,1090,480]]),inB=u>9.2;
+  [[790,'機器 A'],[1090,'機器 B']].forEach(([px,l],i)=>{rr(px-62,420,124,120,14,{fill:'rgba(8,16,30,.95)',stroke:(i?(inB?RED:BLUE):GREEN),lw:3,a:a0,glow:(!i&&u<7.4)||(i&&inB)?(i?RED:GREEN):null});txt(l,px,568,26,INK,{w:900,a:a0})});
+  chip(chipPos[0],chipPos[1],56,{a:a0*seg(u,.6,1.2),on:1});
+  const linkA=u<7.4?1:0;
+  if(linkA){line(820,420,925,330,GREEN,3,{glow:GREEN,a:a0});npWaves(850,390,t,GREEN,.7)}
+  if(inB){line(1060,420,955,330,RED,3,{dash:[5,7],a:seg(u,9.2,9.5)});txt('✕',1010,370,48,RED,{w:900,a:seg(u,9.4,9.8)});txt('組が違う → 止める',1090,620,28,RED,{w:900,a:seg(u,9.8,10.4)})}
+  card(680,600,220,56,TEAL,seg(u,1,1.6),0);txt('登録された組',790,628,22,TEAL,{w:900,a:seg(u,1,1.6)})},'tense');
+cap(.4,3.4,'端末の番号（IMEI）は、端末の台帳で管理する。');
+cap(3.6,7.4,'盗難端末は、機器識別の登録装置（EIR）で照会して止める。');
+cap(7.8,11.6,'SIM と端末の組を検査すれば、差しかえを防げる。');
+ev(1.2,'blip');ev(2.6,'ok');ev(4,'blip');ev(5.4,'no');ev(8,'whoosh');ev(9.3,'no');
+
+// 11 しめ
 scene(14,'',TAGN,(u,d,t)=>{endcard(u,t,'発番、枯渇、経路を、分けて見る。','番号と識別子の資源管理')},'bright');
 cap(.8,6.8,'返す、寝かせる、先を見て割り振る。番号は、限りある資源として管理する。');ev(2,'big');
 
