@@ -2460,7 +2460,7 @@ window.TTJ_I18N = {
 "▶ まずアニメーションでつかむ：<a href=\"pc-airflow.html\">風の通り道と、温度と音（約2分）</a>": "▶ Get the idea first with an animation: <a href=\"pc-airflow.html\">The path of the wind, temperature, and noise (about 2 min)</a>",
 "▶ まずアニメーションでつかむ：<a href=\"pc-boot.html\">電源ボタンからデスクトップまで（約2分）</a>": "▶ Get the idea first with an animation: <a href=\"pc-boot.html\">From the power button to the desktop (about 2 min)</a>",
 "▶ まずアニメーションでつかむ：<a href=\"pc-build.html\">組み立てと最初の起動（約2分半）</a>": "▶ Get the idea first with an animation: <a href=\"pc-build.html\">Assembly and first boot (about 2.5 min)</a>",
-"▶ まずアニメーションでつかむ：<a href=\"pc-parts.html\">部品の役割と相性（約2分20秒）</a>": "▶ Get the idea first with an animation: <a href=\"pc-parts.html\">Part roles and compatibility (about 2 min 20 sec)</a>",
+"▶ まずアニメーションでつかむ：<a href=\"pc-parts.html\">部品の役割と相性（約2分）</a>": "▶ Get the idea first with an animation: <a href=\"pc-parts.html\">Part roles and compatibility (about 2 min)</a>",
 "▼ SATA コネクタ": "▼ SATA connector",
 "▼ x16 の形の 2 本目": "▼ Second x16-shaped slot",
 "▼ ケースの下（底面）": "▼ Bottom of the case (bottom panel)",
