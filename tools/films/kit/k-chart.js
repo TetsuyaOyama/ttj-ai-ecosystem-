@@ -160,7 +160,14 @@ K.num=function(px,py,v,o){o=o||{};const size=o.size||44,col=o.col||INK,a=o.a??1,
 
 // ============ 計算 ============
 K.npdf=z=>Math.exp(-z*z/2)/2.5066282746310002;
-K.ncdf=function(z){if(z<0)return 1-K.ncdf(-z);const t=1/(1+.2316419*z),p=t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return 1-K.npdf(z)*p};
+// 標準正規分布の累積。倍精度いっぱいまで合う式（有理式の近似と、裾の連分数）。値段の丸めの境目で 1 けた違わないように、精度の高い式にしている。
+K.ncdf=function(z){const a=Math.abs(z);let c;
+  if(a>37)c=0;
+  else{const e=Math.exp(-a*a/2);
+    if(a<7.07106781186547){let b=3.52624965998911e-2*a+.700383064443688;b=b*a+6.37396220353165;b=b*a+33.912866078383;b=b*a+112.079291497871;b=b*a+221.213596169931;b=b*a+220.206867912376;c=e*b;
+      b=8.83883476483184e-2*a+1.75566716318264;b=b*a+16.064177579207;b=b*a+86.7807322029461;b=b*a+296.564248779674;b=b*a+637.333633378831;b=b*a+793.826512519948;b=b*a+440.413735824752;c=c/b}
+    else{let b=a+.65;b=a+4/b;b=a+3/b;b=a+2/b;b=a+1/b;c=e/b/2.506628274631}}
+  return z>0?1-c:c};
 K.bs=function(S,Kx,T,r,v,type){type=type||'call';const call=type==='call';
   if(T<=0||v<=0||S<=0){const df=T>0?Math.exp(-r*T):1,iv=call?Math.max(S-Kx*df,0):Math.max(Kx*df-S,0);
     const d=call?(S>Kx*df?1:0):(S<Kx*df?-1:0);return {price:iv,delta:d,gamma:0,vega:0,theta:0,d1:0,d2:0}}

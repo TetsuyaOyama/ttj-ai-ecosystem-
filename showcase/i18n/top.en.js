@@ -1,5 +1,7 @@
 /* TTJ showcase top page: Japanese -> English table (loaded only when English is chosen). Keys are the normalized innerHTML / text of the Japanese page. */
 window.TTJ_I18N = {
+"▶ インプライド・ボラティリティとスキュー": "▶ Implied Volatility and Skew",
+"▶ デルタとガンマ": "▶ Delta and Gamma",
 "▶ 受電から機器までの電力の流れ": "▶ The Power Path from Grid to Equipment",
 "▶ メモリと相互接続": "▶ Memory and Interconnects",
 "▶ CPU サーバーの中身": "▶ Inside a CPU Server",
