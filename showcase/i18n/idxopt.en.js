@@ -1,5 +1,9 @@
 /* TTJ idxopt: Japanese -> English table (loaded only when English is chosen). */
 window.TTJ_I18N = {
+"アニメーション解説：<a href=\"option-payoff.html\">▶ オプションの損益図</a> <a href=\"straddle-range.html\">▶ 組み合わせの損益図</a> <a href=\"put-call-parity.html\">▶ プット・コール・パリティ</a>": "Animation explainers: <a href=\"option-payoff.html\">▶ Option Payoff Diagrams</a> <a href=\"straddle-range.html\">▶ Payoff Diagrams of Combinations</a> <a href=\"put-call-parity.html\">▶ Put-Call Parity</a>",
+"▶ プット・コール・パリティ": "▶ Put-Call Parity",
+"▶ まずアニメーションでつかむ：<a href=\"put-call-parity.html\">プット・コール・パリティ（約3分20秒）</a>": "▶ First, get the idea from an animation: <a href=\"put-call-parity.html\">Put-Call Parity (about 3 min 20 s)</a>",
+"アニメーション解説：プット・コール・パリティ": "Animation guide: Put-Call Parity",
 "(K − p) × M（S_T が 0 のとき。限定されるが大きい）": "(K − p) × M (when S_T is 0; limited but large)",
 "(K − p) × M（S_T が 0 のとき）": "(K − p) × M (when S_T is 0)",
 "(w − p) × M（K のとき）": "(w − p) × M (when K)",
