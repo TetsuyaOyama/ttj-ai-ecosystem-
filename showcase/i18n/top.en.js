@@ -364,7 +364,7 @@ window.TTJ_I18N = {
 "このサイトは、クッキーを使わないアクセス解析で閲覧数を数えています。": "This site counts page views with cookie-free analytics.",
 /* telecom-room:start */
 "通信 全アニメ化プロジェクト — 路線図で学ぶ、通信のしくみ": "Telecom, Fully Animated — Learn How Networks Work on a Route Map",
-"通信の講義を、章ごとに 1 本ずつアニメーションにしました。全 105 本を 12 の路線に分け、学ぶ順に並べています。1 本ずつでも、路線を通したロング版でも見られます。どれも音と読み上げつきです。（いま 83 本を公開中。残りは制作中です）": "Every chapter of the telecom courses, turned into a short animated explainer. All 105 films are arranged into 12 lines, in learning order. Watch one film at a time, or ride a whole line as a long version. All with sound and narration. (83 are live now; the rest are in production.)",
+"通信の講義を、章ごとに 1 本ずつアニメーションにしました。全 105 本を 12 の路線に分け、学ぶ順に並べています。1 本ずつでも、路線を通したロング版でも見られます。どれも音と読み上げつきです。（いま 97 本を公開中。残りは制作中です）": "Every chapter of the telecom courses, turned into a short animated explainer. All 105 films are arranged into 12 lines, in learning order. Watch one film at a time, or ride a whole line as a long version. All with sound and narration. (97 are live now; the rest are in production.)",
 "▶ 路線図を開く（全 105 本）": "▶ Open the route map (105 films)",
 "路線1 はじめの一歩": "Line 1: First Steps",
 "路線2 SIMと番号": "Line 2: SIM and Numbers",
