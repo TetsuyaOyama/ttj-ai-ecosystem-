@@ -75,3 +75,21 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 .hl .hlist i{font-style:normal;opacity:.55}
 .hl .hlist.sc{-webkit-mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent)}
 .scene{margin:6px 2px 0;min-height:1.3em}
+
+/* 追加の操作（player-x.js）：速さ、場面の一覧、終わったあとの「次は」、ロング版の作品の一覧 */
+.ctl{flex-wrap:wrap}
+.ctl button#spd{padding:0 12px;font-size:13px}.ctl button#spd:not([data-v="1"]){background:rgba(217,184,74,.14)}
+.xl{margin-top:10px}.embed .xl{display:none}
+.scl{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.scl>summary{padding:10px 12px;font-size:14px;font-weight:700;color:var(--gold-200);cursor:pointer}
+.scl ol{list-style:none;margin:0;padding:0 6px 8px}
+.xs,.xf{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:7px 8px;cursor:pointer}
+.xs b,.xf b{flex:none;font-weight:500;font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums;min-width:3.2em}
+.xs:hover,.xf:hover{background:rgba(255,255,255,.06)}.xs.cur{background:rgba(217,184,74,.16);color:var(--gold-200);font-weight:700}
+.segs>li{border-top:1px solid rgba(255,255,255,.07)}.segs>li:first-child{border-top:0}
+.xf{font-weight:700;font-size:15px}.xf i{flex:none;font-style:normal;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;border-radius:50%;border:1px solid var(--gold-400);color:var(--gold-200);font-size:12px}
+.xf span{flex:1}.xf b{min-width:0}
+.segs>li>ol{display:none;padding:0 0 6px 2.4em}.segs>li.cur>ol{display:block}.segs>li.cur>.xf{color:var(--gold-200)}.segs>li.cur>.xf i{background:var(--gold-400);color:#0a1220}
+.xnav{display:flex;gap:10px;margin-bottom:10px}.xnav button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.nx{align-self:flex-end;display:inline-block;max-width:92%;padding:9px 14px;border-radius:999px;border:1px solid var(--gold-400);background:rgba(3,7,14,.86);color:var(--gold-200);font-size:14px;font-weight:700;text-decoration:none;pointer-events:auto;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx[hidden]{display:none}.nx.rs{background:rgba(217,184,74,.92);color:#0a1220}

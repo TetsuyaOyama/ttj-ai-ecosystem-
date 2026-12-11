@@ -28,7 +28,7 @@ PICKS=[
  ('bond-basics','国債のしくみ','金融','金利が上がると、手持ちの国債の値段は下がります。その理由をシーソーで見せます。'),
 ]
 e=lambda s:html.escape(s,quote=False)
-N=len(F); K=len(PICKS)
+N=sum(1 for k,f in F.items() if os.path.exists('%s%s/%s.html'%(SC,f['dir'],k))); K=len(PICKS)   # 公開済み（ページがある作品）だけ数える
 for s,*_ in PICKS:
     assert os.path.exists('%s%s/%s.html'%(SC,F[s]['dir'],s)),s
 rows=[]

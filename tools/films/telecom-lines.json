@@ -1,0 +1,495 @@
+{
+ "title": "通信 全アニメ化プロジェクト",
+ "lines": [
+  {
+   "n": 1,
+   "key": "start",
+   "name": "はじめの一歩",
+   "sub": "通信の全体像をつかむ",
+   "color": "#D9B84A",
+   "level": "入門",
+   "lead": "携帯の網は、何でできていて、どう変わってきたのか。まず全体の地図を持ちます。",
+   "films": [
+    "core-network-day",
+    "gen-history",
+    "net-skeleton",
+    "what-is-core",
+    "packet-journey",
+    "sunset-3g",
+    "core-4g-to-5g"
+   ]
+  },
+  {
+   "n": 2,
+   "key": "id",
+   "name": "SIMと番号",
+   "sub": "だれの回線か、どの機器かを見分ける",
+   "color": "#5CC3C7",
+   "level": "入門〜基礎",
+   "lead": "網は、番号と鍵で相手を見分けます。SIMの中身と、機器の番号を解剖します。",
+   "films": [
+    "sim-anatomy",
+    "identifiers",
+    "numbering-ledger",
+    "number-journey",
+    "imei-anatomy",
+    "tac-ledger",
+    "imei-network"
+   ]
+  },
+  {
+   "n": 3,
+   "key": "epc",
+   "name": "4Gコア",
+   "sub": "つながるしくみ",
+   "color": "#7FA8F5",
+   "level": "基礎",
+   "lead": "電源を入れてから、データが流れ、走りながら基地局を乗りかえるまで。4Gのコアを一手ずつ。",
+   "films": [
+    "node-roles",
+    "interfaces-4g",
+    "idle-paging",
+    "attach-steps",
+    "bearer-qos",
+    "apn-exit",
+    "handover",
+    "auth-keys",
+    "cup-split"
+   ]
+  },
+  {
+   "n": 4,
+   "key": "5gc",
+   "name": "5Gコア",
+   "sub": "作り直されたコア",
+   "color": "#8FD3A6",
+   "level": "基礎〜実務",
+   "lead": "5Gでは、コアの作りが変わりました。登場人物、つなぎ目、登録、データの通り道、守り方。",
+   "films": [
+    "sbi-core",
+    "nf-roles",
+    "ref-points",
+    "ids-5g",
+    "fiveg-register",
+    "pdu-session",
+    "qos-5g",
+    "states-mobility",
+    "auth-5g",
+    "net-slice",
+    "edge-upf",
+    "interworking",
+    "fiveg-change"
+   ]
+  },
+  {
+   "n": 5,
+   "key": "voice",
+   "name": "音声・SMS・緊急通報",
+   "sub": "声と短い文を運ぶ",
+   "color": "#F0756A",
+   "level": "基礎〜実務",
+   "lead": "データとは別の決まりで動く、声とSMS。そして、失敗が許されない緊急通報。",
+   "films": [
+    "voice-shift",
+    "volte-call",
+    "vonr-fallback",
+    "sms-journey",
+    "sms-routes",
+    "ecall-report",
+    "ecall-service"
+   ]
+  },
+  {
+   "n": 6,
+   "key": "ip",
+   "name": "データ通信とIP",
+   "sub": "クルマからサーバーまで",
+   "color": "#6FC8F0",
+   "level": "基礎〜実務",
+   "lead": "出口、住所、名前、関所。1台のクルマの通信が、相手のサーバーに届き、請求になるまで。",
+   "films": [
+    "ip-basics",
+    "apn-dnn",
+    "ip-pool-dns",
+    "pool-nat-v6",
+    "car-to-server",
+    "filtering",
+    "charging-policy",
+    "packet-to-invoice"
+   ]
+  },
+  {
+   "n": 7,
+   "key": "esim",
+   "name": "eSIMと開通",
+   "sub": "SIMを作り、届け、書きかえる",
+   "color": "#B79CF2",
+   "level": "実務",
+   "lead": "SIMの中身は、だれが作り、どう運ばれ、いつ「開通」と呼べるのか。会社と会社のあいだの仕事。",
+   "films": [
+    "who-does-what",
+    "rsp-three-ways",
+    "profile-anatomy",
+    "who-burns",
+    "io-file",
+    "file-roundtrip",
+    "rsp-routes",
+    "five-states",
+    "cmp-layers",
+    "cmp-limits"
+   ],
+   "extras": [
+    {
+     "href": "../esim-rsp/midnight-esim-kitchen.html",
+     "title": "MIDNIGHT eSIM KITCHEN",
+     "note": "番外編。eSIMができるまでを、深夜の料理番組に見立てた最初の作品です。"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "key": "keep",
+   "name": "つなぎ続ける",
+   "sub": "ローミング・冗長・停波",
+   "color": "#F2A65A",
+   "level": "実務",
+   "lead": "国をまたいでも、装置がこわれても、古い世代が止まっても、つなぎ続けるために。",
+   "films": [
+    "roaming-border",
+    "roam-s8hr-lbo",
+    "node-select",
+    "core-redundancy",
+    "sunset-plan"
+   ]
+  },
+  {
+   "n": 9,
+   "key": "car",
+   "name": "クルマとIoT",
+   "sub": "機器とメーカーの準備",
+   "color": "#C5DD6A",
+   "level": "実務",
+   "lead": "つながる機器を、世に出すまで。省電力、機器との会話、量産の準備、取り決め、点検。",
+   "films": [
+    "iot-practice",
+    "iot-power",
+    "at-commands",
+    "oem-ready",
+    "tcu-ready",
+    "kickoff",
+    "acceptance"
+   ]
+  },
+  {
+   "n": 10,
+   "key": "find",
+   "name": "調べる力",
+   "sub": "観測・切り分け・規格",
+   "color": "#9FB3D9",
+   "level": "実務",
+   "lead": "どこで何が見えるかを知り、ログから怪しい一行を見つけ、規格の文書までたどります。",
+   "films": [
+    "observe",
+    "fault-view",
+    "log-triage",
+    "sms-trouble",
+    "data-trouble",
+    "capstone",
+    "spec-reading",
+    "spec-walk",
+    "standards-map"
+   ]
+  },
+  {
+   "n": 11,
+   "key": "sec",
+   "name": "守る",
+   "sub": "セキュリティ",
+   "color": "#F28FB3",
+   "level": "実務",
+   "lead": "機器、サーバー、網。それぞれの場所で、何を、どう守るか。",
+   "films": [
+    "tcu-security",
+    "tcu-lifecycle",
+    "backend-security",
+    "backend-ops",
+    "mno-security",
+    "security-study"
+   ]
+  },
+  {
+   "n": 12,
+   "key": "pro",
+   "name": "ベテランコーナー",
+   "sub": "設計の判断と落とし穴",
+   "color": "#EFDD9A",
+   "level": "ベテラン",
+   "lead": "通信キャリアで働く人のための、設計の判断と、部門のつなぎ目で落ちるもの。",
+   "films": [
+    "pro-map",
+    "signal-storm",
+    "failover-recovery",
+    "policy-design",
+    "line-lifecycle",
+    "provisioning",
+    "number-pool",
+    "charging-core",
+    "rating-billing",
+    "settlement",
+    "iot-design",
+    "fleet-manners",
+    "esim-ops",
+    "incident-loop",
+    "interconnect",
+    "rules-safety",
+    "tcu-switchover"
+   ]
+  }
+ ],
+ "src": {
+  "gen-history": [
+   "sdv-dojo",
+   "1"
+  ],
+  "net-skeleton": [
+   "sdv-dojo",
+   "2"
+  ],
+  "what-is-core": [
+   "core-network",
+   "ch01"
+  ],
+  "sim-anatomy": [
+   "sdv-dojo",
+   "3"
+  ],
+  "numbering-ledger": [
+   "sdv-dojo",
+   "22"
+  ],
+  "number-journey": [
+   "sdv-dojo",
+   "11"
+  ],
+  "imei-anatomy": [
+   "sdv-dojo",
+   "53"
+  ],
+  "tac-ledger": [
+   "sdv-dojo",
+   "54"
+  ],
+  "imei-network": [
+   "sdv-dojo",
+   "55"
+  ],
+  "interfaces-4g": [
+   "core-network",
+   "ch05"
+  ],
+  "cup-split": [
+   "sdv-dojo",
+   "27"
+  ],
+  "nf-roles": [
+   "core-network",
+   "ch15"
+  ],
+  "ref-points": [
+   "core-network",
+   "ch16"
+  ],
+  "ids-5g": [
+   "core-network",
+   "ch17"
+  ],
+  "pdu-session": [
+   "core-network",
+   "ch19"
+  ],
+  "qos-5g": [
+   "core-network",
+   "ch20"
+  ],
+  "states-mobility": [
+   "core-network",
+   "ch21"
+  ],
+  "auth-5g": [
+   "core-network",
+   "ch22"
+  ],
+  "fiveg-change": [
+   "sdv-dojo",
+   "40"
+  ],
+  "voice-shift": [
+   "sdv-dojo",
+   "5"
+  ],
+  "sms-routes": [
+   "sdv-dojo",
+   "32"
+  ],
+  "ecall-service": [
+   "sdv-dojo",
+   "38"
+  ],
+  "ip-basics": [
+   "sdv-dojo",
+   "28"
+  ],
+  "apn-dnn": [
+   "sdv-dojo",
+   "29"
+  ],
+  "ip-pool-dns": [
+   "sdv-dojo",
+   "13"
+  ],
+  "pool-nat-v6": [
+   "sdv-dojo",
+   "30"
+  ],
+  "car-to-server": [
+   "sdv-dojo",
+   "31"
+  ],
+  "filtering": [
+   "sdv-dojo",
+   "35"
+  ],
+  "packet-to-invoice": [
+   "sdv-dojo",
+   "49"
+  ],
+  "who-does-what": [
+   "sdv-dojo",
+   "21"
+  ],
+  "profile-anatomy": [
+   "sdv-dojo",
+   "9"
+  ],
+  "who-burns": [
+   "sdv-dojo",
+   "23"
+  ],
+  "io-file": [
+   "sdv-dojo",
+   "10"
+  ],
+  "file-roundtrip": [
+   "sdv-dojo",
+   "24"
+  ],
+  "rsp-routes": [
+   "sdv-dojo",
+   "25"
+  ],
+  "five-states": [
+   "sdv-dojo",
+   "26"
+  ],
+  "cmp-layers": [
+   "sdv-dojo",
+   "12"
+  ],
+  "cmp-limits": [
+   "sdv-dojo",
+   "48"
+  ],
+  "roam-s8hr-lbo": [
+   "sdv-dojo",
+   "7"
+  ],
+  "sunset-plan": [
+   "sdv-dojo",
+   "39"
+  ],
+  "iot-practice": [
+   "sdv-dojo",
+   "8"
+  ],
+  "at-commands": [
+   "sdv-dojo",
+   "15"
+  ],
+  "oem-ready": [
+   "sdv-dojo",
+   "36"
+  ],
+  "tcu-ready": [
+   "sdv-dojo",
+   "37"
+  ],
+  "kickoff": [
+   "sdv-dojo",
+   "41"
+  ],
+  "acceptance": [
+   "sdv-dojo",
+   "50"
+  ],
+  "observe": [
+   "sdv-dojo",
+   "17"
+  ],
+  "fault-view": [
+   "core-network",
+   "ch32"
+  ],
+  "log-triage": [
+   "sdv-dojo",
+   "19"
+  ],
+  "sms-trouble": [
+   "sdv-dojo",
+   "33"
+  ],
+  "data-trouble": [
+   "sdv-dojo",
+   "34"
+  ],
+  "capstone": [
+   "sdv-dojo",
+   "52"
+  ],
+  "spec-reading": [
+   "sdv-dojo",
+   "16"
+  ],
+  "spec-walk": [
+   "core-network",
+   "ch33"
+  ],
+  "standards-map": [
+   "sdv-dojo",
+   "51"
+  ],
+  "tcu-security": [
+   "sdv-dojo",
+   "42"
+  ],
+  "tcu-lifecycle": [
+   "sdv-dojo",
+   "43"
+  ],
+  "backend-security": [
+   "sdv-dojo",
+   "44"
+  ],
+  "backend-ops": [
+   "sdv-dojo",
+   "45"
+  ],
+  "mno-security": [
+   "sdv-dojo",
+   "46"
+  ],
+  "security-study": [
+   "sdv-dojo",
+   "47"
+  ]
+ }
+}

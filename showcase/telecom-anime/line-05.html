@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路線5 音声・SMS・緊急通報 — 通しで見るロング版（全4本） | TTJ</title>
+<meta name="description" content="通信 全アニメ化プロジェクトの路線5「音声・SMS・緊急通報」（声と短い文を運ぶ）。4本のアニメーション解説を、順番に 1 本につないだロング版。">
+<style>
+:root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 28px}
+.kicker{color:var(--gold-400);font-size:12px;letter-spacing:.2em;font-weight:700}
+h1{font-size:20px;margin:4px 0 10px;text-wrap:balance}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;cursor:pointer}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,7,14,.45);border:0;color:var(--gold-200);font-size:64px;cursor:pointer}
+.big[hidden]{display:none}
+.scene{min-height:1.5em;margin:10px 2px 2px;color:var(--gold-200);font-weight:700;font-size:14px}
+.cap{min-height:3.4em;margin:0 2px;font-size:18px;line-height:1.6;font-weight:700;text-wrap:pretty}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ctl button{flex:none;min-width:48px;height:44px;border-radius:10px;border:1px solid var(--gold-400);background:transparent;color:var(--gold-200);font-size:16px;font-weight:700;cursor:pointer}
+.ctl button:focus-visible,input:focus-visible{outline:2px solid var(--gold-200);outline-offset:2px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
+.ctl button[aria-pressed]{padding:0 14px;font-size:14px}.ctl button[aria-pressed="false"]{border-color:var(--line);color:var(--ink-dim)}
+.time{font-variant-numeric:tabular-nums;color:var(--ink-dim);font-size:13px;flex:none}
+.mute{margin:10px 2px 0;padding:10px 12px;border:1px solid var(--gold-400);border-radius:10px;color:var(--gold-200);font-size:14px;line-height:1.6;font-weight:700}
+.note{color:var(--ink-dim);font-size:13px;line-height:1.7;margin-top:12px}
+.stage:fullscreen{border:0;border-radius:0;display:flex;align-items:center;background:#000}
+@media (orientation:landscape) and (max-height:520px){h1,.kicker,.note,.mute{display:none}.wrap{padding:6px 10px}.cap{font-size:16px;min-height:1.7em}.scene{display:none}canvas{max-height:68vh;width:auto;margin:0 auto}}
+
+.stage.fsx{position:fixed;inset:0;z-index:9999;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage.fsx canvas{width:100vw;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}
+.fsclose{display:none;position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;border-radius:16px;border:1px solid #2c333d;background:rgba(3,7,14,.45);color:#5f6975;font-size:15px;padding:0;line-height:1;cursor:pointer}
+.stage.fsx .fsclose{display:block}
+@media (orientation:portrait){.stage.fsx canvas{width:min(100vh,177.78vw);width:min(100dvh,177.78vw);max-width:none;max-height:none;flex:none;transform:rotate(90deg)}.stage.fsx .big{transform:rotate(90deg)}}
+
+.embed .kicker,.embed h1,.embed .note,.embed footer,.embed .scene{display:none}
+.embed .wrap{padding:0;max-width:none}
+.embed canvas{max-height:none}
+.embed .cap{font-size:16px;min-height:3.3em;margin-top:8px}
+.embed .mute{font-size:12.5px;padding:7px 10px;margin-top:8px;font-weight:500}
+
+/* 画面の下の細い進みぐあいのバー（通常の画面でも全画面でも、さわって動かせる） */
+.pbar{position:absolute;left:0;right:0;bottom:0;height:22px;z-index:2;cursor:pointer;touch-action:none;opacity:.55;transition:opacity .15s;--p:0%}
+.pbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22)}
+.pbar i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--gold-400)}
+.pbar:hover,.pbar.on{opacity:1}.pbar:hover::before,.pbar.on::before,.pbar:hover i,.pbar.on i{height:8px}
+.stage.fsx .pbar{position:fixed;height:30px;opacity:.38}.stage.fsx .pbar:hover,.stage.fsx .pbar.on{opacity:1}
+@media (orientation:portrait){.stage.fsx .pbar{right:auto;top:0;bottom:0;width:30px;height:auto}.stage.fsx .pbar::before{right:auto;top:0;bottom:0;width:4px;height:auto}.stage.fsx .pbar i{top:0;bottom:auto;width:4px;height:var(--p)}.stage.fsx .pbar.on::before,.stage.fsx .pbar.on i{width:8px}.stage.fsx .pbar.on::before{height:auto}.stage.fsx .pbar.on i{height:var(--p)}}
+/* PC：少し拡大しても、操作の行が画面の中に残るように、絵の高さを控える */
+@media (min-width:900px) and (min-height:521px){canvas{max-height:calc(100vh - 290px);min-height:220px}.ctl{margin-top:6px}.ctl button{height:36px;min-width:42px}input[type=range]{height:28px}}
+.embed .pbar{height:18px}
+
+/* 2回タップの早送り・巻き戻しの表示 */
+.stage{touch-action:manipulation}
+.skip{position:absolute;top:50%;z-index:2;transform:translateY(-50%);padding:10px 16px;border-radius:999px;background:rgba(3,7,14,.72);color:var(--gold-200);font-size:18px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .25s}
+.skip.on{opacity:1}.skip.l{left:8%}.skip.r{right:8%}
+@media (orientation:portrait){.stage.fsx .skip{top:auto;left:50%;right:auto;transform:translateX(-50%) rotate(90deg)}.stage.fsx .skip.l{top:14%}.stage.fsx .skip.r{bottom:14%;top:auto}}
+
+/* 場面の終わりの保持：右下の秒数、字幕の一覧、設定ボタン。全画面では字幕と操作の帯を絵の下端へ重ねる */
+.hl{position:absolute;inset:0;z-index:3;pointer-events:none;container-type:inline-size}
+.stage.fsx .hl{inset:auto;left:50%;top:50%;width:min(100vw,177.78dvh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+@media (orientation:portrait){.stage.fsx .hl{width:min(100dvh,177.78vw);transform:translate(-50%,-50%) rotate(90deg)}}
+.hbot{position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;gap:6px;padding:0 8px;pointer-events:none}
+.hcd{position:relative;align-self:flex-end;display:flex;align-items:center;gap:5px;padding:0 0 0 9px;height:30px;border:1px solid var(--gold-400);border-radius:15px;background:rgba(3,7,14,.78);color:var(--gold-200);font-size:10px;font-weight:700;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.hcd[hidden]{display:none}
+.hcd svg{width:28px;height:28px;flex:none;transform:rotate(-90deg)}
+.hcd circle{fill:none;stroke-width:2.5}.hcd .bg{stroke:rgba(255,255,255,.22)}.hcd .ar{stroke:var(--gold-400);stroke-linecap:round;stroke-dasharray:94.25;transition:stroke-dashoffset .2s linear}
+.hcd b{position:absolute;right:0;top:0;line-height:28px;width:28px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.hcd span{white-space:nowrap}
+.ctl button#hold{padding:0 12px;font-size:13px}.ctl button#hold[data-v="0"]{border-color:var(--line);color:var(--ink-dim)}
+/* 全画面：進行バー(#pbar)と字幕と秒数だけ */
+.stage.fsx .hbot{bottom:30px;padding:0 1.5%}
+/* 一時停止中：三角は小さく、幕は薄く（図と文字を読めるように）。未再生・終了後の大ボタンは従来どおり */
+.big.pz{background:rgba(3,7,14,.15);font-size:40px}
+@media (max-width:600px){.big.pz{font-size:34px}}
+/* 字幕：場面の最初から、その場面の字幕を絵の左上に小さく並べる（右上の場面札の分を空ける）。読み上げ中の1本だけ少し明るい */
+.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 20cqw .55em .7em;font-size:5px;line-height:1.35;font-weight:500;text-align:left;text-wrap:pretty;color:#8f9aa9;background:linear-gradient(rgba(3,7,14,.18),rgba(3,7,14,.1) 65%,rgba(3,7,14,0));text-shadow:0 0 2px #000,0 0 1px #000;pointer-events:none}
+.hl .cap:empty{display:none}
+.hl .hlist{position:relative;max-height:10.8cqw;overflow-y:auto;scrollbar-width:none;font-size:1em}
+.hl.hold .hlist.sc{pointer-events:auto;scrollbar-width:thin}
+.hl .hlist i{font-style:normal;opacity:.55}
+.hl .hlist.sc{-webkit-mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent)}
+.scene{margin:6px 2px 0;min-height:1.3em}
+
+/* 追加の操作（player-x.js）：速さ、場面の一覧、終わったあとの「次は」、ロング版の作品の一覧 */
+.ctl{flex-wrap:wrap}
+.ctl button#spd{padding:0 12px;font-size:13px}.ctl button#spd:not([data-v="1"]){background:rgba(217,184,74,.14)}
+.xl{margin-top:10px}.embed .xl{display:none}
+.scl{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.scl>summary{padding:10px 12px;font-size:14px;font-weight:700;color:var(--gold-200);cursor:pointer}
+.scl ol{list-style:none;margin:0;padding:0 6px 8px}
+.xs,.xf{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:7px 8px;cursor:pointer}
+.xs b,.xf b{flex:none;font-weight:500;font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums;min-width:3.2em}
+.xs:hover,.xf:hover{background:rgba(255,255,255,.06)}.xs.cur{background:rgba(217,184,74,.16);color:var(--gold-200);font-weight:700}
+.segs>li{border-top:1px solid rgba(255,255,255,.07)}.segs>li:first-child{border-top:0}
+.xf{font-weight:700;font-size:15px}.xf i{flex:none;font-style:normal;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;border-radius:50%;border:1px solid var(--gold-400);color:var(--gold-200);font-size:12px}
+.xf span{flex:1}.xf b{min-width:0}
+.segs>li>ol{display:none;padding:0 0 6px 2.4em}.segs>li.cur>ol{display:block}.segs>li.cur>.xf{color:var(--gold-200)}.segs>li.cur>.xf i{background:var(--gold-400);color:#0a1220}
+.xnav{display:flex;gap:10px;margin-bottom:10px}.xnav button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.nx{align-self:flex-end;display:inline-block;max-width:92%;padding:9px 14px;border-radius:999px;border:1px solid var(--gold-400);background:rgba(3,7,14,.86);color:var(--gold-200);font-size:14px;font-weight:700;text-decoration:none;pointer-events:auto;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx[hidden]{display:none}.nx.rs{background:rgba(217,184,74,.92);color:#0a1220}
+
+footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}.nextup{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--ink)}.nextup a{font-size:16px}
+</style></head>
+<body><div class="wrap">
+<div class="kicker">LONG VERSION ・ 路線 5 / 12</div>
+<h1>路線5 音声・SMS・緊急通報。声と短い文を運ぶ — 通しで見る（全4本）</h1>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="skip" id="skip" aria-hidden="true"></div><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="scene" id="scene">&nbsp;</div>
+<div class="cap" id="cap" aria-live="off"></div>
+<div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
+<div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
+<div class="xl" id="xl"></div>
+<p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
+<p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きや全画面にすると読みやすくなります。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。「速さ」で再生の速さを変えられます。絵の下の「場面の一覧」から、好きな場面へ飛べます。これはロング版です。路線の作品を、順番に 1 本につないでいます（作品ごとのしめの場面は短くしてあります）。「作品と場面の一覧」や「前の作品・次の作品」で、好きな所へ飛べます。前に見た位置は、この端末の中に覚えていて、「つづきから」で戻れます。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<footer>
+  <span class="nextup">次の路線：<a href="line-08.html">▶ 路線8 つなぎ続ける（ロング版）</a></span><br>
+  1 本ずつ見る：<a href="../core-network/volte-call.html">▶ VoLTEの通話1本</a>　｜　<a href="../core-network/vonr-fallback.html">▶ 5Gの音声</a>　｜　<a href="../core-network/sms-journey.html">▶ SMSの旅</a>　｜　<a href="../core-network/ecall-report.html">▶ eCallの一報</a><br>
+  <a href="./index.html">路線図（通信 全アニメ化プロジェクト）に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
+  © TTJ
+  <p class="analytics-note" data-analytics-note hidden></p>
+</footer>
+</div>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[];window.FILMX={"id": "line-05", "long": 1, "next": ["line-08.html", "路線8 つなぎ続ける（ロング版）"]};</script>
+<script>
+const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
+const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
+const FONT='"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const out=t=>1-Math.pow(1-clamp(t),3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const win=(t,a,b,f=.35)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b));
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+function txt(s,px,py,size,col,o={}){x.save();x.font=`${o.w||500} ${size}px ${FONT}`;x.textAlign=o.al||'center';x.textBaseline=o.bl||'middle';x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function tw(s,size,w=500){x.save();x.font=`${w} ${size}px ${FONT}`;const m=x.measureText(s).width;x.restore();return m}
+function rr(px,py,w,h,r,o={}){x.save();x.globalAlpha*=(o.a??1);x.beginPath();x.roundRect(px,py,w,h,r);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||20}if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.shadowBlur=o.glow?(o.blur||20):0;if(o.dash)x.setLineDash(o.dash);x.strokeStyle=o.stroke;x.lineWidth=o.lw||2;x.stroke()}x.restore()}
+function line(x1,y1,x2,y2,col,lw=2,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore()}
+function circ(px,py,r,col,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.beginPath();x.arc(px,py,r,0,7);if(o.stroke){x.strokeStyle=col;x.lineWidth=o.lw||2;x.stroke()}else{x.fillStyle=col;x.fill()}x.restore()}
+function pill(s,px,py,col,o={}){const size=o.size||18,w=tw(s,size,o.w||700)+26,h=size+16;rr(px-w/2,py-h/2,w,h,h/2,{fill:o.fill||'rgba(6,12,24,.88)',stroke:col,lw:2,a:o.a??1,glow:o.glow});txt(s,px,py+1,size,o.tc||col,{w:o.w||700,a:o.a??1})}
+function along(pts,p){p=clamp(p);let L=0,segs=[];for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);L+=d}let d=p*L;for(let i=0;i<segs.length;i++){if(d<=segs[i]||i===segs.length-1){const f=segs[i]?clamp(d/segs[i]):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=segs[i]}return pts[pts.length-1]}
+function path(pts,p,col,lw,o={}){if(p<=0)return;x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);const N=60;for(let i=1;i<=N*p;i++){const q=along(pts,i/N);x.lineTo(q[0],q[1])}const e=along(pts,p);x.lineTo(e[0],e[1]);x.stroke();x.restore()}
+function packet(pts,p,label,col,o={}){if(p<=0||p>=1)return;const q=along(pts,ease(p));circ(q[0],q[1],9,col,{glow:col,blur:22});circ(q[0],q[1],4,'#fff');if(label)pill(label,q[0],q[1]-34,col,{size:o.size||17})}
+function check(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.22;x.lineCap='round';x.lineJoin='round';x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.moveTo(px-s*.5,py);x.lineTo(px-s*.12,py+s*.38);x.lineTo(px+s*.55,py-s*.42);x.stroke();x.restore()}
+function chip(px,py,s,o={}){const a=o.a??1,on=o.on??1;x.save();x.globalAlpha*=a;const g=x.createLinearGradient(px-s/2,py-s/2,px+s/2,py+s/2);if(on>.5){g.addColorStop(0,'#F4E3A6');g.addColorStop(1,'#B98F22')}else{g.addColorStop(0,'#6b7280');g.addColorStop(1,'#3d4450')}x.beginPath();x.roundRect(px-s/2,py-s/2,s,s,s*.16);if(on>.5&&o.glow!==false){x.shadowColor=GOLD;x.shadowBlur=o.blur||16}x.fillStyle=g;x.fill();x.shadowBlur=0;x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=Math.max(1,s*.035);x.beginPath();x.roundRect(px-s*.2,py-s*.2,s*.4,s*.4,s*.06);x.moveTo(px-s/2,py);x.lineTo(px-s*.2,py);x.moveTo(px+s*.2,py);x.lineTo(px+s/2,py);x.moveTo(px,py-s/2);x.lineTo(px,py-s*.2);x.moveTo(px,py+s*.2);x.lineTo(px,py+s/2);x.stroke();x.restore()}
+function keyIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px-s*.35,py,s*.26,0,7);x.moveTo(px-s*.09,py);x.lineTo(px+s*.6,py);x.moveTo(px+s*.38,py);x.lineTo(px+s*.38,py+s*.24);x.moveTo(px+s*.58,py);x.lineTo(px+s*.58,py+s*.18);x.stroke();x.restore()}
+function lockIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.fillStyle=col;x.strokeStyle=col;x.lineWidth=s*.16;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.roundRect(px-s*.42,py-s*.08,s*.84,s*.6,s*.1);x.fill();x.beginPath();x.arc(px,py-s*.1,s*.26,Math.PI,0);x.stroke();x.restore()}
+function steam(px,py,u,n=14,k=1){for(let i=0;i<n;i++){const life=(u*.33+rnd(i*3.1))%1,xx=px+(rnd(i+9)-.5)*60*k+Math.sin(life*6+i)*14,yy=py-life*170*k;circ(xx,yy,(10+life*28)*k,'#fff',{a:(1-life)*.13})}}
+
+// ---------- backgrounds ----------
+function bgKitchen(dim=1){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070b14');g.addColorStop(1,'#0d0a08');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.055;x.strokeStyle='#fff';x.lineWidth=1;for(let i=0;i<=W;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,520);x.stroke()}for(let j=0;j<=520;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore();
+  for(const lx of[320,640,960]){x.save();const cg=x.createLinearGradient(0,90,0,520);cg.addColorStop(0,`rgba(239,221,154,${.2*dim})`);cg.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=cg;x.beginPath();x.moveTo(lx-22,92);x.lineTo(lx+22,92);x.lineTo(lx+200,520);x.lineTo(lx-200,520);x.closePath();x.fill();x.restore();line(lx,0,lx,70,'#555',2);x.fillStyle='#2a2f3a';x.beginPath();x.moveTo(lx-28,92);x.lineTo(lx-12,68);x.lineTo(lx+12,68);x.lineTo(lx+28,92);x.closePath();x.fill();circ(lx,94,7,GOLD2,{glow:GOLD2,a:dim})}
+  const c2=x.createLinearGradient(0,520,0,H);c2.addColorStop(0,'#2b2118');c2.addColorStop(1,'#0c0907');x.fillStyle=c2;x.fillRect(0,520,W,200);line(0,520,W,520,'rgba(217,184,74,.6)',2)}
+function bgRoad(t){const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,'#04070f');g.addColorStop(1,'#0c1a33');x.fillStyle=g;x.fillRect(0,0,W,540);
+  for(let i=0;i<70;i++){const sx=rnd(i)*W,sy=rnd(i+50)*380,tw_=.35+.65*Math.abs(Math.sin(t*1.3+i));circ(sx,sy,rnd(i+7)*1.6+.4,'#dfe8ff',{a:tw_*.8})}
+  for(let i=0;i<26;i++){const bx=i*52-10,bh=30+rnd(i+200)*95;x.fillStyle='#091322';x.fillRect(bx,540-bh,46,bh);for(let k=0;k<3;k++){if(rnd(i*7+k)>.55){x.fillStyle='rgba(239,221,154,.35)';x.fillRect(bx+8+k*12,540-bh+10+rnd(i+k)*(bh-24),5,5)}}}
+  {const m=x.createRadialGradient(1120,120,10,1120,120,120);m.addColorStop(0,'rgba(239,221,154,.35)');m.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=m;x.fillRect(980,0,300,260);circ(1120,120,26,'#EFE3B8',{glow:GOLD2,blur:30});circ(1110,112,26,'#0a1428');const q=(t*.21)%1;if(q<.25){const k=q/.25;line(200+k*500,60+k*120,140+k*500,46+k*120,'#fff',2,{a:(1-k)*.8,glow:'#fff'})}}x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);
+  const off=(t*170)%90;for(let i=-1;i<16;i++){line(i*90-off,592,i*90-off+46,592,'rgba(245,241,227,.28)',4)}}
+
+// ---------- part 2 stage ----------
+const A=[262,404],T=[610,292];
+function car(cx,gy,o={}){const l=o.lights??0,a=o.a??1;x.save();x.globalAlpha*=a;
+  if(l>0){const g=x.createLinearGradient(cx+158,0,cx+430,0);g.addColorStop(0,`rgba(239,221,154,${.5*l})`);g.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx+156,gy-62);x.lineTo(cx+430,gy-96);x.lineTo(cx+430,gy-6);x.lineTo(cx+156,gy-48);x.closePath();x.fill()}
+  x.beginPath();x.moveTo(cx-150,gy-28);x.lineTo(cx-150,gy-64);x.quadraticCurveTo(cx-146,gy-80,cx-112,gy-84);x.lineTo(cx-74,gy-88);x.quadraticCurveTo(cx-42,gy-130,cx+8,gy-132);x.lineTo(cx+56,gy-130);x.quadraticCurveTo(cx+98,gy-122,cx+120,gy-86);x.quadraticCurveTo(cx+154,gy-80,cx+160,gy-56);x.lineTo(cx+160,gy-28);x.closePath();
+  const bg=x.createLinearGradient(0,gy-132,0,gy-28);bg.addColorStop(0,'#1d3458');bg.addColorStop(1,'#0c1830');x.fillStyle=bg;x.fill();x.strokeStyle=o.sos?RED:'rgba(127,168,245,.9)';x.lineWidth=2.5;x.shadowColor=o.sos?RED:BLUE;x.shadowBlur=12;x.stroke();x.shadowBlur=0;
+  x.fillStyle='rgba(143,176,234,.22)';x.beginPath();x.moveTo(cx-62,gy-90);x.quadraticCurveTo(cx-36,gy-122,cx+6,gy-123);x.lineTo(cx+6,gy-90);x.closePath();x.fill();x.beginPath();x.moveTo(cx+16,gy-123);x.lineTo(cx+52,gy-121);x.quadraticCurveTo(cx+88,gy-114,cx+106,gy-90);x.lineTo(cx+16,gy-90);x.closePath();x.fill();
+  for(const wx of[cx-92,cx+96]){circ(wx,gy-26,27,'#05080e');circ(wx,gy-26,27,'rgba(147,160,181,.8)',{stroke:1,lw:3});circ(wx,gy-26,10,'#39424f')}
+  circ(cx+154,gy-56,6,l>0?GOLD2:'#39424f',l>0?{glow:GOLD2,blur:24}:{});
+  const ax=cx+12,ay=gy-136;line(ax,ay+6,ax,ay-18,'rgba(245,241,227,.9)',3);circ(ax,ay-20,4,o.sos?RED:TEAL,{glow:o.sos?RED:TEAL});
+  x.restore();if(o.chip!==false)chip(cx+4,gy-62,34,{a:a*(o.chipA??1)})}
+function tower(px,gy,h,label,o={}){const a=o.a??1,col=o.col||TEAL,top=gy-h;x.save();x.globalAlpha*=a;x.strokeStyle='rgba(200,214,235,.85)';x.lineWidth=2.5;x.beginPath();x.moveTo(px-26,gy);x.lineTo(px,top);x.lineTo(px+26,gy);for(let i=1;i<5;i++){const yy=gy-h*i/5,ww=26*(1-i/5);x.moveTo(px-ww,yy);x.lineTo(px+ww*(1-1/(5-i+1))*0+ww,yy)}x.stroke();x.restore();
+  for(const s of[-1,1])rr(px+s*14-5,top+4,10,30,3,{fill:col,a:a*(o.on??1),glow:col});circ(px,top,5,col,{glow:col,a:a*(o.on??1)});
+  if(label)txt(label,px,gy+22,17,o.lc||DIM,{a,w:700})}
+function waves(from,to,t,col,a=1,n=3){const ang=Math.atan2(from[1]-to[1],from[0]-to[0]),D=Math.hypot(from[0]-to[0],from[1]-to[1]);for(let i=0;i<n;i++){const p=((t*.55)+i/n)%1,r=20+p*(D-30);x.save();x.globalAlpha*=a*(1-p)*.85;x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(to[0],to[1],r,ang-.36,ang+.36);x.stroke();x.restore()}}
+function box(px,py,w,h,label,col,o={}){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.9)',stroke:col,lw:2.5,a:o.a??1,glow:o.glow?col:null});if(label)txt(label,px+w/2,py+(o.ly??h/2),o.size||20,o.tc||INK,{w:700,a:o.a??1});if(o.sub)txt(o.sub,px+w/2,py+h/2+20,15,DIM,{a:o.a??1})}
+function stage2(t,o={}){const a=o.a??1;car(250,540,Object.assign({a},o.car||{}));tower(T[0],540,248,o.tl??'基地局（LTE）',Object.assign({a},o.tw||{}));if(o.link!==false)line(T[0]+6,T[1]+40,900,420,o.linkCol||'rgba(147,160,181,.5)',3,{a,dash:[2,9]})}
+function fade(u,d,f=.45){return Math.min(seg(u,0,f),1-seg(u,d-f,d))}
+
+function bgPlant(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060d1c');g.addColorStop(1,'#0a1526');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.globalAlpha=.07;x.strokeStyle='#7FA8F5';x.lineWidth=1;const o=(t*20)%64;for(let i=-64;i<=W;i+=64){x.beginPath();x.moveTo(i+o,0);x.lineTo(i+o,H);x.stroke()}for(let j=0;j<=H;j+=64){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore()}
+
+// ---------- film API ----------
+const SC=[],CAP=[],EV=[],CH=[];let _T=0;
+const MOOD={warm:[146.8,174.6,261.6,329.6],road:[110,164.8,246.9,261.6],tense:[82.4,164.8,174.6,246.9],bright:[130.8,196,329.6,392],cool:[123.5,185,246.9,293.7],deep:[98,146.8,220,293.7]};
+function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag,_NH]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
+function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s,_SAY])}
+function ev(a,n){const c=SC[SC.length-1];EV.push([c[0]+a,n])}
+// ---------- 複数の作品を 1 本につなぐ（ロング版。build.py --long が使う）----------
+// film(meta, fn)：fn の中で 1 作品ぶんの scene/cap/ev を呼ぶ。作品ごとの「読みかえ」を字幕に持たせ、
+// しめの場面（endcard）は 6 秒に切りつめ、作品の区切り（SEG）を記録する。_NH=1 の間に作った場面は、場面末で止めない。
+const SEG=[];let _NH=0,_SAY=null;
+function film(meta,fn){const t0=_T;if(typeof LONG!=='undefined'&&LONG.card){_NH=1;LONG.card(meta,SEG.length);_NH=0}
+  const t1=_T,i1=SC.length;_SAY=meta.say||[];fn();_SAY=null;
+  const L=SC[SC.length-1];if(SC.length>i1&&L[1]-L[0]>6&&/endcard\(/.test(String(L[2]))){const e=L[0]+6;L[1]=e;_T=e;
+    for(let k=CAP.length-1;k>=0;k--){if(CAP[k][0]>=e-.5)CAP.splice(k,1);else if(CAP[k][1]>e)CAP[k][1]=e}
+    for(let k=EV.length-1;k>=0;k--)if(EV[k][0]>=e)EV.splice(k,1)}
+  SEG.push([t0,_T,meta.slug,meta.short,t1])}
+// ---------- extra helpers ----------
+function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,k){const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(k))).join(',')+')'}
+const SKY=[[0,'#141c3a','#b5694f'],[.35,'#12325e','#2f6ea6'],[.7,'#2a1f4d','#c46a45'],[1,'#04070f','#0c1a33']];
+function bgSky(t,k,speed=170){k=clamp(k);let i=0;while(i<SKY.length-2&&k>SKY[i+1][0])i++;const A=SKY[i],B=SKY[i+1],f=(k-A[0])/(B[0]-A[0]);
+  const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,mix(A[1],B[1],f));g.addColorStop(1,mix(A[2],B[2],f));x.fillStyle=g;x.fillRect(0,0,W,540);
+  const st=Math.max(clamp((k-.8)/.2),clamp((.12-k)/.12)*.5);if(st>0)for(let n=0;n<70;n++)circ(rnd(n)*W,rnd(n+50)*380,rnd(n+7)*1.6+.4,'#dfe8ff',{a:st*(.35+.65*Math.abs(Math.sin(t*1.3+n)))*.8});
+  if(k<.78){const q=k/.78,sx=150+q*980,sy=470-250*Math.sin(Math.PI*q);const m=x.createRadialGradient(sx,sy,8,sx,sy,130);m.addColorStop(0,'rgba(255,224,150,.5)');m.addColorStop(1,'rgba(255,224,150,0)');x.fillStyle=m;x.fillRect(sx-130,sy-130,260,260);circ(sx,sy,24,'#FFE9B0',{glow:'#FFD77A',blur:30})}
+  else{const a=clamp((k-.8)/.15);circ(1120,250,22,'#EFE3B8',{glow:GOLD2,blur:30,a});circ(1111,243,22,mix('#2a1f4d','#070d1c',a),{a})}
+  const off2=(t*speed*.25)%52;for(let n=-1;n<27;n++){const bx=n*52-off2,bh=30+rnd(((n+Math.floor(t*speed*.25/52))%400+400)%400+200)*95;x.fillStyle=mix('#0d1c33','#091322',k);x.fillRect(bx,540-bh,46,bh)}
+  x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);const off=(t*speed)%90;for(let n=-1;n<16;n++)line(n*90-off,592,n*90-off+46,592,'rgba(245,241,227,.28)',4)}
+function ant(cx){return[cx+12,384]}
+function pipe(pts,p,col,o={}){const a=o.a??1;if(o.dim){path(pts,p,col,2.5,{a:a*.5,dash:[4,10]});return}path(pts,p,col,18,{a:a*.22});path(pts,p,col,3,{a,glow:col,dash:o.flow?[12,8]:null,off:o.flow?-o.flow*60:0})}
+function banner(s,col,a,y=250,size=32){if(a<=0)return;const w=tw(s,size,900)+90;rr(640-w/2,y-42,w,84,42,{fill:'rgba(6,12,24,.94)',stroke:col,lw:3,a,glow:col,blur:26});txt(s,640,y+1,size,col,{w:900,a})}
+function arrow(x1,y1,x2,y2,col,o={}){const a=o.a??1,an=Math.atan2(y2-y1,x2-x1),h=o.h||12;line(x1,y1,x2,y2,col,o.lw||3,{a,glow:o.glow?col:null,dash:o.dash,off:o.off});line(x2,y2,x2-Math.cos(an-.45)*h,y2-Math.sin(an-.45)*h,col,o.lw||3,{a});line(x2,y2,x2-Math.cos(an+.45)*h,y2-Math.sin(an+.45)*h,col,o.lw||3,{a})}
+function ring(px,py,r,col,a,lw=3){if(a>0)circ(px,py,r,col,{stroke:1,lw,a,glow:col})}
+function meter(px,py,label,v,on){for(let i=0;i<4;i++){const h=8+i*7,lit=v>i/4+.02;rr(px+i*9,py-h,6,h,2,{fill:lit?(on?GREEN:DIM):'#253044'})}txt(label,px+16,py+14,14,on?GREEN:DIM,{w:900})}
+function zz(px,py,u,a=1){for(let i=0;i<3;i++){const p=((u*.4)+i/3)%1;txt('z',px+p*46,py-p*70,20+p*18,DIM,{a:(1-p)*a,w:900})}}
+function title(main,sub,a,o={}){txt(o.k||'',640,o.y?o.y-78:162,24,o.kc||GOLD,{w:700,a,glow:o.kc||GOLD});txt(main,640,o.y||240,o.size||72,INK,{w:900,a,glow:BLUE,blur:30});txt(sub,640,(o.y||240)+70,26,GOLD2,{w:700,a})}
+function endcard(u,t,main,sub){const g=x.createRadialGradient(640,330,40,640,330,720);g.addColorStop(0,'#0f2140');g.addColorStop(1,'#04070f');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<60;i++)circ(rnd(i)*W,rnd(i+50)*H,rnd(i+7)*1.5+.4,'#dfe8ff',{a:(.3+.6*Math.abs(Math.sin(t+i)))*.7});txt(main,640,300,56,INK,{w:900,a:seg(u,.4,1.4),glow:BLUE,blur:26});txt(sub,640,376,26,GOLD2,{w:700,a:seg(u,1.2,2.2)});txt('TTJ',640,640,22,GOLD,{w:900,a:seg(u,2,3)})}
+// ---------- shared pictograms (added for later films) ----------
+function person(px,py,label,col,a=1){circ(px,py-34,18,col,{stroke:1,lw:3,a,glow:col});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px,py+26,34,Math.PI*1.12,Math.PI*1.88);x.stroke();x.restore();if(label)txt(label,px,py+44,18,INK,{w:900,a})}
+function coins(px,py,n,col,a=1){for(let i=0;i<n;i++){x.save();x.globalAlpha*=a;x.fillStyle='rgba(8,16,30,.95)';x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=8;x.beginPath();x.ellipse(px,py-i*9,24,9,0,0,7);x.fill();x.stroke();x.restore()}}
+function bank(px,py,label,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(px-64,py-30);x.lineTo(px,py-66);x.lineTo(px+64,py-30);x.closePath();x.stroke();x.strokeRect(px-60,py+30,120,12);for(let i=0;i<4;i++)x.strokeRect(px-48+i*30,py-24,10,50);x.restore();if(label)txt(label,px,py+64,18,INK,{w:900,a})}
+function axes(x0,y0,w,h,xl,yl,a=1){line(x0,y0,x0,y0-h,DIM,2,{a});line(x0,y0,x0+w,y0,DIM,2,{a});if(xl)txt(xl,x0+w+8,y0-14,15,DIM,{al:'right',w:700,a});if(yl)txt(yl,x0-8,y0-h-16,15,DIM,{al:'left',w:700,a})}
+function curve(fn,x0,x1,col,a=1,lw=4,n=60){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=12;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const px=x0+(x1-x0)*i/n,py=fn(px);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+function card(px,py,w,h,col,a=1,glow=1){rr(px,py,w,h,16,{fill:'rgba(8,16,30,.94)',stroke:col,lw:3,a,glow:glow?col:null,blur:14})}
+function big(s,px,py,size,col,a=1){txt(s,px,py,size,col,{w:900,a,glow:col,blur:20})}
+// ---------- motherboard (PC films) ----------
+const MB={sock:[560,190,130,130],mem:[730,160,120,210],m2:[540,360,190,30],pcie:[470,430,330,26],p24:[862,220,22,110],p8:[470,126,90,22],io:[436,150,26,180],chip:[760,470,70,70]};
+const MBN={sock:'CPUソケット',mem:'メモリスロット',m2:'M.2 スロット',pcie:'拡張スロット',p24:'電源 24ピン',p8:'CPU用電源',io:'背面の端子',chip:'チップセット'};
+function mobo(t,hl,o={}){const a0=o.a??1;rr(430,110,460,480,10,{fill:'#0d2622',stroke:GREEN,lw:3,a:a0});for(let i=0;i<9;i++)line(450+i*50,120,450+i*50,580,'rgba(143,211,166,.08)',1,{a:a0});
+  for(const k in MB){const r=MB[k],on=hl===k||hl==='all',a=a0*(!hl||on?1:.4),c=on?GOLD:'#8793a8',f=o.fill&&o.fill[k];
+    if(k==='mem'){for(let i=0;i<4;i++){rr(r[0]+i*30,r[1],18,r[3],3,{fill:f&&i%2===1?TEAL:'rgba(8,16,30,.95)',stroke:on?GOLD:'#8793a8',lw:2.5,a,glow:on?GOLD:null})}}
+    else rr(r[0],r[1],r[2],r[3],k==='sock'?8:4,{fill:f?f:'rgba(8,16,30,.95)',stroke:c,lw:on?3.5:2.5,a,glow:on?GOLD:null});
+    if(k==='sock'&&!f)for(let i=0;i<6;i++)for(let j=0;j<6;j++)circ(r[0]+20+i*18,r[1]+20+j*18,2,'#8793a8',{a:a*.7})}}
+function mlabel(k,sub,px,py,a=1){pill(MBN[k]+(sub?'：'+sub:''),px,py,GOLD,{a,size:18})}
+function G4(u,C,foot,fc){C.forEach((c,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=100+(i%2)*560,py=150+Math.floor(i/2)*190;card(px,py,520,160,c[2],a);txt(c[0],px+36,py+60,26,c[2],{al:'left',w:900,a});txt(c[1],px+36,py+110,17,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,600,24,INK,{w:900,a:seg(u,9,9.8),glow:fc||GOLD})}
+function R3(u,C,foot,fc,o={}){const st=o.step||2.6,n=C.length,hh=n>3?104:116,gp=n>3?122:140,y0=n>3?110:130;C.forEach((c,i)=>{const a=out(seg(u,.6+i*st,1.4+i*st));card(160,y0+i*gp,960,hh,c[2],a,0);txt(c[0],200,y0+hh*.36+i*gp,n>3?23:26,c[2],{al:'left',w:900,a});txt(c[1],200,y0+hh*.72+i*gp,n>3?16:18,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,n>3?630:600,24,INK,{w:900,a:seg(u,.6+n*st,1.4+n*st),glow:fc||GOLD})}
+function S4(u,S,foot,fc){S.forEach((s,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=70+i*295;card(px,200,265,260,s[3],a);txt(String(i+1),px+34,240,26,s[3],{w:900,a});txt(s[0],px+132,310,25,INK,{w:900,a});txt(s[1],px+132,370,16,s[3],{w:700,a});txt(s[2]||'',px+132,396,16,s[3],{w:700,a});if(i<3)arrow(px+268,330,px+292,330,DIM,{a,lw:4})});if(foot)txt(foot,640,560,22,INK,{w:900,a:seg(u,9.4,10.2),glow:fc||GOLD})}
+
+// ---------- ロング版（路線を通しで見る）の幕間：路線の案内、駅の札、終点 ----------
+// build.py --long が、LONG.init({...}) → LONG.open() → film(...)×本数 → LONG.close() の順に呼ぶ。
+const LONG={init(o){Object.assign(this,o);this.tag=['路線'+o.n+' ・ ロング版',o.color]},
+ bg(t){bgPlant(t);const g=x.createRadialGradient(640,330,120,640,330,760);g.addColorStop(0,'rgba(4,7,15,0)');g.addColorStop(1,'rgba(4,7,15,.82)');x.fillStyle=g;x.fillRect(0,0,W,H)},
+ // 駅の並び。cur＝いまの駅（-1 なら全部うすく）、k＝列車が前の駅からいまの駅へ進んだ割合、lit＝明るくする駅の数
+ rail(cur,k,a,lit){const F=this.films,n=F.length,x0=150,x1=1130,y=520,dx=n>1?(x1-x0)/(n-1):0,c=this.color;
+  line(x0,y,x1,y,'rgba(147,160,181,.3)',6,{a});const lim=lit!=null?lit-1:cur-1+ease(clamp(k));
+  if(lim>0)line(x0,y,x0+dx*Math.min(n-1,lim),y,c,6,{a,glow:c});
+  for(let i=0;i<n;i++){const px=x0+dx*i,on=i<=lim+.001,me=i===cur&&k>=.98,r=me?14:9;circ(px,y,r,on?c:'#0b1424',{a});circ(px,y,r,on?c:'rgba(147,160,181,.75)',{stroke:1,lw:3,a,glow:me?c:null});
+   txt(String(i+1),px,y+36,n>12?14:16,me?INK:DIM,{w:700,a})}
+  if(cur>=0&&lit==null){const tx=x0+dx*Math.max(0,cur-1+ease(clamp(k)));rr(tx-26,y-46,52,24,8,{fill:c,a,glow:c,blur:16});for(let i=0;i<3;i++)rr(tx-19+i*14,y-41,9,9,2,{fill:'rgba(6,12,24,.85)',a})}},
+ open(){const L=this,n=L.films.length;
+  scene(9,'路線'+L.n+' '+L.name,L.tag,(u,d,t)=>{L.bg(t);const a=seg(u,.3,1);
+   txt('通信 全アニメ化プロジェクト',640,120,24,GOLD,{w:700,a,glow:GOLD});
+   txt('路線 '+L.n,640,196,34,L.color,{w:900,a:seg(u,.6,1.3),glow:L.color});
+   txt(L.name,640,280,76,INK,{w:900,a:seg(u,.9,1.7),glow:BLUE,blur:30});
+   txt(L.sub,640,360,28,GOLD2,{w:700,a:seg(u,1.6,2.4)});
+   L.rail(-1,0,seg(u,2.2,3),clamp((u-3)/3.2)*n);
+   pill('全 '+n+' 本 ・ 通しで およそ '+Math.max(1,Math.round(DUR/60))+' 分',640,620,L.color,{a:seg(u,5.6,6.3),size:22})},'bright');
+  cap(.6,8.4,'路線'+L.n+'、'+L.name+'。'+L.sub+'。全部で'+n+'本を、通しで見ていきます。');ev(.6,'start');ev(5.6,'ok')},
+ card(m,i){const L=this,n=L.films.length;
+  scene(4.6,'第'+(i+1)+'駅　'+m.short,L.tag,(u,d,t)=>{L.bg(t);
+   txt('路線'+L.n+'　'+L.name,640,120,22,L.color,{w:700,a:seg(u,.2,.8),glow:L.color});
+   txt('第 '+(i+1)+' 駅',640,212,40,GOLD2,{w:900,a:seg(u,.3,.9)});
+   const z=tw(m.short,68,900)>1060?Math.floor(68*1060/tw(m.short,68,900)):68;txt(m.short,640,304,z,INK,{w:900,a:seg(u,.5,1.2),glow:BLUE,blur:26});
+   if(m.sub){const z2=tw(m.sub,26,700)>1080?Math.floor(26*1080/tw(m.sub,26,700)):26;txt(m.sub,640,382,z2,GOLD2,{w:700,a:seg(u,1,1.7)})}
+   L.rail(i,seg(u,.4,2.4),seg(u,.2,.9))},'bright');
+  cap(.4,4.3,'第'+(i+1)+'駅。'+m.short+'。');ev(.4,'ping');ev(2.4,'blip')},
+ close(){const L=this,n=L.films.length;
+  scene(11,'路線'+L.n+' 終点',L.tag,(u,d,t)=>{L.bg(t);
+   txt('路線'+L.n+'　'+L.name,640,150,26,L.color,{w:700,a:seg(u,.3,1),glow:L.color});
+   txt('終点です。おつかれさまでした',640,250,52,INK,{w:900,a:seg(u,.6,1.5),glow:BLUE,blur:26});
+   L.rail(-1,0,seg(u,.8,1.6),n);
+   if(L.nextName){txt('次の路線',640,372,22,DIM,{w:700,a:seg(u,2.4,3.1)});txt(L.nextName,640,420,34,GOLD2,{w:900,a:seg(u,2.6,3.4)})}
+   else txt('全 12 路線、ここまでです',640,404,30,GOLD2,{w:900,a:seg(u,2.4,3.2)});
+   txt('TTJ',640,650,22,GOLD,{w:900,a:seg(u,3.4,4.2)})},'bright');
+  cap(.6,10,'路線'+L.n+'、'+L.name+'は、ここまでです。'+(L.nextName?'次は、'+L.nextName.replace('　','、')+'です。':'全部の路線を、走りきりました。'));ev(.6,'big')}};
+
+LONG.init({"n": 5, "name": "音声・SMS・緊急通報", "sub": "声と短い文を運ぶ", "color": "#F0756A", "films": [{"slug": "volte-call", "short": "VoLTEの通話1本"}, {"slug": "vonr-fallback", "short": "5Gの音声"}, {"slug": "sms-journey", "short": "SMSの旅"}, {"slug": "ecall-report", "short": "eCallの一報"}], "nextName": "路線8　つなぎ続ける"});
+LONG.open();
+film({"slug": "volte-call", "short": "VoLTEの通話1本", "sub": "電話がつながるまでの数秒間", "say": [["INVITE", "インバイト"], ["BYE", "バイ"], ["OK", "オーケー"], ["20ミリ秒", "にじゅうミリびょう"]]},function(){
+const TAGC=['ONE VoLTE CALL',GOLD];
+const XA=120,XTA=300,XIA=520,XIB=760,XTB=980,XB=1160,YS=300,YV=440;
+function mini(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:1},o));x.restore()}
+function phone(px,py,ring,a=1){const sh=ring?Math.sin(ring*40)*5:0;rr(px-26+sh,py-48,52,96,10,{fill:'rgba(8,16,30,.95)',stroke:ring?GOLD:INK,lw:3,a,glow:ring?GOLD:null});rr(px-18+sh,py-36,36,60,3,{fill:ring?'#3a2d08':'#111c30',a});circ(px+sh,py+36,4,DIM,{a})}
+function stageC(t,o={}){bgPlant(t);const hl=o.hl||{},A=k=>hl[k]===0?.4:1;line(60,520,400,520,'rgba(92,195,199,.4)',2);line(880,520,1220,520,'rgba(92,195,199,.4)',2);
+  mini(XA,520,.5,{a:A('a')});txt('かける側',XA,546,17,INK,{w:900});tower(XTA,520,150,'',{a:A('ta')});tower(XTB,520,150,'',{a:A('tb'),on:o.tbOn??1});phone(XB,470,o.ring||0);txt('受ける側',XB,546,17,INK,{w:900});
+  box(XIA-100,190,200,80,'IMS',GOLD,{ly:30,sub:'かける側の網',size:24,glow:!!hl.ia});box(XIB-100,190,200,80,'IMS',TEAL,{ly:30,sub:'受ける側の網',size:24,glow:!!hl.ib});line(XIA+100,230,XIB-100,230,DIM,2,{dash:[4,8]});
+  line(XTA,370,XIA-100,250,DIM,2,{dash:[4,8]});line(XTB,370,XIB+100,250,DIM,2,{dash:[4,8]})}
+const SA=[[126,442],[XTA,370],[XIA-100,250]],SM=[[XIA+100,230],[XIB-100,230]],SB=[[XIB+100,250],[XTB,370],[XB,420]],FWD=SA.concat(SM,SB),BCK=[...FWD].reverse();
+function msg(pts,p,label,col){if(p<=0||p>=1)return;const q=along(pts,ease(p));rr(q[0]-20,q[1]-14,40,28,5,{fill:'#1c2431',stroke:col,lw:2.5,glow:col});x.save();x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(q[0]-20,q[1]-14);x.lineTo(q[0],q[1]+2);x.lineTo(q[0]+20,q[1]-14);x.stroke();x.restore();if(label)pill(label,q[0],q[1]-38,col,{size:16})}
+function voice(t,a,two=1){const P=[[126,442],[XTA,370],[XTA+40,YV+60],[XTB-40,YV+60],[XTB,370],[XB,420]];path(P,1,GOLD,16,{a:a*.2});path(P,1,GOLD,3,{a,glow:GOLD});if(a>=1)for(let i=0;i<10;i++){const p=((t*.3)+i/10)%1;const q=along(P,i%2&&two?1-p:p);circ(q[0],q[1],5,i%2&&two?TEAL:GOLD2,{glow:GOLD})}}
+
+scene(6,'',TAGC,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);for(let i=0;i<3;i++){const k=((t*.5)+i/3)%1;ring(640,500,30+k*120,GOLD,(1-k)*a*.8)}phone(640,500,t,a);title('VoLTEの通話1本','電話がつながるまでの数秒間',a,{y:220,size:84})},'cool');
+cap(1,5.6,'番号を押してから、相手が出るまで。その数秒のあいだに、網の中では何が起きているのか。');ev(.6,'ping');ev(1.6,'ping');
+
+scene(13,'前提 ＝ IMSに登録してある',TAGC,(u,d,t)=>{stageC(t,{hl:{ia:1,ib:1}});const a=seg(u,1,1.6);path(SA,1,TEAL,3,{a,dash:[8,8],off:-u*40});path([...SB].reverse(),1,TEAL,3,{a,dash:[8,8],off:-u*40});check(XIA,150,30,GREEN,seg(u,2.6,3.2));check(XIB,150,30,GREEN,seg(u,3.4,4));
+  pill('合図を送るための道は、いつも開けてある',640,620,TEAL,{a:seg(u,5,5.6),size:20});pill('VoLTE：音声も、データと同じパケットで運ぶ',640,110,GOLD,{a:seg(u,8,8.6),size:19})},'cool');
+cap(.5,6.4,'かける側も受ける側も、あらかじめIMSという通話の交換機に登録してある。合図を送る道は、いつも開いている。');cap(6.7,12.5,'VoLTEは、声もデータと同じパケットで運ぶ方式だ。だから、まず合図のやりとりから始まる。');ev(2.6,'ok');ev(3.4,'ok');ev(8,'tick');
+
+scene(15,'発信 ＝ 「話したい」と伝える',TAGC,(u,d,t)=>{stageC(t,{hl:{ia:u>2.6&&u<6,ib:u>5.4&&u<8.4}});msg(SA,seg(u,1,3.2),'INVITE',GOLD);msg(SM,seg(u,3.6,5.6),'INVITE',GOLD);
+  const a=seg(u,6,6.6);card(390,560,500,110,GOLD,a);txt('INVITE の中身',420,592,17,DIM,{al:'left',w:700,a});txt('だれに：相手の電話番号',420,622,19,INK,{al:'left',w:700,a});txt('どんな声で：使える音声の形式',420,650,19,INK,{al:'left',w:700,a});
+  pill('相手の番号から、どの網の人かを調べる',640,110,TEAL,{a:seg(u,9,9.6),size:19})},'road');
+cap(.5,6,'発信ボタンを押すと、INVITEという合図が飛ぶ。「この番号の人と話したい」。');cap(6.3,10.6,'合図には、相手の番号と、自分が使える音声の形式が書いてある。');cap(10.9,14.5,'IMSは、番号から相手の網を調べ、合図を引き渡す。');ev(1,'up');ev(3.6,'whoosh');ev(6,'tick');ev(9,'ok');
+
+scene(15,'呼び出し ＝ 相手を探して、鳴らす',TAGC,(u,d,t)=>{const rg=u>8.6?t:0;stageC(t,{hl:{ib:u<8},ring:rg,tbOn:u>2?1:.4});
+  if(u>1.4&&u<5)for(let i=0;i<3;i++){const k=((u-1.4)*.7+i/3)%1;ring(XTB,370,20+k*130,TEAL,(1-k)*.8)}pill('ページング：眠っている端末を呼ぶ',XTB,300-40,TEAL,{a:win(u,1.4,5,.3),size:16});
+  msg(SB,seg(u,5.4,8.2),'INVITE',GOLD);msg(BCK,seg(u,9,12.6),'鳴らしています',TEAL);
+  if(u>12.6){for(let i=0;i<2;i++){const k=((t*.6)+i/2)%1;ring(126,442,16+k*50,GOLD2,(1-k)*.8)}pill('プルルル…',XA,360,GOLD2,{size:17})}},'road');
+cap(.5,5,'受ける側の端末は、眠っているかもしれない。まずページングで呼び起こす。');cap(5.3,9,'端末が応えたら、INVITEを届ける。着信音が鳴りはじめる。');cap(9.3,14.5,'「鳴らしています」の合図が、来た道を戻る。かけた側で呼び出し音が聞こえるのは、このときだ。');ev(1.4,'ping');ev(2.6,'ping');ev(5.4,'whoosh');ev(8.6,'wake');ev(9,'dn');ev(12.6,'ping');ev(13.6,'ping');
+
+scene(14,'声の専用路 ＝ 遅れを保証する道',TAGC,(u,d,t)=>{stageC(t,{hl:{ia:1,ib:1},ring:u<13?t:0});const g=ease(seg(u,3,6));const P=[[126,442],[XTA,370],[XTA+40,YV+60],[XTB-40,YV+60],[XTB,370],[XB,420]];path(P,g,GOLD,16,{a:.2});path(P,g,GOLD,3,{glow:GOLD});
+  arrow(XIA,272,XIA,YV+40,GOLD,{a:seg(u,1.4,2),dash:[6,6]});arrow(XIB,272,XIB,YV+40,GOLD,{a:seg(u,1.4,2),dash:[6,6]});pill('「声の道を作って」',640,360,GOLD,{a:win(u,1.4,6,.3),size:17});
+  card(390,560,500,110,GOLD,seg(u,6.6,7.2));txt('声の専用路（専用ベアラ）',640,594,22,GOLD2,{w:900,a:seg(u,6.6,7.2)});txt('速さと遅れを保証。ほかのデータに割りこまれない',640,634,17,INK,{w:700,a:seg(u,6.6,7.2)})},'deep');
+cap(.5,6.2,'呼び出しているあいだに、IMSは網に頼む。「この2人のために、声の道を作って」。');cap(6.5,13.5,'できるのは、声の専用路。速さと遅れが保証され、動画やダウンロードに割りこまれない。だから声が途切れない。');ev(1.4,'up');ev(3,'whoosh');ev(6.6,'big');
+
+scene(13,'応答 ＝ 通話が始まる',TAGC,(u,d,t)=>{const on=u>5.6;stageC(t,{hl:{ia:1,ib:1},ring:u<1.4?t:0});voice(t,on?1:.5);if(u>1.4&&u<2.4)ring(XB,470,20+(u-1.4)*80,GREEN,1-(u-1.4));
+  msg(BCK,seg(u,1.6,4.6),'200 OK（出ました）',GREEN);msg(FWD,seg(u,4.6,5.8),'',GREEN);banner('通話中',GREEN,seg(u,5.8,6.4),110,30);
+  txt('もしもし',XA,372,20,GOLD2,{w:900,a:win(u,6.6,9,.3)});txt('はい',XB,372,20,TEAL,{w:900,a:win(u,8.4,11,.3)})},'bright');
+cap(.5,5.4,'相手が出ると、「出ました」という合図が戻る。かけた側が確認を返す。');cap(5.7,12.5,'これで通話開始。ここまで、ふつうは2、3秒。声は専用路を、行きと帰りに流れはじめる。');ev(1.4,'click');ev(1.6,'dn');ev(4.6,'up');ev(5.8,'big');
+
+scene(15,'声を運ぶ ＝ 20ミリ秒ごとの小包',TAGC,(u,d,t)=>{bgPlant(t);const a1=seg(u,.5,1.1),a2=seg(u,4,4.6),a3=seg(u,8,8.6);
+  rr(80,180,460,160,12,{fill:'rgba(6,12,24,.9)',stroke:'rgba(127,168,245,.5)',lw:2,a:a1});x.save();x.globalAlpha=a1;x.strokeStyle=GOLD;x.lineWidth=3;x.shadowColor=GOLD;x.shadowBlur=10;x.beginPath();for(let k=0;k<=440;k+=3){const v=Math.sin(k*.05+t*4)*40*Math.sin(k*.013+t)*.9;k?x.lineTo(90+k,260+v):x.moveTo(90+k,260+v)}x.stroke();x.restore();txt('声の波',310,370,19,INK,{w:900,a:a1});
+  for(let i=0;i<11;i++)line(90+i*44,190,90+i*44,330,'rgba(245,241,227,.35)',1.5,{a:a2,dash:[4,6]});txt('20ミリ秒ごとに区切る',310,160,18,TEAL,{w:900,a:a2});arrow(560,260,640,260,INK,{a:a2,lw:4});
+  for(let i=0;i<6;i++){const p=((t*.25)+i/6)%1;rr(680+p*460,240,44,40,5,{fill:'#231b0c',stroke:GOLD,lw:2.5,a:a2*Math.min(p*8,1,(1-p)*8),glow:GOLD})}txt('1秒に50個の小包',900,330,19,GOLD2,{w:900,a:a2});
+  card(200,450,880,150,TEAL,a3);txt('声の形式（コーデック）',240,490,19,DIM,{al:'left',w:700,a:a3});txt('声を小さく圧縮して、小包に詰める',240,530,22,INK,{al:'left',w:900,a:a3});txt('VoLTEは、昔の電話より高い音まで運べる。だから、こもらず聞こえる',240,568,18,TEAL,{al:'left',w:700,a:a3})},'cool');
+cap(.5,7.4,'声は、20ミリ秒ごとに区切られ、圧縮されて小包になる。1秒に50個。');cap(7.7,14.5,'VoLTEの音声形式は、昔の電話より高い音まで運べる。相手の声がこもらず、はっきり聞こえるのはそのためだ。');ev(.5,'whoosh');ev(4,'tick');ev(8,'ok');
+
+scene(12,'切る ＝ 道を片づける',TAGC,(u,d,t)=>{const off=seg(u,5,6.4);stageC(t,{hl:{ia:1,ib:1}});voice(t,1-off);msg(FWD,seg(u,1,4),'BYE（切ります）',RED);msg(BCK,seg(u,4.2,5.6),'',GREEN);
+  pill('声の専用路は、すぐに返す',640,620,TEAL,{a:seg(u,6.6,7.2),size:20});pill('合図の道は、そのまま残る',640,110,GOLD,{a:seg(u,8.4,9),size:19});if(u>6.4){path(SA,1,TEAL,3,{dash:[8,8],off:-u*40});path([...SB].reverse(),1,TEAL,3,{dash:[8,8],off:-u*40})}},'cool');
+cap(.5,5.6,'どちらかが切ると、BYEという合図が飛ぶ。');cap(5.9,11.5,'声の専用路はすぐに片づけ、網に返す。合図の道だけが残り、次の着信を待つ。');ev(1,'dn');ev(5,'drop');ev(6.6,'ok');
+
+scene(14,'つながらないとき',TAGC,(u,d,t)=>{bgPlant(t);const C=[['VoLTEが使えない場所','3Gに切り替えて、通話をつなぐ','CSフォールバック',GOLD],['緊急通報','ほかの通話より優先して通す','位置の情報も一緒に送る',RED],['相手が圏外・電源オフ','しばらく探して、見つからなければ','留守番電話や案内へ',TEAL]];
+  C.forEach((c,i)=>{const a=out(seg(u,.6+i*3.4,1.4+i*3.4)),px=60+i*395;card(px,170,365,340,c[3],a);txt(c[0],px+182,230,23,c[3],{w:900,a});line(px+24,266,px+341,266,c[3],1.5,{a:a*.6});txt(c[1],px+182,330,18,INK,{w:700,a});txt(c[2],px+182,400,21,INK,{w:900,a})});
+  txt('つながることが、何より優先',640,600,28,INK,{w:900,a:seg(u,10.8,11.6),glow:GOLD})},'tense');
+cap(.5,6.6,'VoLTEが使えない場所では、3Gに切り替えて通話をつなぐ。緊急通報は、ほかの通話より優先される。');cap(6.9,13.5,'相手が圏外なら、しばらく探してから、留守番電話や案内に回す。どんなときも、つなぐ努力が続く。');ev(.6,'tick');ev(4,'alarm');ev(7.4,'tick');ev(10.8,'ok');
+
+scene(14,'',TAGC,(u,d,t)=>{endcard(u,t,'合図で道を作り、声を小包で運ぶ。','VoLTEの通話1本：呼ぶ・鳴らす・話す・片づける')},'bright');
+cap(.8,6.5,'「もしもし」の一言の裏で、これだけのやりとりが、数秒で終わっている。');ev(2,'big');
+
+});
+film({"slug": "vonr-fallback", "short": "5Gの音声", "sub": "そのまま話すか、4Gへ移って話すか", "say": [["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"], ["VoNR", "ブイオーエヌアール"], ["VoPS", "ブイオーピーエス"], ["RAT", "ラット"], ["CSFB", "シーエスエフビー"], ["TAU", "タウ"], ["5QI", "ファイブキューアイ"], ["N26", "エヌにじゅうろく"], ["PCF", "ピーシーエフ"], ["SMF", "エスエムエフ"]]},function(){
+const TAGV=['VOICE ON 5G',GREEN];
+// ---------- 部品（この作品だけで使う） ----------
+function vMini(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:0},o));x.restore()}
+function vNb(cx,cy,w,h,label,col,a=1,o={}){rr(cx-w/2,cy-h/2,w,h,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:o.lw||2.5,a,glow:o.glow?col:null});txt(label,cx,cy-(o.sub?11:0),o.size||19,INK,{w:900,a});if(o.sub)txt(o.sub,cx,cy+15,o.ss||14,o.sc||col,{w:700,a})}
+function vfPhone(px,py,a=1,o={}){const c=o.col||GOLD;rr(px-28,py-50,56,100,11,{fill:'#0b1730',stroke:c,lw:3,a,glow:o.glow?c:null});rr(px-21,py-40,42,68,4,{fill:o.screen||'#111c30',a});circ(px,py+40,4,DIM,{a})}
+function vfBars(px,py,t,col,a=1,amp=1){for(let i=0;i<5;i++){const h=8+Math.abs(Math.sin(t*7+i*1.7))*30*amp;rr(px+i*11-27,py-h/2,7,h,3,{fill:col,a})}}
+function vfBlk(px,py,col,a=1){rr(px-17,py-13,34,26,6,{fill:'#0b1730',stroke:col,lw:2.2,a,glow:col,blur:8});for(let k=0;k<3;k++){const h=7+((k*5)%3)*4;rr(px-9+k*8,py-h/2,4,h,2,{fill:col,a})}}
+function vfLane(x1,x2,y,col,a=1,h=28,o={}){if(x2-x1<4)return;rr(x1,y-h/2,x2-x1,h,h/2,{fill:col,a:a*.18});rr(x1,y-h/2,x2-x1,h,h/2,{stroke:col,lw:2.5,a,glow:o.noglow?null:col,blur:10,dash:o.dash})}
+function vfTok(px,py,a=1,col=GOLD){circ(px,py,27,'#0b1730',{a});circ(px,py,27,col,{stroke:1,lw:3,a,glow:col});rr(px-9,py-14,18,28,4,{stroke:col,lw:2.5,a})}
+function vfTrack(k,a=1){const L=['5Gで発信','LTEで通話（VoLTE）','通話のあと'],X=[340,640,940],y=660;for(let i=0;i<3;i++){if(i<2)line(X[i]+14,y,X[i+1]-14,y,i<k?GOLD:'#2c3850',3,{a});circ(X[i],y,i===k?9:6,i===k?GOLD2:i<k?GOLD:'#2c3850',{a,glow:i===k?GOLD:null});txt(L[i],X[i],y+26,i===k?19:17,i===k?GOLD2:DIM,{w:i===k?900:700,a})}}
+function vfNote(a=1){txt('図は説明用のイメージ',1240,700,14,DIM,{al:'right',w:700,a})}
+function vfSign(cx,cy,w,h,main,sub,col,a=1){rr(cx-w/2,cy-h/2,w,h,14,{fill:'rgba(8,16,30,.96)',stroke:col,lw:3,a,glow:col,blur:14});txt(main,cx,cy-(sub?9:0),22,col,{w:900,a});if(sub)txt(sub,cx,cy+17,14,DIM,{w:700,a})}
+const vfL=(a,b,k)=>a+(b-a)*k;
+const VA=250,VB=1030;
+
+// ===== 1 題 =====
+scene(6,'',TAGV,(u,d,t)=>{bgRoad(t);const a=seg(u,.6,1.6);
+  tower(VA,540,210,'5G の基地局',{col:GREEN,a});tower(VB,540,210,'4G の基地局',{col:GOLD,a});vMini(640,540,.55,{a});
+  waves([647,454],[VA,330],t,GREEN,.6*a,2);
+  title('5Gの音声','そのまま話すか、4Gへ移って話すか',a,{y:290,size:84,k:'VOICE ON 5G'})},'cool');
+cap(1,5.6,'5Gの網で、電話はどうかけるのか。5Gのまま話すのか、4Gへ移るのか。');ev(.6,'ding');
+
+// ===== 2 入口：声を刻んで運ぶ。昔の道は、5Gにない =====
+scene(10,'声は、パケットに刻んで運ぶ',TAGV,(u,d,t)=>{bgPlant(t);
+  const L=[150,420],R=[1130,420],aa=seg(u,.2,.9);
+  vfPhone(L[0],L[1],aa,{col:GOLD,glow:u>.8&&u<8.5});
+  const rl=seg(u,6.8,7.4);vfPhone(R[0],R[1],aa,{col:rl>0?GREEN:GOLD,glow:rl>0,screen:rl>0?'#183a2c':null});
+  if(u>.8)vfBars(262,L[1],t,GOLD,seg(u,.8,1.4));
+  if(rl>0)vfBars(1020,R[1],t,GREEN,rl);
+  // 昔の電話の道：途中で切れている
+  const oa=seg(u,1,1.8);
+  path([[310,440],[350,515],[580,515]],oa,DIM,5,{a:.9,dash:[10,9]});
+  path([[760,515],[960,515],[1010,440]],oa,DIM,5,{a:.5,dash:[10,9]});
+  if(oa>0){line(580,495,580,545,DIM,4,{a:oa});line(760,495,760,545,DIM,4,{a:oa});txt('昔の電話の道（回線交換）',420,560,19,DIM,{w:700,a:oa})}
+  for(let i=0;i<5;i++){const st=1.8+i*.5,p=(u-st)/2;if(p<=0||p>=1||u>4.8)continue;let px,py,al=1;if(p<.7){px=350+p/.7*225;py=515}else{const f=(p-.7)/.3;px=580+f*40;py=515+f*f*150;al=1-f}circ(px,py,8,GOLD,{glow:GOLD,a:al})}
+  const xr=seg(u,3.4,3.9);if(xr>0){line(645,480,695,530,RED,7,{a:xr});line(695,480,645,530,RED,7,{a:xr});pill('5Gのコアには、この道がない',670,612,RED,{a:xr,size:20})}
+  // パケットの道（IMS）
+  const g=seg(u,4.8,5.8);vfLane(330,330+(950-330)*g,330,GREEN,1,56);
+  txt('パケットの道（IMS）',640,282,22,GREEN,{w:900,a:seg(u,5.2,5.8)});
+  path([[300,404],[336,352]],g,GREEN,4,{a:.8});path([[944,352],[1000,396]],seg(u,5.8,6.8),GREEN,4,{a:.8});
+  if(u>5.4){const f=seg(u,5.4,6);for(let i=0;i<5;i++){const p=((t*.2)+i/5)%1,px=350+p*580;vfBlk(px,330,GREEN,Math.min(1,p*8,(1-p)*8)*f)}}
+  txt('声を小さく刻んで送る',330,372,17,GREEN,{w:700,al:'left',a:seg(u,5.2,5.8)});
+  pill('5Gの音声は、IMSの上のパケットだけ',640,660,GOLD,{a:seg(u,7.8,8.4),size:21})},'warm');
+cap(.5,4.6,'昔の電話は、専用の道（回線交換）を通った。5Gのコアに、その道はない。');cap(4.9,9.4,'5Gでは、声を小さく刻んで、パケットの道（IMS）で運ぶ。');ev(1.8,'tick');ev(3.4,'no');ev(5,'whoosh');ev(6.8,'ok');
+
+// ===== 3 3つの方法：無線 × コア の平面を、駒が動く =====
+scene(12,'音声の方法は3つ：無線とコアの組み合わせ',TAGV,(u,d,t)=>{bgPlant(t);
+  const CX=[620,970],CY=[345,530],cw=330,ch=166,a0=seg(u,.3,1);
+  txt('無線',CX[0]-205,226,16,DIM,{w:700,a:a0,al:'right'});
+  txt('5G（NR）',CX[0],226,24,GREEN,{w:900,a:a0});txt('4G（LTE）',CX[1],226,24,GOLD,{w:900,a:a0});
+  txt('コア',CX[0]-205,CY[0]-40,16,DIM,{w:700,a:a0,al:'right'});txt('5G用',CX[0]-205,CY[0]-12,26,GREEN,{w:900,a:a0,al:'right'});txt('（5GC）',CX[0]-205,CY[0]+18,17,DIM,{w:700,a:a0,al:'right'});
+  txt('コア',CX[0]-205,CY[1]-40,16,DIM,{w:700,a:a0,al:'right'});txt('4G用',CX[0]-205,CY[1]-12,26,GOLD,{w:900,a:a0,al:'right'});txt('（EPC）',CX[0]-205,CY[1]+18,17,DIM,{w:700,a:a0,al:'right'});
+  // [列,行,色,上の文字,下の文字,点灯開始]
+  const cells=[[0,0,GREEN,'5Gのまま話す','VoNR',1.4],[1,1,GOLD,'通話のときだけ4Gへ','EPSフォールバック',4.3],[1,0,BLUE,'無線だけ4Gにする','RATフォールバック',7.2],[0,1,DIM,'','',0]];
+  cells.forEach(c=>{const px=CX[c[0]]-cw/2,py=CY[c[1]]-ch/2,on=c[5]>0,lit=on?seg(u,c[5],c[5]+.5):0;
+    rr(px,py,cw,ch,16,{fill:on?mix('#0a1526',c[2],.06+.16*lit):'rgba(8,16,30,.4)',stroke:c[2],lw:on?2+lit*1.5:1.5,a:a0*(on?.35+.65*lit:.45),glow:lit>0?c[2]:null,blur:16,dash:on?null:[6,8]});
+    if(on){txt(c[3],CX[c[0]],CY[c[1]]-34,26,INK,{w:900,a:lit});txt(c[4],CX[c[0]],CY[c[1]]+4,c[4].length>6?22:34,c[2],{w:900,a:lit})}});
+  // 通話の駒
+  const TO=[118,52],P0=[CX[0]+TO[0],CY[0]+TO[1]],P1=[CX[1]+TO[0],CY[1]+TO[1]],P2=[CX[1]+TO[0],CY[0]+TO[1]];let pos=P0,pa=1,col=GREEN,tr=null;
+  if(u<4.4){pos=P0}
+  else if(u<6.8){const k=ease(seg(u,4.4,6));pos=[vfL(P0[0],P1[0],k),vfL(P0[1],P1[1],k)];col=GOLD;tr=[P0,pos,GOLD];pa=1-seg(u,6.5,6.8)}
+  else{pa=seg(u,6.9,7.3);if(u<7.6)pos=P0;else{const k=ease(seg(u,7.6,8.8));pos=[vfL(P0[0],P2[0],k),vfL(P0[1],P2[1],k)];col=BLUE;tr=[P0,pos,BLUE]}}
+  if(tr)line(tr[0][0],tr[0][1],tr[1][0],tr[1][1],tr[2],4,{a:.35*pa,dash:[2,9]});
+  vfTok(pos[0],pos[1],a0*pa,col);
+  pill('どの方法でも、通話の制御は IMS',640,652,TEAL,{a:seg(u,10,10.6),size:20})},'cool');
+cap(.5,4.2,'5Gの音声は、無線とコアの組み合わせで、3通りある。');cap(4.4,7,'通話のときだけ4Gへ移るのが、EPSフォールバックだ。');cap(7.2,11.6,'無線だけ4Gにして、コアは5Gのままにする方法もある。');ev(1.4,'tick');ev(4.4,'whoosh');ev(7.6,'whoosh');ev(10,'ok');
+
+// ===== 4 IMS-VoPS：この登録エリアで、音声は使えるか =====
+scene(11,'この網で音声は使えるか：IMS-VoPS',TAGV,(u,d,t)=>{bgRoad(t);
+  const A=[215,640,1065],val=[1,0,1],rev=[1.8,3.6,6],k=clamp((u-1.2)/6.8),cx=110+k*1060;
+  line(430,175,430,540,DIM,2,{dash:[5,9],a:seg(u,.3,.9)});line(850,175,850,540,DIM,2,{dash:[5,9],a:seg(u,.3,.9)});
+  A.forEach((ax,i)=>{const g=out(seg(u,.3+i*.2,.9+i*.2)),c=val[i]?GREEN:RED;tower(ax,540,170,'',{col:c,a:g});
+    const r=seg(u,rev[i],rev[i]+.5);
+    txt('登録エリア '+'ABC'[i],ax,196,16,DIM,{w:700,a:g});
+    if(r<=0)vfSign(ax,244,230,64,'？','IMS-VoPS',DIM,g);
+    else vfSign(ax,244,230,64,val[i]?'音声：対応':'音声：非対応','IMS-VoPS',c,1);
+    // 網が値を端末へ伝える
+    const pk=seg(u,rev[i]-.8,rev[i]);if(pk>0&&pk<1){const q=along([[ax,372],[cx,440]],pk);circ(q[0],q[1],8,c,{glow:c,blur:20});circ(q[0],q[1],3.5,'#fff')}});
+  vMini(cx,540,.5);
+  if(u>4.2&&u<7)pill('ここは非対応。VoLTEや3G／2Gへ移ることを考える',640,640,RED,{a:seg(u,4.2,4.8)*(1-seg(u,6.4,7)),size:18});
+  pill('エリアごとに値が決まる。移動すると、値が変わる',640,640,TEAL,{a:seg(u,8,8.6),size:19})},'deep');
+cap(.5,3.5,'登録のとき、網は「この登録エリアで音声が使えるか」を伝える。これがIMS-VoPSだ。');cap(3.7,7.8,'エリアで対応が違えば、移動で値は変わる。非対応なら、端末は別の道を考える。');cap(8,10.6,'5Gのままでも、4Gへ移してでも、音声ができれば「対応」だ。');ev(1.8,'tick');ev(3.6,'no');ev(6,'ok');
+
+// ===== 5 VoNR の発信：呼び出しは、音声の道の用意を待つ =====
+scene(12,'VoNR の発信：呼び出しは、道の用意を待つ',TAGV,(u,d,t)=>{bgPlant(t);
+  const PH=[110,430],PC=[520,230],PF=[800,230],SM=[1080,230],yS=365,yV=490,a=seg(u,.3,1);
+  vfPhone(PH[0],PH[1],a,{col:GOLD,glow:u>9});
+  vNb(PC[0],PC[1],220,80,'IMSの入口',GREEN,a,{sub:'P-CSCF',size:21});vNb(PF[0],PF[1],220,80,'ポリシーの係',BLUE,a,{sub:'PCF',size:21});vNb(SM[0],SM[1],220,80,'セッションの係',GOLD,a,{sub:'SMF',size:21});
+  const SIP=[[PC[0],PC[1]+40],[PC[0],yS],[200,yS]];
+  line(PC[0]+110,PC[1],PF[0]-110,PF[1],DIM,2,{dash:[4,8],a:.6});line(PF[0]+110,PF[1],SM[0]-110,SM[1],DIM,2,{dash:[4,8],a:.6});
+  line(200,yS,PC[0],yS,'rgba(147,160,181,.35)',2,{dash:[4,8],a});line(PC[0],PC[1]+40,PC[0],yS,'rgba(147,160,181,.35)',2,{dash:[4,8],a});
+  txt('呼び出しの返事（SIP）',(200+PC[0])/2+60,yS+30,17,GREEN,{w:700,a:seg(u,3.4,4)*(1-seg(u,9.4,9.9))});
+  if(u>.9&&u<2.5)vfPk([[PH[0]+20,PH[1]-52],[PC[0]-40,PC[1]+40]],seg(u,.9,2.5),'呼び出し（SIP）',GREEN,60,-30);
+  if(u>2.9&&u<4.4)vfPk([[PC[0]+110,PC[1]],[PF[0]-110,PF[1]]],seg(u,2.9,4.4),'音声です。この速さで',BLUE,0,54);
+  if(u>4.6&&u<6)vfPk([[PF[0]+110,PF[1]],[SM[0]-110,SM[1]]],seg(u,4.6,6),'ルールにして渡す',GOLD,0,54);
+  // 音声用の道
+  const VP=[[SM[0],SM[1]+40],[SM[0],yV],[190,yV]],vg=seg(u,6,8.4);
+  if(vg<1)path(VP,1,DIM,3,{a:seg(u,.8,1.6)*.5,dash:[8,9]});
+  if(vg<1)txt('音声用の道は、まだない',640,yV+36,18,DIM,{w:700,a:seg(u,.8,1.6)*(1-seg(u,6,6.6))});
+  path(VP,vg,GOLD,26,{a:.2});path(VP,vg,GOLD,3,{a:1,glow:GOLD});
+  if(vg>0&&vg<1){const q=along(VP,vg);circ(q[0],q[1],9,'#fff',{glow:GOLD,blur:24})}
+  txt('音声用の道（5QI 1）',640,yV+40,21,GOLD,{w:900,a:seg(u,7,7.6)});
+  // 呼び出しの返事は、門で待つ
+  const open=seg(u,8.4,9),gx=300;
+  if(u>3.2){const ga=seg(u,3.2,3.8);rr(gx-6,yS-52-open*70,12,104,4,{fill:open>0?GREEN:RED,a:ga*(1-open*.5),glow:open>0?GREEN:RED,blur:12})}
+  const pg=u<8.4?seg(u,3.2,4.8)*.62:.62+.38*seg(u,8.8,9.8);
+  if(u>3.2&&u<10){const q=along(SIP,pg),bob=u>5&&u<8.8?Math.sin(t*9)*3:0;circ(q[0],q[1]+bob,9,GREEN,{glow:GREEN,blur:22});circ(q[0],q[1]+bob,4,'#fff');if(u>5&&u<8.6)pill('道の用意を待つ',q[0]+110,q[1]-44,RED,{size:17,a:seg(u,5,5.5)})}
+  if(u>9.4){for(let k=0;k<3;k++){const q=((u-9.4)*.8+k/3)%1;ring(PH[0],PH[1],36+q*50,GOLD,(1-q)*.7,3)}pill('呼び出しが進む',PH[0]+50,PH[1]+92,GOLD,{a:seg(u,9.4,9.9),size:18})}
+  pill('呼び出しの進みと、道の用意が揃って、はじめて進む',640,656,GOLD,{a:seg(u,10.2,10.8),size:20})},'road');
+cap(.5,5.5,'端末が呼び出し（SIP）を送る。IMSの入口は、音声だとPCFに伝える。');cap(5.7,8.6,'PCFがルールにしてSMFへ渡す。SMFが、音声用の道（5QI 1）を作る。');cap(8.8,11.6,'呼び出しの進みと、この道の用意が揃って、はじめて先へ進む。');ev(1.2,'tick');ev(3,'tick');ev(4.8,'tick');ev(8.4,'ok');ev(9,'ding');
+
+// ===== 6 EPS フォールバック(上)：断られた。障害に見える =====
+function vfPk(pts,p,label,col,dx=0,dy=34){if(p<=0||p>=1)return;const q=along(pts,ease(p));circ(q[0],q[1],9,col,{glow:col,blur:22});circ(q[0],q[1],4,'#fff');if(label)pill(label,q[0]+dx,q[1]+dy,col,{size:17})}
+function vfFbBase(t,cx){tower(VA,540,210,'5G の基地局（gNB）',{col:GREEN});tower(VB,540,210,'4G の基地局',{col:GOLD});vNb(640,215,250,70,'コア（5GC）',GOLD,1,{size:21});vMini(cx,540,.5)}
+function vfLog(y,l1,c1,l2,c2,a=1){rr(190,y,900,92,12,{fill:'rgba(6,12,24,.96)',stroke:DIM,lw:2,a});txt('N2 のトレース（応答）',210,y+20,15,DIM,{al:'left',w:700,a});txt(l1,210,y+47,22,c1,{al:'left',w:900,a});txt(l2,210,y+74,19,c2,{al:'left',w:700,a})}
+scene(10,'EPS フォールバック：断られた',TAGV,(u,d,t)=>{bgRoad(t);
+  vfFbBase(t,VA+60);waves([VA+66,470],[VA,330],t,GREEN,.6,2);
+  if(u>1&&u<3.2)vfPk([[525,262],[VA+10,335]],seg(u,1,3.2),'音声用の道を作れ',GOLD,40,34);
+  if(u>3.6&&u<5.6)vfPk([[VA+10,335],[525,262]],seg(u,3.6,5.6),'断る',RED,-70,26);
+  const r=seg(u,5.4,6);if(r>0){for(let k=0;k<2;k++){const q=((u-5.4)*.9+k/2)%1;ring(VA,330,30+q*70,RED,(1-q)*r,4)}txt('×',VA+34,236,60,RED,{w:900,a:r,glow:RED})}
+  if(u>6.2)vfLog(596,'応答：失敗（音声用のフローを、作れなかった）',RED,'原因：？',DIM,seg(u,6.2,6.8));
+  if(u>8)pill('障害に見える。でも、原因の欄を読むと',640,330,GOLD,{a:seg(u,8,8.6),size:20})},'tense');
+cap(.5,5.6,'5Gが音声に対応していないとき。音声用の道を作る依頼を、基地局が断る。');cap(6,9.6,'トレースには「失敗」と出る。障害に見える。原因の欄は？');ev(1,'whoosh');ev(3.6,'no');ev(5.4,'alarm');
+
+// ===== 6b EPS フォールバック(下)：断るのは、移る合図 =====
+scene(12,'EPS フォールバック：断るのは、正常な動き',TAGV,(u,d,t)=>{bgRoad(t);
+  const k=ease(seg(u,6,9.2)),cx=VA+60+k*(VB-VA-120),sig=seg(u,3,3.8);
+  vfFbBase(t,cx);
+  if(u<6)waves([cx+6,470],[VA,330],t,GREEN,.6,2);else if(k>.6)waves([cx+6,470],[VB,330],t,GOLD,.8,2);
+  const c=mix('#F0756A','#D9B84A',sig);
+  if(u<9.6){txt(sig<.5?'×':'→',VA+34,236,60,c,{w:900,a:1-seg(u,9,9.6),glow:c});if(sig>0)pill('LTEへ移る合図',VA+44,300,GOLD,{a:sig*(1-seg(u,4,4.3)),size:17})}
+  vfLog(596,'応答：失敗（音声用のフローを、作れなかった）',RED,'原因：',DIM,seg(u,.2,.7));
+  if(u>2.2&&u<4.6){const pu=.5+.5*Math.sin(t*8);rr(282,652,590,36,8,{stroke:GOLD,lw:3,a:seg(u,2.2,2.6)*(1-seg(u,4,4.6))*(.6+.4*pu),glow:GOLD,blur:16})}
+  if(u>1){const q=seg(u,1,1.8);txt('IMS voice EPS fallback or RAT fallback triggered',290,670,19,GOLD,{al:'left',w:700,a:q,glow:GOLD,blur:8})}
+  if(u>4.2&&u<6)vfPk([[VA+10,335],[cx,470]],seg(u,4.2,6),'LTEへ移れ',GOLD,60,-34);
+  if(k>.98){const b=seg(u,9.2,9.8);pill('LTE で VoLTE に切りかわる',VB,300,GOLD,{a:b,size:19,glow:GOLD});for(let q=0;q<2;q++){const p=((u-9.2)*.7+q/2)%1;ring(cx+8,440,50+p*26,GOLD,(1-p)*b*.6,3)}}
+  if(u>10)pill('断るのは、障害ではなく、正常な動き',600,330,GREEN,{a:seg(u,10,10.6),size:21})},'tense');
+cap(.5,3.6,'原因の欄には、EPSフォールバックの合図、と書いてある。');cap(4,11.6,'この合図で、端末はLTEへ移り、VoLTEに切りかわる。断るのは、正常な動きだ。');ev(1,'tick');ev(3,'ok');ev(6,'whoosh');ev(9.2,'ok');
+
+// ===== 7 N26 あり・なし：同じ時間で、片方だけ目盛りが進む =====
+function vfRow(u,t,gy,on,tEnd,mode){
+  const x0=190,x1=1090,s0=1.4,bx=[400,880],by=gy-92;
+  tower(150,gy,110,'',{col:GREEN});tower(1130,gy,110,'',{col:GOLD});txt('5G',150,gy+22,16,DIM,{w:700});txt('4G',1130,gy+22,16,DIM,{w:700});
+  line(x0-40,gy+4,x1+40,gy+4,'#1d2940',12);line(x0-40,gy+4,x1+40,gy+4,'rgba(245,241,227,.25)',2,{dash:[16,14]});
+  vNb(bx[0],by,190,52,'5G側のコア',GREEN,1,{size:20});vNb(bx[1],by,190,52,'4G側のコア',GOLD,1,{size:20});
+  let cx,al=1;
+  if(on){line(bx[0]+95,by,bx[1]-95,by,GREEN,4,{glow:GREEN});txt('N26',640,by-20,19,GREEN,{w:900})}
+  else{line(bx[0]+95,by,610,by,DIM,3,{dash:[5,7]});line(670,by,bx[1]-95,by,DIM,3,{dash:[5,7]});line(625,by-12,655,by+12,RED,5);line(655,by-12,625,by+12,RED,5);txt('N26 なし',640,by-24,18,RED,{w:900})}
+  if(mode===0){const k=ease(seg(u,s0,s0+3.4));cx=x0+k*(x1-x0-40);if(u>s0+1&&u<s0+3.4){const q=along([[bx[0]+95,by],[bx[1]-95,by]],(u-s0-1)/2.4);circ(q[0],q[1],7,GREEN,{glow:GREEN,blur:16})}}
+  else{cx=x0+ease(seg(u,s0,s0+3.2))*(560-x0);if(u>s0+3.2)cx=560+ease(seg(u,s0+3.8,s0+4.8))*(x1-40-560);if(u>s0+3.2&&u<s0+4.8)al=.55}
+  vMini(cx,gy,.38,{a:al});
+  if(mode===1){
+    if(u>s0+3.2&&u<s0+4.6)pill('リダイレクト：行き先を教えて手放す',640,gy-52,RED,{size:15,a:seg(u,s0+3.2,s0+3.5)*(1-seg(u,s0+4.2,s0+4.6))});
+    if(u>s0+4.8&&u<tEnd){x.save();x.strokeStyle=GOLD;x.lineWidth=5;x.lineCap='round';x.shadowColor=GOLD;x.shadowBlur=8;x.beginPath();x.arc(cx,gy-86,20,t*6,t*6+4.2);x.stroke();x.restore();txt('4G側でやり直し（TAU）',cx-30,gy-122,16,GOLD,{w:900})}}
+  const full=8.2,el=clamp(Math.min(u,tEnd)-s0,0,full);rr(400,gy+38,500,14,7,{stroke:DIM,lw:1.5});rr(400,gy+38,500*el/full,14,7,{fill:mode===1&&u>=tEnd-.1?RED:GREEN,a:.9});txt('かかった時間',384,gy+46,18,DIM,{al:'right',w:700});
+  if(u>=tEnd)pill('LTE で VoLTE',cx-30,gy-86,GOLD,{size:16,a:seg(u,tEnd,tEnd+.4)})}
+scene(12,'LTE への移り方：N26 の有無',TAGV,(u,d,t)=>{bgPlant(t);
+  txt('N26 あり：ハンドオーバーで、つなぎ替える',640,190,25,GREEN,{w:900,a:seg(u,.3,.9)});
+  txt('N26 なし：リダイレクトで移り、4G側でやり直す',640,426,25,GOLD,{w:900,a:seg(u,.3,.9)});
+  vfRow(u,t,338,true,5,0);vfRow(u,t,590,false,9.2,1);
+  vfNote(seg(u,1.4,2));
+  pill('ハンドオーバーが出ないのは、異常とは限らない',640,676,GOLD,{a:seg(u,10,10.6),size:19})},'cool');
+cap(.5,5,'N26があれば、ハンドオーバーで、なめらかに4Gへ移る。');cap(5.3,9.6,'N26がなければ、リダイレクトで移り、4G側でやり直す。時間がかかる。');cap(9.8,11.8,'ハンドオーバーが出ないのは、異常とは限らない。');ev(1.4,'whoosh');ev(4.8,'ok');ev(9.2,'ok');
+
+// ===== 8 通話のあと：途中で値が変わっても通話は続く。そして、戻る =====
+scene(11,'通話のあと、5G へ戻るか',TAGV,(u,d,t)=>{bgPlant(t);
+  const Y5=340,YL=510,P=[[90,Y5],[250,Y5],[350,YL],[900,YL],[1000,Y5],[1150,Y5]],a=seg(u,.2,.8);
+  vfLane(40,1240,Y5,GREEN,a*.6,34,{noglow:1});vfLane(340,910,YL,GOLD,a*.7,34,{noglow:1});
+  path([[250,Y5],[350,YL]],a,GOLD,3,{a:.7,dash:[6,8]});
+  const back=seg(u,5.4,6);path([[900,YL],[1000,Y5]],a,back>0?GREEN:DIM,back>0?5:3,{a:back>0?1:.6,dash:back>0?null:[6,8]});
+  txt('5G',70,Y5-36,20,GREEN,{w:900,al:'left',a});txt('LTE（VoLTE）',340,YL+46,20,GOLD,{w:900,al:'left',a});
+  const flip=seg(u,4,4.6),sc=flip<.5?GREEN:RED;
+  vfSign(640,226,330,66,flip<.5?'音声：対応':'音声：非対応',flip>0&&flip<1?'（値が変わった）':'IMS-VoPS',sc,a);
+  const p=seg(u,.6,8.4),q=along(P,p);vfTrack(p<.2?0:p<.69?1:2,a);
+  vMini(q[0],q[1]+14,.42);
+  const onL=p>.2&&p<.69;
+  if(onL){vfBars(q[0]+100,q[1]-62,t,GOLD,1);for(let k=0;k<2;k++){const r=((t*.8)+k/2)%1;ring(q[0]+100,q[1]-62,30+r*18,GOLD,(1-r)*.4,2)}}
+  if(u>4.7&&u<6.4)pill('いまの通話は、そのまま続く',640,590,TEAL,{a:seg(u,4.7,5.2)*(1-seg(u,5.9,6.4)),size:19});
+  if(u>6.4&&u<8.4)pill('通話おわり。戻すかは、網の設定しだい',640,590,GOLD,{a:seg(u,6.4,6.9)*(1-seg(u,7.9,8.4)),size:18});
+  if(u>6.2&&u<9)txt('次の通話から、新しい値で選ぶ',640,272,17,DIM,{w:700,a:seg(u,6.2,6.8)});
+  pill('LTEに残り続けるなら、戻すための設定を疑う',640,590,TEAL,{a:seg(u,9,9.6),size:19})},'deep');
+cap(.5,4.8,'通話は、LTEの上で続く。途中で対応の値が変わっても、いまの通話に影響しない。');cap(5,10.6,'通話が終わっても、LTEに残ることがある。5Gへ戻すかは、網の設定しだいだ。');ev(2.6,'tick');ev(4,'tick');ev(6.4,'ok');
+
+// ===== 9 落ち先のちがい：4G と 5G =====
+scene(11,'4G の落ち先と、5G の落ち先',TAGV,(u,d,t)=>{bgPlant(t);
+  const C=[320,960],ys=300,yl=520;
+  line(640,190,640,640,'rgba(147,160,181,.25)',2,{dash:[4,9],a:seg(u,.2,.8)});
+  txt('4G',C[0],206,48,GOLD,{w:900,a:seg(u,.2,.8),glow:GOLD});txt('5G',C[1],206,48,GREEN,{w:900,a:seg(u,.2,.8),glow:GREEN});
+  vNb(C[0],ys,330,64,'LTEで音声ができない',DIM,seg(u,.6,1.2),{size:20});vNb(C[1],ys,330,64,'NRで音声が使えない',DIM,seg(u,.6,1.2),{size:20});
+  const la=seg(u,1,1.6);
+  rr(C[0]-190,yl-52,380,104,16,{fill:'rgba(30,12,12,.9)',stroke:RED,lw:3,a:la});txt('2G・3Gの回線交換へ',C[0],yl-12,24,INK,{w:900,a:la});txt('CSFB',C[0],yl+22,19,RED,{w:900,a:la});
+  rr(C[1]-190,yl-52,380,104,16,{fill:'rgba(10,30,22,.92)',stroke:GREEN,lw:3,a:la,glow:GREEN,blur:14});txt('LTEのVoLTEへ',C[1],yl-12,24,INK,{w:900,a:la});txt('EPSフォールバック',C[1],yl+22,19,GREEN,{w:900,a:la});
+  const fall=(cx,t0,col)=>{const f=seg(u,t0,t0+1.6);if(f<=0)return;const yy=ys+34+(yl-62-ys-34)*f*f,bn=seg(u,t0+1.6,t0+2.2),b=bn>0&&bn<1?Math.sin(bn*Math.PI)*12:0;
+    path([[cx,ys+34],[cx,yl-52]],1,col,3,{a:.35,dash:[5,8]});vfTok(cx,yy-b,1,col)};
+  fall(C[0],1.8,RED);fall(C[1],5,GREEN);
+  if(u>3.8)pill('音声は、昔の回線交換に戻る',C[0],yl+92,RED,{a:seg(u,3.8,4.4),size:17});
+  if(u>6.8){pill('IMS音声のまま、LTEへ',C[1],yl+92,GREEN,{a:seg(u,6.8,7.4),size:17});for(let k=0;k<2;k++){const r=((u-6.8)*.7+k/2)%1;ring(C[1],yl-64,32+r*34,GREEN,(1-r)*.5,2)}}
+  pill('CSFBは「回線交換へ」。EPSフォールバックは「VoLTEへ」',640,660,GOLD,{a:seg(u,8.6,9.2),size:20})},'road');
+cap(.5,4.8,'4Gでは、LTEで音声ができないと、2Gや3Gの回線交換へ落ちた。');cap(5,8.4,'5Gでは、落ちる先も、IMS音声のままのLTEだ。');cap(8.6,10.6,'CSFBは回線交換へ。EPSフォールバックはVoLTEへ。');ev(1.8,'down');ev(3.6,'no');ev(5,'whoosh');ev(6.6,'ok');ev(8.6,'ok');
+
+scene(14,'',TAGV,(u,d,t)=>{endcard(u,t,'5Gの音声は、IMSの上。','そのまま話すか、4Gへ移って話すか')},'bright');
+cap(.8,6.5,'5Gのまま話すか、通話のときだけ4Gへ移るか。どちらでも、通話を運ぶのはIMSだ。');ev(2,'big');
+
+});
+film({"slug": "sms-journey", "short": "SMSの旅", "sub": "1通のメッセージが届くまで", "say": [["140バイト", "ひゃくよんじゅうバイト"]]},function(){
+const TAGM=['THE JOURNEY OF ONE SMS',TEAL];
+function ph(px,py,col,a=1,on=0){rr(px-24,py-44,48,88,10,{fill:'rgba(8,16,30,.95)',stroke:on?GOLD:col,lw:3,a,glow:on?GOLD:null});rr(px-16,py-32,32,54,3,{fill:on?'#3a2d08':'#111c30',a})}
+function env(pts,p,label,col){if(p<=0||p>=1)return;const q=along(pts,ease(p));rr(q[0]-20,q[1]-14,40,28,5,{fill:'#1c2431',stroke:col,lw:2.5,glow:col});x.save();x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(q[0]-20,q[1]-14);x.lineTo(q[0],q[1]+2);x.lineTo(q[0]+20,q[1]-14);x.stroke();x.restore();if(label)pill(label,q[0],q[1]-38,col,{size:16})}
+const A_=[130,430],TA_=[300,340],SC_=[640,230],DB_=[640,470],TB_=[980,340],B_=[1150,430];
+function stg(t,o={}){bgPlant(t);const h=o.hl||{};ph(A_[0],A_[1]+40,TEAL);txt('送る人',A_[0],A_[1]+110,17,INK,{w:900});ph(B_[0],B_[1]+40,GREEN,o.bA??1,o.bOn);txt('受ける人',B_[0],B_[1]+110,17,INK,{w:900,a:o.bA??1});tower(TA_[0],520,180,'',{});tower(TB_[0],520,180,'',{a:o.tbA??1});
+  box(SC_[0]-120,SC_[1]-45,240,90,'SMSセンター',GOLD,{ly:34,sub:'預かって、届ける',size:22,glow:!!h.sc});box(DB_[0]-120,DB_[1]-40,240,80,'加入者データベース',BLUE,{ly:30,sub:'いまどこにいるか',size:18,glow:!!h.db});
+  line(TA_[0],TA_[1],SC_[0]-120,SC_[1],DIM,2,{dash:[4,8]});line(SC_[0]+120,SC_[1],TB_[0],TB_[1],DIM,2,{dash:[4,8]});line(SC_[0],SC_[1]+45,DB_[0],DB_[1]-40,DIM,2,{dash:[4,8]})}
+const UP=[[150,430],TA_,[520,230]],DN=[[760,230],TB_,[1130,430]];
+
+scene(6,'',TAGM,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);rr(560,430,160,110,12,{fill:'#1c2431',stroke:TEAL,lw:4,a,glow:TEAL});x.save();x.globalAlpha=a;x.strokeStyle=TEAL;x.lineWidth=4;x.beginPath();x.moveTo(560,430);x.lineTo(640,495);x.lineTo(720,430);x.stroke();x.restore();title('SMSの旅','1通のメッセージが、相手に届くまで',a,{y:220,size:84})},'cool');
+cap(1,5.6,'電話番号だけで届く、短いメッセージ。そのしくみは、手紙の配達によく似ている。');ev(.6,'ding');
+
+scene(13,'SMSとは ＝ 合図の道に相乗りする短い手紙',TAGM,(u,d,t)=>{bgPlant(t);const C=[['短い','1通は最大140バイト。全角なら70文字',TEAL],['番号だけで届く','アプリも、アドレスもいらない',GOLD],['通話の合図の道を使う','データ通信を切っていても届く',GREEN]];C.forEach((c,i)=>{const a=out(seg(u,.6+i*2.6,1.4+i*2.6)),px=60+i*395;card(px,190,365,280,c[2],a);big(c[0],px+182,280,c[0].length>6?26:44,c[2],a);txt(c[1],px+182,380,17,INK,{w:700,a})});
+  txt('だから、クルマや機器への「合図」にも使われる',640,570,26,INK,{w:900,a:seg(u,9,9.8),glow:TEAL})},'cool');
+cap(.5,6.6,'SMSは短い。1通は最大140バイト。そして、電話番号だけで届く。');cap(6.9,12.5,'通話の合図を運ぶ道に相乗りするので、データ通信を切っていても届く。だから機器への合図にも使われる。');for(let i=0;i<3;i++)ev(.6+i*2.6,'tick');ev(9,'ok');
+
+scene(13,'送る ＝ まずセンターが預かる',TAGM,(u,d,t)=>{stg(t,{hl:{sc:u>3.6}});env(UP,seg(u,1,3.8),'宛先：電話番号',TEAL);const k=u-3.8;if(k>0&&k<1)ring(SC_[0],SC_[1],30+k*80,GOLD,1-k);env([...UP].reverse(),seg(u,5,7),'預かりました',GREEN);
+  pill('相手に直接は送らない。まず預ける',640,110,GOLD,{a:seg(u,4.4,5),size:19});pill('「送信済み」は、センターが受け取ったという意味',640,620,TEAL,{a:seg(u,7.4,8),size:18})},'road');
+cap(.5,6,'送ったSMSは、相手に直接は行かない。まず、SMSセンターが預かる。');cap(6.3,12.5,'画面に「送信済み」と出るのは、センターが受け取ったという意味だ。相手に届いたかどうかは、まだ別の話。');ev(1,'up');ev(3.8,'ding');ev(5,'dn');
+
+scene(14,'探す ＝ 相手はいまどこにいるか',TAGM,(u,d,t)=>{stg(t,{hl:{sc:1,db:u>2.4&&u<8}});env([[640,275],[640,430]],seg(u,1,3.2),'この番号は、いまどこ？',GOLD);env([[640,430],[640,275]],seg(u,4.6,6.8),'この基地局の近く',BLUE);if(u>6.8){line(SC_[0]+120,SC_[1],TB_[0],TB_[1],GOLD,3,{glow:GOLD});ring(TB_[0],TB_[1],20+((t*.6)%1)*60,GOLD,(1-((t*.6)%1))*.7)}
+  pill('クルマは動く。だから毎回、居場所を聞く',640,110,BLUE,{a:seg(u,8,8.6),size:19})},'road');
+cap(.5,6.4,'センターは、加入者データベースに尋ねる。「この番号の人は、いまどこにいる？」');cap(6.7,13.5,'データベースは、最後に登録された場所を知っている。相手は動いているので、配達のたびに聞き直す。');ev(1,'up');ev(4.6,'dn');ev(6.8,'ok');
+
+scene(13,'届ける ＝ 起こして、渡して、受領をもらう',TAGM,(u,d,t)=>{const got=u>6.6;stg(t,{hl:{sc:1},bOn:got&&u<10});if(u>1&&u<4)for(let i=0;i<3;i++){const k=((u-1)*.7+i/3)%1;ring(TB_[0],TB_[1],20+k*120,TEAL,(1-k)*.8)}pill('ページング',TB_[0],TB_[1]-40,TEAL,{a:win(u,1,4,.3),size:16});
+  env(DN,seg(u,4,6.6),'',TEAL);if(got&&u<8)ring(B_[0],B_[1]+40,30+(u-6.6)*60,GOLD,1-(u-6.6)/1.4);env([...DN].reverse(),seg(u,7.4,9.4),'受け取りました',GREEN);banner('配達 完了',GREEN,win(u,9.6,12.4,.3),110,28)},'bright');
+cap(.5,6.2,'相手の端末が眠っていたら、まずページングで起こす。それからSMSを渡す。');cap(6.5,12.5,'端末は「受け取りました」と返事をする。センターはそれを確かめて、配達完了とする。');ev(1,'ping');ev(2.2,'ping');ev(4,'whoosh');ev(6.6,'wake');ev(7.4,'dn');ev(9.6,'big');
+
+scene(15,'届かないとき ＝ 預かって、待って、もう一度',TAGM,(u,d,t)=>{const off=u<8.4;stg(t,{hl:{sc:1},bA:off?.3:1,tbA:off?.4:1,bOn:u>11.4&&u<13.4});if(off)txt('圏外・電源オフ',B_[0],B_[1]-30,18,RED,{w:900});
+  env(DN.slice(0,2),seg(u,1,3),'',TEAL);if(u>3&&u<4.4)txt('✕',TB_[0],TB_[1]-30,40,RED,{w:900});if(u>3.4&&u<11.4){rr(SC_[0]-20,SC_[1]-90,40,28,5,{fill:'#1c2431',stroke:GOLD,lw:2.5,glow:GOLD});pill('預かり中',SC_[0],SC_[1]-124,GOLD,{size:16})}
+  if(u>8.4)env([[1130,430],TB_,[760,230]],seg(u,8.6,10.2),'戻りました',GREEN);env(DN,seg(u,10.4,11.4+1.6),'',TEAL);
+  pill('有効期限のあいだは、センターが持ちつづける',640,620,GOLD,{a:win(u,4.4,8.2,.3),size:19});pill('電波が戻ったら、知らせが来て、すぐ再配達',640,620,GREEN,{a:seg(u,10.4,11),size:19})},'tense');
+cap(.5,7.6,'相手が圏外や電源オフのとき、SMSは届かない。センターは捨てずに、預かったまま待つ。');cap(7.9,14.5,'相手の電波が戻ると、網からセンターに知らせが入る。センターは、すぐにもう一度届けにいく。');ev(1,'whoosh');ev(3,'no');ev(8.6,'dn');ev(10.4,'whoosh');ev(12,'ok');
+
+scene(13,'国をまたぐ ＝ 聞く先は、いつもホームの網',TAGM,(u,d,t)=>{bgPlant(t);rr(40,150,560,400,22,{fill:'rgba(217,184,74,.05)',stroke:GOLD,lw:2.5,dash:[10,8]});txt('ホームの網（契約している事業者）',64,180,18,GOLD2,{al:'left',w:900});rr(680,150,560,400,22,{fill:'rgba(92,195,199,.05)',stroke:TEAL,lw:2.5,dash:[10,8]});txt('訪問先の網（外国の事業者）',704,180,18,TEAL,{al:'left',w:900});
+  box(120,250,220,80,'SMSセンター',GOLD,{size:20});box(120,400,220,80,'加入者データベース',BLUE,{size:17});tower(900,500,170,'',{});ph(1080,440,GREEN,1,u>9&&u<11);txt('旅行中の相手',1080,512,16,INK,{w:900});
+  env([[230,330],[230,400]],seg(u,1,2.6),'どこ？',GOLD);env([[230,400],[230,330]],seg(u,3,4.6),'いまは外国のこの網',BLUE);env([[340,290],[640,290],[900,330],[1060,400]],seg(u,5.4,9),'',TEAL);
+  pill('事業者どうしをつなぐ中継網を通る',640,120,INK,{a:seg(u,6,6.6),size:17});pill('番号は変わらないので、送る側は何も意識しない',640,620,GOLD,{a:seg(u,9.4,10),size:19})},'road');
+cap(.5,5.6,'相手が外国にいても、しくみは同じ。センターが尋ねる先は、いつも相手のホームの網だ。');cap(5.9,12.5,'ホームの網は、相手がいま外国のどの網にいるかを知っている。SMSは中継網を通って、そこへ届けられる。');ev(1,'up');ev(3,'dn');ev(5.4,'whoosh');ev(9,'wake');
+
+scene(13,'運び方は、時代で変わる',TAGM,(u,d,t)=>{bgPlant(t);const R=[['3G・2G','通話の交換機が運ぶ',DIM],['4G（初期）','4Gにいながら、通話の交換機に頼む',TEAL],['4G・5G','IMSが、データの道で運ぶ',GOLD],['5G','5Gコアが、合図の道で運ぶ',GREEN]];R.forEach((r,i)=>{const a=out(seg(u,.6+i*1.8,1.3+i*1.8));card(160,130+i*110,960,90,r[2],a,0);txt(r[0],200,176+i*110,26,r[2],{al:'left',w:900,a});txt(r[1],460,176+i*110,21,INK,{al:'left',w:700,a})});
+  txt('古い網が止まると、古い運び方も使えなくなる',640,610,24,INK,{w:900,a:seg(u,8.4,9.2),glow:RED})},'cool');
+cap(.5,7,'SMSの運び方は、ひとつではない。網の世代ごとに、運ぶ係が変わってきた。');cap(7.3,12.5,'3Gのような古い網が止まると、それに頼っていた運び方も使えなくなる。機器の側で、新しい運び方への対応が要る。');for(let i=0;i<4;i++)ev(.6+i*1.8,'tick');ev(8.4,'no');
+
+scene(12,'機器への合図として',TAGM,(u,d,t)=>{bgRoad(t*.2);const wk=seg(u,5,5.4);car(250,540,{lights:wk,a:.55+.45*wk});tower(610,540,248,'',{});box(900,330,280,90,'管理サーバー',TEAL,{ly:45});if(wk<1)zz(300,380,u);
+  env([[900,375],[610,292],[262,384]],seg(u,1.6,5),'起きて',GOLD);if(wk>0){const r=seg(u,5,6.6);ring(254,478,30+r*150,GOLD,(1-r)*.9)}pill('起こす',400,220,GOLD,{a:seg(u,5.4,6),size:18});pill('設定を送る',640,180,TEAL,{a:seg(u,7,7.6),size:18});pill('人の目には見えないSMSもある',900,220,GREEN,{a:seg(u,8.6,9.2),size:18})},'road');
+cap(.5,5.4,'クルマや機器の世界では、SMSは人に読ませるものではない。眠っている機器を起こす合図だ。');cap(5.7,11.5,'データ通信を止めて電池を守り、用があるときだけSMSで起こす。古くて地味な技術が、いまも最前線で働いている。');ev(1.6,'up');ev(5,'wake');ev(7,'tick');ev(8.6,'tick');
+
+scene(14,'',TAGM,(u,d,t)=>{endcard(u,t,'預かって、探して、届ける。','SMSの旅：届かなければ、待って、もう一度')},'bright');
+cap(.8,6.5,'短い1通の裏で、センターは相手を探し、届くまであきらめない。');ev(2,'big');
+
+});
+film({"slug": "ecall-report", "short": "eCallの一報", "sub": "事故の数秒後、クルマは何を送るか", "say": [["eCall", "イーコール"], ["PSAP", "ピーサップ"], ["MSD", "エムエスディー"], ["TCU", "ティーシーユー"], ["NG ", "エヌジー "], ["2G", "ツージー"]]},function(){
+const TAGE=['THE FIRST REPORT OF AN eCALL',RED];
+function mini(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:1},o));x.restore()}
+function stageE(t,o={}){bgRoad(t);mini(170,540,.6,{sos:1});tower(430,540,200,'基地局',{col:TEAL});rr(540,250,200,90,12,{fill:'rgba(8,16,30,.95)',stroke:BLUE,lw:2.5});txt('通信事業者の網',640,295,18,INK,{w:700});rr(900,220,280,150,14,{fill:'rgba(8,16,30,.95)',stroke:RED,lw:3,glow:o.psap?RED:null});txt('緊急通報センター',1040,270,20,INK,{w:900});txt('（PSAP）',1040,310,16,DIM,{w:700});line(430,340,540,300,DIM,2,{dash:[4,8]});line(740,295,900,295,DIM,2,{dash:[4,8]})}
+const PE=[[176,480],[430,340],[540,300],[740,295],[900,295]];
+
+scene(6,'',TAGE,(u,d,t)=>{bgSky(t,.05,0);mini(300,540,.9,{sos:1});title('eCallの一報','事故の数秒後、クルマは何を送るか',seg(u,.6,1.6),{y:220,size:84})},'tense');
+cap(1,5.6,'大きな事故のとき、乗っている人が電話できるとはかぎらない。だから、クルマが自分で通報する。');ev(.6,'ding');
+
+scene(13,'検知 ＝ クルマが自分で気づく',TAGE,(u,d,t)=>{bgRoad(t);mini(300,540,.9,{sos:u>2});if(u>1.6&&u<3){for(let i=0;i<8;i++){const an=i*.785;line(470+Math.cos(an)*30,470+Math.sin(an)*30,470+Math.cos(an)*(60+u*14),470+Math.sin(an)*(60+u*14),RED,4,{a:1-(u-1.6)/1.4})}}
+  const C=[['自動','エアバッグが開くほどの衝撃で、自動で発信',RED,2.4],['手動','SOSボタンを押して、自分で発信',GOLD,5],['電源','車の電池が切れても、予備の電池で動く',TEAL,7.6]];C.forEach((c,i)=>{const a=seg(u,c[3],c[3]+.6);card(640,130+i*130,560,106,c[2],a,0);txt(c[0],670,168+i*130,24,c[2],{al:'left',w:900,a});txt(c[1],670,206+i*130,16,INK,{al:'left',w:700,a})})},'tense');
+cap(.5,6.4,'きっかけは2つ。エアバッグが開くほどの衝撃を受けたとき。あるいは、だれかがSOSボタンを押したとき。');cap(6.7,12.5,'通信機は、車の電池が切れても、しばらくは予備の電池で動くように作られている。');ev(1.6,'thud');ev(2.4,'alarm');ev(5,'press');ev(7.6,'ok');
+
+scene(14,'ふだんは眠っている回線',TAGE,(u,d,t)=>{stageE(t);if(u<3)zz(200,440,u);const S=[['基地局を探す',BLUE,3],['網に登録する',TEAL,5.4],['緊急の呼を出す',RED,7.8]];S.forEach((s,i)=>{const a=seg(u,s[2],s[2]+.5),g=seg(u,s[2],s[2]+2.2);rr(140+i*340,110,320,60,10,{stroke:s[1],lw:2.5,a,fill:'rgba(8,16,30,.95)'});rr(140+i*340,110,320*g,60,10,{fill:s[1],a:a*.35});txt(s[0],300+i*340,140,20,INK,{w:900,a})});
+  if(u>3)waves([176,480],[430,340],t,TEAL,.8,2);pill('通報専用の設定では、ふだんは網に登録していない',640,610,GOLD,{a:seg(u,.6,1.2),size:19});pill('だから、発信までに数秒から十数秒かかることがある',640,660,RED,{a:seg(u,10.4,11),size:19})},'road');
+cap(.5,7,'通報専用として積まれた通信機は、ふだんは網に登録せず、眠っていることがある。位置を追われないためだ。');cap(7.3,13.5,'その場合、事故の瞬間に目を覚まし、基地局を探し、登録してから発信する。つながるまでに、数秒から十数秒かかる。');ev(3,'wake');ev(5.4,'tick');ev(7.8,'ping');
+
+scene(14,'最小データセット（MSD）＝ 140バイトの一報',TAGE,(u,d,t)=>{bgPlant(t);rr(120,130,520,480,14,{fill:'rgba(6,12,24,.95)',stroke:RED,lw:3,glow:RED});txt('MSD',380,170,26,RED,{w:900});const L=[['どこで','緯度・経度'],['いつ','発生の時刻'],['どちら向き','進行方向'],['どのクルマ','車両の識別番号'],['何で走る','燃料の種類'],['どう通報','自動か、手動か'],['何人','乗員の数（わかれば）']];L.forEach((l,i)=>{const a=seg(u,1+i*1.1,1.4+i*1.1);txt(l[0],160,226+i*52,18,DIM,{al:'left',w:700,a});txt(l[1],600,226+i*52,21,INK,{al:'right',w:900,a});line(160,250+i*52,600,250+i*52,'rgba(200,214,235,.12)',1,{a})});
+  big('140',930,290,120,GOLD,seg(u,9,9.8));txt('バイト以内',930,390,26,INK,{w:900,a:seg(u,9,9.8)});txt('声が出せなくても、これだけは伝わる',930,480,19,INK,{w:700,a:seg(u,10.6,11.2)})},'deep');
+cap(.5,8.8,'送るのは、最小データセット。どこで、いつ、どちら向きに走っていたどのクルマが、自動か手動かで通報したか。');cap(9.1,13.5,'全部で140バイト以内。乗っている人が声を出せなくても、これだけは必ず伝わる。');for(let i=0;i<7;i++)ev(1+i*1.1,'tick');ev(9,'big');
+
+scene(15,'送り方 ＝ 声の通り道に、データを乗せる',TAGE,(u,d,t)=>{stageE(t,{psap:u>8});const ph=u<2?0:(u<8?1:2);if(ph>=1)path(PE,seg(u,2,3.4),ph===1?GOLD:GREEN,5,{glow:ph===1?GOLD:GREEN});
+  if(ph>=1){rr(540,250,200,90,12,{fill:'rgba(8,16,30,.97)',stroke:BLUE,lw:2.5});txt('通信事業者の網',640,295,18,INK,{w:700})}
+  if(ph===1){for(let i=0;i<5;i++){const p=((t*.5)+i/5)%1,q=along(PE,p);for(let k=-2;k<=2;k++)line(q[0]+k*5,q[1]-8-Math.abs(Math.sin(t*20+i+k))*10,q[0]+k*5,q[1]+8+Math.abs(Math.sin(t*20+i+k))*10,GOLD,2.5)}txt('ピー ガー（データを音にして送る）',640,400,20,GOLD,{w:900})}
+  if(ph===2){for(let i=0;i<3;i++){const p=((t*.4)+i/3)%1,q=along(PE,p);circ(q[0],q[1],7,GREEN,{glow:GREEN})}txt('通話に切り替わる',640,400,20,GREEN,{w:900})}
+  pill('緊急の通話を、まずつなぐ',640,150,RED,{a:seg(u,.6,1.2),size:19});pill('データ専用の回線はいらない。声がつながれば、届く',640,612,TEAL,{a:seg(u,5,5.6),size:19});pill('送っている数秒間は、声が止まる',640,660,GOLD,{a:seg(u,9.6,10.2),size:17})},'tense');
+cap(.5,7.6,'これまでの方式では、まず緊急の通話をつなぐ。そして、その声の通り道に、データを音に変えて流しこむ。');cap(7.9,14.5,'データ専用の回線がいらないのが強みだ。送っている数秒間だけ声が止まり、そのあと通話に切り替わる。');ev(2,'ping');ev(3.4,'buzz');ev(8,'ok');
+
+scene(13,'センターで起きること',TAGE,(u,d,t)=>{bgPlant(t);rr(100,140,560,400,14,{fill:'rgba(6,12,24,.95)',stroke:BLUE,lw:3});for(let i=0;i<6;i++){line(100,200+i*60,660,200+i*60,'rgba(138,180,255,.12)',1);line(160+i*90,140,160+i*90,540,'rgba(138,180,255,.12)',1)}const a=seg(u,1,1.6);circ(410,330,12,RED,{glow:RED,a});ring(410,330,20+((t*30)%40),RED,a*(1-((t*30)%40)/40));txt('事故の位置',410,290,17,INK,{w:900,a});arrow(410,330,470,300,GOLD,{a,lw:3});
+  const C=[['地図に位置が出る','住所を聞かなくても、場所がわかる',BLUE,1],['車内に呼びかける','返事があれば、けがの様子を聞く',GREEN,4],['返事がなくても動く','データだけを頼りに、救急を向かわせる',RED,7]];C.forEach((c,i)=>{const b=seg(u,c[3],c[3]+.6);card(720,150+i*130,480,106,c[2],b,0);txt(c[0],745,188+i*130,22,c[2],{al:'left',w:900,a:b});txt(c[1],745,226+i*130,15,INK,{al:'left',w:700,a:b})})},'cool');
+cap(.5,6.6,'センターの画面には、事故の位置がすぐ地図に出る。係員は車内に呼びかけ、返事があれば様子を聞く。');cap(6.9,12.5,'返事がなくても、止まらない。送られてきたデータだけを頼りに、救急を向かわせる。');ev(1,'ping');ev(4,'tick');ev(7,'alarm');
+
+scene(14,'次の世代 ＝ 声の網が消えたあと',TAGE,(u,d,t)=>{bgPlant(t);for(const s of[0,1]){const ox=70+s*600,c=s?GREEN:GOLD,a=seg(u,.6+s*4.6,1.2+s*4.6);card(ox,140,540,330,c,a,s);txt(s?'次世代（NG eCall）':'これまでの方式',ox+270,180,24,c,{w:900,a});const L=s?['4G・5Gの、データの網で発信する','データは、呼び出しの手紙に同封する','速く届き、より多くの情報も送れる']:['2G・3Gの、声専用の網で発信する','データは、音に変えて声の道で送る','古い網が止まると、使えなくなる'];L.forEach((l,i)=>{check(ox+50,250+i*66,18,c,a);txt(l,ox+82,251+i*66,18,INK,{al:'left',w:700,a})})}
+  pill('クルマは15年走る。そのあいだに、網の世代が入れ替わる',640,540,RED,{a:seg(u,9.6,10.2),size:19});pill('両方の方式を、長く支えつづける必要がある',640,592,TEAL,{a:seg(u,11.4,12),size:18})},'deep');
+cap(.5,5.2,'これまでの方式は、2Gや3Gの、声専用の網を使う。その網が止まると、使えなくなる。');cap(5.5,13.5,'次世代の方式は、4Gや5Gのデータの網で発信し、データを呼び出しの手紙に同封する。クルマは15年走るから、両方を長く支える必要がある。');ev(.6,'tick');ev(5.2,'ok');ev(9.6,'alarm');
+
+scene(12,'なぜ、むずかしいか',TAGE,(u,d,t)=>{bgPlant(t);G4(u,[['気軽に試せない','本物の緊急番号には、試しにかけられない',RED],['壊れた状態で動く','アンテナや電池が傷んでいても、つながること',GOLD],['国ごとに違う','番号も、センターも、方式の対応も違う',BLUE],['めったに起きない','動くのは一生に一度。その一度を外せない',TEAL]],'失敗が許されない通話',RED)},'tense');
+cap(.5,6.4,'本物の緊急番号には、試しにかけるわけにいかない。だから、試験用の番号やセンターを使って確かめる。');cap(6.7,11.5,'動くのは、一生に一度あるかないか。その一度を、壊れかけたクルマで、確実に成功させなければならない。');for(let i=0;i<4;i++)ev(.6+i*2,'tick');
+
+scene(14,'',TAGE,(u,d,t)=>{endcard(u,t,'気づいて、起きて、まず伝える。','eCall：声より先に届く、140バイト')},'bright');
+cap(.8,6.5,'だれも話せなくても、クルマが場所を伝える。そのための、小さくて確実な一報だ。');ev(2,'big');
+
+});
+LONG.close();
+
+const DUR=_T;window.DUR=DUR;CH.sort((a,b)=>a[0]-b[0]);
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1],u=t-s[0],d=s[1]-s[0];x.save();s[2](u,d,t);x.restore();
+  if(s[4])txt(s[4][0],W-56,40,14,s[4][1],{al:'right',w:700,a:.75});
+  const DOM=window.DOMUI;if(DOM){DOM.h.textContent=s[3]||' ';}
+  const f=window.HOLD?0:1-fade(u,d);if(f>0){x.fillStyle=`rgba(0,0,0,${f})`;x.fillRect(0,0,W,H)}}
+window.render=render;window.SCENES=SC.map(s=>[s[0],s[1],s[5]||0]);window.SCT=SC.map(s=>s[3]||'');window.SEGS=SEG;
+
+</script>
+<script>
+window.SND=(function(){
+const S={on:true,vo:true,ctx:null,pad:null,jv:null,rate:1};
+function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{S.ctx=new C()}catch(e){return null}S.master=S.ctx.createGain();S.master.gain.value=S.on?.9:0;S.master.connect(S.ctx.destination)}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
+function tone(f,dur,o={}){const c=S.ctx;if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol||.12;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);os.connect(g);g.connect(S.master);os.start(t0);os.stop(t0+dur+.05)}
+let nb=null;function noise(dur,f1,f2,vol,at=0){const c=S.ctx;if(!c)return;if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t0=c.currentTime+at,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f);f.connect(g);g.connect(S.master);src.start(t0);src.stop(t0+dur+.05)}
+const FX={
+ tick(){tone(1400,.05,{type:'square',vol:.03})},
+ buzz(){tone(110,.9,{type:'sawtooth',vol:.03});tone(220,.9,{type:'sawtooth',vol:.02})},
+ ding(){tone(1568,.9,{vol:.1});tone(2349,.7,{vol:.05})},
+ ok(){[659,880,1319].forEach((f,i)=>tone(f,.5,{at:i*.09,vol:.1}))},
+ big(){[523,659,784,1047].forEach((f,i)=>tone(f,.9,{at:i*.1,vol:.11,type:'triangle'}))},
+ thud(){tone(140,.25,{to:45,vol:.3});noise(.12,900,200,.12)},
+ press(){tone(190,.09,{to:80,vol:.14});noise(.05,3000,1500,.05)},
+ click(){noise(.04,4000,2500,.12);tone(900,.05,{vol:.05,at:.03})},
+ whoosh(){noise(.7,300,2600,.12)},
+ down(){noise(1.6,2600,200,.1);tone(900,1.6,{to:160,vol:.04})},
+ up(){tone(523,.14,{vol:.08});tone(784,.2,{vol:.08,at:.1})},
+ dn(){tone(784,.14,{vol:.08});tone(523,.2,{vol:.08,at:.1})},
+ blip(){tone(1175,.08,{vol:.06,type:'triangle'})},
+ ping(){tone(1760,.5,{vol:.035})},
+ start(){tone(70,.9,{to:140,type:'sawtooth',vol:.06});noise(.9,200,900,.05)},
+ wake(){[440,554,659,880].forEach((f,i)=>tone(f,.35,{at:i*.07,vol:.1,type:'triangle'}))},
+ alarm(){for(let i=0;i<4;i++){tone(988,.2,{at:i*.5,type:'square',vol:.07});tone(740,.2,{at:i*.5+.25,type:'square',vol:.07})}},
+ drop(){tone(440,.7,{to:180,vol:.1,type:'triangle'})},
+ no(){tone(220,.18,{type:'square',vol:.07});tone(165,.3,{type:'square',vol:.07,at:.18})}
+};
+function chord(t){let c=CH[0];for(const q of CH)if(t>=q[0])c=q;return c||[0,[130.8,196,329.6,392],'']}
+function padOn(t){const c=S.ctx;if(!c||S.pad)return;const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.05,c.currentTime+1.2);const os=chord(t)[1].map((fr,i)=>{const o=c.createOscillator();o.type=i%2?'sine':'triangle';o.frequency.value=fr;o.detune.value=(i-1.5)*5;o.connect(f);o.start();return o});f.connect(g);g.connect(S.master);S.pad={g,os}}
+function padOff(){const c=S.ctx,p=S.pad;if(!c||!p)return;S.pad=null;p.g.gain.cancelScheduledValues(c.currentTime);p.g.gain.setTargetAtTime(.0001,c.currentTime,.08);p.os.forEach(o=>o.stop(c.currentTime+.6))}
+const SAY=(window.SAYX||[]).concat([['VoLTE','ボルテ'],['eSIM','イーシム'],['eUICC','イーユーアイシーシー'],['MQTT','エムキューティーティー'],['SMS','エスエムエス'],['LTE','エルティーイー'],['IMS','アイエムエス'],['MNO','エムエヌオー'],['CMP','シーエムピー'],['APN','エーピーエヌ'],['DNS','ディーエヌエス'],['IP','アイピー'],['4G','フォージー'],['5G','ファイブジー'],['3G','スリージー'],['Ki','ケーアイ'],['「',''],['」','']]);
+const syn=window.speechSynthesis;
+function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
+if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
+function speak(txt,say){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of (say&&say.length?say.concat(SAY):SAY))s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=Math.max(.8,Math.min(2,1.15*S.rate));u.volume=1;syn.speak(u)}catch(e){}}
+function hush(){try{syn&&syn.cancel()}catch(e){}}
+let acc=0,ms=0;
+function arp(t){const cur=chord(t),ch=cur[1];if(cur[2]==='pulse'){if(ms%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][ms%8]]*2;if(ms%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+function beat(d,t){acc+=Math.max(0,Math.min(d,.25));while(acc>=.5){acc-=.5;ms++;arp(t)}}
+return {S,hasVoice:()=>!!syn,
+ start(t){ac();if(syn){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}voices()}padOn(t);acc=0;ms=Math.floor(t*2)},
+ stop(){padOff();hush()},seek(){hush()},
+ frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
+  for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
+  beat(t-pt,t);
+  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2],cp[3])},
+ bgm(dt,t){if(S.ctx)beat(dt,t)},// 場面末の保持中：絵の時間は止まるが、BGM（アルペジオ・パルス）は進め続ける
+ setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
+ setVo(v){S.vo=v;if(!v)hush()},
+ setRate(r){S.rate=r}};
+})();
+
+</script>
+<script>
+(function(){const D=window.DUR,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
+const pb=document.getElementById('pbar'),vst=document.getElementById('vst');pb.setAttribute('aria-valuemax',Math.round(D));
+let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
+let ct=0;
+function show(){fit();ct=!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01);render(ct);capUI(ct);bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t));if(window.PX)PX.tick(t,playing)}
+// 場面の終わりの保持：再生が自然に場面の終わりへ着いたとき、絵を止めて秒数と字幕の一覧を出す（最後の場面は止めない）
+const HK='ttj-film-hold2',capEl=document.getElementById('cap');let HS=5,hd=null,fp=-1;
+try{const r=localStorage.getItem(HK);if(r==='5'||r==='0'||r==='10')HS=+r}catch(e){}
+const hl=document.createElement('div');hl.className='hl';
+hl.innerHTML='<div class="hbot"><button class="hcd" id="hcd" type="button" hidden><span>次へ ▶</span><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="ar" cx="18" cy="18" r="15"/></svg><b></b></button></div>';
+st.appendChild(hl);hl.insertBefore(capEl,hl.firstChild);// 字幕（#cap）は絵の上端に重ねる
+function fit(){if(st.classList.contains('fsx')){if(hl.getAttribute('style'))hl.removeAttribute('style');return}const r=cv.getBoundingClientRect(),q=st.getBoundingClientRect(),w=Math.min(r.width,r.height*16/9);if(!w)return;hl.style.cssText='left:'+(r.left-q.left+(r.width-w)/2).toFixed(1)+'px;top:'+(r.top-q.top).toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+(w*9/16).toFixed(1)+'px'}
+addEventListener('resize',()=>{fit();cs.force=1;capUI(ct);holdUI()});
+const hbot=hl.querySelector('.hbot'),hcd=hbot.firstChild,har=hcd.querySelector('.ar'),hnum=hcd.querySelector('b');
+// 題字の場面（最初の場面、または字幕が1本もない場面）は保持しない
+const sceneCaps=i=>{const s=SCENES[i];return CAP.filter(c=>c[0]>=s[0]&&c[0]<s[1])};
+function holdAt(pt,nt){if(!HS||!window.SCENES)return 0;for(let i=0;i<SCENES.length-1;i++){const s=SCENES[i];if(pt>=s[0]&&pt<s[1])return i>0&&nt>=s[1]&&!s[2]&&sceneCaps(i).length?s[1]:0}return 0}
+function startHold(e){hd={e,l:HS,n:HS};window.HOLD=1;hl.classList.add('hold');capUI(ct);holdUI();ui()}
+// 字幕：場面の最初から、その場面の字幕を全部「／」でつないで左上に出す。読み上げ中の1本だけ少し明るい
+const cs={si:-2,fs:null,w:0,force:1,caps:[],spans:[],box:null,cur:-2,user:0};
+function sceneAt(tt){const i=SCENES.findIndex(s=>tt>=s[0]&&tt<s[1]);return i<0?SCENES.length-1:i}
+function capUI(tt){
+  if(!window.SCENES)return;
+  const si=sceneAt(tt),fsx=st.classList.contains('fsx'),w=hl.clientWidth;
+  if(si!==cs.si||fsx!==cs.fs||w!==cs.w||cs.force){
+    cs.si=si;cs.fs=fsx;cs.w=w;cs.force=0;cs.cur=-2;cs.user=0;cs.caps=sceneCaps(si);cs.spans=[];cs.box=null;capEl.textContent='';capEl.style.fontSize=Math.max(5,Math.min(11,w*.0105)).toFixed(2)+'px';// 絵の中の小さい字（札の14px＝幅の1.1%）と同じ比率
+    if(cs.caps.length){const box=document.createElement('div');box.className='hlist';
+      cs.caps.forEach((c,i)=>{if(i){const m=document.createElement('i');m.textContent=' ／ ';box.appendChild(m)}const sp=document.createElement('span');sp.textContent=c[2];box.appendChild(sp);cs.spans.push(sp)});
+      ['pointerdown','wheel','touchstart'].forEach(k=>box.addEventListener(k,()=>{cs.user=1},{passive:true}));
+      capEl.appendChild(box);cs.box=box;box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
+  const cur=hd?-1:cs.caps.findIndex(c=>tt>=c[0]&&tt<c[1]);
+  if(cur!==cs.cur){cs.spans.forEach((sp,i)=>sp.classList.toggle('now',i===cur));cs.cur=cur;const b=cs.box;
+    if(cur>=0&&b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const sp=cs.spans[cur];b.scrollTop=Math.max(0,sp.offsetTop-parseFloat(getComputedStyle(b).lineHeight||0))}}}
+function holdUI(){
+  if(!hd){hcd.hidden=true;hl.classList.remove('hold');return}
+  const k=Math.ceil(hd.l);hcd.hidden=false;hnum.textContent=k;har.style.strokeDashoffset=(94.25*(1-Math.max(0,hd.l/hd.n))).toFixed(1);hcd.setAttribute('aria-label','次の場面へ（あと'+k+'秒）');
+  const b=cs.box;if(b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const q=Math.max(0,Math.min(1,(1-hd.l/hd.n-.1)/.75));b.scrollTop=q*(b.scrollHeight-b.clientHeight)}}
+function cancelHold(){hd=null;fp=-1;window.HOLD=0;holdUI()}
+function endHold(cut){if(!hd)return;const e=hd.e;hd=null;window.HOLD=0;holdUI();fp=t;t=e;if(cut)SND.seek();show();ui()}
+hcd.onclick=e=>{e.stopPropagation();endHold(true)};
+const hb=document.createElement('button');hb.id='hold';hb.type='button';vst.parentNode.insertBefore(hb,vst);
+function hbUI(){const v=HS?HS+'秒':'なし';hb.textContent='止め '+v;hb.dataset.v=HS;hb.setAttribute('aria-label','場面の終わりで画面を止める時間。いまは'+v+'。押すと切りかえ')}
+hb.onclick=()=>{HS=HS===5?10:HS===10?0:5;try{localStorage.setItem(HK,HS)}catch(e){}hbUI();if(hd&&!HS)endHold(true)};hbUI();
+function loop(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(hd){hd.l-=dt;if(hd.l>0){SND.bgm(dt,t);holdUI();requestAnimationFrame(loop);return}endHold(false)}
+  const dr=dt*(window.FRATE||1),pt=fp>=0?fp:t,e=fp>=0?0:holdAt(pt,t+dr);fp=-1;t+=dr;if(e)t=Math.max(pt,e-.02);SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}if(e)startHold(e);show();if(playing)requestAnimationFrame(loop)}
+function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing||!!hd;big.textContent=t>=D?'↻':'▶';big.classList.toggle('pz',!playing&&t>0&&t<D);if(window.PX)PX.ui(t,playing,!!hd)}
+function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
+pp.onclick=toggle;
+// 絵をタップ：1回で再生・一時停止。指で2回すばやく：左半分は3秒戻る、右半分は3秒進む
+const sk=document.getElementById('skip');let tapT=0,tapS=0,tapH=0,skH=0;
+function side(e){const r=st.getBoundingClientRect(),v=st.classList.contains('fsx')&&innerHeight>innerWidth;return (v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width)<.5?-1:1}
+function skip(d){cancelHold();t=Math.max(0,Math.min(D-.05,t+d*3));SND.seek();if(playing)SND.start(t);show();ui();sk.textContent=d<0?'◀◀ 3秒':'3秒 ▶▶';sk.className='skip on '+(d<0?'l':'r');clearTimeout(skH);skH=setTimeout(()=>sk.className='skip',600)}
+let lastTouch=-9999;
+function tap(e){if(e.pointerType!=='touch'&&e.pointerType!=='pen'){toggle();return}
+  lastTouch=performance.now();
+  const now=performance.now(),sd=side(e);
+  if(now-tapT<320&&sd===tapS){clearTimeout(tapH);tapT=0;skip(sd);return}
+  tapT=now;tapS=sd;clearTimeout(tapH);tapH=setTimeout(()=>{tapT=0;toggle()},330)}
+big.onclick=tap;cv.onclick=tap;
+// マウスのダブルクリック：1回目で絵の上に #big が出て宛先が変わるので、絵ではなく stage 全体で受ける。2回のクリックで再生状態は元に戻っているので、送り戻しだけ行う
+st.addEventListener('dblclick',e=>{if(performance.now()-lastTouch<1200||e.target.closest('.hcd,.hlist,.pbar,.fsclose'))return;skip(side(e))});
+
+bar.oninput=()=>{cancelHold();t=+bar.value;SND.seek();show();ui()};
+function pseek(e){const r=pb.getBoundingClientRect(),v=st.classList.contains('fsx')&&r.height>r.width;let k=v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;k=Math.max(0,Math.min(1,k));cancelHold();t=k*D;SND.seek();show();ui()}
+let pdn=false;pb.addEventListener('pointerdown',e=>{pdn=true;pb.classList.add('on');try{pb.setPointerCapture(e.pointerId)}catch(_){}pseek(e);e.preventDefault();e.stopPropagation()});
+pb.addEventListener('pointermove',e=>{if(pdn){pseek(e);e.preventDefault()}});
+const pup=e=>{if(pdn){pdn=false;setTimeout(()=>pb.classList.remove('on'),900)}};pb.addEventListener('pointerup',pup);pb.addEventListener('pointercancel',pup);pb.addEventListener('click',e=>e.stopPropagation());
+const snd=document.getElementById('snd'),vo=document.getElementById('vo');
+snd.onclick=()=>{const v=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',v);snd.textContent=v?'♪ 音 ON':'♪ 音 OFF';SND.setOn(v)};
+vo.onclick=()=>{const v=vo.getAttribute('aria-pressed')!=='true';vo.setAttribute('aria-pressed',v);vo.textContent=v?'読み上げ ON':'読み上げ OFF';SND.setVo(v)};
+if(!SND.hasVoice()){vo.disabled=true;vo.setAttribute('aria-pressed','false');vo.textContent='読み上げ 不可';vst.textContent='この画面では端末の読み上げが使えません'}
+// 全画面：絵と × と下端の細い進行バーだけ（操作の行は絵の下に残り、全画面の幕に隠れる）
+function setFs(v){if(v===st.classList.contains('fsx'))return;
+  st.classList.toggle('fsx',v);document.documentElement.style.overflow=v?'hidden':'';cs.force=1;holdUI();show()}
+function fsToggle(){const v=!st.classList.contains('fsx');setFs(v);try{if(v){if(st.requestFullscreen)st.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.getElementById('fs').onclick=document.documentElement.classList.contains('embed')?()=>{try{window.open(location.pathname,'_blank')}catch(e){}}:fsToggle;document.getElementById('fsx').onclick=fsToggle;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.classList.contains('fsx'))setFs(false)});
+document.addEventListener('keydown',e=>{const tg=e.target.tagName,m=e.ctrlKey||e.altKey||e.metaKey;
+  if(tg!=='INPUT'&&tg!=='BUTTON'&&e.code==='Space'){e.preventDefault();toggle();return}
+  if(m||tg==='INPUT'||tg==='TEXTAREA')return;
+  if(e.key==='ArrowLeft'){e.preventDefault();skip(-1)}
+  else if(e.key==='ArrowRight'){e.preventDefault();if(hd)endHold(true);else skip(1)}
+  else if(e.key==='Enter'&&hd){e.preventDefault();endHold(true)}
+  else if(e.key==='Escape'&&st.classList.contains('fsx')&&!document.fullscreenElement)setFs(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;SND.stop();ui()}});
+// 追加の操作（速さ・場面の一覧・見た印。player-x.js）が使う入口
+window.PLAYER={D,hbot,get t(){return t},get playing(){return playing},toggle,seek(v,play){cancelHold();t=Math.max(0,Math.min(D-.05,v));SND.seek();if(play&&!playing)toggle();else{if(playing)SND.start(t);show();ui()}}};
+t=reduce?3:0;show();ui();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);
+})();
+
+</script>
+<script>
+// 追加の操作：再生の速さ、場面の一覧（ロング版は作品の一覧も）、見た印と「つづきから」、終わったあとの「次は」。
+// player.js の window.PLAYER と、ページが渡す window.FILMX（{id,next:[href,題],long,room}）を使う。
+(function(){const P=window.PLAYER,X=window.FILMX||{},emb=document.documentElement.classList.contains('embed');if(!P)return;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// ---- 速さ
+const RK='ttj-film-rate',RS=[1,1.25,1.5,.75];let ri=0;try{const r=+localStorage.getItem(RK);if(RS.indexOf(r)>0)ri=RS.indexOf(r)}catch(e){}
+const vst=document.getElementById('vst'),sp=document.createElement('button');sp.id='spd';sp.type='button';vst.parentNode.insertBefore(sp,vst);
+function rate(){const r=RS[ri];window.FRATE=r;SND.setRate(r);sp.textContent='速さ '+(r===1?'1.0':r)+'×';sp.dataset.v=r;sp.setAttribute('aria-label','再生の速さ。いまは'+r+'倍。押すと切りかえ')}
+sp.onclick=()=>{ri=(ri+1)%RS.length;try{localStorage.setItem(RK,RS[ri])}catch(e){}rate()};rate();
+// ---- 見た印（この端末の中だけに保存）
+const SK='ttj-films-seen',LK='ttj-films-last';
+function seen(id){if(!id)return;const o=get(SK)||{};if(!o[id]){o[id]=1;put(SK,o)}}
+// ---- 場面の一覧（ロング版は、作品の一覧の中に場面を入れる）
+const xl=document.getElementById('xl'),SEGS=(window.SEGS||[]),long=SEGS.length>0;let rows=[],frows=[];
+if(xl&&!emb&&window.SCENES){
+  const lab=i=>SCT[i]||(i===0?'題':i===SCENES.length-1?'しめ':'—');
+  const mk=(i)=>{const b=document.createElement('button');b.type='button';b.className='xs';b.innerHTML='<b>'+fmt(SCENES[i][0])+'</b><span></span>';b.lastChild.textContent=lab(i);b.onclick=()=>P.seek(SCENES[i][0]+.02,true);rows[i]=b;const li=document.createElement('li');li.appendChild(b);return li};
+  const d=document.createElement('details');d.className='scl';const sm=document.createElement('summary');d.appendChild(sm);
+  if(long){sm.textContent='作品と場面の一覧（'+SEGS.length+' 本）';d.open=true;const ol=document.createElement('ol');ol.className='segs';
+    SEGS.forEach((g,k)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='xf';b.innerHTML='<i>'+(k+1)+'</i><span></span><b>'+fmt(g[0])+'</b>';b.children[1].textContent=g[3];b.onclick=()=>P.seek(g[0]+.02,true);li.appendChild(b);
+      const o2=document.createElement('ol');SCENES.forEach((s,i)=>{if(s[0]>=g[4]-.001&&s[0]<g[1]-.001&&SCT[i])o2.appendChild(mk(i))});li.appendChild(o2);ol.appendChild(li);frows[k]=li});
+    d.appendChild(ol)}
+  else{sm.textContent='場面の一覧（'+SCENES.length+' 場面）';const ol=document.createElement('ol');SCENES.forEach((s,i)=>ol.appendChild(mk(i)));d.appendChild(ol)}
+  xl.appendChild(d);
+  if(long){const nav=document.createElement('div');nav.className='xnav';nav.innerHTML='<button type="button" id="xprev" aria-label="前の作品へ">⏮ 前の作品</button><button type="button" id="xnext" aria-label="次の作品へ">次の作品 ⏭</button>';xl.insertBefore(nav,d);
+    const cur=()=>{let k=SEGS.findIndex(g=>P.t<g[1]);return k<0?SEGS.length-1:k};
+    nav.firstChild.onclick=()=>{const k=cur();P.seek(SEGS[P.t-SEGS[k][0]>4?k:Math.max(0,k-1)][0]+.02,true)};nav.lastChild.onclick=()=>{const k=cur();if(k<SEGS.length-1)P.seek(SEGS[k+1][0]+.02,true)}}}
+// ---- 終わったあとの「次は」（絵の右下。埋めこみでは出さない）
+let nx=null;if(X.next&&!emb&&P.hbot){nx=document.createElement('a');nx.className='nx';nx.href=X.next[0];nx.hidden=true;nx.textContent='次は ▶ '+X.next[1];nx.addEventListener('click',e=>e.stopPropagation());P.hbot.appendChild(nx)}
+// ---- つづきから（ロング版。前に見た位置が残っていれば、最初の画面に出す）
+let rs=null;if(long&&!emb&&P.hbot){const L=get(LK);if(L&&L.id===X.id&&L.t>8&&L.t<P.D-12){rs=document.createElement('button');rs.type='button';rs.className='nx rs';rs.textContent='つづきから（'+fmt(L.t)+'）▶';rs.onclick=e=>{e.stopPropagation();rs.hidden=true;P.seek(L.t,true)};P.hbot.appendChild(rs)}}
+// ---- ロング版：「#作品の名前」で開いたら、その作品の頭から
+if(long&&location.hash.length>1){const g=SEGS.find(g=>g[2]===decodeURIComponent(location.hash.slice(1)));if(g)setTimeout(()=>P.seek(g[0]+.02,false),0)}
+let ci=-1,ck=-1,pt=0,lastSave=0;
+window.PX={tick(t,playing){
+    if(rows.length){let i=SCENES.findIndex(s=>t>=s[0]&&t<s[1]);if(i<0)i=SCENES.length-1;if(i!==ci){if(rows[ci])rows[ci].classList.remove('cur');if(rows[i])rows[i].classList.add('cur');ci=i}}
+    if(long){let k=SEGS.findIndex(g=>t<g[1]);if(k<0)k=SEGS.length-1;if(k!==ck){if(frows[ck])frows[ck].classList.remove('cur');if(frows[k])frows[k].classList.add('cur');ck=k}
+      if(playing)for(const g of SEGS)if(pt<g[1]-1&&t>=g[1]-1&&t-pt<1.5)seen(g[2])}
+    else if(playing&&X.id){const e=SCENES[SCENES.length-1][0];if(pt<e&&t>=e&&t-pt<1.5)seen(X.id)}   // 1 本の作品：しめの場面まで来たら「見た」
+    if(playing&&rs)rs.hidden=true;
+    const now=Date.now();if(playing&&now-lastSave>5000&&X.id){lastSave=now;put(LK,{id:X.id,t:Math.round(t),at:now})}
+    pt=t},
+  ui(t,playing,hold){const end=t>=P.D-.01;if(end){if(!long)seen(X.id);if(X.id)put(LK,{id:X.id,t:0,at:Date.now(),done:1})}
+    else if(!playing&&X.id&&t>3)put(LK,{id:X.id,t:Math.round(t),at:Date.now()});
+    if(nx)nx.hidden=!end}};
+PX.tick(P.t,false);
+})();
+
+</script>
+<script defer src="../analytics.js"></script>
+</body></html>

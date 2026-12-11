@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通信 全アニメ化プロジェクト — 路線図で学ぶ、通信のしくみ | TTJ</title>
+<meta name="description" content="通信の講義を、章ごとに 1 本ずつアニメーションにしました。全 105 本を 12 の路線に分け、学ぶ順に並べた部屋です。1 本ずつでも、路線を通したロング版でも見られます。">
+<style>
+:root{--bg:#060F1D;--bg2:#0B1830;--ink:#F5F1E3;--dim:#AEB6C6;--gold:#D9B84A;--gold2:#EFDD9A;--ln:#2A4168}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.7}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+.hero{padding:26px 0 18px;background:radial-gradient(900px 420px at 50% -80px,#16305c 0%,rgba(6,15,29,0) 70%)}
+.kick{margin:0;color:var(--gold);font-size:.74rem;letter-spacing:.22em;font-weight:700}
+h1{margin:.2em 0 .3em;font-size:clamp(1.7rem,7vw,2.6rem);line-height:1.25;text-wrap:balance}
+.lead{margin:0 0 .9em;color:var(--dim);font-size:.98rem;max-width:44rem}
+.stat{margin:0 0 1em;font-size:.9rem;color:var(--gold2)}.stat b{font-size:1.15em;color:#fff}
+.resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 1.1em}
+.resume a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:var(--gold);color:#0a1220;font-weight:800;text-decoration:none}
+.resume a.sub{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.resume .seen{font-size:.9rem;color:var(--dim)}.resume .seen b{color:#fff;font-size:1.1em}
+.mapbox{border:1px solid var(--ln);border-radius:14px;background:rgba(8,18,36,.72);padding:12px 12px 6px}
+.mapbox>p{margin:0 0 6px;font-size:.78rem;color:var(--dim)}
+.map{display:block;width:100%;max-width:640px;height:auto}
+.map .mn{fill:var(--c);font-size:15px;font-weight:800;text-anchor:end}.map .ml{fill:var(--ink);font-size:14.5px;font-weight:700}
+.map .rail{stroke:var(--c);stroke-width:3;opacity:.45}
+.map .st{fill:var(--bg);stroke:var(--c);stroke-width:2.5}.map .st.soon{stroke-dasharray:2 3;opacity:.55}
+.map .st.seen{fill:var(--c)}
+.map .tr{fill:#fff;opacity:.9;filter:drop-shadow(0 0 4px var(--c))}
+.map a:hover .ml,.map a:focus .ml{fill:var(--gold2)}
+@media (prefers-reduced-motion:reduce){.map .tr{display:none}html{scroll-behavior:auto}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 78%,rgba(6,15,29,0));scrollbar-width:none}
+.chips a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 6px;border:1px solid var(--c);border-radius:999px;background:var(--bg2);text-decoration:none;font-size:.84rem;font-weight:700;white-space:nowrap}
+.chips i{font-style:normal;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--c);color:#0a1220;font-size:.8rem;font-weight:800}
+.chips small{color:var(--dim);font-weight:500}
+.how{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:rgba(255,255,255,.03);font-size:.9rem;color:var(--dim)}
+.how b{color:var(--ink)}.how ol{margin:.2em 0 0;padding-left:1.3em}.how li{margin:.15em 0}
+.line{margin:26px 0 0;padding:16px 14px 8px;border:1px solid var(--ln);border-left:5px solid var(--c);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));scroll-margin-top:64px}
+.line .ln{margin:0;display:flex;align-items:center;gap:8px;color:var(--c);font-weight:800;font-size:.86rem;letter-spacing:.08em}
+.line .ln i{font-style:normal;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--c);color:#0a1220;font-size:.95rem;letter-spacing:0}
+.line .lv{margin-left:auto;padding:2px 10px;border:1px solid var(--ln);border-radius:999px;color:var(--dim);font-size:.74rem;font-weight:600;letter-spacing:0}
+.line h2{margin:.25em 0 .1em;font-size:clamp(1.35rem,5.6vw,1.8rem);line-height:1.3}
+.line h2 small{display:block;font-size:.58em;color:var(--gold2);font-weight:700;margin-top:.1em}
+.line .ld{margin:.4em 0;color:var(--dim);font-size:.93rem;max-width:44rem}
+.line .st{margin:.3em 0 .6em;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--dim)}.line .st b{color:var(--c)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.acts .long{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 18px;border-radius:12px;background:var(--c);color:#0a1220;font-weight:800;text-decoration:none;line-height:1.3}
+.acts .long small{font-size:.72rem;font-weight:700;opacity:.8}
+.stations{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.stations::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:3px;background:var(--c);opacity:.35;border-radius:2px}
+.stn>a,.stn>div{position:relative;display:flex;align-items:center;gap:12px;padding:9px 6px 9px 0;text-decoration:none;border-radius:10px}
+.stn>a:hover,.stn>a:focus-visible{background:rgba(255,255,255,.06);outline:none}
+.stn .no{flex:none;width:40px;height:40px;line-height:35px;text-align:center;border-radius:50%;border:3px solid var(--c);background:var(--bg);font-weight:800;font-size:.92rem;z-index:1}
+.stn .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.stn b{font-size:1.02rem;line-height:1.4}.stn em{font-style:normal;font-size:.84rem;color:var(--gold2);line-height:1.45}.stn small{font-size:.74rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.stn .go{flex:none;color:var(--c);font-size:.9rem;padding:0 6px}
+.stn.new b::after{content:"NEW";margin-left:8px;padding:1px 6px;border-radius:4px;background:var(--c);color:#0a1220;font-size:.62rem;font-weight:800;vertical-align:2px;letter-spacing:.04em}
+.stn.seen .no{background:var(--c);color:#0a1220}.stn.seen .no::after{content:"✓";position:absolute;left:28px;top:4px;width:17px;height:17px;line-height:17px;border-radius:50%;background:#0a1220;color:var(--c);font-size:.68rem;border:1px solid var(--c)}
+.stn.seen b{color:var(--dim)}
+.stn.soon{opacity:.55}.stn.soon .no{border-style:dashed}.stn.soon .go{font-size:.72rem;color:var(--dim);border:1px dashed var(--ln);border-radius:999px;padding:2px 8px}
+.stn.ex .no{border-style:dotted}
+.stn.nextup>a{background:rgba(217,184,74,.12);box-shadow:inset 0 0 0 1px var(--gold)}
+footer{margin:34px 0 0;padding:16px 0 40px;border-top:1px solid var(--ln);color:var(--dim);font-size:.82rem;line-height:1.9}footer a{color:var(--gold);font-weight:700}
+@media (min-width:760px){.stations{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.stations::before{display:none}}
+</style></head>
+<body>
+<div class="hero"><div class="wrap">
+  <p class="kick">TELECOM ・ ALL-ANIMATION PROJECT</p>
+  <h1>通信 全アニメ化プロジェクト</h1>
+  <p class="lead">通信の講義を、章ごとに 1 本ずつ、音と読み上げつきのアニメーションにしました。12 の路線に分け、学ぶ順に並べています。路線 1 から順に進めば、全体像から実務、ベテランの勘どころまで、ひと続きでたどれます。</p>
+  <p class="stat">全 <b>105</b> 本 ・ <b>12</b> 路線 ・ 公開中 <b>44</b> 本（残り 61 本は制作中） ・ 公開中の合計 約<b>1時間26分</b></p>
+  <div class="resume" id="resume">
+    <a id="go" href="../core-network/core-network-day.html">▶ 路線 1 の最初から見る</a>
+    <span class="seen" id="seen" hidden>見た作品 <b>0</b> / 44</span>
+  </div>
+  <div class="mapbox"><p>路線図（丸 1 つが作品 1 本。見た作品は塗りつぶされます。行を押すと、その路線へ）</p>
+<svg class="map" viewBox="0 0 506 376" role="img" aria-label="12 の路線と 105 の作品を、点で並べた路線図">
+<a href="#line-1"><g class="row" style="--c:#D9B84A"><text x="20" y="25" class="mn">1</text><text x="28" y="25" class="ml">はじめの一歩</text>
+<line x1="180" y1="20" x2="297.6" y2="20" class="rail"/>
+<circle cx="180.0" cy="20" r="6" class="st" data-s="core-network-day"><title>コアネットワークの一日</title></circle>
+<circle cx="199.6" cy="20" r="6" class="st soon" data-s="gen-history"><title>世代の移りかわり</title></circle>
+<circle cx="219.2" cy="20" r="6" class="st soon" data-s="net-skeleton"><title>ネットワークの骨格</title></circle>
+<circle cx="238.8" cy="20" r="6" class="st soon" data-s="what-is-core"><title>コアネットワークとは何か</title></circle>
+<circle cx="258.4" cy="20" r="6" class="st" data-s="packet-journey"><title>データの旅</title></circle>
+<circle cx="278.0" cy="20" r="6" class="st" data-s="sunset-3g"><title>3Gが消える日</title></circle>
+<circle cx="297.6" cy="20" r="6" class="st" data-s="core-4g-to-5g"><title>4Gから5Gへ</title></circle>
+<circle r="3.5" cx="180" cy="20" class="tr"><animate attributeName="cx" values="180;297.6;180" dur="12.3s" begin="-0.0s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-2"><g class="row" style="--c:#5CC3C7"><text x="20" y="55" class="mn">2</text><text x="28" y="55" class="ml">SIMと番号</text>
+<line x1="180" y1="50" x2="297.6" y2="50" class="rail"/>
+<circle cx="180.0" cy="50" r="6" class="st soon" data-s="sim-anatomy"><title>SIMの解剖学</title></circle>
+<circle cx="199.6" cy="50" r="6" class="st" data-s="identifiers"><title>識別子</title></circle>
+<circle cx="219.2" cy="50" r="6" class="st soon" data-s="numbering-ledger"><title>採番と台帳</title></circle>
+<circle cx="238.8" cy="50" r="6" class="st soon" data-s="number-journey"><title>番号情報の旅</title></circle>
+<circle cx="258.4" cy="50" r="6" class="st soon" data-s="imei-anatomy"><title>IMEIの解剖学</title></circle>
+<circle cx="278.0" cy="50" r="6" class="st soon" data-s="tac-ledger"><title>TACと機器台帳</title></circle>
+<circle cx="297.6" cy="50" r="6" class="st soon" data-s="imei-network"><title>IMEIとネットワーク</title></circle>
+<circle r="3.5" cx="180" cy="50" class="tr"><animate attributeName="cx" values="180;297.6;180" dur="12.3s" begin="-1.3s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-3"><g class="row" style="--c:#7FA8F5"><text x="20" y="85" class="mn">3</text><text x="28" y="85" class="ml">4Gコア</text>
+<line x1="180" y1="80" x2="336.8" y2="80" class="rail"/>
+<circle cx="180.0" cy="80" r="6" class="st" data-s="node-roles"><title>4Gコアの登場人物</title></circle>
+<circle cx="199.6" cy="80" r="6" class="st soon" data-s="interfaces-4g"><title>インタフェースとプロトコル</title></circle>
+<circle cx="219.2" cy="80" r="6" class="st" data-s="idle-paging"><title>待ち受けと呼び出し</title></circle>
+<circle cx="238.8" cy="80" r="6" class="st" data-s="attach-steps"><title>Attachを一手ずつ</title></circle>
+<circle cx="258.4" cy="80" r="6" class="st" data-s="bearer-qos"><title>ベアラとQoS</title></circle>
+<circle cx="278.0" cy="80" r="6" class="st" data-s="apn-exit"><title>APNと出口</title></circle>
+<circle cx="297.6" cy="80" r="6" class="st" data-s="handover"><title>ハンドオーバー</title></circle>
+<circle cx="317.2" cy="80" r="6" class="st" data-s="auth-keys"><title>認証と鍵</title></circle>
+<circle cx="336.8" cy="80" r="6" class="st soon" data-s="cup-split"><title>制御とデータに分ける</title></circle>
+<circle r="3.5" cx="180" cy="80" class="tr"><animate attributeName="cx" values="180;336.8;180" dur="14.1s" begin="-2.6s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-4"><g class="row" style="--c:#8FD3A6"><text x="20" y="115" class="mn">4</text><text x="28" y="115" class="ml">5Gコア</text>
+<line x1="180" y1="110" x2="415.2" y2="110" class="rail"/>
+<circle cx="180.0" cy="110" r="6" class="st" data-s="sbi-core"><title>5Gコアの考え方</title></circle>
+<circle cx="199.6" cy="110" r="6" class="st soon" data-s="nf-roles"><title>NFと役割</title></circle>
+<circle cx="219.2" cy="110" r="6" class="st soon" data-s="ref-points"><title>参照点とプロトコル</title></circle>
+<circle cx="238.8" cy="110" r="6" class="st soon" data-s="ids-5g"><title>5Gの識別子</title></circle>
+<circle cx="258.4" cy="110" r="6" class="st" data-s="fiveg-register"><title>5Gの登録とセッション</title></circle>
+<circle cx="278.0" cy="110" r="6" class="st soon" data-s="pdu-session"><title>PDUセッション確立</title></circle>
+<circle cx="297.6" cy="110" r="6" class="st soon" data-s="qos-5g"><title>5GのQoSモデル</title></circle>
+<circle cx="317.2" cy="110" r="6" class="st soon" data-s="states-mobility"><title>状態とモビリティ</title></circle>
+<circle cx="336.8" cy="110" r="6" class="st soon" data-s="auth-5g"><title>5Gの認証とセキュリティ</title></circle>
+<circle cx="356.4" cy="110" r="6" class="st" data-s="net-slice"><title>ネットワークスライス</title></circle>
+<circle cx="376.0" cy="110" r="6" class="st" data-s="edge-upf"><title>エッジとデータの出口</title></circle>
+<circle cx="395.6" cy="110" r="6" class="st" data-s="interworking"><title>4Gと5Gを行き来する</title></circle>
+<circle cx="415.2" cy="110" r="6" class="st soon" data-s="fiveg-change"><title>5G化で変わるもの</title></circle>
+<circle r="3.5" cx="180" cy="110" class="tr"><animate attributeName="cx" values="180;415.2;180" dur="17.7s" begin="-3.9s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-5"><g class="row" style="--c:#F0756A"><text x="20" y="145" class="mn">5</text><text x="28" y="145" class="ml">音声・SMS・緊急通報</text>
+<line x1="180" y1="140" x2="297.6" y2="140" class="rail"/>
+<circle cx="180.0" cy="140" r="6" class="st soon" data-s="voice-shift"><title>音声の移行</title></circle>
+<circle cx="199.6" cy="140" r="6" class="st" data-s="volte-call"><title>VoLTEの通話1本</title></circle>
+<circle cx="219.2" cy="140" r="6" class="st" data-s="vonr-fallback"><title>5Gの音声</title></circle>
+<circle cx="238.8" cy="140" r="6" class="st" data-s="sms-journey"><title>SMSの旅</title></circle>
+<circle cx="258.4" cy="140" r="6" class="st soon" data-s="sms-routes"><title>SMSの経路大全</title></circle>
+<circle cx="278.0" cy="140" r="6" class="st" data-s="ecall-report"><title>eCallの一報</title></circle>
+<circle cx="297.6" cy="140" r="6" class="st soon" data-s="ecall-service"><title>eCallというサービス</title></circle>
+<circle r="3.5" cx="180" cy="140" class="tr"><animate attributeName="cx" values="180;297.6;180" dur="12.3s" begin="-5.2s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-6"><g class="row" style="--c:#6FC8F0"><text x="20" y="175" class="mn">6</text><text x="28" y="175" class="ml">データ通信とIP</text>
+<line x1="180" y1="170" x2="317.2" y2="170" class="rail"/>
+<circle cx="180.0" cy="170" r="6" class="st soon" data-s="ip-basics"><title>IP・DNS・TCP・TLS</title></circle>
+<circle cx="199.6" cy="170" r="6" class="st soon" data-s="apn-dnn"><title>APNとDNN</title></circle>
+<circle cx="219.2" cy="170" r="6" class="st soon" data-s="ip-pool-dns"><title>IPの住所と関所</title></circle>
+<circle cx="238.8" cy="170" r="6" class="st soon" data-s="pool-nat-v6"><title>IPの割りあて設計</title></circle>
+<circle cx="258.4" cy="170" r="6" class="st soon" data-s="car-to-server"><title>クルマからサーバーまで</title></circle>
+<circle cx="278.0" cy="170" r="6" class="st soon" data-s="filtering"><title>フィルタリングの設計</title></circle>
+<circle cx="297.6" cy="170" r="6" class="st" data-s="charging-policy"><title>課金とポリシー</title></circle>
+<circle cx="317.2" cy="170" r="6" class="st soon" data-s="packet-to-invoice"><title>パケットから請求書まで</title></circle>
+<circle r="3.5" cx="180" cy="170" class="tr"><animate attributeName="cx" values="180;317.2;180" dur="13.2s" begin="-6.5s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-7"><g class="row" style="--c:#B79CF2"><text x="20" y="205" class="mn">7</text><text x="28" y="205" class="ml">eSIMと開通</text>
+<line x1="180" y1="200" x2="356.4" y2="200" class="rail"/>
+<circle cx="180.0" cy="200" r="6" class="st soon" data-s="who-does-what"><title>責任分担の地図</title></circle>
+<circle cx="199.6" cy="200" r="6" class="st" data-s="rsp-three-ways"><title>eSIMの遠隔書き換え</title></circle>
+<circle cx="219.2" cy="200" r="6" class="st soon" data-s="profile-anatomy"><title>プロファイルの解剖学</title></circle>
+<circle cx="238.8" cy="200" r="6" class="st soon" data-s="who-burns"><title>プロファイルを焼くのは誰か</title></circle>
+<circle cx="258.4" cy="200" r="6" class="st soon" data-s="io-file"><title>受け渡しの実務</title></circle>
+<circle cx="278.0" cy="200" r="6" class="st soon" data-s="file-roundtrip"><title>企業間のデータ往復</title></circle>
+<circle cx="297.6" cy="200" r="6" class="st soon" data-s="rsp-routes"><title>eSIMの3つの経路</title></circle>
+<circle cx="317.2" cy="200" r="6" class="st soon" data-s="five-states"><title>5つの状態をそろえる</title></circle>
+<circle cx="336.8" cy="200" r="6" class="st soon" data-s="cmp-layers"><title>回線管理プラットフォーム</title></circle>
+<circle cx="356.4" cy="200" r="6" class="st soon" data-s="cmp-limits"><title>回線管理PFの限界</title></circle>
+<circle r="3.5" cx="180" cy="200" class="tr"><animate attributeName="cx" values="180;356.4;180" dur="15.0s" begin="-7.8s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-8"><g class="row" style="--c:#F2A65A"><text x="20" y="235" class="mn">8</text><text x="28" y="235" class="ml">つなぎ続ける</text>
+<line x1="180" y1="230" x2="258.4" y2="230" class="rail"/>
+<circle cx="180.0" cy="230" r="6" class="st" data-s="roaming-border"><title>国境を越えるクルマ</title></circle>
+<circle cx="199.6" cy="230" r="6" class="st soon" data-s="roam-s8hr-lbo"><title>ローミングの2つの道</title></circle>
+<circle cx="219.2" cy="230" r="6" class="st" data-s="node-select"><title>ノードの選び方</title></circle>
+<circle cx="238.8" cy="230" r="6" class="st" data-s="core-redundancy"><title>冗長化と容量</title></circle>
+<circle cx="258.4" cy="230" r="6" class="st soon" data-s="sunset-plan"><title>3G停波を乗りこえる</title></circle>
+<circle r="3.5" cx="180" cy="230" class="tr"><animate attributeName="cx" values="180;258.4;180" dur="10.5s" begin="-9.1s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-9"><g class="row" style="--c:#C5DD6A"><text x="20" y="265" class="mn">9</text><text x="28" y="265" class="ml">クルマとIoT</text>
+<line x1="180" y1="260" x2="297.6" y2="260" class="rail"/>
+<circle cx="180.0" cy="260" r="6" class="st soon" data-s="iot-practice"><title>IoT通信の実務</title></circle>
+<circle cx="199.6" cy="260" r="6" class="st" data-s="iot-power"><title>IoTの省電力</title></circle>
+<circle cx="219.2" cy="260" r="6" class="st soon" data-s="at-commands"><title>ATコマンド実践</title></circle>
+<circle cx="238.8" cy="260" r="6" class="st soon" data-s="oem-ready"><title>メーカーの準備</title></circle>
+<circle cx="258.4" cy="260" r="6" class="st soon" data-s="tcu-ready"><title>TCUの量産準備</title></circle>
+<circle cx="278.0" cy="260" r="6" class="st soon" data-s="kickoff"><title>はじめに取り決めること</title></circle>
+<circle cx="297.6" cy="260" r="6" class="st soon" data-s="acceptance"><title>量産・変更・復旧の点検</title></circle>
+<circle r="3.5" cx="180" cy="260" class="tr"><animate attributeName="cx" values="180;297.6;180" dur="12.3s" begin="-10.4s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-10"><g class="row" style="--c:#9FB3D9"><text x="20" y="295" class="mn">10</text><text x="28" y="295" class="ml">調べる力</text>
+<line x1="180" y1="290" x2="336.8" y2="290" class="rail"/>
+<circle cx="180.0" cy="290" r="6" class="st soon" data-s="observe"><title>位置と通信の観測</title></circle>
+<circle cx="199.6" cy="290" r="6" class="st soon" data-s="fault-view"><title>障害の見方</title></circle>
+<circle cx="219.2" cy="290" r="6" class="st soon" data-s="log-triage"><title>ログ・トリアージ</title></circle>
+<circle cx="238.8" cy="290" r="6" class="st soon" data-s="sms-trouble"><title>SMS障害を追う</title></circle>
+<circle cx="258.4" cy="290" r="6" class="st soon" data-s="data-trouble"><title>データ通信障害の手順</title></circle>
+<circle cx="278.0" cy="290" r="6" class="st soon" data-s="capstone"><title>証拠から次の一手</title></circle>
+<circle cx="297.6" cy="290" r="6" class="st soon" data-s="spec-reading"><title>3GPP読解入門</title></circle>
+<circle cx="317.2" cy="290" r="6" class="st soon" data-s="spec-walk"><title>規格の歩き方</title></circle>
+<circle cx="336.8" cy="290" r="6" class="st soon" data-s="standards-map"><title>規格と企業の地図</title></circle>
+<circle r="3.5" cx="180" cy="290" class="tr"><animate attributeName="cx" values="180;336.8;180" dur="14.1s" begin="-11.7s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-11"><g class="row" style="--c:#F28FB3"><text x="20" y="325" class="mn">11</text><text x="28" y="325" class="ml">守る</text>
+<line x1="180" y1="320" x2="278.0" y2="320" class="rail"/>
+<circle cx="180.0" cy="320" r="6" class="st soon" data-s="tcu-security"><title>TCUセキュリティの基礎</title></circle>
+<circle cx="199.6" cy="320" r="6" class="st soon" data-s="tcu-lifecycle"><title>一生を通して守る</title></circle>
+<circle cx="219.2" cy="320" r="6" class="st soon" data-s="backend-security"><title>サーバーの守りの設計</title></circle>
+<circle cx="238.8" cy="320" r="6" class="st soon" data-s="backend-ops"><title>鍵・監視・障害対応</title></circle>
+<circle cx="258.4" cy="320" r="6" class="st soon" data-s="mno-security"><title>MNOのセキュリティ</title></circle>
+<circle cx="278.0" cy="320" r="6" class="st soon" data-s="security-study"><title>資格学習とSOC</title></circle>
+<circle r="3.5" cx="180" cy="320" class="tr"><animate attributeName="cx" values="180;278.0;180" dur="11.4s" begin="-13.0s" repeatCount="indefinite"/></circle>
+</g></a>
+<a href="#line-12"><g class="row" style="--c:#EFDD9A"><text x="20" y="355" class="mn">12</text><text x="28" y="355" class="ml">ベテランコーナー</text>
+<line x1="180" y1="350" x2="493.6" y2="350" class="rail"/>
+<circle cx="180.0" cy="350" r="6" class="st" data-s="pro-map"><title>ベテランの地図</title></circle>
+<circle cx="199.6" cy="350" r="6" class="st" data-s="signal-storm"><title>制御信号の嵐</title></circle>
+<circle cx="219.2" cy="350" r="6" class="st" data-s="failover-recovery"><title>冗長と復旧</title></circle>
+<circle cx="238.8" cy="350" r="6" class="st" data-s="policy-design"><title>ポリシーとQoSの設計</title></circle>
+<circle cx="258.4" cy="350" r="6" class="st" data-s="line-lifecycle"><title>回線のライフサイクル</title></circle>
+<circle cx="278.0" cy="350" r="6" class="st" data-s="provisioning"><title>プロビジョニング</title></circle>
+<circle cx="297.6" cy="350" r="6" class="st" data-s="number-pool"><title>番号と識別子の資源管理</title></circle>
+<circle cx="317.2" cy="350" r="6" class="st" data-s="charging-core"><title>課金の骨格</title></circle>
+<circle cx="336.8" cy="350" r="6" class="st" data-s="rating-billing"><title>料金計算から請求まで</title></circle>
+<circle cx="356.4" cy="350" r="6" class="st" data-s="settlement"><title>事業者間の請求</title></circle>
+<circle cx="376.0" cy="350" r="6" class="st" data-s="iot-design"><title>IoTの回線設計</title></circle>
+<circle cx="395.6" cy="350" r="6" class="st" data-s="fleet-manners"><title>大量端末の作法</title></circle>
+<circle cx="415.2" cy="350" r="6" class="st" data-s="esim-ops"><title>eSIMと回線管理の運用</title></circle>
+<circle cx="434.8" cy="350" r="6" class="st" data-s="incident-loop"><title>監視・障害対応・事後検証</title></circle>
+<circle cx="454.4" cy="350" r="6" class="st" data-s="interconnect"><title>事業者間のつなぎ</title></circle>
+<circle cx="474.0" cy="350" r="6" class="st" data-s="rules-safety"><title>制度と安全（概説）</title></circle>
+<circle cx="493.6" cy="350" r="6" class="st" data-s="tcu-switchover"><title>切りかえの4つの鍵</title></circle>
+<circle r="3.5" cx="180" cy="350" class="tr"><animate attributeName="cx" values="180;493.6;180" dur="21.3s" begin="-14.3s" repeatCount="indefinite"/></circle>
+</g></a>
+</svg>
+  </div>
+</div></div>
+<div class="wrap">
+  <nav class="chips" aria-label="路線へ移動"><a href="#line-1" style="--c:#D9B84A"><i>1</i>はじめの一歩<small>7本</small></a><a href="#line-2" style="--c:#5CC3C7"><i>2</i>SIMと番号<small>7本</small></a><a href="#line-3" style="--c:#7FA8F5"><i>3</i>4Gコア<small>9本</small></a><a href="#line-4" style="--c:#8FD3A6"><i>4</i>5Gコア<small>13本</small></a><a href="#line-5" style="--c:#F0756A"><i>5</i>音声・SMS・緊急通報<small>7本</small></a><a href="#line-6" style="--c:#6FC8F0"><i>6</i>データ通信とIP<small>8本</small></a><a href="#line-7" style="--c:#B79CF2"><i>7</i>eSIMと開通<small>10本</small></a><a href="#line-8" style="--c:#F2A65A"><i>8</i>つなぎ続ける<small>5本</small></a><a href="#line-9" style="--c:#C5DD6A"><i>9</i>クルマとIoT<small>7本</small></a><a href="#line-10" style="--c:#9FB3D9"><i>10</i>調べる力<small>9本</small></a><a href="#line-11" style="--c:#F28FB3"><i>11</i>守る<small>6本</small></a><a href="#line-12" style="--c:#EFDD9A"><i>12</i>ベテランコーナー<small>17本</small></a></nav>
+  <div class="how"><b>見かた</b>
+    <ol>
+      <li><b>1 本ずつ</b>：駅（作品）を押すと、その作品が開きます。終わると、絵の右下とページの下に「次は」が出ます。</li>
+      <li><b>通しで</b>：各路線の「通しで見る」は、その路線の作品を 1 本につないだロング版です。作品と場面の一覧から、好きな所へ飛べます。</li>
+      <li><b>見た印</b>：最後まで見た作品には ✓ が付きます。印は、この端末の中にだけ保存します（どこにも送りません）。</li>
+    </ol>
+  </div>
+<section class="line" id="line-1" style="--c:#D9B84A" data-n="1">
+  <header>
+    <p class="ln"><i>1</i>路線 1<span class="lv">入門</span></p>
+    <h2>はじめの一歩<small>通信の全体像をつかむ</small></h2>
+    <p class="ld">携帯の網は、何でできていて、どう変わってきたのか。まず全体の地図を持ちます。</p>
+    <p class="st"><span>全 7 本 ・ 公開中 4 本 ・ 合計 約7分</span><span class="pg" hidden>見た作品 <b>0</b> / 4</span></p>
+    <div class="acts"><a class="long" href="line-01.html">▶ 通しで見る<small>ロング版 ・ 約7分</small></a></div>
+  </header>
+  <ol class="stations">
+    <li class="stn" data-s="core-network-day"><a href="../core-network/core-network-day.html"><span class="no">1</span><span class="tx"><b>コアネットワークの一日</b><em>クルマの裏で働く交換局</em><small>1:37</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">2</span><span class="tx"><b>世代の移りかわり</b><em>1Gから5Gまで、声とデータの運び方</em><small>講義室 CH01</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">3</span><span class="tx"><b>ネットワークの骨格</b><em>端末・無線・コアの三層</em><small>講義室 CH02</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">4</span><span class="tx"><b>コアネットワークとは何か</b><em>無線の奥で、回線を成り立たせるもの</em><small>コア講義 第1章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="packet-journey"><a href="../core-network/packet-journey.html"><span class="no">5</span><span class="tx"><b>データの旅</b><em>パケット1個に乗って</em><small>1:35</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="sunset-3g"><a href="../core-network/sunset-3g.html"><span class="no">6</span><span class="tx"><b>3Gが消える日</b><em>古い網が止まるとき、何が起きるか</em><small>1:43 ・ コア講義 第2章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="core-4g-to-5g"><a href="../core-network/core-4g-to-5g.html"><span class="no">7</span><span class="tx"><b>4Gから5Gへ</b><em>コアネットワークの建て替え</em><small>1:42</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+  </ol>
+</section>
+<section class="line" id="line-2" style="--c:#5CC3C7" data-n="2">
+  <header>
+    <p class="ln"><i>2</i>路線 2<span class="lv">入門〜基礎</span></p>
+    <h2>SIMと番号<small>だれの回線か、どの機器かを見分ける</small></h2>
+    <p class="ld">網は、番号と鍵で相手を見分けます。SIMの中身と、機器の番号を解剖します。</p>
+    <p class="st"><span>全 7 本 ・ 公開中 1 本 ・ 合計 約2分</span><span class="pg" hidden>見た作品 <b>0</b> / 1</span></p>
+    <div class="acts"></div>
+  </header>
+  <ol class="stations">
+    <li class="stn soon"><div><span class="no">1</span><span class="tx"><b>SIMの解剖学</b><em>三つの番号と、本体である鍵</em><small>講義室 CH03</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="identifiers"><a href="../core-network/identifiers.html"><span class="no">2</span><span class="tx"><b>識別子</b><em>回線・端末・居場所を、どの名前で呼ぶか</em><small>2:02 ・ コア講義 第6章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">3</span><span class="tx"><b>採番と台帳</b><em>IMSI・MSISDN・ICCID・EID</em><small>講義室 CH22</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">4</span><span class="tx"><b>番号情報の旅</b><em>対応表が、在庫からサーバーへ届くまで</em><small>講義室 CH11</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">5</span><span class="tx"><b>IMEIの解剖学</b><em>15けたの中身と、検査のけた</em><small>講義室 CH53</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">6</span><span class="tx"><b>TACと機器台帳</b><em>型式を読む、交換で変わるもの</em><small>講義室 CH54</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">7</span><span class="tx"><b>IMEIとネットワーク</b><em>照会・EIR・保護</em><small>講義室 CH55</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-3" style="--c:#7FA8F5" data-n="3">
+  <header>
+    <p class="ln"><i>3</i>路線 3<span class="lv">基礎</span></p>
+    <h2>4Gコア<small>つながるしくみ</small></h2>
+    <p class="ld">電源を入れてから、データが流れ、走りながら基地局を乗りかえるまで。4Gのコアを一手ずつ。</p>
+    <p class="st"><span>全 9 本 ・ 公開中 7 本 ・ 合計 約14分</span><span class="pg" hidden>見た作品 <b>0</b> / 7</span></p>
+    <div class="acts"><a class="long" href="line-03.html">▶ 通しで見る<small>ロング版 ・ 約14分</small></a></div>
+  </header>
+  <ol class="stations">
+    <li class="stn" data-s="node-roles"><a href="../core-network/node-roles.html"><span class="no">1</span><span class="tx"><b>4Gコアの登場人物</b><em>だれが、何を受け持つのか</em><small>1:59 ・ コア講義 第4章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">2</span><span class="tx"><b>インタフェースとプロトコル</b><em>4Gコアのつなぎ目に、何が流れるか</em><small>コア講義 第5章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="idle-paging"><a href="../core-network/idle-paging.html"><span class="no">3</span><span class="tx"><b>待ち受けと呼び出し</b><em>眠っている端末を、どう見つけるか</em><small>2:02 ・ コア講義 第7章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="attach-steps"><a href="../core-network/attach-steps.html"><span class="no">4</span><span class="tx"><b>Attachを一手ずつ</b><em>電源を入れてから、つながるまで</em><small>1:59 ・ コア講義 第8章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="bearer-qos"><a href="../core-network/bearer-qos.html"><span class="no">5</span><span class="tx"><b>ベアラとQoS</b><em>同じ回線の中の、ちがう扱い</em><small>1:59 ・ コア講義 第9章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="apn-exit"><a href="../core-network/apn-exit.html"><span class="no">6</span><span class="tx"><b>APNと出口</b><em>データは、どの扉から外へ出るか</em><small>1:53 ・ コア講義 第10章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="handover"><a href="../core-network/handover.html"><span class="no">7</span><span class="tx"><b>ハンドオーバー</b><em>走りながら、基地局を乗りかえる</em><small>1:56 ・ コア講義 第11章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="auth-keys"><a href="../core-network/auth-keys.html"><span class="no">8</span><span class="tx"><b>認証と鍵</b><em>SIMと網が、互いを確かめる</em><small>1:56 ・ コア講義 第12章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">9</span><span class="tx"><b>制御とデータに分ける</b><em>無線・コア・認証を、2つの面で見る</em><small>講義室 CH27</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-4" style="--c:#8FD3A6" data-n="4">
+  <header>
+    <p class="ln"><i>4</i>路線 4<span class="lv">基礎〜実務</span></p>
+    <h2>5Gコア<small>作り直されたコア</small></h2>
+    <p class="ld">5Gでは、コアの作りが変わりました。登場人物、つなぎ目、登録、データの通り道、守り方。</p>
+    <p class="st"><span>全 13 本 ・ 公開中 5 本 ・ 合計 約10分</span><span class="pg" hidden>見た作品 <b>0</b> / 5</span></p>
+    <div class="acts"><a class="long" href="line-04.html">▶ 通しで見る<small>ロング版 ・ 約10分</small></a></div>
+  </header>
+  <ol class="stations">
+    <li class="stn" data-s="sbi-core"><a href="../core-network/sbi-core.html"><span class="no">1</span><span class="tx"><b>5Gコアの考え方</b><em>機能を部品にして、たがいに呼び合う</em><small>2:01 ・ コア講義 第14章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">2</span><span class="tx"><b>NFと役割</b><em>5Gコアの登場人物</em><small>コア講義 第15章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">3</span><span class="tx"><b>参照点とプロトコル</b><em>5Gコアのつなぎ目</em><small>コア講義 第16章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">4</span><span class="tx"><b>5Gの識別子</b><em>5Gで、だれをどう呼ぶか</em><small>コア講義 第17章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="fiveg-register"><a href="../core-network/fiveg-register.html"><span class="no">5</span><span class="tx"><b>5Gの登録とセッション</b><em>つながるまでの2段階</em><small>2:11 ・ コア講義 第18章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">6</span><span class="tx"><b>PDUセッション確立</b><em>データの通り道ができるまで</em><small>コア講義 第19章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">7</span><span class="tx"><b>5GのQoSモデル</b><em>流れごとに、扱いを決める</em><small>コア講義 第20章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">8</span><span class="tx"><b>状態とモビリティ</b><em>登録・接続の状態と、動く端末</em><small>コア講義 第21章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">9</span><span class="tx"><b>5Gの認証とセキュリティ</b><em>たしかめ合い、鍵を分ける</em><small>コア講義 第22章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="net-slice"><a href="../core-network/net-slice.html"><span class="no">10</span><span class="tx"><b>ネットワークスライス</b><em>1つの網を、用途ごとに切り分ける</em><small>1:54 ・ コア講義 第23章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="edge-upf"><a href="../core-network/edge-upf.html"><span class="no">11</span><span class="tx"><b>エッジとデータの出口</b><em>近くで折り返すと、何が変わるか</em><small>2:03 ・ コア講義 第24章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="interworking"><a href="../core-network/interworking.html"><span class="no">12</span><span class="tx"><b>4Gと5Gを行き来する</b><em>つながったまま、世代をまたぐ</em><small>2:00 ・ コア講義 第26章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">13</span><span class="tx"><b>5G化で変わるもの</b><em>変わるもの、引き継ぐもの</em><small>講義室 CH40</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-5" style="--c:#F0756A" data-n="5">
+  <header>
+    <p class="ln"><i>5</i>路線 5<span class="lv">基礎〜実務</span></p>
+    <h2>音声・SMS・緊急通報<small>声と短い文を運ぶ</small></h2>
+    <p class="ld">データとは別の決まりで動く、声とSMS。そして、失敗が許されない緊急通報。</p>
+    <p class="st"><span>全 7 本 ・ 公開中 4 本 ・ 合計 約8分</span><span class="pg" hidden>見た作品 <b>0</b> / 4</span></p>
+    <div class="acts"><a class="long" href="line-05.html">▶ 通しで見る<small>ロング版 ・ 約8分</small></a></div>
+  </header>
+  <ol class="stations">
+    <li class="stn soon"><div><span class="no">1</span><span class="tx"><b>音声の移行</b><em>回線交換からVoLTE、VoNRへ</em><small>講義室 CH05</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="volte-call"><a href="../core-network/volte-call.html"><span class="no">2</span><span class="tx"><b>VoLTEの通話1本</b><em>電話がつながるまでの数秒間</em><small>2:11 ・ コア講義 第13章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="vonr-fallback"><a href="../core-network/vonr-fallback.html"><span class="no">3</span><span class="tx"><b>5Gの音声</b><em>そのまま話すか、4Gへ移って話すか</em><small>2:01 ・ コア講義 第25章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="sms-journey"><a href="../core-network/sms-journey.html"><span class="no">4</span><span class="tx"><b>SMSの旅</b><em>1通のメッセージが届くまで</em><small>2:06 ・ 講義室 CH06</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">5</span><span class="tx"><b>SMSの経路大全</b><em>受付から、クルマのアプリまで</em><small>講義室 CH32</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="ecall-report"><a href="../core-network/ecall-report.html"><span class="no">6</span><span class="tx"><b>eCallの一報</b><em>事故の数秒後、クルマは何を送るか</em><small>1:55 ・ 講義室 CH14</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">7</span><span class="tx"><b>eCallというサービス</b><em>緊急通報を、独立して成り立たせる</em><small>講義室 CH38</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-6" style="--c:#6FC8F0" data-n="6">
+  <header>
+    <p class="ln"><i>6</i>路線 6<span class="lv">基礎〜実務</span></p>
+    <h2>データ通信とIP<small>クルマからサーバーまで</small></h2>
+    <p class="ld">出口、住所、名前、関所。1台のクルマの通信が、相手のサーバーに届き、請求になるまで。</p>
+    <p class="st"><span>全 8 本 ・ 公開中 1 本 ・ 合計 約2分</span><span class="pg" hidden>見た作品 <b>0</b> / 1</span></p>
+    <div class="acts"></div>
+  </header>
+  <ol class="stations">
+    <li class="stn soon"><div><span class="no">1</span><span class="tx"><b>IP・DNS・TCP・TLS</b><em>インターネットの基礎を、現場の言葉で</em><small>講義室 CH28</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">2</span><span class="tx"><b>APNとDNN</b><em>端末・加入者・出口の設定をそろえる</em><small>講義室 CH29</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">3</span><span class="tx"><b>IPの住所と関所</b><em>IPプール・IPv6・DNSフィルタ</em><small>講義室 CH13</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">4</span><span class="tx"><b>IPの割りあて設計</b><em>IP Pool・NAT・IPv6</em><small>講義室 CH30</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">5</span><span class="tx"><b>クルマからサーバーまで</b><em>1台の通信が、相手に届くまで</em><small>講義室 CH31</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">6</span><span class="tx"><b>フィルタリングの設計</b><em>接続元と接続先を、しぼる</em><small>講義室 CH35</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="charging-policy"><a href="../core-network/charging-policy.html"><span class="no">7</span><span class="tx"><b>課金とポリシー</b><em>数える係と、決める係</em><small>1:49 ・ コア講義 第28章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">8</span><span class="tx"><b>パケットから請求書まで</b><em>使った量が、請求になるまで</em><small>講義室 CH49</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-7" style="--c:#B79CF2" data-n="7">
+  <header>
+    <p class="ln"><i>7</i>路線 7<span class="lv">実務</span></p>
+    <h2>eSIMと開通<small>SIMを作り、届け、書きかえる</small></h2>
+    <p class="ld">SIMの中身は、だれが作り、どう運ばれ、いつ「開通」と呼べるのか。会社と会社のあいだの仕事。</p>
+    <p class="st"><span>全 10 本 ・ 公開中 1 本 ・ 合計 約2分</span><span class="pg" hidden>見た作品 <b>0</b> / 1</span></p>
+    <div class="acts"></div>
+  </header>
+  <ol class="stations">
+    <li class="stn soon"><div><span class="no">1</span><span class="tx"><b>責任分担の地図</b><em>企業と装置を、一枚でつかむ</em><small>講義室 CH21</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="rsp-three-ways"><a href="../esim-rsp/rsp-three-ways.html"><span class="no">2</span><span class="tx"><b>eSIMの遠隔書き換え</b><em>プロファイルを届ける3つの方式</em><small>1:32</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">3</span><span class="tx"><b>プロファイルの解剖学</b><em>SIMの中身は、こう作られる</em><small>講義室 CH09</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">4</span><span class="tx"><b>プロファイルを焼くのは誰か</b><em>SIMの中身が書きこまれるまで</em><small>講義室 CH23</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">5</span><span class="tx"><b>受け渡しの実務</b><em>Input FileとOutput File</em><small>講義室 CH10</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">6</span><span class="tx"><b>企業間のデータ往復</b><em>受け渡しを、設計する</em><small>講義室 CH24</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">7</span><span class="tx"><b>eSIMの3つの経路</b><em>SGP.02・SGP.22・SGP.32</em><small>講義室 CH25</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">8</span><span class="tx"><b>5つの状態をそろえる</b><em>そこで初めて「開通」と呼ぶ</em><small>講義室 CH26</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">9</span><span class="tx"><b>回線管理プラットフォーム</b><em>コアネットワークとの受け持ちの境目</em><small>講義室 CH12</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">10</span><span class="tx"><b>回線管理PFの限界</b><em>できること、できないこと</em><small>講義室 CH48</small></span><span class="go">制作中</span></div></li>
+    <li class="stn ex"><a href="../esim-rsp/midnight-esim-kitchen.html"><span class="no">＋</span><span class="tx"><b>MIDNIGHT eSIM KITCHEN</b><em>番外編。eSIMができるまでを、深夜の料理番組に見立てた最初の作品です。</em></span><span class="go" aria-hidden="true">▶</span></a></li>
+  </ol>
+</section>
+<section class="line" id="line-8" style="--c:#F2A65A" data-n="8">
+  <header>
+    <p class="ln"><i>8</i>路線 8<span class="lv">実務</span></p>
+    <h2>つなぎ続ける<small>ローミング・冗長・停波</small></h2>
+    <p class="ld">国をまたいでも、装置がこわれても、古い世代が止まっても、つなぎ続けるために。</p>
+    <p class="st"><span>全 5 本 ・ 公開中 3 本 ・ 合計 約6分</span><span class="pg" hidden>見た作品 <b>0</b> / 3</span></p>
+    <div class="acts"><a class="long" href="line-08.html">▶ 通しで見る<small>ロング版 ・ 約6分</small></a></div>
+  </header>
+  <ol class="stations">
+    <li class="stn" data-s="roaming-border"><a href="../core-network/roaming-border.html"><span class="no">1</span><span class="tx"><b>国境を越えるクルマ</b><em>国際ローミングのしくみ</em><small>1:42</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">2</span><span class="tx"><b>ローミングの2つの道</b><em>S8HRとLBO</em><small>講義室 CH07</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="node-select"><a href="../core-network/node-select.html"><span class="no">3</span><span class="tx"><b>ノードの選び方</b><em>たくさんの装置から、相手をどう決めるか</em><small>1:55 ・ コア講義 第29章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="core-redundancy"><a href="../core-network/core-redundancy.html"><span class="no">4</span><span class="tx"><b>冗長化と容量</b><em>1台が倒れても、止めない</em><small>2:04 ・ コア講義 第30章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">5</span><span class="tx"><b>3G停波を乗りこえる</b><em>国・網・サービスごとに</em><small>講義室 CH39</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-9" style="--c:#C5DD6A" data-n="9">
+  <header>
+    <p class="ln"><i>9</i>路線 9<span class="lv">実務</span></p>
+    <h2>クルマとIoT<small>機器とメーカーの準備</small></h2>
+    <p class="ld">つながる機器を、世に出すまで。省電力、機器との会話、量産の準備、取り決め、点検。</p>
+    <p class="st"><span>全 7 本 ・ 公開中 1 本 ・ 合計 約2分</span><span class="pg" hidden>見た作品 <b>0</b> / 1</span></p>
+    <div class="acts"></div>
+  </header>
+  <ol class="stations">
+    <li class="stn soon"><div><span class="no">1</span><span class="tx"><b>IoT通信の実務</b><em>機器と網の間に立つ</em><small>講義室 CH08</small></span><span class="go">制作中</span></div></li>
+    <li class="stn" data-s="iot-power"><a href="../core-network/iot-power.html"><span class="no">2</span><span class="tx"><b>IoTの省電力</b><em>眠る時間を、網と約束する</em><small>2:01 ・ コア講義 第31章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn soon"><div><span class="no">3</span><span class="tx"><b>ATコマンド実践</b><em>機器と会話して、切り分ける</em><small>講義室 CH15</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">4</span><span class="tx"><b>メーカーの準備</b><em>つながるクルマに要るもの</em><small>講義室 CH36</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">5</span><span class="tx"><b>TCUの量産準備</b><em>設定・統合・量産</em><small>講義室 CH37</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">6</span><span class="tx"><b>はじめに取り決めること</b><em>プロジェクト初期の約束</em><small>講義室 CH41</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">7</span><span class="tx"><b>量産・変更・復旧の点検</b><em>チェックリストで確かめる</em><small>講義室 CH50</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-10" style="--c:#9FB3D9" data-n="10">
+  <header>
+    <p class="ln"><i>10</i>路線 10<span class="lv">実務</span></p>
+    <h2>調べる力<small>観測・切り分け・規格</small></h2>
+    <p class="ld">どこで何が見えるかを知り、ログから怪しい一行を見つけ、規格の文書までたどります。</p>
+    <p class="st"><span>全 9 本 ・ 公開中 0 本</span><span class="pg" hidden>見た作品 <b>0</b> / 0</span></p>
+    <div class="acts"></div>
+  </header>
+  <ol class="stations">
+    <li class="stn soon"><div><span class="no">1</span><span class="tx"><b>位置と通信の観測</b><em>どこで、何が見えるか</em><small>講義室 CH17</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">2</span><span class="tx"><b>障害の見方</b><em>どこから見て、どう切り分けるか</em><small>コア講義 第32章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">3</span><span class="tx"><b>ログ・トリアージ</b><em>怪しい一行を見つける</em><small>講義室 CH19</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">4</span><span class="tx"><b>SMS障害を追う</b><em>受付から、クルマのアプリまで</em><small>講義室 CH33</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">5</span><span class="tx"><b>データ通信障害の手順</b><em>順番に、切り分ける</em><small>講義室 CH34</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">6</span><span class="tx"><b>証拠から次の一手</b><em>実務演習</em><small>講義室 CH52</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">7</span><span class="tx"><b>3GPP読解入門</b><em>仕様書という言語</em><small>講義室 CH16</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">8</span><span class="tx"><b>規格の歩き方</b><em>知りたいことから、文書へ</em><small>コア講義 第33章</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">9</span><span class="tx"><b>規格と企業の地図</b><em>規格と企業の関係を読む</em><small>講義室 CH51</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-11" style="--c:#F28FB3" data-n="11">
+  <header>
+    <p class="ln"><i>11</i>路線 11<span class="lv">実務</span></p>
+    <h2>守る<small>セキュリティ</small></h2>
+    <p class="ld">機器、サーバー、網。それぞれの場所で、何を、どう守るか。</p>
+    <p class="st"><span>全 6 本 ・ 公開中 0 本</span><span class="pg" hidden>見た作品 <b>0</b> / 0</span></p>
+    <div class="acts"></div>
+  </header>
+  <ol class="stations">
+    <li class="stn soon"><div><span class="no">1</span><span class="tx"><b>TCUセキュリティの基礎</b><em>クルマの通信機を守る</em><small>講義室 CH42</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">2</span><span class="tx"><b>一生を通して守る</b><em>作る・起動する・更新する・手放す</em><small>講義室 CH43</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">3</span><span class="tx"><b>サーバーの守りの設計</b><em>OEMサービスサーバー</em><small>講義室 CH44</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">4</span><span class="tx"><b>鍵・監視・障害対応</b><em>サーバーの守りを回す</em><small>講義室 CH45</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">5</span><span class="tx"><b>MNOのセキュリティ</b><em>通信事業者の担当者が守ること</em><small>講義室 CH46</small></span><span class="go">制作中</span></div></li>
+    <li class="stn soon"><div><span class="no">6</span><span class="tx"><b>資格学習とSOC</b><em>基礎から、監視の実務へ</em><small>講義室 CH47</small></span><span class="go">制作中</span></div></li>
+  </ol>
+</section>
+<section class="line" id="line-12" style="--c:#EFDD9A" data-n="12">
+  <header>
+    <p class="ln"><i>12</i>路線 12<span class="lv">ベテラン</span></p>
+    <h2>ベテランコーナー<small>設計の判断と落とし穴</small></h2>
+    <p class="ld">通信キャリアで働く人のための、設計の判断と、部門のつなぎ目で落ちるもの。</p>
+    <p class="st"><span>全 17 本 ・ 合計 約35分</span><span class="pg" hidden>見た作品 <b>0</b> / 17</span></p>
+    <div class="acts"><a class="long" href="line-12.html">▶ 通しで見る<small>ロング版 ・ 約34分</small></a></div>
+  </header>
+  <ol class="stations">
+    <li class="stn" data-s="pro-map"><a href="../carrier-pro/pro-map.html"><span class="no">1</span><span class="tx"><b>ベテランの地図</b><em>4つの面と、部門のつなぎ目</em><small>2:00 ・ ベテラン 第1章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="signal-storm"><a href="../carrier-pro/signal-storm.html"><span class="no">2</span><span class="tx"><b>制御信号の嵐</b><em>いっせいの再接続を、段で受ける</em><small>1:57 ・ ベテラン 第2章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="failover-recovery"><a href="../carrier-pro/failover-recovery.html"><span class="no">3</span><span class="tx"><b>冗長と復旧</b><em>倒れ方と、戻し方を設計する</em><small>2:05 ・ ベテラン 第3章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="policy-design"><a href="../carrier-pro/policy-design.html"><span class="no">4</span><span class="tx"><b>ポリシーとQoSの設計</b><em>だれに、どの品質を、どう数えるか</em><small>2:01 ・ ベテラン 第4章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="line-lifecycle"><a href="../carrier-pro/line-lifecycle.html"><span class="no">5</span><span class="tx"><b>回線のライフサイクル</b><em>状態と遷移を、言葉でそろえる</em><small>2:12 ・ ベテラン 第5章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="provisioning"><a href="../carrier-pro/provisioning.html"><span class="no">6</span><span class="tx"><b>プロビジョニング</b><em>受注から網の設定まで</em><small>2:04 ・ ベテラン 第6章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="number-pool"><a href="../carrier-pro/number-pool.html"><span class="no">7</span><span class="tx"><b>番号と識別子の資源管理</b><em>採番・再利用・経路</em><small>2:02 ・ ベテラン 第7章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="charging-core"><a href="../carrier-pro/charging-core.html"><span class="no">8</span><span class="tx"><b>課金の骨格</b><em>記録を作る場所と、先に枠を取るしくみ</em><small>2:04 ・ ベテラン 第8章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="rating-billing"><a href="../carrier-pro/rating-billing.html"><span class="no">9</span><span class="tx"><b>料金計算から請求まで</b><em>鎖の各段と、収益保証</em><small>2:00 ・ ベテラン 第9章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="settlement"><a href="../carrier-pro/settlement.html"><span class="no">10</span><span class="tx"><b>事業者間の請求</b><em>卸・法人・ローミングで、金額が合うまで</em><small>2:00 ・ ベテラン 第10章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="iot-design"><a href="../carrier-pro/iot-design.html"><span class="no">11</span><span class="tx"><b>IoTの回線設計</b><em>省電力・到達性・運び方の選択</em><small>2:00 ・ ベテラン 第11章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="fleet-manners"><a href="../carrier-pro/fleet-manners.html"><span class="no">12</span><span class="tx"><b>大量端末の作法</b><em>同期を崩し、拒否を尊重させる</em><small>2:00 ・ ベテラン 第12章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="esim-ops"><a href="../carrier-pro/esim-ops.html"><span class="no">13</span><span class="tx"><b>eSIMと回線管理の運用</b><em>2つの状態機械をそろえる</em><small>2:02 ・ ベテラン 第13章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="incident-loop"><a href="../carrier-pro/incident-loop.html"><span class="no">14</span><span class="tx"><b>監視・障害対応・事後検証</b><em>気づく、止める、学ぶ</em><small>2:00 ・ ベテラン 第14章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="interconnect"><a href="../carrier-pro/interconnect.html"><span class="no">15</span><span class="tx"><b>事業者間のつなぎ</b><em>相互接続・ローミング・信号の守り</em><small>2:03 ・ ベテラン 第15章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="rules-safety"><a href="../carrier-pro/rules-safety.html"><span class="no">16</span><span class="tx"><b>制度と安全（概説）</b><em>通信の秘密から、端末の認証まで</em><small>2:04 ・ ベテラン 第16章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+    <li class="stn" data-s="tcu-switchover"><a href="../carrier-pro/tcu-switchover.html"><span class="no">17</span><span class="tx"><b>切りかえの4つの鍵</b><em>3Gが止まる日、クルマの通信機は何を決めるか</em><small>1:59 ・ ベテラン 第17章</small></span><span class="go" aria-hidden="true">▶</span></a></li>
+  </ol>
+</section>
+  <footer>
+    しくみを伝えるための簡略化した図解です。実際の手順や信号の細部は省いています。中身は、それぞれの講義の章にもとづきます。くわしくは、各作品のページから講義の章へ戻れます。<br>
+    講義：<a href="../sdv-dojo/index.html">通信の講義室</a>　｜　<a href="../core-network/index.html">コアネットワーク講義</a>　｜　<a href="../carrier-pro/index.html">通信キャリア ベテランコーナー</a>　｜　<a href="../learning-map/">学習全体マップ</a><br>
+    <a href="../index.html">ポートフォリオに戻る</a><br>
+    © TTJ
+    <p class="analytics-note" data-analytics-note hidden></p>
+  </footer>
+</div>
+<script>
+(function(){var O=[["core-network-day", "core-network", "コアネットワークの一日"], ["packet-journey", "core-network", "データの旅"], ["sunset-3g", "core-network", "3Gが消える日"], ["core-4g-to-5g", "core-network", "4Gから5Gへ"], ["identifiers", "core-network", "識別子"], ["node-roles", "core-network", "4Gコアの登場人物"], ["idle-paging", "core-network", "待ち受けと呼び出し"], ["attach-steps", "core-network", "Attachを一手ずつ"], ["bearer-qos", "core-network", "ベアラとQoS"], ["apn-exit", "core-network", "APNと出口"], ["handover", "core-network", "ハンドオーバー"], ["auth-keys", "core-network", "認証と鍵"], ["sbi-core", "core-network", "5Gコアの考え方"], ["fiveg-register", "core-network", "5Gの登録とセッション"], ["net-slice", "core-network", "ネットワークスライス"], ["edge-upf", "core-network", "エッジとデータの出口"], ["interworking", "core-network", "4Gと5Gを行き来する"], ["volte-call", "core-network", "VoLTEの通話1本"], ["vonr-fallback", "core-network", "5Gの音声"], ["sms-journey", "core-network", "SMSの旅"], ["ecall-report", "core-network", "eCallの一報"], ["charging-policy", "core-network", "課金とポリシー"], ["rsp-three-ways", "esim-rsp", "eSIMの遠隔書き換え"], ["roaming-border", "core-network", "国境を越えるクルマ"], ["node-select", "core-network", "ノードの選び方"], ["core-redundancy", "core-network", "冗長化と容量"], ["iot-power", "core-network", "IoTの省電力"], ["pro-map", "carrier-pro", "ベテランの地図"], ["signal-storm", "carrier-pro", "制御信号の嵐"], ["failover-recovery", "carrier-pro", "冗長と復旧"], ["policy-design", "carrier-pro", "ポリシーとQoSの設計"], ["line-lifecycle", "carrier-pro", "回線のライフサイクル"], ["provisioning", "carrier-pro", "プロビジョニング"], ["number-pool", "carrier-pro", "番号と識別子の資源管理"], ["charging-core", "carrier-pro", "課金の骨格"], ["rating-billing", "carrier-pro", "料金計算から請求まで"], ["settlement", "carrier-pro", "事業者間の請求"], ["iot-design", "carrier-pro", "IoTの回線設計"], ["fleet-manners", "carrier-pro", "大量端末の作法"], ["esim-ops", "carrier-pro", "eSIMと回線管理の運用"], ["incident-loop", "carrier-pro", "監視・障害対応・事後検証"], ["interconnect", "carrier-pro", "事業者間のつなぎ"], ["rules-safety", "carrier-pro", "制度と安全（概説）"], ["tcu-switchover", "carrier-pro", "切りかえの4つの鍵"]],LG={"line-01": ["路線1 はじめの一歩"], "line-03": ["路線3 4Gコア"], "line-04": ["路線4 5Gコア"], "line-05": ["路線5 音声・SMS・緊急通報"], "line-08": ["路線8 つなぎ続ける"], "line-12": ["路線12 ベテランコーナー"]},seen={},last=null;
+try{seen=JSON.parse(localStorage.getItem('ttj-films-seen')||'{}')||{}}catch(e){}
+try{last=JSON.parse(localStorage.getItem('ttj-films-last')||'null')}catch(e){}
+var n=0;O.forEach(function(o){if(seen[o[0]])n++});
+document.querySelectorAll('[data-s]').forEach(function(el){if(seen[el.getAttribute('data-s')])el.classList.add('seen')});
+document.querySelectorAll('section.line').forEach(function(sec){var c=sec.querySelectorAll('.stn.seen').length,p=sec.querySelector('.pg');if(c&&p){p.hidden=false;p.querySelector('b').textContent=c}});
+var go=document.getElementById('go'),sn=document.getElementById('seen'),box=document.getElementById('resume');
+if(n){sn.hidden=false;sn.querySelector('b').textContent=n}
+function href(o){return '../'+o[1]+'/'+o[0]+'.html'}
+var nx=null;for(var i=0;i<O.length;i++){if(!seen[O[i][0]]){nx=O[i];break}}
+if(last&&last.id&&LG[last.id]&&!last.done){go.textContent='▶ つづきから：'+LG[last.id][0]+'（ロング版）';go.href=last.id+'.html'}
+else if(last&&last.id&&!last.done&&last.t>3){var o=O.filter(function(o){return o[0]===last.id})[0];if(o){go.textContent='▶ つづきから：'+o[2];go.href=href(o)}}
+else if(n&&nx){go.textContent='▶ 次の作品：'+nx[2];go.href=href(nx)}
+else if(n&&!nx){go.textContent='全部の作品を見ました。もう一度、路線 1 から';}
+if(nx){var li=document.querySelector('.stn[data-s="'+nx[0]+'"]');if(li&&n)li.classList.add('nextup')}
+})();
+</script>
+<script src="../prefs.js" data-page="telecom-anime"></script>
+<script defer src="../analytics.js"></script>
+</body></html>

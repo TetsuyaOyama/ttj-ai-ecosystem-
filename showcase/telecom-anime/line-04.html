@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路線4 5Gコア — 通しで見るロング版（全5本） | TTJ</title>
+<meta name="description" content="通信 全アニメ化プロジェクトの路線4「5Gコア」（作り直されたコア）。5本のアニメーション解説を、順番に 1 本につないだロング版。">
+<style>
+:root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 28px}
+.kicker{color:var(--gold-400);font-size:12px;letter-spacing:.2em;font-weight:700}
+h1{font-size:20px;margin:4px 0 10px;text-wrap:balance}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;cursor:pointer}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,7,14,.45);border:0;color:var(--gold-200);font-size:64px;cursor:pointer}
+.big[hidden]{display:none}
+.scene{min-height:1.5em;margin:10px 2px 2px;color:var(--gold-200);font-weight:700;font-size:14px}
+.cap{min-height:3.4em;margin:0 2px;font-size:18px;line-height:1.6;font-weight:700;text-wrap:pretty}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ctl button{flex:none;min-width:48px;height:44px;border-radius:10px;border:1px solid var(--gold-400);background:transparent;color:var(--gold-200);font-size:16px;font-weight:700;cursor:pointer}
+.ctl button:focus-visible,input:focus-visible{outline:2px solid var(--gold-200);outline-offset:2px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
+.ctl button[aria-pressed]{padding:0 14px;font-size:14px}.ctl button[aria-pressed="false"]{border-color:var(--line);color:var(--ink-dim)}
+.time{font-variant-numeric:tabular-nums;color:var(--ink-dim);font-size:13px;flex:none}
+.mute{margin:10px 2px 0;padding:10px 12px;border:1px solid var(--gold-400);border-radius:10px;color:var(--gold-200);font-size:14px;line-height:1.6;font-weight:700}
+.note{color:var(--ink-dim);font-size:13px;line-height:1.7;margin-top:12px}
+.stage:fullscreen{border:0;border-radius:0;display:flex;align-items:center;background:#000}
+@media (orientation:landscape) and (max-height:520px){h1,.kicker,.note,.mute{display:none}.wrap{padding:6px 10px}.cap{font-size:16px;min-height:1.7em}.scene{display:none}canvas{max-height:68vh;width:auto;margin:0 auto}}
+
+.stage.fsx{position:fixed;inset:0;z-index:9999;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage.fsx canvas{width:100vw;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}
+.fsclose{display:none;position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;border-radius:16px;border:1px solid #2c333d;background:rgba(3,7,14,.45);color:#5f6975;font-size:15px;padding:0;line-height:1;cursor:pointer}
+.stage.fsx .fsclose{display:block}
+@media (orientation:portrait){.stage.fsx canvas{width:min(100vh,177.78vw);width:min(100dvh,177.78vw);max-width:none;max-height:none;flex:none;transform:rotate(90deg)}.stage.fsx .big{transform:rotate(90deg)}}
+
+.embed .kicker,.embed h1,.embed .note,.embed footer,.embed .scene{display:none}
+.embed .wrap{padding:0;max-width:none}
+.embed canvas{max-height:none}
+.embed .cap{font-size:16px;min-height:3.3em;margin-top:8px}
+.embed .mute{font-size:12.5px;padding:7px 10px;margin-top:8px;font-weight:500}
+
+/* 画面の下の細い進みぐあいのバー（通常の画面でも全画面でも、さわって動かせる） */
+.pbar{position:absolute;left:0;right:0;bottom:0;height:22px;z-index:2;cursor:pointer;touch-action:none;opacity:.55;transition:opacity .15s;--p:0%}
+.pbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22)}
+.pbar i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--gold-400)}
+.pbar:hover,.pbar.on{opacity:1}.pbar:hover::before,.pbar.on::before,.pbar:hover i,.pbar.on i{height:8px}
+.stage.fsx .pbar{position:fixed;height:30px;opacity:.38}.stage.fsx .pbar:hover,.stage.fsx .pbar.on{opacity:1}
+@media (orientation:portrait){.stage.fsx .pbar{right:auto;top:0;bottom:0;width:30px;height:auto}.stage.fsx .pbar::before{right:auto;top:0;bottom:0;width:4px;height:auto}.stage.fsx .pbar i{top:0;bottom:auto;width:4px;height:var(--p)}.stage.fsx .pbar.on::before,.stage.fsx .pbar.on i{width:8px}.stage.fsx .pbar.on::before{height:auto}.stage.fsx .pbar.on i{height:var(--p)}}
+/* PC：少し拡大しても、操作の行が画面の中に残るように、絵の高さを控える */
+@media (min-width:900px) and (min-height:521px){canvas{max-height:calc(100vh - 290px);min-height:220px}.ctl{margin-top:6px}.ctl button{height:36px;min-width:42px}input[type=range]{height:28px}}
+.embed .pbar{height:18px}
+
+/* 2回タップの早送り・巻き戻しの表示 */
+.stage{touch-action:manipulation}
+.skip{position:absolute;top:50%;z-index:2;transform:translateY(-50%);padding:10px 16px;border-radius:999px;background:rgba(3,7,14,.72);color:var(--gold-200);font-size:18px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .25s}
+.skip.on{opacity:1}.skip.l{left:8%}.skip.r{right:8%}
+@media (orientation:portrait){.stage.fsx .skip{top:auto;left:50%;right:auto;transform:translateX(-50%) rotate(90deg)}.stage.fsx .skip.l{top:14%}.stage.fsx .skip.r{bottom:14%;top:auto}}
+
+/* 場面の終わりの保持：右下の秒数、字幕の一覧、設定ボタン。全画面では字幕と操作の帯を絵の下端へ重ねる */
+.hl{position:absolute;inset:0;z-index:3;pointer-events:none;container-type:inline-size}
+.stage.fsx .hl{inset:auto;left:50%;top:50%;width:min(100vw,177.78dvh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+@media (orientation:portrait){.stage.fsx .hl{width:min(100dvh,177.78vw);transform:translate(-50%,-50%) rotate(90deg)}}
+.hbot{position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;gap:6px;padding:0 8px;pointer-events:none}
+.hcd{position:relative;align-self:flex-end;display:flex;align-items:center;gap:5px;padding:0 0 0 9px;height:30px;border:1px solid var(--gold-400);border-radius:15px;background:rgba(3,7,14,.78);color:var(--gold-200);font-size:10px;font-weight:700;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.hcd[hidden]{display:none}
+.hcd svg{width:28px;height:28px;flex:none;transform:rotate(-90deg)}
+.hcd circle{fill:none;stroke-width:2.5}.hcd .bg{stroke:rgba(255,255,255,.22)}.hcd .ar{stroke:var(--gold-400);stroke-linecap:round;stroke-dasharray:94.25;transition:stroke-dashoffset .2s linear}
+.hcd b{position:absolute;right:0;top:0;line-height:28px;width:28px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.hcd span{white-space:nowrap}
+.ctl button#hold{padding:0 12px;font-size:13px}.ctl button#hold[data-v="0"]{border-color:var(--line);color:var(--ink-dim)}
+/* 全画面：進行バー(#pbar)と字幕と秒数だけ */
+.stage.fsx .hbot{bottom:30px;padding:0 1.5%}
+/* 一時停止中：三角は小さく、幕は薄く（図と文字を読めるように）。未再生・終了後の大ボタンは従来どおり */
+.big.pz{background:rgba(3,7,14,.15);font-size:40px}
+@media (max-width:600px){.big.pz{font-size:34px}}
+/* 字幕：場面の最初から、その場面の字幕を絵の左上に小さく並べる（右上の場面札の分を空ける）。読み上げ中の1本だけ少し明るい */
+.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 20cqw .55em .7em;font-size:5px;line-height:1.35;font-weight:500;text-align:left;text-wrap:pretty;color:#8f9aa9;background:linear-gradient(rgba(3,7,14,.18),rgba(3,7,14,.1) 65%,rgba(3,7,14,0));text-shadow:0 0 2px #000,0 0 1px #000;pointer-events:none}
+.hl .cap:empty{display:none}
+.hl .hlist{position:relative;max-height:10.8cqw;overflow-y:auto;scrollbar-width:none;font-size:1em}
+.hl.hold .hlist.sc{pointer-events:auto;scrollbar-width:thin}
+.hl .hlist i{font-style:normal;opacity:.55}
+.hl .hlist.sc{-webkit-mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent)}
+.scene{margin:6px 2px 0;min-height:1.3em}
+
+/* 追加の操作（player-x.js）：速さ、場面の一覧、終わったあとの「次は」、ロング版の作品の一覧 */
+.ctl{flex-wrap:wrap}
+.ctl button#spd{padding:0 12px;font-size:13px}.ctl button#spd:not([data-v="1"]){background:rgba(217,184,74,.14)}
+.xl{margin-top:10px}.embed .xl{display:none}
+.scl{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.scl>summary{padding:10px 12px;font-size:14px;font-weight:700;color:var(--gold-200);cursor:pointer}
+.scl ol{list-style:none;margin:0;padding:0 6px 8px}
+.xs,.xf{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:7px 8px;cursor:pointer}
+.xs b,.xf b{flex:none;font-weight:500;font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums;min-width:3.2em}
+.xs:hover,.xf:hover{background:rgba(255,255,255,.06)}.xs.cur{background:rgba(217,184,74,.16);color:var(--gold-200);font-weight:700}
+.segs>li{border-top:1px solid rgba(255,255,255,.07)}.segs>li:first-child{border-top:0}
+.xf{font-weight:700;font-size:15px}.xf i{flex:none;font-style:normal;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;border-radius:50%;border:1px solid var(--gold-400);color:var(--gold-200);font-size:12px}
+.xf span{flex:1}.xf b{min-width:0}
+.segs>li>ol{display:none;padding:0 0 6px 2.4em}.segs>li.cur>ol{display:block}.segs>li.cur>.xf{color:var(--gold-200)}.segs>li.cur>.xf i{background:var(--gold-400);color:#0a1220}
+.xnav{display:flex;gap:10px;margin-bottom:10px}.xnav button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.nx{align-self:flex-end;display:inline-block;max-width:92%;padding:9px 14px;border-radius:999px;border:1px solid var(--gold-400);background:rgba(3,7,14,.86);color:var(--gold-200);font-size:14px;font-weight:700;text-decoration:none;pointer-events:auto;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx[hidden]{display:none}.nx.rs{background:rgba(217,184,74,.92);color:#0a1220}
+
+footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}.nextup{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--ink)}.nextup a{font-size:16px}
+</style></head>
+<body><div class="wrap">
+<div class="kicker">LONG VERSION ・ 路線 4 / 12</div>
+<h1>路線4 5Gコア。作り直されたコア — 通しで見る（全5本）</h1>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="skip" id="skip" aria-hidden="true"></div><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="scene" id="scene">&nbsp;</div>
+<div class="cap" id="cap" aria-live="off"></div>
+<div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
+<div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
+<div class="xl" id="xl"></div>
+<p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
+<p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きや全画面にすると読みやすくなります。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。「速さ」で再生の速さを変えられます。絵の下の「場面の一覧」から、好きな場面へ飛べます。これはロング版です。路線の作品を、順番に 1 本につないでいます（作品ごとのしめの場面は短くしてあります）。「作品と場面の一覧」や「前の作品・次の作品」で、好きな所へ飛べます。前に見た位置は、この端末の中に覚えていて、「つづきから」で戻れます。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<footer>
+  <span class="nextup">次の路線：<a href="line-05.html">▶ 路線5 音声・SMS・緊急通報（ロング版）</a></span><br>
+  1 本ずつ見る：<a href="../core-network/sbi-core.html">▶ 5Gコアの考え方</a>　｜　<a href="../core-network/fiveg-register.html">▶ 5Gの登録とセッション</a>　｜　<a href="../core-network/net-slice.html">▶ ネットワークスライス</a>　｜　<a href="../core-network/edge-upf.html">▶ エッジとデータの出口</a>　｜　<a href="../core-network/interworking.html">▶ 4Gと5Gを行き来する</a><br>
+  <a href="./index.html">路線図（通信 全アニメ化プロジェクト）に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
+  © TTJ
+  <p class="analytics-note" data-analytics-note hidden></p>
+</footer>
+</div>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[];window.FILMX={"id": "line-04", "long": 1, "next": ["line-05.html", "路線5 音声・SMS・緊急通報（ロング版）"]};</script>
+<script>
+const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
+const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
+const FONT='"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const out=t=>1-Math.pow(1-clamp(t),3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const win=(t,a,b,f=.35)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b));
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+function txt(s,px,py,size,col,o={}){x.save();x.font=`${o.w||500} ${size}px ${FONT}`;x.textAlign=o.al||'center';x.textBaseline=o.bl||'middle';x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function tw(s,size,w=500){x.save();x.font=`${w} ${size}px ${FONT}`;const m=x.measureText(s).width;x.restore();return m}
+function rr(px,py,w,h,r,o={}){x.save();x.globalAlpha*=(o.a??1);x.beginPath();x.roundRect(px,py,w,h,r);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||20}if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.shadowBlur=o.glow?(o.blur||20):0;if(o.dash)x.setLineDash(o.dash);x.strokeStyle=o.stroke;x.lineWidth=o.lw||2;x.stroke()}x.restore()}
+function line(x1,y1,x2,y2,col,lw=2,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore()}
+function circ(px,py,r,col,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.beginPath();x.arc(px,py,r,0,7);if(o.stroke){x.strokeStyle=col;x.lineWidth=o.lw||2;x.stroke()}else{x.fillStyle=col;x.fill()}x.restore()}
+function pill(s,px,py,col,o={}){const size=o.size||18,w=tw(s,size,o.w||700)+26,h=size+16;rr(px-w/2,py-h/2,w,h,h/2,{fill:o.fill||'rgba(6,12,24,.88)',stroke:col,lw:2,a:o.a??1,glow:o.glow});txt(s,px,py+1,size,o.tc||col,{w:o.w||700,a:o.a??1})}
+function along(pts,p){p=clamp(p);let L=0,segs=[];for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);L+=d}let d=p*L;for(let i=0;i<segs.length;i++){if(d<=segs[i]||i===segs.length-1){const f=segs[i]?clamp(d/segs[i]):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=segs[i]}return pts[pts.length-1]}
+function path(pts,p,col,lw,o={}){if(p<=0)return;x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);const N=60;for(let i=1;i<=N*p;i++){const q=along(pts,i/N);x.lineTo(q[0],q[1])}const e=along(pts,p);x.lineTo(e[0],e[1]);x.stroke();x.restore()}
+function packet(pts,p,label,col,o={}){if(p<=0||p>=1)return;const q=along(pts,ease(p));circ(q[0],q[1],9,col,{glow:col,blur:22});circ(q[0],q[1],4,'#fff');if(label)pill(label,q[0],q[1]-34,col,{size:o.size||17})}
+function check(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.22;x.lineCap='round';x.lineJoin='round';x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.moveTo(px-s*.5,py);x.lineTo(px-s*.12,py+s*.38);x.lineTo(px+s*.55,py-s*.42);x.stroke();x.restore()}
+function chip(px,py,s,o={}){const a=o.a??1,on=o.on??1;x.save();x.globalAlpha*=a;const g=x.createLinearGradient(px-s/2,py-s/2,px+s/2,py+s/2);if(on>.5){g.addColorStop(0,'#F4E3A6');g.addColorStop(1,'#B98F22')}else{g.addColorStop(0,'#6b7280');g.addColorStop(1,'#3d4450')}x.beginPath();x.roundRect(px-s/2,py-s/2,s,s,s*.16);if(on>.5&&o.glow!==false){x.shadowColor=GOLD;x.shadowBlur=o.blur||16}x.fillStyle=g;x.fill();x.shadowBlur=0;x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=Math.max(1,s*.035);x.beginPath();x.roundRect(px-s*.2,py-s*.2,s*.4,s*.4,s*.06);x.moveTo(px-s/2,py);x.lineTo(px-s*.2,py);x.moveTo(px+s*.2,py);x.lineTo(px+s/2,py);x.moveTo(px,py-s/2);x.lineTo(px,py-s*.2);x.moveTo(px,py+s*.2);x.lineTo(px,py+s/2);x.stroke();x.restore()}
+function keyIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px-s*.35,py,s*.26,0,7);x.moveTo(px-s*.09,py);x.lineTo(px+s*.6,py);x.moveTo(px+s*.38,py);x.lineTo(px+s*.38,py+s*.24);x.moveTo(px+s*.58,py);x.lineTo(px+s*.58,py+s*.18);x.stroke();x.restore()}
+function lockIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.fillStyle=col;x.strokeStyle=col;x.lineWidth=s*.16;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.roundRect(px-s*.42,py-s*.08,s*.84,s*.6,s*.1);x.fill();x.beginPath();x.arc(px,py-s*.1,s*.26,Math.PI,0);x.stroke();x.restore()}
+function steam(px,py,u,n=14,k=1){for(let i=0;i<n;i++){const life=(u*.33+rnd(i*3.1))%1,xx=px+(rnd(i+9)-.5)*60*k+Math.sin(life*6+i)*14,yy=py-life*170*k;circ(xx,yy,(10+life*28)*k,'#fff',{a:(1-life)*.13})}}
+
+// ---------- backgrounds ----------
+function bgKitchen(dim=1){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070b14');g.addColorStop(1,'#0d0a08');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.055;x.strokeStyle='#fff';x.lineWidth=1;for(let i=0;i<=W;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,520);x.stroke()}for(let j=0;j<=520;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore();
+  for(const lx of[320,640,960]){x.save();const cg=x.createLinearGradient(0,90,0,520);cg.addColorStop(0,`rgba(239,221,154,${.2*dim})`);cg.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=cg;x.beginPath();x.moveTo(lx-22,92);x.lineTo(lx+22,92);x.lineTo(lx+200,520);x.lineTo(lx-200,520);x.closePath();x.fill();x.restore();line(lx,0,lx,70,'#555',2);x.fillStyle='#2a2f3a';x.beginPath();x.moveTo(lx-28,92);x.lineTo(lx-12,68);x.lineTo(lx+12,68);x.lineTo(lx+28,92);x.closePath();x.fill();circ(lx,94,7,GOLD2,{glow:GOLD2,a:dim})}
+  const c2=x.createLinearGradient(0,520,0,H);c2.addColorStop(0,'#2b2118');c2.addColorStop(1,'#0c0907');x.fillStyle=c2;x.fillRect(0,520,W,200);line(0,520,W,520,'rgba(217,184,74,.6)',2)}
+function bgRoad(t){const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,'#04070f');g.addColorStop(1,'#0c1a33');x.fillStyle=g;x.fillRect(0,0,W,540);
+  for(let i=0;i<70;i++){const sx=rnd(i)*W,sy=rnd(i+50)*380,tw_=.35+.65*Math.abs(Math.sin(t*1.3+i));circ(sx,sy,rnd(i+7)*1.6+.4,'#dfe8ff',{a:tw_*.8})}
+  for(let i=0;i<26;i++){const bx=i*52-10,bh=30+rnd(i+200)*95;x.fillStyle='#091322';x.fillRect(bx,540-bh,46,bh);for(let k=0;k<3;k++){if(rnd(i*7+k)>.55){x.fillStyle='rgba(239,221,154,.35)';x.fillRect(bx+8+k*12,540-bh+10+rnd(i+k)*(bh-24),5,5)}}}
+  {const m=x.createRadialGradient(1120,120,10,1120,120,120);m.addColorStop(0,'rgba(239,221,154,.35)');m.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=m;x.fillRect(980,0,300,260);circ(1120,120,26,'#EFE3B8',{glow:GOLD2,blur:30});circ(1110,112,26,'#0a1428');const q=(t*.21)%1;if(q<.25){const k=q/.25;line(200+k*500,60+k*120,140+k*500,46+k*120,'#fff',2,{a:(1-k)*.8,glow:'#fff'})}}x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);
+  const off=(t*170)%90;for(let i=-1;i<16;i++){line(i*90-off,592,i*90-off+46,592,'rgba(245,241,227,.28)',4)}}
+
+// ---------- part 2 stage ----------
+const A=[262,404],T=[610,292];
+function car(cx,gy,o={}){const l=o.lights??0,a=o.a??1;x.save();x.globalAlpha*=a;
+  if(l>0){const g=x.createLinearGradient(cx+158,0,cx+430,0);g.addColorStop(0,`rgba(239,221,154,${.5*l})`);g.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx+156,gy-62);x.lineTo(cx+430,gy-96);x.lineTo(cx+430,gy-6);x.lineTo(cx+156,gy-48);x.closePath();x.fill()}
+  x.beginPath();x.moveTo(cx-150,gy-28);x.lineTo(cx-150,gy-64);x.quadraticCurveTo(cx-146,gy-80,cx-112,gy-84);x.lineTo(cx-74,gy-88);x.quadraticCurveTo(cx-42,gy-130,cx+8,gy-132);x.lineTo(cx+56,gy-130);x.quadraticCurveTo(cx+98,gy-122,cx+120,gy-86);x.quadraticCurveTo(cx+154,gy-80,cx+160,gy-56);x.lineTo(cx+160,gy-28);x.closePath();
+  const bg=x.createLinearGradient(0,gy-132,0,gy-28);bg.addColorStop(0,'#1d3458');bg.addColorStop(1,'#0c1830');x.fillStyle=bg;x.fill();x.strokeStyle=o.sos?RED:'rgba(127,168,245,.9)';x.lineWidth=2.5;x.shadowColor=o.sos?RED:BLUE;x.shadowBlur=12;x.stroke();x.shadowBlur=0;
+  x.fillStyle='rgba(143,176,234,.22)';x.beginPath();x.moveTo(cx-62,gy-90);x.quadraticCurveTo(cx-36,gy-122,cx+6,gy-123);x.lineTo(cx+6,gy-90);x.closePath();x.fill();x.beginPath();x.moveTo(cx+16,gy-123);x.lineTo(cx+52,gy-121);x.quadraticCurveTo(cx+88,gy-114,cx+106,gy-90);x.lineTo(cx+16,gy-90);x.closePath();x.fill();
+  for(const wx of[cx-92,cx+96]){circ(wx,gy-26,27,'#05080e');circ(wx,gy-26,27,'rgba(147,160,181,.8)',{stroke:1,lw:3});circ(wx,gy-26,10,'#39424f')}
+  circ(cx+154,gy-56,6,l>0?GOLD2:'#39424f',l>0?{glow:GOLD2,blur:24}:{});
+  const ax=cx+12,ay=gy-136;line(ax,ay+6,ax,ay-18,'rgba(245,241,227,.9)',3);circ(ax,ay-20,4,o.sos?RED:TEAL,{glow:o.sos?RED:TEAL});
+  x.restore();if(o.chip!==false)chip(cx+4,gy-62,34,{a:a*(o.chipA??1)})}
+function tower(px,gy,h,label,o={}){const a=o.a??1,col=o.col||TEAL,top=gy-h;x.save();x.globalAlpha*=a;x.strokeStyle='rgba(200,214,235,.85)';x.lineWidth=2.5;x.beginPath();x.moveTo(px-26,gy);x.lineTo(px,top);x.lineTo(px+26,gy);for(let i=1;i<5;i++){const yy=gy-h*i/5,ww=26*(1-i/5);x.moveTo(px-ww,yy);x.lineTo(px+ww*(1-1/(5-i+1))*0+ww,yy)}x.stroke();x.restore();
+  for(const s of[-1,1])rr(px+s*14-5,top+4,10,30,3,{fill:col,a:a*(o.on??1),glow:col});circ(px,top,5,col,{glow:col,a:a*(o.on??1)});
+  if(label)txt(label,px,gy+22,17,o.lc||DIM,{a,w:700})}
+function waves(from,to,t,col,a=1,n=3){const ang=Math.atan2(from[1]-to[1],from[0]-to[0]),D=Math.hypot(from[0]-to[0],from[1]-to[1]);for(let i=0;i<n;i++){const p=((t*.55)+i/n)%1,r=20+p*(D-30);x.save();x.globalAlpha*=a*(1-p)*.85;x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(to[0],to[1],r,ang-.36,ang+.36);x.stroke();x.restore()}}
+function box(px,py,w,h,label,col,o={}){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.9)',stroke:col,lw:2.5,a:o.a??1,glow:o.glow?col:null});if(label)txt(label,px+w/2,py+(o.ly??h/2),o.size||20,o.tc||INK,{w:700,a:o.a??1});if(o.sub)txt(o.sub,px+w/2,py+h/2+20,15,DIM,{a:o.a??1})}
+function stage2(t,o={}){const a=o.a??1;car(250,540,Object.assign({a},o.car||{}));tower(T[0],540,248,o.tl??'基地局（LTE）',Object.assign({a},o.tw||{}));if(o.link!==false)line(T[0]+6,T[1]+40,900,420,o.linkCol||'rgba(147,160,181,.5)',3,{a,dash:[2,9]})}
+function fade(u,d,f=.45){return Math.min(seg(u,0,f),1-seg(u,d-f,d))}
+
+function bgPlant(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060d1c');g.addColorStop(1,'#0a1526');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.globalAlpha=.07;x.strokeStyle='#7FA8F5';x.lineWidth=1;const o=(t*20)%64;for(let i=-64;i<=W;i+=64){x.beginPath();x.moveTo(i+o,0);x.lineTo(i+o,H);x.stroke()}for(let j=0;j<=H;j+=64){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore()}
+
+// ---------- film API ----------
+const SC=[],CAP=[],EV=[],CH=[];let _T=0;
+const MOOD={warm:[146.8,174.6,261.6,329.6],road:[110,164.8,246.9,261.6],tense:[82.4,164.8,174.6,246.9],bright:[130.8,196,329.6,392],cool:[123.5,185,246.9,293.7],deep:[98,146.8,220,293.7]};
+function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag,_NH]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
+function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s,_SAY])}
+function ev(a,n){const c=SC[SC.length-1];EV.push([c[0]+a,n])}
+// ---------- 複数の作品を 1 本につなぐ（ロング版。build.py --long が使う）----------
+// film(meta, fn)：fn の中で 1 作品ぶんの scene/cap/ev を呼ぶ。作品ごとの「読みかえ」を字幕に持たせ、
+// しめの場面（endcard）は 6 秒に切りつめ、作品の区切り（SEG）を記録する。_NH=1 の間に作った場面は、場面末で止めない。
+const SEG=[];let _NH=0,_SAY=null;
+function film(meta,fn){const t0=_T;if(typeof LONG!=='undefined'&&LONG.card){_NH=1;LONG.card(meta,SEG.length);_NH=0}
+  const t1=_T,i1=SC.length;_SAY=meta.say||[];fn();_SAY=null;
+  const L=SC[SC.length-1];if(SC.length>i1&&L[1]-L[0]>6&&/endcard\(/.test(String(L[2]))){const e=L[0]+6;L[1]=e;_T=e;
+    for(let k=CAP.length-1;k>=0;k--){if(CAP[k][0]>=e-.5)CAP.splice(k,1);else if(CAP[k][1]>e)CAP[k][1]=e}
+    for(let k=EV.length-1;k>=0;k--)if(EV[k][0]>=e)EV.splice(k,1)}
+  SEG.push([t0,_T,meta.slug,meta.short,t1])}
+// ---------- extra helpers ----------
+function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,k){const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(k))).join(',')+')'}
+const SKY=[[0,'#141c3a','#b5694f'],[.35,'#12325e','#2f6ea6'],[.7,'#2a1f4d','#c46a45'],[1,'#04070f','#0c1a33']];
+function bgSky(t,k,speed=170){k=clamp(k);let i=0;while(i<SKY.length-2&&k>SKY[i+1][0])i++;const A=SKY[i],B=SKY[i+1],f=(k-A[0])/(B[0]-A[0]);
+  const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,mix(A[1],B[1],f));g.addColorStop(1,mix(A[2],B[2],f));x.fillStyle=g;x.fillRect(0,0,W,540);
+  const st=Math.max(clamp((k-.8)/.2),clamp((.12-k)/.12)*.5);if(st>0)for(let n=0;n<70;n++)circ(rnd(n)*W,rnd(n+50)*380,rnd(n+7)*1.6+.4,'#dfe8ff',{a:st*(.35+.65*Math.abs(Math.sin(t*1.3+n)))*.8});
+  if(k<.78){const q=k/.78,sx=150+q*980,sy=470-250*Math.sin(Math.PI*q);const m=x.createRadialGradient(sx,sy,8,sx,sy,130);m.addColorStop(0,'rgba(255,224,150,.5)');m.addColorStop(1,'rgba(255,224,150,0)');x.fillStyle=m;x.fillRect(sx-130,sy-130,260,260);circ(sx,sy,24,'#FFE9B0',{glow:'#FFD77A',blur:30})}
+  else{const a=clamp((k-.8)/.15);circ(1120,250,22,'#EFE3B8',{glow:GOLD2,blur:30,a});circ(1111,243,22,mix('#2a1f4d','#070d1c',a),{a})}
+  const off2=(t*speed*.25)%52;for(let n=-1;n<27;n++){const bx=n*52-off2,bh=30+rnd(((n+Math.floor(t*speed*.25/52))%400+400)%400+200)*95;x.fillStyle=mix('#0d1c33','#091322',k);x.fillRect(bx,540-bh,46,bh)}
+  x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);const off=(t*speed)%90;for(let n=-1;n<16;n++)line(n*90-off,592,n*90-off+46,592,'rgba(245,241,227,.28)',4)}
+function ant(cx){return[cx+12,384]}
+function pipe(pts,p,col,o={}){const a=o.a??1;if(o.dim){path(pts,p,col,2.5,{a:a*.5,dash:[4,10]});return}path(pts,p,col,18,{a:a*.22});path(pts,p,col,3,{a,glow:col,dash:o.flow?[12,8]:null,off:o.flow?-o.flow*60:0})}
+function banner(s,col,a,y=250,size=32){if(a<=0)return;const w=tw(s,size,900)+90;rr(640-w/2,y-42,w,84,42,{fill:'rgba(6,12,24,.94)',stroke:col,lw:3,a,glow:col,blur:26});txt(s,640,y+1,size,col,{w:900,a})}
+function arrow(x1,y1,x2,y2,col,o={}){const a=o.a??1,an=Math.atan2(y2-y1,x2-x1),h=o.h||12;line(x1,y1,x2,y2,col,o.lw||3,{a,glow:o.glow?col:null,dash:o.dash,off:o.off});line(x2,y2,x2-Math.cos(an-.45)*h,y2-Math.sin(an-.45)*h,col,o.lw||3,{a});line(x2,y2,x2-Math.cos(an+.45)*h,y2-Math.sin(an+.45)*h,col,o.lw||3,{a})}
+function ring(px,py,r,col,a,lw=3){if(a>0)circ(px,py,r,col,{stroke:1,lw,a,glow:col})}
+function meter(px,py,label,v,on){for(let i=0;i<4;i++){const h=8+i*7,lit=v>i/4+.02;rr(px+i*9,py-h,6,h,2,{fill:lit?(on?GREEN:DIM):'#253044'})}txt(label,px+16,py+14,14,on?GREEN:DIM,{w:900})}
+function zz(px,py,u,a=1){for(let i=0;i<3;i++){const p=((u*.4)+i/3)%1;txt('z',px+p*46,py-p*70,20+p*18,DIM,{a:(1-p)*a,w:900})}}
+function title(main,sub,a,o={}){txt(o.k||'',640,o.y?o.y-78:162,24,o.kc||GOLD,{w:700,a,glow:o.kc||GOLD});txt(main,640,o.y||240,o.size||72,INK,{w:900,a,glow:BLUE,blur:30});txt(sub,640,(o.y||240)+70,26,GOLD2,{w:700,a})}
+function endcard(u,t,main,sub){const g=x.createRadialGradient(640,330,40,640,330,720);g.addColorStop(0,'#0f2140');g.addColorStop(1,'#04070f');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<60;i++)circ(rnd(i)*W,rnd(i+50)*H,rnd(i+7)*1.5+.4,'#dfe8ff',{a:(.3+.6*Math.abs(Math.sin(t+i)))*.7});txt(main,640,300,56,INK,{w:900,a:seg(u,.4,1.4),glow:BLUE,blur:26});txt(sub,640,376,26,GOLD2,{w:700,a:seg(u,1.2,2.2)});txt('TTJ',640,640,22,GOLD,{w:900,a:seg(u,2,3)})}
+// ---------- shared pictograms (added for later films) ----------
+function person(px,py,label,col,a=1){circ(px,py-34,18,col,{stroke:1,lw:3,a,glow:col});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px,py+26,34,Math.PI*1.12,Math.PI*1.88);x.stroke();x.restore();if(label)txt(label,px,py+44,18,INK,{w:900,a})}
+function coins(px,py,n,col,a=1){for(let i=0;i<n;i++){x.save();x.globalAlpha*=a;x.fillStyle='rgba(8,16,30,.95)';x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=8;x.beginPath();x.ellipse(px,py-i*9,24,9,0,0,7);x.fill();x.stroke();x.restore()}}
+function bank(px,py,label,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(px-64,py-30);x.lineTo(px,py-66);x.lineTo(px+64,py-30);x.closePath();x.stroke();x.strokeRect(px-60,py+30,120,12);for(let i=0;i<4;i++)x.strokeRect(px-48+i*30,py-24,10,50);x.restore();if(label)txt(label,px,py+64,18,INK,{w:900,a})}
+function axes(x0,y0,w,h,xl,yl,a=1){line(x0,y0,x0,y0-h,DIM,2,{a});line(x0,y0,x0+w,y0,DIM,2,{a});if(xl)txt(xl,x0+w+8,y0-14,15,DIM,{al:'right',w:700,a});if(yl)txt(yl,x0-8,y0-h-16,15,DIM,{al:'left',w:700,a})}
+function curve(fn,x0,x1,col,a=1,lw=4,n=60){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=12;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const px=x0+(x1-x0)*i/n,py=fn(px);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+function card(px,py,w,h,col,a=1,glow=1){rr(px,py,w,h,16,{fill:'rgba(8,16,30,.94)',stroke:col,lw:3,a,glow:glow?col:null,blur:14})}
+function big(s,px,py,size,col,a=1){txt(s,px,py,size,col,{w:900,a,glow:col,blur:20})}
+// ---------- motherboard (PC films) ----------
+const MB={sock:[560,190,130,130],mem:[730,160,120,210],m2:[540,360,190,30],pcie:[470,430,330,26],p24:[862,220,22,110],p8:[470,126,90,22],io:[436,150,26,180],chip:[760,470,70,70]};
+const MBN={sock:'CPUソケット',mem:'メモリスロット',m2:'M.2 スロット',pcie:'拡張スロット',p24:'電源 24ピン',p8:'CPU用電源',io:'背面の端子',chip:'チップセット'};
+function mobo(t,hl,o={}){const a0=o.a??1;rr(430,110,460,480,10,{fill:'#0d2622',stroke:GREEN,lw:3,a:a0});for(let i=0;i<9;i++)line(450+i*50,120,450+i*50,580,'rgba(143,211,166,.08)',1,{a:a0});
+  for(const k in MB){const r=MB[k],on=hl===k||hl==='all',a=a0*(!hl||on?1:.4),c=on?GOLD:'#8793a8',f=o.fill&&o.fill[k];
+    if(k==='mem'){for(let i=0;i<4;i++){rr(r[0]+i*30,r[1],18,r[3],3,{fill:f&&i%2===1?TEAL:'rgba(8,16,30,.95)',stroke:on?GOLD:'#8793a8',lw:2.5,a,glow:on?GOLD:null})}}
+    else rr(r[0],r[1],r[2],r[3],k==='sock'?8:4,{fill:f?f:'rgba(8,16,30,.95)',stroke:c,lw:on?3.5:2.5,a,glow:on?GOLD:null});
+    if(k==='sock'&&!f)for(let i=0;i<6;i++)for(let j=0;j<6;j++)circ(r[0]+20+i*18,r[1]+20+j*18,2,'#8793a8',{a:a*.7})}}
+function mlabel(k,sub,px,py,a=1){pill(MBN[k]+(sub?'：'+sub:''),px,py,GOLD,{a,size:18})}
+function G4(u,C,foot,fc){C.forEach((c,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=100+(i%2)*560,py=150+Math.floor(i/2)*190;card(px,py,520,160,c[2],a);txt(c[0],px+36,py+60,26,c[2],{al:'left',w:900,a});txt(c[1],px+36,py+110,17,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,600,24,INK,{w:900,a:seg(u,9,9.8),glow:fc||GOLD})}
+function R3(u,C,foot,fc,o={}){const st=o.step||2.6,n=C.length,hh=n>3?104:116,gp=n>3?122:140,y0=n>3?110:130;C.forEach((c,i)=>{const a=out(seg(u,.6+i*st,1.4+i*st));card(160,y0+i*gp,960,hh,c[2],a,0);txt(c[0],200,y0+hh*.36+i*gp,n>3?23:26,c[2],{al:'left',w:900,a});txt(c[1],200,y0+hh*.72+i*gp,n>3?16:18,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,n>3?630:600,24,INK,{w:900,a:seg(u,.6+n*st,1.4+n*st),glow:fc||GOLD})}
+function S4(u,S,foot,fc){S.forEach((s,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=70+i*295;card(px,200,265,260,s[3],a);txt(String(i+1),px+34,240,26,s[3],{w:900,a});txt(s[0],px+132,310,25,INK,{w:900,a});txt(s[1],px+132,370,16,s[3],{w:700,a});txt(s[2]||'',px+132,396,16,s[3],{w:700,a});if(i<3)arrow(px+268,330,px+292,330,DIM,{a,lw:4})});if(foot)txt(foot,640,560,22,INK,{w:900,a:seg(u,9.4,10.2),glow:fc||GOLD})}
+
+// ---------- ロング版（路線を通しで見る）の幕間：路線の案内、駅の札、終点 ----------
+// build.py --long が、LONG.init({...}) → LONG.open() → film(...)×本数 → LONG.close() の順に呼ぶ。
+const LONG={init(o){Object.assign(this,o);this.tag=['路線'+o.n+' ・ ロング版',o.color]},
+ bg(t){bgPlant(t);const g=x.createRadialGradient(640,330,120,640,330,760);g.addColorStop(0,'rgba(4,7,15,0)');g.addColorStop(1,'rgba(4,7,15,.82)');x.fillStyle=g;x.fillRect(0,0,W,H)},
+ // 駅の並び。cur＝いまの駅（-1 なら全部うすく）、k＝列車が前の駅からいまの駅へ進んだ割合、lit＝明るくする駅の数
+ rail(cur,k,a,lit){const F=this.films,n=F.length,x0=150,x1=1130,y=520,dx=n>1?(x1-x0)/(n-1):0,c=this.color;
+  line(x0,y,x1,y,'rgba(147,160,181,.3)',6,{a});const lim=lit!=null?lit-1:cur-1+ease(clamp(k));
+  if(lim>0)line(x0,y,x0+dx*Math.min(n-1,lim),y,c,6,{a,glow:c});
+  for(let i=0;i<n;i++){const px=x0+dx*i,on=i<=lim+.001,me=i===cur&&k>=.98,r=me?14:9;circ(px,y,r,on?c:'#0b1424',{a});circ(px,y,r,on?c:'rgba(147,160,181,.75)',{stroke:1,lw:3,a,glow:me?c:null});
+   txt(String(i+1),px,y+36,n>12?14:16,me?INK:DIM,{w:700,a})}
+  if(cur>=0&&lit==null){const tx=x0+dx*Math.max(0,cur-1+ease(clamp(k)));rr(tx-26,y-46,52,24,8,{fill:c,a,glow:c,blur:16});for(let i=0;i<3;i++)rr(tx-19+i*14,y-41,9,9,2,{fill:'rgba(6,12,24,.85)',a})}},
+ open(){const L=this,n=L.films.length;
+  scene(9,'路線'+L.n+' '+L.name,L.tag,(u,d,t)=>{L.bg(t);const a=seg(u,.3,1);
+   txt('通信 全アニメ化プロジェクト',640,120,24,GOLD,{w:700,a,glow:GOLD});
+   txt('路線 '+L.n,640,196,34,L.color,{w:900,a:seg(u,.6,1.3),glow:L.color});
+   txt(L.name,640,280,76,INK,{w:900,a:seg(u,.9,1.7),glow:BLUE,blur:30});
+   txt(L.sub,640,360,28,GOLD2,{w:700,a:seg(u,1.6,2.4)});
+   L.rail(-1,0,seg(u,2.2,3),clamp((u-3)/3.2)*n);
+   pill('全 '+n+' 本 ・ 通しで およそ '+Math.max(1,Math.round(DUR/60))+' 分',640,620,L.color,{a:seg(u,5.6,6.3),size:22})},'bright');
+  cap(.6,8.4,'路線'+L.n+'、'+L.name+'。'+L.sub+'。全部で'+n+'本を、通しで見ていきます。');ev(.6,'start');ev(5.6,'ok')},
+ card(m,i){const L=this,n=L.films.length;
+  scene(4.6,'第'+(i+1)+'駅　'+m.short,L.tag,(u,d,t)=>{L.bg(t);
+   txt('路線'+L.n+'　'+L.name,640,120,22,L.color,{w:700,a:seg(u,.2,.8),glow:L.color});
+   txt('第 '+(i+1)+' 駅',640,212,40,GOLD2,{w:900,a:seg(u,.3,.9)});
+   const z=tw(m.short,68,900)>1060?Math.floor(68*1060/tw(m.short,68,900)):68;txt(m.short,640,304,z,INK,{w:900,a:seg(u,.5,1.2),glow:BLUE,blur:26});
+   if(m.sub){const z2=tw(m.sub,26,700)>1080?Math.floor(26*1080/tw(m.sub,26,700)):26;txt(m.sub,640,382,z2,GOLD2,{w:700,a:seg(u,1,1.7)})}
+   L.rail(i,seg(u,.4,2.4),seg(u,.2,.9))},'bright');
+  cap(.4,4.3,'第'+(i+1)+'駅。'+m.short+'。');ev(.4,'ping');ev(2.4,'blip')},
+ close(){const L=this,n=L.films.length;
+  scene(11,'路線'+L.n+' 終点',L.tag,(u,d,t)=>{L.bg(t);
+   txt('路線'+L.n+'　'+L.name,640,150,26,L.color,{w:700,a:seg(u,.3,1),glow:L.color});
+   txt('終点です。おつかれさまでした',640,250,52,INK,{w:900,a:seg(u,.6,1.5),glow:BLUE,blur:26});
+   L.rail(-1,0,seg(u,.8,1.6),n);
+   if(L.nextName){txt('次の路線',640,372,22,DIM,{w:700,a:seg(u,2.4,3.1)});txt(L.nextName,640,420,34,GOLD2,{w:900,a:seg(u,2.6,3.4)})}
+   else txt('全 12 路線、ここまでです',640,404,30,GOLD2,{w:900,a:seg(u,2.4,3.2)});
+   txt('TTJ',640,650,22,GOLD,{w:900,a:seg(u,3.4,4.2)})},'bright');
+  cap(.6,10,'路線'+L.n+'、'+L.name+'は、ここまでです。'+(L.nextName?'次は、'+L.nextName.replace('　','、')+'です。':'全部の路線を、走りきりました。'));ev(.6,'big')}};
+
+LONG.init({"n": 4, "name": "5Gコア", "sub": "作り直されたコア", "color": "#8FD3A6", "films": [{"slug": "sbi-core", "short": "5Gコアの考え方"}, {"slug": "fiveg-register", "short": "5Gの登録とセッション"}, {"slug": "net-slice", "short": "ネットワークスライス"}, {"slug": "edge-upf", "short": "エッジとデータの出口"}, {"slug": "interworking", "short": "4Gと5Gを行き来する"}], "nextName": "路線5　音声・SMS・緊急通報"});
+LONG.open();
+film({"slug": "sbi-core", "short": "5Gコアの考え方", "sub": "機能を部品にして、たがいに呼び合う", "say": [["X2", "エックスツー"], ["S11", "エスイレブン"], ["S6a", "エスシックスエー"], ["S1", "エスワン"], ["MME", "エムエムイー"], ["Gx", "ジーエックス"], ["GTPv2-C", "ジーティーピーブイツーシー"], ["HTTP/2", "エイチティーティーピーツー"], ["URI", "ユーアールアイ"], ["Created", "クリエイテッド"], ["NRF", "エヌアールエフ"], ["SCP", "エスシーピー"], ["SBI", "エスビーアイ"], ["DNN", "ディーエヌエヌ"], ["NF", "エヌエフ"]]},function(){
+const TAGS=['5G CORE ・ SBA',BLUE];
+// ---------- この作品だけで使う部品（sb 接頭辞）----------
+const SBK=[GOLD,TEAL,BLUE]; // 探す条件の 3 色（種類・スライス・DNN）
+function sbNF(px,py,label,sub,col,a=1,o={}){const w=o.w||150,h=o.h||66;rr(px-w/2,py-h/2,w,h,12,{fill:'#0b1730',stroke:col,lw:o.on?3.6:2.4,a,glow:o.on?col:null});txt(label,px,py-(sub?(o.up||11):0),o.size||26,INK,{w:900,a});if(sub)txt(sub,px,py+(o.dn||19),o.ss||16,col,{w:700,a})}
+function sbWin(px,py,col,a=1,k=0,sc=1){const w=13*sc,h=11*sc;rr(px-w,py-h,w*2,h*2,4*sc,{fill:mix('#0b1730',col,.25+.6*k),stroke:col,lw:2.5,a,glow:k>.3?col:null,blur:14});line(px,py-h,px,py+h,col,1.5,{a:a*.7});line(px-w,py,px+w,py,col,1.5,{a:a*.7})}
+function sbEnv(px,py,col,a=1){rr(px-21,py-15,42,30,5,{fill:'#1c2431',stroke:col,lw:2.5,a,glow:col});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(px-21,py-15);x.lineTo(px,py+3);x.lineTo(px+21,py-15);x.stroke();x.restore()}
+function sbMail(pts,p,label,col,o={}){if(p<=0||p>=1)return;const q=along(pts,ease(p));sbEnv(q[0],q[1],col,o.a??1);if(label)pill(label,q[0]+(o.dx??0),q[1]+(o.dy??-42),col,{size:o.size||19})}
+function sbPhone(px,py,a=1,col=TEAL,on=0){rr(px-30,py-52,60,104,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:3,a,glow:on?col:null});rr(px-22,py-40,44,70,4,{fill:'#111c30',a});circ(px,py+43,3.5,col,{a})}
+function sbSteps(cur,a=1){if(a<=0)return;[['① 登録',460],['② 発見',640],['③ 呼び出し',830]].forEach((s,i)=>pill(s[0],s[1],i===cur?GOLD:DIM,{size:18,a:a*(i===cur?1:.55),glow:i===cur?GOLD:null,fill:i===cur?'rgba(60,46,8,.9)':'rgba(6,12,24,.88)'}))}
+function sbSlot(px,py,c,a,o={}){if(c){circ(px,py,15,c,{a,glow:c,blur:10});circ(px,py,15,'rgba(255,255,255,.35)',{stroke:1,lw:1.5,a})}else{x.save();x.globalAlpha*=a;x.setLineDash([5,5]);x.strokeStyle=(o.bad||0)>0?RED:DIM;x.lineWidth=2.5;x.beginPath();x.arc(px,py,15,0,7);x.stroke();x.restore()}
+  if((o.bad||0)>0)circ(px,py,23+3*Math.sin(o.ph||0),RED,{stroke:1,lw:3,a:a*o.bad,glow:RED})}
+// 札の 1 行。cols：3 つの印の色（null は空欄）、bads：目立たせる印、ok/ng：判定の進み 0..1、hot：失敗を赤で見せる
+function sbRow(px,py,w,h,name,cols,bads,a,ok,ng,hot,ph,nm){const al=a*(1-.55*ng),bc=hot&&ng>0?mix('#5a6a86',RED,ng):mix('#5a6a86',GREEN,ok);
+  rr(px,py,w,h,12,{fill:'rgba(8,16,30,.94)',stroke:bc,lw:2.5+ok+(hot?ng:0),a:al,glow:ok>.5?GREEN:(hot&&ng>.5?RED:null),blur:12});
+  txt(name,px+24,py+h/2+1,nm||30,INK,{al:'left',w:900,a:al});
+  cols.forEach((c,i)=>sbSlot(px+w-250+i*80,py+h/2,c,al,{bad:bads[i]*(ng>0?ng:0),ph}));
+  if(ok>.3)check(px+w-26,py+h/2,18,GREEN,al*ok)}
+function sbBeam(y,h,x1,x2,a){if(a<=0)return;rr(x1,y-h/2,x2-x1,h,10,{fill:'rgba(217,184,74,.13)',stroke:GOLD,lw:2.5,a,glow:GOLD,blur:16})}
+function sbBook(px,py,n,a=1,flash=0){for(let i=0;i<n;i++)rr(px-44,py-12-i*10,88,14,3,{fill:'#1c2431',stroke:i===n-1&&flash>0?RED:DIM,lw:2,a,glow:i===n-1&&flash>0?RED:null,blur:10});txt('規格書',px,py+22,20,DIM,{w:900,a})}
+function sbPage(px,py,col,a=1){rr(px-14,py-18,28,36,3,{fill:'#1c2431',stroke:col,lw:2,a,glow:col,blur:8});for(let i=0;i<3;i++)line(px-8,py-8+i*8,px+8,py-8+i*8,col,1.5,{a:a*.8})}
+function sbNote(a=1,s='図は説明用のイメージ'){txt(s,1244,700,14,DIM,{al:'right',w:700,a})}
+function sbLerp(a,b,k){return a+(b-a)*k}
+
+// ===== 1 題 =====
+scene(6,'',TAGS,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);
+  rr(160,520,960,34,17,{fill:BLUE,a:a*.18});rr(160,520,960,34,17,{stroke:BLUE,lw:2.5,a,glow:BLUE,blur:10});
+  const TN=['AMF','SMF','UDM','PCF'],TC=[GOLD,TEAL,GREEN,GOLD];
+  [250,480,710,940].forEach((px,i)=>{const k=out(seg(u,1.2+i*.35,1.9+i*.35)),by=sbLerp(350,420,k);line(px,by+30,px,520,BLUE,3,{a:k});rr(px-55,by-30,110,60,10,{fill:'#0b1730',stroke:TC[i],lw:2.4,a:k});txt(TN[i],px,by,22,INK,{w:900,a:k});const rk=seg(u,1.9+i*.35,2.6+i*.35);if(rk>0&&rk<1)ring(px,520,14+rk*34,BLUE,1-rk)});
+  for(let i=0;i<4;i++){const q=along([[160,537],[1120,537]],((t*.3)+i/4)%1);circ(q[0],q[1],6,'#fff',{a:a,glow:BLUE})}
+  title('5Gコアの考え方','機能を部品にして、たがいに呼び合う',a,{y:240,size:76,k:'HOW THE 5G CORE IS BUILT'})},'cool');
+cap(1,5.6,'4Gの網は、装置と装置を、決まった線でつないでいた。5Gのコアは、考え方を変えた。');ev(.6,'ding');ev(1.9,'tick');ev(2.25,'tick');ev(2.6,'tick');ev(2.95,'tick');
+
+// ===== 2 入口：出前アプリ =====
+scene(10,'入口 ＝ 出前アプリの、お店さがし',TAGS,(u,d,t)=>{bgPlant(t);
+  const a0=seg(u,.2,.8),SH=[['A店',[GOLD,TEAL,BLUE],[0,0,0]],['B店',[GOLD,null,BLUE],[0,1,0]],['C店',[GOLD,TEAL,BLUE],[0,0,0]],['D店',[GOLD,TEAL,null],[0,0,1]]];
+  const CP=[['ラーメン',GOLD],['営業中',TEAL],['うちまで届く',BLUE]];
+  CP.forEach((c,i)=>pill(c[0],170,235+i*56,c[1],{size:24,a:seg(u,1+i*.4,1.6+i*.4)}));
+  txt('さがす条件',170,188,22,INK,{w:900,a:seg(u,.8,1.4)});
+  sbPhone(150,560,a0,TEAL,u>1&&u<2.8);
+  const bx=380,by0=205,TI=i=>2.8+i*.8;
+  txt('近くのお店',620,178,22,INK,{w:900,a:a0});
+  SH.forEach((s,i)=>{const ri=seg(u,.3+i*.12,.8+i*.12),e_=seg(u,TI(i)+.1,TI(i)+.5),bad=s[2].some(v=>v);
+    sbRow(bx,by0+i*66,480,54,s[0],s[1],s[2],ri,bad?0:e_,bad?e_:0,true,u*6,28)});
+  const bm=seg(u,2.6,2.8)*(1-seg(u,5.3,5.6));if(bm>0){const yb=by0+27+seg(u,2.8,2.8+3*.8)*3*66;sbBeam(yb,64,bx-20,bx+500,bm)}
+  const sa=seg(u,5.4,6);rr(1040,470,120,110,12,{fill:'#0b1730',stroke:GOLD,lw:2.8,a:sa,glow:GOLD,blur:12});rr(1056,530,26,50,3,{fill:GOLD,a:sa*.55});rr(1096,498,44,34,3,{fill:'#111c30',stroke:GOLD,lw:2,a:sa});txt('A店',1100,620,22,GOLD,{w:900,a:sa});
+  line(215,560,1030,560,'rgba(147,160,181,.3)',2,{a:a0,dash:[3,10]});
+  sbMail([[215,560],[1030,560]],seg(u,6,7.6),'注文',GOLD,{dy:-46,size:22});
+  if(u>7.8&&u<9.2){const p=seg(u,7.8,9.2),q=along([[1030,560],[250,611]],ease(p));rr(q[0]-34,q[1]-20,68,40,6,{fill:'#10303a',stroke:GREEN,lw:2.8,glow:GREEN,blur:12});txt('番号',q[0],q[1]+1,20,GREEN,{w:900})}
+  const kt=seg(u,9.2,9.5);if(kt>0){rr(216,591,68,40,6,{fill:'#10303a',stroke:GREEN,lw:2.8,a:kt,glow:GREEN,blur:12});txt('番号',250,612,20,GREEN,{w:900,a:kt})}
+  pill('受付番号が返る。あとの変更に使える',700,664,GREEN,{a:seg(u,8.8,9.4),size:20})},'warm');
+cap(.5,4.8,'出前アプリは、条件を入れると、合うお店だけが残る。');cap(5.1,9.6,'注文すると、受付番号が返る。5Gのコアの中でも、機能どうしが同じことをしている。');ev(1,'tick');ev(1.4,'tick');ev(1.8,'tick');ev(2.8,'whoosh');ev(3.6,'ok');ev(4.4,'no');ev(5.2,'ok');ev(6,'whoosh');ev(7.8,'dn');ev(9.2,'ding');
+
+// ===== 3 4G：点と点の専用の線 =====
+scene(12,'4G ＝ 点と点を、専用の線でつなぐ',TAGS,(u,d,t)=>{bgPlant(t);
+  const P={hss:[190,440,'HSS',GREEN],mme:[480,440,'MME',BLUE],sgw:[770,440,'S-GW',GOLD2],pgw:[1060,440,'P-GW',GREEN],pcrf:[1060,270,'PCRF',GOLD]};
+  const L=[['hss','mme','S6a','Diameter',1.4,BLUE],['mme','sgw','S11','GTPv2-C',3.2,GREEN],['pgw','pcrf','Gx','Diameter',5,BLUE]];
+  L.forEach(l=>{const a=seg(u,l[4],l[4]+.8),p=P[l[0]],q=P[l[1]],vert=p[0]===q[0];
+    const x1=vert?p[0]:p[0]+66,y1=vert?p[1]-34:p[1],x2=vert?q[0]:q[0]-66,y2=vert?q[1]+34:q[1];line(x1,y1,x2,y2,l[5],4,{a,glow:l[5]});
+    const mx=(x1+x2)/2,my=(y1+y2)/2;if(vert){txt(l[2],mx+22,my-12,26,l[5],{al:'left',w:900,a});txt(l[3],mx+22,my+16,18,INK,{al:'left',w:700,a})}else{txt(l[2],mx,my-36,26,l[5],{w:900,a});txt(l[3],mx,my+34,18,INK,{w:700,a})}
+    const pp=(u*.5+l[4]*.37)%1;if(a>.9){const q2=along([[x1,y1],[x2,y2]],pp);sbEnv(q2[0],q2[1],l[5],1)}});
+  for(const k in P){const n=P[k];sbNF(n[0],n[1],n[2],'',n[3],seg(u,.2,.8),{w:130})}
+  // 新しい機能
+  const nd=out(seg(u,7,7.8)),ny=sbLerp(170,270,nd);
+  if(nd>0){sbNF(640,ny,'新機能','',RED,nd,{w:130,on:1,size:24});
+    [[480,407,9.2],[770,407,9.8],[995,270,10.4]].forEach((e,i)=>{const k=seg(u,e[2]-.7,e[2]);if(k>0){if(i<2){const c=along([[640,ny+33],[e[0],e[1]]],k);line(640,ny+33,c[0],c[1],RED,3.5,{glow:RED,dash:[10,7]})}else{const c2=along([[705,270],[995,270]],k);line(705,270,c2[0],c2[1],RED,3.5,{glow:RED,dash:[10,7]})}}
+      const f=seg(u,e[2]+.1,e[2]+1.0);if(f>0&&f<1){const q=along([[e[0],e[1]],[190,590]],ease(f));sbPage(q[0],q[1],RED,1)}})}
+  const pages=3+(u>10.1?1:0)+(u>10.7?1:0)+(u>11.3?1:0);sbBook(190,590,pages,seg(u,.8,1.4),seg(u,10,10.4));
+  pill('組ごとに、専用の線',640,640,GOLD,{a:seg(u,5.6,6.2)*(1-seg(u,9,9.4)),size:22});pill('機能を足すたび、線と決まりが増える',640,640,RED,{a:seg(u,10.8,11.4),size:22})},'road');
+cap(.5,3.2,'4Gは、ノードの組ごとに、専用の線があった。');cap(3.4,6.5,'MMEとHSSはS6a、MMEとS-GWはS11、P-GWとPCRFはGx。');cap(6.8,11.6,'新しい機能を足すたびに、新しい線とメッセージを、規格書に書き足す必要があった。');ev(1.4,'tick');ev(3.2,'tick');ev(5,'tick');ev(7,'whoosh');ev(9.2,'no');ev(9.8,'no');ev(10.4,'no');
+
+// ===== 4 5G：共通の面 =====
+scene(11,'5G ＝ 共通の面に、つながる',TAGS,(u,d,t)=>{bgPlant(t);const RY=390;
+  const ba=seg(u,.3,1.1);rr(60,RY-22,1160,44,22,{fill:BLUE,a:ba*.18});rr(60,RY-22,1160,44,22,{stroke:BLUE,lw:3,a:ba,glow:BLUE,blur:12});txt('共通の面（SBI）',1190,RY+1,22,BLUE,{al:'right',w:900,a:ba});
+  const T=[['AMF',160,GOLD],['SMF',400,TEAL],['UDM',640,GREEN],['AUSF',880,GOLD2],['PCF',1120,GOLD]];
+  T.forEach((n,i)=>{const k=out(seg(u,1.2+i*.4,1.8+i*.4)),py=sbLerp(150,255,k);if(k<=0)return;line(n[1],py+33,n[1],RY-22,BLUE,3,{a:seg(u,1.8+i*.4,2.1+i*.4)});sbNF(n[1],py,n[0],'',n[2],k,{w:150,on:i===1&&u>6.2&&u<9});
+    const rk=seg(u,1.8+i*.4,2.5+i*.4);if(rk>0&&rk<1)ring(n[1],RY-22,12+rk*30,BLUE,1-rk);
+    const nw=i===1?seg(u,7.6,8.4):0,ws=i===1?[-20-20*nw,20-20*nw,40*nw]:[-20,20];
+    ws.forEach((wx,j)=>{const isNew=i===1&&j===2;if(isNew&&nw<=0)return;sbWin(n[1]+wx,py-56,isNew?GREEN:BLUE,k*(isNew?nw:1),isNew?nw:(i===1&&u>6.2&&u<6.9&&j===0?1:0),1.4)})});
+  [[400,'NRF',BLUE],[640,'NSSF',TEAL]].forEach((n,i)=>{const k=out(seg(u,3.2+i*.4,3.8+i*.4)),py=sbLerp(600,520,k);if(k<=0)return;line(n[0],RY+22,n[0],py-33,BLUE,3,{a:k});sbNF(n[0],py,n[1],'',n[2],k,{w:140})});
+  if(u>4.4&&u<6.5)sbMail([[160,290],[160,RY],[400,RY],[400,290]],seg(u,4.4,6.5),'',GOLD,{});
+  if(u>4.6&&u<6.4)pill('呼ぶ',280,RY+50,GOLD,{size:22,a:1});
+  const ck=seg(u,6.3,6.9);if(ck>0&&u<9)check(400,168,26,GREEN,ck);
+  txt('窓 ＝ 公開しているサービス',400,168,22,BLUE,{w:900,a:win(u,3,4.8,.3)});
+  pill('認可された部品なら、誰でも呼べる',640,625,GOLD,{a:seg(u,6.6,7.2)*(1-seg(u,8.8,9.2)),size:22});pill('足すのは、窓ひとつ。線は引かない',640,625,GREEN,{a:seg(u,9.2,9.8),size:22})},'cool');
+cap(.4,4.2,'制御の機能を、NF（機能の部品）に分けた。どの部品も、共通の面（SBI）につながる。');cap(4.4,8,'認可された部品なら、ほかの部品の窓口を呼べる。');cap(8.2,10.6,'機能を足すときは、窓をひとつ足すだけだ。');for(let i=0;i<5;i++)ev(1.8+i*.4,'tick');ev(4.4,'whoosh');ev(6.4,'ok');ev(7.8,'up');
+
+// ===== 5 呼ぶ側と提供する側 =====
+scene(9,'呼ぶ側と提供する側は、入れ替わる',TAGS,(u,d,t)=>{bgPlant(t);
+  const a0=seg(u,.2,.8),Y=420,fl=seg(u,5.4,6.2),sw=fl>.5;
+  sbNF(240,Y,'AMF','窓口',GOLD,a0,{w:260,h:150,size:40,ss:22,up:20,dn:32});sbNF(1040,Y,'SMF','セッションの司令塔',TEAL,a0,{w:260,h:150,size:40,ss:22,up:20,dn:32});
+  const ak=u>4.2&&u<5?1:0,bk=u>8&&u<8.8?1:0;
+  sbWin(396,Y,GOLD,a0,bk,2);sbWin(884,Y,TEAL,a0,ak,2);txt('端末への連絡の窓',240,Y+110,22,GOLD,{w:700,a:a0});txt('セッションづくりの窓',1040,Y+110,22,TEAL,{w:700,a:a0});
+  line(430,Y,850,Y,'rgba(147,160,181,.4)',2,{a:a0,dash:[3,10]});
+  const flag=(px,s1,s2,c1,c2)=>{const sc=Math.abs(Math.cos(Math.PI*fl));x.save();x.translate(px,Y-120);x.scale(sc<.05?.05:sc,1);x.translate(-px,-(Y-120));const s=sw?s2:s1,c=sw?c2:c1;pill(s,px,Y-120,c,{size:24,a:seg(u,1,1.6),glow:c});x.restore()};
+  flag(240,'呼ぶ側（コンシューマ）','提供する側（プロデューサ）',GOLD,TEAL);flag(1040,'提供する側（プロデューサ）','呼ぶ側（コンシューマ）',TEAL,GOLD);
+  sbMail([[430,Y],[850,Y]],seg(u,2,4.2),'セッションを作って',GOLD,{dy:-48,size:22});
+  sbMail([[850,Y],[430,Y]],seg(u,6.4,8.2),'端末へ伝えて',GOLD,{dy:-48,size:22});
+  pill('同じNFでも、サービスによって、立場が入れ替わる',640,640,BLUE,{a:seg(u,7,7.6),size:24})},'warm');
+cap(.5,4.4,'AMFは、SMFの窓口を呼ぶ。このとき、AMFが呼ぶ側だ。');cap(4.8,8.6,'逆に、SMFがAMFの窓口を呼ぶこともある。立場は入れ替わる。');ev(2,'whoosh');ev(4.2,'ok');ev(5.6,'tick');ev(6.4,'whoosh');ev(8.2,'ok');
+
+// ===== 6 SBAの範囲 =====
+scene(10,'SBAの対象は、制御のNFどうしだけ',TAGS,(u,d,t)=>{bgPlant(t);
+  const a0=seg(u,.2,.8),RY=230,G=GOLD;
+  const D=(pts,a)=>{for(let i=0;i<pts.length-1;i++)line(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],G,3.5,{a,dash:[9,7],off:-u*30})};
+  const l1=seg(u,.8,1.4),l2=seg(u,1.6,2.2),l3=seg(u,2.4,3);
+  const p1=[[120,525],[120,300],[345,300]],p2=[[430,525],[430,336]],p3=[[880,336],[880,525]];
+  D(p1,l1);D(p2,l2);D(p3,l3);
+  [[l1,p1],[l2,p2],[l3,p3]].forEach(([k,p],i)=>{if(k>.9){const q=along(p,((t*.4)+i*.3)%1);circ(q[0],q[1],6,'#fff',{glow:G})}});
+  txt('端末との連絡',230,274,22,G,{w:900,a:l1});txt('基地局との連絡',445,430,22,G,{al:'left',w:900,a:l2});txt('データの道の制御',895,430,22,G,{al:'left',w:900,a:l3});
+  const hl=seg(u,4.4,5.4);rr(300,RY-22,740,44,22,{fill:mix('#1b2433',BLUE,.25*hl),stroke:mix('#5a6a86',BLUE,hl),lw:3,a:a0,glow:hl>.5?BLUE:null,blur:14});
+  txt('HTTP/2',330,RY+1,24,mix('#8793a8',BLUE,hl),{al:'left',w:900,a:a0});
+  line(430,RY+22,430,264,BLUE,3,{a:a0});line(880,RY+22,880,264,BLUE,3,{a:a0});
+  if(hl>.5)for(let i=0;i<5;i++){const q=along([[480,RY],[1030,RY]],((t*.35)+i/5)%1);circ(q[0],q[1],5,'#fff',{a:hl,glow:BLUE})}
+  sbNF(430,300,'AMF','窓口',GOLD,a0,{w:170,h:72});sbNF(880,300,'SMF','司令塔',TEAL,a0,{w:170,h:72});
+  const rd=seg(u,2.8,3.6);rr(520,548,640,26,13,{fill:GREEN,a:rd*.14});rr(520,548,640,26,13,{stroke:GREEN,lw:2.5,a:rd});
+  for(let i=0;i<7;i++){const p=((t*.18)+i/7)%1;rr(540+p*600-12,553,24,16,4,{fill:GREEN,a:rd*Math.min(1,p*6,(1-p)*6)})}
+  sbNF(120,560,'端末','',DIM,a0,{w:120,h:70,size:24});sbNF(430,560,'基地局','',TEAL,a0,{w:150,h:70,size:24});sbNF(880,560,'UPF','',GREEN,a0,{w:130,h:70,size:24});sbNF(1170,560,'UPF','',GREEN,a0,{w:110,h:70,size:24});
+  txt('ユーザーのデータの道',660,610,22,GREEN,{w:900,a:rd});
+  pill('HTTP/2になったのは、ここだけ',1000,172,BLUE,{a:seg(u,5.8,6.4),size:20});
+  pill('ほかは、従来どおりの専用の線',640,662,G,{a:seg(u,7.6,8.2),size:22})},'road');
+cap(.5,5.8,'ウェブと同じ約束ごと、HTTP/2になったのは、コアの中の制御のNFどうしだけだ。');cap(6,9.6,'端末や基地局との連絡、ユーザーデータの道は、従来どおり専用の線だ。');ev(.8,'tick');ev(1.6,'tick');ev(2.4,'tick');ev(4.4,'up');ev(7.6,'ok');
+
+// ===== 7 NRF 登録 =====
+scene(10,'登録 ＝ 自己紹介カードを、NRFに置く',TAGS,(u,d,t)=>{bgPlant(t);
+  const a0=seg(u,.2,.8),bx=650,bw=560;
+  rr(bx-10,196,bw+20,376,16,{fill:'rgba(8,16,30,.7)',stroke:BLUE,lw:3,a:a0,glow:BLUE,blur:12});txt('NRF ＝ NFの登録簿',bx+bw/2,226,26,BLUE,{w:900,a:a0});
+  [['AMF',[GOLD,TEAL,BLUE]],['UDM',[GREEN,TEAL,BLUE]],['PCF',[GOLD2,TEAL,BLUE]]].forEach((r,i)=>sbRow(bx,262+i*70,bw,56,r[0],r[1],[0,0,0],a0*.6,0,0,0,0,28));
+  sbNF(130,380,'SMF','提供する側',TEAL,a0,{w:150,h:84,size:30,ss:17});
+  const cx0=250,cy0=225,cw0=310,ch0=315,k=ease(seg(u,5.6,7)),tx=bx,ty=262+3*70,tw_=bw,th=56;
+  const cx=sbLerp(cx0,tx,k),cy=sbLerp(cy0,ty,k),cw=sbLerp(cw0,tw_,k),ch=sbLerp(ch0,th,k),ca=seg(u,1,1.6);
+  if(k<1){rr(cx,cy,cw,ch,14,{fill:'rgba(8,16,30,.96)',stroke:TEAL,lw:3,a:ca,glow:TEAL,blur:14});
+    const sa=1-seg(k,0,.5);txt('SMFの自己紹介カード',cx+cw/2,cy+28,20,TEAL,{w:900,a:ca*sa});
+    const S=[['どんな機能か',1.6],['どこにいるか',2.6],['何を提供するか',3.6],['選ぶ手がかり',4.5]];
+    x.save();x.beginPath();x.roundRect(cx,cy,cw,ch,14);x.clip();
+    S.forEach((s,i)=>{const sk=out(seg(u,s[1],s[1]+.6)),sy=cy+58+i*60;if(sk<=0||sa<=0)return;x.save();x.translate((1-sk)*-40,0);rr(cx+20,sy,cw-40,48,10,{fill:'rgba(147,160,181,.12)',stroke:DIM,lw:2,a:sk*sa});txt(s[0],cx+34,sy+25,21,INK,{al:'left',w:700,a:sk*sa});
+      if(i===0)SBK.forEach((c,j)=>circ(cx+cw-90+j*26,sy+24,9,c,{a:sk*sa,glow:c,blur:8}));x.restore()});x.restore();
+    const ra=seg(k,.55,1);if(ra>0){txt('SMF',cx+24,cy+ch/2+1,30,INK,{al:'left',w:900,a:ra});SBK.forEach((c,j)=>sbSlot(cx+cw-250+j*80,cy+ch/2,c,ra,{}))}}
+  else{sbRow(tx,ty,tw_,th,'SMF',[GOLD,TEAL,BLUE],[0,0,0],1,seg(u,7,7.6),0,0,0,30)}
+  if(k>=1){const rk=seg(u,7,7.8);if(rk<1)ring(tx+tw_/2,ty+th/2,40+rk*80,GREEN,1-rk)}
+  const ar=seg(u,4.9,5.3)*(1-seg(u,5.5,5.8));if(ar>0){arrow(575,ty+28,640,ty+28,TEAL,{a:ar,lw:4,glow:1});txt('置く',606,ty-2,22,TEAL,{w:900,a:ar})}
+  pill('NRFは、5Gコアの電話帳。止まると、新しく探す操作が困る',640,628,BLUE,{a:seg(u,8.2,8.8),size:21});sbSteps(0,seg(u,.4,1))},'deep');
+cap(.5,3.8,'SMFが、自己紹介カード（NFプロファイル）を書く。');cap(4,6.6,'どんな機能か、どこにいるか、何を提供するか、選ぶ手がかり。');cap(6.8,9.6,'それを、登録簿のNRFに置く。');ev(1.6,'tick');ev(2.6,'tick');ev(3.6,'tick');ev(4.5,'tick');ev(5.7,'whoosh');ev(7,'ok');
+
+// ===== 8 NRF 発見（見せ場）=====
+scene(16,'発見 ＝ 条件に合う札だけが、一覧で返る',TAGS,(u,d,t)=>{bgPlant(t);
+  const a0=seg(u,.2,.8),bx=380,bw=580,RT=i=>218+i*80,TI=i=>2.8+i*1.9;
+  const R=[['UDM',[GREEN,TEAL,BLUE],[1,0,0]],['SMF ①',[GOLD,TEAL,BLUE],[0,0,0]],['SMF ②',[GOLD,TEAL,BLUE],[0,0,0]],['SMF ③',[GOLD,TEAL,null],[0,0,1]]];
+  const hdr=['種類','スライス','DNN'];hdr.forEach((h,i)=>txt(h,bx+bw-250+i*80,190,19,SBK[i],{w:900,a:a0}));txt('NRF',bx+24,190,22,BLUE,{al:'left',w:900,a:a0});
+  txt('探す条件',160,190,22,INK,{w:900,a:seg(u,.6,1.2)});
+  hdr.forEach((h,i)=>{pill(h,160,238+i*56,SBK[i],{size:26,a:seg(u,.8+i*.3,1.4+i*.3)});const fk=seg(u,1.6+i*.15,2.6+i*.15);if(fk>0&&fk<1){const q=along([[225,238+i*56],[bx-24,RT(0)+32]],ease(fk));circ(q[0],q[1],10,SBK[i],{glow:SBK[i]})}});
+  sbNF(160,440,'AMF','呼ぶ側',GOLD,a0,{w:150,h:84,size:30,ss:17});
+  R.forEach((r,i)=>{const ri=seg(u,.3+i*.15,.9+i*.15),e_=seg(u,TI(i)-.15,TI(i)+.35),pass=i===1||i===2,okk=pass?e_:0,ngk=pass?0:e_;
+    const fly=pass?ease(seg(u,9.3+(i-1)*.5,10.4+(i-1)*.5)):0;
+    sbRow(bx,RT(i),bw,64,r[0],r[1],r[2],ri,okk,ngk,i===3,u*6,30);
+    if(fly>0&&fly<1){const lx=50,ly=568+(i-1)*52,fx=sbLerp(bx,lx,fly),fy=sbLerp(RT(i),ly,fly),fw=sbLerp(bw,230,fly),fh=sbLerp(64,44,fly);rr(fx,fy,fw,fh,10,{fill:'rgba(8,16,30,.96)',stroke:GREEN,lw:2.5,glow:GREEN,blur:12});txt(r[0],fx+14,fy+fh/2+1,sbLerp(30,22,fly),INK,{al:'left',w:900})}});
+  const bm=seg(u,2.4,2.8)*(1-seg(u,8.9,9.3));if(bm>0){const yb=RT(0)+32+seg(u,TI(0),TI(3))*3*80;sbBeam(yb,76,bx-16,bx+bw+16,bm)}
+  txt('合う札の一覧',165,530,22,GREEN,{w:900,a:seg(u,10,10.6)});
+  [0,1].forEach(j=>{if(u>10.4+j*.5){rr(50,568+j*52,230,44,10,{fill:'rgba(8,16,30,.96)',stroke:GREEN,lw:2.5,glow:GREEN,blur:10});txt(j?'SMF ②':'SMF ①',64,568+j*52+23,22,INK,{al:'left',w:900});check(252,568+j*52+22,16,GREEN)}});
+  const co=seg(u,11,11.8);if(co>0){arrow(1020,RT(3)+32,972,RT(3)+32,RED,{a:co,lw:4,glow:1});txt('いるのに、',1135,RT(3)+10,34,RED,{w:900,a:co});txt('見つからない',1135,RT(3)+52,34,RED,{w:900,a:co});txt('書き漏れ ・ 綴り違い',1135,RT(3)+100,19,INK,{w:700,a:seg(u,12.2,12.8)})}
+  pill('探す条件に合わない札は、いても見つからない',640,640,RED,{a:seg(u,13,13.6),size:22});
+  sbNote(seg(u,1,1.6),'図は説明用のイメージ');sbSteps(1,seg(u,.4,1))},'tense');
+cap(.5,3.8,'AMFが、探す条件を渡す。種類、スライス、DNNなど。');cap(4,10,'DNNは、つなぎ先の名前。合う札だけが通り、一覧で返る。');cap(10.4,15.6,'書き漏れや綴り違いがあると、いるのに見つからない。');ev(1.6,'whoosh');ev(2.8,'whoosh');ev(3.1,'no');ev(4.8,'ok');ev(6.7,'ok');ev(8.6,'no');ev(9.4,'whoosh');ev(10,'whoosh');ev(11,'alarm');
+
+// ===== 9 呼び出し：URI・201・受付票 =====
+scene(12,'呼び出し ＝ 住所に頼む。受付票を持つ',TAGS,(u,d,t)=>{bgPlant(t);
+  const a0=seg(u,.2,.8),Y=470;
+  const U=[['https://smf.example',GOLD,'相手の場所'],['/nsmf-pdusession',TEAL,'サービス名'],['/v1',GREEN,'版'],['/sm-contexts',BLUE,'操作の対象']];let tot=0;U.forEach(p=>tot+=tw(p[0],32,900));let cx=640-tot/2;
+  U.forEach((p,i)=>{const a=out(seg(u,.5+i*.7,1.1+i*.7)),ww=tw(p[0],32,900),off=(1-a)*30;txt(p[0],cx,190+off,32,p[1],{al:'left',w:900,a});line(cx,212+off,cx+ww,212+off,p[1],3,{a});txt(p[2],cx+ww/2,248+off,26,p[1],{w:900,a});cx+=ww});
+  txt('宛先は、住所のように書く（URI）',640,306,24,INK,{w:900,a:seg(u,3.2,3.8)});
+  sbNF(170,Y,'AMF','呼ぶ側',GOLD,a0,{w:170,h:80,size:28,ss:17});sbNF(1110,Y,'SMF','提供する側',TEAL,a0,{w:170,h:80,size:28,ss:17});
+  line(255,Y,1025,Y,'rgba(147,160,181,.35)',2,{a:a0,dash:[3,10]});line(270,594,1025,594,'rgba(147,160,181,.25)',2,{a:a0,dash:[3,10]});
+  const nb=seg(u,5.4,6.2);rr(1030,570,160,66,10,{fill:nb>.9?'rgba(16,48,58,.95)':'rgba(8,16,30,.6)',stroke:GREEN,lw:2.5,a:nb,glow:GREEN,blur:12,dash:nb<1?[6,6]:null});txt('できたもの',1110,603,22,GREEN,{w:900,a:nb});
+  rr(95,562,170,64,10,{stroke:DIM,lw:2,a:a0,dash:[6,6]});txt('AMFの手元',180,650,17,DIM,{w:700,a:a0});
+  sbMail([[255,Y],[1025,Y]],seg(u,3.8,5.4),'POST（作って）',GOLD,{dy:-46,size:20});
+  const rp=seg(u,6.2,8.2);if(rp>0&&rp<1){const q=along([[960,Y],[255,Y]],ease(rp));sbEnv(q[0],q[1],GREEN,1);pill('201 Created（作りました）',q[0]-110,q[1]-44,GREEN,{size:20});rr(q[0]-50,q[1]+24,100,38,6,{fill:'#10303a',stroke:GREEN,lw:2.5,glow:GREEN,blur:10});txt('新しい住所',q[0],q[1]+44,19,GREEN,{w:900})}
+  const tg=seg(u,8.2,8.8);if(tg>0){const qx=sbLerp(255,180,tg),qy=sbLerp(Y+43,594,tg);rr(qx-50,qy-19,100,38,6,{fill:'#10303a',stroke:GREEN,lw:2.5,glow:GREEN,blur:12});txt('新しい住所',qx,qy+1,19,GREEN,{w:900})}
+  sbMail([[270,594],[1025,594]],seg(u,9.2,10.8),'更新',BLUE,{dy:-40,size:20});
+  const up=seg(u,10.8,11.3);if(up>0)ring(1110,603,30+up*40,BLUE,1-up);
+  pill('票をなくすと、更新や解放が別へ飛ぶ',640,360,RED,{a:seg(u,10.6,11.2),size:20});sbSteps(2,seg(u,.4,1))},'road');
+cap(.5,3.6,'宛先は、住所のようなURI。場所、サービス名、版、対象の順に書く。');cap(3.8,8.6,'POSTで頼むと、201 Created（作りました）と、新しい住所が返る。');cap(8.8,11.6,'その住所を票として持ち、あとの更新に使う。');ev(.5,'tick');ev(1.2,'tick');ev(1.9,'tick');ev(2.6,'tick');ev(3.8,'whoosh');ev(5.4,'ding');ev(6.2,'ok');ev(8.4,'dn');ev(9.2,'whoosh');ev(10.8,'ok');
+
+// ===== 10 直接か、SCP経由か =====
+scene(11,'直接か、SCP経由か',TAGS,(u,d,t)=>{bgPlant(t);
+  const a0=seg(u,.2,.8),a1=seg(u,4.4,5);
+  rr(40,175,1200,190,16,{stroke:TEAL,lw:2,a:a0,dash:[8,8]});txt('直接通信：やり直しも、自分で',70,200,22,TEAL,{al:'left',w:900,a:a0});
+  rr(40,385,1200,205,16,{stroke:GOLD,lw:2,a:a1,dash:[8,8]});txt('SCP（中継役）が間に入る',70,410,22,GOLD,{al:'left',w:900,a:a1});
+  [[245,290,995,245],[245,290,995,330]].forEach(l=>line(l[0],l[1],l[2],l[3],'rgba(147,160,181,.28)',2,{a:a0,dash:[3,10]}));
+  sbNF(170,290,'AMF','',GOLD,a0,{w:150,h:60,size:26});sbNF(1070,245,'SMF ①','',TEAL,a0,{w:150,h:52,size:22});sbNF(1070,330,'SMF ②','',TEAL,a0,{w:150,h:52,size:22});
+  if(u>3)txt('503',1180,245,24,RED,{w:900,a:seg(u,3,3.4)});txt('2回頼む',170,345,20,GOLD,{w:900,a:seg(u,4.2,4.8)});
+  sbMail([[245,290],[995,245]],seg(u,.8,1.9),'',GOLD,{});
+  sbMail([[995,245],[245,290]],seg(u,2.1,3),'',RED,{});
+  if(u>2.1&&u<3.2)pill('混んでいます（503）',620,236,RED,{size:19});
+  sbMail([[245,290],[995,330]],seg(u,3.2,4.2),'',GOLD,{});if(u>4.1)check(1180,330,24,GREEN,seg(u,4.1,4.5));
+  [[245,500,535,500],[685,500,995,455],[685,500,995,540]].forEach(l=>line(l[0],l[1],l[2],l[3],'rgba(147,160,181,.28)',2,{a:a1,dash:[3,10]}));
+  if(u>7.5)txt('503',1180,455,24,RED,{w:900,a:seg(u,7.5,7.9)});txt('頼むのは1回',170,555,20,GREEN,{w:900,a:seg(u,8.6,9.2)});
+  sbNF(170,500,'AMF','',GOLD,a1,{w:150,h:60,size:26});sbNF(610,500,'SCP','中継役',BLUE,a1,{w:150,h:68,size:26,ss:16,on:u>5.6&&u<8.4});sbNF(1070,455,'SMF ①','',TEAL,a1,{w:150,h:52,size:22});sbNF(1070,540,'SMF ②','',TEAL,a1,{w:150,h:52,size:22});
+  sbMail([[245,500],[535,500]],seg(u,5.2,6),'',GOLD,{});
+  sbMail([[685,500],[995,455]],seg(u,6.1,6.8),'',GOLD,{});
+  sbMail([[995,455],[685,500]],seg(u,6.9,7.5),'',RED,{});if(u>6.9&&u<7.6)pill('混んでいます（503）',840,425,RED,{size:19});
+  sbMail([[685,500],[995,540]],seg(u,7.6,8.3),'',GOLD,{});if(u>8.2)check(1180,540,24,GREEN,seg(u,8.2,8.6));
+  sbMail([[535,500],[245,500]],seg(u,8.3,9.1),'',GREEN,{});
+  pill('相手選びと、やり直しを、SCPに任せられる',640,624,BLUE,{a:seg(u,8.6,9.2),size:21});pill('その代わり、経路にSCPが加わる',640,672,RED,{a:seg(u,9.8,10.4),size:21});sbNote(seg(u,1,1.6))},'cool');
+cap(.5,4.2,'直接通信では、呼ぶ側が、相手選びもやり直しも、自分でやる。');cap(4.5,8.8,'SCPが間に入ると、選ぶのも、やり直すのも任せられる。');cap(9,10.8,'その代わり、経路にSCPが加わる。');ev(.8,'whoosh');ev(2.1,'no');ev(3.2,'whoosh');ev(4.1,'ok');ev(5.2,'whoosh');ev(6.9,'no');ev(7.6,'whoosh');ev(8.4,'ok');ev(9.8,'alarm');
+
+// ===== 11 終 =====
+scene(14,'',TAGS,(u,d,t)=>{endcard(u,t,'決まった線から、呼び合う部品へ。','5Gコアの考え方：機能を部品にして、たがいに呼び合う');
+  [[240,'窓を公開',2.6],[640,'NRFで見つけ合う',3.8],[1040,'HTTP/2で呼び合う',5]].forEach((s,i)=>{const a=out(seg(u,s[2],s[2]+.7)),py=470,px=s[0];
+    if(i===0){sbWin(px,py-34,BLUE,a,.6);sbWin(px+34,py-34,BLUE,a,.2);sbWin(px-34,py-34,GREEN,a,.8)}
+    else if(i===1){rr(px-48,py-58,96,50,8,{fill:'#0b1730',stroke:BLUE,lw:2.8,a,glow:BLUE,blur:10});for(let j=0;j<3;j++)circ(px-24+j*24,py-33,7,SBK[j],{a})}
+    else{sbEnv(px,py-33,GOLD,a)}
+    txt(s[1],px,py+22,28,INK,{w:900,a});if(i<2)arrow(px+150,py-30,px+250,py-30,DIM,{a:a*.7,lw:3})})},'bright');
+cap(.8,6.5,'NFが、サービスを公開し、NRFで見つけ合い、HTTP/2で呼び合う。それが5Gのコアだ。');ev(2,'big');ev(2.6,'tick');ev(3.8,'tick');ev(5,'tick');
+
+});
+film({"slug": "fiveg-register", "short": "5Gの登録とセッション", "sub": "つながるまでの2段階", "say": [["AMF", "エーエムエフ"], ["SMF", "エスエムエフ"], ["UPF", "ユーピーエフ"], ["UDM", "ユーディーエム"], ["PDU", "ピーディーユー"], ["DNN", "ディーエヌエヌ"]]},function(){
+const TAG5R=['5G REGISTRATION AND SESSION',GREEN];
+function mini(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:1},o));x.restore()}
+const N5={amf:[430,170,'AMF','登録・移動',GOLD],udm:[760,170,'認証の係・UDM','本人確認・加入者データ',BLUE],smf:[430,330,'SMF','セッション',TEAL],upf:[760,470,'UPF','データを運ぶ',GREEN]};
+function st5(t,hl={},o={}){bgPlant(t);line(40,540,400,540,'rgba(92,195,199,.4)',2);mini(130,540,.55);tower(300,540,190,'5Gの基地局',{col:GREEN});waves([137,454],[300,350],t,GREEN,.6,2);
+  for(const k in N5){const n=N5[k];if(o.only&&!o.only.includes(k))continue;box(n[0]-110,n[1]-42,220,84,n[2],n[4],{ly:30,sub:n[3],size:k==='udm'?18:24,glow:!!hl[k],a:o.a&&o.a[k]!=null?o.a[k]:1})}
+  if(!o.only||o.only.includes('upf')){box(1010,428,200,84,'インターネット',DIM,{size:18,a:o.a&&o.a.upf!=null?o.a.upf:1});line(870,470,1010,470,DIM,2,{dash:[4,8]})}
+  line(300,350,320,170,DIM,2,{dash:[4,8]});line(540,170,650,170,DIM,2,{dash:[4,8]});line(430,212,430,288,DIM,2,{dash:[4,8]})}
+const PA=[[137,454],[300,350],[320,170]],PU=[[540,170],[650,170]],PS=[[430,212],[430,288]],PF=[[540,330],[760,330],[760,428]];
+function pk(pts,p,l,c){if(p<=0||p>=1)return;packet(pts,p,l,c)}
+
+scene(6,'',TAG5R,(u,d,t)=>{bgSky(t,.05,0);mini(250,540,.9);tower(900,540,230,'',{col:GREEN});title('5Gの登録とセッション','つながるまでの2段階',seg(u,.6,1.6),{y:220,size:76})},'cool');
+cap(1,5.6,'5Gのクルマが、電源を入れてからつながるまで。その流れは、きれいに2段階に分かれている。');ev(.6,'ping');
+
+scene(13,'登場人物',TAG5R,(u,d,t)=>{const O=['amf','udm','smf','upf'],i=Math.floor(clamp((u-1)/2.6,0,3.99)),a={};O.forEach((k,j)=>a[k]=u<1?1:(j<=i?1:.25));st5(t,u<1||u>11.4?{}:{[O[i]]:1},{a})},'cool');
+cap(.5,6,'5Gコアの主な係は4つ。登録と移動を受け持つAMF。本人確認と加入者データの係。');cap(6.3,12.5,'通り道の段取りをするSMF。そして、実際にデータを運ぶUPF。');for(let q=0;q<4;q++)ev(1+q*2.6,'tick');
+
+scene(14,'第1段階 ＝ 登録を申しこむ',TAG5R,(u,d,t)=>{st5(t,{amf:u>3.4},{only:['amf','udm']});pk(PA,seg(u,1,3.6),'登録したい',GOLD);
+  const a=seg(u,4.4,5);card(560,300,640,220,GOLD,a);txt('名乗り方が、4Gと違う',880,340,22,GOLD2,{w:900,a});txt('4G：加入者番号を、そのまま送ることがあった',600,392,18,DIM,{al:'left',w:700,a});txt('5G：加入者番号を暗号で隠して送る',600,440,20,INK,{al:'left',w:900,a});txt('途中で盗み見ても、だれの端末かわからない',600,484,17,GREEN,{al:'left',w:700,a:seg(u,7,7.6)});lockIcon(1150,440,34,GREEN,a)},'road');
+cap(.5,6,'まず第1段階、登録。クルマは基地局を通じて、AMFに「登録したい」と申しこむ。');cap(6.3,13.5,'5Gでは、加入者番号を暗号で隠して名乗る。電波を盗み見られても、だれの端末かはわからない。');ev(1,'up');ev(4.4,'click');ev(7,'ok');
+
+scene(15,'認証 ＝ ホームの網が確かめる',TAG5R,(u,d,t)=>{st5(t,{amf:1,udm:u>1.4&&u<10},{only:['amf','udm']});pk(PU,seg(u,1,2.6),'この人は？',GOLD);pk([...PU].reverse(),seg(u,3,4.6),'問題',BLUE);pk([...PA].reverse(),seg(u,4.8,6.8),'問題',BLUE);pk(PA,seg(u,7.2,9.2),'答え',GREEN);pk(PU,seg(u,9.4,10.6),'答え',GREEN);
+  keyIcon(760,250,28,GOLD2,1);txt('鍵',800,250,18,GOLD2,{w:900});keyIcon(130,400,24,GOLD2,1);banner('認証 OK',GREEN,seg(u,11,11.6),400,30);pill('答え合わせは、契約先（ホーム）の網がする',900,340,BLUE,{a:win(u,5,10.8,.3),size:17})},'deep');
+cap(.5,7,'AMFは、認証の係に問い合わせる。係は問題を出し、クルマのSIMが、秘密の鍵で答えを計算して返す。');cap(7.3,14.5,'答え合わせをするのは、契約先の網だ。外国でつないでいても、最後の確認は、かならずホームの網がする。');ev(1,'up');ev(3,'dn');ev(7.2,'up');ev(11,'big');
+
+scene(13,'登録完了 ＝ 仮の名前をもらう',TAG5R,(u,d,t)=>{st5(t,{amf:1},{only:['amf','udm']});pk([...PA].reverse(),seg(u,1,3.4),'登録OK',GREEN);const a=seg(u,3.6,4.2);rr(60,330,150,50,25,{fill:'rgba(6,24,16,.95)',stroke:GREEN,lw:2.5,a,glow:GREEN});txt('仮の名前',135,355,18,GREEN,{w:900,a});
+  const C=[['仮の名前','次からは、これで名乗る',GREEN],['使ってよいスライス','用途別の専用網のうち、どれか',TEAL],['動いてよい範囲','居場所を届け出る単位',GOLD]];C.forEach((c,i)=>{const b=seg(u,4.6+i*1.6,5.2+i*1.6);card(560,300+i*86,640,70,c[2],b,0);txt(c[0],590,336+i*86,21,c[2],{al:'left',w:900,a:b});txt(c[1],860,336+i*86,17,INK,{al:'left',w:700,a:b})});
+  pill('ここまでは、まだデータは流せない',640,620,RED,{a:seg(u,10,10.6),size:19})},'cool');
+cap(.5,6.4,'認証が通ると、登録完了。クルマは、仮の名前と、使ってよいスライスの一覧を受け取る。');cap(6.7,12.5,'ただし、ここまではまだ「名簿に載った」だけ。データを流す道は、まだできていない。');ev(1,'dn');ev(3.6,'ok');ev(10,'no');
+
+scene(16,'第2段階 ＝ セッションを作る',TAG5R,(u,d,t)=>{st5(t,{smf:u>3&&u<9,upf:u>6});pk(PA,seg(u,1,2.6),'データの道がほしい',TEAL);pk(PS,seg(u,2.8,3.8),'',TEAL);pk(PF,seg(u,4.6,6.6),'この道を運んで',TEAL);
+  const g=ease(seg(u,8,10.4)),P=[[137,454],[300,350],[650,470]];pipe(P,g,GREEN,{flow:u});if(g>=1){line(870,470,1010,470,GREEN,4,{glow:GREEN})}pill('IPアドレス 付与',130,400-40,GREEN,{a:seg(u,10.4,11),size:16});banner('セッション 確立',GREEN,win(u,11,15.4,.3),620,28);
+  pill('SMFが、運ぶ係（UPF）を選んで指示する',900,250,TEAL,{a:win(u,4.6,10,.3),size:17})},'road');
+cap(.5,5.6,'第2段階は、セッション。クルマが「データの道がほしい」と頼むと、AMFはSMFに引き継ぐ。');cap(5.9,10.4,'SMFは、運ぶ係のUPFを選び、道の作り方を指示する。');cap(10.7,15.5,'道ができ、IPアドレスが渡される。ここで初めて、データが流れはじめる。');ev(1,'up');ev(4.6,'whoosh');ev(8,'whoosh');ev(11,'big');
+
+scene(14,'4Gとの違い',TAG5R,(u,d,t)=>{bgPlant(t);for(const s of[0,1]){const ox=80+s*600,c=s?GREEN:TEAL,a=seg(u,.5+s*5,1.1+s*5);card(ox,140,520,400,c,a,0);txt(s?'5G':'4G',ox+260,190,34,c,{w:900,a});
+  if(!s){rr(ox+60,260,400,90,12,{fill:'rgba(8,16,30,.95)',stroke:c,lw:3,a});txt('登録 ＋ 道を1本',ox+260,305,24,INK,{w:900,a});txt('登録すると、かならず道が1本つく',ox+260,420,18,INK,{w:700,a});txt('ひとまとめ',ox+260,470,20,c,{w:900,a})}
+  else{rr(ox+60,260,180,90,12,{fill:'rgba(8,16,30,.95)',stroke:GOLD,lw:3,a});txt('登録',ox+150,305,24,INK,{w:900,a});rr(ox+280,260,180,90,12,{fill:'rgba(8,16,30,.95)',stroke:c,lw:3,a:a*seg(u,7,7.6)});txt('道を作る',ox+370,305,24,INK,{w:900,a:a*seg(u,7,7.6)});txt('登録だけして、道はあとから',ox+260,420,18,INK,{w:700,a});txt('別々の2段階',ox+260,470,20,c,{w:900,a})}}
+  pill('道のいらない機器や、道を何本も使う機器に、柔軟に合わせられる',640,610,GOLD,{a:seg(u,10,10.6),size:18})},'cool');
+cap(.5,5.4,'4Gでは、登録すると、かならずデータの道が1本ついてきた。登録と道づくりは、ひとまとめだった。');cap(5.7,13.5,'5Gは、それを2段階に分けた。登録だけして、道は必要になってから作る。用途に合わせて、何本でも作れる。');ev(.5,'tick');ev(5.5,'tick');ev(7,'click');ev(10,'ok');
+
+scene(13,'道の行き先とスライスを選ぶ',TAG5R,(u,d,t)=>{bgPlant(t);line(40,520,360,520,'rgba(92,195,199,.45)',2);mini(130,520,.55);tower(300,520,190,'',{col:GREEN});const L=[[230,RED,'運転支援・緊急','急ぐスライス ／ 専用の行き先'],[370,BLUE,'地図・映像','大容量のスライス ／ インターネット'],[510,GREEN,'車両の状態','省電力のスライス ／ 管理サーバー']];
+  L.forEach((l,i)=>{const a=seg(u,1+i*2.4,1.8+i*2.4),g=ease(a);line(300,330,400,l[0],l[1],3,{a});rr(400,l[0]-36,780*g,72,36,{fill:'rgba(8,16,30,.7)',stroke:l[1],lw:2.5,a,glow:l[1],blur:12});txt(l[2],430,l[0]-10,21,INK,{al:'left',w:900,a:seg(u,1.6+i*2.4,2.2+i*2.4)});txt(l[3],430,l[0]+17,15,l[1],{al:'left',w:700,a:seg(u,1.6+i*2.4,2.2+i*2.4)});if(a>=1)for(let k=0;k<3;k++){const q=((u*.3*(3-i))+k/3)%1;circ(880+q*260,l[0],5,l[1],{glow:l[1],a:Math.min(q*6,1,(1-q)*6)})}});
+  pill('セッションごとに、行き先（DNN）とスライスを指定する',640,110,GOLD,{a:seg(u,8.4,9),size:19})},'road');
+cap(.5,7,'セッションを頼むとき、クルマは2つを指定する。どこへつなぐかという行き先と、どのスライスを使うか。');cap(7.3,12.5,'急ぐもの、大きいもの、こまめなもの。用途ごとに別々の道を、同時に持てる。');ev(1,'whoosh');ev(3.4,'whoosh');ev(5.8,'whoosh');ev(8.4,'ok');
+
+scene(13,'3つの状態 ＝ 5Gには「うたた寝」がある',TAG5R,(u,d,t)=>{bgPlant(t);const S=[['接続中','すぐ送れる。電池は使う',GREEN],['うたた寝','無線は休むが、基地局が覚えている',GOLD],['待ち受け','深く休む。起こすには手間がかかる',BLUE]],cur=Math.floor(clamp((u-1)/3.4,0,2.99));
+  S.forEach((s,i)=>{const on=i===cur,px=80+i*390;card(px,180,340,300,s[2],1,on);big(s[0],px+170,270,40,on?s[2]:DIM,1);txt(s[1],px+170,360,17,on?INK:DIM,{w:700});rr(px+60,410,220,16,8,{fill:'#141d2c'});rr(px+60,410,220*[1,.35,.08][i],16,8,{fill:s[2],glow:on?s[2]:null});txt('電池の消費',px+170,446,14,DIM,{w:700});if(i<2)arrow(px+346,330,px+386,330,DIM,{lw:4})});
+  pill('うたた寝からは、合図ひとつですぐ戻れる',640,580,GOLD,{a:seg(u,8.4,9),size:20})},'cool');
+cap(.5,6.6,'つながったあとの状態は3つ。接続中と、待ち受け。そして5Gには、そのあいだに「うたた寝」の状態がある。');cap(6.9,12.5,'無線は休むが、基地局が端末のことを覚えている。だから合図ひとつで、すぐ通信に戻れる。こまめに送る機器に向いている。');ev(1,'tick');ev(4.4,'tick');ev(7.8,'tick');ev(8.4,'ok');
+
+scene(14,'',TAG5R,(u,d,t)=>{endcard(u,t,'名簿に載る。それから、道を作る。','5Gの登録とセッション：2段階に分けて、柔軟に')},'bright');
+cap(.8,6.5,'分けたことで、機器ごとに、必要な道を必要なだけ持てるようになった。');ev(2,'big');
+
+});
+film({"slug": "net-slice", "short": "ネットワークスライス", "sub": "1つの網を、用途ごとに切り分ける", "say": [["S-NSSAI", "エスエヌエスエスエーアイ"], ["NSSAI", "エヌエスエスエーアイ"], ["SST", "エスエスティー"], ["SD", "エスディー"], ["AMF", "エーエムエフ"], ["SMF", "エスエムエフ"], ["UPF", "ユーピーエフ"], ["DNN", "ディーエヌエヌ"], ["URSP", "ユーアールエスピー"], ["IoT", "アイオーティー"], ["V2X", "ブイツーエックス"]]},function(){
+const TAGX=['NETWORK SLICING',GREEN];
+function mini(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:1},o));x.restore()}
+const SL=[['大容量','動画・地図の更新',BLUE],['低遅延','運転の支援・遠隔操作',RED],['大量のIoT','センサー・検針',GOLD]];
+function lanes(t,a=1,x0=140,x1=1140,y0=250,h=84,cut=0){SL.forEach((s,i)=>{const y=y0+i*h;rr(x0,y,x1-x0,h-12,10,{fill:s[2],a:a*.18});rr(x0,y,x1-x0,h-12,10,{stroke:s[2],lw:2.5,a});txt(s[0],x0+24,y+(h-12)/2,22,s[2],{al:'left',w:900,a});const n=[3,2,9][i],sp=[.25,.6,.12][i],r=[11,7,4][i];for(let k=0;k<n;k++){const p=((t*sp)+k/n)%1;circ(x0+220+p*(x1-x0-250-cut),y+(h-12)/2,r,s[2],{glow:s[2],a})}})}
+
+scene(6,'',TAGX,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);lanes(t,a,140,1140,400,84);title('ネットワークスライス','1つの網を、用途ごとに切り分ける',a,{y:190,size:76})},'cool');
+cap(1,5.6,'5Gには、1つの網を用途ごとに切り分けて使う考え方がある。ネットワークスライスだ。');ev(.6,'ding');
+
+scene(14,'1本の道を、車線で分ける',TAGX,(u,d,t)=>{bgPlant(t);lanes(t,1,140,1140,250,84,250);SL.forEach((s,i)=>{const a=seg(u,1+i*2.6,1.6+i*2.6);txt(s[1],1120,292+i*84,17,INK,{al:'right',w:700,a})});
+  pill('道路は1本。でも、車線ごとに走り方が違う',640,150,GOLD,{a:seg(u,.6,1.2),size:19});pill('となりの車線が渋滞しても、巻きこまれない',640,560,GREEN,{a:seg(u,9,9.6),size:19});pill('物理的に別の網を作るより、ずっと安い',640,612,TEAL,{a:seg(u,11,11.6),size:18})},'road');
+cap(.5,8,'道路にたとえよう。道は1本でも、車線を分ける。大きな荷物をたくさん運ぶ車線。少しの遅れも許されない車線。小さな荷物が無数に流れる車線。');cap(8.3,13.5,'となりの車線が渋滞しても、巻きこまれない。用途ごとに別の網を作るより、ずっと安くすむ。');ev(1,'tick');ev(3.6,'tick');ev(6.2,'tick');ev(9,'ok');
+
+scene(14,'同じ設備、別の約束',TAGX,(u,d,t)=>{bgPlant(t);rr(100,470,1080,90,12,{fill:'rgba(8,16,30,.95)',stroke:'#8793a8',lw:3});txt('共通の設備（基地局・伝送路・サーバー）',640,515,21,INK,{w:900});SL.forEach((s,i)=>{const a=out(seg(u,1+i*2,1.7+i*2)),px=100+i*370;card(px,150,340,290,s[2],a);txt(s[0],px+170,190,24,s[2],{w:900,a});[['専用の制御係'],['専用の出口'],[['速さを保証','遅れを保証','台数を保証'][i]]].forEach((r,k)=>{rr(px+40,230+k*64,260,50,8,{fill:'rgba(6,12,24,.95)',stroke:s[2],lw:2,a});txt(r[0],px+170,255+k*64,17,INK,{w:700,a})});line(px+170,440,px+170,470,s[2],3,{a})});
+  pill('土台は共用。その上に、スライスごとの機能と約束を持つ',640,620,GOLD,{a:seg(u,8,8.6),size:19})},'cool');
+cap(.5,7.6,'土台になる基地局やサーバーは、みんなで共用する。その上に、スライスごとの制御係と出口を、ソフトで別々に立てる。');cap(7.9,13.5,'そして、それぞれに約束を持たせる。速さの保証、遅れの保証、つなげる台数の保証。中身は違ってよい。');for(let i=0;i<3;i++)ev(1+i*2,'tick');ev(8,'ok');
+
+scene(13,'スライスの名札',TAGX,(u,d,t)=>{bgPlant(t);const a=seg(u,.6,1.4);rr(240,140,800,120,14,{fill:'rgba(6,12,24,.95)',stroke:GREEN,lw:3,a,glow:GREEN});rr(270,170,260,60,8,{fill:BLUE,a:a*.4});txt('種類',400,200,24,INK,{w:900,a});rr(550,170,460,60,8,{fill:GOLD,a:a*.35});txt('区別のための番号（任意）',780,200,22,INK,{w:900,a});txt('S-NSSAI',640,112,20,GREEN,{w:900,a});
+  const T=[['1','大容量',BLUE],['2','低遅延・高信頼',RED],['3','大量のIoT',GOLD],['4','クルマどうしの通信など',TEAL]];T.forEach((r,i)=>{const b=seg(u,3+i*1.3,3.5+i*1.3);rr(140+i*255,330,235,150,12,{fill:'rgba(8,16,30,.95)',stroke:r[2],lw:2.5,a:b});big(r[0],257+i*255,380,46,r[2],b);txt(r[1],257+i*255,440,16,INK,{w:700,a:b})});txt('種類の番号は、世界共通で決まっている',640,300,17,DIM,{w:700,a:seg(u,3,3.6)});
+  pill('同じ種類でも、番号を変えれば、会社ごと・用途ごとに分けられる',640,580,GOLD,{a:seg(u,9.4,10),size:18})},'deep');
+cap(.5,7.6,'スライスには名札がある。まず、種類の番号。大容量は1、低遅延は2、大量のIoTは3。これは世界共通だ。');cap(7.9,12.5,'さらに、区別のための番号をつけられる。同じ種類でも、会社ごと、用途ごとに別のスライスを作れる。');for(let i=0;i<4;i++)ev(3+i*1.3,'tick');ev(9.4,'ok');
+
+scene(14,'登録のとき、使いたいスライスを名のる',TAGX,(u,d,t)=>{bgPlant(t);line(40,560,400,560,'rgba(92,195,199,.4)',2);mini(130,560,.55);tower(300,560,190,'',{col:GREEN});waves([137,474],[300,370],t,GREEN,.6,2);rr(480,260,240,110,14,{fill:'rgba(8,16,30,.95)',stroke:GOLD,lw:3});txt('登録の係',600,300,22,INK,{w:900});txt('（AMF）',600,336,15,DIM,{w:700});rr(900,260,260,110,14,{fill:'rgba(8,16,30,.95)',stroke:BLUE,lw:3});txt('加入者の台帳',1030,315,20,INK,{w:900});line(300,370,480,315,DIM,2,{dash:[4,8]});line(720,315,900,315,DIM,2,{dash:[4,8]});
+  if(u>1&&u<4)packet([[137,474],[300,370],[480,315]],seg(u,1,4),'この3つを使いたい',GREEN);if(u>4.6&&u<6.6)packet([[720,315],[900,315]],seg(u,4.6,6.6),'契約は？',GOLD);if(u>7&&u<9)packet([[900,315],[720,315]],seg(u,7,9),'2つまで',BLUE);if(u>9.4&&u<12)packet([[480,315],[300,370],[137,474]],seg(u,9.4,12),'許可：2つ',GOLD);
+  pill('希望 → 契約と照合 → 許可されたものだけが使える',640,130,GOLD,{a:seg(u,.6,1.2),size:19});pill('1台が同時に使えるスライスは、8つまで',640,640,TEAL,{a:seg(u,12,12.6),size:18})},'road');
+cap(.5,6.6,'端末は、網に登録するとき、使いたいスライスを名のる。網の登録の係は、それを加入者の契約と照らしあわせる。');cap(6.9,13.5,'そして、許可するスライスの一覧を返す。端末が使えるのは、許可されたものだけだ。1台が同時に使えるのは、8つまでと決まっている。');ev(1,'whoosh');ev(4.6,'whoosh');ev(7,'whoosh');ev(9.4,'ok');
+
+scene(14,'アプリごとに、車線を振り分ける',TAGX,(u,d,t)=>{bgPlant(t);mini(150,400,.6);const A=[['運転の支援',1],['動画・地図',0],['診断データ',2]];lanes(t,1,620,1180,230,96);A.forEach((ap,i)=>{const a=seg(u,1+i*2.4,1.6+i*2.4),y=200+i*110;rr(260,y,200,64,10,{fill:'rgba(8,16,30,.95)',stroke:SL[ap[1]][2],lw:2.5,a});txt(ap[0],360,y+32,18,INK,{w:900,a});const ty=230+ap[1]*96+42;if(a>0){path([[460,y+32],[540,y+32],[560,ty],[620,ty]],seg(u,1.4+i*2.4,2.4+i*2.4),SL[ap[1]][2],3,{a:.9})}});
+  pill('どのアプリを、どのスライスとどの出口に流すか',640,130,GOLD,{a:seg(u,.6,1.2),size:19});pill('その振り分け表は、網から端末へ配られる',640,580,TEAL,{a:seg(u,8.6,9.2),size:19});pill('端末側の対応がなければ、スライスは使い分けられない',640,632,RED,{a:seg(u,10.8,11.4),size:18})},'cool');
+cap(.5,8,'クルマの中では、いくつものアプリが動いている。運転の支援は低遅延へ。動画や地図は大容量へ。診断データはIoT向けへ。');cap(8.3,13.5,'どのアプリをどのスライスに流すか。その振り分け表は、網から端末へ配られる。端末側が対応していなければ、使い分けはできない。');for(let i=0;i<3;i++)ev(1+i*2.4,'whoosh');ev(8.6,'ok');ev(10.8,'no');
+
+scene(13,'端から端まで ＝ いちばん弱い区間で決まる',TAGX,(u,d,t)=>{bgPlant(t);const S=[['無線','電波の割り当てを優先する',GREEN],['伝送路','基地局とコアの間でも、分けて運ぶ',BLUE],['コア','専用の制御係と出口を使う',GOLD]];S.forEach((s,i)=>{const a=out(seg(u,.6+i*2.2,1.3+i*2.2)),px=90+i*380,weak=i===1&&u>8;card(px,180,340,220,weak?RED:s[2],a,weak);txt(s[0],px+170,240,30,weak?RED:s[2],{w:900,a});txt(s[1],px+170,310,16,INK,{w:700,a});if(i<2)arrow(px+344,290,px+376,290,DIM,{a,lw:4})});
+  if(u>8)txt('ここが詰まれば、全体の約束が破れる',640,440,19,RED,{w:900,a:seg(u,8,8.6)});pill('コアだけ切り分けても、スライスにはならない',640,540,GOLD,{a:seg(u,6.4,7),size:19});pill('3つの区間を、通しで設計し、通しで見張る',640,592,GREEN,{a:seg(u,10,10.6),size:19})},'tense');
+cap(.5,7.6,'スライスの約束は、端から端まで守られて、はじめて意味がある。無線、伝送路、コア。3つの区間すべてだ。');cap(7.9,12.5,'どこか1つが詰まれば、約束は破れる。だから、通しで設計し、通しで見張らなければならない。');for(let i=0;i<3;i++)ev(.6+i*2.2,'tick');ev(8,'alarm');ev(10,'ok');
+
+scene(12,'むずかしいところ',TAGX,(u,d,t)=>{bgPlant(t);G4(u,[['海外では','訪問先の網が、同じスライスを用意しているとはかぎらない',BLUE],['約束の値段','保証するほど、設備の取りおきが要る',GOLD],['見張り','スライスごとに、約束を守れているかを測る',TEAL],['端末と網の両方','どちらか片方だけでは、動かない',RED]],'技術より、取り決めと運用がむずかしい',GOLD)},'road');
+cap(.5,6.4,'むずかしいのは、技術よりも取り決めだ。海外の網が、同じスライスを用意しているとはかぎらない。');cap(6.7,11.5,'保証するほど、設備を取りおく必要があり、値段に響く。そして、約束を守れているかを、スライスごとに測りつづける。');for(let i=0;i<4;i++)ev(.6+i*2,'tick');
+
+scene(14,'',TAGX,(u,d,t)=>{endcard(u,t,'道は1本。約束は、車線ごと。','ネットワークスライス：用途に合わせて、網を切り分ける')},'bright');
+cap(.8,6.5,'1つの網が、動画の網にも、クルマの網にも、センサーの網にもなる。');ev(2,'big');
+
+});
+film({"slug": "edge-upf", "short": "エッジとデータの出口", "sub": "近くで折り返すと、何が変わるか", "say": [["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"]]},function(){
+const TAGE=['EDGE AND THE USER PLANE',TEAL];
+function eMini(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:1},o));x.restore()}
+function eNb(cx,cy,w,h,label,col,a=1,o={}){rr(cx-w/2,cy-h/2,w,h,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:o.lw||2.5,a,glow:o.glow?col:null});txt(label,cx,cy-(o.sub?11:0),o.size||19,INK,{w:900,a});if(o.sub)txt(o.sub,cx,cy+15,o.ss||14,o.sc||col,{w:700,a})}
+function eNote(a=1){txt('図は説明用のイメージ',1180,696,14,DIM,{al:'right',w:700,a})}
+
+// 1 題
+scene(6,'',TAGE,(u,d,t)=>{bgPlant(t);const a=seg(u,.6,1.6);
+  line(160,520,1120,520,'rgba(92,195,199,.4)',2,{a});eMini(190,520,.6);tower(420,520,150,'',{col:TEAL});
+  for(let i=0;i<4;i++){const p=((t*.3)+i/4)%1,q=along([[420,400],[840,400]],p);circ(q[0],q[1],6,GOLD,{glow:GOLD,a})}
+  eNb(920,400,200,70,'出口の装置',GOLD,a,{sub:'基地局のすぐ近く',sc:TEAL});
+  title('エッジとデータの出口','近くで折り返すと、何が変わるか',a,{y:200,size:78})},'cool');
+cap(1,5.6,'データが網から外へ出ていく場所。それを端末の近くに置くと、何が変わるのか。');ev(.6,'ding');
+
+// 2 遠い出口と近い出口
+scene(13,'出口が遠いと、近くへの通信も遠回り',TAGE,(u,d,t)=>{bgPlant(t);
+  pill('出口が中央にあると',300,120,RED,{a:seg(u,.4,1),size:19});
+  line(250,200,900,200,DIM,2,{dash:[5,8],a:seg(u,.4,1)});
+  eNb(160,200,180,64,'基地局',TEAL,seg(u,.4,1));eNb(1030,200,250,70,'中央の出口の装置',RED,seg(u,.4,1),{sub:'基地局から遠い',sc:DIM});
+  eNb(430,290,230,56,'近くのサーバー',GREEN,seg(u,.4,1));
+  if(u>2&&u<7)packet([[250,196],[900,196],[900,236],[430,236],[430,262]],seg(u,2,7),'近くへの通信',GOLD);
+  if(u>7.2)txt('近くなのに、中央まで往復する',640,350,20,RED,{w:900,a:seg(u,7.2,7.8)});
+  const b=seg(u,8.6,9.2);
+  pill('出口を基地局の近くに置くと',300,420,GREEN,{a:b,size:19});
+  line(250,500,470,500,DIM,2,{dash:[5,8],a:b});line(660,500,860,500,DIM,2,{dash:[5,8],a:b});
+  eNb(160,500,180,64,'基地局',TEAL,b);eNb(565,500,190,70,'近くの出口',GREEN,b,{glow:1});eNb(960,500,230,56,'近くのサーバー',GREEN,b);
+  if(u>9.6&&u<11.8)packet([[250,500],[470,500],[660,500],[860,500]],seg(u,9.6,11.8),'すぐ折り返す',GOLD);
+  if(u>12)pill('遅延を縮めるには、出す場所を近づける',640,610,GOLD,{a:seg(u,12,12.5),size:19});eNote()},'road');
+cap(.5,7.6,'出口の装置が基地局から遠い中央にあると、すぐ近くのサーバーへの通信も、いったん中央まで往復する。');cap(8.3,12.6,'出口を基地局の近くに置けば、そこで折り返せる。遅延を縮めるには、データを出す場所を近づける。');ev(2,'whoosh');ev(7.2,'no');ev(9.6,'whoosh');ev(12,'ok');
+
+// 3 置き場所
+scene(12,'出口の置き場所は3つ',TAGE,(u,d,t)=>{bgPlant(t);
+  const C=[['エッジ','基地局の近く',GREEN,['低遅延のアプリ','ローカルの閉じたサービス'],['拠点が多く、運用が重い','端末が動くと距離が変わる']],['地域センター','エッジと中央の中間',BLUE,['地域の配信サーバー','中程度の遅延で足りるもの'],['構成が複雑になりやすい','']],['中央','集中管理に向く',GOLD,['インターネット接続','課金や合法的傍受'],['遅延は大きい','1か所に障害が集中しやすい']]];
+  line(60,190,1220,190,DIM,2);eNb(60,190,70,34,'基地局',TEAL,1,{size:14});
+  C.forEach((c,i)=>{const a=out(seg(u,.8+i*2.4,1.5+i*2.4)),cx=255+i*385;
+    circ(cx,190,10,c[2],{glow:c[2],a});card(cx-185,250,370,330,c[2],a);txt(c[0],cx,290,28,c[2],{w:900,a});txt(c[1],cx,326,16,DIM,{w:700,a});
+    txt('向く用途',cx-160,372,15,GOLD2,{al:'left',w:900,a});txt(c[3][0],cx-160,402,17,INK,{al:'left',w:700,a});txt(c[3][1],cx-160,430,17,INK,{al:'left',w:700,a});
+    txt('注意点',cx-160,484,15,RED,{al:'left',w:900,a});txt(c[4][0],cx-160,514,17,INK,{al:'left',w:700,a});txt(c[4][1],cx-160,542,17,INK,{al:'left',w:700,a})});
+  for(let i=0;i<3;i++){if(u>1+i*2.4){const p=((t*.35)+i*.3)%1;const cx=255+i*385,q=along([[60,170],[cx,170]],p);circ(q[0],q[1],5,[GREEN,BLUE,GOLD][i],{glow:[GREEN,BLUE,GOLD][i]})}}
+  pill('置き場所は、遅延と運用の重さの引き換え',640,640,TEAL,{a:seg(u,9.6,10.2),size:19})},'cool');
+cap(.5,6.2,'出口の置き場所は3つ。基地局の近くのエッジ、地域のセンター、そして中央。');cap(6.5,11.6,'近いほど遅延は小さいが、拠点が増えて運用が重くなる。中央は集中管理に向くが、遅延は大きい。');for(let i=0;i<3;i++)ev(.8+i*2.4,'tick');ev(9.6,'ok');
+
+// 4 SMF が出口を選ぶ
+scene(13,'出口の係が、条件を見て選ぶ',TAGE,(u,d,t)=>{bgPlant(t);
+  eNb(190,330,230,90,'SMF',GOLD,seg(u,.4,1),{sub:'出口を選ぶ係',sc:GOLD2,size:26});
+  eNb(190,160,230,70,'NRF',BLUE,seg(u,.8,1.4),{sub:'装置の名簿',sc:BLUE});
+  arrow(190,200,190,282,BLUE,{a:seg(u,1.2,1.8),lw:3});
+  const K=[['UE の位置（TAI）','UPF が担当するサービスエリアと合うか'],['DNN と S-NSSAI','対応しているか。スライスごとに分ける運用もある'],['DNAI','「この場所から、あのローカルに出られる」という名前'],['負荷と UPF の機能','PDU セッションタイプ、QoS、課金のための計測 など']];
+  K.forEach((k,i)=>{const a=out(seg(u,2+i*1.8,2.6+i*1.8)),y=110+i*112;arrow(312,330,470,y+48,DIM,{a,lw:2.5});card(480,y,720,92,[TEAL,GOLD,GREEN,BLUE][i],a,0);txt(k[0],510,y+32,23,[TEAL,GOLD,GREEN,BLUE][i],{al:'left',w:900,a});txt(k[1],510,y+66,17,INK,{al:'left',w:700,a})});
+  pill('UPF の能力は NRF に登録され、SMF が検索する（または設定で決まる）',640,600,BLUE,{a:seg(u,10,10.6),size:18});
+  pill('DNAI は場所の名前。同じ DNAI の UPF が複数でも、SMF が負荷などで選ぶ',640,652,GREEN,{a:seg(u,11.6,12.2),size:18})},'deep');
+cap(.5,7,'出口の装置はUPF。どれを使うかを選ぶのは、セッションを受け持つ係のSMFだ。選ぶ手がかりは、端末の位置。');cap(7.3,12.6,'対応するスライスや接続先。出口の場所を表すDNAI。そして負荷と機能。名簿のNRFを引いて決める。');for(let i=0;i<4;i++)ev(2+i*1.8,'tick');ev(10,'ok');
+
+// 5 ULCL
+const eU=[[110,430],[270,400],[540,330],[890,190],[890,470]];
+scene(14,'1つのセッションのまま、2つの出口へ振り分ける',TAGE,(u,d,t)=>{bgPlant(t);
+  line(110,520,200,520,'rgba(92,195,199,.4)',2);eMini(120,520,.5);tower(270,520,170,'基地局',{col:TEAL});
+  line(300,360,430,330,DIM,2);txt('N3',360,330,15,DIM,{w:900});
+  line(650,320,760,200,DIM,2);line(650,340,760,460,DIM,2);txt('N9',730,250,15,DIM,{w:900});txt('N9',730,430,15,DIM,{w:900});
+  eNb(540,330,220,100,'ULCL の UPF',GOLD,1,{sub:'中継。フィルタで振り分け',sc:GOLD2,size:20,ss:13});
+  eNb(900,190,260,80,'中央の出口（PSA）',BLUE,1,{sub:'インターネットなどへ',sc:DIM});
+  eNb(900,470,260,80,'ローカルの出口（PSA）',GREEN,1,{sub:'近くのサーバーへ',sc:DIM});
+  line(1030,190,1120,190,DIM,2);txt('N6',1075,170,15,DIM,{w:900});line(1030,470,1120,470,DIM,2);txt('N6',1075,450,15,DIM,{w:900});
+  txt('外へ',1160,190,18,INK,{w:700});txt('ローカル',1170,470,18,INK,{w:700});
+  if(u>2&&u<6){packet([[300,372],[430,336],[650,325],[760,200]],seg(u,2,6),'',BLUE)}
+  if(u>5&&u<9){packet([[300,380],[430,340],[650,345],[760,460]],seg(u,5,9),'',GREEN)}
+  circ(480,500,7,BLUE,{glow:BLUE,a:seg(u,2,2.6)});txt('中央へ向かう通信',500,500,17,BLUE,{al:'left',w:700,a:seg(u,2,2.6)});circ(480,540,7,GREEN,{glow:GREEN,a:seg(u,5,5.6)});txt('ローカル宛ての通信',500,540,17,GREEN,{al:'left',w:700,a:seg(u,5,5.6)});
+  if(u>9.4)rr(540-130,330-62,260,124,16,{stroke:GOLD,lw:3,glow:GOLD,a:seg(u,9.4,10)*(.6+.4*Math.sin(t*4))});
+  pill('端末から見ると、IP アドレスもセッションも1つのまま',640,620,GOLD,{a:win(u,7,11.4),size:19});
+  pill('別の方式「分岐点」は、IPv6 の複数のプレフィックスを端末が選んで出す。フィルタは使わない',640,620,TEAL,{a:seg(u,11.8,12.4),size:17})},'cool');
+cap(.5,8,'端末のセッションは1つ。その途中の中継の装置が、行き先に応じて、中央の出口とローカルの出口に振り分ける。これがULCLだ。');cap(8.3,13.6,'出入口を持つのは出口の側で、振り分ける装置とは役目が別。IPv6用の分岐点は、端末がプレフィックスで選ぶ方式だ。');ev(2,'whoosh');ev(5,'whoosh');ev(9.4,'ok');
+
+// 6 誰が決めて何が動くか
+scene(13,'ULCL を入れる：誰が決め、何が動くか',TAGE,(u,d,t)=>{bgPlant(t);
+  const B=[['アプリ側','AF',GOLD,'特定の通信の経路を指示する'],['PCF（NEF 経由もあり）','ポリシーの係',BLUE,'条件と DNAI を受け、ルールにして渡す'],['SMF','出口を選ぶ係',GREEN,'位置を見て、追加するか決める。位置が変わるたびに見直す'],['UPF','中継とローカルの出口',TEAL,'SMF が N4 でセッションを作り、経路を付けかえる']];
+  B.forEach((b,i)=>{const a=out(seg(u,.6+i*2,1.2+i*2)),cx=170+i*313;
+    eNb(cx,210,250,86,b[0],b[2],a,{sub:b[1],sc:DIM,size:i===1?17:21});
+    if(i<3)arrow(cx+128,210,cx+184,210,DIM,{a:seg(u,1.4+i*2,2+i*2),lw:3});});
+  const D=[['条件と DNAI を','伝える'],['ルールにして','SMF へ'],['位置を見て','判断する'],['新しい UPF を','設定する']];
+  D.forEach((r,i)=>{const a=seg(u,1.2+i*2,1.8+i*2),cx=170+i*313;txt(r[0],cx,290,17,INK,{w:700,a});txt(r[1],cx,316,17,INK,{w:700,a})});
+  const a=seg(u,8.6,9.2);eNb(640,470,520,80,'端末への影響：なし',GREEN,a,{sub:'IP アドレスも、セッションも、そのまま',sc:GREEN,size:24,glow:1});
+  pill('AF は、経路が変わったときの通知を受けて、サーバーの切りかえを合わせられる',640,600,TEAL,{a:seg(u,10.8,11.4),size:18})},'road');
+cap(.5,8,'きっかけはアプリ側の指示。それがポリシーの係を通ってSMFに届く。SMFは端末の位置を見て、足すかどうかを決める。');cap(8.3,12.6,'決まれば、SMFが新しい装置に設定を入れて、経路を付けかえる。端末は何も変わらない。');for(let i=0;i<4;i++)ev(.6+i*2,'tick');ev(8.8,'ok');
+
+// 7 戻り経路
+scene(13,'行きだけでなく、戻りも同じ出口へ',TAGE,(u,d,t)=>{bgPlant(t);
+  const P=[[160,400],[470,400],[850,230],[850,540],[1130,230]];
+  line(230,400,380,400,DIM,2);line(560,380,760,250,DIM,2);line(560,420,760,520,DIM,2);line(940,230,1060,230,DIM,2);
+  eNb(160,400,150,60,'端末',TEAL,1);eNb(470,400,170,70,'ULCL',GOLD,1);eNb(850,230,170,70,'ローカルの出口',GREEN,1);eNb(850,540,170,70,'中央の出口',BLUE,1);eNb(1130,230,160,60,'ローカル',GREEN,1,{size:17});
+  if(u>1.4&&u<4.6)packet([[230,396],[380,396],[560,380],[760,250],[940,230],[1050,230]],seg(u,1.4,4.6),'行き',GOLD);
+  if(u>5&&u<8)packet([[1050,226],[940,226],[760,246],[560,376],[380,392],[230,392]],seg(u,5,8),'戻り',GREEN);
+  if(u>8.2)path([[1130,262],[1130,540],[940,540]],seg(u,8.2,8.6),RED,2,{dash:[6,6],a:.7});
+  if(u>8.4&&u<10.4){packet([[1130,262],[1130,540],[940,540]],seg(u,8.4,10.4),'戻り',RED)}
+  if(u>10.4){txt('×',1030,540,60,RED,{w:900,a:seg(u,10.4,10.8)});txt('戻りが中央を通ると、片方向になる',850,630,20,RED,{w:900,a:seg(u,10.4,11)})}
+  if(u<8.4)pill('戻りも、ローカルの出口に確実に返す',640,130,GREEN,{a:seg(u,.6,1.2),size:19});
+  else pill('ローカル側の経路や NAT の設計は、事業者の仕事（規格が決めない部分）',640,130,GOLD,{a:seg(u,11.4,12),size:17});
+  txt('ローカルブレイクアウト＝近くの出口から直接ローカルへ出すこと。',640,680,15,DIM,{w:700,a:seg(u,11.6,12.2)});},'tense');
+cap(.5,8,'ローカルへ出た通信は、戻りもローカルの出口に確実に返らなければならない。行きだけでは通信にならない。');cap(8.3,12.6,'戻りが中央を通ってしまうと、片方向になる。ローカル側の経路の設計は、事業者の仕事だ。');ev(1.4,'whoosh');ev(5,'whoosh');ev(8.4,'alarm');ev(10.4,'no');
+
+// 8 LADN
+scene(12,'特定の場所だけで使える出口（LADN）',TAGE,(u,d,t)=>{bgPlant(t);
+  const k=ease(seg(u,3,9));const cx=250+k*780,inside=cx<740;
+  rr(130,150,620,330,24,{fill:'rgba(143,211,166,.08)',stroke:GREEN,lw:3,dash:[10,8],a:seg(u,.4,1)});txt('サービスエリア（TA の集まり）',440,180,19,GREEN,{w:900,a:seg(u,.6,1.2)});
+  for(let i=0;i<3;i++)tower(260+i*180,400,110,'',{col:GREEN,a:seg(u,.8,1.4)});
+  tower(900,400,110,'',{col:DIM,a:seg(u,.8,1.4),on:.4});
+  line(100,470,1200,470,'rgba(92,195,199,.4)',2);eMini(cx,470,.42);
+  const a=seg(u,1.8,2.4);eNb(440,235,360,70,'LADN',inside?GREEN:RED,a,{sub:'このエリアの中だけつながるデータ網',sc:DIM,size:22});
+  if(inside&&u>2.4)path([[cx,400],[cx,300],[440,270]],seg(u,2.4,3.4),GREEN,3,{glow:GREEN,a:.8});
+  if(!inside){txt('エリアの外：セッションは解放、または無効化の対象',640,560,19,RED,{w:900,a:seg(u,9,9.6)})}
+  pill('登録のときの通知（Registration Accept）で、LADN の名前とエリアを知る',640,610,GOLD,{a:seg(u,5,5.6),size:18});
+  pill('エリアの内側にいるかは、登録の係から SMF に伝わる',640,660,TEAL,{a:seg(u,10.4,11),size:18});
+  },'deep');
+cap(.5,7,'LADNは、特定のエリアの中だけつながるデータ網。端末は登録のときに、その名前とエリアを知らされる。');cap(7.3,11.6,'エリアの内側にいる間だけセッションを作れる。外へ出ると、そのセッションは解放や無効化の対象になる。');ev(1.8,'ok');ev(9,'no');
+
+// 9 SSC
+scene(13,'端末が動いたとき、出口の元をどうするか',TAGE,(u,d,t)=>{bgPlant(t);
+  const L=[['SSC モード 1','アンカーを替えない。IP もそのまま',GREEN],['SSC モード 2','解放してから、新しいアンカーで作り直す。IP は替わる',RED],['SSC モード 3','新しい方を先に作ってから、古い方を解放する',GOLD]];
+  const X0=420,X1=1180;
+  L.forEach((l,i)=>{const a=out(seg(u,.6+i*2.4,1.3+i*2.4)),y=170+i*130;card(60,y-52,1140,108,l[2],a,0);txt(l[0],90,y-20,22,l[2],{al:'left',w:900,a});
+    txt(['アンカー A のまま','A → 解放 → B','B を作る → A を解放'][i],90,y+18,15,DIM,{al:'left',w:700,a});
+    const mk=(p0,p1,c,lab)=>{rr(X0+(X1-X0)*p0,y-20,(X1-X0)*(p1-p0),40,8,{fill:c,a:a*.35});rr(X0+(X1-X0)*p0,y-20,(X1-X0)*(p1-p0),40,8,{stroke:c,lw:2.5,a});txt(lab,X0+(X1-X0)*(p0+p1)/2,y,16,INK,{w:900,a})};
+    if(i===0)mk(0,1,GREEN,'アンカー A（IP そのまま）');
+    if(i===1){mk(0,.42,RED,'アンカー A');mk(.58,1,TEAL,'アンカー B（IP 替わる）');txt('切れ目',X0+(X1-X0)*.5,y,15,RED,{w:900,a})}
+    if(i===2){mk(0,.6,GOLD,'アンカー A');mk(.4,1,TEAL,'アンカー B');txt('2つが共存',X0+(X1-X0)*.5,y+36,15,GOLD,{w:900,a})}});
+  const c=seg(u,8,11);const px=X0+(X1-X0)*c;line(px,100,px,500,INK,2,{dash:[4,6],a:seg(u,8,8.4)});
+  pill('ULCL や分岐点は、アンカーを替えずに、経路だけを増やす手段',640,570,TEAL,{a:seg(u,9.2,9.8),size:19});
+  pill('IP の変化に耐えられないアプリには、モード1 と ULCL の組み合わせ',640,624,GREEN,{a:seg(u,11.4,12),size:19})},'cool');
+cap(.5,7.4,'端末が動いて出口の元を替えるときは、SSCモードが関わる。モード1は替えない。2は切ってから作り直す。3は先に作る。');cap(7.7,12.6,'ULCLは、アンカーを替えずに経路だけを増やす。IPの変化に耐えられないアプリなら、モード1とULCLを組み合わせる。');for(let i=0;i<3;i++)ev(.6+i*2.4,'tick');ev(9.2,'ok');
+
+scene(14,'',TAGE,(u,d,t)=>{endcard(u,t,'出口を近くへ。経路は、網が選び分ける。','エッジとデータの出口：遅延を縮めるには、出す場所を近づける')},'bright');
+cap(.8,6.5,'ローカルのサーバーを探す話は、経路の話とは別の仕様に分かれている。');ev(2,'big');
+
+});
+film({"slug": "interworking", "short": "4Gと5Gを行き来する", "sub": "つながったまま、世代をまたぐ", "say": [["S10", "エステン"], ["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"], ["AMF", "エーエムエフ"], ["UPF", "ユーピーエフ"], ["PGW-U", "ピージーダブリューユー"], ["S-GW", "エスゲートウェイ"], ["N26", "エヌにじゅうろく"], ["EBI", "イービーアイ"], ["TAU", "タウ"]]},function(){
+const TAGI=['MOVING BETWEEN 4G AND 5G',BLUE];
+const CREAM='#F3EAD2';
+const lerp=(a,b,k)=>a+(b-a)*k;
+// ---------- 台本内の小さな部品（iw 接頭辞）----------
+function iwCar(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:1},o));x.restore()}
+function iwNode(cx,cy,w,h,label,col,a=1,o={}){rr(cx-w/2,cy-h/2,w,h,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:o.lw||2.5,a,glow:o.glow?col:null,dash:o.dash});txt(label,cx,cy-(o.sub?11:0),o.size||20,INK,{w:900,a});if(o.sub)txt(o.sub,cx,cy+15,o.ss||14,o.sc||col,{w:700,a})}
+function iwTag(px,py,label,fill,a=1,o={}){const s=o.size||18,w=tw(label,s,900)+34,h=s+14;rr(px-w/2,py-h/2,w,h,8,{fill,stroke:'rgba(0,0,0,.5)',lw:1.5,a,glow:o.glow||null,blur:14});circ(px-w/2+10,py,3.5,'#1B2029',{a});txt(label,px+6,py+1,s,'#1B2029',{w:900,a})}
+function iwZone(cx,cy,rx,ry,col,a=1){x.save();x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.globalAlpha=.08*a;x.fillStyle=col;x.fill();x.globalAlpha=.45*a;x.setLineDash([8,8]);x.strokeStyle=col;x.lineWidth=2;x.stroke();x.restore()}
+function iwPipe(pts,col,a=1,o={}){if(o.dash){path(pts,1,col,2.5,{a:a*.6,dash:[6,8]});return}path(pts,1,col,10,{a:a*.16});path(pts,1,col,3,{a,glow:col,blur:8})}
+function iwDots(pts,t,col,o={}){const n=o.n||9,sp=o.sp||.28,a=o.a??1;for(let i=0;i<n;i++){const p=((t*sp)+i/n)%1,f=Math.min(1,p*12,(1-p)*12),q=along(pts,p);circ(q[0],q[1],o.r||5.5,col,{a:a*f,glow:col,blur:8})}}
+function iwDoc(px,py,col,a=1,label,size=17){rr(px-17,py-21,34,42,5,{fill:'#1c2431',stroke:col,lw:2.5,a,glow:col,blur:12});for(let i=0;i<3;i++)line(px-9,py-9+i*9,px+9,py-9+i*9,col,2,{a:a*.8});if(label)pill(label,px,py-48,col,{size,a})}
+function iwDocAt(pts,p,col,label,size){if(p<=0||p>=1)return;const q=along(pts,ease(p));iwDoc(q[0],q[1],col,1,label,size)}
+function iwAnchor(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.12;x.lineCap='round';x.lineJoin='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px,py-s*.62,s*.13,0,7);x.moveTo(px,py-s*.49);x.lineTo(px,py+s*.5);x.moveTo(px-s*.24,py-s*.28);x.lineTo(px+s*.24,py-s*.28);x.moveTo(px-s*.5,py+s*.08);x.quadraticCurveTo(px-s*.46,py+s*.55,px,py+s*.5);x.quadraticCurveTo(px+s*.46,py+s*.55,px+s*.5,py+s*.08);x.stroke();x.restore()}
+function iwScreen(px,py,state,prog,u,a=1){const col=state?RED:BLUE;rr(px-42,py-62,84,124,14,{fill:'rgba(8,16,30,.95)',stroke:col,lw:3,a,glow:col,blur:12});
+  if(!state){x.save();x.globalAlpha*=a;x.fillStyle=BLUE;x.beginPath();x.moveTo(px-12,py-30);x.lineTo(px-12,py-6);x.lineTo(px+10,py-18);x.closePath();x.fill();x.restore();rr(px-28,py+14,56,8,4,{stroke:DIM,lw:1.5,a});rr(px-28,py+14,56*clamp(prog),8,4,{fill:BLUE,a})}
+  else{x.save();x.globalAlpha*=a;x.strokeStyle=RED;x.lineWidth=4;x.lineCap='round';x.beginPath();x.arc(px,py-14,16,u*5,u*5+4.2);x.stroke();x.restore();txt('止まった',px,py+30,15,RED,{w:900,a})}
+  txt('車の中の画面',px,py+84,14,DIM,{w:700,a})}
+function iwLamp(px,py,st,a=1){const c=st===1?GREEN:st===2?RED:DIM;circ(px,py,30,'rgba(8,16,30,.95)',{a});circ(px,py,30,c,{stroke:1,lw:3.5,a,glow:st?c:null,blur:16});if(st===1)check(px,py,24,c,a);else if(st===2)txt('×',px,py+2,40,c,{w:900,a})}
+function iwRail(ph,a=1){const X=[480,640,800],Y=700,L=['準備','実行','付け替え'];line(X[0],Y,X[2],Y,'#2a3447',3,{a});const f=clamp(ph/2);if(f>0)line(X[0],Y,X[0]+(X[2]-X[0])*f,Y,GOLD,4,{a,glow:GOLD});
+  X.forEach((px,i)=>{const on=ph>=i-.01;circ(px,Y,on?10:8,on?GOLD:'#2a3447',{a,glow:on?GOLD:null});txt(L[i],px,Y-24,18,Math.abs(ph-i)<.6?INK:DIM,{w:900,a})})}
+function iwNote(a=1,s='図は説明用のイメージ'){txt(s,1244,702,14,DIM,{al:'right',w:700,a})}
+
+// ===== 二つのコアと出口を描く舞台（場面 6・7・8）=====
+const HO={AMF:[250,225],MME:[1030,225],PORT:[600,392],T5:[250,560,175],T4:[1060,560,175],SG:[880,470],tip5:[272,442],tip4:[822,470]};
+// o: carX, plug(0=5G側 … 1=4G側。小数は移動中), lift, sgw(0〜1), sgwSolid, flow('5'|'4'|''), radio5, radio4, idle, rail, n26, ghost, tagCol
+function iwHO(u,t,o){bgPlant(t);
+  const n=o.n26??1,carX=o.carX??330,plug=o.plug??0,gy=650,roof=[carX+5,585],e=ease(plug);
+  iwZone(250,645,330,36,GREEN);iwZone(1060,645,300,36,GOLD);
+  iwNode(HO.AMF[0],HO.AMF[1],210,70,'AMF',GREEN,n,{sub:'5G の登録の係',sc:GREEN,size:22});iwNode(HO.MME[0],HO.MME[1],210,70,'MME',GOLD,n,{sub:'4G の登録の係',sc:GOLD,size:22});
+  line(355,225,925,225,TEAL,3,{a:n*.7,dash:[2,9]});txt('N26',640,196,22,TEAL,{w:900,a:n});
+  // 出口
+  iwNode(640,360,300,64,'UPF＋PGW-U',CREAM,1,{sub:'出口の装置',sc:CREAM,glow:1,size:21});
+  iwTag(640,303,'IPアドレス',o.tagCol||CREAM,1,{size:19,glow:CREAM});line(640,319,640,328,CREAM,2);
+  iwAnchor(845,358,40,CREAM,.95);txt('動かない',845,392,15,CREAM,{w:900,a:.9});
+  iwNode(100,360,150,64,'ネット',BLUE,1,{sub:'配信元など',sc:DIM});iwPipe([[175,360],[490,360]],BLUE,.8);
+  // 塔と中継
+  tower(HO.T5[0],HO.T5[1],HO.T5[2],'',{col:GREEN});tower(HO.T4[0],HO.T4[1],HO.T4[2],'',{col:GOLD});
+  txt('5G の基地局',HO.T5[0],583,18,GREEN,{w:700});txt('4G の基地局',HO.T4[0],583,18,GOLD,{w:700});
+  const sg=o.sgw??0;if(sg>0){iwNode(HO.SG[0],HO.SG[1],110,46,'S-GW',GOLD,sg,{sub:'4G の中継',sc:DIM,size:19,ss:12,dash:o.sgwSolid?null:[6,6],glow:o.sgwSolid});
+    if(o.sgwSolid)iwPipe([[935,470],[1052,455]],GOLD,sg);else iwPipe([[935,470],[1052,455]],GOLD,sg,{dash:1});if(o.ghost)iwPipe([HO.PORT,HO.tip4],GOLD,sg,{dash:1})}
+  // ホース（出口から伸びる下りの管）。先っぽ(プラグ)が 5G 側から 4G 側へ差し替わる
+  const tip=[lerp(HO.tip5[0],HO.tip4[0],e),lerp(HO.tip5[1],HO.tip4[1],e)-Math.sin(Math.PI*e)*(o.lift??110)];
+  circ(HO.tip5[0],HO.tip5[1],15,DIM,{stroke:1,lw:2.5,a:.8});if(sg>0)circ(HO.tip4[0],HO.tip4[1],15,DIM,{stroke:1,lw:2.5,a:.8*sg});
+  if(o.hose!==false){const hc=mix(GREEN,GOLD,e);line(HO.PORT[0],HO.PORT[1],tip[0],tip[1],hc,14,{a:.2});line(HO.PORT[0],HO.PORT[1],tip[0],tip[1],hc,4.5,{glow:hc,blur:8});circ(tip[0],tip[1],13,hc,{glow:hc,blur:16});circ(tip[0],tip[1],5,'#0b1730')}
+  // 流れ
+  const A5=[HO.PORT,HO.tip5,[HO.T5[0],HO.T5[1]-HO.T5[2]]],A4=[HO.PORT,HO.tip4,[935,470],[1052,455],[HO.T4[0],HO.T4[1]-HO.T4[2]]];
+  if(o.flow){iwDots([[175,360],[490,360]],t,BLUE,{n:4,sp:.3})}
+  if(o.flow==='5'){iwDots(A5,t,BLUE,{n:8,sp:.3})}if(o.flow==='4'){iwDots(A4,t,BLUE,{n:9,sp:.3})}
+  const r5=o.radio5??0,r4=o.radio4??0;
+  if(r5>0){waves(roof,[HO.T5[0],HO.T5[1]-HO.T5[2]],t,GREEN,.8*r5,2);if(o.flow==='5')iwDots([[HO.T5[0],HO.T5[1]-HO.T5[2]],roof],t,BLUE,{n:3,sp:.3,a:r5})}
+  if(r4>0){waves(roof,[HO.T4[0],HO.T4[1]-HO.T4[2]],t,GOLD,.8*r4,2);if(o.flow==='4')iwDots([[HO.T4[0],HO.T4[1]-HO.T4[2]],roof],t,BLUE,{n:3,sp:.3,a:r4})}
+  // クルマ
+  iwCar(carX,gy,.42,{lights:o.idle?0:1});iwTag(carX+6,566,'IP',o.tagCol||CREAM,1,{size:18});
+  if(o.idle)zz(carX+40,545,u);
+  if(o.rail!==undefined&&o.rail>=0)iwRail(o.rail)}
+
+// ===== 1 題 =====
+scene(6,'',TAGI,(u,d,t)=>{bgRoad(t);const a=seg(u,.6,1.6),cx=330+u*60;
+  tower(200,540,210,'5G の基地局',{col:GREEN,a});tower(1080,540,210,'4G の基地局',{col:GOLD,a});iwCar(cx,540,.55);
+  waves([cx+7,454],[200,330],t,GREEN,.5*a,2);waves([cx+7,454],[1080,330],t,GOLD,.5*a,2);
+  title('4Gと5Gを行き来する','つながったまま、世代をまたぐ',a,{y:170,size:78})},'cool');
+cap(1,5.6,'5Gの圏外に出ても、通信を切りたくない。そのための仕組みの話だ。');ev(.6,'ding');
+
+// ===== 2 入口：動画を見ながら走る。出口が世代ごとだと切れる =====
+const I2={T5:780,T4:1100,TG:525,TH:175};
+function iw23Base(u,t,col5,col4,a=1){bgPlant(t);iwZone(780,655,215,50,col5,a);iwZone(1100,655,250,50,col4,a);
+  tower(I2.T5,I2.TG,I2.TH,'',{col:col5,a});tower(I2.T4,I2.TG,I2.TH,'',{col:col4,a});txt('5G の基地局',I2.T5+34,430,18,col5,{al:'left',w:700,a});txt('4G の基地局',I2.T4+34,430,18,col4,{al:'left',w:700,a});
+  iwNode(110,360,150,64,'ネット',BLUE,a,{sub:'動画の配信元',sc:DIM})}
+scene(11,'走りながら動画を見る ＝ 出口が別だと切れる',TAGI,(u,d,t)=>{
+  const k=ease(seg(u,1,5)),cx=620+k*380,sw=u>4.9,cut=seg(u,4.9,5.5),a0=seg(u,0,.6);
+  iw23Base(u,t,GREEN,GOLD,a0);
+  const roof=[cx+7,590],T5=[I2.T5,I2.TG-I2.TH],T4=[I2.T4,I2.TG-I2.TH];
+  // 出口が 2 つ
+  iwNode(460,450,200,64,'5G 側の出口',sw?DIM:GREEN,a0,{sub:'IPアドレスを持つ',sc:DIM,ss:13});iwNode(460,270,200,64,'4G 側の出口',GOLD,a0*(sw?1:.35),{sub:'IPアドレスを持つ',sc:DIM,ss:13,glow:sw});
+  const P5a=[[185,375],[255,450],[360,450]],P5b=[[560,450],[756,450]],P4a=[[185,345],[255,270],[360,270]],P4b=[[560,270],[1100,270],[1100,350]];
+  iwPipe(P5a,GREEN,a0*(sw?.35:1));iwPipe(P5b,GREEN,a0*(sw?.35:1));iwPipe(P4a,GOLD,a0*.4,{dash:1});iwPipe(P4b,GOLD,a0*(sw?.9:.4),sw?{}:{dash:1});
+  // 流れ（切れるまで）
+  if(!sw){iwDots([[185,375],[255,450],[360,450]],t,BLUE,{n:4,sp:.3});iwDots([[560,450],[780,450],[T5[0],T5[1]],roof],t,BLUE,{n:7,sp:.3});waves(roof,T5,t,GREEN,.8*(1-seg(u,3.6,4.8)),2)}
+  if(sw){const r=seg(u,5.2,5.9);waves(roof,T4,t,GOLD,.8*r,2)}
+  // 切れ目
+  if(cut>0){const m=[290,450];circ(m[0],m[1],22,'rgba(6,12,24,.95)',{a:cut});circ(m[0],m[1],22,RED,{stroke:1,lw:3,a:cut,glow:RED});txt('×',m[0],m[1]+2,32,RED,{w:900,a:cut});
+    txt('切れた',m[0],m[1]-40,16,RED,{w:900,a:cut})}
+  iwCar(cx,688,.62);
+  // IP 札：出口の変更で、色の違う別の札になる
+  const tg=sw?RED:CREAM;iwTag(cx+7,548,'IPアドレス',tg,1,{size:18,glow:sw?RED:null});
+  if(u>.6&&u<2.6)txt('← ネット上の住所',cx+7+70,548,15,CREAM,{al:'left',w:700,a:seg(u,.6,1.2)*(1-seg(u,2.2,2.6))});
+  if(sw)txt('別の住所',cx+7,516,16,RED,{w:900,a:seg(u,5.4,6)});
+  // 画面
+  iwScreen(110,600,sw&&u>5.4?1:0,.12+.06*Math.min(u,5.2),u,a0);
+  pill('出口が世代ごとに別だと',330,560,RED,{a:seg(u,5.4,6)*(1-seg(u,10.2,10.7)),size:19});
+  pill('住所が変わり、通信が切れる',330,610,RED,{a:seg(u,7,7.6),size:19})},'road');
+cap(.4,5.2,'走りながら動画を見ている。5Gの圏外に出ると、4Gへ移る。');cap(5.5,10.8,'出口が世代ごとに別だと、IPアドレス（ネット上の住所）が変わって、通信が切れる。');ev(.8,'whoosh');ev(4.9,'no');ev(6,'alarm');
+
+// ===== 3 出口を 1 つにする =====
+scene(10,'出口は 1 つ ＝ 世代が変わっても動かない',TAGI,(u,d,t)=>{
+  const k=ease(seg(u,1,5)),cx=620+k*380,sw=u>4.7,a0=seg(u,0,.6),sk=ease(seg(u,4.5,5.1));
+  iw23Base(u,t,GREEN,GOLD,a0);
+  const roof=[cx+7,590],T5=[I2.T5,I2.TG-I2.TH],T4=[I2.T4,I2.TG-I2.TH];
+  const EX=[460,360];rr(EX[0]-130,EX[1]-70,260,140,16,{fill:'rgba(8,16,30,.96)',stroke:CREAM,lw:3,a:a0,glow:CREAM,blur:18});
+  txt('出口の装置',EX[0],EX[1]-44,21,INK,{w:900,a:a0});
+  const pl=(px,py,s,col,on)=>{rr(px-52,py-19,104,38,9,{fill:on?'rgba(255,255,255,.09)':'rgba(8,16,30,.95)',stroke:col,lw:on?3:2,a:a0*(on?1:.5),glow:on?col:null,blur:12});txt(s,px,py+1,20,on?INK:DIM,{w:900,a:a0})};
+  pl(EX[0]-62,EX[1]+4,'UPF',GREEN,!sw);pl(EX[0]+62,EX[1]+4,'PGW-U',GOLD,sw);txt('5G での名前',EX[0]-62,EX[1]+38,13,GREEN,{w:700,a:a0});txt('4G での名前',EX[0]+62,EX[1]+38,13,GOLD,{w:700,a:a0});
+  iwAnchor(EX[0],EX[1]-106,36,CREAM,a0);iwTag(EX[0]+78,EX[1]-104,'IPアドレス',CREAM,a0,{size:18,glow:CREAM});
+  iwPipe([[185,360],[330,360]],BLUE,a0);
+  const P5=[[590,402],[680,450],[756,450]],P4=[[590,324],[650,270],[1100,270],[1100,350]];
+  iwPipe(P5,GREEN,a0*(sw?.3:1),sw?{dash:1}:{});iwPipe(P4,GOLD,a0*(sw?1:.3),sw?{}:{dash:1});
+  iwDots([[185,360],[330,360]],t,BLUE,{n:3,sp:.3});
+  if(!sw){iwDots([[590,402],[680,450],[780,450],T5,roof],t,BLUE,{n:7,sp:.3});waves(roof,T5,t,GREEN,.8*(1-seg(u,3.6,4.7)),2)}
+  else{iwDots([[590,324],[650,270],[1100,270],T4,roof],t,BLUE,{n:8,sp:.3});waves(roof,T4,t,GOLD,.8*seg(u,4.9,5.6),2)}
+  iwCar(cx,688,.62);iwTag(cx+7,548,'IPアドレス',CREAM,1,{size:18});
+  txt('同じ住所',cx+7,516,15,CREAM,{w:900,a:seg(u,5.4,6)});
+  iwScreen(110,600,0,.12+.06*Math.min(u,10),u,a0);
+  pill('出口は動かない',330,560,CREAM,{a:seg(u,5.2,5.8),size:19});pill('変わるのは、出口から先の管だけ',330,610,GREEN,{a:seg(u,7,7.6),size:19})},'deep');
+cap(.4,5.2,'そこで、4Gでも5Gでも、同じ箱を出口にする。5Gでの名前がUPF、4GではPGW-Uだ。');cap(5.5,9.6,'車が世代をまたいでも、住所は出口についたまま。');ev(.8,'tick');ev(4.7,'ok');
+
+// ===== 4 二つのコアをつなぐ線 N26 =====
+scene(11,'N26 ＝ 書類だけが渡る線',TAGI,(u,d,t)=>{bgPlant(t);const a=seg(u,.3,1);
+  rr(40,182,580,390,22,{fill:'rgba(217,184,74,.05)',stroke:GOLD,lw:2.5,dash:[10,8],a});rr(660,182,580,390,22,{fill:'rgba(143,211,166,.05)',stroke:GREEN,lw:2.5,dash:[10,8],a});
+  txt('4G のコア',64,208,20,GOLD,{al:'left',w:900,a});txt('5G のコア',1216,208,20,GREEN,{al:'right',w:900,a});
+  iwNode(230,300,220,72,'MME',GOLD,a,{sub:'4G の登録の係',sc:GOLD,size:22});iwNode(1050,300,220,72,'AMF',GREEN,a,{sub:'5G の登録の係',sc:GREEN,size:22});
+  const nl=seg(u,1,1.8);line(340,300,340+600*nl,300,TEAL,3.5,{glow:TEAL,a:.9});pill('N26',640,262,TEAL,{a:nl,size:22,tc:TEAL});
+  // 兼用の箱（両方のコアに足をかける）
+  const g=x.createLinearGradient(405,0,875,0);g.addColorStop(0,'rgba(217,184,74,.28)');g.addColorStop(.5,'rgba(30,40,60,.9)');g.addColorStop(1,'rgba(143,211,166,.28)');
+  const bx=(py,l,s)=>{rr(405,py-32,470,64,12,{fill:g,stroke:CREAM,lw:2.5,a:a,glow:CREAM,blur:12});line(640,py-32,640,py+32,CREAM,1.5,{a:a*.5,dash:[4,5]});txt(l,640,py-8,22,INK,{w:900,a});txt(s,640,py+17,14,CREAM,{w:700,a});txt('4G',425,py,14,GOLD,{al:'left',w:900,a});txt('5G',855,py,14,GREEN,{al:'right',w:900,a})};
+  bx(400,'SMF＋PGW-C','セッションの係');bx(495,'UPF＋PGW-U','出口の装置');line(640,432,640,463,CREAM,2,{a:a*.7,dash:[3,5]});
+  txt('両方のコアに足をかけた、兼用の装置',640,350,17,CREAM,{w:900,a:seg(u,2.4,3)});
+  // 塔・ネット
+  tower(130,708,95,'',{col:GOLD,a});tower(1150,708,95,'',{col:GREEN,a});txt('4G の基地局',130,596,17,GOLD,{w:700,a});txt('5G の基地局',1150,596,17,GREEN,{w:700,a});
+  iwNode(640,640,170,50,'ネット',BLUE,a,{size:19});
+  iwPipe([[130,613],[130,495],[405,495]],BLUE,a*.8);iwPipe([[1150,613],[1150,495],[875,495]],BLUE,a*.8);iwPipe([[640,527],[640,615]],BLUE,a*.8);
+  // 書類の往復
+  iwDocAt([[940,300],[340,300]],seg(u,1.9,3.9),TEAL,'引き継ぎ書');iwDocAt([[340,300],[940,300]],seg(u,4.3,6.3),TEAL,'引き継ぎ書');
+  // データは兼用の箱を通ったまま
+  if(u>3.8){const s=seg(u,3.8,4.4);iwDots([[130,613],[130,495],[405,495]],t,BLUE,{a:s,n:6,sp:.3});iwDots([[1150,613],[1150,495],[875,495]],t,BLUE,{a:s,n:6,sp:.3});iwDots([[640,527],[640,615]],t,BLUE,{a:s,n:4,sp:.4})}
+  pill('データは、N26 を通らない',640,226,BLUE,{a:seg(u,6.4,7),size:19,tc:BLUE});
+  pill('NSA（EN-DC）は、コアが4Gの一つだけ。N26 は出てこない',640,690,DIM,{a:seg(u,8.6,9.2),size:18,tc:INK})},'cool');
+cap(.4,5.4,'4Gのコアと5Gのコアをつなぐ線が、N26。流れるのは、引き継ぎの書類だけだ。');cap(5.8,10.6,'データは、両方のコアにまたがる兼用の装置を通ったまま。');ev(1.9,'whoosh');ev(4.3,'whoosh');ev(6.4,'ok');
+
+// ===== 5 名前の付け替え窓口 =====
+function iwCard(cx,cy,main,sub,col,a=1,o={}){rr(cx-125,cy-35,250,70,12,{fill:'rgba(8,16,30,.96)',stroke:col,lw:3,a,glow:o.glow?col:null,blur:12});txt(main,cx,cy-9,o.size||23,INK,{w:900,a});txt(sub,cx,cy+20,16,col,{w:700,a})}
+function iwConvRow(u,y,u0,L,R,o={}){const ai=seg(u,u0-.2,u0+.2);if(ai<=0)return;
+  if(o.block){const cx=lerp(150,440,ease(seg(u,u0,u0+1.4))),k2=seg(u,u0+1.4,u0+1.9),sh=k2>0&&k2<1?Math.sin(u*60)*5:0,dead=seg(u,u0+1.9,u0+2.6);iwCard(cx+sh,y,L[0],L[1],lerp(GREEN,DIM,dead),ai);
+    if(k2>0){ring(640,y,20+k2*55,RED,(1-k2)*.9,4);const s=seg(u,u0+1.5,u0+2);txt('×',640,y+2,52,RED,{w:900,a:s});pill('番号札がない',640,y-52,RED,{a:s,size:18})}return}
+  const cx=u<u0+2?lerp(150,640,ease(seg(u,u0,u0+1.4))):lerp(640,1110,ease(seg(u,u0+2,u0+3.5))),m=seg(u,u0+1.4,u0+2);
+  iwCard(cx,y,L[0],L[1],GREEN,ai*(1-m));if(m>0)iwCard(cx,y,R[0],R[1],GOLD,m,{glow:m<1});
+  if(o.ebi)iwTag(cx+100,y-36,'EBI',CREAM,ai,{size:14});
+  if(m>0&&m<1)ring(640,y,20+m*60,TEAL,(1-m)*.9,4)}
+scene(11,'同じものを、別の名前に付け替える窓口',TAGI,(u,d,t)=>{bgPlant(t);const a=seg(u,.3,.9);
+  txt('5G の呼び名',230,208,20,GREEN,{w:900,a});txt('4G の呼び名',1050,208,20,GOLD,{w:900,a});
+  rr(565,232,150,380,18,{fill:'rgba(92,195,199,.07)',stroke:TEAL,lw:3,a,glow:TEAL,blur:14});txt('変換窓口',640,258,22,TEAL,{w:900,a});txt('AMF と',640,286,14,DIM,{w:700,a});txt('SMF＋PGW-C',640,305,14,DIM,{w:700,a});
+  for(const y of[390,480,570])rr(575,y-40,130,80,10,{fill:'rgba(4,8,16,.7)',a});
+  iwConvRow(u,390,.8,['PDU セッション','ネットへのつながり'],['PDN 接続','ネットへのつながり']);
+  iwConvRow(u,480,3.5,['QoS フロー','品質ごとの道'],['EPS ベアラ','品質ごとの道'],{ebi:1});
+  iwConvRow(u,570,6.4,['QoS フロー','品質ごとの道'],[],{block:1});
+  pill('つながりは、1つが1つになる',1050,245,GOLD,{a:seg(u,2.9,3.4)*(1-seg(u,3.9,4.3)),size:18});
+  pill('EBI＝4G の番号札',1050,245,CREAM,{a:seg(u,4.4,4.9)*(1-seg(u,6.6,7)),size:18,tc:CREAM});
+  pill('札のない道は、持ち越せない',1000,640,RED,{a:seg(u,8.6,9.2),size:19})},'deep');
+cap(.4,5.2,'世代が変わると、同じものに別の名前が付く。この窓口が、付け替える。');cap(5.6,10.6,'品質ごとの道には、4Gの番号札（EBI）が要る。札のない道は、持ち越せない。');ev(2.3,'tick');ev(5,'tick');ev(7.9,'no');
+
+// ===== 6 接続中の移動（1）準備 =====
+scene(12,'5G から 4G へ：準備',TAGI,(u,d,t)=>{const A=u<6.2;
+  const sA=seg(u,3,3.8)*(1-seg(u,5.2,6)),sB=seg(u,8.4,9.2),sg=A?sA:sB;
+  iwHO(u,t,{rail:0,flow:'5',radio5:1,sgw:sg,sgwSolid:!A&&u>10,ghost:!A&&u<10});
+  const P=[[355,225],[925,225]],R=[[925,225],[355,225]];
+  pill(A?'うまくいかないとき':'うまくいくとき',640,262,A?RED:GREEN,{a:A?seg(u,.5,1.1)*(1-seg(u,5.6,6)):seg(u,6.3,6.9),size:19});
+  iwDocAt(P,seg(u,1.2,3),TEAL,'準備の依頼');
+  if(A){const r=seg(u,3,3.6);if(r>0&&r<1)ring(HO.MME[0],HO.MME[1],40+r*40,TEAL,1-r);iwDocAt(R,seg(u,3.9,5.5),RED,'失敗');
+    if(u>5.2){const q=seg(u,5.2,5.8);txt('×',HO.SG[0],HO.SG[1]+2,44,RED,{w:900,a:q*(1-seg(u,5.8,6.2))})}
+    pill('元の道は、そのまま',640,525,GREEN,{a:seg(u,5.4,6)*(1-seg(u,6.1,6.4)),size:19})}
+  else{iwDocAt(P,seg(u,6.9,8.6),TEAL,'準備の依頼');const r=seg(u,8.6,9.2);if(r>0&&r<1)ring(HO.SG[0],HO.SG[1],30+r*50,GOLD,1-r);iwDocAt(R,seg(u,9.3,10.8),GREEN,'準備できた');
+    if(u>10)check(HO.SG[0]+75,HO.SG[1]-34,24,GREEN,seg(u,10,10.4));
+    pill('経路は、まだ切りかえない',640,525,TEAL,{a:seg(u,10.6,11.2),size:19})}},'tense');
+cap(.4,6,'まず準備。移る先の資源を、先に確保する。失敗しても、元の道はそのまま。');cap(6.4,11.6,'うまくいくと、4Gの中継（S-GW）が新しくできる。経路は、まだ切りかえない。');ev(1.2,'whoosh');ev(3.9,'no');ev(6.9,'whoosh');ev(9.3,'ok');
+
+// ===== 7 接続中の移動（2）実行→付け替え（見せ場）=====
+scene(13,'5G から 4G へ：実行と付け替え',TAGI,(u,d,t)=>{
+  const k=ease(seg(u,1,5)),carX=330+k*620,arrived=u>5,pk=seg(u,6.7,8.6),done=u>8.6;
+  const r5=carX<580?1:0,ph=u<5.6?1:(u<6.6?1.5:2);
+  iwHO(u,t,{carX,plug:pk,sgw:1,sgwSolid:1,rail:u<6.4?1:(u<8.6?1.6:2),flow:done?'4':(u<5?'5':''),radio5:r5,radio4:arrived?seg(u,5,5.6):0,lift:-60});
+  if(u>2.2&&u<5&&!done){}
+  // 到着の合図
+  iwDocAt([[1030,262],[880,447]],seg(u,5.6,6.2),TEAL,'着いた');iwDocAt([[880,447],[745,455]],seg(u,6.2,6.7),TEAL,'付けかえて');
+  if(u>6.6&&u<6.9){ring(HO.tip5[0],HO.tip5[1],14+(u-6.6)*80,GREEN,1-(u-6.6)/.3)}
+  if(u>8.5&&u<9.4){const q=seg(u,8.5,9.4);ring(HO.tip4[0],HO.tip4[1],14+q*60,GOLD,1-q,4)}
+  if(u>8.5&&u<9.6)txt('カチッ',HO.tip4[0]-10,HO.tip4[1]-44,26,GOLD,{w:900,a:seg(u,8.5,8.7)*(1-seg(u,9.1,9.6))});
+  pill('出口は動かない。IPアドレスも同じ',640,525,CREAM,{a:seg(u,9.2,9.8),size:19,tc:CREAM});
+  pill('動いたのは、先っぽだけ',640,262,GOLD,{a:seg(u,9.8,10.4),size:19});
+  if(u>2.6&&u<5.2)pill('宛先は、まだ付けかえない',640,525,DIM,{a:seg(u,2.6,3.2)*(1-seg(u,4.6,5.2)),size:19,tc:INK})},'tense');
+cap(.4,5.2,'次に、端末が4Gの基地局へ移る。');cap(5.5,12.2,'着いてから、下りの宛先だけを付けかえる。出口は、動かない。');ev(1,'whoosh');ev(5.6,'ping');ev(6.8,'drop');ev(8.6,'click');ev(8.7,'ok');
+
+// ===== 8 4G から 5G へ戻る =====
+function iwName(px,py,a=1){rr(px-72,py-26,144,52,10,{fill:CREAM,stroke:GREEN,lw:3.5,a,glow:GREEN,blur:12});txt('名札',px-26,py+1,22,'#1B2029',{w:900,a});circ(px+36,py,17,GOLD,{a,glow:GOLD,blur:10});txt('4G',px+36,py+1,15,'#1B2029',{w:900,a})}
+scene(12.5,'4G から 5G へ：戻りの移動',TAGI,(u,d,t)=>{
+  const k=ease(seg(u,1,3.2)),carX=950-k*620,wake=seg(u,3,3.4),sk=seg(u,9.4,10.8),idle=u<3.1;
+  const gone=u>10.8;
+  iwHO(u,t,{carX,plug:1-sk,sgw:1,sgwSolid:1,idle,flow:u>11?'5':'',radio5:carX<580?seg(u,2.2,3):0,radio4:0,lift:-60});
+  pill('眠っている端末（アイドル中）',640,525,DIM,{a:seg(u,.3,.8)*(1-seg(u,1.4,1.9)),size:19,tc:INK});
+  // 名札が車から AMF へ
+  const NP=[[carX+6,560],[HO.AMF[0],HO.AMF[1]+40]];const nk=seg(u,3.4,5);if(nk>0&&nk<1){const q=along(NP,ease(nk));iwName(q[0],q[1])}
+  if(nk>=1&&u<9){iwName(HO.AMF[0]+0,HO.AMF[1]+68,1);}
+  pill('一時的な名札（GUTI）',640,262,CREAM,{a:seg(u,3.6,4.2)*(1-seg(u,4.8,5.1)),size:19,tc:CREAM});
+  // 印から元の係を探す
+  const sc=seg(u,5,6);if(sc>0){line(355,225,355+570*sc,225,GOLD,5,{glow:GOLD,a:.9*(1-seg(u,6.6,7))});}
+  pill('4Gの印から、元の係を探す',640,262,GOLD,{a:seg(u,5.2,5.8)*(1-seg(u,7,7.4)),size:19});
+  iwDocAt([[355,225],[925,225]],seg(u,6.9,8.2),TEAL,'引き継ぎ書を');iwDocAt([[925,225],[355,225]],seg(u,8.4,9.8),GREEN,'どうぞ');
+  pill('出口は動かない。セッションも引き継ぐ',640,525,CREAM,{a:seg(u,10.6,11.2),size:19,tc:CREAM});
+  if(wake>0&&wake<1)ring(carX+6,585,20+wake*60,GOLD,1-wake)},'cool');
+cap(.4,4.6,'4Gから5Gへ戻るとき。眠っていた端末が、4Gの印つきの名札を見せる。');cap(5,9.2,'5Gの係は、その印から元の4Gの係を探し、N26で引き継ぎ書をもらう。');cap(9.6,12.2,'接続中の戻りも、形は行きと同じ。');ev(3,'wake');ev(3.6,'whoosh');ev(6.9,'whoosh');ev(8.4,'dn');ev(10.8,'click');
+
+// ===== 9 N26 あり／なし：つながらない時間 =====
+scene(12,'N26 の有無 ＝ 同じ移動でも、つながらない時間がちがう',TAGI,(u,d,t)=>{bgPlant(t);
+  const X0=100,X1=1180,XB=440,XG=840,cur=X0+(X1-X0)*seg(u,1.2,9.6),a=seg(u,.3,.9);
+  const LN=[{y:300,c:GREEN,n:'N26 あり',s:'網どうしで引き継ぐ'},{y:520,c:GOLD,n:'N26 なし',s:'端末が自分で登録し直す'}];
+  line(XB,250,XB,598,DIM,2,{dash:[5,6],a});txt('世代の境目',XB,610,15,DIM,{w:700,a});
+  LN.forEach((L,i)=>{const y=L.y;txt(L.n,60,y-84,26,L.c,{al:'left',w:900,a});txt(L.s,60+tw(L.n,26,900)+16,y-82,17,DIM,{al:'left',w:700,a});
+    rr(X0,y-13,X1-X0,26,13,{fill:'rgba(147,160,181,.06)',stroke:'rgba(147,160,181,.25)',lw:1.5,a});
+    const bar=(x1,x2,col)=>{if(x2>x1)rr(x1,y-13,x2-x1,26,13,{fill:col,a:.85,glow:col,blur:8})};
+    if(i===0)bar(X0,Math.min(cur,X1),BLUE);
+    else{bar(X0,Math.min(cur,XB),BLUE);if(cur>XB)rr(XB,y-13,Math.min(cur,XG)-XB,26,13,{stroke:RED,lw:2.5,dash:[7,7],a:.9});if(cur>XG)bar(XG,Math.min(cur,X1),BLUE)}
+    circ(Math.min(cur,X1),y,9,'#fff',{glow:L.c,blur:16,a});
+    iwTag(190,y-38,'IPアドレス',CREAM,a,{size:18});
+    txt('つながらない時間',60,y+62,18,DIM,{al:'left',w:700,a});rr(250,y+53,400,18,6,{stroke:DIM,lw:1.5,a});
+    if(i===1){const w=clamp(cur-XB,0,XG-XB);if(w>0)rr(250,y+53,w,18,6,{fill:RED,a:.9})}
+    if(i===0)txt('切れないことを狙う',270,y+62,17,GREEN,{al:'left',w:900,a:seg(u,4.4,5)})});
+  // あり：引き継ぎ書が渡る
+  iwDocAt([[XB-40,246],[XB+90,246]],seg(u,3.7,4.8),TEAL,'引き継ぎ書');
+  // なし：自分で 3 段
+  const ST=[['つなぎ直す',510,4.2],['登録し直す',662,5.3],['同じ係に結ぶ',818,6.3]];
+  ST.forEach((s,i)=>{const q=seg(u,s[2],s[2]+.5);if(q>0){rr(s[1]-66,454,132,38,9,{fill:'rgba(8,16,30,.95)',stroke:GOLD,lw:2.5,a:q});txt(s[0],s[1],473,17,INK,{w:900,a:q});if(i<2)arrow(s[1]+68,473,s[1]+80,473,DIM,{a:q,lw:2.5,h:8})}});
+  if(u>9.2){for(let i=0;i<2;i++)iwTag(1060,LN[i].y-38,'IPアドレス',CREAM,seg(u,9.2,9.8),{size:18})}
+  pill('どちらも、IPアドレスは同じまま',640,640,GREEN,{a:seg(u,10,10.6),size:20});
+  iwNote(seg(u,.6,1.2),'長さは説明用のイメージ')},'road');
+cap(.4,5,'N26があれば、網どうしで引き継ぐ。切れないことを狙う移動になる。');cap(5.3,11,'なければ、端末が移った先で自分から登録し直す。動くが、断は長くなりやすい。');ev(3.7,'whoosh');ev(4.2,'tick');ev(5.3,'tick');ev(6.3,'tick');ev(10,'ok');
+
+// ===== 10 切り分け：どこで止まったか =====
+scene(12,'トレースの見どころ ＝ どこで止まったか',TAGI,(u,d,t)=>{bgPlant(t);
+  const X=[240,640,1040],Y=360,a=seg(u,.2,.8);
+  const LB=[['N26 に','依頼が出たか'],['返事は','成功だったか'],['下りの宛先が','S-GW に変わったか']];
+  const T=[[1,2.4],[3.9,5.9],[6.6,9]];const HT=[['依頼が出ていない',['AMF が、移る先の MME を選べていない','または、N26 が配備されていない']],['失敗の返事が戻った',['セキュリティの引き継ぎ、または','番号札（EBI）のない道を疑う']],['移れたのに、下りが戻らない',['出口の下りの宛先が','S-GW に変わったかを見る']]];
+  const tr=u<3.8?0:(u<6.5?1:2),fin=u>9.6;
+  line(90,Y,1190,Y,'#2a3447',4,{a});
+  const stopX=[X[0]-62,X[1]-62,X[2]-62][tr],[t0,t1]=T[tr];const tk=ease(seg(u,t0,t1)),tx=lerp(100,stopX,tk);
+  X.forEach((px,j)=>{txt(LB[j][0],px,266,20,INK,{w:900,a});txt(LB[j][1],px,292,20,INK,{w:900,a});
+    let st=0;if(fin)st=1;else if(u>=t0-.1){if(j<tr)st=tx>px-70?1:0;else if(j===tr&&u>=t1)st=2}
+    iwLamp(px,Y,st,a)});
+  {const q=a;iwDoc(X[0],448,TEAL,q);line(X[0]-90,448,X[0]-32,448,TEAL,2.5,{a:q,dash:[3,6]});line(X[0]+32,448,X[0]+90,448,TEAL,2.5,{a:q,dash:[3,6]});txt('準備の依頼書',X[0],492,17,DIM,{w:700,a:q});
+   iwDoc(X[1],448,GREEN,q);check(X[1]+36,436,16,GREEN,q);txt('返事の書類',X[1],492,17,DIM,{w:700,a:q});
+   line(X[2]-90,448,X[2]-12,448,GOLD,5,{a:q});circ(X[2]-12,448,11,GOLD,{a:q,glow:GOLD});rr(X[2]+14,428,58,40,8,{fill:'rgba(8,16,30,.95)',stroke:GOLD,lw:2.5,a:q});txt('S-GW',X[2]+43,449,14,INK,{w:900,a:q});txt('下りの宛先（管の先っぽ）',X[2],492,17,DIM,{w:700,a:q})}
+  // 手順の駒
+  if(!fin&&u>=t0-.1){const al=seg(u,t0-.1,t0+.2);rr(tx-24,Y-16,48,32,8,{fill:TEAL,a:al,glow:TEAL,blur:14});txt('手順',tx,Y+1,15,'#1B2029',{w:900,a:al})}
+  // 疑う先のカード
+  if(!fin){const ar=seg(u,t1,t1+.5)*(1-seg(u,(tr<2?T[tr+1][0]:99)-.3,(tr<2?T[tr+1][0]:99)));if(ar>0){rr(140,520,1000,160,16,{fill:'rgba(8,16,30,.95)',stroke:RED,lw:3,a:ar,glow:RED,blur:14});txt(HT[tr][0],640,562,30,RED,{w:900,a:ar});txt(HT[tr][1][0],640,616,23,INK,{w:700,a:ar});txt(HT[tr][1][1],640,650,23,INK,{w:700,a:ar})}}
+  if(fin){pill('移った直後の TAU（4Gの登録の更新）は、正常',640,575,GREEN,{a:seg(u,9.8,10.4),size:21});pill('SMF＋PGW-C は、4G側と5G側の両方のログに出る',640,645,TEAL,{a:seg(u,10.8,11.4),size:19})}},'tense');
+cap(.4,3.6,'手順がどこで止まったかで、疑う先が決まる。');cap(3.9,9.2,'依頼が出ない。返事が失敗。下りが戻らない。それぞれ、疑う場所が違う。');cap(9.6,11.8,'移った直後のTAUは、正常だ。');ev(2.4,'no');ev(5.9,'no');ev(9,'no');ev(9.8,'ok');
+
+// ===== 11 終 =====
+scene(10,'',TAGI,(u,d,t)=>{endcard(u,t,'出口は動かさず、名前だけを付けかえる。','4Gと5Gを行き来する：つながったまま、世代をまたぐ')},'bright');
+cap(.8,6.5,'4Gでは、係どうしがS10で引き継ぐ。N26は、その世代またぎ版だ。');ev(2,'big');
+
+});
+LONG.close();
+
+const DUR=_T;window.DUR=DUR;CH.sort((a,b)=>a[0]-b[0]);
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1],u=t-s[0],d=s[1]-s[0];x.save();s[2](u,d,t);x.restore();
+  if(s[4])txt(s[4][0],W-56,40,14,s[4][1],{al:'right',w:700,a:.75});
+  const DOM=window.DOMUI;if(DOM){DOM.h.textContent=s[3]||' ';}
+  const f=window.HOLD?0:1-fade(u,d);if(f>0){x.fillStyle=`rgba(0,0,0,${f})`;x.fillRect(0,0,W,H)}}
+window.render=render;window.SCENES=SC.map(s=>[s[0],s[1],s[5]||0]);window.SCT=SC.map(s=>s[3]||'');window.SEGS=SEG;
+
+</script>
+<script>
+window.SND=(function(){
+const S={on:true,vo:true,ctx:null,pad:null,jv:null,rate:1};
+function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{S.ctx=new C()}catch(e){return null}S.master=S.ctx.createGain();S.master.gain.value=S.on?.9:0;S.master.connect(S.ctx.destination)}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
+function tone(f,dur,o={}){const c=S.ctx;if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol||.12;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);os.connect(g);g.connect(S.master);os.start(t0);os.stop(t0+dur+.05)}
+let nb=null;function noise(dur,f1,f2,vol,at=0){const c=S.ctx;if(!c)return;if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t0=c.currentTime+at,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f);f.connect(g);g.connect(S.master);src.start(t0);src.stop(t0+dur+.05)}
+const FX={
+ tick(){tone(1400,.05,{type:'square',vol:.03})},
+ buzz(){tone(110,.9,{type:'sawtooth',vol:.03});tone(220,.9,{type:'sawtooth',vol:.02})},
+ ding(){tone(1568,.9,{vol:.1});tone(2349,.7,{vol:.05})},
+ ok(){[659,880,1319].forEach((f,i)=>tone(f,.5,{at:i*.09,vol:.1}))},
+ big(){[523,659,784,1047].forEach((f,i)=>tone(f,.9,{at:i*.1,vol:.11,type:'triangle'}))},
+ thud(){tone(140,.25,{to:45,vol:.3});noise(.12,900,200,.12)},
+ press(){tone(190,.09,{to:80,vol:.14});noise(.05,3000,1500,.05)},
+ click(){noise(.04,4000,2500,.12);tone(900,.05,{vol:.05,at:.03})},
+ whoosh(){noise(.7,300,2600,.12)},
+ down(){noise(1.6,2600,200,.1);tone(900,1.6,{to:160,vol:.04})},
+ up(){tone(523,.14,{vol:.08});tone(784,.2,{vol:.08,at:.1})},
+ dn(){tone(784,.14,{vol:.08});tone(523,.2,{vol:.08,at:.1})},
+ blip(){tone(1175,.08,{vol:.06,type:'triangle'})},
+ ping(){tone(1760,.5,{vol:.035})},
+ start(){tone(70,.9,{to:140,type:'sawtooth',vol:.06});noise(.9,200,900,.05)},
+ wake(){[440,554,659,880].forEach((f,i)=>tone(f,.35,{at:i*.07,vol:.1,type:'triangle'}))},
+ alarm(){for(let i=0;i<4;i++){tone(988,.2,{at:i*.5,type:'square',vol:.07});tone(740,.2,{at:i*.5+.25,type:'square',vol:.07})}},
+ drop(){tone(440,.7,{to:180,vol:.1,type:'triangle'})},
+ no(){tone(220,.18,{type:'square',vol:.07});tone(165,.3,{type:'square',vol:.07,at:.18})}
+};
+function chord(t){let c=CH[0];for(const q of CH)if(t>=q[0])c=q;return c||[0,[130.8,196,329.6,392],'']}
+function padOn(t){const c=S.ctx;if(!c||S.pad)return;const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.05,c.currentTime+1.2);const os=chord(t)[1].map((fr,i)=>{const o=c.createOscillator();o.type=i%2?'sine':'triangle';o.frequency.value=fr;o.detune.value=(i-1.5)*5;o.connect(f);o.start();return o});f.connect(g);g.connect(S.master);S.pad={g,os}}
+function padOff(){const c=S.ctx,p=S.pad;if(!c||!p)return;S.pad=null;p.g.gain.cancelScheduledValues(c.currentTime);p.g.gain.setTargetAtTime(.0001,c.currentTime,.08);p.os.forEach(o=>o.stop(c.currentTime+.6))}
+const SAY=(window.SAYX||[]).concat([['VoLTE','ボルテ'],['eSIM','イーシム'],['eUICC','イーユーアイシーシー'],['MQTT','エムキューティーティー'],['SMS','エスエムエス'],['LTE','エルティーイー'],['IMS','アイエムエス'],['MNO','エムエヌオー'],['CMP','シーエムピー'],['APN','エーピーエヌ'],['DNS','ディーエヌエス'],['IP','アイピー'],['4G','フォージー'],['5G','ファイブジー'],['3G','スリージー'],['Ki','ケーアイ'],['「',''],['」','']]);
+const syn=window.speechSynthesis;
+function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
+if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
+function speak(txt,say){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of (say&&say.length?say.concat(SAY):SAY))s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=Math.max(.8,Math.min(2,1.15*S.rate));u.volume=1;syn.speak(u)}catch(e){}}
+function hush(){try{syn&&syn.cancel()}catch(e){}}
+let acc=0,ms=0;
+function arp(t){const cur=chord(t),ch=cur[1];if(cur[2]==='pulse'){if(ms%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][ms%8]]*2;if(ms%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+function beat(d,t){acc+=Math.max(0,Math.min(d,.25));while(acc>=.5){acc-=.5;ms++;arp(t)}}
+return {S,hasVoice:()=>!!syn,
+ start(t){ac();if(syn){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}voices()}padOn(t);acc=0;ms=Math.floor(t*2)},
+ stop(){padOff();hush()},seek(){hush()},
+ frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
+  for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
+  beat(t-pt,t);
+  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2],cp[3])},
+ bgm(dt,t){if(S.ctx)beat(dt,t)},// 場面末の保持中：絵の時間は止まるが、BGM（アルペジオ・パルス）は進め続ける
+ setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
+ setVo(v){S.vo=v;if(!v)hush()},
+ setRate(r){S.rate=r}};
+})();
+
+</script>
+<script>
+(function(){const D=window.DUR,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
+const pb=document.getElementById('pbar'),vst=document.getElementById('vst');pb.setAttribute('aria-valuemax',Math.round(D));
+let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
+let ct=0;
+function show(){fit();ct=!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01);render(ct);capUI(ct);bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t));if(window.PX)PX.tick(t,playing)}
+// 場面の終わりの保持：再生が自然に場面の終わりへ着いたとき、絵を止めて秒数と字幕の一覧を出す（最後の場面は止めない）
+const HK='ttj-film-hold2',capEl=document.getElementById('cap');let HS=5,hd=null,fp=-1;
+try{const r=localStorage.getItem(HK);if(r==='5'||r==='0'||r==='10')HS=+r}catch(e){}
+const hl=document.createElement('div');hl.className='hl';
+hl.innerHTML='<div class="hbot"><button class="hcd" id="hcd" type="button" hidden><span>次へ ▶</span><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="ar" cx="18" cy="18" r="15"/></svg><b></b></button></div>';
+st.appendChild(hl);hl.insertBefore(capEl,hl.firstChild);// 字幕（#cap）は絵の上端に重ねる
+function fit(){if(st.classList.contains('fsx')){if(hl.getAttribute('style'))hl.removeAttribute('style');return}const r=cv.getBoundingClientRect(),q=st.getBoundingClientRect(),w=Math.min(r.width,r.height*16/9);if(!w)return;hl.style.cssText='left:'+(r.left-q.left+(r.width-w)/2).toFixed(1)+'px;top:'+(r.top-q.top).toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+(w*9/16).toFixed(1)+'px'}
+addEventListener('resize',()=>{fit();cs.force=1;capUI(ct);holdUI()});
+const hbot=hl.querySelector('.hbot'),hcd=hbot.firstChild,har=hcd.querySelector('.ar'),hnum=hcd.querySelector('b');
+// 題字の場面（最初の場面、または字幕が1本もない場面）は保持しない
+const sceneCaps=i=>{const s=SCENES[i];return CAP.filter(c=>c[0]>=s[0]&&c[0]<s[1])};
+function holdAt(pt,nt){if(!HS||!window.SCENES)return 0;for(let i=0;i<SCENES.length-1;i++){const s=SCENES[i];if(pt>=s[0]&&pt<s[1])return i>0&&nt>=s[1]&&!s[2]&&sceneCaps(i).length?s[1]:0}return 0}
+function startHold(e){hd={e,l:HS,n:HS};window.HOLD=1;hl.classList.add('hold');capUI(ct);holdUI();ui()}
+// 字幕：場面の最初から、その場面の字幕を全部「／」でつないで左上に出す。読み上げ中の1本だけ少し明るい
+const cs={si:-2,fs:null,w:0,force:1,caps:[],spans:[],box:null,cur:-2,user:0};
+function sceneAt(tt){const i=SCENES.findIndex(s=>tt>=s[0]&&tt<s[1]);return i<0?SCENES.length-1:i}
+function capUI(tt){
+  if(!window.SCENES)return;
+  const si=sceneAt(tt),fsx=st.classList.contains('fsx'),w=hl.clientWidth;
+  if(si!==cs.si||fsx!==cs.fs||w!==cs.w||cs.force){
+    cs.si=si;cs.fs=fsx;cs.w=w;cs.force=0;cs.cur=-2;cs.user=0;cs.caps=sceneCaps(si);cs.spans=[];cs.box=null;capEl.textContent='';capEl.style.fontSize=Math.max(5,Math.min(11,w*.0105)).toFixed(2)+'px';// 絵の中の小さい字（札の14px＝幅の1.1%）と同じ比率
+    if(cs.caps.length){const box=document.createElement('div');box.className='hlist';
+      cs.caps.forEach((c,i)=>{if(i){const m=document.createElement('i');m.textContent=' ／ ';box.appendChild(m)}const sp=document.createElement('span');sp.textContent=c[2];box.appendChild(sp);cs.spans.push(sp)});
+      ['pointerdown','wheel','touchstart'].forEach(k=>box.addEventListener(k,()=>{cs.user=1},{passive:true}));
+      capEl.appendChild(box);cs.box=box;box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
+  const cur=hd?-1:cs.caps.findIndex(c=>tt>=c[0]&&tt<c[1]);
+  if(cur!==cs.cur){cs.spans.forEach((sp,i)=>sp.classList.toggle('now',i===cur));cs.cur=cur;const b=cs.box;
+    if(cur>=0&&b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const sp=cs.spans[cur];b.scrollTop=Math.max(0,sp.offsetTop-parseFloat(getComputedStyle(b).lineHeight||0))}}}
+function holdUI(){
+  if(!hd){hcd.hidden=true;hl.classList.remove('hold');return}
+  const k=Math.ceil(hd.l);hcd.hidden=false;hnum.textContent=k;har.style.strokeDashoffset=(94.25*(1-Math.max(0,hd.l/hd.n))).toFixed(1);hcd.setAttribute('aria-label','次の場面へ（あと'+k+'秒）');
+  const b=cs.box;if(b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const q=Math.max(0,Math.min(1,(1-hd.l/hd.n-.1)/.75));b.scrollTop=q*(b.scrollHeight-b.clientHeight)}}
+function cancelHold(){hd=null;fp=-1;window.HOLD=0;holdUI()}
+function endHold(cut){if(!hd)return;const e=hd.e;hd=null;window.HOLD=0;holdUI();fp=t;t=e;if(cut)SND.seek();show();ui()}
+hcd.onclick=e=>{e.stopPropagation();endHold(true)};
+const hb=document.createElement('button');hb.id='hold';hb.type='button';vst.parentNode.insertBefore(hb,vst);
+function hbUI(){const v=HS?HS+'秒':'なし';hb.textContent='止め '+v;hb.dataset.v=HS;hb.setAttribute('aria-label','場面の終わりで画面を止める時間。いまは'+v+'。押すと切りかえ')}
+hb.onclick=()=>{HS=HS===5?10:HS===10?0:5;try{localStorage.setItem(HK,HS)}catch(e){}hbUI();if(hd&&!HS)endHold(true)};hbUI();
+function loop(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(hd){hd.l-=dt;if(hd.l>0){SND.bgm(dt,t);holdUI();requestAnimationFrame(loop);return}endHold(false)}
+  const dr=dt*(window.FRATE||1),pt=fp>=0?fp:t,e=fp>=0?0:holdAt(pt,t+dr);fp=-1;t+=dr;if(e)t=Math.max(pt,e-.02);SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}if(e)startHold(e);show();if(playing)requestAnimationFrame(loop)}
+function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing||!!hd;big.textContent=t>=D?'↻':'▶';big.classList.toggle('pz',!playing&&t>0&&t<D);if(window.PX)PX.ui(t,playing,!!hd)}
+function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
+pp.onclick=toggle;
+// 絵をタップ：1回で再生・一時停止。指で2回すばやく：左半分は3秒戻る、右半分は3秒進む
+const sk=document.getElementById('skip');let tapT=0,tapS=0,tapH=0,skH=0;
+function side(e){const r=st.getBoundingClientRect(),v=st.classList.contains('fsx')&&innerHeight>innerWidth;return (v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width)<.5?-1:1}
+function skip(d){cancelHold();t=Math.max(0,Math.min(D-.05,t+d*3));SND.seek();if(playing)SND.start(t);show();ui();sk.textContent=d<0?'◀◀ 3秒':'3秒 ▶▶';sk.className='skip on '+(d<0?'l':'r');clearTimeout(skH);skH=setTimeout(()=>sk.className='skip',600)}
+let lastTouch=-9999;
+function tap(e){if(e.pointerType!=='touch'&&e.pointerType!=='pen'){toggle();return}
+  lastTouch=performance.now();
+  const now=performance.now(),sd=side(e);
+  if(now-tapT<320&&sd===tapS){clearTimeout(tapH);tapT=0;skip(sd);return}
+  tapT=now;tapS=sd;clearTimeout(tapH);tapH=setTimeout(()=>{tapT=0;toggle()},330)}
+big.onclick=tap;cv.onclick=tap;
+// マウスのダブルクリック：1回目で絵の上に #big が出て宛先が変わるので、絵ではなく stage 全体で受ける。2回のクリックで再生状態は元に戻っているので、送り戻しだけ行う
+st.addEventListener('dblclick',e=>{if(performance.now()-lastTouch<1200||e.target.closest('.hcd,.hlist,.pbar,.fsclose'))return;skip(side(e))});
+
+bar.oninput=()=>{cancelHold();t=+bar.value;SND.seek();show();ui()};
+function pseek(e){const r=pb.getBoundingClientRect(),v=st.classList.contains('fsx')&&r.height>r.width;let k=v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;k=Math.max(0,Math.min(1,k));cancelHold();t=k*D;SND.seek();show();ui()}
+let pdn=false;pb.addEventListener('pointerdown',e=>{pdn=true;pb.classList.add('on');try{pb.setPointerCapture(e.pointerId)}catch(_){}pseek(e);e.preventDefault();e.stopPropagation()});
+pb.addEventListener('pointermove',e=>{if(pdn){pseek(e);e.preventDefault()}});
+const pup=e=>{if(pdn){pdn=false;setTimeout(()=>pb.classList.remove('on'),900)}};pb.addEventListener('pointerup',pup);pb.addEventListener('pointercancel',pup);pb.addEventListener('click',e=>e.stopPropagation());
+const snd=document.getElementById('snd'),vo=document.getElementById('vo');
+snd.onclick=()=>{const v=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',v);snd.textContent=v?'♪ 音 ON':'♪ 音 OFF';SND.setOn(v)};
+vo.onclick=()=>{const v=vo.getAttribute('aria-pressed')!=='true';vo.setAttribute('aria-pressed',v);vo.textContent=v?'読み上げ ON':'読み上げ OFF';SND.setVo(v)};
+if(!SND.hasVoice()){vo.disabled=true;vo.setAttribute('aria-pressed','false');vo.textContent='読み上げ 不可';vst.textContent='この画面では端末の読み上げが使えません'}
+// 全画面：絵と × と下端の細い進行バーだけ（操作の行は絵の下に残り、全画面の幕に隠れる）
+function setFs(v){if(v===st.classList.contains('fsx'))return;
+  st.classList.toggle('fsx',v);document.documentElement.style.overflow=v?'hidden':'';cs.force=1;holdUI();show()}
+function fsToggle(){const v=!st.classList.contains('fsx');setFs(v);try{if(v){if(st.requestFullscreen)st.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.getElementById('fs').onclick=document.documentElement.classList.contains('embed')?()=>{try{window.open(location.pathname,'_blank')}catch(e){}}:fsToggle;document.getElementById('fsx').onclick=fsToggle;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.classList.contains('fsx'))setFs(false)});
+document.addEventListener('keydown',e=>{const tg=e.target.tagName,m=e.ctrlKey||e.altKey||e.metaKey;
+  if(tg!=='INPUT'&&tg!=='BUTTON'&&e.code==='Space'){e.preventDefault();toggle();return}
+  if(m||tg==='INPUT'||tg==='TEXTAREA')return;
+  if(e.key==='ArrowLeft'){e.preventDefault();skip(-1)}
+  else if(e.key==='ArrowRight'){e.preventDefault();if(hd)endHold(true);else skip(1)}
+  else if(e.key==='Enter'&&hd){e.preventDefault();endHold(true)}
+  else if(e.key==='Escape'&&st.classList.contains('fsx')&&!document.fullscreenElement)setFs(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;SND.stop();ui()}});
+// 追加の操作（速さ・場面の一覧・見た印。player-x.js）が使う入口
+window.PLAYER={D,hbot,get t(){return t},get playing(){return playing},toggle,seek(v,play){cancelHold();t=Math.max(0,Math.min(D-.05,v));SND.seek();if(play&&!playing)toggle();else{if(playing)SND.start(t);show();ui()}}};
+t=reduce?3:0;show();ui();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);
+})();
+
+</script>
+<script>
+// 追加の操作：再生の速さ、場面の一覧（ロング版は作品の一覧も）、見た印と「つづきから」、終わったあとの「次は」。
+// player.js の window.PLAYER と、ページが渡す window.FILMX（{id,next:[href,題],long,room}）を使う。
+(function(){const P=window.PLAYER,X=window.FILMX||{},emb=document.documentElement.classList.contains('embed');if(!P)return;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// ---- 速さ
+const RK='ttj-film-rate',RS=[1,1.25,1.5,.75];let ri=0;try{const r=+localStorage.getItem(RK);if(RS.indexOf(r)>0)ri=RS.indexOf(r)}catch(e){}
+const vst=document.getElementById('vst'),sp=document.createElement('button');sp.id='spd';sp.type='button';vst.parentNode.insertBefore(sp,vst);
+function rate(){const r=RS[ri];window.FRATE=r;SND.setRate(r);sp.textContent='速さ '+(r===1?'1.0':r)+'×';sp.dataset.v=r;sp.setAttribute('aria-label','再生の速さ。いまは'+r+'倍。押すと切りかえ')}
+sp.onclick=()=>{ri=(ri+1)%RS.length;try{localStorage.setItem(RK,RS[ri])}catch(e){}rate()};rate();
+// ---- 見た印（この端末の中だけに保存）
+const SK='ttj-films-seen',LK='ttj-films-last';
+function seen(id){if(!id)return;const o=get(SK)||{};if(!o[id]){o[id]=1;put(SK,o)}}
+// ---- 場面の一覧（ロング版は、作品の一覧の中に場面を入れる）
+const xl=document.getElementById('xl'),SEGS=(window.SEGS||[]),long=SEGS.length>0;let rows=[],frows=[];
+if(xl&&!emb&&window.SCENES){
+  const lab=i=>SCT[i]||(i===0?'題':i===SCENES.length-1?'しめ':'—');
+  const mk=(i)=>{const b=document.createElement('button');b.type='button';b.className='xs';b.innerHTML='<b>'+fmt(SCENES[i][0])+'</b><span></span>';b.lastChild.textContent=lab(i);b.onclick=()=>P.seek(SCENES[i][0]+.02,true);rows[i]=b;const li=document.createElement('li');li.appendChild(b);return li};
+  const d=document.createElement('details');d.className='scl';const sm=document.createElement('summary');d.appendChild(sm);
+  if(long){sm.textContent='作品と場面の一覧（'+SEGS.length+' 本）';d.open=true;const ol=document.createElement('ol');ol.className='segs';
+    SEGS.forEach((g,k)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='xf';b.innerHTML='<i>'+(k+1)+'</i><span></span><b>'+fmt(g[0])+'</b>';b.children[1].textContent=g[3];b.onclick=()=>P.seek(g[0]+.02,true);li.appendChild(b);
+      const o2=document.createElement('ol');SCENES.forEach((s,i)=>{if(s[0]>=g[4]-.001&&s[0]<g[1]-.001&&SCT[i])o2.appendChild(mk(i))});li.appendChild(o2);ol.appendChild(li);frows[k]=li});
+    d.appendChild(ol)}
+  else{sm.textContent='場面の一覧（'+SCENES.length+' 場面）';const ol=document.createElement('ol');SCENES.forEach((s,i)=>ol.appendChild(mk(i)));d.appendChild(ol)}
+  xl.appendChild(d);
+  if(long){const nav=document.createElement('div');nav.className='xnav';nav.innerHTML='<button type="button" id="xprev" aria-label="前の作品へ">⏮ 前の作品</button><button type="button" id="xnext" aria-label="次の作品へ">次の作品 ⏭</button>';xl.insertBefore(nav,d);
+    const cur=()=>{let k=SEGS.findIndex(g=>P.t<g[1]);return k<0?SEGS.length-1:k};
+    nav.firstChild.onclick=()=>{const k=cur();P.seek(SEGS[P.t-SEGS[k][0]>4?k:Math.max(0,k-1)][0]+.02,true)};nav.lastChild.onclick=()=>{const k=cur();if(k<SEGS.length-1)P.seek(SEGS[k+1][0]+.02,true)}}}
+// ---- 終わったあとの「次は」（絵の右下。埋めこみでは出さない）
+let nx=null;if(X.next&&!emb&&P.hbot){nx=document.createElement('a');nx.className='nx';nx.href=X.next[0];nx.hidden=true;nx.textContent='次は ▶ '+X.next[1];nx.addEventListener('click',e=>e.stopPropagation());P.hbot.appendChild(nx)}
+// ---- つづきから（ロング版。前に見た位置が残っていれば、最初の画面に出す）
+let rs=null;if(long&&!emb&&P.hbot){const L=get(LK);if(L&&L.id===X.id&&L.t>8&&L.t<P.D-12){rs=document.createElement('button');rs.type='button';rs.className='nx rs';rs.textContent='つづきから（'+fmt(L.t)+'）▶';rs.onclick=e=>{e.stopPropagation();rs.hidden=true;P.seek(L.t,true)};P.hbot.appendChild(rs)}}
+// ---- ロング版：「#作品の名前」で開いたら、その作品の頭から
+if(long&&location.hash.length>1){const g=SEGS.find(g=>g[2]===decodeURIComponent(location.hash.slice(1)));if(g)setTimeout(()=>P.seek(g[0]+.02,false),0)}
+let ci=-1,ck=-1,pt=0,lastSave=0;
+window.PX={tick(t,playing){
+    if(rows.length){let i=SCENES.findIndex(s=>t>=s[0]&&t<s[1]);if(i<0)i=SCENES.length-1;if(i!==ci){if(rows[ci])rows[ci].classList.remove('cur');if(rows[i])rows[i].classList.add('cur');ci=i}}
+    if(long){let k=SEGS.findIndex(g=>t<g[1]);if(k<0)k=SEGS.length-1;if(k!==ck){if(frows[ck])frows[ck].classList.remove('cur');if(frows[k])frows[k].classList.add('cur');ck=k}
+      if(playing)for(const g of SEGS)if(pt<g[1]-1&&t>=g[1]-1&&t-pt<1.5)seen(g[2])}
+    else if(playing&&X.id){const e=SCENES[SCENES.length-1][0];if(pt<e&&t>=e&&t-pt<1.5)seen(X.id)}   // 1 本の作品：しめの場面まで来たら「見た」
+    if(playing&&rs)rs.hidden=true;
+    const now=Date.now();if(playing&&now-lastSave>5000&&X.id){lastSave=now;put(LK,{id:X.id,t:Math.round(t),at:now})}
+    pt=t},
+  ui(t,playing,hold){const end=t>=P.D-.01;if(end){if(!long)seen(X.id);if(X.id)put(LK,{id:X.id,t:0,at:Date.now(),done:1})}
+    else if(!playing&&X.id&&t>3)put(LK,{id:X.id,t:Math.round(t),at:Date.now()});
+    if(nx)nx.hidden=!end}};
+PX.tick(P.t,false);
+})();
+
+</script>
+<script defer src="../analytics.js"></script>
+</body></html>
