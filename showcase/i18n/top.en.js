@@ -1,5 +1,9 @@
 /* TTJ showcase top page: Japanese -> English table (loaded only when English is chosen). Keys are the normalized innerHTML / text of the Japanese page. */
 window.TTJ_I18N = {
+"▶ 短期金利先物": "▶ Short-Term Interest Rate Futures",
+"▶ 国債先物": "▶ Government Bond Futures",
+"▶ マッチングエンジン": "▶ The Matching Engine",
+"▶ 証拠金と値洗い": "▶ Margin and Mark-to-Market",
 "▶ デュレーションとコンベクシティ": "▶ Duration and Convexity",
 "▶ レポ取引": "▶ Repo Transactions",
 "▶ イールドカーブ": "▶ The Yield Curve",
