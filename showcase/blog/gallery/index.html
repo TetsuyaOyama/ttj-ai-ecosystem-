@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>画廊 ― ブログの絵たち | TTJ Showcase</title>
+<meta name="description" content="ブログ記事のために描かれた絵のコレクション。ヒーロー絵（ゴーギャン風）ともう一枚、画風違いの追加絵を、記事ごとに展示します。">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--ink:#e9eff8;--mut:#9db2cc;--line:#2b3644;--acc:#e8b64c}
+body[data-theme="light"]{--bg:#f6f3ec;--card:#fffdf7;--ink:#1c2733;--mut:#5a6a7d;--line:#ddd5c2;--acc:#a87b1e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+.langbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.langbar button{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:3px 12px;cursor:pointer;font-size:.8rem}
+.langbar button.on{color:var(--acc);border-color:var(--acc)}
+body[data-lang="ja"] .en{display:none}
+body[data-lang="en"] .ja{display:none}
+h1{font-size:1.7rem;margin:.2em 0 .1em}
+.lead{color:var(--mut);margin:.2em 0 1.6em}
+section.art{border-top:1px solid var(--line);padding:22px 0 8px}
+section.art h2{font-size:1.02rem;margin:0 0 12px;font-weight:600}
+section.art h2 a{color:var(--ink);text-decoration:none}
+section.art h2 a:hover{color:var(--acc)}
+.bnum{display:inline-block;background:var(--acc);color:#14100a;border-radius:6px;padding:0 8px;font-size:.78rem;font-weight:700;margin-right:6px;vertical-align:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure.hero{grid-column:1/-1}
+figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+figcaption{padding:7px 12px;font-size:.8rem;color:var(--mut)}
+.backlink{display:inline-block;margin-top:28px;color:var(--acc);text-decoration:none}
+.view-counter{color:var(--mut);font-size:.8rem}
+footer{margin-top:36px;color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body data-theme="dark" data-lang="ja">
+<div class="wrap">
+<div class="langbar"><button id="btn-ja" class="on">日本語</button><button id="btn-en">English</button><button id="btn-theme">🌙/☀️</button></div>
+<h1><span class="ja">画廊 ― ブログの絵たち</span><span class="en">Gallery — The Blog's Artworks</span></h1>
+<p class="lead"><span class="ja">記事のために描かれた絵のコレクションです。ヒーロー絵はゴーギャン風の厚塗りで統一し、記事の後半には「もう一枚」と、写実・浮世絵・ピクセルアートなど画風違いの追加絵を飾っています。新しい絵から順に並べました（001〜053、順次追加中）。気に入った絵の記事タイトルから、そのまま記事へどうぞ。</span><span class="en">A collection of artworks painted for the blog. Hero pieces share a Gauguin-style impasto look; each article also carries a second artwork, plus an extra in a rotating style — photoreal, ukiyo-e, pixel art and more. Newest first (001–053, growing). Tap an article title to read it.</span></p>
+<section class="art" id="art-053">
+<h2><span class="bnum">Blog 053</span> <a href="../de-facto-pnp/">AIは「事実上のP=NP」を連れてきたのか？――モーツァルトになれる世界と、直せない台所の水漏れ</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../de-facto-pnp/img/hero-art.webp" alt="Blog 053 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../de-facto-pnp/img/art-sub.webp" alt="Blog 053 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-052">
+<h2><span class="bnum">Blog 052</span> <a href="../gpt-62-cyber/">GPT-6.2 Cyber ― OpenAIが「最強のサイバーモデル」と一緒に、守る側へ最大2,500万ドル配った日</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../gpt-62-cyber/img/hero-art.webp" alt="Blog 052 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../gpt-62-cyber/img/art-sub.webp" alt="Blog 052 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure><figure><img loading="lazy" src="../gpt-62-cyber/img/art-extra.webp" alt="Blog 052 追加絵"><figcaption><span class="ja">イメージアート ― ピクセルアート</span><span class="en">Artwork — Pixel Art</span></figcaption></figure></div>
+</section><section class="art" id="art-051">
+<h2><span class="bnum">Blog 051</span> <a href="../cartilage-gerozyme/">「老化酵素」を止めたら、すり減った膝軟骨が生え直した ― 幹細胞なしで起きた再生と、人工関節不要への距離</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../cartilage-gerozyme/img/hero-art.webp" alt="Blog 051 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../cartilage-gerozyme/img/art-sub.webp" alt="Blog 051 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure><figure><img loading="lazy" src="../cartilage-gerozyme/img/art-extra.webp" alt="Blog 051 追加絵"><figcaption><span class="ja">イメージアート ― 浮世絵</span><span class="en">Artwork — Ukiyo-e</span></figcaption></figure></div>
+</section><section class="art" id="art-050">
+<h2><span class="bnum">Blog 050</span> <a href="../stripe-wfh-jobs/">新卒の仕事を奪ったのはAIか、在宅勤務か ― Stripeの経済学者が突きつけた「もう1人の容疑者」</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../stripe-wfh-jobs/img/hero-art.webp" alt="Blog 050 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../stripe-wfh-jobs/img/art-sub.webp" alt="Blog 050 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure><figure><img loading="lazy" src="../stripe-wfh-jobs/img/art-extra.webp" alt="Blog 050 追加絵"><figcaption><span class="ja">イメージアート ― 水彩</span><span class="en">Artwork — Watercolor</span></figcaption></figure></div>
+</section><section class="art" id="art-049">
+<h2><span class="bnum">Blog 049</span> <a href="../scaledown-cdm/">【厳選記事】全部の仕事に天才は要らない ― ScaleDownの「1タスク専用モデル」と、200倍・467倍という数字の正直な読み方</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../scaledown-cdm/img/hero-art.webp" alt="Blog 049 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../scaledown-cdm/img/art-sub.webp" alt="Blog 049 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure><figure><img loading="lazy" src="../scaledown-cdm/img/art-extra.webp" alt="Blog 049 追加絵"><figcaption><span class="ja">イメージアート ― デフォルメ</span><span class="en">Artwork — Chibi</span></figcaption></figure></div>
+</section><section class="art" id="art-048">
+<h2><span class="bnum">Blog 048</span> <a href="../grok-build-cursor/">Cursorが「Grok Build」になった日 ― 名前は消えてもハーネスは残る、SpaceX流・垂直統合の完成形</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../grok-build-cursor/img/hero-art.webp" alt="Blog 048 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../grok-build-cursor/img/art-sub.webp" alt="Blog 048 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure><figure><img loading="lazy" src="../grok-build-cursor/img/art-extra.webp" alt="Blog 048 追加絵"><figcaption><span class="ja">イメージアート ― 写実</span><span class="en">Artwork — Photoreal</span></figcaption></figure></div>
+</section><section class="art" id="art-047">
+<h2><span class="bnum">Blog 047</span> <a href="../kylon-self-driving-crm/">「Send」だけは人間が押す“自動運転CRM”――Kylonの介入率69%→13%は、優秀な新人が育った話なのか？</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../kylon-self-driving-crm/img/hero-art.webp" alt="Blog 047 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../kylon-self-driving-crm/img/art-sub.webp" alt="Blog 047 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure><figure><img loading="lazy" src="../kylon-self-driving-crm/img/art-extra.webp" alt="Blog 047 追加絵"><figcaption><span class="ja">イメージアート ― サイバーパンク</span><span class="en">Artwork — Cyberpunk</span></figcaption></figure></div>
+</section><section class="art" id="art-046">
+<h2><span class="bnum">Blog 046</span> <a href="../intentbench/">【厳選記事】「あなたの指示、勝手に直しておきました（ドヤ）」――AIの“おせっかい度”を測る『IntentBench』と、忠実さと安全性のトレードオフ</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../intentbench/img/hero-art.webp" alt="Blog 046 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../intentbench/img/art-sub.webp" alt="Blog 046 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-045">
+<h2><span class="bnum">Blog 045</span> <a href="../embo-cortex/">「食洗機の扉を閉められてもキレない」350億パラメータの聖人――Emboの巨大ロボット脳『Cortex』と、Dreamerの生みの親が選んだ「動画から学ぶ」道</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../embo-cortex/img/hero-art.webp" alt="Blog 045 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../embo-cortex/img/art-sub.webp" alt="Blog 045 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-044">
+<h2><span class="bnum">Blog 044</span> <a href="../digital-prostate-model/">全身の次は「前立腺だけ」をAI化？ 20万人超のデータで作られた『デジタル前立腺モデル（DPM）』がNature Biomedical Engineeringに載った話</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../digital-prostate-model/img/hero-art.webp" alt="Blog 044 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-043">
+<h2><span class="bnum">Blog 043</span> <a href="../hadwiger-covering/">「惑星を全部見るのに衛星は14機？ いや8機でいい」― 69年越しの幾何学予想と、13,725行のLean 4が突きつけた現実</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../hadwiger-covering/img/hero-art.webp" alt="Blog 043 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../hadwiger-covering/img/art-sub.webp" alt="Blog 043 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-042">
+<h2><span class="bnum">Blog 042</span> <a href="../halmos-agent-labs/">ペプチド知識ゼロのエンジニア、Codexに約50回プロンプトを投げて本物の抗菌ペプチドを合成する ― Halmos Labsが見せた「ラボ版OpenRouter」の現在地</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../halmos-agent-labs/img/hero-art.webp" alt="Blog 042 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../halmos-agent-labs/img/art-sub.webp" alt="Blog 042 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-041">
+<h2><span class="bnum">Blog 041</span> <a href="../colab-hidden-perk/">【厳選記事】月14,500円払ってチャットだけ？Google AIプランの"隠れ特典"Colabを掘ったら、VRAM 96GBと321Bモデルの沼だった</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../colab-hidden-perk/img/hero-art.webp" alt="Blog 041 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../colab-hidden-perk/img/art-sub.webp" alt="Blog 041 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-040">
+<h2><span class="bnum">Blog 040</span> <a href="../sakana-ai-fugu/">「GA」は本当だった。東京のAI企業Sakana AI、フグとナマズとカジキを従えて企業市場へ（ただし料金は時価）</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../sakana-ai-fugu/img/hero-art.webp" alt="Blog 040 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../sakana-ai-fugu/img/art-sub.webp" alt="Blog 040 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-039">
+<h2><span class="bnum">Blog 039</span> <a href="../neuroai-next-big-thing/">「NeuroAIこそ次の大物！！！」と叫ぶ怪しいX投稿を掘ってみたら、裏にBengioやLeCunらのガチ論文が埋まっていた件</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../neuroai-next-big-thing/img/hero-art.webp" alt="Blog 039 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../neuroai-next-big-thing/img/art-sub.webp" alt="Blog 039 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-038">
+<h2><span class="bnum">Blog 038</span> <a href="../isomorphic-drug-design/">77億ドル集めて臨床試験ゼロ。それでもIsomorphic Labsが「実世界で実験するな」と強気な理由</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../isomorphic-drug-design/img/hero-art.webp" alt="Blog 038 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../isomorphic-drug-design/img/art-sub.webp" alt="Blog 038 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-037">
+<h2><span class="bnum">Blog 037</span> <a href="../abundance-end-of-consumption/">「貯金は不要」と断言するマスク氏、時価総額の年2.5%を集めて配るアルトマン氏、そもそも消費を消すドボス氏 ― AI時代の“お金の終わり”会議</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../abundance-end-of-consumption/img/hero-art.webp" alt="Blog 037 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../abundance-end-of-consumption/img/art-sub.webp" alt="Blog 037 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-036">
+<h2><span class="bnum">Blog 036</span> <a href="../sugar-ration-cancer/">【厳選記事】「赤ちゃんに砂糖を与えない実験」は倫理的にNG。だから1953年のイギリス政府に代わりにやってもらいました</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../sugar-ration-cancer/img/hero-art.webp" alt="Blog 036 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../sugar-ration-cancer/img/art-sub.webp" alt="Blog 036 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-035">
+<h2><span class="bnum">Blog 035</span> <a href="../amazon-ergo/">「最新クローズドモデルには及ばないが、近い」――Amazon初のオープンウェイト『Ergo』は、626GBの質量で米国製AIの“穴”を埋めに来た</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../amazon-ergo/img/hero-art.webp" alt="Blog 035 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../amazon-ergo/img/art-sub.webp" alt="Blog 035 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-034">
+<h2><span class="bnum">Blog 034</span> <a href="../grok-bot-feature/">【ボツ予定】普段は爆睡、Slackが鳴ったら即起動。トークン消費94%削減を叩き出した『Grok Bot』のできること・できないこと</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../grok-bot-feature/img/hero-art.webp" alt="Blog 034 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../grok-bot-feature/img/art-sub.webp" alt="Blog 034 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-033">
+<h2><span class="bnum">Blog 033</span> <a href="../tensor-euclid/">OpenAIがGitHubに数学論文9本を突然投下。「距離でテンソルに値段を付けたら未解決問題がドミノ倒しになった」件（ただし査読前）</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../tensor-euclid/img/hero-art.webp" alt="Blog 033 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../tensor-euclid/img/art-sub.webp" alt="Blog 033 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-032">
+<h2><span class="bnum">Blog 032</span> <a href="../ai-security-mame/">生成AIは「知識豊富だが経験不足の新人」です。IPA×AISI『AI利用者のためのセキュリティ豆知識』を笑いながら読む</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../ai-security-mame/img/hero-art.webp" alt="Blog 032 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../ai-security-mame/img/art-sub.webp" alt="Blog 032 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-031">
+<h2><span class="bnum">Blog 031</span> <a href="../cellgemma-cancer/">「デカいモデルが偉い」時代、終了のお知らせ？ GPU 1枚でがん細胞を丸裸にするGoogle DeepMindの『CellGemma』がヤバい</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../cellgemma-cancer/img/hero-art.webp" alt="Blog 031 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../cellgemma-cancer/img/art-sub.webp" alt="Blog 031 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-030">
+<h2><span class="bnum">Blog 030</span> <a href="../be-more-ambitious/">【厳選記事】「もっと野心的になれ」とAnthropicのリードエンジニアに言われたので、とりあえずAIにMarkdownの表を作らせるのをやめた</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../be-more-ambitious/img/hero-art.webp" alt="Blog 030 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../be-more-ambitious/img/art-sub.webp" alt="Blog 030 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-029">
+<h2><span class="bnum">Blog 029</span> <a href="../cognitive-surrender/">【厳選記事】「LGTM」と打つ指だけが鍛えられていく</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../cognitive-surrender/img/hero-art.webp" alt="Blog 029 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../cognitive-surrender/img/art-sub.webp" alt="Blog 029 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-028">
+<h2><span class="bnum">Blog 028</span> <a href="../anti-vision/">【ボツ予定】新年の抱負はだいたい燃えるゴミ</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../anti-vision/img/hero-art.webp" alt="Blog 028 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../anti-vision/img/art-sub.webp" alt="Blog 028 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-027">
+<h2><span class="bnum">Blog 027</span> <a href="../free-ai-school/">AI会社が84時間かけて「うちの子の限界」を無料で教えてくれるらしい ― Claude Academyの正直すぎる太っ腹</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../free-ai-school/img/hero-art.webp" alt="Blog 027 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../free-ai-school/img/art-sub.webp" alt="Blog 027 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-026">
+<h2><span class="bnum">Blog 026</span> <a href="../antigravity-terms/">反重力に飛ばされたのはアカウントではなく誤解だった ― 378万回バズった騒動と、Googleが3日で書き換えた「規約の境界線」</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../antigravity-terms/img/hero-art.webp" alt="Blog 026 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../antigravity-terms/img/art-sub.webp" alt="Blog 026 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-025">
+<h2><span class="bnum">Blog 025</span> <a href="../code-review-spellcheck/">コードレビューは「門番」から「スペルチェック」になった</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../code-review-spellcheck/img/hero-art.webp" alt="Blog 025 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../code-review-spellcheck/img/art-sub.webp" alt="Blog 025 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-024">
+<h2><span class="bnum">Blog 024</span> <a href="../rsa-2048-rumor/">【特選記事】「何人かから聞いた」では世界は滅びない</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../rsa-2048-rumor/img/hero-art.webp" alt="Blog 024 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../rsa-2048-rumor/img/art-sub.webp" alt="Blog 024 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-023">
+<h2><span class="bnum">Blog 023</span> <a href="../neon-astra-orchestra/">部下が宇宙語を話すなら、通訳兼マネージャーを雇えばいい</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../neon-astra-orchestra/img/hero-art.webp" alt="Blog 023 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../neon-astra-orchestra/img/art-sub.webp" alt="Blog 023 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-022">
+<h2><span class="bnum">Blog 022</span> <a href="../claude-ship-crew/">PRを出した瞬間に始まる「小さな用事地獄」を終わらせる？ 3人のAI乗組員『Claude Ship』が優秀すぎる件（ただしノートPCは閉じるな）</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../claude-ship-crew/img/hero-art.webp" alt="Blog 022 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../claude-ship-crew/img/art-sub.webp" alt="Blog 022 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-021">
+<h2><span class="bnum">Blog 021</span> <a href="../cursor-grok-build/">さよならCursor、こんにちはGrok Build ― 約600億ドルの改名劇と、12月7日までに指が覚えるべき「@Build」</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../cursor-grok-build/img/hero-art.webp" alt="Blog 021 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../cursor-grok-build/img/art-sub.webp" alt="Blog 021 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-020">
+<h2><span class="bnum">Blog 020</span> <a href="../chatgpt-turns-four/">【ボツ予定】4歳で週12億人に頼られるAIと、急に「しつけ」を心配しだした生みの親 ― ChatGPT誕生4周年の現在地</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../chatgpt-turns-four/img/hero-art.webp" alt="Blog 020 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../chatgpt-turns-four/img/art-sub.webp" alt="Blog 020 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-019">
+<h2><span class="bnum">Blog 019</span> <a href="../agent-army/">【厳選記事】「気づけば社員よりAIの方が多かった」——参天製薬で起きた“人口逆転”と、1日61分を取り戻した現場のリアル</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../agent-army/img/hero-art.webp" alt="Blog 019 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../agent-army/img/art-sub.webp" alt="Blog 019 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-018">
+<h2><span class="bnum">Blog 018</span> <a href="../galactic-lattice/">【特選記事】「AIが暗号を破った！」とネットが震えた1週間</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../galactic-lattice/img/hero-art.webp" alt="Blog 018 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../galactic-lattice/img/art-sub.webp" alt="Blog 018 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-017">
+<h2><span class="bnum">Blog 017</span> <a href="../real-america-civ-map/">アメリカ合衆国を7時間・45,000行で『Civilization』に魔改造した男 ― 週のAIクォータが半分溶けてバトンタッチを宣言</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../real-america-civ-map/img/hero-art.webp" alt="Blog 017 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../real-america-civ-map/img/art-sub.webp" alt="Blog 017 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-016">
+<h2><span class="bnum">Blog 016</span> <a href="../codex-own-computer/">AI、ついに「マイPC」を持つ ― OpenAI「Codex Cloud」がブラウザとデスクトップを自力操作、格闘ゲームのテストプレイまで完遂</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../codex-own-computer/img/hero-art.webp" alt="Blog 016 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../codex-own-computer/img/art-sub.webp" alt="Blog 016 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-015">
+<h2><span class="bnum">Blog 015</span> <a href="../sakana-orchestra/">「フグ」が指揮を執り、「サワラ」がゼロから育つ？ ― 東京のAIスタートアップ・Sakana AIが放つ「一社依存からの脱出劇」</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../sakana-orchestra/img/hero-art.webp" alt="Blog 015 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../sakana-orchestra/img/art-sub.webp" alt="Blog 015 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-014">
+<h2><span class="bnum">Blog 014</span> <a href="../claude-18-steps/">「いい質問ですね！」を封印せよ。2,120万回表示の「Claude18の処方箋」を、編集部の実使用で品評する</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../claude-18-steps/img/hero-art.webp" alt="Blog 014 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../claude-18-steps/img/art-sub.webp" alt="Blog 014 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-013">
+<h2><span class="bnum">Blog 013</span> <a href="../neon-video-editing/">【厳選記事】「あっちはアニメ映画、こっちはパワポ」問題に終止符 ― Gemini 4 Neonの「動画の目」と「10本の手」</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../neon-video-editing/img/hero-art.webp" alt="Blog 013 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../neon-video-editing/img/art-sub.webp" alt="Blog 013 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-012">
+<h2><span class="bnum">Blog 012</span> <a href="../line-in-the-sand/">AIがAIを育てる時代に「ちょっと待って、14日間だけ冷静になろう」と言い出した大人たち</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../line-in-the-sand/img/hero-art.webp" alt="Blog 012 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../line-in-the-sand/img/art-sub.webp" alt="Blog 012 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-011">
+<h2><span class="bnum">Blog 011</span> <a href="../two-rivers-limits/">「加速が大好き、でも人間の方がもっと好き」 ― アクセル全開のOpenAIが、ついにAIの賢さに“リミッター”を提案した日</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../two-rivers-limits/img/hero-art.webp" alt="Blog 011 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../two-rivers-limits/img/art-sub.webp" alt="Blog 011 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-010">
+<h2><span class="bnum">Blog 010</span> <a href="../rsi-engine/">英国が「砂に線を引く」横で、Google DeepMindはもうAIに実験を任せていた ― 『再帰的自己改善』という名の、ちょっと怖い業務効率化</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../rsi-engine/img/hero-art.webp" alt="Blog 010 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../rsi-engine/img/art-sub.webp" alt="Blog 010 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-009">
+<h2><span class="bnum">Blog 009</span> <a href="../three-worlds-pnp/">「知りたいし、知りたくない」 ― GPU設計者が語るP=NPの3つの世界と、結局消えてくれない「熱」の話</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../three-worlds-pnp/img/hero-art.webp" alt="Blog 009 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../three-worlds-pnp/img/art-sub.webp" alt="Blog 009 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-008">
+<h2><span class="bnum">Blog 008</span> <a href="../p-vs-np/">数独は解けない。でも答え合わせは1秒</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../p-vs-np/img/hero-art.webp" alt="Blog 008 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../p-vs-np/img/art-sub.webp" alt="Blog 008 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-007">
+<h2><span class="bnum">Blog 007</span> <a href="../detour-craft/">「403？ 混雑制限？ 上等だ」 ― AIと人間が“逆再生・蝋人形・自宅PC”で壁をすり抜けた制作現場の記録</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../detour-craft/img/hero-art.webp" alt="Blog 007 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../detour-craft/img/art-sub.webp" alt="Blog 007 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-006">
+<h2><span class="bnum">Blog 006</span> <a href="../code-video-zero-ai/">動画生成AIの「ガチャ」に疲れた人類へ。フォロワー153人の初心者がコードで殴り込んだ「diffが取れる映像」の衝撃</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../code-video-zero-ai/img/hero-art.webp" alt="Blog 006 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../code-video-zero-ai/img/art-sub.webp" alt="Blog 006 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-005">
+<h2><span class="bnum">Blog 005</span> <a href="../riemann-superintelligence/">1,700万行の証明を、まだ誰も読んでいない</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../riemann-superintelligence/img/hero-art.webp" alt="Blog 005 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../riemann-superintelligence/img/art-sub.webp" alt="Blog 005 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-004">
+<h2><span class="bnum">Blog 004</span> <a href="../critical-thinking-agents/">【厳選記事】AIに「認知的降伏」していませんか？ 1,140万回表示されたAddy Osmani氏の記事に学ぶ、レビューを「希望」にしない技術</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../critical-thinking-agents/img/hero-art.webp" alt="Blog 004 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../critical-thinking-agents/img/art-sub.webp" alt="Blog 004 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-003">
+<h2><span class="bnum">Blog 003</span> <a href="../learn-by-correction/">Duolingo 412日連続の男がカフェで3語で撃沈した理由 ― 「勉強時間」を捨てて「恥をかいた回数」を数える最速学習法</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../learn-by-correction/img/hero-art.webp" alt="Blog 003 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../learn-by-correction/img/art-sub.webp" alt="Blog 003 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-002">
+<h2><span class="bnum">Blog 002</span> <a href="../software-foil/">SaaSは「王様の食器」から「アルミホイル」へ</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../software-foil/img/hero-art.webp" alt="Blog 002 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../software-foil/img/art-sub.webp" alt="Blog 002 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section><section class="art" id="art-001">
+<h2><span class="bnum">Blog 001</span> <a href="../software-starving/">「ソフトウェアは世界を食べた。今、飢え死にしつつある」 ― 20年間SaaSで飯を食ってきた男が鳴らす、アルミホイルとボロいフォード・トーラスの挽歌</a></h2>
+<div class="grid"><figure class="hero"><img loading="lazy" src="../software-starving/img/hero-art.webp" alt="Blog 001 ヒーロー絵"><figcaption><span class="ja">ヒーロー絵</span><span class="en">Hero artwork</span></figcaption></figure><figure><img loading="lazy" src="../software-starving/img/art-sub.webp" alt="Blog 001 もう一枚の絵"><figcaption><span class="ja">もう一枚のイメージアート</span><span class="en">Another artwork</span></figcaption></figure></div>
+</section>
+<a class="backlink" href="../"><span class="ja">← ブログ部屋に戻る</span><span class="en">← Back to the blog room</span></a>
+<footer><p class="view-counter" data-view-counter hidden></p></footer>
+</div>
+<script>
+(function(){var t=localStorage.getItem('ttj-theme')||'dark';document.body.dataset.theme=t;
+var l=localStorage.getItem('ttj-lang')||'ja';document.body.dataset.lang=l;
+function sync(){document.getElementById('btn-ja').classList.toggle('on',document.body.dataset.lang==='ja');document.getElementById('btn-en').classList.toggle('on',document.body.dataset.lang==='en');}
+sync();
+document.getElementById('btn-ja').onclick=function(){document.body.dataset.lang='ja';localStorage.setItem('ttj-lang','ja');sync();};
+document.getElementById('btn-en').onclick=function(){document.body.dataset.lang='en';localStorage.setItem('ttj-lang','en');sync();};
+document.getElementById('btn-theme').onclick=function(){var n=document.body.dataset.theme==='dark'?'light':'dark';document.body.dataset.theme=n;localStorage.setItem('ttj-theme',n);};})();
+</script>
+<script src="../../counter.js"></script>
+</body>
+</html>
