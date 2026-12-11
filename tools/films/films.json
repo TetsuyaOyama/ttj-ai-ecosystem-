@@ -3853,5 +3853,1231 @@
   ],
   "embed": "ch05-title",
   "mins": "2分"
+ },
+ "gen-history": {
+  "dir": "telecom-anime",
+  "short": "世代の移りかわり",
+  "title": "世代の移りかわり — 1Gから5Gまで、声とデータの運び方",
+  "kicker": "FROM 1G TO 5G",
+  "h1": "世代の移りかわり。1Gから5Gまで、声とデータの運び方",
+  "desc": "通信の講義室 CHAPTER 01 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#gen",
+   "通信の講義室 CHAPTER 01 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 01</small>移動通信の世代史 ― 1Gから5Gまで</h2>\n",
+   "../telecom-anime/gen-history.html",
+   "fold"
+  ]
+ },
+ "net-skeleton": {
+  "dir": "telecom-anime",
+  "short": "ネットワークの骨格",
+  "title": "ネットワークの骨格 — 端末・無線・コアの三層",
+  "kicker": "THE SKELETON OF THE NETWORK",
+  "h1": "ネットワークの骨格。端末・無線・コアの三層",
+  "desc": "通信の講義室 CHAPTER 02 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#arch",
+   "通信の講義室 CHAPTER 02 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 02</small>ネットワークの骨格</h2>\n",
+   "../telecom-anime/net-skeleton.html",
+   "fold"
+  ]
+ },
+ "what-is-core": {
+  "dir": "core-network",
+  "short": "コアネットワークとは何か",
+  "title": "コアネットワークとは何か — 無線の奥で、回線を成り立たせるもの",
+  "kicker": "WHAT IS THE CORE NETWORK",
+  "h1": "コアネットワークとは何か。無線の奥で、回線を成り立たせるもの",
+  "desc": "コアネットワーク講義 第01章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch01",
+   "コアネットワーク講義 第01章に戻る"
+  ],
+  "say": [],
+  "embed": "ch01-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "sim-anatomy": {
+  "dir": "telecom-anime",
+  "short": "SIMの解剖学",
+  "title": "SIMの解剖学 — 三つの番号と、本体である鍵",
+  "kicker": "ANATOMY OF A SIM",
+  "h1": "SIMの解剖学。三つの番号と、本体である鍵",
+  "desc": "通信の講義室 CHAPTER 03 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#sim",
+   "通信の講義室 CHAPTER 03 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 03</small>SIMの解剖学 ― 三つの番号を触って覚える</h2>\n",
+   "../telecom-anime/sim-anatomy.html",
+   "fold"
+  ]
+ },
+ "numbering-ledger": {
+  "dir": "telecom-anime",
+  "short": "採番と台帳",
+  "title": "採番と台帳 — IMSI・MSISDN・ICCID・EID",
+  "kicker": "NUMBERS AND LEDGERS",
+  "h1": "採番と台帳。IMSI・MSISDN・ICCID・EID",
+  "desc": "通信の講義室 CHAPTER 22 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-numbers",
+   "通信の講義室 CHAPTER 22 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 22 / eSIM・番号・企業間ファイル</small>IMSI・MSISDN・ICCID・EID――採番と台帳の基礎</h2>",
+   "../telecom-anime/numbering-ledger.html",
+   "fold"
+  ]
+ },
+ "number-journey": {
+  "dir": "telecom-anime",
+  "short": "番号情報の旅",
+  "title": "番号情報の旅 — 対応表が、在庫からサーバーへ届くまで",
+  "kicker": "THE JOURNEY OF NUMBERS",
+  "h1": "番号情報の旅。対応表が、在庫からサーバーへ届くまで",
+  "desc": "通信の講義室 CHAPTER 11 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#numjour",
+   "通信の講義室 CHAPTER 11 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 11</small>番号情報の旅 ― SIMごとのMSISDNをサービスサーバーへ</h2>\n",
+   "../telecom-anime/number-journey.html",
+   "fold"
+  ]
+ },
+ "imei-anatomy": {
+  "dir": "telecom-anime",
+  "short": "IMEIの解剖学",
+  "title": "IMEIの解剖学 — 15けたの中身と、検査のけた",
+  "kicker": "ANATOMY OF AN IMEI",
+  "h1": "IMEIの解剖学。15けたの中身と、検査のけた",
+  "desc": "通信の講義室 CHAPTER 53 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-imei-anatomy",
+   "通信の講義室 CHAPTER 53 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 53 / 端末識別子</small>端末識別子の解剖学 ― IMEI・IMEISV・PEI</h2>",
+   "../telecom-anime/imei-anatomy.html",
+   "fold"
+  ]
+ },
+ "tac-ledger": {
+  "dir": "telecom-anime",
+  "short": "TACと機器台帳",
+  "title": "TACと機器台帳 — 型式を読む、交換で変わるもの",
+  "kicker": "TAC AND THE DEVICE LEDGER",
+  "h1": "TACと機器台帳。型式を読む、交換で変わるもの",
+  "desc": "通信の講義室 CHAPTER 54 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-imei-ledger",
+   "通信の講義室 CHAPTER 54 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 54 / 端末識別子</small>TACと機器台帳 ― 型番・認証・IoT/車載の実務</h2>",
+   "../telecom-anime/tac-ledger.html",
+   "fold"
+  ]
+ },
+ "imei-network": {
+  "dir": "telecom-anime",
+  "short": "IMEIとネットワーク",
+  "title": "IMEIとネットワーク — 照会・EIR・保護",
+  "kicker": "IMEI AND THE NETWORK",
+  "h1": "IMEIとネットワーク。照会・EIR・保護",
+  "desc": "通信の講義室 CHAPTER 55 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-imei-network",
+   "通信の講義室 CHAPTER 55 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 55 / 端末識別子</small>IMEIとネットワーク ― 照会・EIR・保護</h2>",
+   "../telecom-anime/imei-network.html",
+   "fold"
+  ]
+ },
+ "interfaces-4g": {
+  "dir": "core-network",
+  "short": "インタフェースとプロトコル",
+  "title": "インタフェースとプロトコル — 4Gコアのつなぎ目に、何が流れるか",
+  "kicker": "INTERFACES AND PROTOCOLS",
+  "h1": "インタフェースとプロトコル。4Gコアのつなぎ目に、何が流れるか",
+  "desc": "コアネットワーク講義 第05章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch05",
+   "コアネットワーク講義 第05章に戻る"
+  ],
+  "say": [],
+  "embed": "ch05-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "cup-split": {
+  "dir": "telecom-anime",
+  "short": "制御とデータに分ける",
+  "title": "制御とデータに分ける — 無線・コア・認証を、2つの面で見る",
+  "kicker": "CONTROL PLANE AND USER PLANE",
+  "h1": "制御とデータに分ける。無線・コア・認証を、2つの面で見る",
+  "desc": "通信の講義室 CHAPTER 27 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-core",
+   "通信の講義室 CHAPTER 27 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 27 / コア・IP・APN/DNN</small>無線区間・コア・認証を、制御とデータに分ける</h2>",
+   "../telecom-anime/cup-split.html",
+   "fold"
+  ]
+ },
+ "nf-roles": {
+  "dir": "core-network",
+  "short": "NFと役割",
+  "title": "NFと役割 — 5Gコアの登場人物",
+  "kicker": "NETWORK FUNCTIONS OF THE 5G CORE",
+  "h1": "NFと役割。5Gコアの登場人物",
+  "desc": "コアネットワーク講義 第15章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch15",
+   "コアネットワーク講義 第15章に戻る"
+  ],
+  "say": [],
+  "embed": "ch15-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "ref-points": {
+  "dir": "core-network",
+  "short": "参照点とプロトコル",
+  "title": "参照点とプロトコル — 5Gコアのつなぎ目",
+  "kicker": "REFERENCE POINTS AND PROTOCOLS",
+  "h1": "参照点とプロトコル。5Gコアのつなぎ目",
+  "desc": "コアネットワーク講義 第16章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch16",
+   "コアネットワーク講義 第16章に戻る"
+  ],
+  "say": [],
+  "embed": "ch16-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "ids-5g": {
+  "dir": "core-network",
+  "short": "5Gの識別子",
+  "title": "5Gの識別子 — 5Gで、だれをどう呼ぶか",
+  "kicker": "IDENTIFIERS IN 5G",
+  "h1": "5Gの識別子。5Gで、だれをどう呼ぶか",
+  "desc": "コアネットワーク講義 第17章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch17",
+   "コアネットワーク講義 第17章に戻る"
+  ],
+  "say": [],
+  "embed": "ch17-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "pdu-session": {
+  "dir": "core-network",
+  "short": "PDUセッション確立",
+  "title": "PDUセッション確立 — データの通り道ができるまで",
+  "kicker": "PDU SESSION ESTABLISHMENT",
+  "h1": "PDUセッション確立。データの通り道ができるまで",
+  "desc": "コアネットワーク講義 第19章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch19",
+   "コアネットワーク講義 第19章に戻る"
+  ],
+  "say": [],
+  "embed": "ch19-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "qos-5g": {
+  "dir": "core-network",
+  "short": "5GのQoSモデル",
+  "title": "5GのQoSモデル — 流れごとに、扱いを決める",
+  "kicker": "THE 5G QOS MODEL",
+  "h1": "5GのQoSモデル。流れごとに、扱いを決める",
+  "desc": "コアネットワーク講義 第20章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch20",
+   "コアネットワーク講義 第20章に戻る"
+  ],
+  "say": [],
+  "embed": "ch20-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "states-mobility": {
+  "dir": "core-network",
+  "short": "状態とモビリティ",
+  "title": "状態とモビリティ — 登録・接続の状態と、動く端末",
+  "kicker": "STATES AND MOBILITY",
+  "h1": "状態とモビリティ。登録・接続の状態と、動く端末",
+  "desc": "コアネットワーク講義 第21章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch21",
+   "コアネットワーク講義 第21章に戻る"
+  ],
+  "say": [],
+  "embed": "ch21-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "auth-5g": {
+  "dir": "core-network",
+  "short": "5Gの認証とセキュリティ",
+  "title": "5Gの認証とセキュリティ — たしかめ合い、鍵を分ける",
+  "kicker": "5G AUTHENTICATION AND SECURITY",
+  "h1": "5Gの認証とセキュリティ。たしかめ合い、鍵を分ける",
+  "desc": "コアネットワーク講義 第22章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch22",
+   "コアネットワーク講義 第22章に戻る"
+  ],
+  "say": [],
+  "embed": "ch22-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "fiveg-change": {
+  "dir": "telecom-anime",
+  "short": "5G化で変わるもの",
+  "title": "5G化で変わるもの — 変わるもの、引き継ぐもの",
+  "kicker": "WHAT 5G CHANGES",
+  "h1": "5G化で変わるもの。変わるもの、引き継ぐもの",
+  "desc": "通信の講義室 CHAPTER 40 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-fiveg",
+   "通信の講義室 CHAPTER 40 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 40 / OEM・TCU・eCall・移行</small>5G化で変わるもの、引き継ぐもの</h2>",
+   "../telecom-anime/fiveg-change.html",
+   "fold"
+  ]
+ },
+ "voice-shift": {
+  "dir": "telecom-anime",
+  "short": "音声の移行",
+  "title": "音声の移行 — 回線交換からVoLTE、VoNRへ",
+  "kicker": "THE SHIFT OF VOICE",
+  "h1": "音声の移行。回線交換からVoLTE、VoNRへ",
+  "desc": "通信の講義室 CHAPTER 05 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#voice",
+   "通信の講義室 CHAPTER 05 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 05</small>音声の移行 ― CSからVoLTE、そしてVoNRへ</h2>\n",
+   "../telecom-anime/voice-shift.html",
+   "fold"
+  ]
+ },
+ "sms-routes": {
+  "dir": "telecom-anime",
+  "short": "SMSの経路大全",
+  "title": "SMSの経路大全 — 受付から、クルマのアプリまで",
+  "kicker": "EVERY ROUTE OF AN SMS",
+  "h1": "SMSの経路大全。受付から、クルマのアプリまで",
+  "desc": "通信の講義室 CHAPTER 32 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-sms-path",
+   "通信の講義室 CHAPTER 32 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 32 / SMS・データの障害対応</small>SMSの経路大全――APIからTCUアプリまで</h2>",
+   "../telecom-anime/sms-routes.html",
+   "fold"
+  ]
+ },
+ "ecall-service": {
+  "dir": "telecom-anime",
+  "short": "eCallというサービス",
+  "title": "eCallというサービス — 緊急通報を、独立して成り立たせる",
+  "kicker": "eCALL AS A SERVICE",
+  "h1": "eCallというサービス。緊急通報を、独立して成り立たせる",
+  "desc": "通信の講義室 CHAPTER 38 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-ng-ecall",
+   "通信の講義室 CHAPTER 38 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 38 / OEM・TCU・eCall・移行</small>eCallを独立したサービスとして成立させる</h2>",
+   "../telecom-anime/ecall-service.html",
+   "fold"
+  ]
+ },
+ "ip-basics": {
+  "dir": "telecom-anime",
+  "short": "IP・DNS・TCP・TLS",
+  "title": "IP・DNS・TCP・TLS — インターネットの基礎を、現場の言葉で",
+  "kicker": "IP, DNS, TCP AND TLS",
+  "h1": "IP・DNS・TCP・TLS。インターネットの基礎を、現場の言葉で",
+  "desc": "通信の講義室 CHAPTER 28 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-internet",
+   "通信の講義室 CHAPTER 28 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 28 / コア・IP・APN/DNN</small>IP・DNS・TCP・TLS――インターネットの基礎を現場の言葉へ</h2>",
+   "../telecom-anime/ip-basics.html",
+   "fold"
+  ]
+ },
+ "apn-dnn": {
+  "dir": "telecom-anime",
+  "short": "APNとDNN",
+  "title": "APNとDNN — 端末・加入者・出口の設定をそろえる",
+  "kicker": "APN AND DNN",
+  "h1": "APNとDNN。端末・加入者・出口の設定をそろえる",
+  "desc": "通信の講義室 CHAPTER 29 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-apn",
+   "通信の講義室 CHAPTER 29 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 29 / コア・IP・APN/DNN</small>APN／DNN――端末・加入者・出口の設定をそろえる</h2>",
+   "../telecom-anime/apn-dnn.html",
+   "fold"
+  ]
+ },
+ "ip-pool-dns": {
+  "dir": "telecom-anime",
+  "short": "IPの住所と関所",
+  "title": "IPの住所と関所 — IPプール・IPv6・DNSフィルタ",
+  "kicker": "ADDRESSES AND CHECKPOINTS",
+  "h1": "IPの住所と関所。IPプール・IPv6・DNSフィルタ",
+  "desc": "通信の講義室 CHAPTER 13 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#ipdns",
+   "通信の講義室 CHAPTER 13 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 13</small>IPプール・IPv6・DNSフィルタ ― データ土管の「住所」と「関所」</h2>\n",
+   "../telecom-anime/ip-pool-dns.html",
+   "fold"
+  ]
+ },
+ "pool-nat-v6": {
+  "dir": "telecom-anime",
+  "short": "IPの割りあて設計",
+  "title": "IPの割りあて設計 — IP Pool・NAT・IPv6",
+  "kicker": "DESIGNING IP ALLOCATION",
+  "h1": "IPの割りあて設計。IP Pool・NAT・IPv6",
+  "desc": "通信の講義室 CHAPTER 30 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-pool",
+   "通信の講義室 CHAPTER 30 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 30 / コア・IP・APN/DNN</small>IP Pool・NAT・IPv6――キャリアの割当設計</h2>",
+   "../telecom-anime/pool-nat-v6.html",
+   "fold"
+  ]
+ },
+ "car-to-server": {
+  "dir": "telecom-anime",
+  "short": "クルマからサーバーまで",
+  "title": "クルマからサーバーまで — 1台の通信が、相手に届くまで",
+  "kicker": "FROM ONE CAR TO THE SERVER",
+  "h1": "クルマからサーバーまで。1台の通信が、相手に届くまで",
+  "desc": "通信の講義室 CHAPTER 31 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-data-path",
+   "通信の講義室 CHAPTER 31 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 31 / コア・IP・APN/DNN</small>一台の車両がOEMサーバーへ届くまで</h2>",
+   "../telecom-anime/car-to-server.html",
+   "fold"
+  ]
+ },
+ "filtering": {
+  "dir": "telecom-anime",
+  "short": "フィルタリングの設計",
+  "title": "フィルタリングの設計 — 接続元と接続先を、しぼる",
+  "kicker": "DESIGNING THE FILTERS",
+  "h1": "フィルタリングの設計。接続元と接続先を、しぼる",
+  "desc": "通信の講義室 CHAPTER 35 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-filtering",
+   "通信の講義室 CHAPTER 35 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 35 / コア・IP・APN/DNN</small>接続元・接続先のフィルタリングを設計する</h2>",
+   "../telecom-anime/filtering.html",
+   "fold"
+  ]
+ },
+ "packet-to-invoice": {
+  "dir": "telecom-anime",
+  "short": "パケットから請求書まで",
+  "title": "パケットから請求書まで — 使った量が、請求になるまで",
+  "kicker": "FROM PACKETS TO THE INVOICE",
+  "h1": "パケットから請求書まで。使った量が、請求になるまで",
+  "desc": "通信の講義室 CHAPTER 49 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-billing",
+   "通信の講義室 CHAPTER 49 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 49 / プロジェクト・PF・課金</small>パケットから請求書までを追う</h2>",
+   "../telecom-anime/packet-to-invoice.html",
+   "fold"
+  ]
+ },
+ "who-does-what": {
+  "dir": "telecom-anime",
+  "short": "責任分担の地図",
+  "title": "責任分担の地図 — 企業と装置を、一枚でつかむ",
+  "kicker": "WHO IS RESPONSIBLE FOR WHAT",
+  "h1": "責任分担の地図。企業と装置を、一枚でつかむ",
+  "desc": "通信の講義室 CHAPTER 21 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-roles",
+   "通信の講義室 CHAPTER 21 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 21 / eSIM・番号・企業間ファイル</small>企業と装置の責任分担を、一枚でつかむ</h2>",
+   "../telecom-anime/who-does-what.html",
+   "fold"
+  ]
+ },
+ "profile-anatomy": {
+  "dir": "telecom-anime",
+  "short": "プロファイルの解剖学",
+  "title": "プロファイルの解剖学 — SIMの中身は、こう作られる",
+  "kicker": "ANATOMY OF A PROFILE",
+  "h1": "プロファイルの解剖学。SIMの中身は、こう作られる",
+  "desc": "通信の講義室 CHAPTER 09 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#profile",
+   "通信の講義室 CHAPTER 09 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 09</small>プロファイルの解剖学 ― SIMの「中身」はこう作られる</h2>\n",
+   "../telecom-anime/profile-anatomy.html",
+   "fold"
+  ]
+ },
+ "who-burns": {
+  "dir": "telecom-anime",
+  "short": "プロファイルを焼くのは誰か",
+  "title": "プロファイルを焼くのは誰か — SIMの中身が書きこまれるまで",
+  "kicker": "WHO WRITES THE PROFILE",
+  "h1": "プロファイルを焼くのは誰か。SIMの中身が書きこまれるまで",
+  "desc": "通信の講義室 CHAPTER 23 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-personalize",
+   "通信の講義室 CHAPTER 23 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 23 / eSIM・番号・企業間ファイル</small>誰がプロファイルを「焼く」のか</h2>",
+   "../telecom-anime/who-burns.html",
+   "fold"
+  ]
+ },
+ "io-file": {
+  "dir": "telecom-anime",
+  "short": "受け渡しの実務",
+  "title": "受け渡しの実務 — Input FileとOutput File",
+  "kicker": "INPUT FILE AND OUTPUT FILE",
+  "h1": "受け渡しの実務。Input FileとOutput File",
+  "desc": "通信の講義室 CHAPTER 10 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#iofile",
+   "通信の講義室 CHAPTER 10 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 10</small>受け渡しの実務 ― Input File / Output File とチップメーカー</h2>\n",
+   "../telecom-anime/io-file.html",
+   "fold"
+  ]
+ },
+ "file-roundtrip": {
+  "dir": "telecom-anime",
+  "short": "企業間のデータ往復",
+  "title": "企業間のデータ往復 — 受け渡しを、設計する",
+  "kicker": "DATA EXCHANGE BETWEEN COMPANIES",
+  "h1": "企業間のデータ往復。受け渡しを、設計する",
+  "desc": "通信の講義室 CHAPTER 24 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-files",
+   "通信の講義室 CHAPTER 24 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 24 / eSIM・番号・企業間ファイル</small>Input／Output File――企業間のデータ往復を設計する</h2>",
+   "../telecom-anime/file-roundtrip.html",
+   "fold"
+  ]
+ },
+ "rsp-routes": {
+  "dir": "telecom-anime",
+  "short": "eSIMの3つの経路",
+  "title": "eSIMの3つの経路 — SGP.02・SGP.22・SGP.32",
+  "kicker": "THREE ROUTES FOR eSIM",
+  "h1": "eSIMの3つの経路。SGP.02・SGP.22・SGP.32",
+  "desc": "通信の講義室 CHAPTER 25 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-rsp",
+   "通信の講義室 CHAPTER 25 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 25 / eSIM・番号・企業間ファイル</small>SGP.02・SGP.22・SGP.32――同じeSIMでも経路が違う</h2>",
+   "../telecom-anime/rsp-routes.html",
+   "fold"
+  ]
+ },
+ "five-states": {
+  "dir": "telecom-anime",
+  "short": "5つの状態をそろえる",
+  "title": "5つの状態をそろえる — そこで初めて「開通」と呼ぶ",
+  "kicker": "FIVE STATES TO ALIGN",
+  "h1": "5つの状態をそろえる。そこで初めて「開通」と呼ぶ",
+  "desc": "通信の講義室 CHAPTER 26 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-states",
+   "通信の講義室 CHAPTER 26 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 26 / eSIM・番号・企業間ファイル</small>五つの状態をそろえて、初めて「開通」と呼ぶ</h2>",
+   "../telecom-anime/five-states.html",
+   "fold"
+  ]
+ },
+ "cmp-layers": {
+  "dir": "telecom-anime",
+  "short": "回線管理プラットフォーム",
+  "title": "回線管理プラットフォーム — コアネットワークとの受け持ちの境目",
+  "kicker": "CONNECTIVITY MANAGEMENT PLATFORM",
+  "h1": "回線管理プラットフォーム。コアネットワークとの受け持ちの境目",
+  "desc": "通信の講義室 CHAPTER 12 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#cmp",
+   "通信の講義室 CHAPTER 12 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 12</small>回線管理プラットフォーム（CMP） ― コアネットワークとの位置付け</h2>\n",
+   "../telecom-anime/cmp-layers.html",
+   "fold"
+  ]
+ },
+ "cmp-limits": {
+  "dir": "telecom-anime",
+  "short": "回線管理PFの限界",
+  "title": "回線管理PFの限界 — できること、できないこと",
+  "kicker": "WHAT A CMP CAN AND CANNOT DO",
+  "h1": "回線管理PFの限界。できること、できないこと",
+  "desc": "通信の講義室 CHAPTER 48 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-platforms",
+   "通信の講義室 CHAPTER 48 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 48 / プロジェクト・PF・課金</small>回線管理PFのできること・できないこと</h2>",
+   "../telecom-anime/cmp-limits.html",
+   "fold"
+  ]
+ },
+ "roam-s8hr-lbo": {
+  "dir": "telecom-anime",
+  "short": "ローミングの2つの道",
+  "title": "ローミングの2つの道 — S8HRとLBO",
+  "kicker": "TWO PATHS OF ROAMING",
+  "h1": "ローミングの2つの道。S8HRとLBO",
+  "desc": "通信の講義室 CHAPTER 07 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#roam",
+   "通信の講義室 CHAPTER 07 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 07</small>国際ローミング ― S8HRとLBO</h2>\n",
+   "../telecom-anime/roam-s8hr-lbo.html",
+   "fold"
+  ]
+ },
+ "sunset-plan": {
+  "dir": "telecom-anime",
+  "short": "3G停波を乗りこえる",
+  "title": "3G停波を乗りこえる — 国・網・サービスごとに",
+  "kicker": "GETTING THROUGH THE 3G SUNSET",
+  "h1": "3G停波を乗りこえる。国・網・サービスごとに",
+  "desc": "通信の講義室 CHAPTER 39 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-sunset",
+   "通信の講義室 CHAPTER 39 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 39 / OEM・TCU・eCall・移行</small>3G停波を、国・網・サービス単位で乗り越える</h2>",
+   "../telecom-anime/sunset-plan.html",
+   "fold"
+  ]
+ },
+ "iot-practice": {
+  "dir": "telecom-anime",
+  "short": "IoT通信の実務",
+  "title": "IoT通信の実務 — 機器と網の間に立つ",
+  "kicker": "IOT IN PRACTICE",
+  "h1": "IoT通信の実務。機器と網の間に立つ",
+  "desc": "通信の講義室 CHAPTER 08 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#car",
+   "通信の講義室 CHAPTER 08 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 08</small>IoT通信実務 ― 機器と網の間に立つ</h2>\n",
+   "../telecom-anime/iot-practice.html",
+   "fold"
+  ]
+ },
+ "at-commands": {
+  "dir": "telecom-anime",
+  "short": "ATコマンド実践",
+  "title": "ATコマンド実践 — 機器と会話して、切り分ける",
+  "kicker": "TALKING IN AT COMMANDS",
+  "h1": "ATコマンド実践。機器と会話して、切り分ける",
+  "desc": "通信の講義室 CHAPTER 15 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#atcmd",
+   "通信の講義室 CHAPTER 15 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 15</small>ATコマンド実践 ― 黒画面の素振り</h2>\n",
+   "../telecom-anime/at-commands.html",
+   "fold"
+  ]
+ },
+ "oem-ready": {
+  "dir": "telecom-anime",
+  "short": "メーカーの準備",
+  "title": "メーカーの準備 — つながるクルマに要るもの",
+  "kicker": "WHAT THE MAKER PREPARES",
+  "h1": "メーカーの準備。つながるクルマに要るもの",
+  "desc": "通信の講義室 CHAPTER 36 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-oem-ready",
+   "通信の講義室 CHAPTER 36 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 36 / OEM・TCU・eCall・移行</small>メーカーが準備する大全</h2>",
+   "../telecom-anime/oem-ready.html",
+   "fold"
+  ]
+ },
+ "tcu-ready": {
+  "dir": "telecom-anime",
+  "short": "TCUの量産準備",
+  "title": "TCUの量産準備 — 設定・統合・量産",
+  "kicker": "GETTING THE TCU READY",
+  "h1": "TCUの量産準備。設定・統合・量産",
+  "desc": "通信の講義室 CHAPTER 37 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-tcu-ready",
+   "通信の講義室 CHAPTER 37 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 37 / OEM・TCU・eCall・移行</small>TCUの設定・統合・量産準備</h2>",
+   "../telecom-anime/tcu-ready.html",
+   "fold"
+  ]
+ },
+ "kickoff": {
+  "dir": "telecom-anime",
+  "short": "はじめに取り決めること",
+  "title": "はじめに取り決めること — プロジェクト初期の約束",
+  "kicker": "WHAT TO AGREE AT KICKOFF",
+  "h1": "はじめに取り決めること。プロジェクト初期の約束",
+  "desc": "通信の講義室 CHAPTER 41 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-kickoff",
+   "通信の講義室 CHAPTER 41 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 41 / プロジェクト・PF・課金</small>プロジェクト初期に取り決めること</h2>",
+   "../telecom-anime/kickoff.html",
+   "fold"
+  ]
+ },
+ "acceptance": {
+  "dir": "telecom-anime",
+  "short": "量産・変更・復旧の点検",
+  "title": "量産・変更・復旧の点検 — チェックリストで確かめる",
+  "kicker": "CHECKLISTS FOR LAUNCH AND CHANGE",
+  "h1": "量産・変更・復旧の点検。チェックリストで確かめる",
+  "desc": "通信の講義室 CHAPTER 50 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-acceptance",
+   "通信の講義室 CHAPTER 50 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 50 / プロジェクト・PF・課金</small>量産開始・変更・復旧のチェックリスト</h2>",
+   "../telecom-anime/acceptance.html",
+   "fold"
+  ]
+ },
+ "observe": {
+  "dir": "telecom-anime",
+  "short": "位置と通信の観測",
+  "title": "位置と通信の観測 — どこで、何が見えるか",
+  "kicker": "OBSERVING LOCATION AND TRAFFIC",
+  "h1": "位置と通信の観測。どこで、何が見えるか",
+  "desc": "通信の講義室 CHAPTER 17 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#observe",
+   "通信の講義室 CHAPTER 17 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 17</small>位置・通信観測の基礎 ― LTE/5Gとローミング</h2>\n",
+   "../telecom-anime/observe.html",
+   "fold"
+  ]
+ },
+ "fault-view": {
+  "dir": "core-network",
+  "short": "障害の見方",
+  "title": "障害の見方 — どこから見て、どう切り分けるか",
+  "kicker": "HOW TO READ A FAULT",
+  "h1": "障害の見方。どこから見て、どう切り分けるか",
+  "desc": "コアネットワーク講義 第32章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch32",
+   "コアネットワーク講義 第32章に戻る"
+  ],
+  "say": [],
+  "embed": "ch32-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "log-triage": {
+  "dir": "telecom-anime",
+  "short": "ログ・トリアージ",
+  "title": "ログ・トリアージ — 怪しい一行を見つける",
+  "kicker": "LOG TRIAGE",
+  "h1": "ログ・トリアージ。怪しい一行を見つける",
+  "desc": "通信の講義室 CHAPTER 19 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#drill",
+   "通信の講義室 CHAPTER 19 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 19</small>実戦演習 ― ログ・トリアージ道場<span class=\"drill-score\" id=\"drillScore\">正解 0 / 6</span></h2>\n",
+   "../telecom-anime/log-triage.html",
+   "fold"
+  ]
+ },
+ "sms-trouble": {
+  "dir": "telecom-anime",
+  "short": "SMS障害を追う",
+  "title": "SMS障害を追う — 受付から、クルマのアプリまで",
+  "kicker": "TRACING AN SMS FAILURE",
+  "h1": "SMS障害を追う。受付から、クルマのアプリまで",
+  "desc": "通信の講義室 CHAPTER 33 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-sms-trouble",
+   "通信の講義室 CHAPTER 33 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 33 / SMS・データの障害対応</small>SMS障害を、受付から車両アプリまで追う</h2>",
+   "../telecom-anime/sms-trouble.html",
+   "fold"
+  ]
+ },
+ "data-trouble": {
+  "dir": "telecom-anime",
+  "short": "データ通信障害の手順",
+  "title": "データ通信障害の手順 — 順番に、切り分ける",
+  "kicker": "TROUBLESHOOTING DATA",
+  "h1": "データ通信障害の手順。順番に、切り分ける",
+  "desc": "通信の講義室 CHAPTER 34 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-data-trouble",
+   "通信の講義室 CHAPTER 34 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 34 / SMS・データの障害対応</small>データ通信障害の実戦手順</h2>",
+   "../telecom-anime/data-trouble.html",
+   "fold"
+  ]
+ },
+ "capstone": {
+  "dir": "telecom-anime",
+  "short": "証拠から次の一手",
+  "title": "証拠から次の一手 — 実務演習",
+  "kicker": "FROM EVIDENCE TO THE NEXT MOVE",
+  "h1": "証拠から次の一手。実務演習",
+  "desc": "通信の講義室 CHAPTER 52 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-capstone",
+   "通信の講義室 CHAPTER 52 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 52 / 実務演習</small>実務演習：証拠から次の一手を決める</h2>",
+   "../telecom-anime/capstone.html",
+   "fold"
+  ]
+ },
+ "spec-reading": {
+  "dir": "telecom-anime",
+  "short": "3GPP読解入門",
+  "title": "3GPP読解入門 — 仕様書という言語",
+  "kicker": "READING 3GPP",
+  "h1": "3GPP読解入門。仕様書という言語",
+  "desc": "通信の講義室 CHAPTER 16 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#spec3gpp",
+   "通信の講義室 CHAPTER 16 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 16</small>3GPP読解入門 ― 仕様書という言語</h2>\n",
+   "../telecom-anime/spec-reading.html",
+   "fold"
+  ]
+ },
+ "spec-walk": {
+  "dir": "core-network",
+  "short": "規格の歩き方",
+  "title": "規格の歩き方 — 知りたいことから、文書へ",
+  "kicker": "FINDING YOUR WAY IN THE SPECS",
+  "h1": "規格の歩き方。知りたいことから、文書へ",
+  "desc": "コアネットワーク講義 第33章の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "./index.html#ch33",
+   "コアネットワーク講義 第33章に戻る"
+  ],
+  "say": [],
+  "embed": "ch33-title",
+  "mins": "3分",
+  "kit": "tel"
+ },
+ "standards-map": {
+  "dir": "telecom-anime",
+  "short": "規格と企業の地図",
+  "title": "規格と企業の地図 — 規格と企業の関係を読む",
+  "kicker": "STANDARDS AND COMPANIES",
+  "h1": "規格と企業の地図。規格と企業の関係を読む",
+  "desc": "通信の講義室 CHAPTER 51 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-standards",
+   "通信の講義室 CHAPTER 51 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 51 / 規格と企業の関係</small>規格と企業の関係を地図で読む</h2>",
+   "../telecom-anime/standards-map.html",
+   "fold"
+  ]
+ },
+ "tcu-security": {
+  "dir": "telecom-anime",
+  "short": "TCUセキュリティの基礎",
+  "title": "TCUセキュリティの基礎 — クルマの通信機を守る",
+  "kicker": "TCU SECURITY BASICS",
+  "h1": "TCUセキュリティの基礎。クルマの通信機を守る",
+  "desc": "通信の講義室 CHAPTER 42 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-tcu-security",
+   "通信の講義室 CHAPTER 42 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 42 / TCU・サーバー・MNOのsecurity</small>TCUセキュリティの基礎をつかむ</h2>",
+   "../telecom-anime/tcu-security.html",
+   "fold"
+  ]
+ },
+ "tcu-lifecycle": {
+  "dir": "telecom-anime",
+  "short": "一生を通して守る",
+  "title": "一生を通して守る — 作る・起動する・更新する・手放す",
+  "kicker": "SECURE FOR LIFE",
+  "h1": "一生を通して守る。作る・起動する・更新する・手放す",
+  "desc": "通信の講義室 CHAPTER 43 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-tcu-lifecycle",
+   "通信の講義室 CHAPTER 43 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 43 / TCU・サーバー・MNOのsecurity</small>作る・起動する・更新する・手放すまで守る</h2>",
+   "../telecom-anime/tcu-lifecycle.html",
+   "fold"
+  ]
+ },
+ "backend-security": {
+  "dir": "telecom-anime",
+  "short": "サーバーの守りの設計",
+  "title": "サーバーの守りの設計 — OEMサービスサーバー",
+  "kicker": "DESIGNING BACKEND SECURITY",
+  "h1": "サーバーの守りの設計。OEMサービスサーバー",
+  "desc": "通信の講義室 CHAPTER 44 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-backend-security",
+   "通信の講義室 CHAPTER 44 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 44 / TCU・サーバー・MNOのsecurity</small>OEMサービスサーバーのセキュリティ設計</h2>",
+   "../telecom-anime/backend-security.html",
+   "fold"
+  ]
+ },
+ "backend-ops": {
+  "dir": "telecom-anime",
+  "short": "鍵・監視・障害対応",
+  "title": "鍵・監視・障害対応 — サーバーの守りを回す",
+  "kicker": "KEYS, MONITORING, RESPONSE",
+  "h1": "鍵・監視・障害対応。サーバーの守りを回す",
+  "desc": "通信の講義室 CHAPTER 45 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-backend-operations",
+   "通信の講義室 CHAPTER 45 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 45 / TCU・サーバー・MNOのsecurity</small>サーバーの鍵・監視・障害対応を回す</h2>",
+   "../telecom-anime/backend-ops.html",
+   "fold"
+  ]
+ },
+ "mno-security": {
+  "dir": "telecom-anime",
+  "short": "MNOのセキュリティ",
+  "title": "MNOのセキュリティ — 通信事業者の担当者が守ること",
+  "kicker": "SECURITY ON THE CARRIER SIDE",
+  "h1": "MNOのセキュリティ。通信事業者の担当者が守ること",
+  "desc": "通信の講義室 CHAPTER 46 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-mno-security",
+   "通信の講義室 CHAPTER 46 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 46 / TCU・サーバー・MNOのsecurity</small>MNO担当者のセキュリティ大全</h2>",
+   "../telecom-anime/mno-security.html",
+   "fold"
+  ]
+ },
+ "security-study": {
+  "dir": "telecom-anime",
+  "short": "資格学習とSOC",
+  "title": "資格学習とSOC — 基礎から、監視の実務へ",
+  "kicker": "STUDY AND THE SOC",
+  "h1": "資格学習とSOC。基礎から、監視の実務へ",
+  "desc": "通信の講義室 CHAPTER 47 の内容を、絵と音で描くアニメーション解説。",
+  "back": [
+   "../sdv-dojo/index.html#pro-security-study",
+   "通信の講義室 CHAPTER 47 に戻る"
+  ],
+  "say": [],
+  "mins": "3分",
+  "kit": "tel",
+  "embed_raw": [
+   "sdv-dojo/index.html",
+   "<h2><small>CHAPTER 47 / TCU・サーバー・MNOのsecurity</small>資格学習につながる基礎と、SOCの実務</h2>",
+   "../telecom-anime/security-study.html",
+   "fold"
+  ]
  }
 }

@@ -1,8 +1,42 @@
 #!/usr/bin/env python3
-"""章の本文を文字で取り出す： python3 tools/films/chtext.py <講座dir> <章id 例 ch05 / chI1>"""
+"""章の本文を文字で取り出す。
+
+  python3 tools/films/chtext.py <講座dir> <章id 例 ch05 / chI1>     共通基盤の講座（core-network、carrier-pro など）
+  python3 tools/films/chtext.py sdv-dojo <章番号 例 3 / 27>          通信の講義室（1 枚の大きなページ）
+
+通信の講義室は、本文の一部が、ページの中のスクリプト（押して動かす図のデータ）に入っている。
+その章の図が使うデータも、本文のあとに「=== この章の図のデータ ===」として出す。"""
 import sys,re,html,os
 d,c=sys.argv[1],sys.argv[2]
-s=open(os.path.join(os.path.dirname(__file__),'..','..','showcase',d,'index.html'),encoding='utf-8').read()
-i=s.index('<article id="%s"'%c); j=s.index('</article>',i)
-t=s[i:j]; t=re.sub(r'<(script|style)[\s\S]*?</\1>','',t); t=re.sub(r'</(p|li|h\d|tr|div|figcaption|dt|dd)>','\n',t); t=re.sub(r'<[^>]+>','',t)
-print(re.sub(r'\n\s*\n+','\n',html.unescape(t)).strip())
+s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','showcase',d,'index.html'),encoding='utf-8').read()
+def plain(t):
+    t=re.sub(r'<(script|style)[\s\S]*?</\1>','',t); t=re.sub(r'<br\s*/?>','\n',t)
+    t=re.sub(r'</(p|li|h\d|tr|div|figcaption|dt|dd|summary|th|td|button)>','\n',t); t=re.sub(r'<[^>]+>','',t)
+    return re.sub(r'\n\s*\n+','\n',html.unescape(t)).strip()
+if d=='sdv-dojo':
+    n=int(re.sub(r'\D','',c))
+    secs=list(re.finditer(r'<section id="([^"]+)" class="sdv-chapter[^"]*" data-sdv-chapter="(\d+)"[^>]*>',s))
+    k=[i for i,m in enumerate(secs) if int(m.group(2))==n][0]
+    a=secs[k].start(); b=secs[k+1].start() if k+1<len(secs) else s.find('</main>',a)
+    sec=s[a:b]
+    # 途中に挟まる「部の見出し」は次の章のものなので落とす
+    sec=re.split(r'<div class="part-head"',sec)[0]
+    sec=re.sub(r'<section class="anim-embed"[\s\S]*?</section>','',sec)
+    print(plain(sec))
+    ids=set(re.findall(r'\bid="([^"]+)"',sec))
+    # スクリプトを「/* ===== 見出し ===== */」で区切り、この章の id を使っている区画だけ出す
+    js='\n'.join(re.findall(r'<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>',s))
+    parts=re.split(r'(/\* =+[^*]*=+ \*/)',js)
+    out=[]
+    for i in range(1,len(parts)-1,2):
+        head,body=parts[i],parts[i+1]
+        used=set(re.findall(r"getElementById\('([^']+)'\)",body))|set(re.findall(r"\$\('([^']+)'\)",body))|set(re.findall(r"querySelector(?:All)?\('#([\w-]+)",body))
+        if ('ch%02d'%n) in head or (used&ids and 'UI：' not in head and '全体マップ' not in head and '用語集' not in head):
+            # 文字列（日本語を含むもの）だけを拾う
+            strs=[m for m in re.findall(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'|`((?:[^`\\]|\\.)*)`',body)]
+            strs=[x for t3 in strs for x in t3 if x and re.search(r'[぀-ヿ㐀-鿿]',x)]
+            if strs: out.append(head+'\n'+'\n'.join('- '+re.sub(r'<[^>]+>','',html.unescape(x)).replace('\\n',' ') for x in strs))
+    if out: print('\n=== この章の図のデータ（押して動かす図の中の文） ===\n'+'\n\n'.join(out))
+else:
+    i=s.index('<article id="%s"'%c); j=s.index('</article>',i)
+    print(plain(s[i:j]))

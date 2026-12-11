@@ -1,0 +1,208 @@
+{
+"apn-exit": {
+"dur": 113,
+"scenes": 9
+},
+"attach-steps": {
+"dur": 119,
+"scenes": 10
+},
+"auth-keys": {
+"dur": 116,
+"scenes": 9
+},
+"bearer-qos": {
+"dur": 119,
+"scenes": 11
+},
+"charging-core": {
+"dur": 124,
+"scenes": 11
+},
+"charging-policy": {
+"dur": 109,
+"scenes": 10
+},
+"core-4g-to-5g": {
+"dur": 102,
+"scenes": 8
+},
+"core-network-day": {
+"dur": 97,
+"scenes": 7
+},
+"core-redundancy": {
+"dur": 124,
+"scenes": 11
+},
+"ecall-report": {
+"dur": 115,
+"scenes": 9
+},
+"edge-upf": {
+"dur": 123,
+"scenes": 10
+},
+"esim-ops": {
+"dur": 122,
+"scenes": 10
+},
+"failover-recovery": {
+"dur": 125,
+"scenes": 11
+},
+"fiveg-register": {
+"dur": 131,
+"scenes": 10
+},
+"fleet-manners": {
+"dur": 120,
+"scenes": 10
+},
+"handover": {
+"dur": 116,
+"scenes": 9
+},
+"identifiers": {
+"dur": 122,
+"scenes": 11
+},
+"idle-paging": {
+"dur": 122,
+"scenes": 11
+},
+"incident-loop": {
+"dur": 120,
+"scenes": 10
+},
+"interconnect": {
+"dur": 123,
+"scenes": 11
+},
+"interworking": {
+"dur": 120.5,
+"scenes": 11
+},
+"iot-design": {
+"dur": 120,
+"scenes": 10
+},
+"iot-power": {
+"dur": 121,
+"scenes": 10
+},
+"line-01": {
+"dur": 411.4,
+"films": 4,
+"scenes": 37
+},
+"line-03": {
+"dur": 831.2,
+"films": 7,
+"scenes": 79
+},
+"line-04": {
+"dur": 616.5,
+"films": 5,
+"scenes": 58
+},
+"line-05": {
+"dur": 499.4,
+"films": 4,
+"scenes": 46
+},
+"line-08": {
+"dur": 350.8,
+"films": 3,
+"scenes": 34
+},
+"line-12": {
+"dur": 2035.2,
+"films": 17,
+"scenes": 198
+},
+"line-lifecycle": {
+"dur": 132,
+"scenes": 11
+},
+"net-slice": {
+"dur": 114,
+"scenes": 9
+},
+"node-roles": {
+"dur": 119,
+"scenes": 11
+},
+"node-select": {
+"dur": 115,
+"scenes": 10
+},
+"number-pool": {
+"dur": 122,
+"scenes": 11
+},
+"packet-journey": {
+"dur": 95,
+"scenes": 8
+},
+"policy-design": {
+"dur": 121,
+"scenes": 10
+},
+"pro-map": {
+"dur": 120,
+"scenes": 11
+},
+"provisioning": {
+"dur": 124,
+"scenes": 11
+},
+"rating-billing": {
+"dur": 120,
+"scenes": 11
+},
+"roaming-border": {
+"dur": 102,
+"scenes": 8
+},
+"rsp-three-ways": {
+"dur": 92,
+"scenes": 7
+},
+"rules-safety": {
+"dur": 124,
+"scenes": 11
+},
+"sbi-core": {
+"dur": 121,
+"scenes": 11
+},
+"settlement": {
+"dur": 120,
+"scenes": 11
+},
+"signal-storm": {
+"dur": 117,
+"scenes": 9
+},
+"sms-journey": {
+"dur": 126,
+"scenes": 10
+},
+"sunset-3g": {
+"dur": 103,
+"scenes": 8
+},
+"tcu-switchover": {
+"dur": 119,
+"scenes": 10
+},
+"volte-call": {
+"dur": 131,
+"scenes": 10
+},
+"vonr-fallback": {
+"dur": 121,
+"scenes": 11
+}
+}

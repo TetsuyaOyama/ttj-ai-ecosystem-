@@ -1,5 +1,5 @@
 window.SND=(function(){
-const S={on:true,vo:true,ctx:null,pad:null,jv:null};
+const S={on:true,vo:true,ctx:null,pad:null,jv:null,rate:1};
 function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{S.ctx=new C()}catch(e){return null}S.master=S.ctx.createGain();S.master.gain.value=S.on?.9:0;S.master.connect(S.ctx.destination)}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
 function tone(f,dur,o={}){const c=S.ctx;if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol||.12;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);os.connect(g);g.connect(S.master);os.start(t0);os.stop(t0+dur+.05)}
 let nb=null;function noise(dur,f1,f2,vol,at=0){const c=S.ctx;if(!c)return;if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t0=c.currentTime+at,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f);f.connect(g);g.connect(S.master);src.start(t0);src.stop(t0+dur+.05)}
@@ -31,7 +31,7 @@ const SAY=(window.SAYX||[]).concat([['VoLTE','ボルテ'],['eSIM','イーシム'
 const syn=window.speechSynthesis;
 function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
 if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
-function speak(txt){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of SAY)s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=1.15;u.volume=1;syn.speak(u)}catch(e){}}
+function speak(txt,say){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of (say&&say.length?say.concat(SAY):SAY))s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=Math.max(.8,Math.min(2,1.15*S.rate));u.volume=1;syn.speak(u)}catch(e){}}
 function hush(){try{syn&&syn.cancel()}catch(e){}}
 let acc=0,ms=0;
 function arp(t){const cur=chord(t),ch=cur[1];if(cur[2]==='pulse'){if(ms%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][ms%8]]*2;if(ms%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
@@ -42,8 +42,9 @@ return {S,hasVoice:()=>!!syn,
  frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
   for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
   beat(t-pt,t);
-  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2])},
+  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2],cp[3])},
  bgm(dt,t){if(S.ctx)beat(dt,t)},// 場面末の保持中：絵の時間は止まるが、BGM（アルペジオ・パルス）は進め続ける
  setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
- setVo(v){S.vo=v;if(!v)hush()}};
+ setVo(v){S.vo=v;if(!v)hush()},
+ setRate(r){S.rate=r}};
 })();

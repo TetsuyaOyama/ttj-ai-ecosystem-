@@ -1,9 +1,19 @@
 // ---------- film API ----------
 const SC=[],CAP=[],EV=[],CH=[];let _T=0;
 const MOOD={warm:[146.8,174.6,261.6,329.6],road:[110,164.8,246.9,261.6],tense:[82.4,164.8,174.6,246.9],bright:[130.8,196,329.6,392],cool:[123.5,185,246.9,293.7],deep:[98,146.8,220,293.7]};
-function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
-function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s])}
+function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag,_NH]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
+function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s,_SAY])}
 function ev(a,n){const c=SC[SC.length-1];EV.push([c[0]+a,n])}
+// ---------- 複数の作品を 1 本につなぐ（ロング版。build.py --long が使う）----------
+// film(meta, fn)：fn の中で 1 作品ぶんの scene/cap/ev を呼ぶ。作品ごとの「読みかえ」を字幕に持たせ、
+// しめの場面（endcard）は 6 秒に切りつめ、作品の区切り（SEG）を記録する。_NH=1 の間に作った場面は、場面末で止めない。
+const SEG=[];let _NH=0,_SAY=null;
+function film(meta,fn){const t0=_T;if(typeof LONG!=='undefined'&&LONG.card){_NH=1;LONG.card(meta,SEG.length);_NH=0}
+  const t1=_T,i1=SC.length;_SAY=meta.say||[];fn();_SAY=null;
+  const L=SC[SC.length-1];if(SC.length>i1&&L[1]-L[0]>6&&/endcard\(/.test(String(L[2]))){const e=L[0]+6;L[1]=e;_T=e;
+    for(let k=CAP.length-1;k>=0;k--){if(CAP[k][0]>=e-.5)CAP.splice(k,1);else if(CAP[k][1]>e)CAP[k][1]=e}
+    for(let k=EV.length-1;k>=0;k--)if(EV[k][0]>=e)EV.splice(k,1)}
+  SEG.push([t0,_T,meta.slug,meta.short,t1])}
 // ---------- extra helpers ----------
 function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
 function mix(a,b,k){const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(k))).join(',')+')'}

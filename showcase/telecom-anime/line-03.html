@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路線3 4Gコア — 通しで見るロング版（全7本） | TTJ</title>
+<meta name="description" content="通信 全アニメ化プロジェクトの路線3「4Gコア」（つながるしくみ）。7本のアニメーション解説を、順番に 1 本につないだロング版。">
+<style>
+:root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 12px 28px}
+.kicker{color:var(--gold-400);font-size:12px;letter-spacing:.2em;font-weight:700}
+h1{font-size:20px;margin:4px 0 10px;text-wrap:balance}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:auto;max-height:66vh;object-fit:contain;cursor:pointer}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,7,14,.45);border:0;color:var(--gold-200);font-size:64px;cursor:pointer}
+.big[hidden]{display:none}
+.scene{min-height:1.5em;margin:10px 2px 2px;color:var(--gold-200);font-weight:700;font-size:14px}
+.cap{min-height:3.4em;margin:0 2px;font-size:18px;line-height:1.6;font-weight:700;text-wrap:pretty}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ctl button{flex:none;min-width:48px;height:44px;border-radius:10px;border:1px solid var(--gold-400);background:transparent;color:var(--gold-200);font-size:16px;font-weight:700;cursor:pointer}
+.ctl button:focus-visible,input:focus-visible{outline:2px solid var(--gold-200);outline-offset:2px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
+.ctl button[aria-pressed]{padding:0 14px;font-size:14px}.ctl button[aria-pressed="false"]{border-color:var(--line);color:var(--ink-dim)}
+.time{font-variant-numeric:tabular-nums;color:var(--ink-dim);font-size:13px;flex:none}
+.mute{margin:10px 2px 0;padding:10px 12px;border:1px solid var(--gold-400);border-radius:10px;color:var(--gold-200);font-size:14px;line-height:1.6;font-weight:700}
+.note{color:var(--ink-dim);font-size:13px;line-height:1.7;margin-top:12px}
+.stage:fullscreen{border:0;border-radius:0;display:flex;align-items:center;background:#000}
+@media (orientation:landscape) and (max-height:520px){h1,.kicker,.note,.mute{display:none}.wrap{padding:6px 10px}.cap{font-size:16px;min-height:1.7em}.scene{display:none}canvas{max-height:68vh;width:auto;margin:0 auto}}
+
+.stage.fsx{position:fixed;inset:0;z-index:9999;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage.fsx canvas{width:100vw;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}
+.fsclose{display:none;position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;border-radius:16px;border:1px solid #2c333d;background:rgba(3,7,14,.45);color:#5f6975;font-size:15px;padding:0;line-height:1;cursor:pointer}
+.stage.fsx .fsclose{display:block}
+@media (orientation:portrait){.stage.fsx canvas{width:min(100vh,177.78vw);width:min(100dvh,177.78vw);max-width:none;max-height:none;flex:none;transform:rotate(90deg)}.stage.fsx .big{transform:rotate(90deg)}}
+
+.embed .kicker,.embed h1,.embed .note,.embed footer,.embed .scene{display:none}
+.embed .wrap{padding:0;max-width:none}
+.embed canvas{max-height:none}
+.embed .cap{font-size:16px;min-height:3.3em;margin-top:8px}
+.embed .mute{font-size:12.5px;padding:7px 10px;margin-top:8px;font-weight:500}
+
+/* 画面の下の細い進みぐあいのバー（通常の画面でも全画面でも、さわって動かせる） */
+.pbar{position:absolute;left:0;right:0;bottom:0;height:22px;z-index:2;cursor:pointer;touch-action:none;opacity:.55;transition:opacity .15s;--p:0%}
+.pbar::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22)}
+.pbar i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--gold-400)}
+.pbar:hover,.pbar.on{opacity:1}.pbar:hover::before,.pbar.on::before,.pbar:hover i,.pbar.on i{height:8px}
+.stage.fsx .pbar{position:fixed;height:30px;opacity:.38}.stage.fsx .pbar:hover,.stage.fsx .pbar.on{opacity:1}
+@media (orientation:portrait){.stage.fsx .pbar{right:auto;top:0;bottom:0;width:30px;height:auto}.stage.fsx .pbar::before{right:auto;top:0;bottom:0;width:4px;height:auto}.stage.fsx .pbar i{top:0;bottom:auto;width:4px;height:var(--p)}.stage.fsx .pbar.on::before,.stage.fsx .pbar.on i{width:8px}.stage.fsx .pbar.on::before{height:auto}.stage.fsx .pbar.on i{height:var(--p)}}
+/* PC：少し拡大しても、操作の行が画面の中に残るように、絵の高さを控える */
+@media (min-width:900px) and (min-height:521px){canvas{max-height:calc(100vh - 290px);min-height:220px}.ctl{margin-top:6px}.ctl button{height:36px;min-width:42px}input[type=range]{height:28px}}
+.embed .pbar{height:18px}
+
+/* 2回タップの早送り・巻き戻しの表示 */
+.stage{touch-action:manipulation}
+.skip{position:absolute;top:50%;z-index:2;transform:translateY(-50%);padding:10px 16px;border-radius:999px;background:rgba(3,7,14,.72);color:var(--gold-200);font-size:18px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .25s}
+.skip.on{opacity:1}.skip.l{left:8%}.skip.r{right:8%}
+@media (orientation:portrait){.stage.fsx .skip{top:auto;left:50%;right:auto;transform:translateX(-50%) rotate(90deg)}.stage.fsx .skip.l{top:14%}.stage.fsx .skip.r{bottom:14%;top:auto}}
+
+/* 場面の終わりの保持：右下の秒数、字幕の一覧、設定ボタン。全画面では字幕と操作の帯を絵の下端へ重ねる */
+.hl{position:absolute;inset:0;z-index:3;pointer-events:none;container-type:inline-size}
+.stage.fsx .hl{inset:auto;left:50%;top:50%;width:min(100vw,177.78dvh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+@media (orientation:portrait){.stage.fsx .hl{width:min(100dvh,177.78vw);transform:translate(-50%,-50%) rotate(90deg)}}
+.hbot{position:absolute;left:0;right:0;bottom:28px;display:flex;flex-direction:column;gap:6px;padding:0 8px;pointer-events:none}
+.hcd{position:relative;align-self:flex-end;display:flex;align-items:center;gap:5px;padding:0 0 0 9px;height:30px;border:1px solid var(--gold-400);border-radius:15px;background:rgba(3,7,14,.78);color:var(--gold-200);font-size:10px;font-weight:700;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.hcd[hidden]{display:none}
+.hcd svg{width:28px;height:28px;flex:none;transform:rotate(-90deg)}
+.hcd circle{fill:none;stroke-width:2.5}.hcd .bg{stroke:rgba(255,255,255,.22)}.hcd .ar{stroke:var(--gold-400);stroke-linecap:round;stroke-dasharray:94.25;transition:stroke-dashoffset .2s linear}
+.hcd b{position:absolute;right:0;top:0;line-height:28px;width:28px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.hcd span{white-space:nowrap}
+.ctl button#hold{padding:0 12px;font-size:13px}.ctl button#hold[data-v="0"]{border-color:var(--line);color:var(--ink-dim)}
+/* 全画面：進行バー(#pbar)と字幕と秒数だけ */
+.stage.fsx .hbot{bottom:30px;padding:0 1.5%}
+/* 一時停止中：三角は小さく、幕は薄く（図と文字を読めるように）。未再生・終了後の大ボタンは従来どおり */
+.big.pz{background:rgba(3,7,14,.15);font-size:40px}
+@media (max-width:600px){.big.pz{font-size:34px}}
+/* 字幕：場面の最初から、その場面の字幕を絵の左上に小さく並べる（右上の場面札の分を空ける）。読み上げ中の1本だけ少し明るい */
+.hl .cap{position:absolute;top:0;left:0;right:0;margin:0;min-height:0;max-height:12.4cqw;overflow:hidden;padding:.4em 20cqw .55em .7em;font-size:5px;line-height:1.35;font-weight:500;text-align:left;text-wrap:pretty;color:#8f9aa9;background:linear-gradient(rgba(3,7,14,.18),rgba(3,7,14,.1) 65%,rgba(3,7,14,0));text-shadow:0 0 2px #000,0 0 1px #000;pointer-events:none}
+.hl .cap:empty{display:none}
+.hl .hlist{position:relative;max-height:10.8cqw;overflow-y:auto;scrollbar-width:none;font-size:1em}
+.hl.hold .hlist.sc{pointer-events:auto;scrollbar-width:thin}
+.hl .hlist i{font-style:normal;opacity:.55}
+.hl .hlist.sc{-webkit-mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent)}
+.scene{margin:6px 2px 0;min-height:1.3em}
+
+/* 追加の操作（player-x.js）：速さ、場面の一覧、終わったあとの「次は」、ロング版の作品の一覧 */
+.ctl{flex-wrap:wrap}
+.ctl button#spd{padding:0 12px;font-size:13px}.ctl button#spd:not([data-v="1"]){background:rgba(217,184,74,.14)}
+.xl{margin-top:10px}.embed .xl{display:none}
+.scl{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.scl>summary{padding:10px 12px;font-size:14px;font-weight:700;color:var(--gold-200);cursor:pointer}
+.scl ol{list-style:none;margin:0;padding:0 6px 8px}
+.xs,.xf{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:7px 8px;cursor:pointer}
+.xs b,.xf b{flex:none;font-weight:500;font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums;min-width:3.2em}
+.xs:hover,.xf:hover{background:rgba(255,255,255,.06)}.xs.cur{background:rgba(217,184,74,.16);color:var(--gold-200);font-weight:700}
+.segs>li{border-top:1px solid rgba(255,255,255,.07)}.segs>li:first-child{border-top:0}
+.xf{font-weight:700;font-size:15px}.xf i{flex:none;font-style:normal;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;border-radius:50%;border:1px solid var(--gold-400);color:var(--gold-200);font-size:12px}
+.xf span{flex:1}.xf b{min-width:0}
+.segs>li>ol{display:none;padding:0 0 6px 2.4em}.segs>li.cur>ol{display:block}.segs>li.cur>.xf{color:var(--gold-200)}.segs>li.cur>.xf i{background:var(--gold-400);color:#0a1220}
+.xnav{display:flex;gap:10px;margin-bottom:10px}.xnav button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.nx{align-self:flex-end;display:inline-block;max-width:92%;padding:9px 14px;border-radius:999px;border:1px solid var(--gold-400);background:rgba(3,7,14,.86);color:var(--gold-200);font-size:14px;font-weight:700;text-decoration:none;pointer-events:auto;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx[hidden]{display:none}.nx.rs{background:rgba(217,184,74,.92);color:#0a1220}
+
+footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}.nextup{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--ink)}.nextup a{font-size:16px}
+</style></head>
+<body><div class="wrap">
+<div class="kicker">LONG VERSION ・ 路線 3 / 12</div>
+<h1>路線3 4Gコア。つながるしくみ — 通しで見る（全7本）</h1>
+<div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="skip" id="skip" aria-hidden="true"></div><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
+<div class="scene" id="scene">&nbsp;</div>
+<div class="cap" id="cap" aria-live="off"></div>
+<div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
+<div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
+<div class="xl" id="xl"></div>
+<p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
+<p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きや全画面にすると読みやすくなります。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。「速さ」で再生の速さを変えられます。絵の下の「場面の一覧」から、好きな場面へ飛べます。これはロング版です。路線の作品を、順番に 1 本につないでいます（作品ごとのしめの場面は短くしてあります）。「作品と場面の一覧」や「前の作品・次の作品」で、好きな所へ飛べます。前に見た位置は、この端末の中に覚えていて、「つづきから」で戻れます。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<footer>
+  <span class="nextup">次の路線：<a href="line-04.html">▶ 路線4 5Gコア（ロング版）</a></span><br>
+  1 本ずつ見る：<a href="../core-network/node-roles.html">▶ 4Gコアの登場人物</a>　｜　<a href="../core-network/idle-paging.html">▶ 待ち受けと呼び出し</a>　｜　<a href="../core-network/attach-steps.html">▶ Attachを一手ずつ</a>　｜　<a href="../core-network/bearer-qos.html">▶ ベアラとQoS</a>　｜　<a href="../core-network/apn-exit.html">▶ APNと出口</a>　｜　<a href="../core-network/handover.html">▶ ハンドオーバー</a>　｜　<a href="../core-network/auth-keys.html">▶ 認証と鍵</a><br>
+  <a href="./index.html">路線図（通信 全アニメ化プロジェクト）に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
+  © TTJ
+  <p class="analytics-note" data-analytics-note hidden></p>
+</footer>
+</div>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[];window.FILMX={"id": "line-03", "long": 1, "next": ["line-04.html", "路線4 5Gコア（ロング版）"]};</script>
+<script>
+const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
+const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
+const FONT='"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const out=t=>1-Math.pow(1-clamp(t),3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const win=(t,a,b,f=.35)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b));
+const rnd=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+function txt(s,px,py,size,col,o={}){x.save();x.font=`${o.w||500} ${size}px ${FONT}`;x.textAlign=o.al||'center';x.textBaseline=o.bl||'middle';x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.fillStyle=col;x.fillText(s,px,py);x.restore()}
+function tw(s,size,w=500){x.save();x.font=`${w} ${size}px ${FONT}`;const m=x.measureText(s).width;x.restore();return m}
+function rr(px,py,w,h,r,o={}){x.save();x.globalAlpha*=(o.a??1);x.beginPath();x.roundRect(px,py,w,h,r);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||20}if(o.fill){x.fillStyle=o.fill;x.fill()}if(o.stroke){x.shadowBlur=o.glow?(o.blur||20):0;if(o.dash)x.setLineDash(o.dash);x.strokeStyle=o.stroke;x.lineWidth=o.lw||2;x.stroke()}x.restore()}
+function line(x1,y1,x2,y2,col,lw=2,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore()}
+function circ(px,py,r,col,o={}){x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||18}x.beginPath();x.arc(px,py,r,0,7);if(o.stroke){x.strokeStyle=col;x.lineWidth=o.lw||2;x.stroke()}else{x.fillStyle=col;x.fill()}x.restore()}
+function pill(s,px,py,col,o={}){const size=o.size||18,w=tw(s,size,o.w||700)+26,h=size+16;rr(px-w/2,py-h/2,w,h,h/2,{fill:o.fill||'rgba(6,12,24,.88)',stroke:col,lw:2,a:o.a??1,glow:o.glow});txt(s,px,py+1,size,o.tc||col,{w:o.w||700,a:o.a??1})}
+function along(pts,p){p=clamp(p);let L=0,segs=[];for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);L+=d}let d=p*L;for(let i=0;i<segs.length;i++){if(d<=segs[i]||i===segs.length-1){const f=segs[i]?clamp(d/segs[i]):0;return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=segs[i]}return pts[pts.length-1]}
+function path(pts,p,col,lw,o={}){if(p<=0)return;x.save();x.globalAlpha*=(o.a??1);if(o.glow){x.shadowColor=o.glow;x.shadowBlur=o.blur||14}if(o.dash){x.setLineDash(o.dash);x.lineDashOffset=o.off||0}x.lineCap='round';x.lineJoin='round';x.strokeStyle=col;x.lineWidth=lw;x.beginPath();x.moveTo(pts[0][0],pts[0][1]);const N=60;for(let i=1;i<=N*p;i++){const q=along(pts,i/N);x.lineTo(q[0],q[1])}const e=along(pts,p);x.lineTo(e[0],e[1]);x.stroke();x.restore()}
+function packet(pts,p,label,col,o={}){if(p<=0||p>=1)return;const q=along(pts,ease(p));circ(q[0],q[1],9,col,{glow:col,blur:22});circ(q[0],q[1],4,'#fff');if(label)pill(label,q[0],q[1]-34,col,{size:o.size||17})}
+function check(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.22;x.lineCap='round';x.lineJoin='round';x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.moveTo(px-s*.5,py);x.lineTo(px-s*.12,py+s*.38);x.lineTo(px+s*.55,py-s*.42);x.stroke();x.restore()}
+function chip(px,py,s,o={}){const a=o.a??1,on=o.on??1;x.save();x.globalAlpha*=a;const g=x.createLinearGradient(px-s/2,py-s/2,px+s/2,py+s/2);if(on>.5){g.addColorStop(0,'#F4E3A6');g.addColorStop(1,'#B98F22')}else{g.addColorStop(0,'#6b7280');g.addColorStop(1,'#3d4450')}x.beginPath();x.roundRect(px-s/2,py-s/2,s,s,s*.16);if(on>.5&&o.glow!==false){x.shadowColor=GOLD;x.shadowBlur=o.blur||16}x.fillStyle=g;x.fill();x.shadowBlur=0;x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=Math.max(1,s*.035);x.beginPath();x.roundRect(px-s*.2,py-s*.2,s*.4,s*.4,s*.06);x.moveTo(px-s/2,py);x.lineTo(px-s*.2,py);x.moveTo(px+s*.2,py);x.lineTo(px+s/2,py);x.moveTo(px,py-s/2);x.lineTo(px,py-s*.2);x.moveTo(px,py+s*.2);x.lineTo(px,py+s/2);x.stroke();x.restore()}
+function keyIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=s*.16;x.lineCap='round';x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px-s*.35,py,s*.26,0,7);x.moveTo(px-s*.09,py);x.lineTo(px+s*.6,py);x.moveTo(px+s*.38,py);x.lineTo(px+s*.38,py+s*.24);x.moveTo(px+s*.58,py);x.lineTo(px+s*.58,py+s*.18);x.stroke();x.restore()}
+function lockIcon(px,py,s,col,a=1){x.save();x.globalAlpha*=a;x.fillStyle=col;x.strokeStyle=col;x.lineWidth=s*.16;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.roundRect(px-s*.42,py-s*.08,s*.84,s*.6,s*.1);x.fill();x.beginPath();x.arc(px,py-s*.1,s*.26,Math.PI,0);x.stroke();x.restore()}
+function steam(px,py,u,n=14,k=1){for(let i=0;i<n;i++){const life=(u*.33+rnd(i*3.1))%1,xx=px+(rnd(i+9)-.5)*60*k+Math.sin(life*6+i)*14,yy=py-life*170*k;circ(xx,yy,(10+life*28)*k,'#fff',{a:(1-life)*.13})}}
+
+// ---------- backgrounds ----------
+function bgKitchen(dim=1){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070b14');g.addColorStop(1,'#0d0a08');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.055;x.strokeStyle='#fff';x.lineWidth=1;for(let i=0;i<=W;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,520);x.stroke()}for(let j=0;j<=520;j+=40){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore();
+  for(const lx of[320,640,960]){x.save();const cg=x.createLinearGradient(0,90,0,520);cg.addColorStop(0,`rgba(239,221,154,${.2*dim})`);cg.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=cg;x.beginPath();x.moveTo(lx-22,92);x.lineTo(lx+22,92);x.lineTo(lx+200,520);x.lineTo(lx-200,520);x.closePath();x.fill();x.restore();line(lx,0,lx,70,'#555',2);x.fillStyle='#2a2f3a';x.beginPath();x.moveTo(lx-28,92);x.lineTo(lx-12,68);x.lineTo(lx+12,68);x.lineTo(lx+28,92);x.closePath();x.fill();circ(lx,94,7,GOLD2,{glow:GOLD2,a:dim})}
+  const c2=x.createLinearGradient(0,520,0,H);c2.addColorStop(0,'#2b2118');c2.addColorStop(1,'#0c0907');x.fillStyle=c2;x.fillRect(0,520,W,200);line(0,520,W,520,'rgba(217,184,74,.6)',2)}
+function bgRoad(t){const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,'#04070f');g.addColorStop(1,'#0c1a33');x.fillStyle=g;x.fillRect(0,0,W,540);
+  for(let i=0;i<70;i++){const sx=rnd(i)*W,sy=rnd(i+50)*380,tw_=.35+.65*Math.abs(Math.sin(t*1.3+i));circ(sx,sy,rnd(i+7)*1.6+.4,'#dfe8ff',{a:tw_*.8})}
+  for(let i=0;i<26;i++){const bx=i*52-10,bh=30+rnd(i+200)*95;x.fillStyle='#091322';x.fillRect(bx,540-bh,46,bh);for(let k=0;k<3;k++){if(rnd(i*7+k)>.55){x.fillStyle='rgba(239,221,154,.35)';x.fillRect(bx+8+k*12,540-bh+10+rnd(i+k)*(bh-24),5,5)}}}
+  {const m=x.createRadialGradient(1120,120,10,1120,120,120);m.addColorStop(0,'rgba(239,221,154,.35)');m.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=m;x.fillRect(980,0,300,260);circ(1120,120,26,'#EFE3B8',{glow:GOLD2,blur:30});circ(1110,112,26,'#0a1428');const q=(t*.21)%1;if(q<.25){const k=q/.25;line(200+k*500,60+k*120,140+k*500,46+k*120,'#fff',2,{a:(1-k)*.8,glow:'#fff'})}}x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);
+  const off=(t*170)%90;for(let i=-1;i<16;i++){line(i*90-off,592,i*90-off+46,592,'rgba(245,241,227,.28)',4)}}
+
+// ---------- part 2 stage ----------
+const A=[262,404],T=[610,292];
+function car(cx,gy,o={}){const l=o.lights??0,a=o.a??1;x.save();x.globalAlpha*=a;
+  if(l>0){const g=x.createLinearGradient(cx+158,0,cx+430,0);g.addColorStop(0,`rgba(239,221,154,${.5*l})`);g.addColorStop(1,'rgba(239,221,154,0)');x.fillStyle=g;x.beginPath();x.moveTo(cx+156,gy-62);x.lineTo(cx+430,gy-96);x.lineTo(cx+430,gy-6);x.lineTo(cx+156,gy-48);x.closePath();x.fill()}
+  x.beginPath();x.moveTo(cx-150,gy-28);x.lineTo(cx-150,gy-64);x.quadraticCurveTo(cx-146,gy-80,cx-112,gy-84);x.lineTo(cx-74,gy-88);x.quadraticCurveTo(cx-42,gy-130,cx+8,gy-132);x.lineTo(cx+56,gy-130);x.quadraticCurveTo(cx+98,gy-122,cx+120,gy-86);x.quadraticCurveTo(cx+154,gy-80,cx+160,gy-56);x.lineTo(cx+160,gy-28);x.closePath();
+  const bg=x.createLinearGradient(0,gy-132,0,gy-28);bg.addColorStop(0,'#1d3458');bg.addColorStop(1,'#0c1830');x.fillStyle=bg;x.fill();x.strokeStyle=o.sos?RED:'rgba(127,168,245,.9)';x.lineWidth=2.5;x.shadowColor=o.sos?RED:BLUE;x.shadowBlur=12;x.stroke();x.shadowBlur=0;
+  x.fillStyle='rgba(143,176,234,.22)';x.beginPath();x.moveTo(cx-62,gy-90);x.quadraticCurveTo(cx-36,gy-122,cx+6,gy-123);x.lineTo(cx+6,gy-90);x.closePath();x.fill();x.beginPath();x.moveTo(cx+16,gy-123);x.lineTo(cx+52,gy-121);x.quadraticCurveTo(cx+88,gy-114,cx+106,gy-90);x.lineTo(cx+16,gy-90);x.closePath();x.fill();
+  for(const wx of[cx-92,cx+96]){circ(wx,gy-26,27,'#05080e');circ(wx,gy-26,27,'rgba(147,160,181,.8)',{stroke:1,lw:3});circ(wx,gy-26,10,'#39424f')}
+  circ(cx+154,gy-56,6,l>0?GOLD2:'#39424f',l>0?{glow:GOLD2,blur:24}:{});
+  const ax=cx+12,ay=gy-136;line(ax,ay+6,ax,ay-18,'rgba(245,241,227,.9)',3);circ(ax,ay-20,4,o.sos?RED:TEAL,{glow:o.sos?RED:TEAL});
+  x.restore();if(o.chip!==false)chip(cx+4,gy-62,34,{a:a*(o.chipA??1)})}
+function tower(px,gy,h,label,o={}){const a=o.a??1,col=o.col||TEAL,top=gy-h;x.save();x.globalAlpha*=a;x.strokeStyle='rgba(200,214,235,.85)';x.lineWidth=2.5;x.beginPath();x.moveTo(px-26,gy);x.lineTo(px,top);x.lineTo(px+26,gy);for(let i=1;i<5;i++){const yy=gy-h*i/5,ww=26*(1-i/5);x.moveTo(px-ww,yy);x.lineTo(px+ww*(1-1/(5-i+1))*0+ww,yy)}x.stroke();x.restore();
+  for(const s of[-1,1])rr(px+s*14-5,top+4,10,30,3,{fill:col,a:a*(o.on??1),glow:col});circ(px,top,5,col,{glow:col,a:a*(o.on??1)});
+  if(label)txt(label,px,gy+22,17,o.lc||DIM,{a,w:700})}
+function waves(from,to,t,col,a=1,n=3){const ang=Math.atan2(from[1]-to[1],from[0]-to[0]),D=Math.hypot(from[0]-to[0],from[1]-to[1]);for(let i=0;i<n;i++){const p=((t*.55)+i/n)%1,r=20+p*(D-30);x.save();x.globalAlpha*=a*(1-p)*.85;x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(to[0],to[1],r,ang-.36,ang+.36);x.stroke();x.restore()}}
+function box(px,py,w,h,label,col,o={}){rr(px,py,w,h,12,{fill:'rgba(8,16,30,.9)',stroke:col,lw:2.5,a:o.a??1,glow:o.glow?col:null});if(label)txt(label,px+w/2,py+(o.ly??h/2),o.size||20,o.tc||INK,{w:700,a:o.a??1});if(o.sub)txt(o.sub,px+w/2,py+h/2+20,15,DIM,{a:o.a??1})}
+function stage2(t,o={}){const a=o.a??1;car(250,540,Object.assign({a},o.car||{}));tower(T[0],540,248,o.tl??'基地局（LTE）',Object.assign({a},o.tw||{}));if(o.link!==false)line(T[0]+6,T[1]+40,900,420,o.linkCol||'rgba(147,160,181,.5)',3,{a,dash:[2,9]})}
+function fade(u,d,f=.45){return Math.min(seg(u,0,f),1-seg(u,d-f,d))}
+
+function bgPlant(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#060d1c');g.addColorStop(1,'#0a1526');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.globalAlpha=.07;x.strokeStyle='#7FA8F5';x.lineWidth=1;const o=(t*20)%64;for(let i=-64;i<=W;i+=64){x.beginPath();x.moveTo(i+o,0);x.lineTo(i+o,H);x.stroke()}for(let j=0;j<=H;j+=64){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}x.restore()}
+
+// ---------- film API ----------
+const SC=[],CAP=[],EV=[],CH=[];let _T=0;
+const MOOD={warm:[146.8,174.6,261.6,329.6],road:[110,164.8,246.9,261.6],tense:[82.4,164.8,174.6,246.9],bright:[130.8,196,329.6,392],cool:[123.5,185,246.9,293.7],deep:[98,146.8,220,293.7]};
+function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag,_NH]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
+function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s,_SAY])}
+function ev(a,n){const c=SC[SC.length-1];EV.push([c[0]+a,n])}
+// ---------- 複数の作品を 1 本につなぐ（ロング版。build.py --long が使う）----------
+// film(meta, fn)：fn の中で 1 作品ぶんの scene/cap/ev を呼ぶ。作品ごとの「読みかえ」を字幕に持たせ、
+// しめの場面（endcard）は 6 秒に切りつめ、作品の区切り（SEG）を記録する。_NH=1 の間に作った場面は、場面末で止めない。
+const SEG=[];let _NH=0,_SAY=null;
+function film(meta,fn){const t0=_T;if(typeof LONG!=='undefined'&&LONG.card){_NH=1;LONG.card(meta,SEG.length);_NH=0}
+  const t1=_T,i1=SC.length;_SAY=meta.say||[];fn();_SAY=null;
+  const L=SC[SC.length-1];if(SC.length>i1&&L[1]-L[0]>6&&/endcard\(/.test(String(L[2]))){const e=L[0]+6;L[1]=e;_T=e;
+    for(let k=CAP.length-1;k>=0;k--){if(CAP[k][0]>=e-.5)CAP.splice(k,1);else if(CAP[k][1]>e)CAP[k][1]=e}
+    for(let k=EV.length-1;k>=0;k--)if(EV[k][0]>=e)EV.splice(k,1)}
+  SEG.push([t0,_T,meta.slug,meta.short,t1])}
+// ---------- extra helpers ----------
+function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mix(a,b,k){const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(k))).join(',')+')'}
+const SKY=[[0,'#141c3a','#b5694f'],[.35,'#12325e','#2f6ea6'],[.7,'#2a1f4d','#c46a45'],[1,'#04070f','#0c1a33']];
+function bgSky(t,k,speed=170){k=clamp(k);let i=0;while(i<SKY.length-2&&k>SKY[i+1][0])i++;const A=SKY[i],B=SKY[i+1],f=(k-A[0])/(B[0]-A[0]);
+  const g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,mix(A[1],B[1],f));g.addColorStop(1,mix(A[2],B[2],f));x.fillStyle=g;x.fillRect(0,0,W,540);
+  const st=Math.max(clamp((k-.8)/.2),clamp((.12-k)/.12)*.5);if(st>0)for(let n=0;n<70;n++)circ(rnd(n)*W,rnd(n+50)*380,rnd(n+7)*1.6+.4,'#dfe8ff',{a:st*(.35+.65*Math.abs(Math.sin(t*1.3+n)))*.8});
+  if(k<.78){const q=k/.78,sx=150+q*980,sy=470-250*Math.sin(Math.PI*q);const m=x.createRadialGradient(sx,sy,8,sx,sy,130);m.addColorStop(0,'rgba(255,224,150,.5)');m.addColorStop(1,'rgba(255,224,150,0)');x.fillStyle=m;x.fillRect(sx-130,sy-130,260,260);circ(sx,sy,24,'#FFE9B0',{glow:'#FFD77A',blur:30})}
+  else{const a=clamp((k-.8)/.15);circ(1120,250,22,'#EFE3B8',{glow:GOLD2,blur:30,a});circ(1111,243,22,mix('#2a1f4d','#070d1c',a),{a})}
+  const off2=(t*speed*.25)%52;for(let n=-1;n<27;n++){const bx=n*52-off2,bh=30+rnd(((n+Math.floor(t*speed*.25/52))%400+400)%400+200)*95;x.fillStyle=mix('#0d1c33','#091322',k);x.fillRect(bx,540-bh,46,bh)}
+  x.fillStyle='#06090f';x.fillRect(0,540,W,180);line(0,540,W,540,'rgba(92,195,199,.45)',2);const off=(t*speed)%90;for(let n=-1;n<16;n++)line(n*90-off,592,n*90-off+46,592,'rgba(245,241,227,.28)',4)}
+function ant(cx){return[cx+12,384]}
+function pipe(pts,p,col,o={}){const a=o.a??1;if(o.dim){path(pts,p,col,2.5,{a:a*.5,dash:[4,10]});return}path(pts,p,col,18,{a:a*.22});path(pts,p,col,3,{a,glow:col,dash:o.flow?[12,8]:null,off:o.flow?-o.flow*60:0})}
+function banner(s,col,a,y=250,size=32){if(a<=0)return;const w=tw(s,size,900)+90;rr(640-w/2,y-42,w,84,42,{fill:'rgba(6,12,24,.94)',stroke:col,lw:3,a,glow:col,blur:26});txt(s,640,y+1,size,col,{w:900,a})}
+function arrow(x1,y1,x2,y2,col,o={}){const a=o.a??1,an=Math.atan2(y2-y1,x2-x1),h=o.h||12;line(x1,y1,x2,y2,col,o.lw||3,{a,glow:o.glow?col:null,dash:o.dash,off:o.off});line(x2,y2,x2-Math.cos(an-.45)*h,y2-Math.sin(an-.45)*h,col,o.lw||3,{a});line(x2,y2,x2-Math.cos(an+.45)*h,y2-Math.sin(an+.45)*h,col,o.lw||3,{a})}
+function ring(px,py,r,col,a,lw=3){if(a>0)circ(px,py,r,col,{stroke:1,lw,a,glow:col})}
+function meter(px,py,label,v,on){for(let i=0;i<4;i++){const h=8+i*7,lit=v>i/4+.02;rr(px+i*9,py-h,6,h,2,{fill:lit?(on?GREEN:DIM):'#253044'})}txt(label,px+16,py+14,14,on?GREEN:DIM,{w:900})}
+function zz(px,py,u,a=1){for(let i=0;i<3;i++){const p=((u*.4)+i/3)%1;txt('z',px+p*46,py-p*70,20+p*18,DIM,{a:(1-p)*a,w:900})}}
+function title(main,sub,a,o={}){txt(o.k||'',640,o.y?o.y-78:162,24,o.kc||GOLD,{w:700,a,glow:o.kc||GOLD});txt(main,640,o.y||240,o.size||72,INK,{w:900,a,glow:BLUE,blur:30});txt(sub,640,(o.y||240)+70,26,GOLD2,{w:700,a})}
+function endcard(u,t,main,sub){const g=x.createRadialGradient(640,330,40,640,330,720);g.addColorStop(0,'#0f2140');g.addColorStop(1,'#04070f');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<60;i++)circ(rnd(i)*W,rnd(i+50)*H,rnd(i+7)*1.5+.4,'#dfe8ff',{a:(.3+.6*Math.abs(Math.sin(t+i)))*.7});txt(main,640,300,56,INK,{w:900,a:seg(u,.4,1.4),glow:BLUE,blur:26});txt(sub,640,376,26,GOLD2,{w:700,a:seg(u,1.2,2.2)});txt('TTJ',640,640,22,GOLD,{w:900,a:seg(u,2,3)})}
+// ---------- shared pictograms (added for later films) ----------
+function person(px,py,label,col,a=1){circ(px,py-34,18,col,{stroke:1,lw:3,a,glow:col});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.arc(px,py+26,34,Math.PI*1.12,Math.PI*1.88);x.stroke();x.restore();if(label)txt(label,px,py+44,18,INK,{w:900,a})}
+function coins(px,py,n,col,a=1){for(let i=0;i<n;i++){x.save();x.globalAlpha*=a;x.fillStyle='rgba(8,16,30,.95)';x.strokeStyle=col;x.lineWidth=2.5;x.shadowColor=col;x.shadowBlur=8;x.beginPath();x.ellipse(px,py-i*9,24,9,0,0,7);x.fill();x.stroke();x.restore()}}
+function bank(px,py,label,col,a=1){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=10;x.beginPath();x.moveTo(px-64,py-30);x.lineTo(px,py-66);x.lineTo(px+64,py-30);x.closePath();x.stroke();x.strokeRect(px-60,py+30,120,12);for(let i=0;i<4;i++)x.strokeRect(px-48+i*30,py-24,10,50);x.restore();if(label)txt(label,px,py+64,18,INK,{w:900,a})}
+function axes(x0,y0,w,h,xl,yl,a=1){line(x0,y0,x0,y0-h,DIM,2,{a});line(x0,y0,x0+w,y0,DIM,2,{a});if(xl)txt(xl,x0+w+8,y0-14,15,DIM,{al:'right',w:700,a});if(yl)txt(yl,x0-8,y0-h-16,15,DIM,{al:'left',w:700,a})}
+function curve(fn,x0,x1,col,a=1,lw=4,n=60){x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=12;x.lineJoin='round';x.beginPath();for(let i=0;i<=n;i++){const px=x0+(x1-x0)*i/n,py=fn(px);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()}
+function card(px,py,w,h,col,a=1,glow=1){rr(px,py,w,h,16,{fill:'rgba(8,16,30,.94)',stroke:col,lw:3,a,glow:glow?col:null,blur:14})}
+function big(s,px,py,size,col,a=1){txt(s,px,py,size,col,{w:900,a,glow:col,blur:20})}
+// ---------- motherboard (PC films) ----------
+const MB={sock:[560,190,130,130],mem:[730,160,120,210],m2:[540,360,190,30],pcie:[470,430,330,26],p24:[862,220,22,110],p8:[470,126,90,22],io:[436,150,26,180],chip:[760,470,70,70]};
+const MBN={sock:'CPUソケット',mem:'メモリスロット',m2:'M.2 スロット',pcie:'拡張スロット',p24:'電源 24ピン',p8:'CPU用電源',io:'背面の端子',chip:'チップセット'};
+function mobo(t,hl,o={}){const a0=o.a??1;rr(430,110,460,480,10,{fill:'#0d2622',stroke:GREEN,lw:3,a:a0});for(let i=0;i<9;i++)line(450+i*50,120,450+i*50,580,'rgba(143,211,166,.08)',1,{a:a0});
+  for(const k in MB){const r=MB[k],on=hl===k||hl==='all',a=a0*(!hl||on?1:.4),c=on?GOLD:'#8793a8',f=o.fill&&o.fill[k];
+    if(k==='mem'){for(let i=0;i<4;i++){rr(r[0]+i*30,r[1],18,r[3],3,{fill:f&&i%2===1?TEAL:'rgba(8,16,30,.95)',stroke:on?GOLD:'#8793a8',lw:2.5,a,glow:on?GOLD:null})}}
+    else rr(r[0],r[1],r[2],r[3],k==='sock'?8:4,{fill:f?f:'rgba(8,16,30,.95)',stroke:c,lw:on?3.5:2.5,a,glow:on?GOLD:null});
+    if(k==='sock'&&!f)for(let i=0;i<6;i++)for(let j=0;j<6;j++)circ(r[0]+20+i*18,r[1]+20+j*18,2,'#8793a8',{a:a*.7})}}
+function mlabel(k,sub,px,py,a=1){pill(MBN[k]+(sub?'：'+sub:''),px,py,GOLD,{a,size:18})}
+function G4(u,C,foot,fc){C.forEach((c,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=100+(i%2)*560,py=150+Math.floor(i/2)*190;card(px,py,520,160,c[2],a);txt(c[0],px+36,py+60,26,c[2],{al:'left',w:900,a});txt(c[1],px+36,py+110,17,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,600,24,INK,{w:900,a:seg(u,9,9.8),glow:fc||GOLD})}
+function R3(u,C,foot,fc,o={}){const st=o.step||2.6,n=C.length,hh=n>3?104:116,gp=n>3?122:140,y0=n>3?110:130;C.forEach((c,i)=>{const a=out(seg(u,.6+i*st,1.4+i*st));card(160,y0+i*gp,960,hh,c[2],a,0);txt(c[0],200,y0+hh*.36+i*gp,n>3?23:26,c[2],{al:'left',w:900,a});txt(c[1],200,y0+hh*.72+i*gp,n>3?16:18,INK,{al:'left',w:700,a})});if(foot)txt(foot,640,n>3?630:600,24,INK,{w:900,a:seg(u,.6+n*st,1.4+n*st),glow:fc||GOLD})}
+function S4(u,S,foot,fc){S.forEach((s,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=70+i*295;card(px,200,265,260,s[3],a);txt(String(i+1),px+34,240,26,s[3],{w:900,a});txt(s[0],px+132,310,25,INK,{w:900,a});txt(s[1],px+132,370,16,s[3],{w:700,a});txt(s[2]||'',px+132,396,16,s[3],{w:700,a});if(i<3)arrow(px+268,330,px+292,330,DIM,{a,lw:4})});if(foot)txt(foot,640,560,22,INK,{w:900,a:seg(u,9.4,10.2),glow:fc||GOLD})}
+
+// ---------- ロング版（路線を通しで見る）の幕間：路線の案内、駅の札、終点 ----------
+// build.py --long が、LONG.init({...}) → LONG.open() → film(...)×本数 → LONG.close() の順に呼ぶ。
+const LONG={init(o){Object.assign(this,o);this.tag=['路線'+o.n+' ・ ロング版',o.color]},
+ bg(t){bgPlant(t);const g=x.createRadialGradient(640,330,120,640,330,760);g.addColorStop(0,'rgba(4,7,15,0)');g.addColorStop(1,'rgba(4,7,15,.82)');x.fillStyle=g;x.fillRect(0,0,W,H)},
+ // 駅の並び。cur＝いまの駅（-1 なら全部うすく）、k＝列車が前の駅からいまの駅へ進んだ割合、lit＝明るくする駅の数
+ rail(cur,k,a,lit){const F=this.films,n=F.length,x0=150,x1=1130,y=520,dx=n>1?(x1-x0)/(n-1):0,c=this.color;
+  line(x0,y,x1,y,'rgba(147,160,181,.3)',6,{a});const lim=lit!=null?lit-1:cur-1+ease(clamp(k));
+  if(lim>0)line(x0,y,x0+dx*Math.min(n-1,lim),y,c,6,{a,glow:c});
+  for(let i=0;i<n;i++){const px=x0+dx*i,on=i<=lim+.001,me=i===cur&&k>=.98,r=me?14:9;circ(px,y,r,on?c:'#0b1424',{a});circ(px,y,r,on?c:'rgba(147,160,181,.75)',{stroke:1,lw:3,a,glow:me?c:null});
+   txt(String(i+1),px,y+36,n>12?14:16,me?INK:DIM,{w:700,a})}
+  if(cur>=0&&lit==null){const tx=x0+dx*Math.max(0,cur-1+ease(clamp(k)));rr(tx-26,y-46,52,24,8,{fill:c,a,glow:c,blur:16});for(let i=0;i<3;i++)rr(tx-19+i*14,y-41,9,9,2,{fill:'rgba(6,12,24,.85)',a})}},
+ open(){const L=this,n=L.films.length;
+  scene(9,'路線'+L.n+' '+L.name,L.tag,(u,d,t)=>{L.bg(t);const a=seg(u,.3,1);
+   txt('通信 全アニメ化プロジェクト',640,120,24,GOLD,{w:700,a,glow:GOLD});
+   txt('路線 '+L.n,640,196,34,L.color,{w:900,a:seg(u,.6,1.3),glow:L.color});
+   txt(L.name,640,280,76,INK,{w:900,a:seg(u,.9,1.7),glow:BLUE,blur:30});
+   txt(L.sub,640,360,28,GOLD2,{w:700,a:seg(u,1.6,2.4)});
+   L.rail(-1,0,seg(u,2.2,3),clamp((u-3)/3.2)*n);
+   pill('全 '+n+' 本 ・ 通しで およそ '+Math.max(1,Math.round(DUR/60))+' 分',640,620,L.color,{a:seg(u,5.6,6.3),size:22})},'bright');
+  cap(.6,8.4,'路線'+L.n+'、'+L.name+'。'+L.sub+'。全部で'+n+'本を、通しで見ていきます。');ev(.6,'start');ev(5.6,'ok')},
+ card(m,i){const L=this,n=L.films.length;
+  scene(4.6,'第'+(i+1)+'駅　'+m.short,L.tag,(u,d,t)=>{L.bg(t);
+   txt('路線'+L.n+'　'+L.name,640,120,22,L.color,{w:700,a:seg(u,.2,.8),glow:L.color});
+   txt('第 '+(i+1)+' 駅',640,212,40,GOLD2,{w:900,a:seg(u,.3,.9)});
+   const z=tw(m.short,68,900)>1060?Math.floor(68*1060/tw(m.short,68,900)):68;txt(m.short,640,304,z,INK,{w:900,a:seg(u,.5,1.2),glow:BLUE,blur:26});
+   if(m.sub){const z2=tw(m.sub,26,700)>1080?Math.floor(26*1080/tw(m.sub,26,700)):26;txt(m.sub,640,382,z2,GOLD2,{w:700,a:seg(u,1,1.7)})}
+   L.rail(i,seg(u,.4,2.4),seg(u,.2,.9))},'bright');
+  cap(.4,4.3,'第'+(i+1)+'駅。'+m.short+'。');ev(.4,'ping');ev(2.4,'blip')},
+ close(){const L=this,n=L.films.length;
+  scene(11,'路線'+L.n+' 終点',L.tag,(u,d,t)=>{L.bg(t);
+   txt('路線'+L.n+'　'+L.name,640,150,26,L.color,{w:700,a:seg(u,.3,1),glow:L.color});
+   txt('終点です。おつかれさまでした',640,250,52,INK,{w:900,a:seg(u,.6,1.5),glow:BLUE,blur:26});
+   L.rail(-1,0,seg(u,.8,1.6),n);
+   if(L.nextName){txt('次の路線',640,372,22,DIM,{w:700,a:seg(u,2.4,3.1)});txt(L.nextName,640,420,34,GOLD2,{w:900,a:seg(u,2.6,3.4)})}
+   else txt('全 12 路線、ここまでです',640,404,30,GOLD2,{w:900,a:seg(u,2.4,3.2)});
+   txt('TTJ',640,650,22,GOLD,{w:900,a:seg(u,3.4,4.2)})},'bright');
+  cap(.6,10,'路線'+L.n+'、'+L.name+'は、ここまでです。'+(L.nextName?'次は、'+L.nextName.replace('　','、')+'です。':'全部の路線を、走りきりました。'));ev(.6,'big')}};
+
+LONG.init({"n": 3, "name": "4Gコア", "sub": "つながるしくみ", "color": "#7FA8F5", "films": [{"slug": "node-roles", "short": "4Gコアの登場人物"}, {"slug": "idle-paging", "short": "待ち受けと呼び出し"}, {"slug": "attach-steps", "short": "Attachを一手ずつ"}, {"slug": "bearer-qos", "short": "ベアラとQoS"}, {"slug": "apn-exit", "short": "APNと出口"}, {"slug": "handover", "short": "ハンドオーバー"}, {"slug": "auth-keys", "short": "認証と鍵"}], "nextName": "路線4　5Gコア"});
+LONG.open();
+film({"slug": "node-roles", "short": "4Gコアの登場人物", "sub": "だれが、何を受け持つのか", "say": [["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"], ["P-GW", "ピーゲートウェイ"], ["S-GW", "エスゲートウェイ"], ["HSS", "エイチエスエス"], ["PCRF", "ピーシーアールエフ"], ["Attach", "アタッチ"]]},function(){
+const TAGN=['EPC NODES',TEAL];
+// ---------- 台本内の小さな部品（nr 接頭辞）----------
+// 装置の置き場所：下の段が「データの道」、上の段が「管理の道」
+const nrP={ph:[90,520],enb:[320,520],sgw:[610,520],pgw:[900,520],ext:[1160,520],hss:[330,250],mme:[610,250],pcrf:[900,250]};
+const nrRD=[nrP.ext,nrP.pgw,nrP.sgw,nrP.enb,[150,520]];
+function nrNote(a=1){txt('図は説明用のイメージ',1244,702,14,DIM,{al:'right',w:700,a})}
+// 装置の箱。主は役割の言葉（大）、副は略語（小）
+function nrBox(p,main,sub,col,a=1,o={}){const w=o.w||170,h=o.h||86,cx=p[0]+(o.dx||0),cy=p[1]+(o.dy||0);
+  for(let i=(o.pile||0);i>=1;i--)rr(cx-w/2+i*13,cy-h/2+i*11,w,h,14,{fill:'rgba(8,16,30,.96)',stroke:col,lw:2,a:a*.4});
+  rr(cx-w/2,cy-h/2,w,h,14,{fill:o.dead?'#06090f':'rgba(8,16,30,.96)',stroke:o.dead?RED:col,lw:o.hl?4:2.5,a,glow:o.hl&&!o.dead?col:null,blur:o.blur||22});
+  txt(main,cx,cy-(sub?12:0),o.size||26,o.dead?DIM:INK,{w:900,a});if(sub)txt(sub,cx,cy+22,16,o.dead?RED:DIM,{w:700,a})}
+// 道（帯）。折れ線の各区間に、縁取りの 2 本線
+function nrRoad(pts,a=1,col=GOLD,w=26){for(let i=0;i<pts.length-1;i++){const x1=pts[i][0],y1=pts[i][1],x2=pts[i+1][0],y2=pts[i+1][1],L=Math.hypot(x2-x1,y2-y1)||1,nx=-(y2-y1)/L*w/2,ny=(x2-x1)/L*w/2;
+  line(x1,y1,x2,y2,col,w,{a:a*.13});line(x1+nx,y1+ny,x2+nx,y2+ny,col,2,{a:a*.75});line(x1-nx,y1-ny,x2-nx,y2-ny,col,2,{a:a*.75})}}
+// 道を流れる動画の粒
+function nrFlow(pts,t,o={}){const n=o.n||9,sp=o.sp||.1,col=o.col||GOLD,a=o.a??1,cut=o.cut??1;
+  for(let i=0;i<n;i++){const p=((t*sp)+i/n)%1;if(p>cut)continue;const q=along(pts,p),k=Math.min(1,p*7,(1-p)*7);rr(q[0]-11,q[1]-7,22,14,3,{fill:col,a:a*k*.92,glow:col,blur:8})}}
+function nrBlk(px,py,col,a=1,bad=0){rr(px-11,py-7,22,14,3,{fill:bad?'#2a1210':col,stroke:bad?RED:null,lw:2,a:a*.95,glow:bad?RED:col,blur:8})}
+// スマホ。screen: play / z / x / dots / ok / dark
+function nrPhone(px,py,a=1,o={}){const s=o.s||1,col=o.col||GOLD;x.save();x.translate(px,py);x.scale(s,s);
+  rr(-30,-52,60,104,12,{fill:'rgba(8,16,30,.96)',stroke:o.off?DIM:col,lw:3,a,glow:o.on?col:null});
+  rr(-23,-41,46,72,4,{fill:o.screen==='dark'?'#080d15':'#111c30',a});const sc=o.screen;
+  if(sc==='play'){x.save();x.globalAlpha*=a;x.fillStyle=o.pc||BLUE;x.beginPath();x.moveTo(-8,-32);x.lineTo(10,-19);x.lineTo(-8,-6);x.closePath();x.fill();x.restore();rr(-18,10,36,6,3,{fill:'#253044',a});rr(-18,10,36*clamp(o.prog||0),6,3,{fill:o.pc||BLUE,a})}
+  else if(sc==='z')txt('zzz',0,-10,18,DIM,{w:900,a});
+  else if(sc==='x'){line(-14,-32,14,-4,RED,6,{a,glow:RED});line(14,-32,-14,-4,RED,6,{a,glow:RED})}
+  else if(sc==='dots'){for(let i=0;i<3;i++)circ(-12+i*12,-10,3.5,GOLD,{a:a*(.25+.75*Math.abs(Math.sin((o.t||0)*4-i*.8)))})}
+  else if(sc==='ok')check(0,-12,30,GREEN,a);
+  circ(0,43,3.5,DIM,{a});x.restore()}
+function nrRadio(p,q,a,t,col=DIM){line(p[0],p[1],q[0],q[1],col,2.5,{a,dash:[3,8],off:-t*18})}
+function nrPulse(pts,t,n,a,col=BLUE){for(let i=0;i<n;i++){const q=along(pts,((t*.3)+i/n)%1);circ(q[0],q[1],5,col,{a,glow:col})}}
+// 答えの札（3 つの点の並びが同じなら「合う」）
+const NR_PAT=[RED,TEAL,GOLD];
+function nrTok(px,py,a=1,col=GOLD,s=1){x.save();x.translate(px,py);x.scale(s,s);rr(-36,-23,72,46,8,{fill:'#16213a',stroke:col,lw:2.5,a,glow:col,blur:10});NR_PAT.forEach((c,i)=>circ(-20+i*20,0,6.5,c,{a}));x.restore()}
+function nrFloor(a){rr(215,188,790,124,18,{fill:'rgba(127,168,245,.05)',stroke:'rgba(127,168,245,.4)',lw:2,dash:[8,8],a})}
+// 下の段（外の網・出口役・中継役・基地局・スマホ）
+function nrBot(t,o={}){const a=o.a??1,h=o.hl||{},skip=o.skip||[];
+  if(o.road!==false)nrRoad(nrRD,a*(o.roadA??1));if(o.flow)nrFlow(nrRD,t,{a:a*o.flow,n:9});
+  [['ext','外の網','',DIM,130],['pgw','出口役','P-GW',GOLD,170],['sgw','中継役','S-GW',GOLD,170],['enb','基地局','',GOLD,170]].forEach(n=>{if(skip.includes(n[0]))return;nrBox(nrP[n[0]],n[1],n[2],n[3],a,{w:n[4],hl:h[n[0]],pile:o.pile&&o.pile[n[0]]})});
+  if(!skip.includes('ph'))nrPhone(nrP.ph[0],nrP.ph[1],a,o.phone||{screen:'play',prog:(t*.05)%1})}
+function nrEye(px,py,a,slash){x.save();x.globalAlpha*=a;x.strokeStyle=DIM;x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(px-30,py);x.quadraticCurveTo(px,py-24,px+30,py);x.quadraticCurveTo(px,py+24,px-30,py);x.stroke();x.fillStyle=DIM;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.restore();if(slash>0)line(px-34,py+24,px-34+slash*68,py+24-slash*48,RED,5,{a,glow:RED})}
+// 扉の前に溜まる要求の玉
+function nrStuck(pts,u0,u,t,col=BLUE){const k=seg(u,u0,u0+.6);for(let i=0;i<3;i++){const q=along(pts,.93-i*.08),j=Math.sin(t*14+i*2)*2*(i==0?1:0);circ(q[0]+j,q[1],10,col,{a:k*(1-i*.12),glow:col});circ(q[0]+j,q[1],4,'#fff',{a:k*.8})}}
+
+// ===== 1 題 =====
+scene(6,'',TAGN,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);
+  nrRoad(nrRD,a*.4);nrFlow(nrRD,t,{a:a*.55,n:8,sp:.12});
+  nrBox(nrP.ext,'外の網','',DIM,a*.3,{w:130});nrBox(nrP.pgw,'出口役','',GOLD,a*.3);nrBox(nrP.sgw,'中継役','',GOLD,a*.3);nrBox(nrP.enb,'基地局','',GOLD,a*.3);
+  nrPhone(nrP.ph[0],nrP.ph[1],a*.45,{screen:'play',prog:(t*.05)%1});
+  title('4Gコアの登場人物','だれが、何を受け持つのか',a,{y:330,size:78,k:'WHO DOES WHAT IN THE 4G CORE'})},'warm');
+cap(1,5.6,'スマホの動画が届くまで、網の奥では、受け持ちを分けた装置が働いている。');ev(.6,'ding');
+
+// ===== 2 入口：動画の先頭が、道を通ってスマホへ =====
+scene(9,'動画が届く道 ＝ 通る装置は 3 つだけ',TAGN,(u,d,t)=>{bgPlant(t);const a0=out(seg(u,.2,.8)),L=seg(u,1.2,5),lp=along(nrRD,L);
+  nrRoad(nrRD,a0);if(u>5)nrFlow(nrRD,t,{a:seg(u,5,5.6),n:9,sp:.12});
+  if(L>0&&L<1){rr(lp[0]-19,lp[1]-12,38,24,6,{fill:GOLD2,glow:GOLD,blur:22});x.save();x.fillStyle='#0b1220';x.beginPath();x.moveTo(lp[0]-5,lp[1]-6);x.lineTo(lp[0]+7,lp[1]);x.lineTo(lp[0]-5,lp[1]+6);x.closePath();x.fill();x.restore()}
+  [['ext','外の網','',DIM,130],['pgw','出口役','P-GW',GOLD,170],['sgw','中継役','S-GW',GOLD,170],['enb','基地局','',GOLD,170]].forEach(n=>{const p=nrP[n[0]],tk=1.2+(1160-p[0])/1040*3.8-.7,ap=Math.max(.2,out(seg(u,tk,tk+.5))),hl=L>0&&L<1&&Math.abs(lp[0]-p[0])<95;nrBox(p,n[1],n[2],n[3],a0*ap,{w:n[4],hl})});
+  nrPhone(nrP.ph[0],nrP.ph[1],a0,{screen:'play',prog:u>5?(u-5)*.1:0,on:L>=1,pc:BLUE});
+  [['pgw',1],['sgw',2],['enb',3]].forEach(n=>{const p=nrP[n[0]],tk=1.2+(1160-p[0])/1040*3.8-.2,b=out(seg(u,tk,tk+.4));if(b>0){circ(p[0],600,22,'#0b1220',{a:b});circ(p[0],600,22,GOLD,{stroke:1,lw:3,a:b,glow:GOLD});txt(String(n[1]),p[0],601,24,GOLD2,{w:900,a:b})}});
+  txt('データが通る装置は、この 3 つだけ',640,668,24,GOLD2,{w:900,a:seg(u,5.2,5.8)});
+  const da=seg(u,.8,1.4)*(1-seg(u,6,6.5));if(da>0){arrow(1010,420,230,420,GOLD2,{a:da,lw:4,h:16});txt('動画のデータが流れる向き',620,392,24,GOLD2,{w:900,a:da})}
+  const g=seg(u,6.2,6.9);[nrP.hss,nrP.mme,nrP.pcrf].forEach(p=>{rr(p[0]-85,p[1]-43,170,86,14,{stroke:DIM,lw:2.5,dash:[8,7],a:g*.9});txt('？',p[0],p[1]+2,48,DIM,{w:900,a:g})});
+  pill('この道を、管理しているのは？',640,385,GOLD,{a:seg(u,7,7.6),size:24})},'road');
+cap(.4,5.6,'データは、外の網から、出口役（P-GW）、中継役（S-GW）、基地局を通って届く。');cap(6.1,8.8,'では、この道を管理しているのは？');
+ev(1.2,'whoosh');ev(2.2,'tick');ev(3.2,'tick');ev(4.2,'tick');ev(5,'ding');ev(6.4,'blip');
+
+// ===== 3 二つの道：データの道と、管理の道 =====
+scene(9,'道は 2 本 ＝ データの道と、管理の道',TAGN,(u,d,t)=>{bgPlant(t);
+  const oa=i=>out(seg(u,.5+i*.7,1.1+i*.7)),w=seg(u,2.7,3.7),M=nrP.mme,H=nrP.hss,R=nrP.pcrf;
+  const W3=[[M,nrP.enb],[M,nrP.sgw],[H,M],[R,nrP.pgw]];W3.forEach(c=>{const e=[c[0][0]+(c[1][0]-c[0][0])*w,c[0][1]+(c[1][1]-c[0][1])*w];line(c[0][0],c[0][1],e[0],e[1],BLUE,3,{a:.9})});
+  if(w>.99)W3.forEach((c,i)=>nrPulse([c[0],c[1]],t+i*.4,2,1));
+  nrBot(t,{flow:1});
+  line(40,392,1240,392,DIM,1.5,{a:.4*seg(u,2,3),dash:[4,8]});
+  txt('管理の道',44,222,22,BLUE,{al:'left',w:900,a:seg(u,2.4,3)});txt('（青い細い線）',44,252,15,DIM,{al:'left',w:700,a:seg(u,2.4,3)});
+  txt('データの道',44,430,22,GOLD,{al:'left',w:900,a:seg(u,2.4,3)});txt('（金の太い道）',44,458,15,DIM,{al:'left',w:700,a:seg(u,2.4,3)});
+  nrFloor(oa(0));
+  nrBox(M,'管理係','',BLUE,oa(0),{dy:(1-oa(0))*-24});nrBox(H,'台帳','',BLUE,oa(1),{dy:(1-oa(1))*-24});nrBox(R,'ルール係','',BLUE,oa(2),{dy:(1-oa(2))*-24});
+  // 下から上ろうとするデータ粒は、押し返される
+  const up=seg(u,5,5.9)*.42*(1-seg(u,6.5,7.3)),py=477-(477-293)*up;if(u>5&&u<7.4){nrBlk(610,py,GOLD,1);if(u>5.9&&u<6.6){const k=seg(u,5.9,6.1)*(1-seg(u,6.4,6.6));line(596,py-26,624,py-2,RED,5,{a:k,glow:RED});line(624,py-26,596,py-2,RED,5,{a:k,glow:RED})}}
+  pill('データが通るのは、下の道だけ',640,628,GOLD,{a:seg(u,7.4,8),size:22})},'cool');
+cap(.4,5,'上の階には、管理係と台帳と、ルール係がいる。細い線で指示をやりとりする。');cap(5.3,8.8,'でも、動画のデータは、この3つを通らない。');
+ev(.6,'tick');ev(1.3,'tick');ev(2,'tick');ev(5.9,'no');ev(7.4,'ok');
+
+// ===== 4 管理係：本物かを確かめ、道をつくる =====
+scene(12,'管理係（MME）＝ 本物かを確かめ、道をつくる',TAGN,(u,d,t)=>{bgPlant(t);
+  const a0=out(seg(u,.2,.8)),Hs=nrP.hss,MC=[610,270];
+  const sel=seg(u,8.8,9.4),built=seg(u,9.6,11),match=seg(u,7.5,8.2),sl=ease(seg(u,7.5,8));
+  // 管理の線（箱の下に隠れるよう先に描く）
+  line(nrP.enb[0],nrP.enb[1],MC[0]-50,MC[1]+65,BLUE,3,{a:a0*.6});line(Hs[0],Hs[1],MC[0]-135,MC[1],BLUE,3,{a:a0*.6});
+  if(sel>0){[nrP.sgw,nrP.pgw].forEach(p=>{const e=[MC[0]+(p[0]-MC[0])*sel,MC[1]+65+(p[1]-43-MC[1]-65)*sel];line(MC[0],MC[1]+65,e[0],e[1],BLUE,3,{a:.9,dash:[7,6]})})}
+  // 下の段（道はまだ点線）
+  line(405,520,815,520,DIM,3,{a:a0*.5*(1-built),dash:[4,10]});if(built>0){path([[405,520],[815,520]],built,GOLD,26,{a:.14});path([[405,520],[815,520]],built,GOLD,3,{glow:GOLD,a:.9})}
+  nrBox(nrP.enb,'基地局','',GOLD,a0);nrBox(nrP.sgw,'中継役','S-GW',GOLD,a0,{pile:1,hl:sel>.5});nrBox(nrP.pgw,'出口役','P-GW',GOLD,a0,{pile:1,hl:sel>.5});
+  nrPhone(nrP.ph[0],nrP.ph[1],a0,{screen:built>.99?'ok':'dots',t,on:u>.7&&u<11,col:GOLD});
+  // 台帳
+  nrBox(Hs,'台帳','',BLUE,a0,{hl:u>3&&u<4.7});const kg=seg(u,3.2,3.7)*(1-seg(u,4.6,5));keyIcon(Hs[0]-52,Hs[1]+66,34,GOLD,Math.max(.4,kg)*a0);txt('SIMと同じ鍵',Hs[0]+16,Hs[1]+66,16,DIM,{w:700,a:a0});
+  // 管理係（見くらべる場所つき）
+  rr(MC[0]-135,MC[1]-65,270,130,16,{fill:'rgba(8,16,30,.96)',stroke:match>.5?GREEN:BLUE,lw:3.5,a:a0,glow:match>.5?GREEN:BLUE});
+  txt('管理係',MC[0]-26,MC[1]-42,26,INK,{w:900,a:a0});txt('MME',MC[0]+40,MC[1]-41,16,DIM,{w:700,a:a0});
+  rr(MC[0]-112,MC[1]-14,86,56,8,{stroke:DIM,lw:1.5,dash:[4,5],a:a0*.7});rr(MC[0]+26,MC[1]-14,86,56,8,{stroke:DIM,lw:1.5,dash:[4,5],a:a0*.7});
+  // 端末の鍵
+  const kp=seg(u,5.8,6.3)*(1-seg(u,7.1,7.5));keyIcon(nrP.ph[0]-6,nrP.ph[1]-86,34,GOLD,kp);
+  // ① 接続の要求
+  if(u>.8&&u<2.4)packet([nrP.ph,nrP.enb,[MC[0]-60,MC[1]+60]],seg(u,.8,2.4),'つなぎたい',BLUE);
+  // ② 台帳から答えの控え
+  if(u>2.5&&u<3.5)packet([[MC[0]-135,MC[1]],Hs],seg(u,2.5,3.5),'本物の控えを',BLUE);
+  const ta=seg(u,3.7,4.7),xa=MC[0]-69+sl*59;if(ta>0&&u<8.2){const q=ta<1?along([[Hs[0]+30,Hs[1]+8],[MC[0]-69,MC[1]+14]],ease(ta)):[xa,MC[1]+14];nrTok(q[0],q[1],1,GOLD,.9)}
+  // ③ 端末への問いかけ → 端末の答え
+  if(u>4.7&&u<5.9)packet([[MC[0]-40,MC[1]+60],nrP.enb,nrP.ph],seg(u,4.7,5.9),'問いかけ',BLUE);
+  const tb=seg(u,6.2,7.3),xb=MC[0]+69-sl*59;if(tb>0&&u<8.2){const q=tb<1?along([[nrP.ph[0],nrP.ph[1]-30],[nrP.enb[0],nrP.enb[1]-30],[MC[0]+69,MC[1]+14]],ease(tb)):[xb,MC[1]+14];nrTok(q[0],q[1],1,GREEN,.9)}
+  if(u>=8.2)nrTok(MC[0],MC[1]+14,1,GREEN,1.0);
+  if(u>7.5){const m=seg(u,7.9,8.4);check(MC[0]+104,MC[1]-40,30,GREEN,m);if(u>7.9&&u<8.6)ring(MC[0],MC[1],70+(u-7.9)*90,GREEN,1-(u-7.9)/.7)}
+  if(u>8.4){const l=seg(u,8.4,8.9);lockIcon(430,436,30,GREEN,l);pill('ここから先は暗号化',560,430,GREEN,{a:l*(1-seg(u,10.4,10.9)),size:16})}
+  // ④ 相手を選び、道をつくる
+  if(sel>0)pill('この端末のための 2 台を選ぶ',920,380,BLUE,{a:sel*(1-seg(u,11,11.4)),size:18});
+  if(built>.99)pill('道ができた',640,628,GOLD,{a:seg(u,11,11.5),size:22})},'cool');
+cap(.3,3.6,'つなぐ前に、管理係（MME）が、本物かどうかを確かめる。');cap(3.8,8.4,'台帳の答えの控えと、端末の答えが、ぴったり合えば先へ進める。');cap(8.7,11.8,'そのあと、この端末に使う中継役と出口役を選び、道をつくる。');
+ev(.8,'whoosh');ev(3.7,'tick');ev(6.2,'tick');ev(8,'ok');ev(8.5,'click');ev(9.6,'whoosh');ev(11,'up');
+
+// ===== 5 見せ場：管理係が止まっても、データは流れ続ける =====
+scene(17,'MME が止まると ＝ データは流れ続ける',TAGN,(u,d,t)=>{bgPlant(t);
+  const A=[330,430],B=[330,630],SG=[610,530],PG=[900,530],EX=[1160,530],MM=nrP.mme,door=[525,282];
+  const dk=seg(u,3.4,3.9),dead=u>=3.9,shake=u>=3.4&&u<3.9?Math.sin(u*70)*5:0;
+  const P2=[90,320],P1=[90,430],mv=ease(seg(u,11.6,13.6)),P3=[90,540+90*mv];
+  const p3dead=seg(u,14.8,15.4),p3flow=1-seg(u,14.6,15.2);
+  // 道
+  nrRoad([EX,PG,SG,A],1);nrRoad([SG,B],.3);
+  const f1=[[EX[0],EX[1]-8],[PG[0],PG[1]-8],[SG[0],SG[1]-8],A,[P1[0]+34,P1[1]]],f3=[[EX[0],EX[1]+8],[PG[0],PG[1]+8],[SG[0],SG[1]+8],A,[P3[0]+34,P3[1]]];
+  nrFlow(f1,t,{n:11,sp:.1});nrFlow(f3,t+.4,{n:11,sp:.1,col:TEAL,a:p3flow});
+  // 管理の線（止まると灰色の点線になる）
+  const wl=[[MM,A],[MM,SG]];wl.forEach(c=>{line(c[0][0],c[0][1],c[1][0],c[1][1],dead?'#47506a':BLUE,3,{a:dead?.8:.9,dash:dead?[4,8]:null})});if(!dead)wl.forEach((c,i)=>nrPulse(c,t+i*.5,2,1));
+  nrBox(nrP.hss,'台帳','HSS',BLUE,.35);nrBox(nrP.pcrf,'ルール係','PCRF',BLUE,.35);
+  // 下の装置
+  nrBox(A,'基地局','',GOLD,1);nrBox(B,'基地局','',GOLD,1);nrBox(SG,'中継役','S-GW',GOLD,1);nrBox(PG,'出口役','P-GW',GOLD,1);nrBox(EX,'外の網','',DIM,1,{w:130});
+  // 管理係
+  nrBox(MM,'管理係','MME',BLUE,1,{dx:shake,hl:!dead,dead});
+  if(dk>0){const k=dk*.85;line(MM[0]-78+shake,MM[1]-38,MM[0]+78+shake,MM[1]+38,RED,5,{a:k,glow:RED});line(MM[0]+78+shake,MM[1]-38,MM[0]-78+shake,MM[1]+38,RED,5,{a:k,glow:RED})}
+  if(dead){steam(MM[0],MM[1]-44,u-3.4,6,.7);rr(512,252,12,58,3,{fill:RED,a:seg(u,3.9,4.4),glow:RED,blur:14})}
+  if(u>3.4&&u<4.2){ring(MM[0],MM[1],50+(u-3.4)*140,RED,1-(u-3.4)/.8,4)}
+  // 端末
+  nrRadio([P1[0]+32,P1[1]],[A[0]-86,A[1]],.9,t);
+  nrRadio([P2[0]+32,P2[1]],[A[0]-86,A[1]-20],u>7.2?.9:.0,t);
+  nrRadio([P3[0]+32,P3[1]],[A[0]-86,A[1]+10],(1-mv*.7)*(1-p3dead),t);nrRadio([P3[0]+32,P3[1]],[B[0]-86,B[1]-8],mv*.9*(1-p3dead),t,mv>.9?RED:DIM);
+  const dots=u>7.4;nrPhone(P2[0],P2[1],u>7.4?1:.55,{s:.8,screen:dots?'dots':'dark',t,col:dots?GOLD:DIM,on:dots,off:!dots});
+  nrPhone(P1[0],P1[1],1,{s:.8,screen:'play',prog:(u*.06)%1,on:1,pc:BLUE});
+  nrPhone(P3[0],P3[1],1,{s:.8,screen:p3dead>.5?'x':'play',prog:(u*.05+.3)%1,col:p3dead>.5?RED:GOLD,pc:TEAL,on:p3dead<.5});
+  txt('動画中',P1[0],P1[1]+57,15,DIM,{w:700});txt('新しい端末',P2[0],P2[1]+57,15,DIM,{w:700});txt('移動中',P3[0],P3[1]+57,15,DIM,{w:700});
+  // 新しい端末の要求：扉の前で止まる
+  const pa=[P2,A,[505,282]],k2=seg(u,7.8,9.6);if(k2>0&&k2<1)packet(pa,k2,'つなぎたい',BLUE);if(k2>=1)nrStuck(pa,9.6,u,t);
+  // 移動した端末の要求
+  const pb=[[90,630],B,[505,292]],k3=seg(u,13.2,14.8);if(k3>0&&k3<1)packet(pb,k3,'付け替えて',BLUE);if(k3>=1)nrStuck(pb,14.8,u,t,TEAL);
+  // 札
+  const cg=out(seg(u,4.2,4.8)),cr=out(seg(u,9.9,10.5));
+  card(1010,330,240,98,GREEN,cg,0);txt('流れ続ける',1030,358,26,GREEN,{al:'left',w:900,a:cg});txt('いま、つながっている通信',1030,396,16,INK,{al:'left',w:700,a:cg});
+  card(1010,182,240,132,RED,cr,0);txt('止まる',1030,210,26,RED,{al:'left',w:900,a:cr});['新しい接続','移動','呼び出し'].forEach((s,i)=>txt('・'+s,1030,246+i*24,18,INK,{al:'left',w:700,a:cr}));
+  pill('管理係を通らないから、動画は止まらない',760,666,GREEN,{a:seg(u,15.4,16),size:20});nrNote(seg(u,1,2))},'tense');
+cap(.4,3.4,'ふだんは、管理係（MME）が端末を見守っている。');cap(3.7,7.5,'その管理係が止まった。それでも、いま流れている動画は止まらない。');cap(7.8,11.4,'新しくつなぐ端末は、受け付けてもらえない。呼び出しも止まる。');cap(11.7,15.6,'ほかの基地局へ移った端末も、道を付け替えられず、途切れる。');
+ev(3.4,'alarm');ev(4.2,'ok');ev(7.4,'wake');ev(9.6,'thud');ev(11.6,'whoosh');ev(14.8,'thud');ev(14.9,'no');ev(15.4,'ok');
+
+// ===== 6 中継役：動かない足場。溜めて、知らせる =====
+scene(14.5,'中継役（S-GW）＝ 基地局が変わっても動かない足場',TAGN,(u,d,t)=>{bgPlant(t);
+  const A=[330,430],B=[330,630],SG=[610,530],PG=[900,530],EX=[1160,530],MM=nrP.mme,AR=[415,430],BR=[415,630],SL=[525,530];
+  const mv=ease(seg(u,1.4,3.2)),py=430+200*mv,sw=ease(seg(u,2.2,3.6)),ey=430+200*sw,E=[415,ey];
+  const sleep=u>=6.8&&u<12.4,wake=seg(u,12.4,12.9);
+  // 道（外の網〜足場は固定）
+  nrRoad([EX,PG,SL],1);
+  line(SL[0],SL[1],AR[0],AR[1],GOLD,2,{a:.18,dash:[4,8]});line(SL[0],SL[1],BR[0],BR[1],GOLD,2,{a:.18,dash:[4,8]});
+  const armA=sleep?.2:1;if(!sleep)nrRoad([SL,E],armA,GOLD,34);
+  const fl=[EX,PG,SL,E];if(!sleep)nrFlow(fl,t,{n:9,sp:.1,a:1});else if(u<12.4)nrFlow([EX,PG,SL],t,{n:5,sp:.1,a:1});
+  // 管理係
+  line(MM[0],MM[1],SG[0],SG[1],BLUE,3,{a:.8});line(MM[0],MM[1],A[0],A[1],BLUE,3,{a:.6});line(MM[0],MM[1],B[0],B[1],BLUE,3,{a:.6});
+  nrBox(MM,'管理係','MME',BLUE,1,{hl:u>10&&u<12.4});
+  // 基地局
+  nrBox(A,'基地局','',GOLD,1,{hl:!sleep&&sw<.5||(u>11&&u<12.4)});nrBox(B,'基地局','',GOLD,1,{hl:!sleep&&sw>=.5||(u>11&&u<12.4)});
+  nrBox(EX,'外の網','',DIM,1,{w:130});nrBox(PG,'出口役','P-GW',GOLD,1);
+  // 中継役（足場）
+  rr(SG[0]-105,SG[1]+50,210,14,3,{fill:'#2a3447',stroke:GOLD,lw:1.5,a:.9});for(let i=0;i<10;i++)line(SG[0]-100+i*21,SG[1]+64,SG[0]-90+i*21,SG[1]+50,GOLD,1.5,{a:.5});
+  nrBox(SG,'中継役','S-GW',GOLD,1,{hl:true});circ(SG[0]-72,SG[1]-30,4,GOLD2);circ(SG[0]+72,SG[1]-30,4,GOLD2);
+  // 端末
+  nrRadio([py>0?118:118,py],[A[0]-86,A[1]],(1-seg(u,2.2,3.2))*.9,t);nrRadio([118,py],[B[0]-86,B[1]],seg(u,2.6,3.4)*.9,t);
+  nrPhone(90,py,1,{screen:sleep?'z':'play',prog:(u*.05)%1,pc:BLUE,on:wake>0&&wake<1||!sleep&&u>.5,col:GOLD});if(sleep)zz(112,py-52,u);
+  if(u>1.4&&u<3.2&&mv<1)for(let i=0;i<2;i++){const k=((u-1.4)*.8+i/2)%1;ring(90,py,40+k*40,GOLD,(1-k)*.5,2.5)}
+  // 足場の外は変わらない
+  const br=seg(u,3.8,4.4)*(1-seg(u,6.4,6.9));if(br>0){line(545,478,1225,478,GREEN,3,{a:br});line(545,470,545,486,GREEN,3,{a:br});line(1225,470,1225,486,GREEN,3,{a:br});pill('ここから外の道は、変わらない',885,430,GREEN,{a:br,size:20})}
+  // 眠っている間：溜める
+  const n=Math.floor(seg(u,7.6,9.6)*5+.01)*(u<12.6?1:0),drain=seg(u,12.6,14.2);
+  if(u>7.2){const bk=seg(u,7.2,7.8);rr(540,592,140,100,10,{stroke:TEAL,lw:2.5,a:bk});for(let i=0;i<5;i++){if(i<n&&!(drain>0&&i>=5-Math.floor(drain*5+.5))){rr(610-32,672-i*17-8,64,15,4,{fill:TEAL,a:.9,glow:TEAL,blur:8})}}txt('溜める',700,640,24,TEAL,{al:'left',w:900,a:bk*(1-drain)})}
+  if(drain>0&&drain<1)for(let i=0;i<4;i++){const p=clamp(drain*1.3-i*.12);if(p>0&&p<1){const q=along([[610,600],[B[0]+85,B[1]-14],[130,py]],p);nrBlk(q[0],q[1],TEAL,1)}}
+  // 知らせ → 呼び出し
+  if(u>9.8&&u<11)packet([[SG[0],SG[1]-44],[MM[0],MM[1]+43]],seg(u,9.8,11),'データが届いた',BLUE);
+  const cl=seg(u,11,12.4);if(cl>0&&cl<1){packet([MM,A],cl,'呼び出し',BLUE);packet([MM,B],cl,'',BLUE)}
+  if(u>10.8&&u<13){const ra=seg(u,10.8,11.4)*(1-seg(u,12.4,13));rr(232,372,196,334,18,{stroke:BLUE,lw:2,dash:[8,7],a:ra*.8});txt('登録した範囲',330,356,17,BLUE,{w:900,a:ra})}
+  if(u>12.4&&u<13.6){const k=(u-12.4)/1.2;ring(90,py,40+k*70,GREEN,1-k,3)}
+  nrNote(seg(u,1,2))},'cool');
+cap(.4,3.2,'端末が移動しても、中継役（S-GW）は動かない。');cap(3.4,6.8,'変わるのは、基地局側の端だけ。外から見た道は、そのままだ。');cap(7,10.2,'待ち受け中にデータが届くと、中継役はいったん溜める。');cap(10.4,14.2,'そして管理係に知らせ、端末を呼び出してもらう。');
+ev(2.4,'whoosh');ev(3.6,'ok');ev(7.6,'tick');ev(8.2,'tick');ev(8.8,'tick');ev(9.8,'ping');ev(11,'whoosh');ev(12.4,'wake');ev(12.8,'ok');
+
+// ===== 7 出口役：IP の札を渡し、決まりに従って通す・止める・絞る・数える =====
+scene(11,'出口役（P-GW）＝ 外の網への出入口',TAGN,(u,d,t)=>{bgPlant(t);
+  const PH=[100,520],Y=[470,520,570],R=u>6.2,rule=seg(u,6.2,6.8);
+  Y.forEach(y=>nrRoad([[1105,y],[PH[0]+40,y]],.8,GOLD,22));
+  nrFlow([[1100,Y[0]],[150,Y[0]]],t,{n:7,sp:.1,a:seg(u,.6,1.2)});
+  if(!R){nrFlow([[1100,Y[1]],[150,Y[1]]],t+.3,{n:7,sp:.1,a:seg(u,.6,1.2)});nrFlow([[1100,Y[2]],[150,Y[2]]],t+.6,{n:7,sp:.1,a:seg(u,.6,1.2)})}
+  else{
+    for(let i=0;i<4;i++){const p=((t*.22)+i/4)%1,xx=1100-(1100-770)*Math.min(1,p/.8),bounce=p>.8?(p-.8)/.2*45:0;nrBlk(xx+bounce,Y[1],GOLD,(p>.8?1-(p-.8)/.2:1)*Math.min(1,p*6),p>.5)}
+    nrFlow([[1100,Y[2]],[770,Y[2]]],t,{n:7,sp:.2});nrFlow([[510,Y[2]],[150,Y[2]]],t,{n:2,sp:.07})}
+  // 外の網
+  rr(1105,430,125,180,14,{fill:'rgba(8,16,30,.96)',stroke:DIM,lw:2.5});txt('外の網',1167,520,24,INK,{w:900});
+  // 門
+  rr(540,396,200,236,16,{fill:'rgba(8,16,30,.92)',stroke:GOLD,lw:4,glow:GOLD});
+  Y.forEach(y=>line(540,y,740,y,GOLD,1.5,{a:.25,dash:[4,8]}));
+  txt('出口役',612,424,26,INK,{w:900});txt('P-GW',694,426,15,DIM,{w:700});
+  if(R){const bar=out(seg(u,6.4,7));rr(628,Y[1]-24,12,48*bar,3,{fill:RED,a:bar,glow:RED});rr(590,Y[2]-20,76,6,3,{fill:GOLD,a:rule});rr(590,Y[2]+14,76,6,3,{fill:GOLD,a:rule});txt('通す',692,Y[0]-18,19,GREEN,{w:900,a:rule});txt('止める',692,Y[1]-34,19,RED,{w:900,a:rule});txt('絞る',692,Y[2]-34,19,GOLD2,{w:900,a:rule})}
+  nrPhone(PH[0],PH[1],1,{screen:'play',prog:(t*.05)%1,pc:BLUE,on:true});
+  // IP アドレスの札
+  const tg=seg(u,1.4,3.2);if(u>1.2){const q=along([[640,520],[PH[0]+40,500],[PH[0],PH[1]-90]],ease(tg));rr(q[0]-52,q[1]-17,104,34,8,{fill:'#10281c',stroke:GREEN,lw:2.5,glow:GREEN,blur:12});txt('IPアドレス',q[0],q[1]+1,16,GREEN,{w:900});if(tg>=1&&u<3.8)ring(PH[0],PH[1]-90,30+(u-3.2)*90,GREEN,1-(u-3.2)/.6)}
+  pill('同じ出口を使うかぎり、アドレスは変わらない',640,668,GREEN,{a:seg(u,3.4,4)*(1-seg(u,5.6,6.1)),size:19});
+  // ルール係
+  const pa=out(seg(u,4.2,4.8));line(640,293,640,396,BLUE,3,{a:pa*.8});nrBox(nrP.pcrf,'ルール係','PCRF',BLUE,pa,{dx:-260});
+  const rk=seg(u,4.9,6);if(rk>0&&rk<1){const q=along([[640,300],[640,392]],ease(rk));nrTok(q[0],q[1],1,BLUE,.8)}if(u>6&&u<6.8)ring(640,520,100+(u-6)*80,BLUE,1-(u-6)/.8,3);
+  // 数える
+  if(R){const c=Math.min(5,Math.floor((u-6.6)*1.4));if(c>0){coins(640,676,c,TEAL,1);txt('使った量を記録',700,654,18,TEAL,{al:'left',w:900,a:seg(u,6.8,7.4)})}}
+  nrNote(seg(u,1,2))},'road');
+cap(.3,4.7,'出口役（P-GW）が、端末にIPアドレスを渡す。同じ出口のあいだ、変わらない。');cap(4.9,10.6,'ルール係から受けた決まりで、通す・止める・絞る。使った量も記録する。');
+ev(1.4,'whoosh');ev(3.2,'ok');ev(5.4,'whoosh');ev(6.2,'press');ev(6.6,'thud');for(let i=0;i<4;i++)ev(7.6+i*.7,'tick');
+
+// ===== 8 台帳とルール係 =====
+scene(11,'台帳（HSS）と ルール係（PCRF）',TAGN,(u,d,t)=>{bgPlant(t);
+  const la=out(seg(u,.3,.9)),M1=[500,300],M2=[500,470],ty=300+170*ease(seg(u,2.6,4.2)),flip=seg(u,5.1,5.5),swp=seg(u,5.6,6.2);
+  // 左：台帳
+  rr(60,206,280,360,14,{fill:'rgba(8,16,30,.96)',stroke:BLUE,lw:3,a:la,glow:BLUE,blur:14});
+  txt('台帳',200,246,34,INK,{w:900,a:la});txt('HSS',200,278,16,DIM,{w:700,a:la});
+  ['接続先','品質の既定値','接続を許す無線'].forEach((s,i)=>{const y=328+i*46;line(84,y+20,316,y+20,'rgba(127,168,245,.35)',1.5,{a:la});txt(s,92,y,21,INK,{al:'left',w:700,a:la})});
+  // 付箋：いまの登録先
+  const sa=out(seg(u,1.2,1.8));rr(84,476,232,60,8,{fill:'#3a2d08',stroke:GOLD,lw:2.5,a:sa,glow:flip>0&&flip<1?GOLD:null});txt(flip<.5?'登録先：管理係①':'登録先：管理係②',200,507,21,GOLD2,{w:900,a:sa});
+  line(340,350,M1[0]-75,M1[1],BLUE,3,{a:la*.6});line(340,440,M2[0]-75,M2[1],BLUE,3,{a:la*.6});
+  nrBox(M1,'管理係①','',BLUE,la*(1-swp*.65),{w:150,h:70,size:23,hl:u>1.2&&u<4.4});nrBox(M2,'管理係②','',BLUE,la,{w:150,h:70,size:23,hl:u>4.2&&u<6});
+  if(swp>0&&swp<1)for(let i=0;i<5;i++){const k=(swp*2+i*.2)%1;line(M1[0]-50+i*25,M1[1]+10,M1[0]-30+i*25,M1[1]-12-k*10,GOLD2,2.5,{a:(1-swp)*.8})}
+  // 端末が動く
+  const tx=650,act=ty<385?M1:M2;nrRadio([tx-32,ty],[act[0]+75,act[1]],.8,t);nrPhone(tx,ty,la,{s:.8,screen:'play',prog:(t*.05)%1,on:1});
+  if(u>2.6&&u<4.6){const la2=seg(u,2.6,3.2);txt('動いて、別の',tx+46,ty-12,17,DIM,{al:'left',w:700,a:la2});txt('管理係の担当に',tx+46,ty+10,17,DIM,{al:'left',w:700,a:la2})}
+  if(u>4.4&&u<5.2)packet([[M2[0]-75,M2[1]],[340,440]],seg(u,4.4,5.2),'登録して',BLUE);
+  if(u>5.4&&u<6.2)packet([[340,350],[M1[0]-75,M1[1]]],seg(u,5.4,6.2),'忘れて',RED);
+  // 右：ルール係
+  const ra=.35+.65*seg(u,5.8,6.5),P=[960,300],G=[960,540];
+  line(P[0],P[1]+48,G[0],G[1]-48,BLUE,3,{a:ra*.7});
+  if(u>8.6)nrFlow([[760,540],[1250,540]],t,{n:6,sp:.14,a:seg(u,8.6,9.2)});
+  nrBox(P,'ルール係','PCRF',BLUE,ra,{w:200,h:96,hl:u>6.3&&u<9});nrBox(G,'出口役','P-GW',GOLD,ra,{w:200,h:96,hl:u>8.9&&u<11});
+  const wr=seg(u,6.6,7.6);if(wr>0&&u<7.8){rr(1075,372,170,96,8,{fill:'#16213a',stroke:BLUE,lw:2.5,glow:BLUE,blur:10});txt('決まり',1160,396,20,BLUE,{w:900});rr(1093,418,Math.min(1,wr*2)*134,8,3,{fill:INK,a:.8});rr(1093,440,Math.max(0,wr*2-1)*104,8,3,{fill:INK,a:.8})}
+  const sl=seg(u,7.8,9);if(sl>0&&sl<1){const q=along([[1160,420],[960,420],[960,448]],ease(sl));rr(q[0]-60,q[1]-34,120,68,8,{fill:'#16213a',stroke:BLUE,lw:2.5,glow:BLUE,blur:10});txt('決まり',q[0],q[1]-9,18,BLUE,{w:900});rr(q[0]-42,q[1]+8,84,6,3,{fill:INK,a:.8});rr(q[0]-42,q[1]+20,64,6,3,{fill:INK,a:.8})}
+  if(u>9&&u<9.8)ring(G[0],G[1],80+(u-9)*90,GOLD,1-(u-9)/.8,3);
+  const ea=seg(u,9.2,9.8);nrEye(730,300,ea,seg(u,9.6,10.2));txt('データは見ない',730,348,19,RED,{w:900,a:seg(u,10,10.5)});
+  nrNote(seg(u,6.4,7))},'cool');
+cap(.4,5.6,'台帳（HSS）は、契約の内容と、端末がいまどの管理係にいるかを覚えている。');cap(6,10.6,'ルール係（PCRF）は決まりを作り、出口役に送る。データそのものは見ない。');
+ev(1.2,'tick');ev(4.4,'ping');ev(5.5,'tick');ev(6.6,'tick');ev(8,'whoosh');ev(9,'press');
+
+// ===== 9 Attach：呼ばれる順に、道ができる =====
+scene(12.5,'Attach ＝ 電源を入れて、道ができるまで',TAGN,(u,d,t)=>{bgPlant(t);
+  const C={ue:nrP.ph,enb:nrP.enb,sgw:nrP.sgw,pgw:nrP.pgw,hss:nrP.hss,mme:nrP.mme,pcrf:nrP.pcrf};
+  const ST=[[['ue','enb','mme'],'端末：つなぎたい'],[['mme','hss'],'管理係：台帳に、認証の材料をもらう'],[['mme','enb','ue','enb','mme'],'管理係と端末：たがいに確かめ合う'],[['mme','hss'],'管理係：台帳に、居場所を登録する'],[['mme','sgw','pgw'],'管理係：中継役と出口役に、道をつくらせる'],[['pgw','pcrf'],'出口役：ルール係から、決まりをもらう'],[['mme','enb','ue'],'管理係：端末に「つながった」と返す']];
+  const T0=1,DT=1.5,end=T0+7*DT,cur=Math.min(6,Math.max(0,Math.floor((u-T0)/DT))),run=u>=T0&&u<end;
+  const built=seg(u,T0+4*DT+.3,T0+5*DT),fin=seg(u,end-.2,end+.4);
+  // 道：未完成は点線、できたら金
+  line(405,520,815,520,DIM,3,{a:.5*(1-built),dash:[4,10]});if(built>0){path([[405,520],[815,520]],built,GOLD,26,{a:.14});path([[405,520],[815,520]],built,GOLD,3,{glow:GOLD,a:.9})}
+  line(150,520,235,520,DIM,2.5,{a:.5*(1-fin),dash:[3,8]});if(fin>0)line(150,520,235,520,GOLD,3,{a:fin,glow:GOLD});
+  [[nrP.mme,nrP.enb],[nrP.mme,nrP.sgw],[nrP.hss,nrP.mme],[nrP.pcrf,nrP.pgw]].forEach(c=>line(c[0][0],c[0][1],c[1][0],c[1][1],BLUE,2.5,{a:.45}));
+  ST.forEach((s,i)=>{const p=seg(u,T0+i*DT,T0+i*DT+DT*.9);if(p>0&&p<1){const pts=s[0].map(k=>C[k]);path(pts,p,BLUE,6,{a:.9,glow:BLUE});const q=along(pts,ease(p));circ(q[0],q[1],9,GOLD2,{glow:GOLD,blur:22});circ(q[0],q[1],4,'#fff')}});
+  const act=k=>run&&ST[cur][0].includes(k);
+  nrBox(nrP.hss,'台帳','HSS',BLUE,1,{hl:act('hss')});nrBox(nrP.mme,'管理係','MME',BLUE,1,{hl:act('mme')});nrBox(nrP.pcrf,'ルール係','PCRF',BLUE,1,{hl:act('pcrf')});
+  nrBox(nrP.enb,'基地局','',GOLD,1,{hl:act('enb')});nrBox(nrP.sgw,'中継役','S-GW',GOLD,1,{hl:act('sgw')});nrBox(nrP.pgw,'出口役','P-GW',GOLD,1,{hl:act('pgw')});
+  if(fin>.5)nrFlow([[900,520],[610,520],[320,520],[150,520]],t,{a:fin,n:6,sp:.12});
+  nrPhone(nrP.ph[0],nrP.ph[1],1,{screen:fin>.5?'ok':'dots',t,on:act('ue')||fin>.5,col:fin>.5?GREEN:GOLD});
+  for(let i=0;i<7;i++){const on=u>=T0+i*DT,now=cur===i&&run;circ(400+i*80,606,17,now?GOLD:(on?TEAL:'#253044'),{glow:now?GOLD:null});txt(String(i+1),400+i*80,606,16,on?'#0b1220':DIM,{w:900})}
+  if(run)pill(ST[cur][1],640,660,GOLD,{size:20});if(u>=end)pill('道ができた。動画が流れはじめる',640,660,GREEN,{a:seg(u,end,end+.5),size:20});
+  pill('だれが、だれに頼むかだけを見る',640,160,TEAL,{a:seg(u,.3,.9)*(1-seg(u,3,3.5)),size:18})},'road');
+cap(.3,3.4,'最初の接続（Attach）で、装置が呼ばれる順番を見よう。');cap(3.6,7.8,'管理係が、台帳と端末に確かめて、居場所を登録する。');cap(8,12.2,'そして道をつくり、ルール係の決まりをもらい、端末へ返事を戻す。');
+for(let i=0;i<7;i++)ev(1+i*1.5,'tick');ev(11.6,'up');
+
+// ===== 10 取りちがい：3 つを小さな動きで =====
+scene(10,'つまずきやすい取りちがい',TAGN,(u,d,t)=>{bgPlant(t);
+  const X=[227,640,1053],CY=[TEAL,GOLD,BLUE];
+  X.forEach((cx,i)=>{const a=out(seg(u,.2+i*.2,.8+i*.2));card(cx-192,176,384,448,CY[i],a,0)});
+  const NW={w:140,h:66,size:22};
+  // 1 決める ≠ 実行する
+  {const cx=X[0],a=out(seg(u,.4,1)),L=[cx-98,306],Rr=[cx+98,306],k=seg(u,1.2,2.4),st=seg(u,2.5,3);
+   txt('決める ≠ 実行する',cx,214,28,TEAL,{w:900,a});
+   line(L[0]+70,L[1],Rr[0]-70,Rr[1],BLUE,2.5,{a:a*.5,dash:[4,6]});
+   nrBox(L,'ルール係','',BLUE,a,Object.assign({},NW,{hl:u>2.9&&u<3.3}));nrBox(Rr,'出口役','',GOLD,a,Object.assign({},NW,{hl:(st>0&&st<1)||(u>3.3&&u<3.7)}));
+   if(k<1)nrTok(L[0]+70+(Rr[0]-L[0]-140)*ease(k),L[1],a,BLUE,.62);else nrTok(Rr[0],Rr[1]+64,1,BLUE,.62);
+   if(st>0&&st<1)ring(Rr[0],Rr[1],40+st*34,GOLD,1-st,3);
+   txt('決めた',L[0],L[1]+56,19,BLUE,{w:900,a:seg(u,.8,1.4)});txt('実行する',Rr[0],Rr[1]+110,19,GOLD,{w:900,a:st});
+   // 実行：通さない
+   if(st>0){rr(Rr[0]-4,Rr[1]+132,10,54,3,{fill:RED,a:st,glow:RED});for(let i=0;i<3;i++){const p=((t*.4)+i/3)%1,xx=Rr[0]+84-p*74;if(xx>Rr[0]+8)nrBlk(xx,Rr[1]+160,GOLD,st*Math.min(1,(1-p)*5,p*5))}}
+   txt('効かないときは、',cx,518,20,INK,{w:700,a:seg(u,2.8,3.4)});txt('どちらで止まったかを分けて見る',cx,548,20,INK,{w:700,a:seg(u,2.8,3.4)})}
+  // 2 アドレスは出口役
+  {const cx=X[1],a=out(seg(u,.6,1.2)),L=[cx-98,306],Rr=[cx+98,306],k=seg(u,4.6,5.7),sh=seg(u,4,4.4);
+   txt('アドレスは出口役',cx,214,28,GOLD,{w:900,a});
+   nrBox(L,'中継役','',GOLD,a,NW);nrBox(Rr,'出口役','',GOLD,a,Object.assign({},NW,{hl:k>0&&k<1}));
+   rr(L[0]-46,L[1]+54,92,36,8,{stroke:RED,lw:2,dash:[5,5],a:sh});txt('IP',L[0],L[1]+73,19,RED,{w:900,a:sh});line(L[0]-40,L[1]+58,L[0]+40,L[1]+88,RED,4,{a:sh});line(L[0]+40,L[1]+58,L[0]-40,L[1]+88,RED,4,{a:sh});
+   txt('渡さない',L[0],L[1]+116,20,RED,{w:900,a:sh});
+   const q=along([[Rr[0],Rr[1]+40],[Rr[0],440]],ease(k));if(k>0&&k<1){rr(q[0]-34,q[1]-17,68,34,8,{fill:'#10281c',stroke:GREEN,lw:2.5,glow:GREEN,blur:10});txt('IP',q[0],q[1]+1,19,GREEN,{w:900})}
+   nrPhone(Rr[0],500,a,{s:.8,screen:k>=1?'ok':'dark',col:k>=1?GREEN:DIM,on:k>=1});
+   txt('渡す',Rr[0],Rr[1]+84,20,GREEN,{w:900,a:seg(u,5.4,5.9)*(k>=1?0:1)})}
+  // 3 計算は台帳、照合は管理係
+  {const cx=X[2],a=out(seg(u,.8,1.4)),L=[cx-98,306],Rr=[cx+98,306],k=seg(u,6.7,7.6),k2=seg(u,7,7.9),mg=ease(seg(u,8.1,8.6)),m=seg(u,8.6,9);
+   txt('計算は台帳、照合は管理係',cx,214,24,BLUE,{w:900,a});
+   nrBox(L,'台帳','',BLUE,a,NW);nrBox(Rr,'管理係','',BLUE,a,Object.assign({},NW,{hl:m>0}));
+   const ax=cx-34+34*mg;
+   if(k>0){const q=k<1?along([[L[0]+30,L[1]+34],[cx-34,430]],ease(k)):[ax,430];nrTok(q[0],q[1],1,GOLD,.6)}
+   const bx=cx+34-34*mg;if(k2>0){const q=k2<1?along([[Rr[0]-10,520],[cx+34,430]],ease(k2)):[bx,430];nrTok(q[0],q[1],1,GREEN,.6)}
+   nrPhone(Rr[0]-10,540,a,{s:.7,screen:'dark',col:GREEN});
+   txt('答えを作る',L[0],L[1]+58,20,GOLD2,{w:900,a:seg(u,6.4,7)});txt('見くらべる',cx,478,20,INK,{w:900,a:seg(u,7.6,8.2)});check(cx+86,430,28,GREEN,m)}
+  },'bright');
+cap(.4,3.6,'決めるのはルール係、実行するのは出口役。');cap(3.8,6.4,'アドレスを渡すのは、中継役ではなく出口役。');cap(6.7,9.6,'答えを作るのは台帳、見くらべるのは管理係。');
+ev(1.2,'tick');ev(2.5,'press');ev(4,'no');ev(5.6,'ok');ev(7.6,'tick');ev(8.6,'ok');
+
+// ===== 11 終 =====
+scene(7,'',TAGN,(u,d,t)=>{endcard(u,t,'制御の道と、データの道。','4Gコアの登場人物：分けて持つから、止まっても流れ続ける')},'bright');
+cap(.8,6.6,'役割を分けたから、管理係が止まっても、すでにあるデータの道は流れ続ける。');ev(2,'big');
+
+});
+film({"slug": "idle-paging", "short": "待ち受けと呼び出し", "sub": "眠っている端末を、どう見つけるか", "say": [["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"]]},function(){
+const TAGP=['IDLE AND PAGING',BLUE];
+// ---------- 台本内の小さな部品（ip 接頭辞）----------
+const ipL=(a,b,k)=>a+(b-a)*k;
+function ipNote(a=1,s='図は説明用のイメージ'){txt(s,1244,700,14,DIM,{al:'right',w:700,a})}
+function ipBox(px,py,w,h,col,name,sub,a=1,hl=0){rr(px-w/2,py-h/2,w,h,14,{fill:'rgba(8,16,30,.96)',stroke:col,lw:hl?4:2.5,a,glow:hl?col:null});txt(name,px,py-(sub?12:0),24,INK,{w:900,a});if(sub)txt(sub,px,py+19,17,col===DIM?DIM:col,{w:700,a})}
+function ipPh(px,py,s,a=1,o={}){rr(px-22*s,py-38*s,44*s,76*s,8*s,{fill:'rgba(8,16,30,.96)',stroke:o.col||INK,lw:2.5,a,glow:o.glow});rr(px-17*s,py-29*s,34*s,50*s,3*s,{fill:o.on?'rgba(143,211,166,.35)':'rgba(92,195,199,.1)',a});circ(px,py+30*s,3*s,DIM,{a})}
+function ipRing(px,py,p,col,a=1,R=72){if(p>0&&p<1)circ(px,py,10+p*R,col,{stroke:1,lw:2.5,a:(1-p)*.8*a})}
+function ipPin(px,py,col,a=1,s=1){x.save();x.globalAlpha*=a;x.fillStyle=col;x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.arc(px,py-30*s,13*s,Math.PI*.78,Math.PI*2.22);x.lineTo(px,py);x.closePath();x.fill();x.restore();circ(px,py-30*s,5*s,'#0b1220',{a})}
+// 蜂の巣の地図（基地局のセル）。m={x0,y0,r,w,cols,rows}
+function ipMap(x0,y0,r,cols,rows){return{x0,y0,r,w:r*Math.sqrt(3),cols,rows}}
+function ipXY(m,i,j){return[m.x0+(i+(j&1)*.5)*m.w,m.y0+j*m.r*1.5]}
+function ipNb(i,j,k){const o=j&1;return[[i+1,j],[i+o,j+1],[i+o-1,j+1],[i-1,j],[i+o-1,j-1],[i+o,j-1]][k]}
+function ipHexP(cx,cy,r){x.beginPath();for(let k=0;k<6;k++){const q=(60*k-30)*Math.PI/180;k?x.lineTo(cx+r*Math.cos(q),cy+r*Math.sin(q)):x.moveTo(cx+r*Math.cos(q),cy+r*Math.sin(q))}x.closePath()}
+function ipBase(m,a=1){x.save();x.globalAlpha*=a;x.strokeStyle='rgba(147,160,181,.32)';x.lineWidth=1.5;for(let j=0;j<m.rows;j++)for(let i=0;i<m.cols;i++){const c=ipXY(m,i,j);ipHexP(c[0],c[1],m.r);x.stroke()}x.restore();for(let j=0;j<m.rows;j++)for(let i=0;i<m.cols;i++){const c=ipXY(m,i,j);circ(c[0],c[1],3.5,GOLD,{a:a*.7})}}
+function ipCellFill(m,i,j,col,a){const c=ipXY(m,i,j);x.save();x.globalAlpha*=a;x.fillStyle=col;ipHexP(c[0],c[1],m.r-1);x.fill();x.restore()}
+// 一覧（TAI list）の範囲。inf(i,j) が真のセルを塗り、外周に線を引く
+function ipReg(m,inf,col,a,o={}){if(a<=.01)return;const A0=x.globalAlpha;
+  x.save();x.globalAlpha=A0*a*(o.fa??.17);x.fillStyle=col;for(let j=0;j<m.rows;j++)for(let i=0;i<m.cols;i++)if(inf(i,j)){const c=ipXY(m,i,j);ipHexP(c[0],c[1],m.r-1);x.fill()}x.restore();
+  x.save();x.globalAlpha=A0*a;x.strokeStyle=col;x.lineWidth=o.lw||4;x.lineCap='round';if(o.glow){x.shadowColor=col;x.shadowBlur=12}x.beginPath();
+  for(let j=0;j<m.rows;j++)for(let i=0;i<m.cols;i++)if(inf(i,j)){const c=ipXY(m,i,j);for(let k=0;k<6;k++){const n=ipNb(i,j,k),ins=n[0]>=0&&n[0]<m.cols&&n[1]>=0&&n[1]<m.rows&&inf(n[0],n[1]);if(!ins){const a1=(60*k-30)*Math.PI/180,a2=(60*k+30)*Math.PI/180;x.moveTo(c[0]+m.r*Math.cos(a1),c[1]+m.r*Math.sin(a1));x.lineTo(c[0]+m.r*Math.cos(a2),c[1]+m.r*Math.sin(a2))}}}
+  x.stroke();x.restore()}
+const ipIn=S=>(i,j)=>!!S[j]&&S[j].includes(i);
+function ipCells(m,inf){const r=[];for(let j=0;j<m.rows;j++)for(let i=0;i<m.cols;i++)if(inf(i,j))r.push([i,j]);return r}
+function ipWave(cx,cy,p,col,a=1,R=64){if(p>0&&p<1)circ(cx,cy,10+p*R,col,{stroke:1,lw:2.5,a:(1-p)*.85*a})}
+// 縄（つながり）。g：伸びた割合、c：真ん中で切れて縮んだ割合
+function ipTube(xa,xb,y,col,a=1,t=0,fl=0,h=18){if(xb-xa<3)return;rr(xa,y-h/2,xb-xa,h,h/2,{fill:col,a:a*.18});rr(xa,y-h/2,xb-xa,h,h/2,{stroke:col,lw:2.5,a,glow:col,blur:10});if(fl){const n=Math.max(1,Math.round((xb-xa)/70));for(let i=0;i<n;i++){const p=((t*fl)+i/n)%1;circ(xa+8+p*(xb-xa-16),y,fl>.5?6:4,INK,{a:a*.9,glow:col})}}}
+function ipRope(x1,x2,y,col,g,c,a,t,fl){if(g<=0)return;const L=x2-x1,xe=x1+L*g;if(c<=0)ipTube(x1,xe,y,col,a,t,fl);else{const h=L/2*(1-c),b=a*(1-seg(c,.6,1));if(h>3&&b>0){ipTube(x1,x1+h,y,col,b,t,0);ipTube(x2-h,x2,y,col,b,t,0)}}}
+// 台帳（MME の居場所の台帳）。wr：書き込み、st：判子
+function ipLedger(px,py,a,wr,st,idle){rr(px-150,py-135,300,270,16,{fill:'rgba(8,16,30,.96)',stroke:BLUE,lw:3,a,glow:BLUE,blur:12});
+  txt('居場所の台帳',px,py-102,28,INK,{w:900,a});txt('管理役（MME）',px,py-70,19,BLUE,{w:900,a});
+  rr(px-130,py-40,260,76,10,{stroke:DIM,lw:2,a,dash:[6,6]});ipPh(px-100,py-2,.5,a,{});
+  if(wr>0){line(px-66,py-2,px-66+80*wr,py-2,GOLD,5,{a,glow:GOLD});if(wr<1)circ(px-66+80*wr,py-2,6,'#fff',{a,glow:GOLD})}
+  if(st>0){x.save();x.translate(px+78,py-2);x.rotate(-.2);const s=ipL(1.9,1,out(st));x.scale(s,s);x.globalAlpha*=a*Math.min(1,st*3);circ(0,0,32,GREEN,{stroke:1,lw:4,glow:GREEN});txt('登録',0,1,24,GREEN,{w:900});x.restore();txt('EMM',px+78,py+54,15,DIM,{w:700,a:a*st})}
+  if(idle>0){ipPin(px-126,py+100,GOLD,a*idle,.7);txt('だいたいの場所も覚えている',px-106,py+94,18,INK,{al:'left',w:700,a:a*idle})}}
+const IPA={0:[1,2,3],1:[0,1,2,3],2:[1,2,3]},IPB={0:[3,4,5,6],1:[3,4,5,6,7],2:[4,5,6]};
+const IPM4=ipMap(130,268,50,9,4),IPLED=[1025,380];
+
+// ===== 1 題 =====
+scene(6,'',TAGP,(u,d,t)=>{bgPlant(t);const a=seg(u,.4,1.2);ipPh(640,520,1.6,a*.8);for(let i=0;i<3;i++)ipRing(640,500,((t*.4)+i/3)%1,BLUE,a);txt('zzz',690,470,34,DIM,{w:900,a:a*(.5+.5*Math.sin(t*3))});title('待ち受けと呼び出し','眠っている端末を、どう見つけるか',a,{y:250,size:76})},'deep');
+cap(.5,4.6,'使っていない端末は、眠っている。着信があったとき、網はどうやって、端末を見つけるのだろう。');ev(.6,'ding');
+
+// ===== 2 入口：眠るスマホに着信 =====
+scene(9,'入口 ＝ 眠るスマホに、着信',TAGP,(u,d,t)=>{bgPlant(t);
+  const m=ipMap(470,262,46,8,4),a=out(seg(u,.3,1)),P=ipXY(m,5,2);
+  ipBase(m,a);
+  // 網はどこにいるか知らない：セルがあちこちで点滅する
+  for(let n=0;n<14;n++){const ts=2.3+n*.2,f=seg(u,ts,ts+.1)*(1-seg(u,ts+.1,ts+.42));if(f>0)ipCellFill(m,(n*5+3)%8,(n*3+1)%4,GOLD,.5*f)}
+  // 覚えている範囲
+  const R2=[[5,2]];for(let k=0;k<6;k++)R2.push(ipNb(5,2,k));const inR=(i,j)=>R2.some(c=>c[0]===i&&c[1]===j);
+  ipReg(m,inR,BLUE,seg(u,5.6,6.4),{glow:1});
+  ipBox(200,390,220,96,BLUE,'網','居場所の台帳',a,u>1.5&&u<5.4);
+  ipPh(P[0],P[1],.9,a,{});txt('zzz',P[0]+36,P[1]-44,28,DIM,{w:900,a:a*(.5+.5*Math.sin(t*3))});
+  if(u>1.4&&u<3){for(let i=0;i<2;i++)ipRing(200,390,((u-1.4)*.8+i*.5)%1,GOLD,1,90)}
+  pill('着信！',200,318,GOLD,{a:win(u,1.4,4.8,.3),size:24});
+  pill('どの基地局の近くか、分からない',790,192,GOLD,{a:win(u,2.4,5.4,.3),size:22});
+  pill('覚えているのは、このあたり',790,566,BLUE,{a:seg(u,6.4,7),size:22})},'warm');
+cap(.5,5.2,'ポケットで眠るスマホに、着信。網は、どの基地局の近くかまでは、知らない。');
+cap(5.5,8.6,'覚えているのは、だいたいの範囲だけ。まず、そこを探す。');ev(1.4,'ding');ev(2.3,'tick');ev(5.6,'ok');
+
+// ===== 3 登録とつながり =====
+scene(13,'登録とつながり ＝ 別のこと',TAGP,(u,d,t)=>{bgPlant(t);
+  const S=[0,3.4,7,10.2],st=u<S[1]?0:u<S[2]?1:u<S[3]?2:3;
+  const NM=['電源を入れた直後','登録の手続きの最中','通信中','待ち受け中'],SB=['網は、端末を知らない','つながってはいる。登録は、まだ','登録も、つながりも、そろっている','つながりは切れた。登録は残る'];
+  const sa=st?seg(u,S[st],S[st]+.45):seg(u,.3,.8);
+  txt(NM[st],640,200,36,GOLD,{w:900,a:sa,glow:GOLD});txt(SB[st],640,246,24,INK,{w:700,a:sa});
+  const g1=seg(u,3.6,4.4),g2=seg(u,4.4,5.2),cut=seg(u,10.2,11.2),flow=u>7?.6:.35;
+  const on=st===1||st===2,wr=seg(u,5.2,7),stp=seg(u,7,7.4);
+  ipPh(190,430,1.9,1,{on,glow:on?GREEN:null,col:on?GREEN:INK});if(st===3)txt('zzz',262,350,34,INK,{w:900,a:.4+.4*Math.sin(t*3)});
+  ipBox(620,430,150,76,TEAL,'基地局','',1,on&&u<5.2);
+  ipRope(240,545,430,TEAL,g1,cut,1,t,flow);ipRope(695,870,430,TEAL,g2,cut,1,t,flow);
+  if(cut>0&&cut<.8){ipRing(392,430,cut/.8,RED,1,50);ipRing(782,430,cut/.8,RED,1,50)}
+  const la=seg(u,4.6,5.2)*(1-seg(u,10.4,11));txt('つながり',392,380,30,TEAL,{w:900,a:la});txt('ECM',392,350,15,DIM,{w:700,a:la});
+  // 通信中：大きな粒が行き来する
+  if(st===2)for(let i=0;i<6;i++){const p=((t*.5)+i/6)%1;circ(ipL(250,860,p),430-16,5,GOLD,{a:.9,glow:GOLD})}
+  ipLedger(1020,430,1,wr,stp,seg(u,11.4,12));
+  if(wr>0&&wr<1)pill('書き込み中…',1020,596,GOLD,{a:1,size:19});
+  // いま何段目か
+  const TX=[250,510,770,1030];for(let i=0;i<3;i++)line(TX[i]+16,640,TX[i+1]-16,640,i<st?TEAL:DIM,2.5,{a:.6});
+  TX.forEach((tx,i)=>{const cur=i===st,done=i<st;circ(tx,640,14,cur?GOLD:(done?TEAL:'#2a3447'),{glow:cur?GOLD:null});txt(String(i+1),tx,641,15,cur||done?'#0b1220':DIM,{w:900});txt(NM[i],tx,678,19,cur?INK:DIM,{w:700})});
+  pill('登録されていても、つながっているとは限らない',640,594,GOLD,{a:seg(u,11.6,12.2),size:21,fill:'rgba(6,12,24,.97)'})},'warm');
+cap(.5,6.8,'電源直後は、どちらもない。登録の手続き（Attach）中は、つながりだけがある。');
+cap(7.1,10,'通信中は、登録も、つながりも、そろっている。');
+cap(10.3,12.8,'待ち受けでは、つながりだけ切れる。登録は、管理役（MME）の台帳に残る。');ev(3.6,'tick');ev(4.4,'tick');ev(7,'press');ev(10.2,'no');ev(11.7,'ok');
+
+// ===== 4 一覧の中は黙って、外に出たら知らせる =====
+scene(12,'一覧の中は黙って、外に出たら知らせる',TAGP,(u,d,t)=>{bgPlant(t);
+  const m=IPM4,a=out(seg(u,.3,1)),sw=seg(u,6.9,7.6),aA=a*(1-sw),aB=a*sw;
+  ipBase(m,a);ipReg(m,ipIn(IPB),TEAL,aB,{glow:1});ipReg(m,ipIn(IPA),BLUE,aA,{glow:1});
+  txt('居場所の一覧（TAI list）',303,192,25,BLUE,{w:900,a:aA});txt('新しい一覧',563,192,25,TEAL,{w:900,a:aB});
+  ipBox(IPLED[0]+85,IPLED[1],180,96,BLUE,'管理役','MME',a,u>5.9&&u<6.6);
+  const py=343,px=u<8.2?ipL(173,500,seg(u,1.4,4.6)):ipL(500,780,seg(u,8.2,11.4));
+  line(173,py,px,py,'rgba(245,241,227,.28)',3,{dash:[2,9],a});
+  ipPh(px,py,.75,a,{col:GREEN,glow:GREEN,on:1});
+  const q1=win(u,1.8,4.2,.3)+win(u,8.6,11.2,.3);if(q1>0)pill('何も送らない',px,py-68,GREEN,{a:Math.min(1,q1),size:20});
+  if(u>4.4&&u<5.3)ipRing(px,py,(u-4.4)/.9,RED,1,70);pill('一覧の外！',px,py+74,RED,{a:win(u,4.4,5.8,.2),size:20});
+  if(u>4.6&&u<6.1)packet([[500,343],[IPLED[0]-10,IPLED[1]]],seg(u,4.6,6.1),'TAU',RED);
+  if(u>6.1&&u<7.6)packet([[IPLED[0]-10,IPLED[1]],[500,343]],seg(u,6.1,7.6),'新しい一覧',GREEN);
+  pill('一覧の外に出たときだけ、位置を知らせる',640,610,GOLD,{a:seg(u,9,9.6),size:22})},'road');
+cap(.5,4.6,'網は、端末に「このあたりなら大丈夫」という一覧（TAI list）を渡す。');
+cap(4.8,11.5,'一覧の外へ出たときだけ、位置の更新（TAU）を送って、新しい一覧をもらう。');ev(1.5,'tick');ev(4.4,'no');ev(4.6,'whoosh');ev(6.1,'ping');ev(7.2,'ok');
+
+// ===== 5 一覧の大きさ：同じ道を歩いても =====
+const IPL5=ipMap(75,262,38,8,4),IPR5=ipMap(690,262,38,8,4);
+scene(13,'一覧の大きさ ＝ 同じ道を歩いても、ちがう',TAGP,(u,d,t)=>{bgPlant(t);
+  const a=out(seg(u,.3,1)),f=seg(u,1.5,7);
+  const M=[[IPL5,i=>(i/2)|0,4,'小さな一覧',[2,4,6],3],[IPR5,i=>(i/4)|0,2,'大きな一覧',[4],1]];
+  M.forEach(q=>{const m=q[0],idf=q[1],n=q[2],bd=q[4],last=q[5];
+    ipBase(m,a);for(let id=0;id<n;id++)ipReg(m,(i,j)=>idf(i)===id,id%2?TEAL:BLUE,a,{lw:3.5});
+    txt(q[3],m.x0+3.75*m.w,192,28,INK,{w:900,a});
+    const sx=m.x0+.5*m.w,py=m.y0+m.r*1.5,px=sx+f*7*m.w;
+    line(sx,py,px,py,'rgba(245,241,227,.3)',3,{dash:[2,9],a});
+    // 境目をまたぐたびに、位置の更新
+    let cnt=0;bd.forEach(b=>{const tt=1.5+5.5*((b-.5)/7),bx=m.x0+b*m.w;if(u>=tt){cnt++;const k=seg(u,tt,tt+.9);ipRing(bx,py,k,RED,1,60);if(k<.6)pill('TAU',bx,py-60,RED,{a:1-k,size:17});const s=out(seg(u,tt,tt+.35));rr(m.x0+140+(cnt-1)*38,508,28,28,6,{fill:RED,a:s,glow:RED,blur:10})}});
+    ipPh(px,py,.62,a,{col:GREEN,glow:GREEN,on:1});
+    txt('位置の更新',m.x0,522,22,RED,{al:'left',w:900,a});txt('呼ぶ基地局',m.x0,582,22,BLUE,{al:'left',w:900,a});
+    // 着信：いまの一覧の基地局が、すべて呼ぶ
+    const cells=ipCells(m,(i,j)=>idf(i)===last);
+    pill('着信',px,py-58,GOLD,{a:win(u,7.4,9,.25),size:20});
+    if(u>7.8&&u<11.8){cells.forEach((c,k)=>{const xy=ipXY(m,c[0],c[1]);ipWave(xy[0],xy[1],((u-7.8)*.75+(k%4)*.25)%1,BLUE,1-seg(u,11.4,11.8),m.r*1.7)})}
+    const nb=Math.floor(seg(u,7.8,9.6)*cells.length);for(let k=0;k<nb;k++)rr(m.x0+140+k*17,570,13,26,3,{fill:BLUE,a:.9})});
+  pill('どこまでを一覧にするか。ここが設計の勝負どころ',640,650,GOLD,{a:seg(u,10.4,11),size:22});ipNote(seg(u,1.4,2))},'road');
+cap(.5,7.2,'同じ道を歩いても、一覧が小さいと位置の更新が多く、大きいと少ない。');
+cap(7.5,12.5,'そのかわり、着信のときに呼ぶ基地局は、大きい一覧ほど多くなる。');ev(2.5,'tick');ev(4.1,'tick');ev(5.7,'tick');ev(7.5,'whoosh');ev(10.4,'ok');
+
+// ===== 6 周期タイマー =====
+scene(7,'周期タイマー ＝ 動かなくても、時間が来たら',TAGP,(u,d,t)=>{bgPlant(t);
+  const a=out(seg(u,.3,.9)),cx=330,cy=450,R=132,PH=[[.7,2.2],[2.4,3.9],[4.1,5.6]];
+  ipPh(cx,cy,2.0,a,{});txt('zzz',cx+50,cy-104,28,DIM,{w:900,a:a*(.5+.5*Math.sin(t*3))});
+  circ(cx,cy,R,DIM,{stroke:1,lw:8,a:a*.4});
+  const k=PH.findIndex(p=>u<p[1]);const kk=k<0?2:k,pr=seg(u,PH[kk][0],PH[kk][1]);
+  x.save();x.globalAlpha=a;x.strokeStyle=TEAL;x.lineWidth=9;x.lineCap='round';x.shadowColor=TEAL;x.shadowBlur=14;x.beginPath();x.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+pr*Math.PI*2);x.stroke();x.restore();
+  txt('周期タイマー',cx,cy-R-38,30,TEAL,{w:900,a});txt('T3412',cx,cy+R+34,20,DIM,{w:700,a});
+  rr(840,290,300,300,16,{fill:'rgba(8,16,30,.96)',stroke:BLUE,lw:3,a,glow:BLUE,blur:12});txt('管理役（MME）の台帳',990,322,22,INK,{w:900,a});
+  PH.forEach((p,i)=>{const ry=392+i*68;rr(860,ry-26,260,52,10,{stroke:DIM,lw:2,a});txt('生きています',880,ry,22,INK,{al:'left',w:700,a:a*seg(u,p[1]+.5,p[1]+.9)});check(1088,ry,22,GREEN,seg(u,p[1]+.5,p[1]+.9));
+    if(u>p[1]&&u<p[1]+.7)packet([[cx+66,cy],[850,ry]],seg(u,p[1],p[1]+.7),'生きてる',TEAL);if(u>p[1]&&u<p[1]+.7)ipRing(cx,cy,seg(u,p[1],p[1]+.7),TEAL,1,90)});
+  pill('動かなくても、時間が来たら知らせる',640,650,GOLD,{a:seg(u,5.4,6),size:22});ipNote(seg(u,1,1.6),'時間の長さは説明用のイメージ')},'cool');
+cap(.5,4.2,'もう1つの更新のきっかけ。動かなくても、時間が来れば「生きています」と知らせる。');
+cap(4.4,6.6,'この時間の値は、網が決める。');ev(2.2,'ping');ev(3.9,'ping');ev(5.6,'ping');
+
+// ===== 7 呼び出し =====
+const IPL7={0:[4,5,6],1:[3,4,5,6],2:[4,5,6]},IPM7=ipMap(330,335,36,9,4);
+scene(14,'呼び出し ＝ 眠っている端末を、起こす',TAGP,(u,d,t)=>{bgPlant(t);
+  const m=IPM7,a=out(seg(u,.3,1)),MM=[640,225],SG=[230,225],PH=ipXY(m,5,2),awake=u>9.8;
+  ipBase(m,a);const inL=ipIn(IPL7);ipReg(m,inL,BLUE,a*seg(u,.6,1.4),{glow:1});
+  ipBox(SG[0],SG[1],160,76,GOLD,'S-GW','中継の装置',a,u>2.6&&u<5);ipBox(MM[0],MM[1],150,76,BLUE,'MME','管理役',a,u>5.8&&u<8.2);
+  // S-GW に荷物が溜まる
+  for(let i=0;i<4;i++){const k=out(seg(u,2.6+i*.5,3.1+i*.5));rr(SG[0]-22,296+i*28,44,22,4,{fill:GOLD2,stroke:GOLD,lw:2,a:k*a,glow:GOLD,blur:6})}
+  txt('溜めておく',SG[0],424,22,GOLD,{w:900,a:seg(u,3.6,4.2)});
+  if(u>1&&u<2.6)packet([[40,225],[SG[0]-80,225]],seg(u,1,2.6),'着信',GOLD);
+  if(u>4.4&&u<6)packet([[SG[0]+80,225],[MM[0]-75,225]],seg(u,4.4,6),'届いたよ',BLUE);
+  const cells=ipCells(m,inL),fan=seg(u,6.6,8.2);
+  cells.forEach(c=>{const xy=ipXY(m,c[0],c[1]);line(MM[0],MM[1]+38,xy[0],xy[1],BLUE,1.5,{a:.3*seg(u,6.6,7),dash:[3,6]});if(fan>0&&fan<1){const q=[ipL(MM[0],xy[0],ease(fan)),ipL(MM[1]+38,xy[1],ease(fan))];circ(q[0],q[1],5,BLUE,{glow:BLUE,blur:12})}});
+  pill('端末の名前で、一斉に呼ぶ',960,225,BLUE,{a:seg(u,7,7.6),size:20});
+  if(u>8.2&&u<11.8)cells.forEach((c,k)=>{const xy=ipXY(m,c[0],c[1]);ipWave(xy[0],xy[1],((u-8.2)*.75+(k%3)/3)%1,BLUE,1-seg(u,11.4,11.8),70)});
+  ipPh(PH[0],PH[1],.8,1,{on:awake,col:awake?GREEN:INK,glow:awake?GREEN:null});if(!awake)txt('zzz',PH[0]+32,PH[1]-42,26,INK,{w:900,a:.4+.4*Math.sin(t*3)});else ipRing(PH[0],PH[1],((u-9.8)*1.2)%1,GREEN,1,50);
+  if(u>10.8&&u<12.3)packet([[PH[0],PH[1]],[MM[0],MM[1]+40]],seg(u,10.8,12.3),'応えた',GREEN);
+  const out_=seg(u,8.4,9);arrow(1030,443,905,443,DIM,{a:out_});txt('一覧の外は',1110,425,24,DIM,{w:700,a:out_});txt('呼ばれない',1110,458,24,DIM,{w:700,a:out_});
+  pill('一覧の中の基地局が、一斉に呼ぶ',640,590,BLUE,{a:seg(u,8.6,9.2)*(1-seg(u,12.4,12.8)),size:21});
+  pill('目を覚まして、つながる状態へ',640,590,GREEN,{a:seg(u,12.6,13.2),size:21})},'tense');
+cap(.5,6.2,'着信データは、中継の装置（S-GW）に溜められ、管理役（MME）に知らされる。');
+cap(6.5,11.3,'店内の呼び出し放送のように、一覧の中の基地局が一斉に呼ぶ（ページング）。');
+cap(11.5,13.8,'端末は目を覚まして、応える。');ev(1,'whoosh');ev(2.6,'thud');ev(4.4,'whoosh');ev(6.6,'whoosh');ev(8.2,'alarm');ev(9.8,'wake');ev(12.6,'ok');
+
+// ===== 8 眠る時間 =====
+const IP8={X0:250,W:960,Y:[222,372,522],CALL:430};
+function ipBat(px,py,lv,a=1){const c=lv>.5?GREEN:lv>.3?GOLD:RED;rr(px,py,104,26,6,{stroke:DIM,lw:2.5,a});rr(px+104,py+8,6,10,2,{fill:DIM,a});rr(px+4,py+4,96*Math.max(.03,lv),18,3,{fill:c,a,glow:c,blur:8})}
+scene(14,'眠る時間 ＝ 電池と、届くことの交換',TAGP,(u,d,t)=>{bgPlant(t);
+  const X0=IP8.X0,W=IP8.W,Y=IP8.Y,CX=X0+IP8.CALL,k=seg(u,1.2,11),PX=X0+k*W,rel=PX-X0;
+  const LN=[['時々起きる','DRX',GREEN,'呼び出しの機会だけ起きて聞く'],['まとめて起きる','eDRX',TEAL,'間隔を長くする。呼べるのは窓の間だけ'],['ぐっすり眠る','PSM',GOLD,'一定時間のあと、受信を止める']];
+  const tD=[];for(let n=0;n<24;n++)tD.push([20+n*40,10]);
+  const tE=[];[30,540].forEach(b=>{for(let q=0;q<4;q++)tE.push([b+14+q*34,12])});
+  const tP=[];for(let q=0;q<4;q++)tP.push([16+q*34,12]);tP.push([820,40]);
+  const TT=[tD,tE,tP];
+  LN.forEach((l,i)=>{const y=Y[i],a=out(seg(u,.3+i*.35,.9+i*.35)),col=l[2];
+    txt(l[0],30,y+14,26,col,{al:'left',w:900,a});txt(l[1],30,y+44,18,DIM,{al:'left',w:700,a});
+    rr(X0,y,W,44,8,{fill:'rgba(8,16,30,.94)',stroke:DIM,lw:2,a});txt(l[3],X0,y-16,19,INK,{al:'left',w:700,a:a*seg(u,1.4+i*.2,2+i*.2)});
+    if(i===1)[30,540].forEach(b=>rr(X0+b,y+2,150,40,6,{stroke:col,lw:2,a:a*.7,dash:[5,4]}));
+    if(i===2)for(let q=0;q<10;q++)line(X0+150+q*68,y+42,X0+180+q*68,y+2,'rgba(240,117,106,.5)',2,{a:a*.45});
+    let used=0;TT[i].forEach(b=>{const lit=rel>=b[0]&&rel<=b[0]+b[1];if(rel>b[0]+b[1])used+=(i===2&&b[1]===40)?2:1;rr(X0+b[0],y+4,b[1],36,4,{fill:col,a:lit?.95:.45*a,glow:lit?col:null})});
+    ipBat(30,y+66,1-used*.03-.05*k,a);
+    if(i===2)txt('次の TAU',X0+840,y-16,18,GOLD,{w:900,a:a*seg(u,1.6,2.2)})});
+  line(PX,Y[0]-6,PX,Y[2]+50,INK,2.5,{a:seg(u,1.1,1.4)*.9,glow:INK});
+  // 着信
+  const call=rel>=IP8.CALL;if(call){const ck=seg(u,5.4,5.9);line(CX,196,CX,Y[2]+56,GOLD,2.5,{dash:[8,6],a:.8});pill('着信',CX,176,GOLD,{a:ck,size:22,fill:'rgba(6,12,24,.97)'});ipRing(CX,Y[0]+22,seg(u,5.5,6.4),GOLD,1,50)}
+  // DRX：すぐ応える
+  if(call){const y=Y[0],e=X0+460,r=rel>=460;line(CX,y+56,Math.min(PX,e),y+56,GOLD,3,{a:1});if(r){check(e+4,y-6,18,GREEN,1);txt('すぐ応える',e+30,y+78,22,GREEN,{al:'left',w:900})}}
+  // eDRX：窓まで待つ
+  if(call){const y=Y[1],e=X0+540,r=rel>=540;line(CX,y+56,Math.min(PX,e),y+56,GOLD,3,{a:1});txt('窓が開くまで待つ',(CX+e)/2,y+84,21,GOLD,{w:900,a:1-seg(rel,540,560)});if(r){check(e+4,y-6,18,GREEN,1);txt('応えた',e+30,y+84,22,GREEN,{al:'left',w:900,a:seg(rel,540,560)})}}
+  // PSM：呼べない
+  if(call){const y=Y[2],e=X0+820;line(CX,y+56,Math.min(PX,e),y+56,RED,3,{a:1,dash:[8,6]});txt('×',CX,y+22,40,RED,{w:900,a:seg(u,5.5,5.9)});txt('届かない',CX+34,y-16,22,RED,{al:'left',w:900,a:seg(u,5.7,6.3)});txt('次に起きるまで、呼べない',(CX+e)/2+20,y+84,21,RED,{w:900,a:seg(rel,500,560)})}
+  pill('電池を長くもたせるほど、呼べない時間も長くなる',640,660,GOLD,{a:seg(u,11.4,12),size:21});ipNote(seg(u,1.2,1.8))},'deep');
+cap(.5,5.4,'待ち受けの端末は、ずっと聞いてはいない。決まった機会にだけ起きて聞く（DRX）。');
+cap(5.7,10.3,'そこへ着信。間隔を長くする（eDRX）ほど電池は持つが、待ち時間が延びる。');
+cap(10.6,13.8,'ぐっすり眠る（PSM）と、届かない。登録されたままでも、呼べない。');ev(1.2,'tick');ev(5.6,'ding');ev(5.8,'no');ev(6.6,'ok');ev(7.4,'ok');ev(9.7,'tick');
+
+// ===== 9 着信しない：台帳が古いとき =====
+scene(12,'着信しない ＝ 台帳が、古いままのとき',TAGP,(u,d,t)=>{bgPlant(t);
+  const m=IPM4,a=out(seg(u,.3,1)),sw=seg(u,9,9.9),aA=a*(1-sw),aB=a*sw,LED=[IPLED[0]+85,IPLED[1]];
+  ipBase(m,a);ipReg(m,ipIn(IPB),TEAL,aB,{glow:1});ipReg(m,ipIn(IPA),BLUE,aA,{glow:1});
+  ipBox(LED[0],LED[1],180,96,BLUE,'台帳','MME',a,(u>4&&u<4.8)||(u>8.9&&u<9.7)||(u>10&&u<10.8));
+  // 本物の端末：一覧の外へ歩き、そこで眠る
+  const sx=346.5,ex=693,pxr=ipL(sx,ex,ease(seg(u,1.2,3.4))),py=343,awake=u>10.8;
+  // 台帳の「ピン」：更新が届くまで、古い場所に残る
+  const pinx=ipL(sx,ex,ease(seg(u,9,9.9)));
+  line(sx,py,pxr,py,'rgba(245,241,227,.28)',3,{dash:[2,9],a});
+  ipPin(pinx,py-34,GOLD,a,1);pill('台帳では、ここ',pinx,py-100,GOLD,{a:a*seg(u,.8,1.4)*(1-seg(u,9.9,10.4)),size:19});
+  ipPh(pxr,py+4,.75,a,{col:awake?GREEN:INK,glow:awake?GREEN:null,on:awake});
+  if(u>3.4&&!awake)txt('zzz',pxr+36,py+34,26,INK,{w:900,a:.4+.4*Math.sin(t*3)});
+  // 位置の更新が遅れる：途中で届かない
+  const lp=seg(u,2.1,3.6);if(lp>0&&lp<1){const qx=ipL(476,820,ease(lp)),qy=ipL(343,372,ease(lp)),al=1-seg(lp,.7,1);circ(qx,qy,9,RED,{a:al,glow:RED,blur:20});pill('TAU',qx,qy-32,RED,{a:al,size:17})}
+  if(u>3.5&&u<5.2){txt('×',820,372,54,RED,{w:900,a:win(u,3.5,5.2,.3)});pill('更新が遅れた',820,436,RED,{a:win(u,3.5,5.2,.3),size:19})}
+  // 着信：台帳の範囲にだけ呼び出しが広がる
+  pill('着信',LED[0],LED[1]-78,GOLD,{a:win(u,4.1,5.2,.25),size:22});
+  const wA=ipCells(m,ipIn(IPA)),wB=ipCells(m,ipIn(IPB));
+  if(u>4.6&&u<7.2)wA.forEach((c,k)=>{const xy=ipXY(m,c[0],c[1]);ipWave(xy[0],xy[1],((u-4.6)*.8+(k%3)/3)%1,BLUE,1-seg(u,6.8,7.2),75)});
+  pill('呼ぶのは、台帳の範囲だけ',640,196,BLUE,{a:win(u,5,7.4,.3),size:20});
+  pill('応答なし',pxr,py+76,RED,{a:win(u,6.2,8,.3),size:20});
+  banner('着信しない',RED,win(u,6.8,8.2,.3),620,32);
+  // 更新が届いて、台帳が直る
+  if(u>8&&u<9.1)packet([[pxr,py],[LED[0],LED[1]]],seg(u,8,9.1),'位置の更新',GREEN);
+  pill('台帳が直った',pinx,py-100,GREEN,{a:win(u,9.9,11,.3),size:19});
+  // 2 度目の着信
+  pill('着信',LED[0],LED[1]-78,GOLD,{a:win(u,10,10.9,.25),size:22});
+  if(u>10.2&&u<12)wB.forEach((c,k)=>{const xy=ipXY(m,c[0],c[1]);ipWave(xy[0],xy[1],((u-10.2)*.8+(k%3)/3)%1,TEAL,1-seg(u,11.6,12),75)});
+  if(awake){ipRing(pxr,py,((u-10.8)*1.2)%1,GREEN,1,50);check(pxr+40,py-52,24,GREEN,1)}
+  banner('着信が届く',GREEN,seg(u,11,11.5),620,32);ipNote(seg(u,1,1.6))},'tense');
+cap(.5,4,'端末が一覧の外へ出たのに、位置の更新が遅れた。台帳は、古いままだ。');
+cap(4.2,8,'呼び出しは、台帳の範囲にしか届かない。端末のいない基地局だけが呼ぶ。');
+cap(8.3,11.8,'更新が届けば、台帳が直って、呼び出しが届く。「着信しない」の典型的な原因だ。');ev(2.1,'whoosh');ev(3.5,'no');ev(4.1,'ding');ev(4.6,'alarm');ev(6.8,'no');ev(8,'whoosh');ev(9.4,'ok');ev(10.2,'alarm');ev(10.8,'wake');ev(11.1,'ok');
+
+// ===== 10 取りちがえやすいところ（まとめ）=====
+scene(8,'取りちがえやすいところ',TAGP,(u,d,t)=>{bgPlant(t);
+  const R=[['「登録」と「つながり」は、別','待ち受け中も、登録は残る',BLUE],['位置の更新（TAU）は、登録しなおしではない','登録されたまま、位置と一覧が変わる',GOLD],['「着信しない」の典型は、位置が古いこと','更新が遅れると、呼び出しが空振りする',RED]];
+  R.forEach((r,i)=>{const a=out(seg(u,.5+i*1.7,1.2+i*1.7)),y=190+i*128,cy=y+54;card(130,y,1020,108,r[2],a,0);
+    if(i===0){circ(185,cy,24,GREEN,{stroke:1,lw:3.5,a});txt('登',185,cy+1,22,GREEN,{w:900,a});ipTube(216,244,cy,TEAL,a*.7,0,0,12);ipTube(258,286,cy,TEAL,a*.7,0,0,12)}
+    if(i===1){ipPin(185,cy+24,DIM,a,.8);arrow(205,cy,244,cy,GOLD,{a,lw:3});ipPin(272,cy+24,GOLD,a,.8)}
+    if(i===2){ipPin(185,cy+24,GOLD,a,.8);ipPh(262,cy,.55,a,{});txt('×',224,cy,30,RED,{w:900,a})}
+    txt(r[0],310,y+38,28,r[2],{al:'left',w:900,a});txt(r[1],310,y+78,21,INK,{al:'left',w:700,a})});
+  txt('登録と、つながりと、居場所は、別々に見る',640,620,27,INK,{w:900,a:seg(u,6,6.8),glow:GOLD})},'bright');
+cap(.5,5,'登録とつながりは別。位置の更新は、登録しなおしではない。');
+cap(5.3,7.6,'位置が古いと、呼び出しは空振りする。');for(let i=0;i<3;i++)ev(.6+i*1.7,'ok');
+
+// ===== 11 終 =====
+scene(14,'',TAGP,(u,d,t)=>{endcard(u,t,'つながる前に、まず呼ぶ。','待ち受けと呼び出し：眠る端末と、居場所の台帳')},'bright');
+cap(.8,6.5,'5Gでも、名前は変わるが、居場所の登録と呼び出しの考え方は引き継がれる。');ev(2,'big');
+
+});
+film({"slug": "attach-steps", "short": "Attachを一手ずつ", "sub": "電源を入れてから、つながるまで", "say": [["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"], ["HSS", "エイチエスエス"], ["S-GW", "エスゲートウェイ"], ["P-GW", "ピーゲートウェイ"], ["PCRF", "ピーシーアールエフ"], ["eNodeB", "イーノードビー"], ["USIM", "ユーシム"], ["IMSI", "イムジー"], ["APN", "エーピーエヌ"], ["TEID", "ティード"], ["NAS", "ナス"], ["SUCI", "スーシー"], ["DNS", "ディーエヌエス"], ["Attach", "アタッチ"]]},function(){
+const TAGA=['ATTACH',TEAL];
+// ---------- 部品（この作品だけで使う。接頭辞 at）----------
+const AN={ue:[150,540,'端末','',GOLD],enb:[420,540,'基地局','eNodeB',TEAL],sgw:[740,540,'中継','S-GW',GOLD2],pgw:[1070,540,'出口','P-GW',GREEN],mme:[600,330,'指揮者','MME',BLUE],hss:[250,330,'契約の名簿','HSS',GREEN],pcrf:[1070,330,'方針係','PCRF',GOLD]};
+const ALK=[['ue','enb'],['enb','mme'],['mme','hss'],['mme','sgw'],['enb','sgw'],['sgw','pgw'],['pgw','pcrf']];
+let AD=0;
+const atXY=k=>[AN[k][0],AN[k][1]+AD];
+const atPts=(...ks)=>ks.map(atXY);
+function atBG(t){AD=0;bgPlant(t)}
+function atNote(a=1){txt('図は説明用のイメージ',1244,700,14,DIM,{al:'right',w:700,a})}
+function atNode(k,a=1,on=0){const n=AN[k],px=n[0],py=n[1]+AD,col=n[4];rr(px-86,py-42,172,84,12,{fill:'#0b1730',stroke:col,lw:on?4:2.4,a,glow:on?col:null});txt(n[2],px,n[3]?py-10:py,28,INK,{w:900,a});if(n[3])txt(n[3],px,py+21,17,col,{w:700,a})}
+// o: a, only(強調する節点の配列。ほかは薄く), on(光らせる節点), al(節点ごとの透明度), skip(描かない節点)
+function atMap(o={}){const a=o.a??1,only=o.only,on=o.on||{},al=k=>a*(only&&!only.includes(k)?.22:1)*(o.al&&o.al[k]!==undefined?o.al[k]:1);
+  ALK.forEach(l=>{const p=atXY(l[0]),q=atXY(l[1]);line(p[0],p[1],q[0],q[1],'rgba(147,160,181,.45)',2,{a:Math.min(al(l[0]),al(l[1])),dash:l[0]==='ue'?[3,8]:null})});
+  for(const k in AN){if(o.skip&&o.skip.includes(k))continue;atNode(k,al(k),on[k]?1:0)}}
+const ATN=['要求','認証','暗号化','位置登録','道づくり','無線設定','道の完成'];
+// 画面下の「いま何段目か」。cur=0..6 が現在、7 で全部完了、-1 で未着手
+function atTrack(cur,a=1){const y=652,x0=100,dx=128;line(x0,y,x0+dx*6,y,'rgba(147,160,181,.35)',3,{a});if(cur>0)line(x0,y,x0+dx*Math.min(cur,6),y,GOLD,3,{a,glow:GOLD});
+  ATN.forEach((s,i)=>{const px=x0+dx*i,done=i<cur,now=i===cur,col=done?GREEN:now?GOLD:DIM;circ(px,y,17,'#0b1730',{a});circ(px,y,17,col,{stroke:1,lw:now?4:2.5,a,glow:now?GOLD:null});if(done)check(px,y,16,GREEN,a);else txt(String(i+1),px,y+1,19,col,{w:900,a});txt(s,px,y+35,18,done||now?INK:DIM,{w:700,a})})}
+function atPhone(px,py,a=1,o={}){const s=o.s||1,col=o.col||GOLD,b=o.bars||0;rr(px-36*s,py-66*s,72*s,132*s,13*s,{fill:'#0b1730',stroke:o.on?TEAL:col,lw:3,a,glow:o.on?TEAL:null});rr(px-28*s,py-52*s,56*s,92*s,5*s,{fill:'#111c30',a});
+  for(let i=0;i<4;i++){const h=(6+i*5)*s;rr(px-22*s+i*9*s,py-28*s-h,6*s,h,1.5*s,{fill:b>i+.5?TEAL:'#2a3447',a,glow:b>i+.5?TEAL:null,blur:8})}circ(px,py+53*s,4*s,DIM,{a})}
+function atToggle(px,py,on,a=1){rr(px-48,py-22,96,44,22,{fill:mix('#2a3447',GOLD,on),stroke:DIM,lw:2,a});circ(px-26+52*on,py,16,INK,{a})}
+function atTag(px,py,col,a=1,s=1){rr(px-18*s,py-11*s,36*s,22*s,5*s,{fill:col,a:a*.92,glow:col,blur:8});circ(px-10*s,py,3*s,'#0b1730',{a})}
+function atDot(pts,p,col,label,o={}){if(p<=0||p>=1)return;const q=along(pts,ease(p));circ(q[0],q[1],o.r||9,col,{glow:col,blur:22});circ(q[0],q[1],4,'#fff');if(label)pill(label,q[0],q[1]-(o.dy||38),col,{size:o.size||18})}
+// 封筒。glass=中身が見える、frost=鍵つき、それ以外は普通
+function atEnv(px,py,s,col,o={}){const a=o.a??1,w=56*s,h=38*s;
+  if(o.glass){rr(px-w/2,py-h/2,w,h,6*s,{fill:'rgba(143,176,234,.12)',stroke:col,lw:2.5,a,glow:col,blur:12});const R=o.rows||[RED,DIM,DIM],bh=(h-12*s)/3-3*s;R.forEach((c,i)=>rr(px-w/2+8*s,py-h/2+7*s+i*(bh+3*s),w-16*s,bh,2*s,{fill:c,a:a*(i?.5:.9)}));return}
+  if(o.frost){rr(px-w/2,py-h/2,w,h,6*s,{fill:'#26324a',stroke:col,lw:2.5,a,glow:col,blur:12});lockIcon(px,py-6*s,22*s,col,a);return}
+  rr(px-w/2,py-h/2,w,h,5*s,{fill:'#1c2431',stroke:col,lw:2.5,a,glow:col,blur:10});x.save();x.globalAlpha*=a;x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(px-w/2,py-h/2);x.lineTo(px,py+2*s);x.lineTo(px+w/2,py-h/2);x.stroke();x.restore()}
+function atKey(px,py,s,col,a=1,o={}){const T=[2,0,3,1,2];x.save();x.globalAlpha*=a;x.strokeStyle=col;x.fillStyle=col;x.lineWidth=3;if(o.glow){x.shadowColor=col;x.shadowBlur=14}if(o.ghost){x.lineWidth=2;x.globalAlpha*=.75}
+  x.beginPath();x.arc(px-34*s,py,12*s,0,7);x.moveTo(px-22*s,py);x.lineTo(px+40*s,py);x.stroke();
+  for(let i=0;i<5;i++){const tx=px-4*s+i*9*s,th=T[i]*6*s+4*s;if(o.ghost)x.strokeRect(tx,py,6*s,th);else x.fillRect(tx,py,6*s,th)}x.restore()}
+function atLetter(px,py,head,inside,a=1){rr(px-64,py-42,128,84,8,{fill:'#1c2431',stroke:INK,lw:2.5,a,glow:GOLD,blur:10});txt('宛先札',px-54,py-24,15,DIM,{al:'left',w:700,a});if(head===0)txt('0',px+40,py-24,28,RED,{w:900,a});else atTag(px+40,py-24,head,a,.8);
+  line(px-64,py-10,px+64,py-10,'rgba(147,160,181,.5)',1.5,{a});txt('中の札',px-54,py+16,15,DIM,{al:'left',w:700,a});atTag(px+30,py+16,inside,a,.9)}
+function atPkg(px,py,a,open){rr(px-52,py-36,104,72,10,{fill:'rgba(11,23,48,.95)',stroke:BLUE,lw:3,a,glow:BLUE,blur:12});atEnv(px,py-open*70,.9,GOLD,{a})}
+
+// ===== 1 題 =====
+scene(6,'',TAGA,(u,d,t)=>{atBG(t);const a=seg(u,.5,1.5);
+  const on=1-seg(u,1,1.6);txt('機内モード',140,418,20,DIM,{w:900,a});atToggle(140,455,on,a);atPhone(140,568,a,{s:.75,bars:seg(u,1.8,2.6)*4,on:u>2.2});
+  const X=i=>340+i*125,Y=570,p=seg(u,2,5.2)*6;
+  for(let i=0;i<6;i++){const g=clamp(p-i);line(X(i)+26,Y,X(i+1)-26,Y,'rgba(147,160,181,.4)',3,{a});if(g>0)line(X(i)+26,Y,X(i)+26+(X(i+1)-X(i)-52)*g,Y,GOLD,4,{a,glow:GOLD})}
+  for(let i=0;i<7;i++){const lit=p>=i-.02&&u>2;circ(X(i),Y,24,'#0b1730',{a});circ(X(i),Y,24,lit?GOLD:TEAL,{stroke:1,lw:3,a,glow:lit?GOLD:TEAL});txt(String(i+1),X(i),Y+1,24,INK,{w:900,a})}
+  title('Attachを一手ずつ','電源を入れてから、データの道ができるまで',a,{y:250,size:76,k:'ATTACH, STEP BY STEP'})},'cool');
+cap(1,5.6,'端末の電源を入れる。そこから、データが流れる道ができるまで、網の中で何が起きるのか。');ev(.6,'ding');ev(1.2,'click');
+
+// ===== 2 入口：機内モードを切る → 登録 と 道 を いっぺんに =====
+scene(12,'Attach ＝ 登録と、データの道を、いっぺんに',TAGA,(u,d,t)=>{atBG(t);
+  const P=[190,500],N=[640,500],I=[1090,500],a=out(seg(u,.2,.9));
+  txt('機内モード',190,262,22,DIM,{w:900,a});atToggle(190,305,1-seg(u,1.4,2),a);
+  // 網とネット
+  rr(540,430,200,140,22,{fill:'#0b1730',stroke:TEAL,lw:3,a,glow:TEAL,blur:14});txt('携帯網',640,468,32,INK,{w:900,a});
+  circ(I[0],I[1],62,BLUE,{stroke:1,lw:3,a,glow:BLUE});x.save();x.globalAlpha*=a;x.strokeStyle=BLUE;x.lineWidth=2;x.beginPath();x.ellipse(I[0],I[1],28,62,0,0,7);x.moveTo(I[0]-62,I[1]);x.lineTo(I[0]+62,I[1]);x.stroke();x.restore();txt('ネット',I[0],I[1]+96,26,INK,{w:900,a});
+  const reg=seg(u,6.2,6.8)*(1-seg(u,7.5,8)),pip=seg(u,5,7)*(1-seg(u,7.5,8)*.8);
+  // 4G：いっぺんに
+  if(pip>0)pipe([[250,545],[1030,545]],seg(u,5,7),TEAL,{a:1-seg(u,7.5,8)*.8});
+  atPhone(P[0],P[1],a,{s:1.3,bars:seg(u,1.9,2.6)*4,on:u>2.6});
+  if(u>2.6&&u<4.3)atEnv(lerp2(P[0]+60,N[0]-100,ease(seg(u,2.6,4.3))),P[1]-30,1.1,GOLD,{});
+  if(u>2.6&&u<4.3)pill('つなぎたい',lerp2(P[0]+60,N[0]-100,ease(seg(u,2.6,4.3))),P[1]-76,GOLD,{size:20});
+  const rg=seg(u,4.3,5.1);if(rg>0&&rg<1)ring(N[0],N[1],60+rg*70,GOLD,1-rg,4);
+  pill('この一手が Attach',640,215,GOLD,{a:seg(u,4.4,5)*(1-seg(u,7.4,7.9)),size:26});
+  const st=seg(u,4.8,6.4);if(st>0&&st<1){const q=along([[630,392],[255,392]],ease(st));circ(q[0],q[1],24,GREEN,{stroke:1,lw:3,glow:GREEN});check(q[0],q[1],22,GREEN)}
+  if(reg>0||(u>6.4&&u<7.9)){circ(P[0]+54,P[1]-86,24,'#0b1730',{a:1-seg(u,7.5,7.9)});circ(P[0]+54,P[1]-86,24,GREEN,{stroke:1,lw:3,glow:GREEN,a:1-seg(u,7.5,7.9)});check(P[0]+54,P[1]-86,22,GREEN,1-seg(u,7.5,7.9))}
+  pill('① 網に登録される',430,330,GREEN,{a:seg(u,5.2,5.8)*(1-seg(u,7.4,7.9)),size:22});
+  pill('② 最初の1本のデータの道',840,616,TEAL,{a:seg(u,5.6,6.2)*(1-seg(u,7.4,7.9)),size:22});txt('デフォルトベアラ',840,650,18,DIM,{w:700,a:seg(u,6,6.6)*(1-seg(u,7.4,7.9))});
+  const ip=seg(u,6.6,7.6);if(ip>0&&ip<1){const q=along([[1030,505],[250,505]],ease(ip));pill('IP',q[0],q[1],GREEN,{size:20})}
+  if(u>=7.6&&u<7.9)pill('IP',250,505,GREEN,{size:20,a:1-seg(u,7.6,7.9)});
+  // 5G：二つに分かれる
+  pill('5Gでは、二つの手順に分かれる',640,215,RED,{a:seg(u,8,8.6),size:24});
+  const e2=seg(u,8.2,9.3);if(e2>0&&e2<1){const px=lerp2(P[0]+60,N[0]-100,ease(e2));atEnv(px,P[1]-30,1.1,GOLD,{});pill('つなぎたい',px,P[1]-76,GOLD,{size:20})}
+  const b1=seg(u,9.4,10.4);if(b1>0&&b1<1){const q=along([[630,392],[255,392]],ease(b1));circ(q[0],q[1],24,GREEN,{stroke:1,lw:3,glow:GREEN});check(q[0],q[1],22,GREEN);pill('登録',q[0],q[1]-46,GREEN,{size:18})}
+  if(u>=10.4&&u>8){circ(P[0]+54,P[1]-86,24,'#0b1730');circ(P[0]+54,P[1]-86,24,GREEN,{stroke:1,lw:3,glow:GREEN});check(P[0]+54,P[1]-86,22,GREEN)}
+  const b2=seg(u,10.6,11.4);if(b2>0&&b2<1){const px=lerp2(P[0]+60,N[0]-100,ease(b2));atEnv(px,P[1]-30,1.1,TEAL,{});pill('道づくり',px,P[1]-76,TEAL,{size:20})}
+  txt('登録のあとで、別の依頼',640,640,22,GOLD2,{w:900,a:seg(u,10.2,10.8)});
+  },'warm');
+cap(.5,4.6,'スマホの機内モードを切ると、網に登録され、データの道ももらう。');cap(4.8,8,'この手順がAttach。4Gは常時接続が前提なので、一度に済ませる。');cap(8.2,11.8,'5Gでは、登録とデータの道が、二つの手順に分かれる。');ev(1.6,'click');ev(2.2,'wake');ev(4.4,'ding');ev(6.4,'ok');ev(7,'up');ev(9.6,'tick');ev(11,'tick');
+function lerp2(a,b,k){return a+(b-a)*k}
+
+// ===== 3 指揮者の MME が、三方向に順に頼む =====
+scene(11,'七つの区間 ＝ MMEが三方向に順に頼む',TAGA,(u,d,t)=>{atBG(t);
+  const O=['ue','enb','mme','hss','sgw','pgw','pcrf'],al={};O.forEach((k,i)=>al[k]=out(seg(u,.2+i*.12,.7+i*.12)));
+  const BT=[atPts('ue','enb','mme'),atPts('mme','hss','mme'),atPts('mme','enb','ue','enb','mme'),atPts('mme','hss','mme'),atPts('mme','sgw','pgw','sgw','mme'),atPts('mme','enb','ue','enb','mme'),atPts('mme','sgw')],
+    COL=[GOLD,BLUE,TEAL,GREEN,GOLD,BLUE,GREEN],NM=['① 要求','② 認証','③ 暗号化（NASセキュリティ）','④ 位置登録','⑤ セッション作成','⑥ 無線設定','⑦ 経路確定'],NODES=[['ue','enb','mme'],['mme','hss'],['mme','enb','ue'],['mme','hss'],['mme','sgw','pgw'],['mme','enb','ue'],['mme','sgw']];
+  const cur=u<1.5?-1:u>=8.1?7:Math.min(6,Math.floor((u-1.5)/.95));const on={};if(cur>=0&&cur<7)NODES[cur].forEach(k=>on[k]=1);if(u>=8.1)on.mme=1;
+  atMap({al,on});
+  BT.forEach((pts,i)=>{const s=1.5+i*.95,p=seg(u,s,s+.9);if(p>0)path(pts,ease(p),COL[i],4,{a:p>=1?.28:.95,glow:p>=1?null:COL[i]});if(p>0&&p<1){const q=along(pts,ease(p));circ(q[0],q[1],10,COL[i],{glow:COL[i],blur:22});circ(q[0],q[1],4,'#fff')}});
+  if(cur>=0&&cur<7)pill(NM[cur],640,215,COL[cur],{size:26});
+  if(u>=8.1){const r=seg(u,8.1,8.8),M=atXY('mme'),H=atXY('hss'),S=atXY('sgw'),E=atXY('enb');
+    [[H,'S6a',[425,300]],[S,'S11',[722,430]],[E,'S1-MME',[480,418]]].forEach((z,i)=>{const b=seg(u,8.1+i*.4,8.7+i*.4);const g=[M[0]+(z[0][0]-M[0])*.78,M[1]+(z[0][1]-M[1])*.78];arrow(M[0],M[1]+(i?42:0),g[0],g[1]-(i?42:0)*0,BLUE,{a:b,lw:5,h:16,glow:1});txt(z[1],z[2][0],z[2][1],20,GOLD2,{w:900,a:b})});
+    pill('三方向に、順に頼んでいく',640,215,BLUE,{a:r,size:26})}
+  atTrack(cur,seg(u,1,1.6))},'cool');
+cap(.5,7.6,'Attachは七つの区間で進む。全体を指揮するのは、MME。');cap(8,10.8,'MMEは、名簿（HSS）、中継（S-GW）、基地局（eNodeB）へ、順に頼む。');for(let i=0;i<7;i++)ev(1.5+i*.95,'tick');ev(8.2,'ding');
+
+// ===== 4 ① 要求 ＝ 鍵がまだない。中身は丸見え =====
+scene(10,'① 要求 ＝ まだ鍵がないので、平文',TAGA,(u,d,t)=>{atBG(t);
+  atMap({only:['ue','enb','mme'],on:{ue:u>.8&&u<1.4,mme:u>4.1&&u<5}});
+  const pts=atPts('ue','enb','mme'),MG=[285,462];
+  // のぞき見
+  const rd=win(u,1.7,4.4,.25),rd2=win(u,5.8,8,.25);
+  circ(MG[0],MG[1],22,RED,{stroke:1,lw:4,a:.9,glow:rd>0?RED:null});line(MG[0]+16,MG[1]+16,MG[0]+34,MG[1]+34,RED,6,{a:.9});txt('のぞき見',MG[0]+34,MG[1]-14,20,RED,{al:'left',w:900,a:seg(u,.8,1.4)});
+  if(rd>0){line(MG[0],MG[1]-22,MG[0],418,RED,2,{a:rd*.7,dash:[4,5]});pill('IMSI（契約者番号）が、読み取れる',285,396,RED,{a:rd,size:22})}
+  const p1=seg(u,.9,4.4);if(p1>0&&p1<1){const q=along(pts,ease(p1));atEnv(q[0],q[1],2.4,GOLD,{glass:1})}
+  if(rd2>0){txt('？',MG[0],MG[1]-2,30,RED,{w:900,a:rd2});pill('読み取れない',285,396,GREEN,{a:rd2,size:22})}
+  const p2=seg(u,5.6,8.4);if(p2>0&&p2<1){const q=along(pts,ease(p2));atEnv(q[0],q[1],2.4,TEAL,{frost:1})}
+  pill('端末が MME に「つなぎたい」と頼む',640,215,GOLD,{a:seg(u,.4,1)*(1-seg(u,4.4,4.8)),size:24});
+  pill('鍵がない。手紙の中身は、そのまま空中を流れる',640,215,RED,{a:seg(u,4.6,5.2)*(1-seg(u,5.4,5.7)),size:24});
+  pill('5Gでは、契約者番号を隠して送る（SUCI）',640,215,GREEN,{a:seg(u,5.8,6.4),size:24});
+  atTrack(0,1)},'tense');
+cap(.4,4.4,'まず端末が、MMEにAttach Requestを送る。中身は、ガラス越しに見える。');cap(4.7,7.8,'この時点では鍵がない。初回の契約者番号（IMSI）も、そのまま流れる。');cap(8,9.8,'これは4Gの弱点。5Gでは隠して送る。');ev(.9,'whoosh');ev(2,'alarm');ev(5.6,'whoosh');ev(7.2,'ok');
+
+// ===== 5 ② 認証 ・ ③ 暗号化 ＝ 鍵が合えば、扉が開く =====
+const AKP=[770,330];
+scene(15,'② 認証 ・ ③ NASセキュリティ ＝ 鍵が合えば、正しい相手',TAGA,(u,d,t)=>{atBG(t);
+  const match=seg(u,10.2,10.9);
+  atMap({only:['ue','enb','mme','hss'],on:{hss:u>.6&&u<4.6,ue:(u>6.6&&u<8.6)||u>13.4,mme:u>9.8&&u<11.2}});
+  // MME の横の「正解」の鍵穴
+  const pa=seg(u,3.4,4.2);txt('正解の鍵穴',AKP[0],AKP[1]-52,20,GOLD2,{w:900,a:pa});atKey(AKP[0],AKP[1],1.6,match>0?GREEN:GOLD2,pa,{ghost:match<.5,glow:match>.5});
+  if(match>.5){check(AKP[0]+130,AKP[1]-4,36,GREEN,match);txt('合った',AKP[0]+10,AKP[1]+64,26,GREEN,{w:900,a:match})}
+  // MME → HSS 照会
+  atDot(atPts('mme','hss'),seg(u,.6,2.2),GOLD,'認証データを',{size:18});
+  // HSS → MME  問い＋正解
+  const q1=seg(u,2.4,4);if(q1>0&&q1<1){const q=along(atPts('hss','mme'),ease(q1));rr(q[0]-34,q[1]-36,68,48,8,{fill:'#0b1730',stroke:BLUE,lw:2.5,glow:BLUE});txt('？',q[0],q[1]-12,32,GOLD2,{w:900});atKey(q[0]+8,q[1]+24,.6,GOLD2,1)}
+  // 問いが端末へ
+  const q2=seg(u,4.3,6.5);if(q2>0&&q2<1){const q=along(atPts('mme','enb','ue'),ease(q2));rr(q[0]-34,q[1]-24,68,48,8,{fill:'#0b1730',stroke:BLUE,lw:2.5,glow:BLUE});txt('？',q[0],q[1]+1,32,GOLD2,{w:900})}
+  if(u>3.9&&u<4.4)atKey(lerp2(600,AKP[0],seg(u,3.9,4.4)),330,.8,GOLD2,1);
+  txt('問い',335,448,20,BLUE,{w:900,a:win(u,4.8,6.4,.2)});
+  // 端末の USIM が答えを作る
+  const us=win(u,6.5,8.2,.25);if(us>0){chip(150,462,44,{a:us,on:1});for(let i=0;i<3;i++){const an=t*5+i*2.1;circ(150+Math.cos(an)*38,462+Math.sin(an)*38,4,GOLD,{a:us,glow:GOLD})}txt('USIMで答えを作る',150,418,18,GOLD,{w:900,a:us})}
+  // 答えの鍵が戻る
+  const r1=seg(u,8,9.9);if(r1>0&&r1<1){const q=along(atPts('ue','enb','mme'),ease(r1));atKey(q[0],q[1],1.1,GOLD,1,{glow:1});txt('答え',q[0],q[1]-30,20,GOLD,{w:900})}
+  const r2=seg(u,9.9,10.8);if(r2>0&&r2<1){const q=along([[600,330],[AKP[0],AKP[1]]],ease(r2));atKey(q[0],q[1],1.6,GOLD,1,{glow:1})}
+  // ③ 鍵つきの手紙
+  const s1=seg(u,11.3,13.5);if(s1>0&&s1<1){const q=along(atPts('mme','enb','ue'),ease(s1));atEnv(q[0],q[1],1.5,TEAL,{frost:1});pill('鍵つきの手紙',q[0]+20,q[1]-44,TEAL,{size:18})}
+  if(u>13.4){const b=seg(u,13.4,14);lockIcon(236,512,30,TEAL,b);lockIcon(690,300,30,TEAL,b)}
+  pill('② 認証：答えが正解に合えば、正しい相手',640,215,BLUE,{a:seg(u,.4,1)*(1-seg(u,10.9,11.3)),size:24});
+  pill('③ ここから先の手紙は、鍵つき',640,215,TEAL,{a:seg(u,11.2,11.9),size:26});
+  pill('再Attachで有効な鍵が残っていれば、認証は省けることもある',640,612,GOLD2,{a:seg(u,13.4,14.2),size:19});
+  atTrack(u<11?1:2,1)},'tense');
+cap(.4,6.4,'MMEは名簿（HSS）から問いと正解をもらい、問いを端末へ送る。');cap(6.6,10.9,'端末はUSIMで答えを作って返す。MMEが、正解の鍵穴に合わせる。');cap(11.2,14.8,'合えば、ここから先の手紙に鍵がかかる。NASセキュリティだ。');ev(.6,'whoosh');ev(2.4,'whoosh');ev(4.4,'whoosh');ev(6.8,'blip');ev(8,'whoosh');ev(10.3,'ok');ev(11.3,'whoosh');ev(13.6,'ding');
+
+// ===== 6 ④ 位置登録 ＝ 名簿に、担当を書き込む。契約に接続先はあるか =====
+scene(9,'④ 位置登録 ＝ 名簿に担当を記し、契約を受け取る',TAGA,(u,d,t)=>{atBG(t);
+  atMap({only:['mme','hss'],on:{hss:u>1.6&&u<3.4,mme:u>4.4}});
+  // 名簿の台帳
+  const lg=seg(u,.2,.8);rr(120,404,260,96,12,{fill:'rgba(8,16,30,.94)',stroke:GREEN,lw:2.5,a:lg});txt('この端末の担当',250,426,20,GREEN,{w:900,a:lg});rr(150,444,200,40,8,{stroke:DIM,lw:2,dash:[5,5],a:lg});
+  const pn=seg(u,2.3,3);if(pn>0){const py=lerp2(380,464,out(pn));atTag(215,py,BLUE,1,1.2);txt('MME',276,py,20,BLUE,{w:900})}
+  atDot(atPts('mme','hss'),seg(u,.6,2.2),GOLD,'私が担当です',{size:18});
+  // 契約の控え
+  const ct=seg(u,3.2,4.8);if(ct>0&&ct<1){const q=along(atPts('hss','mme'),ease(ct));rr(q[0]-30,q[1]-36,60,72,6,{fill:'#10202e',stroke:GREEN,lw:2.5,glow:GREEN});for(let i=0;i<3;i++)line(q[0]-18,q[1]-18+i*16,q[0]+18,q[1]-18+i*16,GREEN,3)}
+  const la=seg(u,4.6,5.2);if(la>0){rr(702,258,236,178,14,{fill:'rgba(8,16,30,.94)',stroke:GREEN,lw:2.5,a:la});txt('契約の接続先（APN）',820,282,18,GREEN,{w:900,a:la});
+    const RW=[['接続先 1（デフォルト）',TEAL],['接続先 2',GOLD],['接続先 3',BLUE]];RW.forEach((r,i)=>{const y=312+i*40,hit=i===0&&u>7.6;rr(714,y,212,32,7,{fill:hit?'rgba(143,211,166,.25)':'rgba(11,23,48,.9)',stroke:hit?GREEN:r[1],lw:hit?3:2,a:la,glow:hit?GREEN:null});rr(714,y,12,32,6,{fill:r[1],a:la});txt(r[0],738,y+17,16,INK,{al:'left',w:700,a:la})})}
+  // 端末が求める接続先：A=契約にない、B=ある
+  const A1=seg(u,5.4,6.1),A2=seg(u,6.1,6.7);if(A1>0&&A2<1){const px=lerp2(560,700,A1*(1-A2*A2)),py=455;rr(px-8,py-17,106,34,8,{fill:'#0b1730',stroke:RED,lw:2.5,glow:RED});rr(px-8,py-17,12,34,6,{fill:RED});txt('求める名前',px+50,py+1,16,INK,{w:700});if(A1>=1&&A2<.4){txt('×',px+120,py,38,RED,{w:900})}}
+  const B1=seg(u,7,7.9);if(B1>0){const k=ease(B1),px=lerp2(560,712,k),py=lerp2(455,328,k);rr(px-8,py-17,106,34,8,{fill:'#0b1730',stroke:TEAL,lw:2.5,glow:TEAL,a:1-seg(u,7.9,8.3)});rr(px-8,py-17,12,34,6,{fill:TEAL,a:1-seg(u,7.9,8.3)});txt('求める名前',px+50,py+1,16,INK,{w:700,a:1-seg(u,7.9,8.3)})}
+  if(u>7.9){check(962,328,26,GREEN,seg(u,7.9,8.4))}
+  pill('④ 位置登録：名簿に、登録先を知らせる',640,215,GREEN,{a:seg(u,.3,.9)*(1-seg(u,5.3,5.7)),size:24});
+  pill('求めた接続先が一覧になければ、Attachは断られる',640,215,RED,{a:win(u,5.5,7,.25),size:24});
+  pill('一覧にあれば、先へ進める',640,215,GREEN,{a:seg(u,7.5,8.1),size:24});
+  atTrack(3,1)},'cool');
+cap(.4,3.4,'MMEはHSSに、この端末の登録先は自分だと知らせる。');cap(3.6,6.8,'返ってきた契約に、端末が求めた接続先（APN）があるか確かめる。');cap(7,8.8,'一覧になければ、Attachはここで断られる。');ev(.6,'whoosh');ev(2.4,'drop');ev(3.2,'whoosh');ev(5.8,'no');ev(7.9,'ok');
+
+// ===== 7 ⑤ 道づくり ＝ 宛先札を、受け取る側が決めて渡す =====
+scene(14,'⑤ セッション作成 ＝ 道を作り、宛先札を交換する',TAGA,(u,d,t)=>{atBG(t);
+  atMap({only:['mme','sgw','pgw','pcrf'],on:{sgw:u>2.8&&u<3.8||u>9.6&&u<10.6,pgw:u>5&&u<8.8,mme:u>11.6&&u<12.4}});
+  const M=atXY('mme'),S=atXY('sgw'),G=atXY('pgw'),C=atXY('pcrf');
+  // できあがった道：S-GW と P-GW の間
+  const rd=seg(u,11,12.2);if(rd>0){rr(826,530,150,22,11,{fill:'rgba(92,195,199,.25)',stroke:TEAL,lw:2.5,a:rd,glow:TEAL});for(let i=0;i<4;i++){const q=((t*.5)+i/4)%1;circ(840+q*120,541,5,'#fff',{a:rd*Math.min(1,q*6,(1-q)*6),glow:TEAL})}}
+  const ds=seg(u,12,12.8);if(ds>0){line(655,560,505,560,DIM,3,{a:ds,dash:[6,8]});txt('基地局へは、まだ',580,596,16,DIM,{w:700,a:ds})}
+  // 手紙
+  const L1=seg(u,.8,3),L2=seg(u,3.4,5.4),R1=seg(u,8.4,10),R2=seg(u,10.2,11.8);
+  if(L1>0&&L1<1){const q=along([M,S],ease(L1));atLetter(q[0],q[1],0,GOLD)}
+  if(L2>0&&L2<1){const q=along([S,G],ease(L2));atLetter(q[0],q[1]-6,0,TEAL)}
+  if(R1>0&&R1<1){const q=along([G,S],ease(R1));atLetter(q[0],q[1]-6,TEAL,GREEN)}
+  if(R2>0&&R2<1){const q=along([S,M],ease(R2));atLetter(q[0],q[1],GOLD,TEAL)}
+  // 受け取った札を、手元に置く
+  const hold=(k,cols,a)=>{const p=atXY(k);cols.forEach((c,i)=>atTag(p[0]-24+i*48,p[1]+64,c,a,.9))};
+  hold('sgw',[GOLD],seg(u,3,3.6));if(u>9.9)hold('sgw',[GOLD,GREEN],1);hold('pgw',[TEAL],seg(u,5.2,5.8));if(u>11.6)hold('mme',[TEAL],seg(u,11.6,12.2));
+  // IPアドレスの決定
+  const ip=seg(u,5.6,6.4);if(ip>0){pill('IPアドレス',G[0],G[1]-76,GREEN,{a:ip,size:20})}
+  // 方針係に確かめる
+  {const pp=seg(u,6.4,8.2);atDot([G,C,G],pp,BLUE,null);if(pp>0&&pp<1){const q=along([G,C,G],ease(pp));pill('方針を確認',q[0]-110,q[1],BLUE,{size:18})}}
+  pill('まだ相手の札を知らない ＝ 0',640,215,RED,{a:win(u,1.6,4.8,.3),size:24});
+  pill('P-GWは、IPアドレスを決め、PCRFに方針を確かめる',640,215,GREEN,{a:win(u,5.2,8.6,.3),size:24});
+  pill('宛先札は、受け取る側が決めて、相手に渡す',640,215,GOLD,{a:win(u,8.6,11.8,.3),size:24});
+  pill('現場の勘所：TEIDで絞ると、最初の1通を見落とす',640,215,TEAL,{a:seg(u,12.2,12.8),size:22});
+  atTrack(4,1)},'road');
+cap(.4,5,'MMEが、中継（S-GW）と出口（P-GW）に、道づくりを頼む。');cap(5.2,8.6,'P-GWはIPアドレスを決め、方針係（PCRF）に確かめる。');cap(8.8,13.6,'宛先札（TEID）は受け取る側が決める。最初の手紙だけは0。');ev(.8,'whoosh');ev(3.4,'whoosh');ev(6,'ok');ev(6.4,'tick');ev(8.4,'whoosh');ev(10.2,'whoosh');ev(11.6,'up');
+
+// ===== 8 ⑥ 無線設定 ・ ⑦ 経路確定 ＝ 二つそろうまで、水門は開かない（見せ場）=====
+function atTank(level,a=1,t=0,warm=0){const X0=650,Y0=455,W=180,H=150;rr(X0,Y0,W,H,14,{fill:'rgba(8,16,30,.9)',stroke:mix(GOLD2,RED,warm),lw:3+warm*2,a,glow:mix(GOLD2,RED,warm),blur:10+warm*10});
+  const wh=(H-12)*level,top=Y0+H-6-wh;x.save();x.globalAlpha*=a;x.beginPath();x.roundRect(X0+6,Y0+6,W-12,H-12,10);x.clip();x.globalAlpha*=.5;x.fillStyle=TEAL;x.beginPath();x.moveTo(X0,Y0+H);for(let i=0;i<=24;i++){const px=X0+i*W/24;x.lineTo(px,top+Math.sin(i*.9+t*3)*3)}x.lineTo(X0+W,Y0+H);x.closePath();x.fill();x.restore();
+  txt('中継',X0+W/2,Y0-38,24,INK,{w:900,a});txt('S-GW',X0+W/2,Y0-14,15,GOLD2,{w:700,a})}
+scene(17,'⑥ 無線設定 ・ ⑦ 経路確定 ＝ 二つそろうまで開かない',TAGA,(u,d,t)=>{atBG(t);
+  const open=seg(u,11.8,12.6),flow=seg(u,12.6,13),slot1=u>7,slot2=u>9.4;
+  atMap({only:['ue','enb','mme','pgw'],skip:['sgw'],on:{mme:(u>.4&&u<1)||(u>9.4&&u<10),enb:u>2.4&&u<3.2,ue:u>4.6&&u<5.6||u>14}});
+  const lev=u<12?.06+.74*ease(seg(u,.8,9.6)):.8-.55*seg(u,12.2,16.4);
+  // 下りデータが、ネット側から流れこむ
+  for(let i=0;i<5;i++){const q=((t*.35)+i/5)%1;circ(985-q*150,545,6,TEAL,{a:Math.min(1,q*6,(1-q)*6)*(u<12?1:.6),glow:TEAL})}
+  // 基地局へ向かう管と水門
+  rr(505,527,145,36,18,{fill:'rgba(147,160,181,.1)',stroke:'rgba(147,160,181,.55)',lw:2});
+  const gy=lerp2(0,-64,ease(open));rr(570,500+gy,16,92,4,{fill:mix(RED,GREEN,open),stroke:INK,lw:1.5,glow:open>.5?GREEN:RED,blur:12});
+  atTank(lev,1,t,u<12?seg(lev,.5,.8):0);txt('ネットから届く下りデータ',945,612,17,DIM,{w:700,a:seg(u,.8,1.4)});if(open<.5)txt('水門',578,478,18,RED,{w:900,a:seg(u,.8,1.4)});
+  // ⑥ 受理の知らせは、包みの中
+  const pk=seg(u,.5,2.4);if(pk>0&&pk<1){const q=along(atPts('mme','enb'),ease(pk));atPkg(q[0],q[1],1,0);pill('設定の包み',q[0]+40,q[1]-62,BLUE,{size:18})}
+  const op=seg(u,2.4,3.2);if(u>=2.4&&u<3.2){const E=atXY('enb');atPkg(E[0],E[1]-12,1,op);}
+  const ac=seg(u,3.2,5);if(ac>0&&ac<1){const q=along(atPts('enb','ue'),ease(ac));atEnv(q[0],q[1],1.1,GOLD,{});pill('受理の知らせ',q[0],q[1]-42,GOLD,{size:18})}
+  if(u>2.6&&u<5){const E=atXY('enb');for(let i=0;i<3;i++){const k=((t*.8)+i/3)%1;ring(E[0],E[1],40+k*70,TEAL,(1-k)*.5,2.5)}}
+  if(u>=5){const U=atXY('ue'),E=atXY('enb');line(U[0],U[1],E[0],E[1],TEAL,4,{glow:TEAL,a:seg(u,5,5.6)})}
+  // 二つの返事
+  const t1=seg(u,5.4,7),t2=seg(u,7.6,9.4);
+  if(t1>0&&t1<1){const q=along(atPts('enb','mme'),ease(t1));atEnv(q[0],q[1],.9,TEAL,{});atTag(q[0],q[1]+4,TEAL,1,.7);pill('基地局の返事',q[0]-120,q[1]-6,TEAL,{size:18})}
+  if(t2>0&&t2<1){const q=along(atPts('ue','enb','mme'),ease(t2));circ(q[0],q[1],20,'#0b1730');circ(q[0],q[1],20,GREEN,{stroke:1,lw:3,glow:GREEN});check(q[0],q[1],18,GREEN);pill('端末の完了',q[0]+50,q[1]-40,GREEN,{size:18})}
+  // MME 横の「そろったか」
+  const sl=[[775,'基地局の返事',slot1,TEAL],[890,'端末の完了',slot2,GREEN]];sl.forEach((z,i)=>{circ(z[0],330,28,'#0b1730');circ(z[0],330,28,z[2]?z[3]:DIM,{stroke:1,lw:3,glow:z[2]?z[3]:null});if(z[2])check(z[0],330,26,z[3]);else txt(String(i+1),z[0],331,26,DIM,{w:900});txt(z[1],z[0],378,17,z[2]?INK:DIM,{w:700})});
+  if(slot1&&!slot2&&u<9.4)txt('？',890,330,34,GOLD,{w:900,a:.5+.5*Math.sin(t*8)});
+  // 変更依頼：基地局の宛先札を、中継へ
+  const mb=seg(u,9.9,11.5);if(mb>0&&mb<1){const q=along([[600,372],[740,455]],ease(mb));atEnv(q[0],q[1],.9,GOLD,{});atTag(q[0],q[1]+4,TEAL,1,.7);pill('基地局の宛先を伝える',q[0]-150,q[1]+4,GOLD,{size:18})}
+  // 開通：下りが基地局を経て端末へ
+  if(u>12.6){for(let i=0;i<6;i++){const q=((t*.45)+i/6)%1,px=650-q*520;circ(px,545,6,TEAL,{a:flow*Math.min(1,q*8,(1-q)*8),glow:TEAL})}}
+  if(u>13.6){pill('データが流れる',150,468,GREEN,{a:seg(u,13.6,14.2),size:20})}
+  pill('⑥ 受理の知らせは、設定の包みの中に入って届く',640,215,BLUE,{a:seg(u,.4,1)*(1-seg(u,5.2,5.6)),size:24});
+  pill('片方だけでは、水門は開かない。下りが溜まる',640,215,RED,{a:win(u,7.2,9.8,.3),size:24});
+  pill('⑦ そろった。基地局の宛先を中継に伝える',640,215,GREEN,{a:seg(u,9.9,10.6),size:24});
+  atTrack(u<9.4?5:6,1);atNote(seg(u,.8,1.4))},'bright');
+cap(.4,5,'受理の知らせ（Attach Accept）は、設定の包みの中に入って届く。');cap(5.2,9.6,'基地局の返事と、端末の完了。二つそろうまで、道は開かない。');cap(9.8,16.6,'そろうとMMEが、基地局の宛先を中継に伝える。溜まった下りデータが流れだす。');ev(.5,'whoosh');ev(2.6,'click');ev(5,'ok');ev(5.4,'whoosh');ev(7.6,'whoosh');ev(9.4,'ok');ev(9.9,'whoosh');ev(11.8,'thud');ev(12.6,'up');ev(13.8,'big');
+
+// ===== 9 止まった所を見分ける =====
+scene(11,'止まった所を見分ける',TAGA,(u,d,t)=>{atBG(t);AD=80;
+  const K=[{f:1,sym:'認証データの応答が、失敗',sus:['hss'],tx:'加入者はいるか。認証データを用意できているか'},{f:4,sym:'セッション作成の応答が、「受理」以外',sus:['sgw','pgw','pcrf'],tx:'原因値・DNS・アドレスのプール・PCRFの応答'},{f:6,sym:'受理は出たが、完了が来ない',sus:['enb','ue'],tx:'無線の再設定・無線品質・端末側の拒否'}];
+  const k=Math.max(0,Math.min(2,Math.floor((u-.2)/3.6))),lu=u-.2-k*3.6,c=K[k],X=i=>150+i*163,Y=270,run=ease(seg(lu,.1,1.5)),hit=lu>1.5;
+  const pos=c.f*run;
+  line(X(0),Y,X(6),Y,'rgba(147,160,181,.35)',3);
+  ATN.forEach((s,i)=>{const bad=hit&&i===c.f,ok=i<c.f&&pos>=i-.02,col=bad?RED:ok?GREEN:DIM;circ(X(i),Y,26,'#0b1730');circ(X(i),Y,26,col,{stroke:1,lw:bad?5:3,glow:bad?RED:null});if(bad)txt('×',X(i),Y,34,RED,{w:900});else if(ok)check(X(i),Y,20,GREEN);else txt(String(i+1),X(i),Y+1,24,col,{w:900});txt(s,X(i),Y+47,17,ok||bad?INK:DIM,{w:700})});
+  const qx=X(0)+(X(c.f)-X(0))*run;if(!hit)circ(qx,Y-42,10,GOLD2,{glow:GOLD2});
+  atMap({only:c.sus,a:.95});
+  if(hit){const a=seg(lu,1.5,2.1);c.sus.forEach(n=>{const p=atXY(n),pul=.7+.3*Math.sin(t*8);rr(p[0]-98,p[1]-54,196,108,16,{stroke:RED,lw:4,a:a*pul,glow:RED})});
+    pill(c.sym,640,352,RED,{a,size:24});txt('まず疑う所：'+c.tx,640,692,20,GOLD2,{w:900,a:seg(lu,1.9,2.6)})}
+  pill('最後に成功した所が、止まった区間を教える',640,196,GOLD,{a:seg(u,.2,.8),size:22})},'tense');
+cap(.3,3.6,'失敗したときは、最後に成功した手順を探す。認証の失敗応答なら、名簿（HSS）の側を見る。');cap(3.8,7.2,'作成の応答が受理でなければ、原因値、DNS、アドレスのプール、PCRFを見る。');cap(7.4,10.6,'受理は出たのに完了が来ないなら、無線の再設定、無線品質、端末側を疑う。');ev(1.7,'no');ev(5.3,'no');ev(8.9,'no');
+
+// ===== 10 しめ =====
+scene(14,'',TAGA,(u,d,t)=>{endcard(u,t,'一手ずつ追えば、止まった所が見える。','Attach：電源を入れてから、データの道ができるまで')},'bright');
+cap(.8,6.5,'七つの区間を順に追えば、つながるまでの道すじが、そのまま見えてくる。');ev(2,'big');
+
+});
+film({"slug": "bearer-qos", "short": "ベアラとQoS", "sub": "同じ回線の中の、ちがう扱い", "say": [["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"], ["EBI", "イービーアイ"], ["QCI", "キューシーアイ"], ["GBR", "ジービーアール"], ["ARP", "エーアールピー"], ["AMBR", "エーエムビーアール"], ["QoS", "キューオーエス"]]},function(){
+const TAGB=['BEARER ・ QoS',GOLD];
+// ---------- 部品（この作品だけで使う） ----------
+function bqNode(px,py,label,col,a=1,w=130,on=0,sub){rr(px-w/2,py-33,w,66,12,{fill:'#0b1730',stroke:col,lw:on?3.6:2.4,a,glow:on?col:null});txt(label,px,sub?py-8:py,sub?20:21,INK,{w:900,a});if(sub)txt(sub,px,py+17,14,DIM,{w:700,a})}
+function bqPipe(x1,x2,y,col,a=1,h=24,o={}){if(x2-x1<4)return;rr(x1,y-h/2,x2-x1,h,h/2,{fill:col,a:a*.2});rr(x1,y-h/2,x2-x1,h,h/2,{stroke:col,lw:2.5,a,glow:o.noglow?null:col,blur:10,dash:o.dash})}
+function bqBlk(px,py,col,big,a=1){const w=big?52:26,h=big?24:18;rr(px-w/2,py-h/2,w,h,5,{fill:col,a:a*.9,glow:col,blur:8});rr(px-w/2,py-h/2,w,h,5,{stroke:'#fff',lw:1.2,a:a*.5})}
+function bqFlow(x1,x2,y,col,t,o={}){const n=o.n||5,big=o.big??1,a=o.a??1,sp=o.sp??.12,dir=o.dir||-1;for(let i=0;i<n;i++){const p=((t*sp)+i/n+(o.ph||0))%1,px=dir>0?x1+p*(x2-x1):x2-p*(x2-x1);bqBlk(px,y,col,big,a*Math.min(1,p*8,(1-p)*8))}}
+function bqPhone(px,py,a=1,o={}){rr(px-36,py-66,72,132,13,{fill:'#0b1730',stroke:o.col||GOLD,lw:3,a,glow:o.on?(o.col||GOLD):null});rr(px-28,py-52,56,92,5,{fill:'#111c30',a});
+  if(o.play){x.save();x.globalAlpha*=a*o.play;x.fillStyle=BLUE;x.beginPath();x.moveTo(px-10,py-42);x.lineTo(px+12,py-26);x.lineTo(px-10,py-10);x.closePath();x.fill();x.restore()}
+  if(o.call)txt('通話中',px,py+14,16,GOLD,{w:900,a:a*o.call});circ(px,py+53,4,DIM,{a})}
+function bqTag(px,py,label,col,a=1){rr(px-34,py-17,68,34,8,{fill:'#0b1730',stroke:col,lw:2.5,a,glow:col,blur:12});txt(label,px,py+1,17,col,{w:900,a})}
+const lerp=(a,b,k)=>a+(b-a)*k;
+function bqNote(a=1,s='図は説明用のイメージ'){txt(s,1240,700,14,DIM,{al:'right',w:700,a})}
+
+// ===== 1 題 =====
+scene(6,'',TAGB,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);
+  bqNode(240,520,'端末',GOLD,a);bqNode(1040,520,'P-GW',GREEN,a);
+  bqPipe(305,975,490,BLUE,a*.8,14);bqPipe(305,975,550,GOLD,a*.8,14);bqFlow(305,975,490,BLUE,t,{a,n:5,sp:.35,dir:1,big:0});bqFlow(305,975,550,GOLD,t*1.3,{a,n:3,sp:.35,dir:1,big:0});
+  title('ベアラとQoS','同じ回線の中の、ちがう扱い',a,{y:240,size:80,k:'BEARERS AND QOS'})},'cool');
+cap(1,5.6,'スマホの通信は1本に見える。けれど網の中には、品質のちがう通り道が、何本も走っている。');ev(.6,'ding');
+
+// ===== 2 入口：動画を見ながら通話 =====
+scene(11,'動画を見ながら通話 ＝ 1本に見える回線',TAGB,(u,d,t)=>{bgPlant(t);
+  const call=seg(u,3.2,4),peel=ease(seg(u,5.6,8)),xs=1010,xe=270;
+  bqPhone(150,410,1,{play:1,call:call,on:call>0&&u<5,col:call>0?GOLD:BLUE});
+  if(u>3.2&&u<5){for(let k=0;k<3;k++){const q=((u-3.2)*.7+k/3)%1;ring(150,410,50+q*60,GOLD,(1-q)*.7,3)}}
+  bqNode(1130,410,'ネットの出口',GREEN,1,170);
+  const shell=seg(u,.6,1.4)*(1-peel);
+  rr(xe-10,305,xs-xe+40,210,100,{stroke:DIM,lw:3,a:shell,fill:'rgba(147,160,181,.08)'});
+  txt('回線',640,270,24,DIM,{w:900,a:shell});
+  // 仕切りと2本の道
+  const dv=seg(u,5.4,7);bqPipe(xe,xe+(xs-xe)*dv,350,BLUE,peel*.9,64);bqPipe(xe,xe+(xs-xe)*dv,470,GOLD,peel*.9,64);
+  const n=7;for(let i=0;i<n;i++){const p=((t*.1)+i/n)%1,px=xs-p*(xs-xe);const my=[360,410,455,385,440,420,370][i];bqBlk(px,lerp(my,350,peel),BLUE,1,seg(u,.8,1.4)*Math.min(1,p*8,(1-p)*8))}
+  for(let i=0;i<4;i++){const p=((t*.1)+i/4+.12)%1,px=xs-p*(xs-xe);const my=[400,455,375,435][i];bqBlk(px,lerp(my,470,peel),GOLD,0,call*Math.min(1,p*8,(1-p)*8))}
+  const lb=seg(u,8.2,8.8);txt('動画・ネット',640,296,22,BLUE,{w:900,a:lb});txt('音声',640,530,22,GOLD,{w:900,a:lb});
+  pill('この通り道を「ベアラ」と呼ぶ',640,610,GOLD,{a:seg(u,9,9.6),size:21})},'warm');
+cap(.5,4.6,'動画を見ているところへ、電話がかかってきた。回線は1本に見える。');cap(5,10.6,'のぞくと、動画と音声は別々の通り道を走っている。この通り道が、ベアラだ。');ev(3.2,'ding');ev(6,'whoosh');ev(8.2,'ok');
+
+// ===== 3 なぜ分ける：順番待ちの列 =====
+const BQ3=[[.2,'b'],[.7,'b'],[1.2,'b'],[1.6,'g'],[1.9,'b'],[2.4,'b'],[2.9,'b'],[3.3,'g'],[3.5,'b'],[4,'b'],[4.5,'b'],[4.9,'g'],[5.1,'b'],[5.5,'b']];
+function bqSim(prio){const n=BQ3.length,st=Array(n).fill(0),done=Array(n).fill(false);let cur=0,left=n;while(left){const c=[];for(let i=0;i<n;i++)if(!done[i]&&BQ3[i][0]<=cur+1e-9)c.push(i);if(!c.length){cur=Math.min(...BQ3.filter((_,i)=>!done[i]).map(r=>r[0]));continue}
+  let k=c[0];if(prio){const g=c.find(i=>BQ3[i][1]==='g');if(g!==undefined)k=g}st[k]=cur;cur+=BQ3[k][1]==='g'?.45:.8;done[k]=true;left--}return st}
+const BQS=[bqSim(0),bqSim(1)];
+function bqQueue(v,mode,a){const st=BQS[mode];let mw=0;
+  BQ3.forEach((p,i)=>{const ar=p[0];if(v<ar)return;const g=p[1]==='g';if(g)mw=Math.max(mw,Math.min(st[i],v)-ar);
+    const yy=mode?(g?468:384):424;let px;
+    if(v>=st[i])px=500+(v-st[i])*300;
+    else{let k=0;BQ3.forEach((q,j)=>{if(j!==i&&q[0]<=v&&st[j]<st[i]&&v<st[j]+.3&&(!mode||(q[1]==='g')===g))k+=1-seg(v,st[j],st[j]+.3)});px=Math.min(80+(v-ar)*380,500-k*62)}
+    if(px>1100)return;bqBlk(px,yy,g?GOLD:BLUE,!g,a*(1-seg(px,1040,1100)));
+    if(g&&v<st[i]){const w=Math.min(64,(v-ar)*34);rr(px-32,yy-30,64,8,3,{stroke:DIM,lw:1,a});rr(px-32,yy-30,w,8,3,{fill:(v-ar)>1?RED:GREEN,a})}});return mw}
+scene(12,'なぜ分ける ＝ 順番待ちで、音声が遅れる',TAGB,(u,d,t)=>{bgPlant(t);
+  const B=u>=6.5,v=B?u-6.7:u-.3,a=seg(u,0,.5);
+  const ys=B?[384,468]:[424],cols=B?[BLUE,GOLD]:[DIM];
+  ys.forEach((y,i)=>bqPipe(90,1110,y,cols[i],B?seg(u,6.5,7.2)*.8:.8,B?52:80,{noglow:1}));
+  rr(520,330,150,B?190:190,16,{stroke:TEAL,lw:3,a:1,glow:TEAL,blur:12});txt('基地局',595,308,22,TEAL,{w:900});
+  txt('ネットから',150,540,17,DIM,{w:700});bqPhone(1180,424,1,{col:GOLD});
+  if(v>0){const mw=bqQueue(Math.max(0,v),B?1:0,1);
+    txt('音声の待ち時間',330,625,20,INK,{w:900,al:'right'});rr(350,613,420,24,6,{stroke:DIM,lw:2});rr(350,613,Math.min(1,mw/3)*420,24,6,{fill:mw>1?RED:GREEN,a:.9})}
+  if(!B)pill('全部1列。小さな音声も、動画の後ろで待たされる',640,200,RED,{a:seg(u,2.4,3),size:19});
+  else{pill('札を見て、音声を先に通す',640,200,GREEN,{a:seg(u,7.4,8),size:20})}
+  bqNote(seg(u,1,1.6))},'tense');
+cap(.5,6.2,'動画の大きなデータと、音声の小さなデータが1列に並ぶと、音声が待たされて、とぎれる。');cap(6.8,11.6,'基地局が、札を見て順番をさばけば、音声を先に通せる。そのために、通り道を分ける。');ev(3,'alarm');ev(6.6,'whoosh');ev(8.2,'ok');
+
+// ===== 4 三区間 =====
+scene(10,'ベアラ ＝ 三つの区間をつないだ、1本の通り道',TAGB,(u,d,t)=>{bgPlant(t);
+  const X=[140,440,740,1040],Y=400,N=[['端末',GOLD],['基地局',TEAL],['中継',GOLD2],['出口',GREEN]],sub=['','eNodeB','S-GW','P-GW'];
+  N.forEach((n,i)=>bqNode(X[i],Y,n[0],n[1],seg(u,.2+i*.15,.7+i*.15),130,0,sub[i]||null));
+  const S=[['無線','端末〜基地局',BLUE],['S1','基地局〜中継',TEAL],['S5/S8','中継〜出口',GREEN]];
+  // 番号札が手渡しで進む
+  const hop=seg(u,1.5,5.4)*3;
+  S.forEach((s,i)=>{const x1=X[i]+65,x2=X[i+1]-65,g=clamp(hop-i),lit=g>0;bqPipe(x1,x1+(x2-x1)*seg(u,1+i*.4,1.6+i*.4),Y,s[2],1,30);
+    if(g>=1)bqFlow(x1,x2,Y,GOLD,t,{n:3,big:0,sp:.35,dir:1});
+    txt(s[0],(x1+x2)/2,Y+52,20,s[2],{w:900,a:seg(u,1.4+i*.4,2+i*.4)});txt(s[1],(x1+x2)/2,Y+80,15,INK,{w:700,a:seg(u,1.4+i*.4,2+i*.4)})});
+  if(hop<3){const q=along([[X[0],Y-70],[X[3],Y-70]],hop/3);bqTag(q[0],q[1],'EBI',GOLD,seg(u,1.4,1.8));line(q[0],q[1]+17,q[0],Y-40,GOLD,2,{a:.5,dash:[3,5]})}
+  const e=seg(u,6,7);S.forEach((s,i)=>{const mx=(X[i]+X[i+1])/2;bqTag(mx,Y-86,'EBI',GOLD,e);const r=seg(u,6+i*.3,7+i*.3);if(r>0&&r<1)ring(mx,Y-86,20+r*30,GOLD,1-r)});
+  txt('三つの区間で、同じ番号',640,250,26,GOLD,{w:900,a:seg(u,6.4,7)});
+  const b=seg(u,7.6,8.4);if(b>0){line(X[0],Y+112,X[3],Y+112,GOLD,3,{a:b});line(X[0],Y+100,X[0],Y+112,GOLD,3,{a:b});line(X[3],Y+100,X[3],Y+112,GOLD,3,{a:b});pill('三つをつなげて、1本のベアラ（番号は5〜15）',640,Y+152,GOLD,{a:b,size:20})}},'warm');
+cap(.5,5.6,'ベアラは、三つの区間をつないだ1本の道だ。番号札を、区間ごとに手渡ししていく。');cap(5.9,9.6,'三つの区間は、同じ番号（EBI）で呼ばれる。この番号が、ベアラの名前だ。');for(let i=0;i<3;i++)ev(1.5+i*1.3,'tick');ev(6,'ok');
+
+// ===== 5 デフォルトベアラ =====
+scene(9,'デフォルトベアラ ＝ つながると最初にできる、1本',TAGB,(u,d,t)=>{bgPlant(t);
+  const Y=400,g=seg(u,1.2,3),dead=u>=6.4,cut=seg(u,6.4,6.9);
+  const col=dead?RED:TEAL,tagK=seg(u,3.4,4.8),fall=seg(u,6.4,7.6);
+  bqPhone(140,Y,1,{col:GOLD,on:u<1.2||(u>.3&&u<2),play:seg(u,3.8,4.6)*(1-cut)});bqNode(1040,Y,'出口',GREEN,1,130,0,'P-GW');
+  if(u>.3&&u<2.4){const q=((u-.3)*.7)%1;ring(140,Y,50+q*60,GOLD,(1-q)*.7,3)}
+  pill('スマホが、ネットにつながる',640,200,GOLD,{a:seg(u,.4,1)*(1-seg(u,3,3.6)),size:20});
+  bqPipe(205,205+770*g,Y,col,dead?.55:1,30,{dash:dead?[8,8]:null});
+  if(g>.99&&!dead)bqFlow(205,975,Y,TEAL,t,{n:6,big:1,sp:.14,a:1});
+  if(g>.2&&g<1){const hd=205+770*g;circ(hd,Y,10,'#fff',{glow:TEAL,blur:24})}
+  txt('デフォルトベアラ',640,Y-48,26,col,{w:900,a:seg(u,2.6,3.2)*(dead?.6:1)});
+  // IPアドレスの札が、出口から道を伝って端末に付く
+  if(tagK>0){const px=lerp(975,200,ease(tagK)),py=lerp(Y,Y-96,0),fy=fall>0?Y-96+fall*fall*170:Y-96;
+    if(tagK<1)bqTag(px,Y-1,'IP',GREEN,1);else{bqTag(140,fy,'IP',GREEN,1-fall*.8);if(fall<.2)txt('IPアドレス',140,Y-130,17,GREEN,{w:900,a:1})}}
+  pill('IPアドレスは、この道に付く',640,560,GREEN,{a:seg(u,5,5.6)*(dead?0:1),size:19});
+  if(dead){txt('×',640,Y,72,RED,{w:900,a:cut});pill('消すと、ネットへのつながり（PDN接続）ごと切れる',640,560,RED,{a:seg(u,7.2,7.8),size:19})}},'road');
+cap(.5,3.6,'スマホがつながると、最初に1本できる。これがデフォルトベアラだ。');cap(3.9,6.1,'IPアドレスは、この道に付く。');cap(6.4,8.8,'これを消すと、ネットへのつながりごと切れる。');ev(1.4,'whoosh');ev(4.6,'ok');ev(6.4,'no');
+
+// ===== 6 専用ベアラ =====
+scene(12,'専用ベアラ ＝ 必要なときに、網が足す、もう1本',TAGB,(u,d,t)=>{bgPlant(t);
+  const Y1=350,Y2=490,YM=420,g2=seg(u,2.2,4)*(1-ease(seg(u,9,10.2))),call=seg(u,2,2.6),aIP=seg(u,.2,.8);
+  bqPhone(140,YM,1,{col:GOLD,play:1,call:call*(u<9.4?1:0)});bqNode(1130,YM,'出口',GREEN,1,130,0,'P-GW');
+  bqPipe(205,900,Y1,TEAL,1,30);
+  path([[985,YM],[935,YM],[900,Y1]],1,TEAL,3,{a:.9});bqPipe(935,985,YM,TEAL,.6,16,{noglow:1});
+  if(g2>0){const x2=900-695*g2;bqPipe(x2,900,Y2,GOLD,1,30);path([[935,YM],[900,Y2]],g2>.1?1:0,GOLD,3,{a:.9});if(g2<1&&g2>0)circ(x2,Y2,10,'#fff',{glow:GOLD,blur:24})}
+  txt('デフォルトベアラ',480,Y1-40,22,TEAL,{w:900});txt('専用ベアラ（通話の音声）',480,Y2+44,22,GOLD,{w:900,a:seg(u,3.4,4)*(1-seg(u,9,9.6))});
+  pill('通話が始まる。網が、もう1本足す',640,200,GOLD,{a:seg(u,2,2.6)*(1-seg(u,5.2,5.8)),size:20});
+  // 振り分けの表
+  const f=seg(u,4.2,5);rr(780,225,230,64,12,{fill:'#0b1730',stroke:BLUE,lw:2.5,a:f,glow:BLUE});txt('振り分けの表',895,247,19,INK,{w:900,a:f});txt('TFT',895,272,15,BLUE,{w:900,a:f});line(935,289,935,YM-14,BLUE,2,{a:f,dash:[4,5]});
+  // 流れ
+  const n=9;for(let i=0;i<n;i++){const gold=i%3===1,p=((t*.1)+i/n)%1,px=1010-p*805;if(gold&&g2<.99)continue;
+    const ly=gold?Y2:Y1,k=clamp((935-px)/35);let py=px>935?YM:lerp(YM,ly,ease(k));if(gold&&u>9)continue;
+    bqBlk(px,py,gold?GOLD:BLUE,!gold,Math.min(1,p*8,(1-p)*8))}
+  const ip=seg(u,5.6,6.2)*(1-seg(u,9.2,9.8));if(u>5.6){bqTag(140,YM-100,'IP',GREEN,seg(u,5.6,6.2));}if(ip>0){pill('IPアドレスは、1つのまま',640,616,GREEN,{a:ip,size:19})}
+  pill('不要になれば、専用だけ外せる',640,616,TEAL,{a:seg(u,10,10.6),size:19})},'cool');
+cap(.5,5.2,'通話が始まると、網が専用ベアラをもう1本足す。VoLTEの音声が、その例だ。');cap(5.5,11.6,'どちらを通るかは、出口にある振り分けの表で決まる。IPアドレスは、新しく付かない。');ev(2.2,'whoosh');ev(4.4,'tick');ev(6,'ok');ev(9.2,'down');
+
+// ===== 7 QCIとGBR：混んでも、保証の幅は変わらない =====
+scene(12,'QCIとGBR ＝ 混んでも変わらない幅',TAGB,(u,d,t)=>{bgPlant(t);
+  const CX=330,CW=800,CT=235,CB=600,ap=seg(u,.4,1.2);
+  const lid=ease(seg(u,5,7.6)),sq=lid*175,gh=58,gy=CB-gh,top=CT+sq+14,bot=gy-12,tot=bot-top,h5=(tot-8)*.22,h9=(tot-8)*.78,tot0=gy-12-(CT+14),h90=(tot0-8)*.78,h50=(tot0-8)*.22;
+  rr(CX,CT,CW,CB-CT,14,{stroke:DIM,lw:2.5,a:ap});
+  const B=[['QCI 5','通話の合図',GOLD2,top,h5,h5/h50,'保証なし'],['QCI 9','ネット',BLUE,top+h5+8,h9,h9/h90,'保証なし'],['QCI 1','音声',GOLD,gy,gh,1,'保証あり（GBR）']];
+  B.forEach((b,i)=>{const a=seg(u,.6+i*.3,1.4+i*.3);rr(CX+10,b[3],CW-20,b[4],b[4]/2>16?16:b[4]/2,{fill:b[2],a:a*.2});rr(CX+10,b[3],CW-20,b[4],b[4]/2>16?16:b[4]/2,{stroke:b[2],lw:2.5,a,glow:i==2?b[2]:null,blur:12});
+    bqFlow(CX+30,CX+CW-30,b[3]+b[4]/2,b[2],t,{n:6,big:i==1||i==2?1:0,sp:.14*(i==2?1:Math.max(.25,b[5])),a:a*Math.min(1,b[4]/20),dir:-1});
+    const ly=b[3]+b[4]/2;rr(40,ly-26,262,52,10,{fill:'#0b1730',stroke:b[2],lw:2.2,a});txt(b[0]+'　'+b[1],60,ly-8,19,b[2],{al:'left',w:900,a});txt(b[6],60,ly+14,14,INK,{al:'left',w:700,a})});
+  if(sq>2){rr(CX+4,CT+3,CW-8,sq+8,10,{fill:'rgba(147,160,181,.35)',stroke:DIM,lw:2});for(let i=0;i<18;i++)circ(CX+40+i*43,CT+8+(rnd(i)*Math.max(0,sq-4)),5,'#c9d3e6',{a:.5});if(sq>60)txt('ほかの利用者で、混んできた',CX+CW/2,CT+sq/2+6,22,INK,{w:900,a:seg(u,6.2,7)})}
+  pill('札（QCI）＝ パケットの扱いを決める番号',640,196,BLUE,{a:seg(u,2,2.6),size:19});
+  if(u>7.8){const k=seg(u,7.8,8.4);lockIcon(CX+CW-36,gy+8,26,GREEN,k);pill('保証した幅と速さは、混んでも変わらない',640,650,GREEN,{a:k*(1-seg(u,10,10.5)),size:19})}
+  pill('合図（QCI 5）は保証なし。GBRは音声の道だけ',640,650,GOLD2,{a:seg(u,10.4,11),size:19});bqNote(seg(u,1.4,2))},'deep');
+cap(.5,4.8,'道には札が付く。QCIは、パケットの扱いを決める番号だ。音声の道だけが、帯域を保証される。');cap(5.2,11.4,'混んでくると、保証のない道は細く、遅くなる。保証された音声の道は、幅も速さも変わらない。');ev(.8,'tick');ev(5.2,'whoosh');ev(7.8,'ok');
+
+// ===== 8 ARP：満員のときの受付 =====
+scene(10,'ARP ＝ 満員のときの、受け付けと追い出し',TAGB,(u,d,t)=>{bgPlant(t);
+  const XS=i=>360+i*124,Y=400,C=[BLUE,TEAL,BLUE,TEAL,BLUE];
+  pill('ARP ＝ 満員のときの、受け付けと追い出しの札',640,196,RED,{a:seg(u,.3,.9),size:19});
+  txt('基地局の受付',XS(0),290,22,TEAL,{w:900,al:'left',a:seg(u,.3,.9)});
+  const full=seg(u,2.4,3)*(1-seg(u,5.2,5.6))+seg(u,6.4,7);
+  for(let i=0;i<5;i++){const a=seg(u,.4+i*.3,1+i*.3);rr(XS(i)-4,Y-56,118,112,12,{stroke:DIM,lw:2,a});
+    let off=0,fa=1,rot=0,bx=XS(i),by=Y;if(i===2){const f=seg(u,4.4,5.4);bx+=f*f*560;by+=f*f*320;fa=1-seg(u,4.9,5.4);rot=f*2}
+    if(fa>0){x.save();x.translate(bx+55,by);x.rotate(rot);rr(-47,-40,94,80,10,{fill:C[i],a:a*fa*.75,glow:C[i],blur:8});txt('ふつう',0,0,18,INK,{w:900,a:a*fa});x.restore()}}
+  if(full>0)rr(XS(0)-14,Y-68,5*124+10,136,16,{stroke:RED,lw:4,a:Math.min(1,full)*.9,glow:RED});
+  txt('満員',665,Y+96,26,RED,{w:900,a:Math.min(1,full)});
+  pill('追い出されうる',XS(2)+55,Y+90,RED,{a:seg(u,3.4,4)*(1-seg(u,4.6,5)),size:15});
+  // 要求1：追い出せる
+  const r1=seg(u,3,4.4),r1x=lerp(120,XS(2)+55,ease(r1)),show1=u>=3&&u<10;
+  if(u>=3&&u<6.2){bqBlkBig(r1x,Y,GOLD,1);pill('追い出せる',r1x,Y-72,GOLD,{a:seg(u,3,3.5),size:17});if(u>5.4)txt('入った',XS(2)+55,Y-72,22,GOLD,{w:900,a:seg(u,5.4,5.9)})}
+  if(u>=6.2){bqBlkBig(XS(2)+55,Y,GOLD,seg(u,6.2,6.3)||1);}
+  // 要求2：追い出せない
+  if(u>=6.4){const k=seg(u,6.4,7.8),bk=seg(u,7.8,9.2),px=u<7.8?lerp(120,XS(4)-50,ease(k)):lerp(XS(4)-50,120,ease(bk)),py=Y+(u>=7.8&&u<8.4?Math.sin((u-7.8)*40)*6:0);
+    bqBlkBig(px,py+(u>=7.8?-130*Math.sin(Math.PI*bk)*0:0),GOLD2,1);pill('追い出せない',px,Y-72,GOLD2,{a:seg(u,6.4,6.9),size:17});
+    if(u>7.8)txt('×',XS(4)+40,Y-90,60,RED,{w:900,a:seg(u,7.8,8.2)*(1-seg(u,9.2,9.6))});if(u>8)pill('断られる',640,540,RED,{a:seg(u,8,8.6),size:20})}
+  pill('追い出す力と、追い出される弱さも、札に入っている',640,610,GOLD,{a:seg(u,9,9.6),size:18})},'tense');
+cap(.5,5.6,'基地局の受付が満員のとき、新しい要求を入れるか、断るか。それを決める札がARPだ。');cap(5.8,9.8,'追い出せる札なら、弱い道を追い出して入る。追い出せない札なら、断られる。');ev(2.6,'alarm');ev(4.4,'thud');ev(5,'ok');ev(7.8,'no');
+function bqBlkBig(px,py,col,a=1){rr(px-47,py-40,94,80,10,{fill:col,a:a*.85,glow:col,blur:12});txt('音声',px,py,19,'#0b1730',{w:900,a})}
+
+// ===== 9 AMBR：上限は、GBRを数えない =====
+scene(10,'AMBR ＝ 上限には、GBRを数えない',TAGB,(u,d,t)=>{bgPlant(t);
+  const BOT=570,CEIL=340,lv=Math.max(0,(u-.8)*82),fillH=Math.min(lv,BOT-CEIL),ghost=Math.min(lv,300);
+  pill('AMBR ＝ ふつうの通信（保証なし）の合計の上限',640,196,RED,{a:seg(u,.3,.9),size:19});
+  // 枠A
+  const aA=seg(u,.3,.9);rr(220,215,180,BOT-215,8,{stroke:BLUE,lw:2.5,a:aA});
+  rr(223,BOT-ghost,174,ghost,4,{fill:BLUE,a:.22*aA});rr(223,BOT-fillH,174,fillH,4,{fill:BLUE,a:.85*aA,glow:BLUE,blur:10});
+  txt('ふつうの通信',310,BOT+30,22,BLUE,{w:900,a:aA});
+  if(lv>BOT-CEIL){txt('もっと使いたい',310,BOT-ghost-18,18,DIM,{w:700,a:seg(u,3.2,3.8)});arrow(310,BOT-ghost-4,310,BOT-ghost+30,DIM,{a:seg(u,3.2,3.8)})}
+  // 上限線
+  line(150,CEIL,1130,CEIL,RED,3,{dash:[10,7],a:seg(u,.6,1.2)});txt('上限',185,CEIL-16,20,RED,{w:900,a:seg(u,.6,1.2)});
+  const hit=seg(u,3.2,3.5)*(1-seg(u,3.5,4.2));if(hit>0)ring(310,CEIL,30+(1-hit)*50,RED,hit,4);
+  // 枠G：別枠
+  const gH=Math.min(120,Math.max(0,(u-2.4)*60)),mv=ease(seg(u,5.6,7.4)),aG=seg(u,2,2.6);
+  rr(520,370,160,BOT-370,8,{stroke:GOLD,lw:2.5,a:aG*(1-mv*.6),dash:[8,6]});
+  txt('音声（GBR）',600,BOT+30,22,GOLD,{w:900,a:aG});txt('別枠',600,350,20,GOLD,{w:900,a:seg(u,3.6,4.2)*(1-seg(u,5.4,5.8))});
+  const gx=lerp(523,883,mv),gy=lerp(BOT-gH,CEIL-gH,mv);rr(gx,gy,154+(mv*20),gH,4,{fill:GOLD,a:.85*aG,glow:GOLD,blur:10});
+  // 合計の柱
+  const cA=seg(u,4.8,5.6);rr(880,215,180,BOT-215,8,{stroke:DIM,lw:2.5,a:cA});rr(883,BOT-(BOT-CEIL),174,BOT-CEIL,4,{fill:BLUE,a:.85*cA});
+  txt('測ったときの合計',970,BOT+30,22,INK,{w:900,a:cA});
+  const ov=seg(u,7.4,8);if(ov>0){txt('上限より',1170,260,20,RED,{w:900,a:ov});txt('多く見える',1170,288,20,RED,{w:900,a:ov});arrow(1100,CEIL-gH+6,1100,CEIL-2,RED,{a:ov,lw:3})}
+  pill('上限を超えて見えたら、GBRを疑う',640,650,GREEN,{a:seg(u,8.4,9),size:21});bqNote(seg(u,1,1.6))},'tense');
+cap(.5,4.6,'ふつうの通信は、上限（AMBR）までしか流れない。それ以上は、頭打ちになる。');cap(4.9,8.2,'音声のGBRは別枠だ。上限には数えない。');cap(8.3,9.8,'合計が上限を超えて見えたら、GBRを疑う。');ev(1,'tick');ev(3.3,'thud');ev(5.6,'whoosh');ev(7.6,'ok');
+
+// ===== 10 PCC：要求が渡り、道ができる =====
+const P10=[[110,'アプリ側','AF',DIM],[285,'ルール係','PCRF',GOLD],[460,'出口','P-GW',GREEN],[635,'中継','S-GW',GOLD2],[810,'管理役','MME',BLUE],[985,'基地局','eNodeB',TEAL],[1160,'端末','',GOLD]];
+const Q10=[[110,282],[285,282],[460,282],[635,282],[810,282],[985,282],[1160,282]];
+scene(17,'PCC ・ 要求が渡って、専用ベアラができる',TAGB,(u,d,t)=>{bgPlant(t);
+  const NY=360,LY=480,fail=seg(u,14.2,15.2),ok=seg(u,13.4,13.8);
+  const act={0:u>.2&&u<1.9,1:u>1.7&&u<3.6,2:(u>3.2&&u<5.2)||(u>13&&u<14),3:u>5.6&&u<6.4,4:u>6.6&&u<7.4||(u>11.5&&u<12.4),5:(u>7.8&&u<10)||(u>14.2&&u<15),6:u>10&&u<11};
+  P10.forEach((n,i)=>bqNode(n[0],NY,n[1],n[3],seg(u,0,.4),134,act[i]?1:0,n[2]||null));
+  pill('PCC ＝ 品質を、網が自動で当てはめる仕組み',640,192,GOLD,{a:seg(u,.3,.9),size:18});
+  const T=(a,b,pts,label,col)=>{if(u>a&&u<b)packet(pts,seg(u,a,b),label,col)};
+  T(.4,1.8,[Q10[0],Q10[1]],'通話の要求',BLUE);T(2,3.4,[Q10[1],Q10[2]],'ルール（QCI 1）',GOLD);
+  T(5.2,8.2,[Q10[2],Q10[3],Q10[4],Q10[5]],'作ってほしい',GOLD);
+  T(9.8,11.6,[Q10[6],Q10[5],Q10[4]],'端末の応答',GREEN);T(11.8,13.4,[Q10[4],Q10[3],Q10[2]],'完成の返事',GREEN);
+  T(14.2,15.8,[Q10[5],Q10[4],Q10[3],Q10[2]],'断りの返事',RED);
+  // P-GWで探す
+  const sr=seg(u,3.6,4.2)*(1-seg(u,5.4,5.8));if(sr>0){pill('合う道は？',460,425,GOLD,{a:sr,size:18});txt('なし',548,425,24,RED,{w:900,al:'left',a:seg(u,4.6,5)*sr})}
+  // 基地局の確認
+  const ck=seg(u,8.4,8.9)*(1-seg(u,10,10.4));if(ck>0)pill(u<9.3?'保証できる？':'保証できる',985,425,TEAL,{a:ck,size:18});if(u>9.3&&u<10)check(1085,425,22,GREEN,seg(u,9.3,9.6));
+  if(u>=5.2)[460,635,810,985,1160].forEach((nx,i)=>{line(nx,NY+34,nx,LY-14,DIM,1.5,{a:.5*(1-fail),dash:[3,5]})});
+  // 道が伸びる
+  const bld=seg(u,5.2,8.2),bld2=seg(u,9.8,10.8),la=1-fail;
+  const lx=460+(985-460)*bld,lx2=985+(1160-985)*bld2;
+  if(u>=5.2){if(ok<1){bqPipe(460,lx2>985?lx2:lx,LY,GOLD,.6*la,24,{dash:[6,8],noglow:1})}if(ok>0){bqPipe(460,1160,LY,GOLD,ok*la,30);if(ok>.9)bqFlow(460,1160,LY,GOLD,t,{n:5,big:0,sp:.3,dir:-1,a:la})}}
+  txt('専用ベアラ',810,LY+50,22,GOLD,{w:900,a:seg(u,5.4,6)*la});
+  if(ok>.9&&fail<.2)pill('QCI 1の専用ベアラができた',640,610,GOLD,{a:seg(u,13.6,14.2),size:19});
+  if(fail>0){txt('×',985,430,60,RED,{w:900,a:fail});pill('基地局に断られると、音声はできない。原因の定番',640,610,RED,{a:seg(u,15,15.6),size:19})}
+  },'tense');
+cap(.5,5.4,'通話の要求を、ルール係が品質の札に直す。出口は、合う道を探して、なければ作る。');cap(5.7,11.6,'作る要求は、中継、管理役を通って基地局へ。基地局が確かめ、端末が応える。');cap(11.9,16.8,'返事が戻って、専用ベアラができる。ただし基地局が保証できないと、断られる。');ev(.4,'whoosh');ev(2,'whoosh');ev(5.2,'whoosh');ev(9.2,'ok');ev(9.8,'whoosh');ev(11.8,'whoosh');ev(13.6,'up');ev(14.2,'no');
+
+// ===== 11 終 =====
+scene(10,'',TAGB,(u,d,t)=>{endcard(u,t,'道は1本に見えて、扱いは道ごと。','ベアラとQoS：同じ回線の中の、ちがう扱い')},'bright');
+cap(.8,6.5,'品質をそろえた通り道を、いくつも持つ。それが、4Gの通信の基本の形だ。');ev(2,'big');
+
+});
+film({"slug": "apn-exit", "short": "APNと出口", "sub": "データは、どの扉から外へ出るか", "say": [["PGW", "ピージーダブリュー"], ["MME", "エムエムイー"], ["DNN", "ディーエヌエヌ"], ["Wi-Fi", "ワイファイ"], ["UPF", "ユーピーエフ"]]},function(){
+const TAGN=['APN AND THE WAY OUT',BLUE];
+function mini(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:1},o));x.restore()}
+const DR=[['インターネット',TEAL,170],['会社の専用網',GOLD,330],['サービスのサーバー',GREEN,490]];
+function stageN(t,sel,o={}){bgPlant(t);line(40,560,360,560,'rgba(92,195,199,.4)',2);mini(120,560,.5);tower(280,560,170,'',{col:TEAL});waves([127,474],[280,390],t,TEAL,.5,2);rr(400,270,180,120,14,{fill:'rgba(8,16,30,.95)',stroke:BLUE,lw:3});txt('コア網',490,330,22,INK,{w:900});line(280,390,400,330,DIM,2,{dash:[4,8]});
+  rr(690,280,150,100,12,{fill:'rgba(8,16,30,.95)',stroke:'#c9a0ff',lw:3,glow:o.gw?'#c9a0ff':null});txt('出口の装置',765,330,18,INK,{w:900});line(580,330,690,330,DIM,2,{dash:[4,8]});
+  DR.forEach((r,i)=>{const on=sel===i||sel===9;rr(960,r[2]-45,260,90,12,{fill:'rgba(8,16,30,.95)',stroke:on?r[1]:DIM,lw:3,glow:on?r[1]:null,a:on||sel<0?1:.4});txt(r[0],1090,r[2],19,INK,{w:900,a:on||sel<0?1:.4});line(840,330,960,r[2],on?r[1]:DIM,on?3:2,{dash:on?null:[4,8],a:on||sel<0?1:.4})})}
+function routeN(i){return [[127,474],[280,390],[400,330],[580,330],[690,330],[840,330],[960,DR[i][2]]]}
+
+scene(6,'',TAGN,(u,d,t)=>{stageN(t,-1);title('APNと出口','データは、どの扉から外へ出るか',seg(u,.6,1.6),{y:120,size:72})},'cool');
+cap(1,5.6,'クルマのデータは、通信事業者の網を通って外へ出る。その出口は、ひとつではない。');ev(.6,'ding');
+
+scene(14,'APN ＝ 出口の名前',TAGN,(u,d,t)=>{const i=Math.min(2,Math.floor(clamp((u-2)/3.4,0,2.99)));stageN(t,u>2?i:-1);if(u>2){const p=((u-2)%3.4)/3.4;packet(routeN(i),clamp(p*1.15),['一般用の名前','会社用の名前','サービス用の名前'][i],DR[i][1])}
+  pill('つなぐとき、端末は「出口の名前」を名のる。これがAPN',640,120,GOLD,{a:seg(u,.6,1.2),size:19});pill('名前が変われば、出る扉が変わる',640,640,TEAL,{a:seg(u,9,9.6),size:19})},'road');
+cap(.5,7,'データ通信を始めるとき、端末は出口の名前を名のる。これがAPNだ。名前によって、インターネットへ出たり、会社の専用網へ出たりする。');cap(7.3,13.5,'同じ端末、同じ基地局でも、名前が変われば出る扉が変わる。行き先だけでなく、料金や速さの扱いも、この名前にひもづく。');ev(2,'whoosh');ev(5.4,'whoosh');ev(8.8,'whoosh');
+
+scene(14,'名前から、出口の装置を探す',TAGN,(u,d,t)=>{stageN(t,-1,{gw:u>8});const a=seg(u,1,1.6);rr(380,110,220,90,12,{fill:'rgba(8,16,30,.95)',stroke:GOLD,lw:3,a});txt('名前の案内係',490,140,18,INK,{w:900,a});txt('（DNS）',490,172,15,DIM,{w:700,a});line(490,200,490,270,DIM,2,{dash:[4,8],a});
+  if(u>2&&u<4.6)packet([[490,270],[490,200]],seg(u,2,4.6),'この名前の出口は？',BLUE);if(u>5&&u<7.6)packet([[490,200],[490,270]],seg(u,5,7.6),'装置の住所',GOLD);if(u>8&&u<10.6)packet([[580,330],[690,330]],seg(u,8,10.6),'通り道を作って',BLUE);
+  pill('候補が複数あれば、近さや混み具合で選ぶ',640,620,TEAL,{a:seg(u,6,6.6),size:18});pill('名前の登録もれは、つながらない原因の定番',640,668,RED,{a:seg(u,10.8,11.4),size:17})},'cool');
+cap(.5,7.6,'コア網は、名前だけでは出口の場所がわからない。そこで、名前の案内係に尋ねて、出口の装置の住所を教えてもらう。');cap(7.9,13.5,'候補が複数あれば、近さや混み具合で選ぶ。そして、その装置までの通り道を作る。案内係への登録もれは、つながらない原因の定番だ。');ev(2,'whoosh');ev(5,'whoosh');ev(8,'ok');ev(10.8,'no');
+
+scene(13,'IPアドレスをもらう',TAGN,(u,d,t)=>{bgPlant(t);rr(120,150,480,400,14,{fill:'rgba(6,12,24,.95)',stroke:'#c9a0ff',lw:3});txt('この出口のアドレスの在庫',360,186,18,'#c9a0ff',{w:900});const pick=17,k=seg(u,3,5);for(let i=0;i<40;i++){const px=150+(i%8)*54,py=220+Math.floor(i/8)*62,used=rnd(i)>.55,me=i===pick;rr(px,py,44,48,6,{fill:me&&u>3?GOLD:(used?'#39445c':'rgba(8,16,30,.9)'),stroke:me&&u>3?GOLD:'#56627a',lw:2,glow:me&&u>3?GOLD:null})}
+  mini(960,330,.6);if(u>3){const A=[150+(pick%8)*54+22,220+2*62+24];circ(A[0]+(960-A[0])*k,A[1]+(250-A[1])*k,10,GOLD,{glow:GOLD});if(k>=1)pill('このクルマのアドレス',960,200,GOLD,{size:17})}
+  const C=[['出口ごとに、在庫は別',3.6],['切れば返す。つなぐたびに変わるのがふつう',6],['決まった番号を固定で渡す契約もある',8.4]];C.forEach((c,i)=>{const a=seg(u,c[1],c[1]+.6);check(700,440+i*46,18,GREEN,a);txt(c[0],730,441+i*46,18,INK,{al:'left',w:700,a})})},'road');
+cap(.5,6,'出口の装置は、通り道を作るときに、端末へIPアドレスを1つ貸す。在庫は、出口ごとに別々に持っている。');cap(6.3,12.5,'ふつうは、つなぐたびに違う番号になる。サーバー側からクルマを呼びたい用途では、決まった番号を固定で渡す契約もある。');ev(3,'tick');ev(5,'ok');ev(8.4,'tick');
+
+scene(14,'3か所がそろって、初めてつながる',TAGN,(u,d,t)=>{bgPlant(t);const C=[['端末の設定','どの名前を名のるか',GOLD],['加入者の台帳','その名前を使ってよい契約か',BLUE],['出口の装置','その名前の受け口があるか',GREEN]];const bad=u>8&&u<11;C.forEach((c,i)=>{const a=out(seg(u,.6+i*2,1.3+i*2)),px=90+i*380,c2=bad&&i===1?RED:c[2];card(px,180,340,240,c2,a,bad&&i===1);lockIcon(px+170,250,50,c2,a);txt(c[0],px+170,330,24,INK,{w:900,a});txt(c[1],px+170,376,16,c2,{w:700,a});if(i<2)txt('＝',px+360,300,36,bad?RED:DIM,{w:900,a})});
+  if(bad)banner('1つでも食い違えば、拒否される',RED,seg(u,8,8.4),520,26);pill('3か所とも、別の部署・別の会社が管理していることが多い',640,620,GOLD,{a:seg(u,11.4,12),size:18})},'tense');
+cap(.5,7.6,'つながるには、3か所がそろう必要がある。端末が名のる名前。台帳に書かれた、使ってよい名前。出口の装置の受け口。');cap(7.9,13.5,'1つでも食い違えば、拒否される。しかもこの3か所は、別の部署や別の会社が管理していることが多い。');for(let i=0;i<3;i++)ev(.6+i*2,'tick');ev(8,'buzz');ev(11.4,'ok');
+
+scene(13,'1台で、複数の出口',TAGN,(u,d,t)=>{stageN(t,9);if(u>1)for(let k=0;k<2;k++){const r=routeN(k?0:2),c=k?TEAL:GREEN;if(u>1+k*3){path(r,seg(u,1+k*3,2.4+k*3),c,4,{a:.5})}}
+  rr(400,270,180,120,14,{fill:'rgba(8,16,30,.97)',stroke:BLUE,lw:3});txt('コア網',490,330,22,INK,{w:900});rr(690,280,150,100,12,{fill:'rgba(8,16,30,.97)',stroke:'#c9a0ff',lw:3});txt('出口の装置',765,330,18,INK,{w:900});
+  if(u>1)for(let k=0;k<2;k++){const r=routeN(k?0:2),c=k?TEAL:GREEN;if(u>1+k*3){const p=((t*.3)+k*.5)%1,q=along(r,p);circ(q[0],q[1],7,c,{glow:c})}}
+  const C=[['車の制御や診断','サービスのサーバーへ。確実さを優先',GREEN,1],['車内のWi-Fiや動画','インターネットへ。速さを優先',TEAL,4]];C.forEach((c,i)=>{const a=seg(u,c[3],c[3]+.6);card(60+i*440,590,420,90,c[2],a,0);txt(c[0],84+i*440,622,20,c[2],{al:'left',w:900,a});txt(c[1],84+i*440,654,15,INK,{al:'left',w:700,a})});
+  pill('通り道ごとに、アドレスも、料金も、優先度も別',640,120,GOLD,{a:seg(u,7.6,8.2),size:19})},'road');
+cap(.5,7,'1台のクルマが、同時に複数の出口を使うこともできる。車の制御や診断はサービスのサーバーへ。車内のWi-Fiはインターネットへ。');cap(7.3,12.5,'通り道ごとに、アドレスも、料金も、優先度も別々に持てる。混ぜずに運べるのが、出口を分ける利点だ。');ev(1,'whoosh');ev(4,'whoosh');ev(7.6,'ok');
+
+scene(13,'海外では ＝ 出口はどこにあるか',TAGN,(u,d,t)=>{bgPlant(t);rr(60,150,520,400,16,{fill:'rgba(8,16,30,.6)',stroke:BLUE,lw:2.5,dash:[10,8]});txt('訪問先の国',320,186,19,BLUE,{w:900});rr(700,150,520,400,16,{fill:'rgba(8,16,30,.6)',stroke:GOLD,lw:2.5,dash:[10,8]});txt('ホームの国',960,186,19,GOLD,{w:900});mini(160,500,.5);tower(300,500,150,'',{col:BLUE});
+  rr(380,300,160,80,10,{fill:'rgba(8,16,30,.95)',stroke:BLUE,lw:2.5});txt('訪問先のコア',460,340,16,INK,{w:900});rr(760,300,170,80,10,{fill:'rgba(8,16,30,.95)',stroke:'#c9a0ff',lw:3,glow:'#c9a0ff'});txt('ホームの出口',845,340,17,INK,{w:900});rr(1020,300,170,80,10,{fill:'rgba(8,16,30,.95)',stroke:GREEN,lw:2.5});txt('いつものサーバー',1105,340,15,INK,{w:900});
+  const R=[[167,448],[300,360],[380,340],[540,340],[760,340],[930,340],[1020,340]];if(u>1){path(R,seg(u,1,4),GOLD,4,{a:.6});const p=(t*.25)%1,q=along(R,p);circ(q[0],q[1],7,GOLD,{glow:GOLD})}
+  pill('データは、いったんホームの国まで帰ってから外へ出る',640,100,GOLD,{a:seg(u,4,4.6),size:19});pill('遠回りだが、いつもと同じ出口・同じ設定で使える',640,600,GREEN,{a:seg(u,7,7.6),size:19});pill('訪問先で直接外へ出す方式もある。速いが、取り決めが増える',640,650,TEAL,{a:seg(u,9.6,10.2),size:16})},'deep');
+cap(.5,6.6,'海外でつないだときも、多くの場合、出口はホームの国にある。データは、いったん国境を越えて帰ってから、外へ出る。');cap(6.9,12.5,'遠回りだが、いつもと同じ出口、同じ設定で使える。訪問先で直接外へ出す方式もあるが、事業者どうしの取り決めが増える。');ev(1,'whoosh');ev(4,'tick');ev(7,'ok');
+
+scene(12,'5Gでは、こう変わる',TAGN,(u,d,t)=>{bgPlant(t);R3(u,[['名前の呼び方が変わる','APN は、5G では DNN と呼ぶ。役割は同じ',BLUE],['スライスと組で選ぶ','出口の名前に加えて、網の「車線」も指定する',GOLD],['出口を、近くに置ける','利用者のそばの出口から出して、遅れを減らす',GREEN]],'考え方は同じ。選べるものが増えた',TEAL,{step:2.4})},'bright');
+cap(.5,6,'5Gでは、APNはDNNと呼び名が変わる。役割は同じだ。ただし、網の車線にあたるスライスと組で選ぶようになる。');cap(6.3,11.5,'出口の装置を、利用者の近くに置くこともできる。考え方は同じで、選べるものが増えた。');for(let i=0;i<3;i++)ev(.6+i*2.4,'ok');
+
+scene(14,'',TAGN,(u,d,t)=>{endcard(u,t,'名のって、探して、そろえて、出る。','APN：データの行き先を決める、出口の名前')},'bright');
+cap(.8,6.5,'つながらないとき、まず疑うのは電波ではなく、この名前の食い違いであることが多い。');ev(2,'big');
+
+});
+film({"slug": "handover", "short": "ハンドオーバー", "sub": "走りながら、基地局を乗りかえる", "say": [["X2", "エックスツー"], ["S1", "エスワン"], ["MME", "エムエムイー"]]},function(){
+const TAGH=['HANDOVER',TEAL];
+function mini(cx,gy,sc,o={}){x.save();x.translate(cx,gy);x.scale(sc,sc);car(0,0,Object.assign({lights:1},o));x.restore()}
+const XA=260,XB=1020;
+function stageH(t,cx,o={}){bgRoad(t);tower(XA,540,210,'基地局A',{col:o.a===0?DIM:GOLD,a:o.aa??1});tower(XB,540,210,'基地局B',{col:o.b===0?DIM:GREEN,a:o.ba??1});mini(cx,540,.55)}
+function sig(k){return [1-k*.85,.15+k*.85]}
+
+scene(6,'',TAGH,(u,d,t)=>{const cx=300+u*100;stageH(t,cx);waves([cx+7,454],[XA,330],t,GOLD,.6,2);title('ハンドオーバー','走りながら、基地局を乗りかえる',seg(u,.6,1.6),{y:170,size:80})},'road');
+cap(1,5.6,'時速100キロで走っても、通信は切れない。クルマは走りながら、基地局を次々に乗りかえている。');ev(.6,'ding');
+
+scene(14,'セルの境目 ＝ 2つの電波が入れかわる',TAGH,(u,d,t)=>{const k=seg(u,1,12),cx=300+k*680;stageH(t,cx);const s=sig(k);waves([cx+7,454],[XA,330],t,GOLD,s[0]*.9,2);waves([cx+7,454],[XB,330],t,GREEN,s[1]*.9,2);
+  axes(400,250,480,150,'場所','電波の強さ',1);curve(px=>250-150*(1-(px-400)/480*.85),400,880,GOLD,1,3);curve(px=>250-150*(.15+(px-400)/480*.85),400,880,GREEN,1,3);line(400+480*k,100,400+480*k,250,INK,2,{dash:[5,5]});txt('A',440,122,18,GOLD,{w:900});txt('B',850,122,18,GREEN,{w:900});
+  pill('Aは弱くなり、Bは強くなる',640,600,TEAL,{a:seg(u,4,4.6),size:19});pill('どこかで、乗りかえなければならない',640,650,GOLD,{a:seg(u,8,8.6),size:19})},'road');
+cap(.5,7,'基地局Aから離れると、電波はだんだん弱くなる。かわりに、行く手の基地局Bの電波が強くなってくる。');cap(7.3,13.5,'このまま走ればAの電波は届かなくなる。その前に、Bへ乗りかえなければならない。');ev(4,'tick');ev(8,'ok');
+
+scene(15,'測る ＝ 端末が、隣の電波を報告する',TAGH,(u,d,t)=>{const cx=620;stageH(t,cx);axes(330,300,620,200,'時間','電波の強さ',1);const k=seg(u,1,9);curve(px=>300-200*(.8-(px-330)/620*.6),330,330+620*k,GOLD,1,3);curve(px=>300-200*(.25+(px-330)/620*.6),330,330+620*k,GREEN,1,3);
+  const xc=330+620*.458,xr=330+620*.72;if(k>.46){line(xc,100,xc,300,DIM,2,{dash:[4,6]});txt('逆転',xc,86,15,DIM,{w:700})}if(k>.72){line(xr,100,xr,300,RED,3);txt('ここで報告',xr,86,17,RED,{w:900});rr(xc,306,xr-xc,12,3,{fill:RED,a:.6})}
+  if(u>9.4){const p=seg(u,9.4,10.6);packet([[cx+7,454],[XA,330]],p,'測定の報告',GOLD)}
+  pill('逆転しても、すぐには動かない',1090,180,GOLD,{a:seg(u,5,5.6),size:15});pill('差が十分に開き、それが一定時間つづいたら報告',640,620,TEAL,{a:seg(u,7.4,8),size:19});pill('行ったり来たりの「ピンポン」を防ぐため',640,670,GOLD,{a:seg(u,11,11.6),size:17})},'cool');
+cap(.5,7,'端末は、いまの基地局だけでなく、隣の基地局の電波もずっと測っている。そして条件を満たすと、基地局に報告する。');cap(7.3,14.5,'逆転した瞬間には動かない。差が十分に開き、それが一定時間つづいてからだ。境目で行ったり来たりを繰り返さないためである。');ev(4.1,'tick');ev(6.5,'alarm');ev(9.4,'whoosh');
+
+scene(14,'決める ＝ 基地局どうしの下準備',TAGH,(u,d,t)=>{const cx=640;stageH(t,cx);waves([cx+7,454],[XA,330],t,GOLD,.5,2);const L=[[XA,300],[640,230],[XB,300]];line(XA,300,640,230,DIM,2,{dash:[4,8]});line(640,230,XB,300,DIM,2,{dash:[4,8]});
+  if(u>2&&u<5)packet(L,seg(u,2,5),'この端末を頼めるか',GOLD);if(u>6&&u<9)packet([L[2],L[1],L[0]],seg(u,6,9),'受け入れ可。この設定で',GREEN);
+  const a=seg(u,5,5.6);rr(XB-130,120,260,70,10,{fill:'rgba(8,16,30,.95)',stroke:GREEN,lw:2.5,a,glow:GREEN});txt('席を用意する',XB,155,19,INK,{w:900,a});
+  pill('乗りかえを決めるのは、端末ではなく基地局',640,600,GOLD,{a:seg(u,.6,1.2),size:19});pill('移る先は、先に席と設定を用意して待つ',640,650,GREEN,{a:seg(u,9.6,10.2),size:19})},'road');
+cap(.5,6,'報告を受けて、乗りかえを決めるのは基地局Aだ。Aは基地局Bに、この端末を引き受けられるかを尋ねる。');cap(6.3,13.5,'Bは空きを確かめ、端末のための席と設定を用意して、返事をする。乗りかえの前に、受け入れ準備はすんでいる。');ev(2,'whoosh');ev(5,'thud');ev(6,'whoosh');ev(9.6,'ok');
+
+scene(15,'切り替えの瞬間 ＝ 数十ミリ秒の空白',TAGH,(u,d,t)=>{const cx=640,sw=u>5,done=u>7;stageH(t,cx,{a:done?0:1});if(!sw)waves([cx+7,454],[XA,330],t,GOLD,.7,2);if(done)waves([cx+7,454],[XB,330],t,GREEN,.9,2);
+  if(u>2&&u<4)packet([[XA,330],[cx+7,454]],seg(u,2,4),'Bへ移れ',GOLD);if(sw&&!done){txt('…',cx,400,50,RED,{w:900});packet([[cx+7,454],[XB,330]],seg(u,5,7),'来ました',GREEN)}
+  rr(540,110,200,60,10,{fill:'rgba(8,16,30,.95)',stroke:BLUE,lw:2.5});txt('コア網',640,140,19,INK,{w:900});line(640,170,XA,300,DIM,2,{dash:[4,8]});line(XA,280,XB,280,sw?TEAL:DIM,sw?3:2,{dash:[6,6]});
+  if(u>4&&u<11){for(let i=0;i<3;i++){const p=((t*.5)+i/3)%1,q=along([[640,170],[XA,300]],p);circ(q[0],q[1],6,BLUE,{glow:BLUE});if(sw){const q2=along([[XA,280],[XB,280]],p);circ(q2[0],q2[1],6,TEAL,{glow:TEAL})}}}
+  if(sw)txt('Aに届いたデータは、Bへ転送する',640,256,16,TEAL,{w:900});pill('この一瞬だけ、端末はどこにもつながっていない',640,610,RED,{a:seg(u,5,5.6)*(done?.4:1),size:19});pill('転送のおかげで、データは失われない',640,660,GREEN,{a:seg(u,9,9.6),size:19})},'tense');
+cap(.5,7,'Aが端末に、Bへ移れと命じる。端末はAとの接続を切り、Bの電波に合わせ直す。この数十ミリ秒、端末はどこにもつながっていない。');cap(7.3,14.5,'そのあいだにAへ届いてしまったデータは、AからBへ転送される。だから、通信は途切れたように見えない。');ev(2,'whoosh');ev(5,'drop');ev(7,'ok');ev(9,'tick');
+
+scene(13,'道の付け替え ＝ コアに知らせる',TAGH,(u,d,t)=>{const cx=760,sw=u>6;stageH(t,cx,{a:0});waves([cx+7,454],[XB,330],t,GREEN,.9,2);rr(540,110,200,60,10,{fill:'rgba(8,16,30,.95)',stroke:BLUE,lw:2.5,glow:sw?BLUE:null});txt('コア網',640,140,19,INK,{w:900});line(640,170,XA,300,sw?'rgba(200,214,235,.15)':DIM,2,{dash:[4,8]});line(640,170,XB,300,sw?GREEN:DIM,sw?3:2,{dash:sw?null:[4,8]});
+  if(u>2&&u<5)packet([[XB,300],[640,170]],seg(u,2,5),'これからは、こちらへ',GREEN);if(sw)for(let i=0;i<3;i++){const p=((t*.5)+i/3)%1,q=along([[640,170],[XB,300]],p);circ(q[0],q[1],6,BLUE,{glow:BLUE})}
+  if(u>8&&u<10.4)packet([[XB,280],[XA,280]],seg(u,8,10.4),'片づけてよし',TEAL);
+  pill('コア網が、データの届け先をBに付け替える',640,600,GREEN,{a:seg(u,6,6.6),size:19});pill('最後に、Aが古い席を片づける',640,650,TEAL,{a:seg(u,10.4,11),size:19})},'road');
+cap(.5,6,'乗りかえがすむと、Bはコア網に知らせる。これからは、この端末あてのデータを、こちらへ送ってほしいと。');cap(6.3,12.5,'コア網が道を付け替えると、転送はいらなくなる。最後にBがAへ合図を送り、Aは古い席を片づける。');ev(2,'whoosh');ev(6,'ok');ev(8,'whoosh');
+
+scene(13,'2つの型 ＝ 直接か、コア経由か',TAGH,(u,d,t)=>{bgPlant(t);for(const s of[0,1]){const ox=70+s*600,c=s?BLUE:TEAL,a=seg(u,.6+s*4.6,1.2+s*4.6);card(ox,140,540,360,c,a,0);txt(s?'コア経由（S1）':'基地局どうしで直接（X2）',ox+270,180,23,c,{w:900,a});tower(ox+130,400,120,'',{a,col:GOLD});tower(ox+410,400,120,'',{a,col:GREEN});
+    if(a>0){if(!s){line(ox+130,300,ox+410,300,c,3,{a});const p=(t*.5)%1;circ(ox+130+280*p,300,6,c,{glow:c,a})}else{rr(ox+200,220,140,44,8,{fill:'rgba(8,16,30,.95)',stroke:c,lw:2.5,a});txt('コア網',ox+270,242,16,INK,{w:900,a});line(ox+130,290,ox+230,264,c,3,{a});line(ox+310,264,ox+410,290,c,3,{a});const p=(t*.5)%1,q=along([[ox+130,290],[ox+230,264],[ox+310,264],[ox+410,290]],p);circ(q[0],q[1],6,c,{glow:c,a})}}
+    txt(s?'直接つながっていない相手や、':'速い。ふつうはこちら',ox+270,440,17,INK,{w:700,a});txt(s?'管理する装置が変わるとき':'',ox+270,466,17,INK,{w:700,a})}
+  pill('世代の違う網（4Gと5G）のあいだでも、乗りかえはできる',640,580,GOLD,{a:seg(u,9.6,10.2),size:18})},'cool');
+cap(.5,5.2,'乗りかえには2つの型がある。基地局どうしが直接話せるなら、そのまま2局で段取りする。速いので、ふつうはこちらだ。');cap(5.5,12.5,'直接つながっていない相手や、管理する装置が変わるときは、コア網が仲立ちをする。4Gと5Gのあいだでも、乗りかえはできる。');ev(.6,'tick');ev(5.2,'tick');ev(9.6,'ok');
+
+scene(12,'失敗の型',TAGH,(u,d,t)=>{bgPlant(t);G4(u,[['遅すぎる','命令が届く前に、Aの電波が切れてしまう',RED],['早すぎる','移った先のBが、まだ弱すぎた',GOLD],['隣を知らない','隣の基地局の登録もれで、移る先がない',BLUE],['ピンポン','境目で、行ったり来たりを繰り返す',TEAL]],'切れたら、つなぎ直す。数秒の空白になる',RED)},'tense');
+cap(.5,6.4,'失敗にも型がある。命令が届く前に電波が切れる、遅すぎる乗りかえ。移った先がまだ弱い、早すぎる乗りかえ。');cap(6.7,11.5,'隣の基地局の登録もれ。境目での行ったり来たり。失敗すると、端末は一からつなぎ直し、数秒の空白ができる。');for(let i=0;i<4;i++)ev(.6+i*2,'tick');
+
+scene(14,'',TAGH,(u,d,t)=>{endcard(u,t,'測って、準備して、一瞬で移る。','ハンドオーバー：切れないための、下準備の技術')},'bright');
+cap(.8,6.5,'切れない通信は、乗りかえの一瞬より、その前の準備で決まっている。');ev(2,'big');
+
+});
+film({"slug": "auth-keys", "short": "認証と鍵", "sub": "SIMと網が、互いを確かめる", "say": [["HSS", "エイチエスエス"], ["MME", "エムエムイー"], ["RAND", "ランド"], ["AUTN", "オーティーエヌ"], ["XRES", "エックスレス"], ["RES", "レス"], ["SQN", "エスキューエヌ"], ["IMSI", "イムジー"], ["SUCI", "スーシー"], ["NAS", "ナス"]]},function(){
+const TAGA=['AUTHENTICATION AND KEYS',GOLD];
+const NA={sim:[170,330,'SIM',GOLD],mme:[640,330,'訪問先の網',TEAL],hss:[1110,330,'ホーム網',BLUE]};
+function stageA(t,hl={}){bgPlant(t);for(const k in NA){const n=NA[k];rr(n[0]-110,n[1]-70,220,140,14,{fill:'rgba(8,16,30,.95)',stroke:n[3],lw:3,glow:hl[k]?n[3]:null});txt(n[2],n[0],n[1]-30,22,INK,{w:900})}txt('（端末の中）',170,340,14,DIM,{w:700});txt('（管理の装置）',640,340,14,DIM,{w:700});txt('（加入者の台帳）',1110,340,14,DIM,{w:700});line(280,330,530,330,DIM,2,{dash:[4,8]});line(750,330,1000,330,DIM,2,{dash:[4,8]})}
+const P1=[[1000,330],[750,330]],P2=[[530,330],[280,330]],P3=[[280,330],[530,330]];
+
+scene(6,'',TAGA,(u,d,t)=>{bgPlant(t);const a=seg(u,.5,1.5);keyIcon(560,470,70,GOLD,a);lockIcon(740,470,70,TEAL,a);title('認証と鍵','SIMと網が互いを確かめ、暗号の鍵を育てるまで',a,{y:210,size:84})},'deep');
+cap(1,5.6,'電波は、だれにでも聞こえる。だから網は相手を確かめ、端末も網を確かめ、そのうえで暗号をかける。');ev(.6,'ding');
+
+scene(13,'同じ秘密を、2か所だけが持つ',TAGA,(u,d,t)=>{stageA(t,{sim:u>1,hss:u>3});keyIcon(170,370,44,GOLD,seg(u,1,1.6));keyIcon(1110,370,44,GOLD,seg(u,3,3.6));txt('秘密の鍵',170,430,16,GOLD,{w:900,a:seg(u,1,1.6)});txt('同じ鍵',1110,430,16,GOLD,{w:900,a:seg(u,3,3.6)});
+  if(u>6){line(300,180,980,180,RED,3,{a:seg(u,6,6.6)});txt('✕',640,180,40,RED,{w:900,a:seg(u,6,6.6)})}pill('この鍵は、電波にも、網の中にも、決して流さない',640,130,RED,{a:seg(u,6,6.6),size:19});pill('SIMを作るときに書きこまれ、台帳に同じものが登録される',640,560,GOLD,{a:seg(u,4,4.6),size:18});pill('訪問先の網も、この鍵は知らない',640,612,TEAL,{a:seg(u,9,9.6),size:18})},'cool');
+cap(.5,6,'出発点は、ひとつの秘密の鍵だ。SIMの中と、ホーム網の台帳。この2か所だけが、同じ鍵を持っている。');cap(6.3,12.5,'この鍵そのものは、電波にも、網の中にも、決して流さない。海外でつないだ先の網も、この鍵は知らない。');ev(1,'ok');ev(3,'ok');ev(6,'no');
+
+scene(14,'問いかけ ＝ 答えを知っているのは、鍵の持ち主だけ',TAGA,(u,d,t)=>{stageA(t,{hss:u<5,mme:u>4&&u<9});const a=seg(u,1,1.6);rr(960,120,300,110,10,{fill:'rgba(6,12,24,.95)',stroke:BLUE,lw:2.5,a});txt('鍵から計算してつくる',1110,146,15,DIM,{w:700,a});txt('問題 ・ 網の証明 ・ 正解',1110,180,18,INK,{w:900,a});txt('＋ 暗号用の親鍵',1110,208,15,GOLD,{w:700,a});
+  if(u>3&&u<5.4)packet(P1,seg(u,3,5.4),'4点セット',BLUE);if(u>7&&u<9.6)packet(P2,seg(u,7,9.6),'問題＋網の証明',TEAL);const b=seg(u,5.4,6);rr(530,440,220,70,10,{fill:'rgba(6,12,24,.95)',stroke:TEAL,lw:2.5,a:b});txt('正解は手元に残す',640,475,17,INK,{w:900,a:b});
+  pill('問題は毎回違う乱数。同じ答えは二度と使えない',640,590,GOLD,{a:seg(u,10,10.6),size:19})},'road');
+cap(.5,6.6,'端末がつなぎに来ると、ホーム網は鍵を使って、問題と正解、そして網の証明をつくり、訪問先の網へ渡す。');cap(6.9,13.5,'訪問先の網は、正解を手元に残し、問題と網の証明だけを端末へ送る。問題は毎回違う乱数で、同じ答えは二度と使えない。');ev(1,'tick');ev(3,'whoosh');ev(7,'whoosh');ev(10,'ok');
+
+scene(15,'まず、SIMが網を疑う',TAGA,(u,d,t)=>{stageA(t,{sim:1});const C=[['証明は本物か','同じ鍵で計算し直して、一致するかを見る',GREEN,1.4],['使い回しではないか','順番の番号が、前より進んでいるかを見る',GOLD,5]];C.forEach((c,i)=>{const a=seg(u,c[3],c[3]+.6);card(330,470+i*100,620,86,c[2],a,0);txt(c[0],360,500+i*100,21,c[2],{al:'left',w:900,a});txt(c[1],360,530+i*100,15,INK,{al:'left',w:700,a});check(900,513+i*100,22,GREEN,seg(u,c[3]+1.6,c[3]+2.1))});
+  pill('にせの基地局には、正しい証明がつくれない',640,130,RED,{a:seg(u,8.6,9.2),size:19});pill('番号がずれていたら、端末のほうから合わせ直しを求める',640,182,GOLD,{a:seg(u,11,11.6),size:17})},'tense');
+cap(.5,8,'先に疑うのは、SIMのほうだ。届いた証明を、自分の鍵で計算し直す。合えば、相手は鍵を知る本物の網だとわかる。');cap(8.3,14.5,'さらに、順番の番号を見て、昔のやりとりの使い回しでないかも確かめる。にせの基地局は、ここを通れない。');ev(3,'ok');ev(6.6,'ok');ev(8.6,'alarm');
+
+scene(13,'次に、網が端末を確かめる',TAGA,(u,d,t)=>{stageA(t,{sim:u<4,mme:u>6});const a=seg(u,1,1.6);rr(60,440,220,70,10,{fill:'rgba(6,12,24,.95)',stroke:GOLD,lw:2.5,a});txt('鍵で答えを計算',170,475,17,INK,{w:900,a});if(u>3&&u<6)packet(P3,seg(u,3,6),'答え',GOLD);
+  const b=seg(u,6,6.6);rr(500,440,280,110,10,{fill:'rgba(6,12,24,.95)',stroke:GREEN,lw:3,a:b,glow:GREEN});txt('答え ＝ 正解 ？',640,475,20,INK,{w:900,a:b});check(640,520,26,GREEN,seg(u,7.4,8));
+  pill('合えば、相手は本物のSIM',640,130,GREEN,{a:seg(u,8,8.6),size:19});pill('互いに確かめあう。これが相互認証',640,610,GOLD,{a:seg(u,9.6,10.2),size:20})},'road');
+cap(.5,6.4,'網を信用したSIMは、問題に答える。秘密の鍵を使って計算した答えを、網へ送り返す。');cap(6.7,12.5,'網は、手元の正解と見くらべる。合えば、相手は本物のSIMだ。こうして互いに確かめあう。これが相互認証である。');ev(1,'tick');ev(3,'whoosh');ev(7.4,'ok');ev(9.6,'big');
+
+scene(15,'鍵を育てる ＝ 1本の親鍵から、枝分かれ',TAGA,(u,d,t)=>{bgPlant(t);const N=[[640,120,'秘密の鍵（SIMとホーム網だけ）',GOLD,0],[640,250,'この接続の親鍵',GOLD2,2],[380,390,'制御の手紙用の鍵',TEAL,4.4],[900,390,'基地局用の鍵',BLUE,6.8],[250,530,'暗号用',TEAL,9],[510,530,'改ざん検知用',TEAL,9],[770,530,'暗号用',BLUE,10.4],[1030,530,'改ざん検知用',BLUE,10.4]];const E=[[0,1],[1,2],[1,3],[2,4],[2,5],[3,6],[3,7]];
+  E.forEach(e=>{const A=N[e[0]],B=N[e[1]],a=seg(u,B[4],B[4]+.8);if(a>0)path([[A[0],A[1]+30],[B[0],B[1]-30]],a,B[3],3,{a:.8})});N.forEach(n=>{const a=seg(u,n[4],n[4]+.6),w=tw(n[2],18,900)+70;rr(n[0]-w/2,n[1]-30,w,60,10,{fill:'rgba(8,16,30,.95)',stroke:n[3],lw:2.5,a,glow:n[4]===0?n[3]:null});keyIcon(n[0]-w/2+28,n[1],22,n[3],a);txt(n[2],n[0]+16,n[1],18,INK,{w:900,a})});
+  pill('枝の鍵が漏れても、親にはさかのぼれない',640,640,GOLD,{a:seg(u,12,12.6),size:19})},'deep');
+cap(.5,6.6,'認証の計算からは、おまけが生まれる。この接続だけの親鍵だ。SIMと網は、同じものをそれぞれ手に入れている。');cap(6.9,14.5,'そこから、制御の手紙用、基地局用と、用途ごとの鍵を枝分かれさせていく。枝の鍵が漏れても、親にはさかのぼれない。');ev(2,'ok');ev(4.4,'tick');ev(6.8,'tick');ev(9,'blip');ev(10.4,'blip');ev(12,'ok');
+
+scene(13,'暗号と、改ざん検知',TAGA,(u,d,t)=>{stageA(t,{});const on=u>3;if(u>3&&u<4.4)banner('ここから保護を開始',GREEN,seg(u,3,3.4)*(1-seg(u,4,4.4)),200,26);for(let i=0;i<3;i++){const p=((t*.35)+i/3)%1,q=along([[280,330],[530,330]],p);if(on){rr(q[0]-20,q[1]-16,40,32,5,{fill:'#141d2c',stroke:GREEN,lw:2});lockIcon(q[0],q[1]+2,20,GREEN)}else{rr(q[0]-20,q[1]-16,40,32,5,{fill:'#141d2c',stroke:RED,lw:2});txt('平文',q[0],q[1],12,RED,{w:900})}}
+  const C=[['暗号','盗み聞きしても、中身が読めない',TEAL,5],['改ざん検知','途中で書きかえると、必ずばれる',GOLD,7.6]];C.forEach((c,i)=>{const a=seg(u,c[3],c[3]+.6);card(140+i*520,470,480,110,c[2],a,0);txt(c[0],170+i*520,508,24,c[2],{al:'left',w:900,a});txt(c[1],170+i*520,548,17,INK,{al:'left',w:700,a})});
+  pill('認証がすむ前の最初の手紙は、守られていない',640,130,RED,{a:seg(u,.6,1.2)*(on?.35:1),size:18})},'cool');
+cap(.5,6,'鍵がそろうと、網が合図を出す。ここから先の手紙は、暗号をかけ、改ざんを検知できるようにして送る。');cap(6.3,12.5,'暗号は、盗み聞きを防ぐ。改ざん検知は、途中での書きかえを見破る。制御の手紙では、改ざん検知のほうが欠かせない。');ev(3,'big');ev(5,'tick');ev(7.6,'tick');
+
+scene(13,'5Gで強くなったところ',TAGA,(u,d,t)=>{bgPlant(t);R3(u,[['加入者の番号を、隠して送る','最初の名のりも、ホーム網の公開鍵で暗号にする',GREEN],['ホーム網が、自分で確かめる','訪問先の網の「認証できた」を、うのみにしない',BLUE],['鍵の階層が、もう一段ふえた','訪問先に渡す鍵を、さらに限定する',GOLD]],'偽の基地局による「番号の聞き出し」を防ぐ',GREEN)},'bright');
+cap(.5,6.4,'4Gまでは、最初の名のりで、加入者の番号がそのまま電波に乗ることがあった。5Gでは、それも暗号にして送る。');cap(6.7,12.5,'さらに、認証の結果をホーム網が自分で確かめる。訪問先の網を、うのみにしないしくみだ。');for(let i=0;i<3;i++)ev(.6+i*2.6,'ok');
+
+scene(14,'',TAGA,(u,d,t)=>{endcard(u,t,'疑って、答えて、鍵を育てる。','認証と鍵：だれにでも聞こえる電波を、安全に使うために')},'bright');
+cap(.8,6.5,'つながるたびに、この問答が、1秒もかからずに行われている。');ev(2,'big');
+
+});
+LONG.close();
+
+const DUR=_T;window.DUR=DUR;CH.sort((a,b)=>a[0]-b[0]);
+function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1],u=t-s[0],d=s[1]-s[0];x.save();s[2](u,d,t);x.restore();
+  if(s[4])txt(s[4][0],W-56,40,14,s[4][1],{al:'right',w:700,a:.75});
+  const DOM=window.DOMUI;if(DOM){DOM.h.textContent=s[3]||' ';}
+  const f=window.HOLD?0:1-fade(u,d);if(f>0){x.fillStyle=`rgba(0,0,0,${f})`;x.fillRect(0,0,W,H)}}
+window.render=render;window.SCENES=SC.map(s=>[s[0],s[1],s[5]||0]);window.SCT=SC.map(s=>s[3]||'');window.SEGS=SEG;
+
+</script>
+<script>
+window.SND=(function(){
+const S={on:true,vo:true,ctx:null,pad:null,jv:null,rate:1};
+function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{S.ctx=new C()}catch(e){return null}S.master=S.ctx.createGain();S.master.gain.value=S.on?.9:0;S.master.connect(S.ctx.destination)}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
+function tone(f,dur,o={}){const c=S.ctx;if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol||.12;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);os.connect(g);g.connect(S.master);os.start(t0);os.stop(t0+dur+.05)}
+let nb=null;function noise(dur,f1,f2,vol,at=0){const c=S.ctx;if(!c)return;if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t0=c.currentTime+at,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f);f.connect(g);g.connect(S.master);src.start(t0);src.stop(t0+dur+.05)}
+const FX={
+ tick(){tone(1400,.05,{type:'square',vol:.03})},
+ buzz(){tone(110,.9,{type:'sawtooth',vol:.03});tone(220,.9,{type:'sawtooth',vol:.02})},
+ ding(){tone(1568,.9,{vol:.1});tone(2349,.7,{vol:.05})},
+ ok(){[659,880,1319].forEach((f,i)=>tone(f,.5,{at:i*.09,vol:.1}))},
+ big(){[523,659,784,1047].forEach((f,i)=>tone(f,.9,{at:i*.1,vol:.11,type:'triangle'}))},
+ thud(){tone(140,.25,{to:45,vol:.3});noise(.12,900,200,.12)},
+ press(){tone(190,.09,{to:80,vol:.14});noise(.05,3000,1500,.05)},
+ click(){noise(.04,4000,2500,.12);tone(900,.05,{vol:.05,at:.03})},
+ whoosh(){noise(.7,300,2600,.12)},
+ down(){noise(1.6,2600,200,.1);tone(900,1.6,{to:160,vol:.04})},
+ up(){tone(523,.14,{vol:.08});tone(784,.2,{vol:.08,at:.1})},
+ dn(){tone(784,.14,{vol:.08});tone(523,.2,{vol:.08,at:.1})},
+ blip(){tone(1175,.08,{vol:.06,type:'triangle'})},
+ ping(){tone(1760,.5,{vol:.035})},
+ start(){tone(70,.9,{to:140,type:'sawtooth',vol:.06});noise(.9,200,900,.05)},
+ wake(){[440,554,659,880].forEach((f,i)=>tone(f,.35,{at:i*.07,vol:.1,type:'triangle'}))},
+ alarm(){for(let i=0;i<4;i++){tone(988,.2,{at:i*.5,type:'square',vol:.07});tone(740,.2,{at:i*.5+.25,type:'square',vol:.07})}},
+ drop(){tone(440,.7,{to:180,vol:.1,type:'triangle'})},
+ no(){tone(220,.18,{type:'square',vol:.07});tone(165,.3,{type:'square',vol:.07,at:.18})}
+};
+function chord(t){let c=CH[0];for(const q of CH)if(t>=q[0])c=q;return c||[0,[130.8,196,329.6,392],'']}
+function padOn(t){const c=S.ctx;if(!c||S.pad)return;const g=c.createGain(),f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.05,c.currentTime+1.2);const os=chord(t)[1].map((fr,i)=>{const o=c.createOscillator();o.type=i%2?'sine':'triangle';o.frequency.value=fr;o.detune.value=(i-1.5)*5;o.connect(f);o.start();return o});f.connect(g);g.connect(S.master);S.pad={g,os}}
+function padOff(){const c=S.ctx,p=S.pad;if(!c||!p)return;S.pad=null;p.g.gain.cancelScheduledValues(c.currentTime);p.g.gain.setTargetAtTime(.0001,c.currentTime,.08);p.os.forEach(o=>o.stop(c.currentTime+.6))}
+const SAY=(window.SAYX||[]).concat([['VoLTE','ボルテ'],['eSIM','イーシム'],['eUICC','イーユーアイシーシー'],['MQTT','エムキューティーティー'],['SMS','エスエムエス'],['LTE','エルティーイー'],['IMS','アイエムエス'],['MNO','エムエヌオー'],['CMP','シーエムピー'],['APN','エーピーエヌ'],['DNS','ディーエヌエス'],['IP','アイピー'],['4G','フォージー'],['5G','ファイブジー'],['3G','スリージー'],['Ki','ケーアイ'],['「',''],['」','']]);
+const syn=window.speechSynthesis;
+function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
+if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
+function speak(txt,say){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of (say&&say.length?say.concat(SAY):SAY))s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=Math.max(.8,Math.min(2,1.15*S.rate));u.volume=1;syn.speak(u)}catch(e){}}
+function hush(){try{syn&&syn.cancel()}catch(e){}}
+let acc=0,ms=0;
+function arp(t){const cur=chord(t),ch=cur[1];if(cur[2]==='pulse'){if(ms%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][ms%8]]*2;if(ms%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
+function beat(d,t){acc+=Math.max(0,Math.min(d,.25));while(acc>=.5){acc-=.5;ms++;arp(t)}}
+return {S,hasVoice:()=>!!syn,
+ start(t){ac();if(syn){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}voices()}padOn(t);acc=0;ms=Math.floor(t*2)},
+ stop(){padOff();hush()},seek(){hush()},
+ frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
+  for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
+  beat(t-pt,t);
+  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2],cp[3])},
+ bgm(dt,t){if(S.ctx)beat(dt,t)},// 場面末の保持中：絵の時間は止まるが、BGM（アルペジオ・パルス）は進め続ける
+ setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
+ setVo(v){S.vo=v;if(!v)hush()},
+ setRate(r){S.rate=r}};
+})();
+
+</script>
+<script>
+(function(){const D=window.DUR,pp=document.getElementById('pp'),bar=document.getElementById('bar'),tm=document.getElementById('tm'),big=document.getElementById('big'),cv=document.getElementById('c'),st=document.getElementById('stage');
+const pb=document.getElementById('pbar'),vst=document.getElementById('vst');pb.setAttribute('aria-valuemax',Math.round(D));
+let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
+let ct=0;
+function show(){fit();ct=!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01);render(ct);capUI(ct);bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t));if(window.PX)PX.tick(t,playing)}
+// 場面の終わりの保持：再生が自然に場面の終わりへ着いたとき、絵を止めて秒数と字幕の一覧を出す（最後の場面は止めない）
+const HK='ttj-film-hold2',capEl=document.getElementById('cap');let HS=5,hd=null,fp=-1;
+try{const r=localStorage.getItem(HK);if(r==='5'||r==='0'||r==='10')HS=+r}catch(e){}
+const hl=document.createElement('div');hl.className='hl';
+hl.innerHTML='<div class="hbot"><button class="hcd" id="hcd" type="button" hidden><span>次へ ▶</span><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="ar" cx="18" cy="18" r="15"/></svg><b></b></button></div>';
+st.appendChild(hl);hl.insertBefore(capEl,hl.firstChild);// 字幕（#cap）は絵の上端に重ねる
+function fit(){if(st.classList.contains('fsx')){if(hl.getAttribute('style'))hl.removeAttribute('style');return}const r=cv.getBoundingClientRect(),q=st.getBoundingClientRect(),w=Math.min(r.width,r.height*16/9);if(!w)return;hl.style.cssText='left:'+(r.left-q.left+(r.width-w)/2).toFixed(1)+'px;top:'+(r.top-q.top).toFixed(1)+'px;width:'+w.toFixed(1)+'px;height:'+(w*9/16).toFixed(1)+'px'}
+addEventListener('resize',()=>{fit();cs.force=1;capUI(ct);holdUI()});
+const hbot=hl.querySelector('.hbot'),hcd=hbot.firstChild,har=hcd.querySelector('.ar'),hnum=hcd.querySelector('b');
+// 題字の場面（最初の場面、または字幕が1本もない場面）は保持しない
+const sceneCaps=i=>{const s=SCENES[i];return CAP.filter(c=>c[0]>=s[0]&&c[0]<s[1])};
+function holdAt(pt,nt){if(!HS||!window.SCENES)return 0;for(let i=0;i<SCENES.length-1;i++){const s=SCENES[i];if(pt>=s[0]&&pt<s[1])return i>0&&nt>=s[1]&&!s[2]&&sceneCaps(i).length?s[1]:0}return 0}
+function startHold(e){hd={e,l:HS,n:HS};window.HOLD=1;hl.classList.add('hold');capUI(ct);holdUI();ui()}
+// 字幕：場面の最初から、その場面の字幕を全部「／」でつないで左上に出す。読み上げ中の1本だけ少し明るい
+const cs={si:-2,fs:null,w:0,force:1,caps:[],spans:[],box:null,cur:-2,user:0};
+function sceneAt(tt){const i=SCENES.findIndex(s=>tt>=s[0]&&tt<s[1]);return i<0?SCENES.length-1:i}
+function capUI(tt){
+  if(!window.SCENES)return;
+  const si=sceneAt(tt),fsx=st.classList.contains('fsx'),w=hl.clientWidth;
+  if(si!==cs.si||fsx!==cs.fs||w!==cs.w||cs.force){
+    cs.si=si;cs.fs=fsx;cs.w=w;cs.force=0;cs.cur=-2;cs.user=0;cs.caps=sceneCaps(si);cs.spans=[];cs.box=null;capEl.textContent='';capEl.style.fontSize=Math.max(5,Math.min(11,w*.0105)).toFixed(2)+'px';// 絵の中の小さい字（札の14px＝幅の1.1%）と同じ比率
+    if(cs.caps.length){const box=document.createElement('div');box.className='hlist';
+      cs.caps.forEach((c,i)=>{if(i){const m=document.createElement('i');m.textContent=' ／ ';box.appendChild(m)}const sp=document.createElement('span');sp.textContent=c[2];box.appendChild(sp);cs.spans.push(sp)});
+      ['pointerdown','wheel','touchstart'].forEach(k=>box.addEventListener(k,()=>{cs.user=1},{passive:true}));
+      capEl.appendChild(box);cs.box=box;box.classList.toggle('sc',box.scrollHeight>box.clientHeight+1)}}
+  const cur=hd?-1:cs.caps.findIndex(c=>tt>=c[0]&&tt<c[1]);
+  if(cur!==cs.cur){cs.spans.forEach((sp,i)=>sp.classList.toggle('now',i===cur));cs.cur=cur;const b=cs.box;
+    if(cur>=0&&b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const sp=cs.spans[cur];b.scrollTop=Math.max(0,sp.offsetTop-parseFloat(getComputedStyle(b).lineHeight||0))}}}
+function holdUI(){
+  if(!hd){hcd.hidden=true;hl.classList.remove('hold');return}
+  const k=Math.ceil(hd.l);hcd.hidden=false;hnum.textContent=k;har.style.strokeDashoffset=(94.25*(1-Math.max(0,hd.l/hd.n))).toFixed(1);hcd.setAttribute('aria-label','次の場面へ（あと'+k+'秒）');
+  const b=cs.box;if(b&&b.scrollHeight>b.clientHeight+1&&!cs.user){const q=Math.max(0,Math.min(1,(1-hd.l/hd.n-.1)/.75));b.scrollTop=q*(b.scrollHeight-b.clientHeight)}}
+function cancelHold(){hd=null;fp=-1;window.HOLD=0;holdUI()}
+function endHold(cut){if(!hd)return;const e=hd.e;hd=null;window.HOLD=0;holdUI();fp=t;t=e;if(cut)SND.seek();show();ui()}
+hcd.onclick=e=>{e.stopPropagation();endHold(true)};
+const hb=document.createElement('button');hb.id='hold';hb.type='button';vst.parentNode.insertBefore(hb,vst);
+function hbUI(){const v=HS?HS+'秒':'なし';hb.textContent='止め '+v;hb.dataset.v=HS;hb.setAttribute('aria-label','場面の終わりで画面を止める時間。いまは'+v+'。押すと切りかえ')}
+hb.onclick=()=>{HS=HS===5?10:HS===10?0:5;try{localStorage.setItem(HK,HS)}catch(e){}hbUI();if(hd&&!HS)endHold(true)};hbUI();
+function loop(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(hd){hd.l-=dt;if(hd.l>0){SND.bgm(dt,t);holdUI();requestAnimationFrame(loop);return}endHold(false)}
+  const dr=dt*(window.FRATE||1),pt=fp>=0?fp:t,e=fp>=0?0:holdAt(pt,t+dr);fp=-1;t+=dr;if(e)t=Math.max(pt,e-.02);SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}if(e)startHold(e);show();if(playing)requestAnimationFrame(loop)}
+function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing||!!hd;big.textContent=t>=D?'↻':'▶';big.classList.toggle('pz',!playing&&t>0&&t<D);if(window.PX)PX.ui(t,playing,!!hd)}
+function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
+pp.onclick=toggle;
+// 絵をタップ：1回で再生・一時停止。指で2回すばやく：左半分は3秒戻る、右半分は3秒進む
+const sk=document.getElementById('skip');let tapT=0,tapS=0,tapH=0,skH=0;
+function side(e){const r=st.getBoundingClientRect(),v=st.classList.contains('fsx')&&innerHeight>innerWidth;return (v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width)<.5?-1:1}
+function skip(d){cancelHold();t=Math.max(0,Math.min(D-.05,t+d*3));SND.seek();if(playing)SND.start(t);show();ui();sk.textContent=d<0?'◀◀ 3秒':'3秒 ▶▶';sk.className='skip on '+(d<0?'l':'r');clearTimeout(skH);skH=setTimeout(()=>sk.className='skip',600)}
+let lastTouch=-9999;
+function tap(e){if(e.pointerType!=='touch'&&e.pointerType!=='pen'){toggle();return}
+  lastTouch=performance.now();
+  const now=performance.now(),sd=side(e);
+  if(now-tapT<320&&sd===tapS){clearTimeout(tapH);tapT=0;skip(sd);return}
+  tapT=now;tapS=sd;clearTimeout(tapH);tapH=setTimeout(()=>{tapT=0;toggle()},330)}
+big.onclick=tap;cv.onclick=tap;
+// マウスのダブルクリック：1回目で絵の上に #big が出て宛先が変わるので、絵ではなく stage 全体で受ける。2回のクリックで再生状態は元に戻っているので、送り戻しだけ行う
+st.addEventListener('dblclick',e=>{if(performance.now()-lastTouch<1200||e.target.closest('.hcd,.hlist,.pbar,.fsclose'))return;skip(side(e))});
+
+bar.oninput=()=>{cancelHold();t=+bar.value;SND.seek();show();ui()};
+function pseek(e){const r=pb.getBoundingClientRect(),v=st.classList.contains('fsx')&&r.height>r.width;let k=v?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;k=Math.max(0,Math.min(1,k));cancelHold();t=k*D;SND.seek();show();ui()}
+let pdn=false;pb.addEventListener('pointerdown',e=>{pdn=true;pb.classList.add('on');try{pb.setPointerCapture(e.pointerId)}catch(_){}pseek(e);e.preventDefault();e.stopPropagation()});
+pb.addEventListener('pointermove',e=>{if(pdn){pseek(e);e.preventDefault()}});
+const pup=e=>{if(pdn){pdn=false;setTimeout(()=>pb.classList.remove('on'),900)}};pb.addEventListener('pointerup',pup);pb.addEventListener('pointercancel',pup);pb.addEventListener('click',e=>e.stopPropagation());
+const snd=document.getElementById('snd'),vo=document.getElementById('vo');
+snd.onclick=()=>{const v=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',v);snd.textContent=v?'♪ 音 ON':'♪ 音 OFF';SND.setOn(v)};
+vo.onclick=()=>{const v=vo.getAttribute('aria-pressed')!=='true';vo.setAttribute('aria-pressed',v);vo.textContent=v?'読み上げ ON':'読み上げ OFF';SND.setVo(v)};
+if(!SND.hasVoice()){vo.disabled=true;vo.setAttribute('aria-pressed','false');vo.textContent='読み上げ 不可';vst.textContent='この画面では端末の読み上げが使えません'}
+// 全画面：絵と × と下端の細い進行バーだけ（操作の行は絵の下に残り、全画面の幕に隠れる）
+function setFs(v){if(v===st.classList.contains('fsx'))return;
+  st.classList.toggle('fsx',v);document.documentElement.style.overflow=v?'hidden':'';cs.force=1;holdUI();show()}
+function fsToggle(){const v=!st.classList.contains('fsx');setFs(v);try{if(v){if(st.requestFullscreen)st.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+document.getElementById('fs').onclick=document.documentElement.classList.contains('embed')?()=>{try{window.open(location.pathname,'_blank')}catch(e){}}:fsToggle;document.getElementById('fsx').onclick=fsToggle;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.classList.contains('fsx'))setFs(false)});
+document.addEventListener('keydown',e=>{const tg=e.target.tagName,m=e.ctrlKey||e.altKey||e.metaKey;
+  if(tg!=='INPUT'&&tg!=='BUTTON'&&e.code==='Space'){e.preventDefault();toggle();return}
+  if(m||tg==='INPUT'||tg==='TEXTAREA')return;
+  if(e.key==='ArrowLeft'){e.preventDefault();skip(-1)}
+  else if(e.key==='ArrowRight'){e.preventDefault();if(hd)endHold(true);else skip(1)}
+  else if(e.key==='Enter'&&hd){e.preventDefault();endHold(true)}
+  else if(e.key==='Escape'&&st.classList.contains('fsx')&&!document.fullscreenElement)setFs(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;SND.stop();ui()}});
+// 追加の操作（速さ・場面の一覧・見た印。player-x.js）が使う入口
+window.PLAYER={D,hbot,get t(){return t},get playing(){return playing},toggle,seek(v,play){cancelHold();t=Math.max(0,Math.min(D-.05,v));SND.seek();if(play&&!playing)toggle();else{if(playing)SND.start(t);show();ui()}}};
+t=reduce?3:0;show();ui();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);
+})();
+
+</script>
+<script>
+// 追加の操作：再生の速さ、場面の一覧（ロング版は作品の一覧も）、見た印と「つづきから」、終わったあとの「次は」。
+// player.js の window.PLAYER と、ページが渡す window.FILMX（{id,next:[href,題],long,room}）を使う。
+(function(){const P=window.PLAYER,X=window.FILMX||{},emb=document.documentElement.classList.contains('embed');if(!P)return;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// ---- 速さ
+const RK='ttj-film-rate',RS=[1,1.25,1.5,.75];let ri=0;try{const r=+localStorage.getItem(RK);if(RS.indexOf(r)>0)ri=RS.indexOf(r)}catch(e){}
+const vst=document.getElementById('vst'),sp=document.createElement('button');sp.id='spd';sp.type='button';vst.parentNode.insertBefore(sp,vst);
+function rate(){const r=RS[ri];window.FRATE=r;SND.setRate(r);sp.textContent='速さ '+(r===1?'1.0':r)+'×';sp.dataset.v=r;sp.setAttribute('aria-label','再生の速さ。いまは'+r+'倍。押すと切りかえ')}
+sp.onclick=()=>{ri=(ri+1)%RS.length;try{localStorage.setItem(RK,RS[ri])}catch(e){}rate()};rate();
+// ---- 見た印（この端末の中だけに保存）
+const SK='ttj-films-seen',LK='ttj-films-last';
+function seen(id){if(!id)return;const o=get(SK)||{};if(!o[id]){o[id]=1;put(SK,o)}}
+// ---- 場面の一覧（ロング版は、作品の一覧の中に場面を入れる）
+const xl=document.getElementById('xl'),SEGS=(window.SEGS||[]),long=SEGS.length>0;let rows=[],frows=[];
+if(xl&&!emb&&window.SCENES){
+  const lab=i=>SCT[i]||(i===0?'題':i===SCENES.length-1?'しめ':'—');
+  const mk=(i)=>{const b=document.createElement('button');b.type='button';b.className='xs';b.innerHTML='<b>'+fmt(SCENES[i][0])+'</b><span></span>';b.lastChild.textContent=lab(i);b.onclick=()=>P.seek(SCENES[i][0]+.02,true);rows[i]=b;const li=document.createElement('li');li.appendChild(b);return li};
+  const d=document.createElement('details');d.className='scl';const sm=document.createElement('summary');d.appendChild(sm);
+  if(long){sm.textContent='作品と場面の一覧（'+SEGS.length+' 本）';d.open=true;const ol=document.createElement('ol');ol.className='segs';
+    SEGS.forEach((g,k)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='xf';b.innerHTML='<i>'+(k+1)+'</i><span></span><b>'+fmt(g[0])+'</b>';b.children[1].textContent=g[3];b.onclick=()=>P.seek(g[0]+.02,true);li.appendChild(b);
+      const o2=document.createElement('ol');SCENES.forEach((s,i)=>{if(s[0]>=g[4]-.001&&s[0]<g[1]-.001&&SCT[i])o2.appendChild(mk(i))});li.appendChild(o2);ol.appendChild(li);frows[k]=li});
+    d.appendChild(ol)}
+  else{sm.textContent='場面の一覧（'+SCENES.length+' 場面）';const ol=document.createElement('ol');SCENES.forEach((s,i)=>ol.appendChild(mk(i)));d.appendChild(ol)}
+  xl.appendChild(d);
+  if(long){const nav=document.createElement('div');nav.className='xnav';nav.innerHTML='<button type="button" id="xprev" aria-label="前の作品へ">⏮ 前の作品</button><button type="button" id="xnext" aria-label="次の作品へ">次の作品 ⏭</button>';xl.insertBefore(nav,d);
+    const cur=()=>{let k=SEGS.findIndex(g=>P.t<g[1]);return k<0?SEGS.length-1:k};
+    nav.firstChild.onclick=()=>{const k=cur();P.seek(SEGS[P.t-SEGS[k][0]>4?k:Math.max(0,k-1)][0]+.02,true)};nav.lastChild.onclick=()=>{const k=cur();if(k<SEGS.length-1)P.seek(SEGS[k+1][0]+.02,true)}}}
+// ---- 終わったあとの「次は」（絵の右下。埋めこみでは出さない）
+let nx=null;if(X.next&&!emb&&P.hbot){nx=document.createElement('a');nx.className='nx';nx.href=X.next[0];nx.hidden=true;nx.textContent='次は ▶ '+X.next[1];nx.addEventListener('click',e=>e.stopPropagation());P.hbot.appendChild(nx)}
+// ---- つづきから（ロング版。前に見た位置が残っていれば、最初の画面に出す）
+let rs=null;if(long&&!emb&&P.hbot){const L=get(LK);if(L&&L.id===X.id&&L.t>8&&L.t<P.D-12){rs=document.createElement('button');rs.type='button';rs.className='nx rs';rs.textContent='つづきから（'+fmt(L.t)+'）▶';rs.onclick=e=>{e.stopPropagation();rs.hidden=true;P.seek(L.t,true)};P.hbot.appendChild(rs)}}
+// ---- ロング版：「#作品の名前」で開いたら、その作品の頭から
+if(long&&location.hash.length>1){const g=SEGS.find(g=>g[2]===decodeURIComponent(location.hash.slice(1)));if(g)setTimeout(()=>P.seek(g[0]+.02,false),0)}
+let ci=-1,ck=-1,pt=0,lastSave=0;
+window.PX={tick(t,playing){
+    if(rows.length){let i=SCENES.findIndex(s=>t>=s[0]&&t<s[1]);if(i<0)i=SCENES.length-1;if(i!==ci){if(rows[ci])rows[ci].classList.remove('cur');if(rows[i])rows[i].classList.add('cur');ci=i}}
+    if(long){let k=SEGS.findIndex(g=>t<g[1]);if(k<0)k=SEGS.length-1;if(k!==ck){if(frows[ck])frows[ck].classList.remove('cur');if(frows[k])frows[k].classList.add('cur');ck=k}
+      if(playing)for(const g of SEGS)if(pt<g[1]-1&&t>=g[1]-1&&t-pt<1.5)seen(g[2])}
+    else if(playing&&X.id){const e=SCENES[SCENES.length-1][0];if(pt<e&&t>=e&&t-pt<1.5)seen(X.id)}   // 1 本の作品：しめの場面まで来たら「見た」
+    if(playing&&rs)rs.hidden=true;
+    const now=Date.now();if(playing&&now-lastSave>5000&&X.id){lastSave=now;put(LK,{id:X.id,t:Math.round(t),at:now})}
+    pt=t},
+  ui(t,playing,hold){const end=t>=P.D-.01;if(end){if(!long)seen(X.id);if(X.id)put(LK,{id:X.id,t:0,at:Date.now(),done:1})}
+    else if(!playing&&X.id&&t>3)put(LK,{id:X.id,t:Math.round(t),at:Date.now()});
+    if(nx)nx.hidden=!end}};
+PX.tick(P.t,false);
+})();
+
+</script>
+<script defer src="../analytics.js"></script>
+</body></html>

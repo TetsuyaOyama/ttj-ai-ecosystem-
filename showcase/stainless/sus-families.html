@@ -80,6 +80,24 @@ input[type=range]{flex:1;min-width:0;accent-color:var(--gold-400);height:44px}
 .hl .hlist.sc{-webkit-mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent);mask-image:linear-gradient(#000 calc(100% - 1.3em),transparent)}
 .scene{margin:6px 2px 0;min-height:1.3em}
 
+/* 追加の操作（player-x.js）：速さ、場面の一覧、終わったあとの「次は」、ロング版の作品の一覧 */
+.ctl{flex-wrap:wrap}
+.ctl button#spd{padding:0 12px;font-size:13px}.ctl button#spd:not([data-v="1"]){background:rgba(217,184,74,.14)}
+.xl{margin-top:10px}.embed .xl{display:none}
+.scl{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+.scl>summary{padding:10px 12px;font-size:14px;font-weight:700;color:var(--gold-200);cursor:pointer}
+.scl ol{list-style:none;margin:0;padding:0 6px 8px}
+.xs,.xf{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:7px 8px;cursor:pointer}
+.xs b,.xf b{flex:none;font-weight:500;font-size:12px;color:var(--ink-dim);font-variant-numeric:tabular-nums;min-width:3.2em}
+.xs:hover,.xf:hover{background:rgba(255,255,255,.06)}.xs.cur{background:rgba(217,184,74,.16);color:var(--gold-200);font-weight:700}
+.segs>li{border-top:1px solid rgba(255,255,255,.07)}.segs>li:first-child{border-top:0}
+.xf{font-weight:700;font-size:15px}.xf i{flex:none;font-style:normal;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;border-radius:50%;border:1px solid var(--gold-400);color:var(--gold-200);font-size:12px}
+.xf span{flex:1}.xf b{min-width:0}
+.segs>li>ol{display:none;padding:0 0 6px 2.4em}.segs>li.cur>ol{display:block}.segs>li.cur>.xf{color:var(--gold-200)}.segs>li.cur>.xf i{background:var(--gold-400);color:#0a1220}
+.xnav{display:flex;gap:10px;margin-bottom:10px}.xnav button{flex:1;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.nx{align-self:flex-end;display:inline-block;max-width:92%;padding:9px 14px;border-radius:999px;border:1px solid var(--gold-400);background:rgba(3,7,14,.86);color:var(--gold-200);font-size:14px;font-weight:700;text-decoration:none;pointer-events:auto;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx[hidden]{display:none}.nx.rs{background:rgba(217,184,74,.92);color:#0a1220}
+
 footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}footer a{color:var(--gold-400);font-weight:700}.nextup{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--ink)}.nextup a{font-size:16px}
 </style></head>
 <body><div class="wrap">
@@ -90,8 +108,9 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 <div class="cap" id="cap" aria-live="off"></div>
 <div class="ctl"><button id="pp" aria-label="再生・一時停止">▶</button><input id="bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="再生位置"><span class="time" id="tm">0:00</span><button id="fs" aria-label="全画面">⛶</button></div>
 <div class="ctl"><button id="snd" aria-pressed="true">♪ 音 ON</button><button id="vo" aria-pressed="true">読み上げ ON</button><span class="time" id="vst"></span></div>
+<div class="xl" id="xl"></div>
 <p class="mute">音が出ないときは、スマホのマナーモード（消音）を解除して、もう一度再生してください。</p>
-<p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きや全画面にすると読みやすくなります。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
+<p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きや全画面にすると読みやすくなります。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。「速さ」で再生の速さを変えられます。絵の下の「場面の一覧」から、好きな場面へ飛べます。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
 <footer>
   <span class="nextup">次は：<a href="../stainless/sus-elements.html">▶ 元素の役割</a></span><br>
   ほかの作品：<a href="../stainless/sus-film.html">▶ なぜ錆びにくいのか</a>　｜　<a href="../stainless/sus-weld.html">▶ ステンレス鋼の溶接</a>　｜　<a href="../stainless/three-metals.html">▶ 炭素鋼・ステンレス鋼・銅</a>　｜　<a href="../stainless/sus-elements.html">▶ 元素の役割</a>　｜　<a href="../stainless/sus-heat.html">▶ 硬さと熱の性質</a>　｜　<a href="../stainless/sus-corrosion.html">▶ 膜が破れるとき</a><br>
@@ -100,7 +119,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
   <p class="analytics-note" data-analytics-note hidden></p>
 </footer>
 </div>
-<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["SUS", "サス"], ["TIG", "ティグ"], ["JIS", "ジス"]];</script>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed');window.DOMUI={h:document.getElementById('scene'),c:document.getElementById('cap')};window.SAYX=[["SUS", "サス"], ["TIG", "ティグ"], ["JIS", "ジス"]];window.FILMX={"id": "sus-families", "next": ["../stainless/sus-elements.html", "元素の役割"]};</script>
 <script>
 const W=1280,H=720,cv=document.getElementById('c'),x=cv.getContext('2d');
 const GOLD='#D9B84A',GOLD2='#EFDD9A',TEAL='#5CC3C7',RED='#F0756A',INK='#F5F1E3',DIM='#93A0B5',GREEN='#8FD3A6',BLUE='#7FA8F5',PAPER='#F3EAD2',DARK='#1B2029';
@@ -161,9 +180,19 @@ function bgPlant(t){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0
 // ---------- film API ----------
 const SC=[],CAP=[],EV=[],CH=[];let _T=0;
 const MOOD={warm:[146.8,174.6,261.6,329.6],road:[110,164.8,246.9,261.6],tense:[82.4,164.8,174.6,246.9],bright:[130.8,196,329.6,392],cool:[123.5,185,246.9,293.7],deep:[98,146.8,220,293.7]};
-function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
-function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s])}
+function scene(dur,title,tag,fn,mood,mode){SC.push([_T,_T+dur,fn,title,tag,_NH]);if(mood)CH.push([_T,MOOD[mood],mode||'']);_T+=dur}
+function cap(a,b,s){const c=SC[SC.length-1];CAP.push([c[0]+a,c[0]+b,s,_SAY])}
 function ev(a,n){const c=SC[SC.length-1];EV.push([c[0]+a,n])}
+// ---------- 複数の作品を 1 本につなぐ（ロング版。build.py --long が使う）----------
+// film(meta, fn)：fn の中で 1 作品ぶんの scene/cap/ev を呼ぶ。作品ごとの「読みかえ」を字幕に持たせ、
+// しめの場面（endcard）は 6 秒に切りつめ、作品の区切り（SEG）を記録する。_NH=1 の間に作った場面は、場面末で止めない。
+const SEG=[];let _NH=0,_SAY=null;
+function film(meta,fn){const t0=_T;if(typeof LONG!=='undefined'&&LONG.card){_NH=1;LONG.card(meta,SEG.length);_NH=0}
+  const t1=_T,i1=SC.length;_SAY=meta.say||[];fn();_SAY=null;
+  const L=SC[SC.length-1];if(SC.length>i1&&L[1]-L[0]>6&&/endcard\(/.test(String(L[2]))){const e=L[0]+6;L[1]=e;_T=e;
+    for(let k=CAP.length-1;k>=0;k--){if(CAP[k][0]>=e-.5)CAP.splice(k,1);else if(CAP[k][1]>e)CAP[k][1]=e}
+    for(let k=EV.length-1;k>=0;k--)if(EV[k][0]>=e)EV.splice(k,1)}
+  SEG.push([t0,_T,meta.slug,meta.short,t1])}
 // ---------- extra helpers ----------
 function hex(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
 function mix(a,b,k){const A=hex(a),B=hex(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(k))).join(',')+')'}
@@ -351,12 +380,12 @@ function render(t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.fillStyle='#000
   if(s[4])txt(s[4][0],W-56,40,14,s[4][1],{al:'right',w:700,a:.75});
   const DOM=window.DOMUI;if(DOM){DOM.h.textContent=s[3]||' ';}
   const f=window.HOLD?0:1-fade(u,d);if(f>0){x.fillStyle=`rgba(0,0,0,${f})`;x.fillRect(0,0,W,H)}}
-window.render=render;window.SCENES=SC.map(s=>[s[0],s[1]]);
+window.render=render;window.SCENES=SC.map(s=>[s[0],s[1],s[5]||0]);window.SCT=SC.map(s=>s[3]||'');window.SEGS=SEG;
 
 </script>
 <script>
 window.SND=(function(){
-const S={on:true,vo:true,ctx:null,pad:null,jv:null};
+const S={on:true,vo:true,ctx:null,pad:null,jv:null,rate:1};
 function ac(){if(!S.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{S.ctx=new C()}catch(e){return null}S.master=S.ctx.createGain();S.master.gain.value=S.on?.9:0;S.master.connect(S.ctx.destination)}if(S.ctx.state==='suspended')S.ctx.resume().catch(()=>{});return S.ctx}
 function tone(f,dur,o={}){const c=S.ctx;if(!c)return;const t0=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+dur);const v=o.vol||.12;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+(o.atk||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+dur);os.connect(g);g.connect(S.master);os.start(t0);os.stop(t0+dur+.05)}
 let nb=null;function noise(dur,f1,f2,vol,at=0){const c=S.ctx;if(!c)return;if(!nb){nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const t0=c.currentTime+at,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(f1,t0);f.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f);f.connect(g);g.connect(S.master);src.start(t0);src.stop(t0+dur+.05)}
@@ -388,7 +417,7 @@ const SAY=(window.SAYX||[]).concat([['VoLTE','ボルテ'],['eSIM','イーシム'
 const syn=window.speechSynthesis;
 function voices(){if(!syn)return;try{const v=syn.getVoices().filter(v=>/^ja/i.test(v.lang));S.jv=v.find(v=>v.localService)||v[0]||null}catch(e){}}
 if(syn){voices();try{syn.addEventListener('voiceschanged',voices)}catch(e){}}
-function speak(txt){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of SAY)s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=1.15;u.volume=1;syn.speak(u)}catch(e){}}
+function speak(txt,say){if(!syn||!S.vo||!S.on)return;try{if(syn.pending)syn.cancel();let s=txt;for(const [a,b] of (say&&say.length?say.concat(SAY):SAY))s=s.split(a).join(b);const u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';if(S.jv)u.voice=S.jv;u.rate=Math.max(.8,Math.min(2,1.15*S.rate));u.volume=1;syn.speak(u)}catch(e){}}
 function hush(){try{syn&&syn.cancel()}catch(e){}}
 let acc=0,ms=0;
 function arp(t){const cur=chord(t),ch=cur[1];if(cur[2]==='pulse'){if(ms%2===0)tone(55,.25,{to:40,vol:.16})}else if(cur[2]!=='none'&&t>1&&t<DUR-2){const n=ch[[0,2,1,3,2,1,3,2][ms%8]]*2;if(ms%8!==7)tone(n,.6,{vol:.028,type:'triangle'})}}
@@ -399,10 +428,11 @@ return {S,hasVoice:()=>!!syn,
  frame(pt,t){const c=S.ctx;if(!c)return;const cur=chord(t),ch=cur[1];if(S.pad)S.pad.os.forEach((o,i)=>o.frequency.setTargetAtTime(ch[i],c.currentTime,.4));
   for(const e of EV)if(e[0]>pt&&e[0]<=t&&FX[e[1]])FX[e[1]]();
   beat(t-pt,t);
-  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2])},
+  for(const cp of CAP)if(cp[0]>pt&&cp[0]<=t)speak(cp[2],cp[3])},
  bgm(dt,t){if(S.ctx)beat(dt,t)},// 場面末の保持中：絵の時間は止まるが、BGM（アルペジオ・パルス）は進め続ける
  setOn(v){S.on=v;if(S.master)S.master.gain.value=v?.9:0;if(!v)hush()},
- setVo(v){S.vo=v;if(!v)hush()}};
+ setVo(v){S.vo=v;if(!v)hush()},
+ setRate(r){S.rate=r}};
 })();
 
 </script>
@@ -412,7 +442,7 @@ const pb=document.getElementById('pbar'),vst=document.getElementById('vst');pb.s
 let t=0,playing=false,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');bar.max=D;
 let ct=0;
-function show(){fit();ct=!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01);render(ct);capUI(ct);bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t))}
+function show(){fit();ct=!playing&&t===0?Math.min(3,D-.01):Math.min(t,D-.01);render(ct);capUI(ct);bar.value=t;tm.textContent=fmt(t)+' / '+fmt(D);pb.style.setProperty('--p',(t/D*100).toFixed(2)+'%');pb.setAttribute('aria-valuenow',Math.round(t));if(window.PX)PX.tick(t,playing)}
 // 場面の終わりの保持：再生が自然に場面の終わりへ着いたとき、絵を止めて秒数と字幕の一覧を出す（最後の場面は止めない）
 const HK='ttj-film-hold2',capEl=document.getElementById('cap');let HS=5,hd=null,fp=-1;
 try{const r=localStorage.getItem(HK);if(r==='5'||r==='0'||r==='10')HS=+r}catch(e){}
@@ -424,7 +454,7 @@ addEventListener('resize',()=>{fit();cs.force=1;capUI(ct);holdUI()});
 const hbot=hl.querySelector('.hbot'),hcd=hbot.firstChild,har=hcd.querySelector('.ar'),hnum=hcd.querySelector('b');
 // 題字の場面（最初の場面、または字幕が1本もない場面）は保持しない
 const sceneCaps=i=>{const s=SCENES[i];return CAP.filter(c=>c[0]>=s[0]&&c[0]<s[1])};
-function holdAt(pt,nt){if(!HS||!window.SCENES)return 0;for(let i=0;i<SCENES.length-1;i++){const s=SCENES[i];if(pt>=s[0]&&pt<s[1])return i>0&&nt>=s[1]&&sceneCaps(i).length?s[1]:0}return 0}
+function holdAt(pt,nt){if(!HS||!window.SCENES)return 0;for(let i=0;i<SCENES.length-1;i++){const s=SCENES[i];if(pt>=s[0]&&pt<s[1])return i>0&&nt>=s[1]&&!s[2]&&sceneCaps(i).length?s[1]:0}return 0}
 function startHold(e){hd={e,l:HS,n:HS};window.HOLD=1;hl.classList.add('hold');capUI(ct);holdUI();ui()}
 // 字幕：場面の最初から、その場面の字幕を全部「／」でつないで左上に出す。読み上げ中の1本だけ少し明るい
 const cs={si:-2,fs:null,w:0,force:1,caps:[],spans:[],box:null,cur:-2,user:0};
@@ -453,8 +483,8 @@ function hbUI(){const v=HS?HS+'秒':'なし';hb.textContent='止め '+v;hb.datas
 hb.onclick=()=>{HS=HS===5?10:HS===10?0:5;try{localStorage.setItem(HK,HS)}catch(e){}hbUI();if(hd&&!HS)endHold(true)};hbUI();
 function loop(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last=now;
   if(hd){hd.l-=dt;if(hd.l>0){SND.bgm(dt,t);holdUI();requestAnimationFrame(loop);return}endHold(false)}
-  const pt=fp>=0?fp:t,e=fp>=0?0:holdAt(pt,t+dt);fp=-1;t+=dt;if(e)t=Math.max(pt,e-.02);SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}if(e)startHold(e);show();if(playing)requestAnimationFrame(loop)}
-function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing||!!hd;big.textContent=t>=D?'↻':'▶';big.classList.toggle('pz',!playing&&t>0&&t<D)}
+  const dr=dt*(window.FRATE||1),pt=fp>=0?fp:t,e=fp>=0?0:holdAt(pt,t+dr);fp=-1;t+=dr;if(e)t=Math.max(pt,e-.02);SND.frame(pt,t);if(t>=D){t=D;playing=false;SND.stop();ui()}if(e)startHold(e);show();if(playing)requestAnimationFrame(loop)}
+function ui(){pp.textContent=playing?'❚❚':'▶';big.hidden=playing||!!hd;big.textContent=t>=D?'↻':'▶';big.classList.toggle('pz',!playing&&t>0&&t<D);if(window.PX)PX.ui(t,playing,!!hd)}
 function toggle(){if(!playing&&t>=D)t=0;playing=!playing;last=performance.now();if(playing)SND.start(t);else SND.stop();ui();if(playing)requestAnimationFrame(loop)}
 pp.onclick=toggle;
 // 絵をタップ：1回で再生・一時停止。指で2回すばやく：左半分は3秒戻る、右半分は3秒進む
@@ -494,7 +524,60 @@ document.addEventListener('keydown',e=>{const tg=e.target.tagName,m=e.ctrlKey||e
   else if(e.key==='Enter'&&hd){e.preventDefault();endHold(true)}
   else if(e.key==='Escape'&&st.classList.contains('fsx')&&!document.fullscreenElement)setFs(false)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){playing=false;SND.stop();ui()}});
+// 追加の操作（速さ・場面の一覧・見た印。player-x.js）が使う入口
+window.PLAYER={D,hbot,get t(){return t},get playing(){return playing},toggle,seek(v,play){cancelHold();t=Math.max(0,Math.min(D-.05,v));SND.seek();if(play&&!playing)toggle();else{if(playing)SND.start(t);show();ui()}}};
 t=reduce?3:0;show();ui();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(show);
+})();
+
+</script>
+<script>
+// 追加の操作：再生の速さ、場面の一覧（ロング版は作品の一覧も）、見た印と「つづきから」、終わったあとの「次は」。
+// player.js の window.PLAYER と、ページが渡す window.FILMX（{id,next:[href,題],long,room}）を使う。
+(function(){const P=window.PLAYER,X=window.FILMX||{},emb=document.documentElement.classList.contains('embed');if(!P)return;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// ---- 速さ
+const RK='ttj-film-rate',RS=[1,1.25,1.5,.75];let ri=0;try{const r=+localStorage.getItem(RK);if(RS.indexOf(r)>0)ri=RS.indexOf(r)}catch(e){}
+const vst=document.getElementById('vst'),sp=document.createElement('button');sp.id='spd';sp.type='button';vst.parentNode.insertBefore(sp,vst);
+function rate(){const r=RS[ri];window.FRATE=r;SND.setRate(r);sp.textContent='速さ '+(r===1?'1.0':r)+'×';sp.dataset.v=r;sp.setAttribute('aria-label','再生の速さ。いまは'+r+'倍。押すと切りかえ')}
+sp.onclick=()=>{ri=(ri+1)%RS.length;try{localStorage.setItem(RK,RS[ri])}catch(e){}rate()};rate();
+// ---- 見た印（この端末の中だけに保存）
+const SK='ttj-films-seen',LK='ttj-films-last';
+function seen(id){if(!id)return;const o=get(SK)||{};if(!o[id]){o[id]=1;put(SK,o)}}
+// ---- 場面の一覧（ロング版は、作品の一覧の中に場面を入れる）
+const xl=document.getElementById('xl'),SEGS=(window.SEGS||[]),long=SEGS.length>0;let rows=[],frows=[];
+if(xl&&!emb&&window.SCENES){
+  const lab=i=>SCT[i]||(i===0?'題':i===SCENES.length-1?'しめ':'—');
+  const mk=(i)=>{const b=document.createElement('button');b.type='button';b.className='xs';b.innerHTML='<b>'+fmt(SCENES[i][0])+'</b><span></span>';b.lastChild.textContent=lab(i);b.onclick=()=>P.seek(SCENES[i][0]+.02,true);rows[i]=b;const li=document.createElement('li');li.appendChild(b);return li};
+  const d=document.createElement('details');d.className='scl';const sm=document.createElement('summary');d.appendChild(sm);
+  if(long){sm.textContent='作品と場面の一覧（'+SEGS.length+' 本）';d.open=true;const ol=document.createElement('ol');ol.className='segs';
+    SEGS.forEach((g,k)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='xf';b.innerHTML='<i>'+(k+1)+'</i><span></span><b>'+fmt(g[0])+'</b>';b.children[1].textContent=g[3];b.onclick=()=>P.seek(g[0]+.02,true);li.appendChild(b);
+      const o2=document.createElement('ol');SCENES.forEach((s,i)=>{if(s[0]>=g[4]-.001&&s[0]<g[1]-.001&&SCT[i])o2.appendChild(mk(i))});li.appendChild(o2);ol.appendChild(li);frows[k]=li});
+    d.appendChild(ol)}
+  else{sm.textContent='場面の一覧（'+SCENES.length+' 場面）';const ol=document.createElement('ol');SCENES.forEach((s,i)=>ol.appendChild(mk(i)));d.appendChild(ol)}
+  xl.appendChild(d);
+  if(long){const nav=document.createElement('div');nav.className='xnav';nav.innerHTML='<button type="button" id="xprev" aria-label="前の作品へ">⏮ 前の作品</button><button type="button" id="xnext" aria-label="次の作品へ">次の作品 ⏭</button>';xl.insertBefore(nav,d);
+    const cur=()=>{let k=SEGS.findIndex(g=>P.t<g[1]);return k<0?SEGS.length-1:k};
+    nav.firstChild.onclick=()=>{const k=cur();P.seek(SEGS[P.t-SEGS[k][0]>4?k:Math.max(0,k-1)][0]+.02,true)};nav.lastChild.onclick=()=>{const k=cur();if(k<SEGS.length-1)P.seek(SEGS[k+1][0]+.02,true)}}}
+// ---- 終わったあとの「次は」（絵の右下。埋めこみでは出さない）
+let nx=null;if(X.next&&!emb&&P.hbot){nx=document.createElement('a');nx.className='nx';nx.href=X.next[0];nx.hidden=true;nx.textContent='次は ▶ '+X.next[1];nx.addEventListener('click',e=>e.stopPropagation());P.hbot.appendChild(nx)}
+// ---- つづきから（ロング版。前に見た位置が残っていれば、最初の画面に出す）
+let rs=null;if(long&&!emb&&P.hbot){const L=get(LK);if(L&&L.id===X.id&&L.t>8&&L.t<P.D-12){rs=document.createElement('button');rs.type='button';rs.className='nx rs';rs.textContent='つづきから（'+fmt(L.t)+'）▶';rs.onclick=e=>{e.stopPropagation();rs.hidden=true;P.seek(L.t,true)};P.hbot.appendChild(rs)}}
+// ---- ロング版：「#作品の名前」で開いたら、その作品の頭から
+if(long&&location.hash.length>1){const g=SEGS.find(g=>g[2]===decodeURIComponent(location.hash.slice(1)));if(g)setTimeout(()=>P.seek(g[0]+.6,false),0)}
+let ci=-1,ck=-1,pt=0,lastSave=0;
+window.PX={tick(t,playing){
+    if(rows.length){let i=SCENES.findIndex(s=>t>=s[0]&&t<s[1]);if(i<0)i=SCENES.length-1;if(i!==ci){if(rows[ci])rows[ci].classList.remove('cur');if(rows[i])rows[i].classList.add('cur');ci=i}}
+    if(long){let k=SEGS.findIndex(g=>t<g[1]);if(k<0)k=SEGS.length-1;if(k!==ck){if(frows[ck])frows[ck].classList.remove('cur');if(frows[k])frows[k].classList.add('cur');ck=k}
+      if(playing)for(const g of SEGS)if(pt<g[1]-1&&t>=g[1]-1&&t-pt<1.5)seen(g[2])}
+    else if(playing&&X.id){const e=SCENES[SCENES.length-1][0];if(pt<e&&t>=e&&t-pt<1.5)seen(X.id)}   // 1 本の作品：しめの場面まで来たら「見た」
+    if(playing&&rs)rs.hidden=true;
+    const now=Date.now();if(playing&&now-lastSave>5000&&X.id){lastSave=now;put(LK,{id:X.id,t:Math.round(t),at:now})}
+    pt=t},
+  ui(t,playing,hold){const end=t>=P.D-.01;if(end){if(!long)seen(X.id);if(X.id)put(LK,{id:X.id,t:0,at:Date.now(),done:1})}
+    else if(!playing&&X.id&&t>3)put(LK,{id:X.id,t:Math.round(t),at:Date.now()});
+    if(nx)nx.hidden=!end}};
+PX.tick(P.t,false);
 })();
 
 </script>
