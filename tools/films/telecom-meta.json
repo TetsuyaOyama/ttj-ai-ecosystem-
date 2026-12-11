@@ -7,6 +7,10 @@
 "dur": 119,
 "scenes": 10
 },
+"auth-5g": {
+"dur": 192,
+"scenes": 14
+},
 "auth-keys": {
 "dur": 116,
 "scenes": 9
@@ -35,6 +39,10 @@
 "dur": 124,
 "scenes": 11
 },
+"data-trouble": {
+"dur": 175,
+"scenes": 14
+},
 "ecall-report": {
 "dur": 115,
 "scenes": 9
@@ -51,6 +59,10 @@
 "dur": 125,
 "scenes": 11
 },
+"fault-view": {
+"dur": 178,
+"scenes": 14
+},
 "fiveg-register": {
 "dur": 131,
 "scenes": 10
@@ -58,6 +70,10 @@
 "fleet-manners": {
 "dur": 120,
 "scenes": 10
+},
+"gen-history": {
+"dur": 175,
+"scenes": 13
 },
 "handover": {
 "dur": 116,
@@ -71,6 +87,10 @@
 "dur": 122,
 "scenes": 11
 },
+"ids-5g": {
+"dur": 197,
+"scenes": 14
+},
 "incident-loop": {
 "dur": 120,
 "scenes": 10
@@ -78,6 +98,10 @@
 "interconnect": {
 "dur": 123,
 "scenes": 11
+},
+"interfaces-4g": {
+"dur": 196,
+"scenes": 14
 },
 "interworking": {
 "dur": 120.5,
@@ -92,19 +116,24 @@
 "scenes": 10
 },
 "line-01": {
-"dur": 411.4,
-"films": 4,
-"scenes": 37
+"dur": 968.2,
+"films": 7,
+"scenes": 80
+},
+"line-02": {
+"dur": 323.2,
+"films": 2,
+"scenes": 29
 },
 "line-03": {
-"dur": 831.2,
-"films": 7,
-"scenes": 79
+"dur": 1023.8,
+"films": 8,
+"scenes": 94
 },
 "line-04": {
-"dur": 616.5,
-"films": 5,
-"scenes": 58
+"dur": 1953.2,
+"films": 12,
+"scenes": 163
 },
 "line-05": {
 "dur": 499.4,
@@ -116,6 +145,11 @@
 "films": 3,
 "scenes": 34
 },
+"line-10": {
+"dur": 556.8,
+"films": 3,
+"scenes": 47
+},
 "line-12": {
 "dur": 2035.2,
 "films": 17,
@@ -125,9 +159,17 @@
 "dur": 132,
 "scenes": 11
 },
+"net-skeleton": {
+"dur": 193,
+"scenes": 13
+},
 "net-slice": {
 "dur": 114,
 "scenes": 9
+},
+"nf-roles": {
+"dur": 198.5,
+"scenes": 14
 },
 "node-roles": {
 "dur": 119,
@@ -145,6 +187,10 @@
 "dur": 95,
 "scenes": 8
 },
+"pdu-session": {
+"dur": 197,
+"scenes": 14
+},
 "policy-design": {
 "dur": 121,
 "scenes": 10
@@ -157,9 +203,17 @@
 "dur": 124,
 "scenes": 11
 },
+"qos-5g": {
+"dur": 191,
+"scenes": 14
+},
 "rating-billing": {
 "dur": 120,
 "scenes": 11
+},
+"ref-points": {
+"dur": 189,
+"scenes": 14
 },
 "roaming-border": {
 "dur": 102,
@@ -185,9 +239,21 @@
 "dur": 117,
 "scenes": 9
 },
+"sim-anatomy": {
+"dur": 184,
+"scenes": 14
+},
 "sms-journey": {
 "dur": 126,
 "scenes": 10
+},
+"spec-walk": {
+"dur": 194,
+"scenes": 14
+},
+"states-mobility": {
+"dur": 196,
+"scenes": 14
 },
 "sunset-3g": {
 "dur": 103,
@@ -204,5 +270,9 @@
 "vonr-fallback": {
 "dur": 121,
 "scenes": 11
+},
+"what-is-core": {
+"dur": 199,
+"scenes": 14
 }
 }

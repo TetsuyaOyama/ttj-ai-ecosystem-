@@ -34,7 +34,14 @@ if d=='sdv-dojo':
         if ('ch%02d'%n) in head or (used&ids and 'UI：' not in head and '全体マップ' not in head and '用語集' not in head):
             # 文字列（日本語を含むもの）だけを拾う
             strs=[m for m in re.findall(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'|`((?:[^`\\]|\\.)*)`',body)]
-            strs=[x for t3 in strs for x in t3 if x and re.search(r'[぀-ヿ㐀-鿿]',x)]
+            ids_used=used|set(re.findall(r"className\s*=\s*'([^']+)'",body))
+            def keep(x):
+                if re.search(r'[぀-ヿ㐀-鿿]',x): return True
+                # 英字だけの文字列（メッセージ名、コマンド、規格の番号など）も出す。プログラムの部品らしいもの（id、クラス名、タグ、式）は落とす
+                if x in ids_used or len(x)>140 or re.search(r'[<>{};]|=>|^\s*$',x): return False
+                if re.fullmatch(r'[a-z][a-zA-Z0-9_-]*|[#.][\w-]+|\d+(px|%|em|s|ms)?',x): return False
+                return bool(re.search(r'[A-Z]{2,}|[A-Za-z]{2,} [A-Za-z0-9]|\d[\d.,:+ ]*[A-Za-z]|[A-Za-z]+[+:=?][\w+:=?,. -]*|[A-Z][a-z]+ [A-Z]',x))
+            strs=[x for t3 in strs for x in t3 if x and keep(x)]
             if strs: out.append(head+'\n'+'\n'.join('- '+re.sub(r'<[^>]+>','',html.unescape(x)).replace('\\n',' ') for x in strs))
     if out: print('\n=== この章の図のデータ（押して動かす図の中の文） ===\n'+'\n\n'.join(out))
 else:

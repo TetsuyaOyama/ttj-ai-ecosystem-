@@ -6,11 +6,12 @@ const TWO_PI=Math.PI*2;
 // '#rrggbb' でも 'rgb(r,g,b)' でも rgba 文字列にする
 function rgba(c,al){if(c[0]==='#'){const h=hex(c);return 'rgba('+h[0]+','+h[1]+','+h[2]+','+al+')'}const m=c.match(/[\d.]+/g);return 'rgba('+m[0]+','+m[1]+','+m[2]+','+al+')'}
 // 幅に収まる字の大きさ（描かない）
-function sz(s,size,maxW,w,min){let z=size;const mn=min||11;while(z>mn&&tw(s,z,w||500)>maxW)z--;return z}
-function mz(s,size,maxW,w,min){let z=size;const mn=min||10;while(z>mn&&K.mtw(s,z,w||600)>maxW)z--;return z}
+const fit=(s,px,py,mw,size,col,o)=>K.fit(s,px,py,mw,size,col,Object.assign({min:14},o));
+function sz(s,size,maxW,w,min){let z=size;const mn=Math.max(14,min||14);while(z>mn&&tw(s,z,w||500)>maxW)z--;return z}
+function mz(s,size,maxW,w,min){let z=size;const mn=Math.max(14,min||14);while(z>mn&&K.mtw(s,z,w||600)>maxW)z--;return z}
 function head(tx,ty,ang,col,s,al){x.save();x.globalAlpha*=al;x.fillStyle=col;x.beginPath();x.moveTo(tx,ty);x.lineTo(tx-Math.cos(ang-.42)*s,ty-Math.sin(ang-.42)*s);x.lineTo(tx-Math.cos(ang+.42)*s,ty-Math.sin(ang+.42)*s);x.closePath();x.fill();x.restore()}
 // 札（暗い地＋色の枠＋字）。字は maxW に収める。幅を返す
-function plate(s,px,py,col,o){o=o||{};let size=o.size||17;const w7=o.w||700;if(o.maxW){size=sz(s,size,o.maxW-24,w7,o.min||12)}
+function plate(s,px,py,col,o){o=o||{};let size=o.size||17;const w7=o.w||700;if(o.maxW){size=sz(s,size,o.maxW-24,w7,14)}
   const w=tw(s,size,w7)+24,h=size+15,al=o.a??1;
   rr(px-w/2,py-h/2,w,h,o.sq?7:h/2,{fill:o.fill||'rgba(6,12,24,.94)',stroke:rgba(col,o.edge??1),lw:o.lw||2,a:al,glow:o.glow?col:null,blur:o.blur||12});
   txt(s,px,py+1,size,o.tc||col,{w:w7,a:al});return w}
@@ -20,18 +21,18 @@ function quad(p0,c,p2,n){const a=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;a.pu
 function polyDraw(pts,p,col,lw,o){o=o||{};if(p<=0)return;path(pts,p,col,lw,o);if(p>.1){const tip=along(pts,p),pr=along(pts,Math.max(0,p-.04));head(tip[0],tip[1],Math.atan2(tip[1]-pr[1],tip[0]-pr[0]),col,o.h||12,o.a??1)}}
 function lbl(l){return Array.isArray(l)?l:[l]}
 // 複数行の札の字（行の配列）を中心に収めて描く
-function multi(l,px,py,size,col,maxW,o){o=o||{};const L=lbl(l),lh=o.lh||size*1.15;let z=size;for(const s of L)z=Math.min(z,sz(s,size,maxW,o.w||700,o.min||11));L.forEach((s,i)=>txt(s,px,py+(i-(L.length-1)/2)*lh,z,col,{w:o.w||700,a:o.a??1,al:o.al}));return z}
+function multi(l,px,py,size,col,maxW,o){o=o||{};const L=lbl(l),lh=o.lh||size*1.15;let z=size;for(const s of L)z=Math.min(z,sz(s,size,maxW,o.w||700,14));L.forEach((s,i)=>txt(s,px,py+(i-(L.length-1)/2)*lh,z,col,{w:o.w||700,a:o.a??1,al:o.al}));return z}
 
 // ============ K.seq：シーケンス図 ============
 K.seq=function(cfg){
   const AC=cfg.actors,M=cfg.msgs,n=AC.length,x0=cfg.x0??60,x1=cfg.x1??1220,y0=cfg.y0??108,y1=cfg.y1??660;
-  const hw=Math.min(n<=4?208:176,(x1-x0)/n-18),hh=AC.some(a=>a.sub||Array.isArray(a.label))?66:56;
+  const hw=Math.min(n<=4?208:176,(x1-x0)/n-18),hh=AC.some(a=>a.sub||Array.isArray(a.label))?72:58;
   const cx=AC.map((a,i)=>n===1?(x0+x1)/2:x0+hw/2+i*(x1-x0-hw)/(n-1));
   const idx={};AC.forEach((a,i)=>{idx[a.id]=i;a.col=a.col||PAL[i%PAL.length]});
   const hasNote=i=>!!M[i].note,isSelf=i=>M[i].from===M[i].to;
-  const firstY=y0+hh+44;
-  const need=i=>Math.max(46,hasNote(i)?60:0,isSelf(i)?60:0);
-  let rowH=cfg.rowH;if(!rowH){const avail=y1-firstY-14;rowH=Math.max(46,Math.min(78,M.length>1?avail/(M.length-1):60))}
+  const firstY=y0+hh+46;
+  const need=i=>Math.max(50,isSelf(i)?(hasNote(i)?76:62):(hasNote(i)?68:0));
+  let rowH=cfg.rowH;if(!rowH){const avail=y1-firstY-14;rowH=Math.max(52,Math.min(80,M.length>1?avail/(M.length-1):60))}
   const ys=[];M.forEach((m,i)=>{ys.push(i===0?firstY:ys[i-1]+Math.max(rowH,need(i-1)))});
   const yEnd=Math.max(y1,(ys.length?ys[ys.length-1]:firstY)+34);
   const api={
@@ -45,7 +46,7 @@ K.seq=function(cfg){
         const dur=m.dur||.7,kk=ease(seg(u,m.t,m.t+dur));if(kk<=0)return;
         const fi=idx[m.from],ti=idx[m.to],col=m.col||AC[fi].col,y=ys[i];
         let al=1;
-        if(o.focus!=null){al=i===o.focus?1:.38}
+        if(o.focus!=null){al=i===o.focus?1:.45}
         else{const nx=M[i+1];al=1-.4*(nx?seg(u,nx.t,nx.t+.5):0)}
         const bright=(o.focus!=null)?i===o.focus:i===last,lw=bright?3.6:3;
         const gl=bright?col:null;
@@ -55,24 +56,25 @@ K.seq=function(cfg){
           const side=fi===n-1&&n>1?-1:1,sx=cx[fi];
           const pts=[[sx,y-10],[sx+side*46,y-10],[sx+side*46,y+12],[sx+side*4,y+12]];
           circ(sx,y-10,4,col,{a:.9});
-          if(cfg.num&&pa>0)plate(String(i+1),sx-side*18,y-10,col,{size:12,a:pa});
+          if(cfg.num&&pa>0)plate(String(i+1),sx-side*20,y-10,col,{size:14,a:pa});
           polyDraw(pts,kk,col,lw,{glow:gl,dash:m.dash?[9,7]:null,h:12});
           if(kk<1){const q=along(pts,kk);circ(q[0],q[1],5,'#fff',{glow:col})}
           if(pa>0){const t0=tw(m.label,17,700)+24;const px=sx+side*(46+10+t0/2);plate(m.label,px,y+1,col,{size:17,a:pa,glow:bright,maxW:cfg.pillMax||230});
-            if(m.note)txt(m.note,px,y+25,13,DIM,{a:pa*seg(u,m.t+dur,m.t+dur+.3)})}
+            if(m.note)txt(m.note,px,y+31,14,DIM,{a:pa*seg(u,m.t+dur,m.t+dur+.3)})}
         }else{
-          const dir=Math.sign(cx[ti]-cx[fi]),sx=cx[fi]+dir*5,ex=cx[ti]-dir*5,tipx=sx+(ex-sx)*kk;
+          const dir=Math.sign(cx[ti]-cx[fi]),sx=cx[fi]+dir*5,ex=cx[ti]-dir*5,kf=m.fail?kk*.7:kk,tipx=sx+(ex-sx)*kf;
           circ(sx,y,4,col,{a:.9});
-          line(sx,y,tipx-dir*(kk>.1?6:0),y,col,lw,{glow:gl,dash:m.dash?[9,7]:null,blur:12});
-          if(kk>.08)head(tipx,y,dir>0?0:Math.PI,col,13,1);
-          if(kk<1)circ(tipx,y,5,'#fff',{glow:col});
+          line(sx,y,tipx-(m.fail?0:dir*(kk>.1?6:0)),y,col,lw,{glow:gl,dash:m.dash?[9,7]:null,blur:12});
+          if(m.fail){const fp=out(seg(kk,.9,1));if(fp>0){const r=11*(.5+.5*fp);line(tipx-r,y-r,tipx+r,y+r,RED,4,{a:fp,glow:RED,blur:12});line(tipx+r,y-r,tipx-r,y+r,RED,4,{a:fp,glow:RED,blur:12})}else circ(tipx,y,5,'#fff',{glow:col})}
+          else{if(kk>.08)head(tipx,y,dir>0?0:Math.PI,col,13,1);
+          if(kk<1)circ(tipx,y,5,'#fff',{glow:col})}
           mid=(cx[fi]+cx[ti])/2;
           if(pa>0){const span=Math.abs(cx[ti]-cx[fi]);let px=mid;
-            const wMax=Math.max(span-16,300);const sz0=sz(m.label,17,wMax-24,700,12);const pw0=tw(m.label,sz0,700)+24;
+            const wMax=Math.max(span-16,300);const sz0=sz(m.label,17,wMax-24,700,14);const pw0=tw(m.label,sz0,700)+24;
             px=Math.max(pw0/2+8,Math.min(1280-pw0/2-8,px));
-            if(cfg.num){plate(String(i+1),px-pw0/2-14,y-20-(1-pa)*5,col,{size:12,a:pa,sq:0})}
-            plate(m.label,px,y-20-(1-pa)*5,col,{size:sz0,a:pa,glow:bright,w:700});
-            if(m.note)txt(m.note,mid,y+17,13,DIM,{a:pa*seg(u,m.t+dur,m.t+dur+.3)})}
+            if(cfg.num){plate(String(i+1),px-pw0/2-18,y-21-(1-pa)*5,col,{size:14,a:pa,sq:0})}
+            plate(m.label,px,y-21-(1-pa)*5,col,{size:sz0,a:pa,glow:bright,w:700});
+            if(m.note)txt(m.note,mid,y+19,14,DIM,{a:pa*seg(u,m.t+dur,m.t+dur+.3)})}
         }
         x.restore();
       });
@@ -84,9 +86,9 @@ K.seq=function(cfg){
         let ic=ac.icon&&K[ac.icon];const lw0=Array.isArray(ac.label)?Math.max.apply(null,ac.label.map(q=>tw(q,15,700))):tw(ac.label,15,700);if(ic&&lw0>hw-24-42)ic=null;const iw=ic?42:0;
         if(ic){K[ac.icon](cx[i]-hw/2+30,py+hh/2+1,{s:.36,col:ac.col})}
         const tx=cx[i]+iw/2+2,mw=hw-24-iw;
-        if(Array.isArray(ac.label))multi(ac.label,tx,py+hh/2+3,19,INK,mw,{w:700,lh:21});
-        else if(ac.sub){K.fit(ac.label,tx,py+27,mw,19,INK,{w:700});K.fit(ac.sub,tx,py+hh-17,mw,13,DIM,{w:500})}
-        else K.fit(ac.label,tx,py+hh/2+2,mw,19,INK,{w:700});
+        if(Array.isArray(ac.label))multi(ac.label,tx,py+hh/2+2,18,INK,mw,{w:700,lh:21});
+        else if(ac.sub){fit(ac.label,tx,py+26,mw,18,INK,{w:700});fit(ac.sub,tx,py+hh-19,mw,14,DIM,{w:500})}
+        else fit(ac.label,tx,py+hh/2+2,mw,18,INK,{w:700});
         x.restore()});
       x.restore()}
   };
@@ -94,7 +96,7 @@ K.seq=function(cfg){
 
 // ============ K.table：表・台帳（px,py＝左上）============
 K.table=function(px,py,cfg){
-  const cols=cfg.cols,rows=cfg.rows,rh=cfg.rowH||40,size=cfg.size||18,col=cfg.col||GOLD,k=cfg.k??rows.length,a=cfg.a??1,sk=cfg.sk??1;
+  const cols=cfg.cols,rows=cfg.rows,rh=cfg.rowH||44,size=cfg.size||18,hs=cfg.hsize||16,col=cfg.col||GOLD,k=cfg.k??rows.length,a=cfg.a??1,sk=cfg.sk??1;
   const hhh=cfg.hdrH||rh,Wt=cols.reduce((s,c)=>s+c.w,0),Ht=hhh+rows.length*rh,pad=14;
   const cx0=[];let acc=0;cols.forEach(c=>{cx0.push(px+acc);acc+=c.w});
   const cellX=(c,al)=>al==='r'?cx0[c]+cols[c].w-pad:al==='c'?cx0[c]+cols[c].w/2:cx0[c]+pad;
@@ -106,8 +108,8 @@ K.table=function(px,py,cfg){
   x.restore();
   line(px+2,py+hhh,px+Wt-2,py+hhh,rgba(col,.8),2);
   cols.forEach((c,i)=>{const al=c.al||'l';
-    if(Array.isArray(c.label))multi(c.label,cellX(i,al),py+hhh/2+1,size-1,col,c.w-2*pad,{al:al==='l'?'left':al==='r'?'right':'center',lh:size});
-    else K.fit(c.label,cellX(i,al),py+hhh/2+1,c.w-2*pad,size-1,col,{w:800,al:al==='l'?'left':al==='r'?'right':'center'})});
+    if(Array.isArray(c.label))multi(c.label,cellX(i,al),py+hhh/2+1,hs,col,c.w-2*pad,{al:al==='l'?'left':al==='r'?'right':'center',lh:hs+2});
+    else fit(c.label,cellX(i,al),py+hhh/2+1,c.w-2*pad,hs,col,{w:800,al:al==='l'?'left':al==='r'?'right':'center'})});
   rows.forEach((r,i)=>{
     const p=clamp(k-i);if(p<=0)return;const ry=py+hhh+i*rh,e=out(p),dy=(1-e)*8;
     x.save();x.globalAlpha*=e;
@@ -115,13 +117,13 @@ K.table=function(px,py,cfg){
     if(i%2===1){x.fillStyle='rgba(255,255,255,.035)';x.fillRect(px+2,ry+dy,Wt-4,rh)}
     if(i<rows.length-1)line(px+10,ry+rh+dy,px+Wt-10,ry+rh+dy,'rgba(147,160,181,.16)',1);
     hl.forEach(h=>{if(h[0]!==i)return;const c=h[2]||GOLD;
-      if(h[1]<0)rr(px+4,ry+3+dy,Wt-8,rh-6,8,{fill:rgba(c,.13),stroke:c,lw:2.5,glow:c,blur:12});
+      if(h[1]<0)rr(px+4,ry+3+dy,Wt-8,rh-6,8,{fill:rgba(c,.2),stroke:c,lw:2.5,glow:c,blur:12});
       else rr(cx0[h[1]]+3,ry+4+dy,cols[h[1]].w-6,rh-8,7,{fill:rgba(c,.14),stroke:c,lw:2.5,glow:c,blur:12})});
     r.forEach((cell,c)=>{const al=cols[c].al||'l',obj=(cell!==null&&typeof cell==='object')?cell:{s:String(cell)},ccol=obj.col||(c===0&&!cfg.mono&&!cols[c].mono?INK:INK);
       const mono=cfg.mono||cols[c].mono,mw=cols[c].w-2*pad,yy=ry+rh/2+1+dy;
       x.save();if(isS)x.globalAlpha*=.55;
-      if(mono){const z=mz(obj.s,size-1,mw,600);K.mtxt(obj.s,cellX(c,al),yy,z,obj.col||mix(INK,DIM,.15),{al:al==='l'?'left':al==='r'?'right':'center',w:600})}
-      else K.fit(obj.s,cellX(c,al),yy,mw,size,ccol,{w:obj.w||(c===0?700:500),al:al==='l'?'left':al==='r'?'right':'center'});
+      if(mono){const z=mz(obj.s,size,mw,600);K.mtxt(obj.s,cellX(c,al),yy,z,obj.col||mix(INK,DIM,.15),{al:al==='l'?'left':al==='r'?'right':'center',w:600})}
+      else fit(obj.s,cellX(c,al),yy,mw,size,ccol,{w:obj.w||(c===0?700:500),al:al==='l'?'left':al==='r'?'right':'center'});
       x.restore()});
     if(isS){const q=sk,y=ry+rh/2+dy;line(px+14,y,px+14+(Wt-28)*q,y,RED,3,{glow:RED,blur:8})}
     x.restore()});
@@ -133,7 +135,7 @@ K.digits=function(px,py,str,groups,o){
   o=o||{};const cell=o.cell||44,gap=o.gap??12,k=o.k??groups.length,ch=cell*1.28,chars=Array.from(str),N=chars.length,a=o.a??1;
   const gi=[];let p=0;groups.forEach((g,j)=>{for(let i=0;i<g.n;i++)gi[p++]=j});
   const xs=[];let xx=0;for(let i=0;i<N;i++){if(i>0&&gi[i]!==gi[i-1])xx+=gap;xs[i]=xx;xx+=cell+(i<N-1?4:0)}
-  const left=px-xx/2,mask=o.mask||[],top=py-ch/2,yb=py+ch/2+16;
+  const left=px-xx/2,mask=o.mask||[],drop=o.drop||[],top=py-ch/2,yb=py+ch/2+16;
   x.save();x.globalAlpha*=a;
   // 先に角かっこ（ます目の下）
   const info=groups.map((g,j)=>{let i0=gi.indexOf(j),i1=gi.lastIndexOf(j);if(i0<0)return null;const xl=left+xs[i0],xr=left+xs[i1]+cell,cxg=(xl+xr)/2,lz=sz(g.label||'',17,200,700,13),sz2=g.sub?sz(g.sub,14,200,500,11):14;const lw=Math.max(g.label?tw(g.label,lz,700):0,g.sub?tw(g.sub,sz2,500):0);return {j,xl,xr,cxg,lz,sz2,lw,lev:0}}).filter(Boolean);
@@ -147,11 +149,14 @@ K.digits=function(px,py,str,groups,o){
     if(G.sub)txt(G.sub,g.cxg,ly+22+(1-la)*5,g.sz2,DIM,{w:500,a:la})});
   // ます目
   for(let i=0;i<N;i++){const j=gi[i],c=j==null?DIM:(groups[j].col||PAL[j%PAL.length]),gn=j==null?1:groups[j].n,ii=j==null?0:i-gi.indexOf(j),kk=j==null?0:clamp(clamp(k-j)*1.6-ii/gn*.6),e=out(kk),cxc=left+xs[i]+cell/2,sc=1+.09*Math.sin(Math.PI*clamp(kk));
-    x.save();x.translate(cxc,py);x.scale(sc,sc);
+    const dd=drop.indexOf(i)>=0?clamp(o.dropK||0):0,fall=seg(dd,.35,1);
+    x.save();x.translate(cxc,py+fall*fall*80);x.scale(sc,sc);x.globalAlpha*=1-fall;
     rr(-cell/2,-ch/2,cell,ch,8,{fill:kk>0?rgba(c,.1+.1*e):PANEL,stroke:kk>0?c:'rgba(147,160,181,.45)',lw:2.5,glow:kk>0?c:null,blur:8,a:1});
     if(mask.indexOf(i)>=0){rr(-cell*.23,-ch*.2,cell*.46,ch*.4,4,{fill:rgba(kk>0?c:DIM,.75)})}
     else K.mtxt(chars[i],0,2,cell*.66,kk>0?c:mix(DIM,INK,.5),{w:700,glow:kk>0?c:null,blur:8});
+    if(dd>0){const xa=out(seg(dd,0,.3)),r=cell*.3;line(-r,-r,r,r,RED,4.5,{a:xa,glow:RED,blur:10});line(r,-r,-r,r,RED,4.5,{a:xa,glow:RED,blur:10})}
     x.restore()}
+  (o.mark||[]).forEach(i=>{const mc=o.markCol||GOLD,cxc=left+xs[i]+cell/2;rr(cxc-cell/2-5,top-5,cell+10,ch+10,12,{stroke:mc,lw:4,glow:mc,blur:16})});
   x.restore();
   return {x0:left,x1:left+xx,w:xx,top,bottom:py+ch/2,cx:i=>left+xs[i]+cell/2,h:ch}};
 
@@ -165,8 +170,8 @@ K.stack=function(px,py,w,layers,o){
     x.save();x.globalAlpha*=e*dimv;
     rr(px-w/2,yy-h/2,w,h,10,{fill:PANEL,stroke:c,lw:hl?3.5:2.5,glow:c,blur:hl?20:8});
     rr(px-w/2+2,yy-h/2+2,w-4,h-4,8,{fill:rgba(c,hl?.3:.14)});
-    if(L.sub){const sw=Math.min(w*.42,tw(L.sub,14,500));K.fit(L.label,px-w/2+18,yy,w-36-sw-22,20,INK,{w:800,al:'left'});K.fit(L.sub,px+w/2-16,yy,sw+2,14,hl?INK:DIM,{w:500,al:'right'})}
-    else K.fit(L.label,px,yy+1,w-30,20,INK,{w:800});
+    if(L.sub){const sw=Math.min(w*.42,tw(L.sub,14,500));fit(L.label,px-w/2+18,yy,w-36-sw-22,20,INK,{w:800,al:'left'});fit(L.sub,px+w/2-16,yy,sw+2,14,hl?INK:DIM,{w:500,al:'right'})}
+    else fit(L.label,px,yy+1,w-30,20,INK,{w:800});
     x.restore()});
   x.restore();return ys};
 
@@ -224,8 +229,8 @@ K.states=function(cfg){
       if(on){const pu=o.t==null?.5:K.pulse(o.t,.9);rr(n.x-n.w/2-5-pu*6,n.y-n.h/2-5-pu*6,n.w+10+pu*12,n.h+10+pu*12,18+pu*4,{stroke:c,lw:2,a:.45*(1-pu*.6)})}
       rr(n.x-n.w/2,n.y-n.h/2,n.w,n.h,14,{fill:PANEL,stroke:c,lw:on?4:2.5,glow:c,blur:on?24:8});
       rr(n.x-n.w/2+2.5,n.y-n.h/2+2.5,n.w-5,n.h-5,12,{fill:rgba(c,on?.3:.12)});
-      if(n.sub){K.fit(n.label,n.x,n.y-9,n.w-20,20,INK,{w:800});K.fit(n.sub,n.x,n.y+16,n.w-16,13,on?INK:DIM,{w:500})}
-      else K.fit(n.label,n.x,n.y+1,n.w-20,20,INK,{w:800});
+      if(n.sub){fit(n.label,n.x,n.y-9,n.w-20,18,INK,{w:800});fit(n.sub,n.x,n.y+16,n.w-16,14,on?INK:DIM,{w:500})}
+      else fit(n.label,n.x,n.y+1,n.w-20,18,INK,{w:800});
       if(isDone){circ(n.x+n.w/2-6,n.y-n.h/2+4,11,PANEL,{});circ(n.x+n.w/2-6,n.y-n.h/2+4,11,GREEN,{stroke:1,lw:2});check(n.x+n.w/2-6,n.y-n.h/2+4,9,GREEN)}
       x.restore()});
     // 矢印の札
@@ -283,15 +288,15 @@ K.steps=function(px,py,w,items,cur,o){
       const L=lbl(it.label),lh=19,ty=it.sub?py-10:py+1;
       const sub=it.sub;let z=19;L.forEach(s=>{z=Math.min(z,sz(s,19,bw-18,800,11))});
       L.forEach((s,j)=>txt(s,P[0],(sub?py-(L.length>1?14:9):py)+(j-(L.length-1)/2)*(z+2)+(L.length>1&&!sub?0:0),z,INK,{w:800}));
-      if(sub)K.fit(sub,P[0],py+(L.length>1?20:17),bw-14,13,fut?DIM:INK,{w:500,a:.9})}
+      if(sub)fit(sub,P[0],py+(L.length>1?20:17),bw-14,14,fut?DIM:INK,{w:500,a:.9})}
     else{
-      const L=lbl(it.label).join(' ');K.fit(L,bx+50,P[1],(it.sub?bw*.52:bw-70),20,INK,{w:800,al:'left'});
-      if(it.sub)K.fit(it.sub,bx+bw-16,P[1],bw*.4-34,13,fut?DIM:INK,{w:500,al:'right',a:.9})}
+      const L=lbl(it.label).join(' ');fit(L,bx+50,P[1],(it.sub?bw*.52:bw-70),20,INK,{w:800,al:'left'});
+      if(it.sub)fit(it.sub,bx+bw-16,P[1],bw*.4-34,14,fut?DIM:INK,{w:500,al:'right',a:.9})}
     x.restore();
     // 番号／チェックの丸（左上の角）
     const bxc=bx+12,byc=by+2;x.save();x.globalAlpha*=al;
     if(isDone){circ(bxc,byc,12,c,{glow:c,blur:8});check(bxc,byc+1,10,'#06101e')}
-    else{circ(bxc,byc,12,PANEL);circ(bxc,byc,12,fut?'rgba(147,160,181,.8)':c,{stroke:1,lw:2.2});txt(String(i+1),bxc,byc+1,13,fut?DIM:INK,{w:800})}
+    else{circ(bxc,byc,12,PANEL);circ(bxc,byc,12,fut?'rgba(147,160,181,.8)':c,{stroke:1,lw:2.2});txt(String(i+1),bxc,byc+1,14,fut?DIM:INK,{w:800})}
     x.restore()});
   x.restore()};
 
@@ -311,7 +316,7 @@ K.tree=function(cfg){
     x.restore();
     if(n.kind!=='q'){x.save();x.globalAlpha*=al;rr(n.x-n.w/2+2.5,n.y-n.h/2+2.5,n.w-5,n.h-5,12,{fill:rgba(c,on?.28:.12)});x.restore()}
     x.save();x.globalAlpha*=al;const iw=n.w-(n.kind==='q'?n.h*1.05:24);
-    if(n.sub){multi(n.label,n.x,n.y-9,19,INK,iw,{w:800});K.fit(n.sub,n.x,n.y+n.h/2-17,iw,13,DIM,{w:500})}
+    if(n.sub){multi(n.label,n.x,n.y-9,19,INK,iw,{w:800});fit(n.sub,n.x,n.y+n.h/2-17,iw,14,DIM,{w:500})}
     else multi(n.label,n.x,n.y+1,19,INK,iw,{w:800,lh:21});
     x.restore()}
   return {draw(u,a,o){o=o||{};a=a??1;x.save();x.globalAlpha*=a;
@@ -327,7 +332,7 @@ K.tree=function(cfg){
 
 // ============ K.console：端末の窓（px,py＝左上）============
 K.console=function(px,py,w,h,lines,k,o){
-  o=o||{};const col=o.col||TEAL,size=o.size||18,a=o.a??1,lh=Math.round(size*1.6),top=38,pad=16;
+  o=o||{};const col=o.col||TEAL,size=o.size||16,a=o.a??1,lh=Math.round(size*1.65),top=38,pad=16;
   const n=lines.length,L=lines.map(l=>typeof l==='string'?{s:l}:l);
   x.save();x.globalAlpha*=a;
   rr(px,py,w,h,12,{fill:PANEL2,stroke:rgba(col,.85),lw:2.5,glow:col,blur:12});
@@ -336,7 +341,7 @@ K.console=function(px,py,w,h,lines,k,o){
   [RED,GOLD,GREEN].forEach((c,i)=>circ(px+24+i*20,py+top/2,6,c,{a:.85}));
   if(o.title)K.mtxt(o.title,px+w/2,py+top/2+1,14,DIM,{w:600});
   // 字の大きさ：いちばん長い行が窓に収まるように
-  let fs=size;{const key=lines;let mx=0;L.forEach(l=>{const m=K.mtw(l.s,size,600);if(m>mx)mx=m});const avail=w-2*pad-4;if(mx>avail)fs=Math.max(10,Math.floor(size*avail/mx*10)/10)}
+  let fs=size;{const key=lines;let mx=0;L.forEach(l=>{const m=K.mtw(l.s,size,600);if(m>mx)mx=m});const avail=w-2*pad-4;if(mx>avail)fs=Math.max(14,Math.floor(size*avail/mx*10)/10)}
   const vis=Math.max(1,Math.floor((h-top-2*pad+8)/lh));
   const fl=Math.floor(k),fr=k-fl;
   const cnt=Math.min(n,fl+(fr>0?out(Math.min(1,fr*4)):0));
@@ -363,7 +368,7 @@ K.console=function(px,py,w,h,lines,k,o){
 K.checklist=function(px,py,w,items,k,o){
   o=o||{};const rh=o.rowH||48,col=o.col||GREEN,a=o.a??1,bs=28;
   x.save();x.globalAlpha*=a;
-  items.forEach((it,i)=>{const I=typeof it==='string'?{label:it}:it,ry=py+i*rh+rh/2,kk=clamp(k-i),on=kk>0,ng=!!I.ng,c=ng?RED:col;
+  items.forEach((it,i)=>{const I=typeof it==='string'?{label:it}:it,ry=py+i*rh+rh/2,kk=clamp(k-i),on=kk>0,ng=!!I.ng,c=ng?(o.ngCol||RED):col;
     const al=on?1:.6;
     if(i>0)line(px+4,py+i*rh,px+w-4,py+i*rh,'rgba(147,160,181,.16)',1,{a:.9});
     const pop=on&&kk<.4?1+.32*Math.sin(clamp(kk/.4)*Math.PI):1,bx=px+8+bs/2;
@@ -372,8 +377,8 @@ K.checklist=function(px,py,w,items,k,o){
     if(on){const ca=clamp(kk*4);if(ng){line(-6.5,-6.5,6.5,6.5,c,3.2,{a:ca,glow:c});line(6.5,-6.5,-6.5,6.5,c,3.2,{a:ca,glow:c})}else check(0,1,16,c,ca)}
     x.restore();
     const subw=I.sub?Math.min(w*.42,tw(I.sub,14,500)+4):0,lx=px+8+bs+16;
-    K.fit(I.label,lx,ry+1,w-(lx-px)-subw-24,20,on?INK:mix(DIM,INK,.4),{w:700,al:'left',a:al});
-    if(I.sub)K.fit(I.sub,px+w-12,ry+1,w*.42,14,ng?RED:DIM,{w:500,al:'right',a:al})});
+    fit(I.label,lx,ry+1,w-(lx-px)-subw-24,20,on?INK:mix(DIM,INK,.4),{w:700,al:'left',a:al});
+    if(I.sub)fit(I.sub,px+w-12,ry+1,w*.42,14,ng?(o.ngCol||RED):DIM,{w:500,al:'right',a:al})});
   x.restore();return {h:items.length*rh,rowY:i=>py+i*rh+rh/2}};
 
 // ============ K.bars：棒グラフ（px,py＝左上）============
@@ -387,8 +392,8 @@ K.bars=function(px,py,w,h,items,k,o){
     if(hh>1){const g=x.createLinearGradient(0,base-hh,0,base);g.addColorStop(0,rgba(c,.95));g.addColorStop(1,rgba(c,.35));
       x.save();x.shadowColor=c;x.shadowBlur=12;x.beginPath();x.roundRect(cxb-bwid/2,base-hh,bwid,hh,[8,8,0,0]);x.fillStyle=g;x.fill();x.shadowBlur=0;x.strokeStyle=c;x.lineWidth=2.5;x.stroke();x.restore()}
     if(it.val!=null&&p>.7)txt(String(it.val),cxb,base-hh-16,19,INK,{w:800,a:seg(p,.7,1)});
-    K.fit(it.label,cxb,base+20,slot-10,16,mix(DIM,INK,.5),{w:700})});
-  if(o.demo)txt('数字は説明用のイメージ',px+w,py+h+16,13,DIM,{al:'right'});
+    fit(it.label,cxb,base+20,slot-10,16,mix(DIM,INK,.5),{w:700})});
+  if(o.demo)txt('数字は説明用のイメージ',px+w,py+h+16,14,DIM,{al:'right'});
   x.restore()};
 
 // ============ K.matrix：分担の表（px,py＝左上）============
@@ -405,7 +410,7 @@ K.matrix=function(px,py,cfg){
     x.save();x.globalAlpha*=e;
     if(i%2===1){x.fillStyle='rgba(255,255,255,.03)';x.fillRect(px+2,ry,Wt-4,rh)}
     if(i>0)line(px+10,ry,px+Wt-10,ry,'rgba(147,160,181,.14)',1);
-    K.fit(Array.isArray(r)?r.join(' '):r,px+16,ry+rh/2+1,labW-26,18,INK,{w:700,al:'left'});
+    fit(Array.isArray(r)?r.join(' '):r,px+16,ry+rh/2+1,labW-26,18,INK,{w:700,al:'left'});
     C.forEach((c,j)=>{const v=cells[i]?cells[i][j]:0,cx=px+labW+colW*(j+.5),cy=ry+rh/2,col=cc(j),pp=out(clamp(p*1.4-.2-j*.03));
       if(v===1)circ(cx,cy,11*(.6+.4*pp),col,{glow:col,blur:12,a:pp});
       else if(v===2)circ(cx,cy,10*(.6+.4*pp),col,{stroke:1,lw:2.6,a:pp})});
@@ -421,7 +426,7 @@ K.split=function(a,o){
   [[L,lc,o.lt],[R,rc,o.rt]].forEach(P=>{const r=P[0],c=P[1];
     rr(r[0],r[1],r[2],r[3],16,{fill:rgba(c,.05),stroke:rgba(c,.75),lw:2.5,dash:[10,8],glow:c,blur:6});
     x.save();x.beginPath();x.roundRect(r[0]+1.5,r[1]+1.5,r[2]-3,hh,[14,14,0,0]);x.fillStyle=rgba(c,.2);x.fill();x.restore();
-    if(P[2])K.fit(P[2],r[0]+r[2]/2,r[1]+hh/2+2,r[2]-40,24,INK,{w:900})});
+    if(P[2])fit(P[2],r[0]+r[2]/2,r[1]+hh/2+2,r[2]-40,24,INK,{w:900})});
   line(xm,y0+8,xm,y1-8,'rgba(147,160,181,.35)',1.5);
   if(o.vs){circ(xm,(y0+y1)/2,22,PANEL);circ(xm,(y0+y1)/2,22,DIM,{stroke:1,lw:2});txt(o.vs,xm,(y0+y1)/2+1,15,INK,{w:800})}
   x.restore();
@@ -440,7 +445,7 @@ K.gauge=function(px,py,r,v,label,o){
   circ(px,py,10,PANEL);circ(px,py,10,INK,{stroke:1,lw:3});circ(px,py,3.5,col);
   let yy=py+Math.max(20,r*.28);
   if(o.val!=null){const vs=Math.max(22,r*.3);txt(String(o.val),px,yy+vs*.3,vs,INK,{w:900,glow:col,blur:14});yy+=vs*.3+vs*.7+4}else yy+=6
-  if(label)K.fit(label,px,yy+6,r*2.2,Math.max(16,r*.17),mix(DIM,INK,.5),{w:700});
+  if(label)fit(label,px,yy+6,r*2.2,Math.max(16,r*.17),mix(DIM,INK,.5),{w:700});
   x.restore()};
 
 // ============ K.qa：問いの場面 ============
@@ -453,7 +458,7 @@ K.qa=function(u,q,o){
   plate(o.kicker||'問い',640,188,col,{size:18,a:ka,glow:true,w:800});
   const size=n===1?60:52,lh=88,y0=n===1?350:350-lh/2;
   L.forEach((s,i)=>{const t0=.4+i*.9,a=out(seg(u,t0,t0+.8)),yy=y0+i*lh+(1-a)*18,z=sz(s,size,1120,900,26);txt(s,640,yy,z,INK,{w:900,a,glow:BLUE,blur:26})});
-  if(o.sub){const t0=.4+n*.9+.1,a=out(seg(u,t0,t0+.7));line(560,y0+(n-1)*lh+66,720,y0+(n-1)*lh+66,rgba(col,.7),2,{a});K.fit(o.sub,640,y0+(n-1)*lh+104+(1-a)*8,1000,24,GOLD2,{w:700,a})}
+  if(o.sub){const t0=.4+n*.9+.1,a=out(seg(u,t0,t0+.7));line(560,y0+(n-1)*lh+66,720,y0+(n-1)*lh+66,rgba(col,.7),2,{a});fit(o.sub,640,y0+(n-1)*lh+104+(1-a)*8,1000,24,GOLD2,{w:700,a})}
   x.restore()};
 
 // ============ K.recap：まとめの場面 ============
@@ -469,8 +474,8 @@ K.recap=function(u,items,o){
     const bx=150+ox;
     if(K.badge)K.badge(i+1,bx,yy,c,{r:25,fill:true});
     else{circ(bx,yy,25,c,{glow:c,blur:12});txt(String(i+1),bx,yy+1,28,'#06101e',{w:900})}
-    if(I.sub){K.fit(I.s,215+ox,yy-12,900,29,INK,{w:800,al:'left'});K.fit(I.sub,215+ox,yy+24,900,17,DIM,{w:500,al:'left'})}
-    else K.fit(I.s,215+ox,yy+1,900,30,INK,{w:800,al:'left'});
+    if(I.sub){fit(I.s,215+ox,yy-12,900,29,INK,{w:800,al:'left'});fit(I.sub,215+ox,yy+24,900,17,DIM,{w:500,al:'left'})}
+    else fit(I.s,215+ox,yy+1,900,30,INK,{w:800,al:'left'});
     x.restore();
     const ca=seg(u,ti+.7,ti+1.1);if(ca>0){const sc=1+.3*Math.sin(Math.PI*clamp(ca));x.save();x.translate(1150,yy);x.scale(sc,sc);check(0,0,30,GREEN,ca);x.restore()}});
   x.restore()};

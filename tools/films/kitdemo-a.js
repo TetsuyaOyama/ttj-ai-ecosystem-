@@ -27,13 +27,13 @@ scene(8,'K.link / K.flowDots / K.rings',TAG,(u,d,t)=>{K.bg('grid',t);HD('K.link 
  K.link([[210,200],[470,200]],BLUE,{k:seg(u,.6,2),arrow:1});K.link([[570,200],[840,200]],GOLD,{flow:t,arrow:1,k:seg(u,1.5,2.5)});
  K.link([[150,330],[150,420],[520,420],[520,330]],GREEN,{k:seg(u,2,4),arrow:1});K.link([[640,330],[640,420],[900,420],[900,340]],DIM,{dim:1});
  K.flowDots([[150,330],[150,420],[520,420],[520,330]],t,GREEN,{n:5,a:seg(u,4,4.6)});K.flowDots([[640,330],[640,420],[900,420],[900,340]],t,TEAL,{n:4,rev:1,speed:.4,r:6});
- K.link([[100,560],[400,560],[400,620],[800,620]],RED,{lw:5,k:seg(u,3,5),arrow:1});K.flowDots([[100,560],[400,560],[400,620],[800,620]],t,GOLD2,{n:6,speed:.25,a:seg(u,5,5.6)});
+ K.link([[100,560],[400,560],[400,620],[800,620]],RED,{lw:5,k:seg(u,3,5),arrow:1,dots:6,t});
  K.link([[900,520],[1100,640]],BLUE,{lw:2,k:.5,arrow:1})},'bright');
 cap(.5,7,'線、流れる粒、広がる輪の見本です。');
 // burst / stamp / cross / check / lower
 scene(8,'K.burst / K.stamp / K.cross / K.lower',TAG,(u,d,t)=>{K.bg('night',t);HD('K.burst  K.stamp  K.cross  K.lower');
  card(120,150,300,200,GREEN,1);txt('承認',270,250,36,GREEN,{w:900});K.burst(270,250,seg(u,1,2),GREEN,{r:60});K.burst(270,250,seg(u,3,4),GOLD,{r:70,n:16});
- K.stamp('承認済み',270,500,GREEN,seg(u,1.5,2.6));K.stamp('却下',600,500,RED,seg(u,3,4),{size:44,rot:.1});K.stamp('長い文言のはんこ（確認待ち）',980,500,GOLD,seg(u,4.5,5.6),{size:26});
+ K.stamp('承認済み',270,500,GREEN,seg(u,1.5,2.6));K.stamp('却下',600,500,RED,seg(u,3,4),{size:44,rot:.1,fade:seg(u,6,7.5)});K.stamp('長い文言のはんこ（確認待ち）',980,500,GOLD,seg(u,4.5,5.6),{size:26});
  K.cross(640,250,60,RED,seg(u,2,2.5));check(780,250,60,GREEN,seg(u,2.4,2.9));K.cross(900,250,34,RED);check(980,250,34,GREEN);K.cross(1060,250,20,RED);
  K.lower('帯の見出し：ローミング先の網を選ぶ','補足の一行。左下に出して、場面の説明に使う',seg(u,.4,1.2),{col:TEAL})},'tense');
 cap(.5,7,'火花、はんこ、バツ印、左下の帯の見本です。');
@@ -68,4 +68,6 @@ scene(7,'on・ring・bars・look・K.node',TAG,(u,d,t)=>{K.bg('room',t,{dim:.2})
  K.node(1000,400,240,76,'うすい装置',{icon:'server',col:GOLD,dim:1});K.node(250,540,160,56,'小さい',{icon:'cell',col:GREEN});K.node(520,540,200,56,'アイコンなし',{col:RED,led:RED});K.node(800,540,300,90,'大きめの箱',{icon:'globe',col:BLUE,sub:'補足の説明が長めでも収まる',led:GOLD})},'cool');
 cap(.5,6,'点灯・鳴る・視線・装置の箱の見本です。');
 scene(5,'大きく見る',TAG,(u,d,t)=>{K.bg('grid',t);['sim','sim','globe','sat','file','cloud'].forEach((n,i)=>K[n](130+i*205,300,{s:1.7,kind:i===1?'esim':undefined,ext:'.apn',lock:1,label:n}))},'cool');
-scene(4,'',TAG,(u,d,t)=>endcard(u,t,'おわり','kit A test'));
+scene(5,'ground:false と rings の clip',TAG,(u,d,t)=>{K.bg(Math.floor(u/2.5)%2?'desk':'night',t,{ground:false});HD('K.bg ground:false（night / desk）  K.rings clip','地面・机の面なし。輪は機器の四角の外だけ');
+ K.server(400,300,{s:1.3,label:'機器',t:u});K.rings(400,300,t,TEAL,{max:130,clip:[352,230,96,140]});K.node(800,300,260,70,'名前は8字まで',{icon:'db',sub:'長い説明は sub へ'});K.node(800,430,260,70,'とても長い名前の装置の例です',{icon:'db',sub:'アイコンを外して字に幅'});K.lower('左下の帯','補足は 14px 以上',1)},'cool');
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'おわり','kit A test'));
