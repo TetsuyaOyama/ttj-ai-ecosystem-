@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>路線10 調べる力 — 通しで見るロング版（全3本） | TTJ</title>
-<meta name="description" content="通信 全アニメ化プロジェクトの路線10「調べる力」（観測・切り分け・規格）。3本のアニメーション解説を、順番に 1 本につないだロング版。">
+<title>路線10 調べる力 — 通しで見るロング版（全7本） | TTJ</title>
+<meta name="description" content="通信 全アニメ化プロジェクトの路線10「調べる力」（観測・切り分け・規格）。7本のアニメーション解説を、順番に 1 本につないだロング版。">
 <style>
 :root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
 *{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
@@ -102,7 +102,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 </style></head>
 <body><div class="wrap">
 <div class="kicker">LONG VERSION ・ 路線 10 / 12</div>
-<h1>路線10 調べる力。観測・切り分け・規格 — 通しで見る（全3本）</h1>
+<h1>路線10 調べる力。観測・切り分け・規格 — 通しで見る（全7本）</h1>
 <div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="skip" id="skip" aria-hidden="true"></div><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
 <div class="scene" id="scene">&nbsp;</div>
 <div class="cap" id="cap" aria-live="off"></div>
@@ -113,7 +113,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 <p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きや全画面にすると読みやすくなります。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。「速さ」で再生の速さを変えられます。絵の下の「場面の一覧」から、好きな場面へ飛べます。これはロング版です。路線の作品を、順番に 1 本につないでいます（作品ごとのしめの場面は短くしてあります）。「作品と場面の一覧」や「前の作品・次の作品」で、好きな所へ飛べます。前に見た位置は、この端末の中に覚えていて、「つづきから」で戻れます。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
 <footer>
   <span class="nextup">次の路線：<a href="line-12.html">▶ 路線12 ベテランコーナー（ロング版）</a></span><br>
-  1 本ずつ見る：<a href="../core-network/fault-view.html">▶ 障害の見方</a>　｜　<a href="../telecom-anime/data-trouble.html">▶ データ通信障害の手順</a>　｜　<a href="../core-network/spec-walk.html">▶ 規格の歩き方</a><br>
+  1 本ずつ見る：<a href="../telecom-anime/observe.html">▶ 位置と通信の観測</a>　｜　<a href="../core-network/fault-view.html">▶ 障害の見方</a>　｜　<a href="../telecom-anime/log-triage.html">▶ ログ・トリアージ</a>　｜　<a href="../telecom-anime/sms-trouble.html">▶ SMS障害を追う</a>　｜　<a href="../telecom-anime/data-trouble.html">▶ データ通信障害の手順</a>　｜　<a href="../telecom-anime/capstone.html">▶ 証拠から次の一手</a>　｜　<a href="../core-network/spec-walk.html">▶ 規格の歩き方</a><br>
   <a href="./index.html">路線図（通信 全アニメ化プロジェクト）に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
   © TTJ
   <p class="analytics-note" data-analytics-note hidden></p>
@@ -1115,8 +1115,294 @@ const LONG={init(o){Object.assign(this,o);this.tag=['路線'+o.n+' ・ ロング
    txt('TTJ',640,650,22,GOLD,{w:900,a:seg(u,3.4,4.2)})},'bright');
   cap(.6,10,'路線'+L.n+'、'+L.name+'は、ここまでです。'+(L.nextName?'次は、'+L.nextName.replace('　','、')+'です。':'全部の路線を、走りきりました。'));ev(.6,'big')}};
 
-LONG.init({"n": 10, "name": "調べる力", "sub": "観測・切り分け・規格", "color": "#9FB3D9", "films": [{"slug": "fault-view", "short": "障害の見方"}, {"slug": "data-trouble", "short": "データ通信障害の手順"}, {"slug": "spec-walk", "short": "規格の歩き方"}], "nextName": "路線12　ベテランコーナー"});
+LONG.init({"n": 10, "name": "調べる力", "sub": "観測・切り分け・規格", "color": "#9FB3D9", "films": [{"slug": "observe", "short": "位置と通信の観測"}, {"slug": "fault-view", "short": "障害の見方"}, {"slug": "log-triage", "short": "ログ・トリアージ"}, {"slug": "sms-trouble", "short": "SMS障害を追う"}, {"slug": "data-trouble", "short": "データ通信障害の手順"}, {"slug": "capstone", "short": "証拠から次の一手"}, {"slug": "spec-walk", "short": "規格の歩き方"}], "nextName": "路線12　ベテランコーナー"});
 LONG.open();
+film({"slug": "observe", "short": "位置と通信の観測", "sub": "どこで、何が見えるか", "say": [["Measurement Report", "メジャメント レポート"], ["Tracking Area", "トラッキング エリア"], ["Reject cause", "リジェクト コーズ"], ["Serving Cell", "サービング セル"], ["Handover", "ハンドオーバー"], ["EPS-AKA", "イーピーエス エーケーエー"], ["eNodeB", "イーノードビー"], ["Attach", "アタッチ"], ["Paging", "ページング"], ["VPLMN", "ブイピーエルエムエヌ"], ["HPLMN", "エイチピーエルエムエヌ"], ["ICCID", "アイシーシーアイディー"], ["S8HR", "エスエイトエイチアール"], ["E2EE", "イーツーイーイー"], ["IMSI", "アイエムエスアイ"], ["TEID", "ティーイーアイディー"], ["LBO", "エルビーオー"], ["IRI", "アイアールアイ"], ["MME", "エムエムイー"], ["HSS", "エイチエスエス"], ["NAS", "ナス"], ["TAI", "タイ"], ["MNO", "エムエヌオー"], ["APN", "エーピーエヌ"], ["GTP", "ジーティーピー"], ["S6a", "エスシックスエー"], ["IMS", "アイエムエス"], ["RRC", "アールアールシー"], ["PDN", "ピーディーエヌ"], ["IoT", "アイオーティー"], ["CC", "シーシー"], ["GW", "ゲートウェイ"], ["UE", "ユーイー"], ["IP", "アイピー"], ["DB", "ディービー"]]},function(){
+// 位置と通信の観測 — どこで、何が見えるか（通信の講義室 CHAPTER 17）
+// 筋：1 台のクルマが LTE で網につながる 1 本の道。その道の途中に「目」を置き、どこで何が見えるか／見えないかを見ていく。
+// 位置の分かり方の段階、Idle と Connected、LI の概説（IRI と CC）、ローミングの観測点と切り分けまで、同じ道の上で。
+const TAG=['OBSERVE','#9FB3D9'];
+const ob_c='#9FB3D9',ob_hss='#F28FB3',ob_gw='#F2A65A';
+
+// ---- 道（全面）：UE → eNodeB → MME → GW、MME から HSS へ枝 ----
+const ob_P={ue:[130,450],ran:[380,450],mme:[640,450],gw:[950,450],hss:[950,240]};
+const ob_L={'ue-ran':[[194,450],[316,450]],'ran-mme':[[444,450],[576,450]],'mme-gw':[[704,450],[886,450]],'mme-hss':[[640,394],[640,240],[890,240]]};
+function ob_road(u,t,o){o=o||{};const A=o.a??1,s=.95,lit=o.lit||{},al=o.al||{},dy=o.dy||0;
+  for(const k in ob_L){const p=ob_L[k].map(q=>[q[0],q[1]+dy]);K.link(p,DIM,{dim:1,a:A*.8});if(lit[k]>0)K.link(p,GOLD2,{k:lit[k],a:A})}
+  const P=ob_P,f=k=>al[k]??1;
+  K.tcu(P.ue[0],P.ue[1]+dy,{s,label:'UE',sub:'クルマの通信機',a:A*f('ue')});
+  K.cell(P.ran[0],P.ran[1]+dy,{s,label:'eNodeB',sub:'基地局',a:A*f('ran')});
+  K.server(P.mme[0],P.mme[1]+dy,{s,label:'MME',sub:'在圏の管理',a:A*f('mme'),t});
+  K.router(P.gw[0],P.gw[1]+dy,{s,label:'GW',sub:'S-GW / P-GW',a:A*f('gw'),t});
+  K.db(P.hss[0],P.hss[1]+dy,{s,label:'HSS',sub:'加入者DB',a:A*f('hss')})}
+// ---- 道（上の帯）：箱で小さく ----
+const ob_B={ue:[130,215,'UE','tcu','クルマの通信機',TEAL],ran:[390,215,'eNodeB','cell','基地局',BLUE],mme:[650,215,'MME','server','在圏の管理',GOLD],gw:[910,215,'GW','router','S-GW / P-GW',ob_gw],hss:[650,105,'HSS','db','加入者DB',ob_hss]};
+function ob_bnode(k,a,hit){const n=ob_B[k];K.node(n[0],n[1],170,66,n[2],{icon:n[3],col:n[5],sub:n[4],a:a??1,hit:hit||0})}
+function ob_bar(a){a=a??1;
+  [[[215,215],[305,215]],[[475,215],[565,215]],[[735,215],[825,215]],[[650,183],[650,138]]].forEach(p=>K.link(p,DIM,{dim:1,a:a*.8}));
+  for(const k in ob_B)ob_bnode(k,a)}
+function ob_note(s,a){txt(s||'図は説明用のイメージ',1244,702,14,DIM,{al:'right',w:700,a:a??1})}
+// 見るもの／見えないものの小見出し
+function ob_h(s,px,py,col,a){txt(s,px,py,22,col,{al:'left',w:900,a})}
+
+// ============================================================ 1. 題
+scene(7,'',TAG,(u,d,t)=>{K.bg('night',t);
+  K.tcu(230,520,{s:1.2,a:seg(u,.2,.8)});K.cell(490,520,{s:1.2,a:seg(u,.4,1)});K.server(750,520,{s:1.2,a:seg(u,.6,1.2),t});K.db(1010,520,{s:1.2,a:seg(u,.8,1.4)});
+  K.link([[300,520],[420,520]],ob_c,{k:seg(u,1.4,2.2)});K.link([[560,520],[680,520]],ob_c,{k:seg(u,2,2.8)});K.link([[820,520],[940,520]],ob_c,{k:seg(u,2.6,3.4)});
+  K.eye(490,400,{s:1.2,look:Math.sin(u*2.2)*.7,a:seg(u,3,3.8)});
+  title('位置と通信の観測','どこで、何が見えるか',seg(u,.4,1.4),{y:200,size:70,k:'通信の講義室 CHAPTER 17',kc:ob_c})},'cool');
+cap(.6,6.6,'網のどこに立つと、何が見えるのか。');ev(.5,'ping');ev(3.2,'blip');
+
+// ============================================================ 2. つかみ：目が道を渡る
+scene(14,'網のどこに立つと、何が見えるか',TAG,(u,d,t)=>{K.bg('grid',t);
+  const X=[130,380,630,880,1130],Y=430,A=seg(u,.2,.8);
+  K.tcu(X[0],Y,{s:.9,label:'UE',sub:'クルマ',a:A});K.cell(X[1],Y,{s:.9,label:'eNodeB',sub:'基地局',a:A});K.server(X[2],Y,{s:.9,label:'MME',sub:'在圏の管理',a:A,t});K.db(X[3],Y,{s:.9,label:'HSS',sub:'加入者DB',a:A});K.router(X[4],Y,{s:.9,label:'GW',sub:'S-GW / P-GW',a:A,t});
+  for(let i=0;i<4;i++)K.link([[X[i]+62,Y],[X[i+1]-62,Y]],DIM,{dim:1,a:A*.8});
+  // 目が 4 か所を順に渡る
+  const hop=ease(seg(u,3.6,4.4))+ease(seg(u,6,6.8))+ease(seg(u,8.4,9.2));
+  const ep=along([[X[1],250],[X[2],250],[X[3],250],[X[4],250]],hop/3);
+  K.eye(ep[0],ep[1],{s:1.3,look:Math.sin(u*2.4)*.6,a:seg(u,1.4,2.2)});
+  const Q=[['今、どのセル？',1.9],['在圏は、どのエリア？',4.6],['契約は、どうなっている？',7],['IP は、あるか？',9.4]];
+  Q.forEach((q,i)=>pill(q[0],X[i+1],Y+118,[BLUE,GOLD,ob_hss,ob_gw][i],{size:18,a:seg(u,q[1],q[1]+.6)}));
+  pill('網は「人」ではなく、加入者・端末・セッション・在圏を管理している',640,640,GOLD,{size:20,a:seg(u,10.6,11.4)});
+  },'cool');
+cap(.5,5.2,'立つ場所が変われば、見えるものも変わる。');
+cap(5.6,10.2,'基地局、MME、加入者DB、ゲートウェイ。');
+cap(10.4,13.8,'網が管理しているのは、人ではなく、情報だ。');
+ev(1.6,'ping');ev(4,'blip');ev(6.4,'blip');ev(8.8,'blip');ev(11,'ok');
+
+// ============================================================ 3. 1 本の道：LTE Attach
+const ob_steps=[[1,4.4,'① RRC 接続。Attach Request を出す'],[4.4,7.4,'② 基地局は NAS を MME へ中継する'],[7.4,10,'③ MME が HSS に、認証と契約の情報を求める'],[10,12.4,'④ 戻った情報で、EPS-AKA 認証と契約の確認'],[12.4,14.8,'⑤ S-GW / P-GW に、セッションを作る'],[14.8,17,'⑥ Attach 成立。UE は通信できる']];
+scene(17,'1 台のクルマが、網につながるまで',TAG,(u,d,t)=>{K.bg('room',t,{dim:.3});
+  const k=clamp(1-seg(u,7.2,9)),R=ob_L;
+  const lit={'ue-ran':seg(u,1.4,4),'ran-mme':seg(u,4.8,7),'mme-hss':seg(u,7.8,9.8),'mme-gw':seg(u,12.8,14.6)};
+  K.camTo(k,[640,360,1],[385,450,1.35],()=>{
+    ob_road(u,t,{lit,a:seg(u,.2,.8)});
+    packet(R['ue-ran'],seg(u,1.4,3.6),'Attach Request',GOLD2);
+    packet(R['ran-mme'],seg(u,4.8,6.8),'NAS',GOLD2);
+    packet(R['mme-hss'],seg(u,7.8,9.6),'S6a',ob_hss);
+    packet(R['mme-hss'].slice().reverse(),seg(u,10.2,12),'認証・契約',ob_hss);
+    packet(R['mme-gw'],seg(u,12.8,14.6),'セッション',ob_gw);
+  });
+  ob_steps.forEach(s=>pill(s[2],640,92,GOLD,{size:21,a:win(u,s[0],s[1],.3)}));
+  K.stamp('Attach 成立',200,350,GREEN,seg(u,15,15.8),{size:30});
+  if(u>15.6){[['ran',380,350],['mme',720,360],['hss',1040,240],['gw',950,350]].forEach((e,i)=>K.eye(e[1],e[2],{s:.55,look:Math.sin(u*2+i)*.6,a:seg(u,15.8+i*.2,16.4+i*.2)}))}
+  },'cool');
+cap(.5,6.4,'クルマはセルを選び、「つなぎたい」と伝える。');
+cap(6.8,12.2,'MME が、加入者の台帳（HSS）から、認証と契約の情報を受け取る。');
+cap(12.6,16.8,'セッションができて、Attach が成立する。');
+ev(1.6,'up');ev(4.8,'up');ev(7.8,'whoosh');ev(10.2,'dn');ev(12.8,'whoosh');ev(15.2,'big');
+
+// ============================================================ 4. 基地局に立つ
+scene(14,'基地局に立つと',TAG,(u,d,t)=>{K.bg('grid',t);
+  ob_bar(1);K.spot(390,215,115,seg(u,.5,1.3)*.72);ob_bnode('ran',1,seg(u,1.2,1.8));
+  line(390,250,390,284,BLUE,2,{dash:[4,6],a:seg(u,1.4,2)});
+  K.eye(390,322,{s:.8,look:Math.sin(u*1.8)*.7,a:seg(u,1.2,1.8)});
+  ob_h('ここで見るもの',60,398,GREEN,seg(u,1.8,2.4));
+  K.checklist(60,424,520,['Serving Cell の情報','RRC 接続の状態','Measurement Report'],seg(u,2.4,6)*3,{rowH:52});
+  ob_h('ここで気をつけること',660,398,RED,seg(u,7,7.6));
+  K.checklist(660,424,540,[{label:'NAS の終端',ng:true,sub:'MME へ中継'},{label:'端末の位置',ng:true,sub:'基地局の位置とは別'}],seg(u,7.6,10.6)*2,{rowH:60});
+  pill('最初の切り分け：電波で落ちたか、Attach 以降で落ちたか',640,660,GOLD,{size:19,a:seg(u,11,11.8)});
+  },'cool');
+cap(.5,6.6,'基地局では、つながっているセルと、無線の状態が見える。');
+cap(7,10.6,'ただし NAS は終端せず、MME へ中継する。');
+cap(11,13.8,'電波の問題かどうかは、ここで分ける。');
+ev(1.2,'ping');ev(3,'tick');ev(4.2,'tick');ev(5.4,'tick');ev(8.4,'no');ev(10,'no');
+
+// ============================================================ 5. MME に立つ
+scene(14,'MME に立つと',TAG,(u,d,t)=>{K.bg('grid',t);
+  ob_bar(1);K.spot(650,215,115,seg(u,.5,1.3)*.72);ob_bnode('mme',1,seg(u,1.2,1.8));
+  line(650,248,650,284,GOLD,2,{dash:[4,6],a:seg(u,1.4,2)});
+  K.eye(650,322,{s:.8,look:Math.sin(u*1.8)*.7,a:seg(u,1.2,1.8)});
+  ob_h('ここで見るもの',60,398,GREEN,seg(u,1.8,2.4));
+  K.checklist(60,424,540,['IMSI / GUTI','TAI（Tracking Area）','UE コンテキスト','Serving eNodeB','Attach の Reject cause'],seg(u,2.4,8)*5,{rowH:46});
+  ob_h('ここで言い切れないこと',680,398,RED,seg(u,8.4,9));
+  K.checklist(680,424,520,[{label:'Idle 中の今のセル',ng:true,sub:'TA 単位が基本'}],seg(u,9,10.2),{rowH:60});
+  pill('4G の障害解析の交差点。まず NAS の原因コード',640,660,GOLD,{size:19,a:seg(u,10.8,11.6)});
+  },'cool');
+cap(.5,6.6,'MME では、だれが、どのエリアにいるかが見える。');
+cap(7,11,'待ち受け中のセルまでは、常には持たない。');
+cap(11.2,13.8,'失敗したら、まず原因コード。');
+ev(1.2,'ping');ev(3,'tick');ev(4.2,'tick');ev(5.4,'tick');ev(6.6,'tick');ev(9.4,'no');
+
+// ============================================================ 6. HSS と GW に立つ
+scene(14,'HSS と GW に立つと',TAG,(u,d,t)=>{K.bg('grid',t);
+  ob_bar(1);K.spot(780,160,330,seg(u,.5,1.3)*.6);ob_bnode('hss',1,seg(u,1.2,1.8));ob_bnode('gw',1,seg(u,1.6,2.2));
+  K.eye(850,105,{s:.7,look:Math.sin(u*1.8)*.7,a:seg(u,1.2,1.8)});
+  K.eye(910,322,{s:.8,look:Math.sin(u*1.8+1)*.7,a:seg(u,1.6,2.2)});
+  line(910,250,910,284,ob_gw,2,{dash:[4,6],a:seg(u,1.8,2.4)});
+  ob_h('HSS で見るもの',60,398,ob_hss,seg(u,2.2,2.8));
+  K.checklist(60,424,540,['加入者の登録','Roaming の許可','APN の登録','S6a の結果コード'],seg(u,2.8,6.4)*4,{rowH:48});
+  ob_h('GW で見るもの',680,398,ob_gw,seg(u,6.8,7.4));
+  K.checklist(680,424,540,['UE の IP アドレス','APN と PDN セッション','GTP トンネルの TEID','NAT/Firewall のログ'],seg(u,7.4,11)*4,{rowH:48});
+  pill('Attach は成功、でもデータだけ不通 → 制御とデータを分けて見る',640,660,GOLD,{size:19,a:seg(u,11.4,12.2)});
+  },'cool');
+cap(.5,6.4,'HSS では、契約が正しく登録されているかを見る。');
+cap(6.8,11.2,'GW では、IP とセッションができているかを見る。');
+cap(11.4,13.8,'制御とデータは、分けて確かめる。');
+ev(1.4,'ping');ev(3.2,'tick');ev(4.4,'tick');ev(5.6,'tick');ev(7.8,'tick');ev(9,'tick');ev(10.2,'tick');
+
+// ============================================================ 7. 別々の情報
+scene(14,'見えるものは、別々の情報',TAG,(u,d,t)=>{K.bg('grid',t);
+  const dy=0;ob_road(u,t,{dy,lit:{'ue-ran':1,'ran-mme':1,'mme-hss':1,'mme-gw':1},a:1});
+  const P=ob_P,tg=(s,px,py,col,a)=>pill(s,px,py,col,{size:18,a});
+  const ic=[ob_hss,BLUE,GREEN];
+  const a1=seg(u,2,2.6),a2=seg(u,3.2,3.8),a3=seg(u,5.4,6),a4=seg(u,6.4,7),a5=seg(u,7.4,8),a6=seg(u,9.4,10);
+  tg('MSISDN 等（契約）',P.hss[0]+170,P.hss[1]+dy-20,ob_hss,a1);tg('IMSI',P.hss[0]+170,P.hss[1]+dy+24,ob_hss,a2);
+  tg('加入者コンテキスト',P.mme[0],P.mme[1]+dy+122,GOLD,a3);tg('TAI',P.mme[0],P.mme[1]+dy+168,GOLD,a4);
+  tg('Serving Cell',P.ran[0],P.ran[1]+dy+122,BLUE,a5);
+  tg('PDN Session',P.gw[0],P.gw[1]+dy+122,ob_gw,a6);
+  K.steps(640,110,1000,[{label:'Identity',sub:'だれの'},{label:'Mobility',sub:'どこに'},{label:'Session',sub:'どの道'},{label:'Service',sub:'何の用'}],seg(u,2,10.5)*4,{t});
+  pill('別々の情報。混同しないで、この順に整理する',640,672,GOLD,{size:20,a:seg(u,11,11.8)});
+  },'cool');
+cap(.5,5.8,'契約の番号、IMSI、MME 上の情報、セル、セッション。');
+cap(6.2,9.6,'これらは、別々の情報だ。');
+cap(9.8,13.8,'識別、居場所、セッション、サービスの順に整理する。');
+ev(2,'tick');ev(3.2,'tick');ev(5.4,'tick');ev(6.4,'tick');ev(7.4,'tick');ev(9.4,'tick');ev(11.2,'ok');
+
+// ============================================================ 8. 位置の段階
+scene(15,'位置の分かり方は、一段ではない',TAG,(u,d,t)=>{K.bg('paper',t);
+  const cx=300,cy=390,R=[[235,ob_c],[150,BLUE],[90,GOLD],[42,GREEN]];
+  const at=i=>seg(u,1.4+i*2.6,2.1+i*2.6);
+  R.forEach((r,i)=>{const a=at(i);if(a>0){circ(cx,cy,r[0]*ease(a),r[1],{a:.09*a});circ(cx,cy,r[0]*ease(a),r[1],{stroke:1,lw:3,a:a*(i===3?1:.9),glow:r[1],blur:10})}});
+  K.tcu(cx,cy,{s:.5,a:seg(u,.4,1)});
+  // 基地局の位置と端末の位置は別
+  const tw2=seg(u,10.4,11);K.cell(190,285,{s:.5,a:tw2});line(222,310,cx-26,cy-16,DIM,2,{dash:[5,6],a:tw2});
+  pill('基地局の位置 ≠ 端末の位置',cx,660,GOLD,{size:19,a:tw2});
+  const k=at(0)+at(1)+at(2)+at(3),cur=Math.min(3,Math.floor(Math.max(0,(u-1.4)/2.6)));
+  K.table(620,120,{cols:[{label:'レベル',w:180},{label:'代表情報・方式',w:430}],
+    rows:[['在圏エリア','TAI / Tracking Area'],['Serving Cell','ECGI / NR Cell Identity'],['無線測位','E-CID・OTDOA・UL/DL-TDOA・Multi-RTT 等'],['衛星測位連携','A-GNSS 等']],
+    k,rowH:68,size:19,col:ob_c,hdrH:44,hl:u>1.4&&u<10.4?[[cur,-1,[ob_c,BLUE,GOLD,GREEN][cur]]]:[]});
+  pill('精度は、環境・実装・端末の対応しだい',920,500,GOLD,{size:19,a:seg(u,9,9.8)});
+  pill('良い条件では高精度になり得る。常に同じではない',920,552,GREEN,{size:18,a:seg(u,9.6,10.4)});
+  ob_note('円の大きさは説明用のイメージ',seg(u,1.4,2));
+  },'cool');
+cap(.5,6.4,'位置は、段階で変わる。まず在圏エリア、次にセル。');
+cap(6.8,11.4,'さらに無線の測位、衛星の測位。精度は、条件しだいだ。');
+cap(11.6,14.8,'基地局の場所＝端末の場所、ではない。');
+ev(1.4,'ping');ev(4,'ping');ev(6.6,'ping');ev(9.2,'ping');ev(10.6,'tick');
+
+// ============================================================ 9. 落とし穴：Idle と Connected
+function ob_cells(cx,cy,lit,a){const C=[[0,0],[-100,0],[100,0],[-50,-87],[50,-87],[-50,87],[50,87]];
+  C.forEach((c,i)=>{const on=lit===i;circ(cx+c[0],cy+c[1],50,on?GREEN:ob_c,{stroke:1,lw:on?4:2,a:a*(on?1:.55),glow:on?GREEN:null,blur:12});if(on)circ(cx+c[0],cy+c[1],50,GREEN,{a:a*.18})});return C}
+scene(16,'落とし穴：待ち受け中は、常にピンポイントではない',TAG,(u,d,t)=>{K.bg('grid',t);
+  const ST=K.states({nodes:[{id:'i',label:'ECM-IDLE',sub:'待ち受け中',x:300,y:185,col:ob_c,w:210},{id:'c',label:'Connected',sub:'通信中',x:900,y:185,col:GREEN,w:210}],
+    edges:[{from:'i',to:'c',label:'Paging'},{from:'c',to:'c',label:'Handover'}]});
+  ST.draw(u,seg(u,.2,.8),{cur:u<7?'i':'c',from:'i',to:'c',k:ease(seg(u,5.6,7)),show:seg(u,.6,2)*2,t});
+  const A=seg(u,.8,1.4);
+  // 左：Idle。Tracking Area 単位
+  K.zone(110,300,380,310,'Tracking Area',ob_c,{a:A});ob_cells(300,455,-1,A);
+  const q=seg(u,1.6,2.2)*(1-seg(u,5.4,5.8));if(q>0){K.badge('?',300+Math.sin(u*1.6)*100,455+Math.cos(u*1.3)*60,GOLD,{r:20,fill:1,a:q})}
+  pill('MME は、エリア単位で管理（基本）',300,638,ob_c,{size:17,a:seg(u,2.6,3.2)});
+  // Paging の波
+  if(u>5.4&&u<8)K.rings(300,455,t,GOLD,{max:170,a:seg(u,5.4,5.8)*(1-seg(u,7.2,8)),n:3});
+  // 右：Connected。セルが具体になる
+  const cs=ob_cells(900,455,-1,A*.4*(1-seg(u,7.4,8)));
+  const trip=[[100,0],[0,0],[-50,-87]],pp=ease(seg(u,9.4,14)),w=along(trip.map(c=>[900+c[0],455+c[1]]),pp);
+  let best=0,bd=1e9;cs.forEach((c,i)=>{const dd=Math.hypot(900+c[0]-w[0],455+c[1]-w[1]);if(dd<bd){bd=dd;best=i}});
+  const B=seg(u,7.4,8);if(B>0){ob_cells(900,455,best,B);K.tcu(w[0],w[1],{s:.42,a:B})}
+  pill('Serving Cell が具体になる',900,638,GREEN,{size:17,a:seg(u,8,8.6)});
+  pill('移動中は、Measurement Report と Handover でセルが変わる',900,290,GOLD,{size:16,a:seg(u,10.6,11.4)});
+  K.cross(300,455,40,RED,seg(u,3.8,4.4)*(1-seg(u,5.4,5.8)));
+  pill('Idle 中は、現在セルを常に持つとは限らない',640,688,RED,{size:18,a:seg(u,12.4,13.2)});
+  ob_note('図は説明用のイメージ',seg(u,1,1.6));
+  },'tense');
+cap(.5,5.6,'待ち受け中は、エリアの単位で管理するのが基本。');
+cap(6,10.8,'着信などで Paging し、端末が応えて通信中に。');
+cap(11,15.6,'通信中はセルが具体に。常時ピンポイント追跡ではない。');
+ev(2,'tick');ev(4,'no');ev(5.6,'whoosh');ev(7.4,'ok');ev(9.6,'blip');ev(12.6,'buzz');
+
+// ============================================================ 10. Lawful Interception（概説）
+scene(17,'法令にもとづく傍受のしくみ（概説）',TAG,(u,d,t)=>{K.bg('room',t,{dim:.35});
+  const A=seg(u,.2,.8),Y=300;
+  pill('公開規格の範囲での、しくみの概説',640,92,GOLD,{size:20,a:seg(u,.4,1)});
+  pill('「規格上可能」＝「任意に利用可能」ではない',640,140,RED,{size:19,a:seg(u,1.2,2)});
+  K.tcu(130,Y,{s:.85,label:'UE',a:A});K.cloud(640,Y,{s:1.05,label:'MNO の網',a:A});K.server(1140,Y,{s:.85,label:'アプリ',sub:'サービス側',a:A,t});
+  const L=[[200,Y],[560,Y],[740,Y],[1060,Y]];K.link(L,DIM,{dim:1,a:A});
+  const e2=seg(u,9,9.8);
+  if(e2<1)K.flowDots(L,t,GOLD2,{n:6,speed:.2,a:seg(u,1.6,2.4)*(1-e2)});
+  if(u>9){const f=(t*.16)%1;for(let i=0;i<3;i++){const q=along(L,(f+i/3)%1);K.shield(q[0],q[1]-4,{s:.4,mark:'lock',col:GREEN,a:e2})}}
+  pill('網は IP パケットを運ぶ',640,215,TEAL,{size:19,a:seg(u,2,2.8)});
+  // IRI / CC
+  const cd=(px,col,h,sub,body,a)=>{rr(px,430,540,132,14,{fill:'rgba(8,16,30,.94)',stroke:col,lw:2.5,a,glow:col,blur:10});txt(h,px+28,458,28,col,{al:'left',w:900,a});txt(sub,px+28,490,16,DIM,{al:'left',a});txt(body,px+28,528,19,INK,{al:'left',a})};
+  cd(70,TEAL,'IRI','Intercept Related Information','識別・時刻・セッション・位置関連情報等',seg(u,4,4.8));
+  cd(670,GOLD,'CC','Content of Communication','対象サービスにおける通信内容',seg(u,6.4,7.2));
+  pill('E2EE のアプリ通信：運んでいても、それだけで平文は読めない',640,610,GREEN,{size:19,a:seg(u,11,11.8)});
+  pill('原典の入口：TS 33.126 / 33.127 / 33.128 系',640,660,ob_c,{size:17,a:seg(u,13.6,14.4)});
+  },'cool');
+cap(.5,5,'ここは、公開規格の範囲での、しくみの概説。');
+cap(5.4,10.2,'IRI は通信に関わる情報、CC は通信の中身。');
+cap(10.6,16.6,'運べることと、平文が読めることは別の話だ。');
+ev(1.2,'tick');ev(4.2,'ping');ev(6.6,'ping');ev(11.2,'ok');
+
+// ============================================================ 11. ローミング：観測点が分かれる
+scene(17,'ローミング：観測点が、網に分かれる',TAG,(u,d,t)=>{K.bg('world',t,{dim:.35});
+  const lbo=seg(u,8.6,9.6),A=seg(u,.2,.8),Y=330;
+  K.zone(40,120,600,500,'VPLMN（訪問先の網）',GOLD,{a:A});K.zone(660,120,580,500,'HPLMN（ホームの網）',TEAL,{a:A});
+  // モード札
+  pill('S8HR',560,76,GOLD,{size:20,a:A,glow:lbo<.5?GOLD:null,fill:lbo<.5?'rgba(217,184,74,.28)':null});pill('LBO',720,76,TEAL,{size:20,a:A,glow:lbo>=.5?TEAL:null,fill:lbo>=.5?'rgba(92,195,199,.28)':null});
+  K.tcu(110,Y,{s:.7,label:'UE',a:A});
+  K.node(270,Y,150,64,'RAN/MME',{icon:'cell',col:BLUE,sub:'現地の無線・在圏',a:A});
+  const sg=lbo<.5?'V-SGW':'V-PGW',sgs=lbo<.5?'中継':'出口';
+  K.node(500,Y,150,64,sg,{icon:'router',col:GOLD,sub:sgs,a:A,hit:seg(u,8.8,9.6)*(1-seg(u,9.6,10))});
+  K.node(790,Y,150,64,'H-PGW',{icon:'router',col:ob_gw,sub:'出口',a:A*(1-lbo*.65)});
+  K.node(1070,Y,170,64,lbo<.5?'Home IMS':'S-CSCF',{icon:'server',col:ob_hss,sub:'ホーム側',a:A});
+  // 線
+  K.link([[170,Y],[195,Y]],DIM,{dim:1,a:A});K.link([[345,Y],[425,Y]],DIM,{dim:1,a:A});
+  const s1=seg(u,1.4,2.4),s2=seg(u,2.6,3.6),s3=seg(u,4,5.4),s4=seg(u,5.8,6.8);
+  K.link([[140,Y],[195,Y]],GOLD2,{k:s1,a:A});K.link([[345,Y],[425,Y]],GOLD2,{k:s1,a:A});
+  K.link([[575,Y],[715,Y]],GOLD2,{k:s3*(1-lbo),a:A*(1-lbo)});K.link([[865,Y],[985,Y]],GOLD2,{k:s4*(1-lbo),a:A*(1-lbo)});
+  pill('S8',645,Y-34,GOLD,{size:17,a:seg(u,4.6,5.2)*(1-lbo)});
+  // LBO の道
+  K.node(500,500,150,64,'P-CSCF',{icon:'server',col:BLUE,sub:'訪問側',a:lbo});
+  K.link([[500,362],[500,468]],GOLD2,{k:lbo,a:lbo});K.link([[575,500],[1070,500],[1070,362]],GOLD2,{k:seg(u,10.2,12),a:lbo});
+  pill('IMS 制御をホームへ',820,500+34,TEAL,{size:16,a:seg(u,11.2,12)});
+  // 目
+  const e1=seg(u,2.6,3.4);K.eye(270,235,{s:.7,look:Math.sin(u*2)*.6,a:e1});pill('VPLMN：無線・在圏',270,405,GOLD,{size:17,a:seg(u,3.2,3.8)});
+  const ex=790-290*ease(seg(u,8.6,9.8)),pv=seg(u,5.6,6.2);
+  K.eye(ex,235,{s:.7,look:Math.sin(u*2+1)*.6,a:seg(u,4.2,5)});
+  pill('PDN の出口と Home IMS は HPLMN 側',790,405,TEAL,{size:17,a:pv*(1-seg(u,8.4,8.9))});
+  pill('IP も VPLMN 側へ',500,405,GOLD,{size:17,a:seg(u,9.8,10.4)});
+  pill('位置に近い観測点と、契約・サービスの観測点が、別の事業者に',640,588,GOLD,{size:19,a:seg(u,7.2,8)*(1-seg(u,8.4,8.9))});
+  pill('LBO：出口が訪問側に。制度との整合は、個別に確認する',640,660,GOLD,{size:19,a:seg(u,12.6,13.4)});
+  },'cool');
+cap(.5,6.4,'海外では、現地のセルにつながる。無線と在圏は、訪問先の網。');
+cap(6.8,12.4,'S8HR では、出口と IMS がホーム側に寄る。');
+cap(12.8,16.6,'LBO では、IP の出口も訪問側に寄る。');
+ev(1.6,'up');ev(4.4,'whoosh');ev(5.8,'whoosh');ev(8.8,'big');ev(12.8,'tick');
+
+// ============================================================ 12. 海外だけ不可の切り分け
+scene(15,'「海外だけ不可」の切り分け',TAG,(u,d,t)=>{K.bg('paper',t);
+  txt('海外だけ不可（国内では動く）',390,86,24,INK,{w:900,a:seg(u,.2,.8)});
+  const N=[{id:'q1',kind:'q',label:['訪問先に','Attach 成功？'],x:330,y:190,w:240},
+    {id:'a1',kind:'a',label:['Roaming 許可','PLMN 選択'],sub:'VPLMN の Reject',x:130,y:360,w:210},
+    {id:'q2',kind:'q',label:['データは通る','VoLTE だけ不可？'],x:540,y:360,w:250},
+    {id:'a2',kind:'a',label:['IMS roaming','S8HR / LBO 条件'],x:390,y:540,w:220},
+    {id:'a3',kind:'a',label:['PDN Session','Home Routing'],x:650,y:540,w:190}];
+  const TR=K.tree({nodes:N,edges:[{from:'q1',to:'a1',label:'いいえ'},{from:'q1',to:'q2',label:'はい'},{from:'q2',to:'a2',label:'はい'},{from:'q2',to:'a3',label:'いいえ'}]});
+  TR.draw(u,seg(u,.4,1.2),{path:['q1','q2','a2'],k:seg(u,2,9)*2});
+  pill('S8 / PDN / IMS の経路を確認',720,262,GOLD,{size:16,a:seg(u,6,6.8)});
+  txt('国内で動くなら、端末の基本機能は生きている可能性が高い',390,630,17,DIM,{a:seg(u,1.2,2)});
+  // Identity Resolution
+  txt('IoT：Identity Resolution',1030,92,22,GOLD,{w:900,a:seg(u,8,8.8)});
+  K.steps(1030,370,470,[{label:'機器シリアル'},{label:'通信モジュール'},{label:'ICCID'},{label:'IMSI'},{label:'Session'},{label:'Visited PLMN'}],seg(u,8.6,14)*6,{vert:true,bw:300,h:50,t,a:seg(u,8,8.8)});
+  },'cool');
+cap(.5,7.2,'まず症状から切る。海外だけ不可なら、訪問先への Attach から見る。');
+cap(7.6,14.8,'IoT 機器では、機器から訪問先の網まで、識別をたどるのが核心だ。');
+ev(2,'tick');ev(4.4,'tick');ev(6.8,'ping');ev(9.2,'tick');ev(12,'tick');ev(14,'ok');
+
+// ============================================================ 13. まとめ
+scene(12,'',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.2});
+  K.recap(u,['道の途中に目を置くと、見えるものが変わる','待ち受け中はエリアが基本、通信中はセルが具体に','IRI と CC は別。運べても平文とは限らない','ローミングでは、観測点が事業者に分かれる'],{col:ob_c,t0:.6,step:1.3})},'bright');
+cap(.5,5.6,'どこに立つかで、見えるものが決まる。');
+cap(6,11.4,'見えないものは、見えないと知っておく。');
+ev(.8,'tick');ev(2.1,'tick');ev(3.4,'tick');ev(4.7,'ok');
+
+// ============================================================ 14. しめ
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'どこに立つかで、見えるものが決まる。','位置と通信の観測'),'bright');
+cap(.8,7,'目を置く場所を選べば、調べる道が見えてくる。');ev(2,'big');
+
+});
 film({"slug": "fault-view", "short": "障害の見方", "sub": "どこから見て、切り分けるか", "say": [["Cause", "コーズ"], ["cause", "コーズ"], ["HTTP", "エイチティーティーピー"], ["SBI", "エスビーアイ"], ["N11", "エヌジュウイチ"], ["404", "よんひゃくよん"], ["APN", "エーピーエヌ"], ["NF", "エヌエフ"], ["N7", "エヌセブン"], ["S5", "エスファイブ"], ["Gx", "ジーエックス"]]},function(){
 // 障害の見方 — どこから見て、どう切り分けるか（路線10 調べる力）
 // 筋：コアの側から、1 件の障害を追う。統計で入り、範囲を割り、通しのトレースを作り、三つの問いで「止まった手順」を決め、原因値は起点まで掘る。
@@ -1436,6 +1722,588 @@ cap(.5,7.5,'端末や電波を疑う前に、止まった手順を探そう。')
 cap(8,13.5,'見る装置は、そこから自然に決まる。');ev(.6,'ding');
 
 });
+film({"slug": "log-triage", "short": "ログ・トリアージ", "sub": "怪しい一行を、見つける", "say": [["combined", "コンバインド"], ["Attach", "アタッチ"], ["INVITE", "インバイト"], ["MT-SMS", "エムティーエスエムエス"], ["MO-SMS", "エムオーエスエムエス"], ["VoLTE", "ボルテ"], ["Cause", "コーズ"], ["S8HR", "エスエイトエイチアール"], ["eDRX", "イーディーアールエックス"], ["PLMN", "ピーエルエムエヌ"], ["SMSC", "エスエムエスシー"], ["typo", "タイポ"], ["IoT", "アイオーティー"], ["SDP", "エスディーピー"], ["PSM", "ピーエスエム"], ["APN", "エーピーエヌ"], ["SIM", "シム"], ["IMS", "アイエムエス"], ["SGs", "エスジーエス"], ["488", "よんひゃくはちじゅうはち"], ["#11", "じゅういち"], ["#27", "にじゅうなな"], ["SMS", "エスエムエス"]]},function(){
+// ログ・トリアージ — 怪しい一行を見つける（路線10 調べる力）
+// 筋：黒い画面にログが流れ、見る人も一緒に「どの行か」を考える間（ま）を取ってから、その 1 行が光る。章の 6 つの演習から 3 つ（CASE 01・04・05）を選ぶ。
+// 文面は、章の図のデータにある行だけ（長い行は一部を「…」で切って使う）。識別子は伏せ字・ダミー。
+const ltC='#9FB3D9';
+const TAG=['LOG TRIAGE',ltC];
+// ---- 台本内の小さな部品（lt 接頭辞）----
+const LT_X=40,LT_W=790,LT_SZ=18;
+const LT_C1=['RRC: Connection Setup Complete (PLMN=99999, TAC=0x1A2B)','NAS: Attach Request (IMSI=00101**********, Attach Type=EPS)','NAS: Authentication Request / Response — SUCCESS','NAS: Attach Reject — EMM Cause #13 (Roaming not allowed …)','RRC: Connection Release (cause=other)'];
+const LT_C4=['SIP: REGISTER — 200 OK (P-CSCF via Home, S8HR)','SIP: INVITE (SDP: audio AMR-WB only / no AMR-NB)','SIP: 488 Not Acceptable Here (Warning: 304 media type not …)','GTPv2: Bearer QCI=5 (IMS signaling) — active','SIP: BYE (not observed — call never established)'];
+const LT_C5=['SGsAP: SGs association — state=ASSOCIATED (VLR⇔MME)','MAP: MT-ForwardSM → SMSC accepts, route via SGs','SGsAP: PAGING-REQUEST (service=SMS) — sent','S1AP: Paging — no UE response (3 attempts, eDRX cycle=81.92s)','SGsAP: UE-UNREACHABLE → SMSC retry queue (retry in 5min)'];
+function lt_ry(py,i){return py+73+30*i}
+function lt_con(py,lines,k,o){const n=lines.length;K.console(LT_X,py,LT_W,62+30*n+14,lines,k,Object.assign({size:LT_SZ,col:ltC,title:'ログの窓（章の架空ログ）'},o||{}))}
+function lt_head(n,s,sub,a=1){K.badge(String(n),66,48,ltC,{r:22,fill:1,a});txt(s,102,46,28,INK,{al:'left',w:900,a});if(sub)K.fit(sub,102,78,1100,17,DIM,{al:'left',w:500,a})}
+function lt_note(py,i,s,kind,a=1){if(a<=0)return;const y=lt_ry(py,i),c=kind==='hit'?GOLD:kind==='ok'?GREEN:ltC;
+  if(kind==='ok')check(858,y,16,GREEN,a);else if(kind==='hit')circ(858,y,7,GOLD,{glow:GOLD,a});else line(850,y,866,y,ltC,3,{a});
+  K.fit(s,884,y,352,17,c,{al:'left',w:700,a})}
+function lt_frame(py,i,col,a=1){rr(LT_X+3,lt_ry(py,i)-15,LT_W-6,30,5,{stroke:col,lw:2.5,glow:col,blur:10,a})}
+function lt_dim(py,i,a){rr(LT_X+3,lt_ry(py,i)-15,LT_W-6,30,4,{fill:'rgba(6,12,24,.62)',a})}
+function lt_rowText(py,i,lines,col,a=1){let mx=0;lines.forEach(l=>{const m=K.mtw(l,LT_SZ,600);if(m>mx)mx=m});const av=LT_W-36,fs=mx>av?Math.max(14,Math.floor(LT_SZ*av/mx*10)/10):LT_SZ;K.mtxt(lines[i],LT_X+16,lt_ry(py,i),fs,col,{al:'left',w:600,a})}
+// 考える間の砂時計（k 0→1 で、3 → 1 と減る輪）
+function lt_timer(px,py,k,a=1){if(a<=0)return;const r=52;x.save();x.globalAlpha*=a;
+  x.beginPath();x.arc(px,py,r,0,7);x.strokeStyle='rgba(147,160,181,.35)';x.lineWidth=8;x.stroke();
+  x.save();x.shadowColor=GOLD;x.shadowBlur=14;x.beginPath();x.arc(px,py,r,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-clamp(k)),false);x.strokeStyle=GOLD;x.lineWidth=8;x.lineCap='round';x.stroke();x.restore();
+  txt(String(Math.max(1,Math.ceil(3*(1-clamp(k))))),px,py+2,46,INK,{w:900});x.restore()}
+function lt_card(px,py,w,h,col,a=1){rr(px,py,w,h,14,{fill:'rgba(6,12,24,.9)',stroke:col,lw:2.5,glow:col,blur:10,a})}
+function lt_ex(s,a=1){txt(s||'章の架空ログ（識別子はダミー）',1244,702,14,DIM,{al:'right',w:700,a})}
+
+// 1. 題 ----------------------------------------------------------------
+scene(7,'',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  const a=seg(u,.4,1.4);
+  title('ログ・トリアージ','怪しい一行を、見つける',a,{y:200,size:68,k:'目を養う練習',kc:ltC});
+  const L=['NAS: Attach Accept (EPS only, TAU timer=54min)','SIP: REGISTER — 200 OK (P-CSCF via Home, S8HR)','GTPv2: Bearer QCI=5 (IMS signaling) — active','SGsAP: SGs association — state=ASSOCIATED (VLR⇔MME)'];
+  K.console(310,340,660,196,L,seg(u,1.2,3.6)*4,{size:17,col:ltC,title:'ログの窓（章の架空ログ）',t,a:seg(u,.8,1.4)});
+  lt_ex('章の架空ログの行を、ケースをまたいで並べた例（識別子はダミー）',seg(u,1.2,1.8));
+  const lp=seg(u,3,6);
+  K.loupe(930-lp*460,420+Math.sin(lp*Math.PI*3)*36,{s:1.3,a:seg(u,2.8,3.4),col:GOLD});
+},'cool');
+cap(.5,6.5,'ログの山から、怪しい一行を見つける練習。');ev(.6,'ding');ev(3.4,'blip');
+
+// 2. つかみ：ログの山 ---------------------------------------------------
+scene(13,'ログの山',TAG,(u,d,t)=>{
+  K.bg('room',t,{dim:.3});
+  txt('どれも、それらしく見える',640,52,30,INK,{w:900,a:seg(u,.2,.9)});
+  const P=['RRC: Connection Setup Complete (PLMN=99999, TAC=0x1A2B)','NAS: Attach Accept (EPS only, TAU timer=54min)','Diameter S6a: AIR/AIA — Result-Code=2001 (SUCCESS)','SIP: REGISTER — 200 OK (P-CSCF via Home, S8HR)','SGsAP: SGs association — state=ASSOCIATED (VLR⇔MME)','ES9+: AuthenticateClient — eUICC challenge verified','GTPv2: Bearer QCI=5 (IMS signaling) — active','SGsAP: PAGING-REQUEST (service=SMS) — sent','eUICC: memory available = 412KB (sufficient)','ESM: retry (3rd) — same reject','RRC: Connection Release (cause=other)','MAP: MT-ForwardSM → SMSC accepts, route via SGs'];
+  K.console(40,100,880,420,P,seg(u,.8,8)*12,{size:18,col:ltC,title:'ログの窓（章の架空ログ）',t});
+  K.eye(1090,250,{s:1.7,look:-.7+.4*Math.sin(t*2.6),a:seg(u,1,1.8),label:'目を養う'});
+  K.callout(980,380,1100,400,'どの行？',GOLD,{a:seg(u,7,7.7),size:22});
+  pill('本物の切り分けは、一行を探すことから始まる',640,590,GOLD,{size:21,a:seg(u,8.6,9.4)});
+  lt_ex('章の架空ログの行を、ケースをまたいで並べた例（識別子はダミー）');
+},'tense');
+cap(.5,6.4,'本物の切り分けは、ログの山から「一行」を探すことから。');
+cap(6.8,12.6,'どれも、それらしく見える。さあ、どの行を疑う？');
+ev(1.2,'blip');ev(4,'tick');ev(7,'ping');ev(8.7,'ok');
+
+// 3. 練習の型 ----------------------------------------------------------
+scene(12,'練習の型',TAG,(u,d,t)=>{
+  K.bg('paper',t);
+  txt('練習は、この 4 つをくり返す',640,64,30,INK,{w:900,a:seg(u,0,.7)});
+  const X=[188.5,489.5,790.5,1091.5],IC=['doc','eye','loupe','shield'],CL=[BLUE,TEAL,GOLD,GREEN];
+  IC.forEach((n,i)=>K[n](X[i],250,{s:1.3,col:CL[i],a:seg(u,.8+i*.5,1.5+i*.5),mark:n==='shield'?'check':undefined,t}));
+  K.steps(640,430,1160,[{label:['症状を','読む'],sub:'まず状況',col:BLUE},{label:['ログを','眺める'],sub:'流れる行',col:TEAL},{label:['怪しい一行','を選ぶ'],sub:'自分で',col:GOLD},{label:['外れた行の','理由も'],sub:'読む',col:GREEN}],seg(u,1.5,9)*4,{t});
+  pill('当てることが目的ではない。理由まで読む',640,590,GOLD,{size:21,a:seg(u,9,9.8)});
+  lt_ex('章の「道場の心得」より');
+},'cool');
+cap(.5,6,'練習の型は 4 つ。症状を読み、ログを眺め、一行を選ぶ。');
+cap(6.4,11.6,'外れた行にも「なぜ違うか」の答えがある。');
+for(let i=0;i<4;i++)ev(1.8+i*1.7,'tick');ev(9.1,'ok');
+
+// 4. CASE 01：流れて、考えて、光る ---------------------------------------
+scene(16,'CASE 01：圏内なのに Attach 不可',TAG,(u,d,t)=>{
+  K.bg('world',t,{dim:.45});
+  lt_head(1,'海外で、圏内なのに Attach 不可','渡航先で、アンテナ表示ありのまま、データ通信不可。国内では正常だった');
+  const py=112;
+  lt_con(py,LT_C1,seg(u,1.2,6.2)*5,{t,hl:u>10.8?3:null,hlc:GOLD});
+  // 症状の絵
+  K.rings(120,520,t,TEAL,{max:70,a:seg(u,1,1.6)*.8,clip:[60,470,120,100]});
+  K.tcu(120,520,{s:1.1,label:'組込 IoT 端末',a:seg(u,.8,1.4)});
+  K.cell(340,520,{s:1.1,label:'基地局',a:seg(u,1,1.6)});
+  K.link([[190,520],[280,520]],TEAL,{k:seg(u,1.4,2.2),arrow:1});
+  K.cloud(560,520,{s:1.0,label:'データ通信',a:seg(u,1.4,2),on:.5});
+  K.link([[400,520],[500,520]],RED,{dim:1,k:seg(u,2.4,3.2),a:seg(u,2.4,3)});
+  K.cross(450,520,26,RED,seg(u,3.2,3.8));
+  pill('アンテナ表示あり',230,640,GREEN,{size:17,a:seg(u,3.6,4.2)});
+  pill('データ通信不可',450,640,RED,{size:17,a:seg(u,4.2,4.8)});
+  // 考える間
+  const th=seg(u,6.6,10.4);
+  pill('どの一行が怪しい？',970,430,GOLD,{size:24,a:seg(u,6.4,7)*(1-seg(u,10.7,11.1))});
+  lt_timer(970,540,seg(u,7.2,10.4),seg(u,7,7.5)*(1-seg(u,10.7,11.1)));
+  if(u>10.8){const q=seg(u,10.8,11.4);K.burst(830,lt_ry(py,3),q,GOLD,{r:60});
+    lt_note(py,3,'この行が、怪しい',  'hit',q);
+    lt_card(700,400,540,250,GOLD,seg(u,11.4,12));
+    txt('「このトラッキングエリアでは、',970,448,20,GOLD,{w:800,a:seg(u,11.8,12.4)});
+    txt('ローミングが許可されない」という拒否',970,480,20,GOLD,{w:800,a:seg(u,11.8,12.4)});
+    line(740,506,1200,506,DIM,1.5,{a:seg(u,12.6,13.2)});
+    txt('疑う先：ローミング規制・協定・',970,546,18,INK,{w:700,a:seg(u,12.8,13.4)});
+    txt('加入者のローミング許可',970,576,18,INK,{w:700,a:seg(u,12.8,13.4)});
+    txt('（PLMN 単位の拒否なら #11）',970,620,16,DIM,{w:600,a:seg(u,14,14.6)})}
+  lt_ex();
+},'tense');
+cap(.5,6.4,'ケース 1。海外で圏内なのに、データ通信ができない。');
+cap(6.8,10.6,'どの一行が怪しい？ 自分で決めてみよう。');
+cap(11,15.8,'答えは、ローミングを許さない、という拒否の一行。');
+ev(2,'blip');ev(3.4,'no');ev(7.3,'tick');ev(8.4,'tick');ev(9.5,'tick');ev(10.9,'ding');ev(11.4,'ok');
+
+// 5. CASE 01：ほかの行を読む ---------------------------------------------
+scene(13,'CASE 01：ほかの行を読む',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  lt_head(1,'ほかの行にも、理由がある','正解の行だけでなく、外れた行が「なぜ違うか」まで読む');
+  const py=112;
+  lt_con(py,LT_C1,5,{t,hl:3,hlc:GOLD});
+  const sc=seg(u,.8,10);   // 上から下へ、見ていく
+  if(sc>0&&sc<1)lt_frame(py,Math.min(4,Math.floor(sc*5)),ltC,.9);
+  lt_note(py,0,'無線は成立。ここは正常','ok',seg(u,1.6,2.2));
+  lt_note(py,1,'要求自体は、正常','ok',seg(u,3,3.6));
+  lt_note(py,2,'認証成功。SIM 故障説は消える','ok',seg(u,4.4,5));
+  lt_note(py,3,'拒否。ここが本命','hit',seg(u,6,6.6));
+  lt_note(py,4,'後始末。原因でなく結果','res',seg(u,7.8,8.4));
+  // 手がかりの流れ
+  K.steps(640,470,1160,[{label:['無線の','接続'],sub:'成立',col:GREEN},{label:['Attach','要求'],sub:'正常',col:GREEN},{label:['認証','応答'],sub:'成功',col:GREEN},{label:['Attach','Reject'],sub:'拒否',col:GOLD}],seg(u,1.6,6.6)*3.6,{t});
+  pill('原因は、拒否の行。切断は、その結果',640,570,GOLD,{size:21,a:seg(u,9,9.8)});
+  pill('正常な行は、正常と言い切る',640,630,GREEN,{size:21,a:seg(u,10.4,11.2)});
+  lt_ex();
+},'cool');
+cap(.5,6.4,'外れた行にも、理由がある。無線も、認証も、正常だった。');
+cap(6.8,12.6,'切断は、拒否のあとの後始末。原因ではなく、結果だ。');
+ev(1.8,'ok');ev(3.2,'ok');ev(4.6,'ok');ev(6.2,'ding');ev(8,'tick');
+
+// 6. CASE 04：流れて、考えて、光る ---------------------------------------
+scene(16,'CASE 04：海外で VoLTE だけ失敗',TAG,(u,d,t)=>{
+  K.bg('room',t,{dim:.35});
+  lt_head(2,'海外で、VoLTE だけ失敗（S8HR）','データは快調。発信すると、すぐ切れる');
+  const py=112;
+  lt_con(py,LT_C4,seg(u,1.2,6.2)*5,{t,hl:u>10.8?2:null,hlc:GOLD});
+  K.phone(120,520,{s:1.0,label:'渡航先の端末',bars:4,a:seg(u,.8,1.4)});
+  K.cell(340,520,{s:1.0,label:'基地局',a:seg(u,1,1.6)});
+  K.node(570,520,150,64,'IMS',{icon:'server',col:GOLD,a:seg(u,1.4,2)});
+  K.link([[180,520],[280,520]],GREEN,{k:seg(u,1.6,2.4),arrow:1,dots:3,t});
+  pill('データは快調',230,640,GREEN,{size:17,a:seg(u,2.6,3.2)});
+  pill('発信すると即切断',450,640,RED,{size:17,a:seg(u,4.4,5)});
+  pill('どの一行が怪しい？',970,430,GOLD,{size:24,a:seg(u,6.4,7)*(1-seg(u,10.7,11.1))});
+  lt_timer(970,540,seg(u,7.2,10.4),seg(u,7,7.5)*(1-seg(u,10.7,11.1)));
+  if(u>10.8){const q=seg(u,10.8,11.4);K.burst(830,lt_ry(py,2),q,GOLD,{r:60});
+    lt_note(py,2,'この行が、怪しい','hit',q);
+    lt_card(700,400,540,230,GOLD,seg(u,11.4,12));
+    txt('488 Not Acceptable Here',970,446,24,GOLD,{w:800,a:seg(u,11.8,12.4)});
+    txt('メディア折衝の不成立',970,486,20,INK,{w:800,a:seg(u,12.4,13)});
+    line(740,512,1200,512,DIM,1.5,{a:seg(u,13,13.6)});
+    txt('SDP のコーデック提示と、',970,548,18,INK,{w:700,a:seg(u,13.2,13.8)});
+    txt('着側の許容が、噛み合っていない',970,578,18,INK,{w:700,a:seg(u,13.2,13.8)})}
+  lt_ex();
+},'tense');
+cap(.5,6.4,'ケース 4。海外で、データは快調。VoLTE だけ失敗する。');
+cap(6.8,10.6,'さあ、どの一行？ 一緒に考えよう。');
+cap(11,15.8,'答えは 488。メディアの折衝が、成立していない。');
+ev(2,'blip');ev(3.9,'no');ev(7.3,'tick');ev(8.4,'tick');ev(9.5,'tick');ev(10.9,'ding');ev(11.4,'ok');
+
+// 7. CASE 04：488 を見たら、戻る ------------------------------------------
+scene(12,'CASE 04：直前の INVITE へ戻る',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  lt_head(2,'488 を見たら、直前の INVITE へ戻る','結果の行から、要求の行へ。読む向きを逆にする');
+  const py=112,y1=lt_ry(py,1),y2=lt_ry(py,2);
+  lt_con(py,LT_C4,5,{t,hl:2,hlc:GOLD});
+  [0,3,4].forEach(i=>lt_dim(py,i,seg(u,.8,1.4)));
+  // 読む向き（ログの読み返し。やりとりの矢印ではない）
+  const bk=seg(u,2,3.4);
+  path([[834,y2],[852,y2],[852,y1],[836,y1]],bk,GOLD,3.5,{glow:GOLD});
+  if(bk>.9)arrow(846,y1,834,y1,GOLD,{lw:3.5,h:11});
+  lt_note(py,1,'ここへ読み返す（要求の行）','hit',seg(u,3.2,3.8));
+  // 噛み合わない 2 枚
+  const m=seg(u,4.6,6.4),j=seg(u,6.4,6.9);
+  lt_card(120-(1-out(m))*80,400,420,170,GOLD,seg(u,4.4,5));
+  txt('INVITE の SDP',330-(1-out(m))*80,432,20,GOLD,{w:800,a:seg(u,4.8,5.4)});
+  txt('audio AMR-WB only',330-(1-out(m))*80,484,22,INK,{w:700,a:seg(u,5,5.6)});
+  txt('no AMR-NB',330-(1-out(m))*80,522,20,DIM,{w:700,a:seg(u,5,5.6)});
+  lt_card(740+(1-out(m))*80,400,420,170,TEAL,seg(u,4.4,5));
+  txt('着側の許容',950+(1-out(m))*80,432,20,TEAL,{w:800,a:seg(u,4.8,5.4)});
+  txt('提示と、噛み合っていない',950+(1-out(m))*80,490,20,INK,{w:700,a:seg(u,5.2,5.8)});
+  txt('≠',640,485,64,RED,{w:900,a:j,glow:RED});
+  K.burst(640,485,seg(u,6.4,7.1),RED);
+  pill('488 を見たら、直前の INVITE の SDP へ戻る',640,630,GOLD,{size:21,a:seg(u,8.4,9.2)});
+  lt_ex();
+},'cool');
+cap(.5,6.2,'488 を見たら、すぐ上の INVITE、要求の行へ戻る。');
+cap(6.6,11.6,'提示したコーデックと、受ける側の許容がずれていた。');
+ev(2.2,'whoosh');ev(3.4,'tick');ev(6.4,'no');ev(8.5,'ok');
+
+// 8. CASE 05：流れて、考えて、光る ---------------------------------------
+scene(16,'CASE 05：MT-SMS だけ届かない',TAG,(u,d,t)=>{
+  K.bg('night',t,{dim:.2});
+  lt_head(3,'MT-SMS だけ、届かない','MO-SMS は送れる。国内・combined attach 構成');
+  const py=112;
+  lt_con(py,LT_C5,seg(u,1.2,6.2)*5,{t,hl:u>10.8?3:null,hlc:GOLD});
+  K.phone(150,520,{s:1.0,label:'端末',bars:4,a:seg(u,.8,1.4)});
+  K.mail(420,520,{s:1.0,label:'SMS',a:seg(u,1,1.6)});
+  check(260,520,26,GREEN,seg(u,2.4,3));pill('MO-SMS：送れる',240,640,GREEN,{size:17,a:seg(u,2.4,3)});
+  K.cross(520,500,24,RED,seg(u,3.6,4.2));pill('MT-SMS：届かない',450,640,RED,{size:17,a:seg(u,3.8,4.4)});
+  pill('どの一行が怪しい？',970,430,GOLD,{size:24,a:seg(u,6.4,7)*(1-seg(u,10.7,11.1))});
+  lt_timer(970,540,seg(u,7.2,10.4),seg(u,7,7.5)*(1-seg(u,10.7,11.1)));
+  // 答えの瞬間：まわりを暗くして、その行だけ描き直す
+  if(u>10.8){const q=seg(u,10.8,11.6);K.spot(435,lt_ry(py,3),300,.72*q);
+    rr(LT_X+3,lt_ry(py,3)-15,LT_W-6,30,5,{fill:'rgba(240,200,110,.22)',stroke:GOLD,lw:3,glow:GOLD,blur:14,a:q});
+    lt_rowText(py,3,LT_C5,INK,q);
+    K.burst(830,lt_ry(py,3),seg(u,10.8,11.5),GOLD,{r:60});
+    lt_note(py,3,'この行が、怪しい','hit',q);
+    lt_card(700,400,540,250,GOLD,seg(u,11.8,12.4));
+    txt('端末が、呼び出しに応答していない',970,446,21,GOLD,{w:800,a:seg(u,12.2,12.8)});
+    line(740,472,1200,472,DIM,1.5,{a:seg(u,12.8,13.4)});
+    txt('長い eDRX / PSM 設定や電波状態など、',970,512,18,INK,{w:700,a:seg(u,13,13.6)});
+    txt('端末側の到達性の問題',970,542,18,INK,{w:700,a:seg(u,13,13.6)});
+    txt('ネットワークは、仕事をしている',970,600,18,GREEN,{w:800,a:seg(u,14.2,14.8)})}
+  lt_ex();
+},'tense');
+cap(.5,6.4,'ケース 5。送る SMS は OK。受ける SMS だけ、届かない。');
+cap(6.8,10.6,'さあ、どの一行？ 考えてみよう。');
+cap(11,15.8,'答えは、呼び出しに端末が答えていない行。');
+ev(2.6,'ok');ev(4,'no');ev(7.3,'tick');ev(8.4,'tick');ev(9.5,'tick');ev(10.9,'ding');ev(11.8,'ok');
+
+// 9. CASE 05：正常な行を、正常と言い切る ---------------------------------
+scene(14,'CASE 05：正常な行を、正常と言い切る',TAG,(u,d,t)=>{
+  K.bg('desk',t,{dim:.35});
+  lt_head(3,'正常な行を、正常と言い切る','怪しくない行にも、「なぜ正常か」がある');
+  const py=112;
+  lt_con(py,LT_C5,5,{t,hl:3,hlc:GOLD});
+  const sc=seg(u,.8,9);
+  if(sc>0&&sc<1)lt_frame(py,Math.min(4,Math.floor(sc*5)),GREEN,.9);
+  lt_note(py,0,'連携の土台は、成立','ok',seg(u,1.4,2));
+  lt_note(py,1,'SMSC は、SGs の経路に載せた','ok',seg(u,2.8,3.4));
+  lt_note(py,2,'ページング送出までは、できている','ok',seg(u,4.2,4.8));
+  lt_note(py,3,'端末が、応答していない','hit',seg(u,5.6,6.2));
+  lt_note(py,4,'制度どおりの、後処理','ok',seg(u,7,7.6));
+  K.steps(640,480,1160,[{label:['SGs の','関連付け'],sub:'成立',col:GREEN},{label:['SMSC の','受付'],sub:'経路へ',col:GREEN},{label:['ページング','送出'],sub:'済み',col:GREEN},{label:['端末の','応答'],sub:'なし',col:RED}],seg(u,1.4,6.4)*3.5,{t});
+  pill('ネットワークは、仕事をしている',640,610,GREEN,{size:22,a:seg(u,8.4,9.2)});
+  txt('「正常な行を正常と言い切れること」が実務の 8 割（章の言葉）',640,656,17,DIM,{w:600,a:seg(u,10.6,11.4)});
+  K.stamp('正常と言い切る',1050,392,GREEN,seg(u,9.4,10),{size:28,fade:seg(u,12.4,13.2)});
+  lt_ex();
+},'bright');
+cap(.5,6.4,'答えの行だけでなく、正常な行も読む。連携の土台は、成立している。');
+cap(6.8,13.4,'呼び出しまでは、できている。ネットワークは、仕事をしている。');
+ev(1.6,'ok');ev(3,'ok');ev(4.4,'ok');ev(5.8,'ding');ev(7.2,'ok');ev(9.4,'big');
+
+// 10. 落とし穴：結果の行に引きずられる ------------------------------------
+scene(13,'落とし穴：結果の行に引きずられる',TAG,(u,d,t)=>{
+  K.bg('paper',t);
+  txt('落とし穴：結果の行に、引きずられる',640,52,28,RED,{w:900,a:seg(u,0,.7)});
+  const L=['NAS: Attach Accept (EPS only, TAU timer=54min)','','ESM: PDN Connectivity Reject — ESM Cause #27 (Missing or unknown APN)','ESM: retry (3rd) — same reject'];
+  const py=100;
+  K.console(LT_X,py,LT_W,62+30*4+14,L,seg(u,.8,3.6)*4,{size:LT_SZ,col:ltC,title:'ログの窓（章の架空ログ）',t,hl:u>4.4?2:null,hlc:RED});
+  // 空き行：要求の行（章の文面にない行は、枠だけで示す）
+  const y1=lt_ry(py,1);
+  if(u>2)rr(LT_X+3,y1-15,LT_W-6,30,5,{stroke:GOLD,lw:2,dash:[8,6],a:seg(u,6,6.6)});
+  txt('（Reject の手前にある、要求の行）',LT_X+18,y1,17,GOLD,{al:'left',w:700,a:seg(u,6,6.6)});
+  lt_note(py,0,'在圏は成功。モビリティ管理は健全','ok',seg(u,2.4,3));
+  lt_note(py,2,'重要な手がかりだが、結果','res',seg(u,4.6,5.2));
+  lt_note(py,3,'再試行で直る障害ではない','res',seg(u,5.6,6.2));
+  // 読み返す向き
+  const bk=seg(u,6.8,8);const y2=lt_ry(py,2);
+  path([[834,y2],[848,y2],[848,y1],[834,y1]],bk,GOLD,3.5,{glow:GOLD});if(bk>.9)arrow(842,y1,832,y1,GOLD,{lw:3.5,h:10});
+  K.loupe(150,490,{s:1.4,a:seg(u,6.4,7),col:GOLD,label:'要求の行を読む'});
+  lt_card(300,420,440,120,GOLD,seg(u,7.6,8.2));
+  txt('投入した APN 文字列',520,452,19,GOLD,{w:800,a:seg(u,8,8.6)});
+  txt('internnet',520,500,34,INK,{w:900,a:seg(u,8.2,8.8),glow:RED});
+  K.stamp('原因は、手前',990,480,RED,seg(u,9.2,9.8),{size:30});
+  pill('Cause #27 を見たら、要求の行に戻る',640,600,GOLD,{size:21,a:seg(u,10,10.8)});
+  pill('章の答え：APN 文字列の typo',640,658,RED,{size:18,a:seg(u,10.8,11.6)});
+  lt_ex('章の CASE 02 より');
+},'tense');
+cap(.5,6.2,'落とし穴。目はつい、エラーコードを探してしまう。');
+cap(6.6,12.6,'でも原因は、手前の要求の値。Cause #27 を見たら、そこへ戻る。');
+ev(1.2,'tick');ev(4.6,'no');ev(7,'whoosh');ev(8.7,'big');ev(10,'ok');
+
+// 11. 落とし穴：言い切りすぎない ------------------------------------------
+scene(13,'落とし穴：「成功」「見えない」を言い切らない',TAG,(u,d,t)=>{
+  K.bg('desk',t,{dim:.35});
+  txt('落とし穴：「成功」も「見えない」も、言い切らない',640,52,28,RED,{w:900,a:seg(u,0,.7)});
+  const L=['Diameter S6a: AIR/AIA — Result-Code=2001 (SUCCESS)','GTPv2: (no Create Session Request observed)','GTPv2: Bearer QCI=5 (IMS signaling) — active'];
+  const py=100;
+  K.console(LT_X,py,LT_W,62+30*3+14,L,seg(u,.8,3)*3,{size:LT_SZ,col:ltC,title:'ログの窓（章の架空ログ）',t});
+  const N=[['取得は成功。AKA の成功は別の証拠','成功の行は、その段階の成功まで'],['未確認','「見えない」は「無かった」と言い切れない'],['存在は確認ずみ','「ある」ことと「通じる」ことは別']];
+  N.forEach((n,i)=>{const a=seg(u,3.4+i*2.2,4+i*2.2);lt_note(py,i,'','res',0);
+    const y=lt_ry(py,i);line(850,y,866,y,GOLD,3,{a});K.fit(n[0],884,y,352,17,GOLD,{al:'left',w:700,a});
+    pill(n[1],640,330+i*86,[GREEN,BLUE,TEAL][i],{size:22,a:seg(u,4.2+i*2.2,5+i*2.2)})});
+  K.loupe(1100,520,{s:1.4,a:seg(u,2,2.6),col:GOLD,label:'どこまで言える？'});
+  K.rings(1100,520,t,GOLD,{max:60,a:seg(u,2.6,3.2)*.6,clip:[1040,470,120,100]});
+  pill('言えることを、言える範囲で書く',640,640,GOLD,{size:21,a:seg(u,10.4,11.2)});
+  lt_ex('章の CASE 03・02・04 の行から');
+},'tense');
+cap(.5,6.2,'成功の一行も、どの段階の成功かを読む。');
+cap(6.6,12.6,'見えていない、は「無かった」ではない。未確認と書く。');
+ev(1.2,'tick');ev(4,'blip');ev(6.2,'blip');ev(8.4,'blip');ev(10.5,'ok');
+
+// 12. まとめ ------------------------------------------------------------
+scene(9,'',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  K.recap(u,['まず症状を読み、自分で一行を選んでみる','外れた行にも、なぜ違うか、理由がある','正常な行は、正常と言い切る','結果の行から、要求の行へ戻る'],{col:ltC});
+},'bright');
+cap(.5,8.5,'一行を選び、外れた行の理由も読む。正常は、正常と言い切る。');
+
+// 13. しめ --------------------------------------------------------------
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'一行を選び、理由まで読む','ログ・トリアージ'),'bright');
+cap(.5,7.5,'当てることより、理由まで読むこと。それが目を養う。');
+cap(8,13.5,'次のログでも、一行ずつ。');ev(.6,'ding');
+
+});
+film({"slug": "sms-trouble", "short": "SMS障害を追う", "sub": "最後に旗が立った所の、次を調べる", "say": [["Retry-After", "リトライアフター"], ["Delivered", "デリバード"], ["Pending", "ペンディング"], ["MSISDN", "エムエスアイエスディーエヌ"], ["ICCID", "アイシーシーアイディー"], ["IMSI", "アイエムエスアイ"], ["HTTP", "エイチティーティーピー"], ["SMSC", "エスエムエスシー"], ["eDRX", "イーディーアールエックス"], ["EID", "イーアイディー"], ["VIN", "ブイアイエヌ"], ["TCU", "ティーシーユー"], ["UTC", "ユーティーシー"], ["API", "エーピーアイ"], ["RAT", "ラット"], ["PSM", "ピーエスエム"], ["PDU", "ピーディーユー"], ["ACK", "アック"], ["PF", "ピーエフ"], ["ID", "アイディー"], ["AT", "エーティー"]]},function(){
+// SMS障害を追う — 受付から、クルマのアプリまで（路線10 調べる力）
+// 筋：「クルマに指令の SMS を送ったのに、クルマが動かない」という 1 件を、区間ごとに追い、各区間の「ここまで届いた」証拠を、道の上の旗で示す。
+const stC='#9FB3D9';
+const TAG=['SMS TROUBLE',stC];
+// ---- 台本内の小さな部品（st 接頭辞）----
+function stNote(s,a=1){txt(s||'架空の 1 件の例',1244,702,14,DIM,{al:'right',w:700,a})}
+function stHead(s,sub,a=1){txt(s,56,46,28,INK,{al:'left',w:900,a});if(sub)txt(sub,56,78,16,DIM,{al:'left',w:700,a})}
+// 旗：px=旗ざおの根もと x、by=根もとの y。k 0→1 で立つ。miss=true は「旗がまだ無い」印
+function stFlag(px,by,col,k,l1,l2,o={}){
+  const H=o.h||130,kk=Math.max(0,Math.min(1,k));if(kk<=0)return;
+  const top=by-H*Math.min(1,kk*1.5),fa=seg(kk,.55,.9);
+  if(o.miss){line(px,by,px,by-H,DIM,3,{dash:[6,6],a:kk});circ(px,by,5,DIM,{a:kk});
+    rr(px,by-H,44,32,6,{stroke:DIM,lw:2,dash:[5,5],a:kk});txt('?',px+22,by-H+17,20,DIM,{w:900,a:kk})}
+  else{line(px,by,px,top,col,4,{a:kk,glow:col});circ(px,by,6,col,{a:kk});
+    x.save();x.globalAlpha*=fa;x.shadowColor=col;x.shadowBlur=12;x.fillStyle=col;x.beginPath();x.moveTo(px,top);x.lineTo(px+46,top+16);x.lineTo(px,top+32);x.closePath();x.fill();x.restore()}
+  const c=o.miss?DIM:INK;
+  txt(l1,px,by+26,o.size||17,c,{w:700,a:kk});if(l2)txt(l2,px,by+50,16,o.miss?DIM:col,{w:700,a:kk});
+}
+
+// 1. 題 ----------------------------------------------------------------
+scene(7,'',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  const a=seg(u,.4,1.4);
+  title('SMS障害を追う','受付から、クルマのアプリまで',a,{y:220,size:68,k:'「動かない」の 1 件から',kc:stC});
+  K.server(380,500,{s:1.2,a:seg(u,1,1.8),t});
+  K.link([[450,500],[810,500]],GOLD,{k:seg(u,1.6,2.8),arrow:1,dots:4,t});
+  K.mail(630,430,{s:.8,a:seg(u,2,2.6)});
+  K.rings(900,500,t,RED,{max:80,a:seg(u,3,3.6)*.8,clip:[850,450,100,100]});
+  K.tcu(900,500,{s:1.3,a:seg(u,1.4,2.2),col:BLUE});
+  K.warn(990,455,{s:.7,a:seg(u,3.4,4)});
+},'cool');
+cap(.5,6.5,'クルマに指令の SMS を送った。でも、クルマは動かない。');ev(.6,'ding');ev(3.4,'alarm');
+
+// 2. つかみ：送ったのに、起きない -------------------------------------
+scene(13,'Delivered なのに、動かない',TAG,(u,d,t)=>{
+  K.bg('night',t);
+  K.server(220,230,{s:1.2,label:'送る側',a:seg(u,.5,1.1),t});
+  K.link([[300,230],[880,230]],GOLD,{k:seg(u,1.2,2.6),arrow:1,a:seg(u,1.2,1.8)});
+  K.flowDots([[300,230],[880,230]],t,GOLD,{a:seg(u,2.6,3.2),n:5});
+  K.tcu(960,230,{s:1.2,label:'クルマの通信機',a:seg(u,.8,1.4)});
+  car(960,520,{a:seg(u,.8,1.4)});
+  pill('API：成功',220,360,GREEN,{size:22,a:seg(u,3,3.6)});
+  pill('Delivered',220,420,GREEN,{size:22,a:seg(u,3.6,4.2)});
+  txt('Z  z  z',1090,430,34,DIM,{w:900,a:seg(u,4.6,5.2)*(.6+.4*Math.sin(t*3))});
+  pill('クルマは、動かない',960,355,RED,{size:22,a:seg(u,4.8,5.4)});
+  K.burst(960,355,seg(u,4.8,5.5),RED);
+  ['送れない','届かない','届いたが動かない'].forEach((s,i)=>pill(s,[290,640,990][i],625,[TEAL,GOLD,RED][i],{size:22,a:seg(u,8+i*.8,8.7+i*.8)}));
+  txt('担当も、調べる証拠も、ちがう',640,580,20,INK,{w:700,a:seg(u,8,8.7)});
+  stNote();
+},'tense');
+cap(.5,6.2,'送った側の API は成功。PF の状態も、Delivered。');
+cap(6.6,13,'なのに、クルマは動かない。さて、どこまで届いたのか。');
+ev(2.6,'whoosh');ev(3.2,'ok');ev(3.8,'ok');ev(5,'no');ev(8,'tick');
+
+// 3. 最初に固定する 6 つ ---------------------------------------------
+scene(13,'調べる前に、6 つを固定する',TAG,(u,d,t)=>{
+  K.bg('desk',t,{dim:.3});
+  stHead('調べる前に、6 つの情報を固定する','同じ物差しで、あとから証拠をつなぐ');
+  K.checklist(56,120,640,['UTC の送信時刻','対象の ICCID と、いまの MSISDN','送信 API と、アカウント','HTTP 応答と、要求 ID','メッセージ ID','端末の在圏網と、RAT'],seg(u,1,7)*6,{rowH:58,col:stC});
+  K.doc(960,220,{s:1.5,lines:6,label:'証拠の控え',a:seg(u,.8,1.4)});
+  pill('再送か、新しい要求かを区別する',960,400,GOLD,{size:19,a:seg(u,7.4,8.1)});
+  pill('機微な本文と認証情報は、伏せる',960,455,RED,{size:19,a:seg(u,8.4,9.1)});
+  pill('回線の交換直後は、番号の対応のずれも見る',640,640,GOLD,{size:19,a:seg(u,10,10.8)});
+  stNote();
+},'cool');
+cap(.5,6.2,'まず、6 つの情報を固定する。時刻、回線、API、応答、ID、在圏網。');
+cap(6.6,12.6,'再送か、新しい要求かも区別する。機微な本文は伏せる。');
+for(let i=0;i<6;i++)ev(1.4+i*.95,'tick');ev(7.6,'blip');
+
+// 4. 道の上に、旗を立てる -----------------------------------------------
+const stNames=['利用企業','API','PF','SMSC','網','モデム','ホスト','実行'];
+const stX=stNames.map((_,i)=>100+i*154);
+const stFL=[null,['HTTP 応答','要求 ID'],['PF の','ジョブ状態'],['投入結果と','メッセージ ID'],['配達結果','Delivered'],['受信の','記録'],['アプリの','記録'],['結果 ACK','コマンド ID']];
+const stCol=[GOLD,BLUE,TEAL,GOLD,GREEN,BLUE,RED,GREEN];
+scene(15,'道の上に、旗を立てる',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  txt('区間ごとに、「ここまで届いた」の旗を立てる',640,60,28,INK,{w:900,a:seg(u,0,.7)});
+  K.link([[stX[0],230],[stX[7],230]],stC,{k:seg(u,.5,2.4),arrow:1,lw:4,a:.8});
+  stNames.forEach((n,i)=>K.node(stX[i],230,128,60,n,{col:stCol[i],a:seg(u,.5+i*.2,1.1+i*.2)}));
+  for(let i=1;i<=5;i++)stFlag(stX[i],470,stCol[i],seg(u,2.8+(i-1)*1.2,3.8+(i-1)*1.2),stFL[i][0],stFL[i][1]);
+  stFlag(stX[6],470,DIM,seg(u,9.2,10),'アプリの','記録',{miss:1});
+  stFlag(stX[7],470,DIM,seg(u,9.4,10.2),'結果 ACK','',{miss:1});
+  if(u>10.4){const q=seg(u,10.4,11.2);K.spot(stX[6],230,110,.45*q);K.node(stX[6],230,128,60,'ホスト',{col:RED,hit:seg(u,11,11.8)});}
+  pill('最後に旗が立った所の、次の区間を調べる',640,650,GOLD,{size:20,a:seg(u,11.4,12.2)});
+  stNote();
+},'cool');
+cap(.5,6.4,'道の途中に、旗を立てていく。旗は、ここまで届いた証拠。');
+cap(6.8,11.6,'今回は、モデムの旗まで立った。ホストの旗が、ない。');
+cap(11.8,14.8,'次に調べるのは、その区間だ。');
+for(let i=0;i<5;i++)ev(3.2+i*1.2,'tick');ev(9.4,'no');ev(11.2,'blip');
+
+// 5. API の入口 ---------------------------------------------------------
+const stS1=K.seq({x0:40,x1:640,y0:110,y1:640,num:true,actors:[
+  {id:'u',label:'利用企業',sub:'送る側',col:GOLD,icon:'server'},
+  {id:'a',label:'API',sub:'受付',col:BLUE,icon:'cloud'}],
+ msgs:[
+  {t:1.2,from:'u',to:'a',label:'送信要求'},
+  {t:2.6,from:'a',to:'u',label:'応答',dash:true,note:'HTTP 応答と要求 ID'},
+  {t:5.4,from:'u',to:'a',label:'次の送信要求',fail:true,note:'応答なし'},
+  {t:7,from:'u',to:'u',label:'Retry-After に従う',note:'指令の ID で重複を防ぐ'}]});
+scene(14,'API の入口',TAG,(u,d,t)=>{
+  K.bg('paper',t);
+  stHead('API の入口：応答を読む','まず、HTTP の応答があるか');
+  stS1.draw(u,1,{});
+  rr(690,120,540,420,16,{fill:'rgba(8,16,30,.9)',stroke:stC,lw:2.5,a:seg(u,2.6,3.2)});
+  stFlag(760,230,BLUE,seg(u,3.2,4.2),'API 受付','',{h:110,size:18});
+  txt('送信要求が、処理に入った段階',990,170,20,INK,{w:700,a:seg(u,4,4.7)});
+  txt('無線の配達までは、示さない',990,210,20,GOLD,{w:700,a:seg(u,4.8,5.5)});
+  line(720,300,1200,300,DIM,1.5,{a:seg(u,6,6.6)});
+  txt('時間切れは、未受付の証明ではない',975,345,20,RED,{w:700,a:seg(u,6,6.7)});
+  txt('再送が二重の操作にならないよう、',975,395,19,INK,{w:700,a:seg(u,8,8.7)});
+  txt('車両側の指令 ID で重複を排除する',975,425,19,INK,{w:700,a:seg(u,8,8.7)});
+  pill('応答があるかを、まず確かめる',975,490,GOLD,{size:19,a:seg(u,10,10.8)});
+  stNote();
+},'cool');
+cap(.5,5.8,'最初の旗は、API の応答。HTTP の応答と、要求 ID だ。');
+cap(6.2,11.6,'時間切れは、未受付とは限らない。再送は、指令の ID で重複を防ぐ。');
+ev(1.4,'blip');ev(2.8,'ok');ev(3.6,'ping');ev(5.6,'no');ev(7.2,'tick');
+
+// 6. PF から SMSC へ ----------------------------------------------------
+scene(13,'PF と SMSC の受付',TAG,(u,d,t)=>{
+  K.bg('room',t,{dim:.25});
+  stHead('PF と SMSC：受付のあとを追う','要求 ID から、メッセージ ID へ');
+  const X=[200,520,840],P=[[260,160],[460,160]],Q=[[580,160],[780,160]];
+  K.node(X[0],160,170,64,'API',{icon:'cloud',col:BLUE,a:seg(u,.6,1.2)});
+  K.node(X[1],160,170,64,'PF',{icon:'gear',col:TEAL,sub:'回線管理',a:seg(u,.8,1.4)});
+  K.node(X[2],160,170,64,'SMSC',{icon:'server',col:GOLD,sub:'配送設備',a:seg(u,1,1.6)});
+  K.link([[285,160],[435,160]],BLUE,{k:seg(u,1.6,2.4),arrow:1});
+  K.link([[605,160],[755,160]],TEAL,{k:seg(u,2.4,3.2),arrow:1});
+  K.flowDots([[605,160],[755,160]],t,TEAL,{a:seg(u,3.2,3.8),n:3});
+  K.console(56,260,700,330,['受付 ID：あり','PF のジョブ状態：Delivered','SMSC への投入結果：成功','メッセージ ID：追跡できる'],seg(u,3.5,8.5)*4,{title:'PF の記録（架空の 1 件の例）',col:stC,t,hl:u>8.8?3:null,hlc:GREEN,size:18});
+  stFlag(810,500,GOLD,seg(u,8.4,9.4),'SMSC 受付','',{h:130,size:18});
+  txt('配送設備が引き受けた段階',880,420,19,INK,{al:'left',w:700,a:seg(u,9.2,9.9)});
+  txt('端末への配達までは、示さない',880,455,19,GOLD,{al:'left',w:700,a:seg(u,9.6,10.3)});
+  pill('ここで失敗なら、PF と通信事業者の担当',640,650,GOLD,{size:19,a:seg(u,10.8,11.6)});
+  stNote();
+},'cool');
+cap(.5,6.2,'次の旗は、PF のジョブ状態と、SMSC への投入結果。');
+cap(6.6,12.4,'投入結果と、追跡できるメッセージ ID。これが SMSC の旗だ。');
+ev(1.6,'whoosh');ev(3,'whoosh');for(let i=0;i<4;i++)ev(4+i*1.1,'tick');ev(9,'ok');
+
+// 7. 網の道：Pending と Delivered ----------------------------------------
+const stST=K.states({nodes:[
+  {id:'a',label:'SMSC 受付',x:130,y:250,col:GOLD,w:150},
+  {id:'d',label:'Delivered',sub:'配送先へ到達',x:640,y:250,col:GREEN,w:160},
+  {id:'p',label:'Pending',sub:'まだ待っている',x:385,y:450,col:RED,w:170}],
+ edges:[{from:'a',to:'p',label:'待つ'},{from:'p',to:'d',label:'届く'},{from:'a',to:'d',label:'届く'}]});
+scene(14,'網の道：Pending と Delivered',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  stHead('網の道：Pending か、Delivered か','端末へ届くまでの、状態を見る');
+  stST.draw(u,1,{cur:u<4?'a':'d',from:'a',to:'d',k:ease(seg(u,4,5.5)),show:seg(u,.6,2.6)*3,t});
+  stFlag(700,440,GREEN,seg(u,5.6,6.6),'網の旗','',{h:90,size:18});
+  K.checklist(800,130,430,['有効期限','最後の登録','PSM / eDRX','圏外','SMS の経路','再試行の時刻'],seg(u,6.8,10)*6,{rowH:52,col:RED});
+  txt('Pending が続くとき、見るもの',1015,112,19,RED,{w:700,a:seg(u,6.6,7.2)});
+  pill('Delivered：定義された配送先への到達',385,620,GREEN,{size:19,a:seg(u,5.8,6.6)});
+  pill('今回は Delivered。Pending なら、調べる先が変わる',640,670,GOLD,{size:18,a:seg(u,10.6,11.4)});
+  stNote();
+},'cool');
+cap(.5,6,'網の旗は、配達の結果。Delivered は、配送先への到達だ。');
+cap(6.4,13.4,'Pending が続くなら、有効期限、登録、PSM と eDRX、圏外を見る。');
+ev(2.8,'tick');ev(5.5,'ok');for(let i=0;i<6;i++)ev(7+i*.55,'tick');
+
+// 8. 分岐：Delivered なのに、モデムに受信がない ---------------------------
+const stCH=['VIN','TCU','EID','ICCID','IMSI','MSISDN'].map((s,i)=>({label:s,col:[GOLD,BLUE,TEAL,GREEN,GOLD,BLUE][i]}));
+scene(14,'もし、モデムに記録がなかったら',TAG,(u,d,t)=>{
+  K.bg('paper',t);
+  stHead('もし、モデムに受信の記録がなかったら','Delivered の相手は、いまの車か');
+  const z=seg(u,8.4,10);
+  K.camTo(z,[640,360,1],[640,340,1.06],()=>{
+    txt('交換前の対応',90,142,19,DIM,{al:'left',w:700,a:seg(u,.8,1.4)});
+    K.steps(640,230,1100,stCH,seg(u,1,3.4)*6,{t,});
+    txt('交換後の対応',90,372,19,GOLD,{al:'left',w:700,a:seg(u,3.8,4.4)});
+    K.steps(640,450,1100,stCH,seg(u,4.2,6.6)*6,{t});
+    rr(70,172,1140,138,14,{stroke:RED,lw:2.5,dash:[8,6],a:seg(u,7,7.6)});
+    txt('古い対応は、無効にする',640,330,19,RED,{w:700,a:seg(u,7,7.7)});
+  });
+  pill('有効期間つきの対応表で、照らす',640,600,GOLD,{size:20,a:seg(u,8.2,9)});
+  pill('別の端末への配達でないと分かるまで、アプリの故障と断定しない',640,650,GOLD,{size:18,a:seg(u,10.6,11.6)});
+  stNote('架空の 1 件の例（もしもの場合）');
+},'cool');
+cap(.5,6.2,'もし、Delivered なのにモデムに記録がなかったら。');
+cap(6.6,13.2,'交換のあと、別の車へ届いた可能性を、対応表で確かめる。');
+ev(1.4,'tick');ev(3,'tick');ev(4.4,'whoosh');ev(7.2,'no');
+
+// 9. モデム → ホスト ----------------------------------------------------
+const stS2=K.seq({x0:40,x1:640,y0:110,y1:640,num:true,actors:[
+  {id:'m',label:'モデム',sub:'受信側',col:BLUE,icon:'tcu'},
+  {id:'h',label:'ホスト',sub:'アプリ側',col:RED,icon:'server'}],
+ msgs:[
+  {t:1.2,from:'m',to:'m',label:'受信を記録',note:'モデムの記録は、ある'},
+  {t:3,from:'m',to:'h',label:'受信の通知',fail:true,note:'ホストの記録がない'}]});
+scene(14,'モデムから、ホストへ',TAG,(u,d,t)=>{
+  K.bg('night',t,{dim:.3});
+  stHead('モデムから、ホストへ','受信の記録はある。アプリの記録がない');
+  stS2.draw(u,1,{});
+  K.checklist(700,120,530,['通知の設定','保存の領域','ホストとの接続口','通知設定の保持（再起動後も）','受信の解析','起こす仕組み'],seg(u,5,9.5)*6,{rowH:52,col:RED});
+  txt('ここを順に確かめる',965,102,19,RED,{w:700,a:seg(u,4.6,5.2)});
+  {const q=seg(u,8,9),y=stS2.my(1);rr(stS2.ax('m')-40,y-40,stS2.ax('h')-stS2.ax('m')+90,84,14,{stroke:RED,lw:3,glow:RED,a:q});pill('ここが境目',(stS2.ax('m')+stS2.ax('h'))/2,y+68,RED,{size:18,a:q});}
+  pill('次の担当は、通信ユニット側',640,620,GOLD,{size:20,a:seg(u,10.2,11)});
+  stNote();
+},'tense');
+cap(.5,6.2,'モデムには、受信の記録がある。ホストには、ない。');
+cap(6.6,13.2,'この境目が、今回の調べる所。担当は、通信ユニット側だ。');
+ev(1.4,'blip');ev(3.6,'no');for(let i=0;i<6;i++)ev(5.2+i*.7,'tick');
+
+// 10. AT で現状を採る ---------------------------------------------------
+scene(14,'モデムに、問い合わせる',TAG,(u,d,t)=>{
+  K.bg('room',t,{dim:.3});
+  stHead('モデムに、現状を問い合わせる','読み取りで、いまの設定を採る');
+  K.console(56,120,660,380,['> AT+CPMS?','  保存の領域を見る','> AT+CNMI?','  受信通知の設定を見る','> AT+CMGF?','  テキストか PDU かを見る','> AT+CSCA?','  SMSC 関連の設定を見る'],seg(u,.8,9)*8,{title:'モデム（架空の 1 件の例）',col:stC,t,size:19,hl:u>9.2?[1,3]:null,hlc:GOLD});
+  K.tcu(990,210,{s:1.4,label:'モデム',a:seg(u,.5,1.1),t});
+  pill('機種により、対応や意味が違う',990,340,GOLD,{size:18,a:seg(u,5,5.7)});
+  pill('現状を採って、量産設定は上書きしない',990,400,RED,{size:18,a:seg(u,6.2,6.9)});
+  pill('SMSC 番号の書きかえで、網の道は直らない',990,460,RED,{size:18,a:seg(u,7.6,8.3)});
+  pill('直したら、圏外復帰・再起動・連結 SMS でも確かめる',640,630,GREEN,{size:19,a:seg(u,10.4,11.2)});
+  stNote();
+},'cool');
+cap(.5,6.2,'問い合わせで、保存、通知、モード、SMSC まわりを採る。');
+cap(6.6,13.4,'上書きはしない。直したら、再起動のあとでも確かめる。');
+for(let i=0;i<4;i++)ev(1.2+i*2,'tick');ev(9.4,'ok');
+
+// 11. アプリの検査と ACK --------------------------------------------------
+const stS3=K.seq({x0:40,x1:660,y0:110,y1:640,num:true,actors:[
+  {id:'m',label:'モデム',col:BLUE,icon:'tcu'},
+  {id:'a',label:'ホストアプリ',col:GREEN,icon:'gear'}],
+ msgs:[
+  {t:1.2,from:'m',to:'a',label:'受信の通知'},
+  {t:2.6,from:'a',to:'a',label:'署名・形式を検査'},
+  {t:4,from:'a',to:'a',label:'期限・重複を見る'},
+  {t:5.4,from:'a',to:'a',label:'操作を実行'},
+  {t:6.8,from:'a',to:'a',label:'結果 ACK を記録',note:'指令 ID と一致'}]});
+scene(14,'Delivered の先',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  stHead('Delivered の先：実行は、別の確認','アプリの旗は、結果 ACK');
+  stS3.draw(u,1,{});
+  rr(720,130,510,300,16,{fill:'rgba(8,16,30,.9)',stroke:GREEN,lw:2.5,a:seg(u,6.8,7.4)});
+  stFlag(790,260,GREEN,seg(u,7.2,8.2),'結果 ACK','',{h:110,size:18});
+  txt('指令 ID と、結果 ACK が一致',990,180,19,INK,{w:700,a:seg(u,8,8.7)});
+  txt('これが、実行の証拠',990,220,19,GREEN,{w:700,a:seg(u,8.6,9.3)});
+  K.stamp('Delivered ≠ 実行',975,370,RED,seg(u,9.6,10.2),{size:28});
+  pill('網の配達結果は、実行までは示さない',640,620,GOLD,{size:20,a:seg(u,11,11.8)});
+  stNote();
+},'cool');
+cap(.5,6.2,'ホストが受け取ったあとも、検査と実行がある。');
+cap(6.6,13.4,'実行の証拠は、結果 ACK。Delivered とは、別の旗だ。');
+ev(1.4,'blip');for(let i=0;i<3;i++)ev(2.8+i*1.4,'tick');ev(7.2,'ok');ev(9.8,'big');
+
+// 12. 落とし穴：翌日、古い操作が実行された ---------------------------------
+scene(14,'落とし穴：翌日の、古い操作',TAG,(u,d,t)=>{
+  K.bg('paper',t);
+  txt('落とし穴：翌日、古い操作が実行された',640,56,28,RED,{w:900,a:seg(u,0,.7)});
+  K.timeline(640,190,1000,[{pos:.05,label:'SMS を送る',sub:'受付',col:GOLD},{pos:.38,label:'届かない間',sub:'待っている',col:RED},{pos:.7,label:'翌日',sub:'端末に届く',col:BLUE},{pos:.97,label:'古い操作',sub:'実行される',col:RED}],seg(u,.8,5),{});
+  K.clock(150,430,{s:1.1,label:'期限',h:10.5,a:seg(u,5.4,6)});
+  K.checklist(330,350,560,[{label:'短い有効期限'},{label:'署名された発行時刻と、操作 ID'},{label:'期限切れと再送を、拒否する'},{label:'監査の記録を残す'}],seg(u,6,9.4)*4,{rowH:56,col:GREEN});
+  K.shield(1070,430,{s:1.3,mark:'check',label:'受け取る側の守り',a:seg(u,6.4,7)});
+  K.stamp('期限切れは、拒否',1070,560,GREEN,seg(u,9.8,10.4),{size:24});
+  pill('SMSC の期限、端末の時刻、アプリの期限と重複判定',640,650,GOLD,{size:18,a:seg(u,10.8,11.6)});
+  stNote();
+},'tense');
+cap(.5,6.4,'古い指令が、翌日に実行されてしまうことがある。');
+cap(6.8,13.4,'短い期限、署名された発行時刻、操作 ID で、古い操作を拒否する。');
+ev(1.2,'tick');ev(2.6,'tick');ev(4,'alarm');ev(6.6,'ok');ev(10,'big');
+
+// 13. まとめ ------------------------------------------------------------
+scene(9,'',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  K.recap(u,['API 受付は、処理に入った証拠','Delivered は、定義された配送先までの証拠','最後に旗が立った所の、次の区間を調べる','実行は、アプリの結果 ACK で確かめる'],{col:stC});
+},'bright');
+cap(.5,8.5,'旗を立てて、最後の旗の次を調べる。実行は、結果 ACK で。');
+
+// 14. しめ --------------------------------------------------------------
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'旗を立てて、道をたどる','SMS障害を追う'),'bright');
+cap(.5,7.5,'どこまで届いたかは、旗が教えてくれる。');
+cap(8,13.5,'次の 1 件も、この道で。');ev(.6,'ding');
+
+});
 film({"slug": "data-trouble", "short": "データ通信障害の手順", "sub": "順番に、切り分ける", "say": [["Authentication Response", "オーセンティケーション レスポンス"], ["Authentication", "オーセンティケーション"], ["Response", "レスポンス"], ["Failure", "フェイラー"], ["PUBACK", "パブアック"], ["family", "ファミリー"], ["cause", "コーズ"], ["mTLS", "エムティーエルエス"], ["P-GW", "ピーゲートウェイ"], ["RSRP", "アールエスアールピー"], ["PLMN", "ピーエルエムエヌ"], ["IMSI", "アイエムエスアイ"], ["HTTP", "エイチティーティーピー"], ["IPv4", "アイピーブイフォー"], ["IPv6", "アイピーブイシックス"], ["UPF", "ユーピーエフ"], ["RAT", "ラット"], ["AIA", "エーアイエー"], ["AIR", "エアー"], ["AKA", "エーケーエー"], ["MME", "エムエムイー"], ["HSS", "エイチエスエス"], ["DNN", "ディーエヌエヌ"], ["TLS", "ティーエルエス"], ["SNI", "エスエヌアイ"], ["DNS", "ディーエヌエス"], ["NAT", "ナット"], ["VPN", "ブイピーエヌ"], ["UTC", "ユーティーシー"], ["ACK", "アック"], ["TCU", "ティーシーユー"], ["APN", "エーピーエヌ"], ["401", "よんひゃくいち"], ["403", "よんひゃくさん"], ["200", "にひゃく"], ["SIM", "シム"], ["FW", "ファイアウォール"], ["LB", "エルビー"], ["CA", "シーエー"], ["UE", "ユーイー"], ["ID", "アイディー"]]},function(){
 // データ通信障害の手順 — 順番に、切り分ける（路線10 調べる力）
 // 筋：1 台のクルマの「データ通信がつながらない」という 1 件の問い合わせを、章の 6 つの手順どおりに、順番に切り分ける。
@@ -1703,6 +2571,274 @@ cap(.5,8.5,'範囲を決め、順番に確かめ、1 行の成功で安心しな
 scene(14,'',TAG,(u,d,t)=>endcard(u,t,'順番に、証拠をつなぐ','データ通信障害の手順'),'bright');
 cap(.5,7.5,'焦らず、順番に。証拠をつなげば、押し付け合いは減る。');
 cap(8,13.5,'次の障害でも、この順番で。');ev(.6,'ding');
+
+});
+film({"slug": "capstone", "short": "証拠から次の一手", "sub": "並べる・分ける・次の一手", "say": [["message ID", "メッセージ アイディー"], ["manifest", "マニフェスト"], ["Pending", "ペンディング"], ["profile", "プロファイル"], ["HSS/UDM", "エイチエスエス ユーディーエム"], ["session", "セッション"], ["Output", "アウトプット"], ["token", "トークン"], ["cause", "コーズ"], ["OPc", "オーピーシー"], ["APN", "エーピーエヌ"], ["EID", "イーアイディー"], ["ACK", "アック"], ["AKA", "エーケーエー"], ["API", "エーピーアイ"], ["TCU", "ティーシーユー"], ["UTC", "ユーティーシー"], ["RAT", "ラット"], ["DNS", "ディーエヌエス"], ["TLS", "ティーエルエス"], ["MNO", "エムエヌオー"], ["PF", "ピーエフ"], ["AI", "エーアイ"]]},function(){
+// 証拠から次の一手 — 実務演習（路線10 調べる力）
+// 筋：章の演習から 2 題（Output は全件・通信は 0 件／API 受付成功・車両は圏外）を選び、
+//     「手もとの証拠を並べる → 分かること・まだ分からないことを分ける → 次に取る 1 つの証拠を決める」の 3 拍子で進める。
+const cpC='#9FB3D9';
+const TAG=['CAPSTONE',cpC];
+// ---- 台本内の小さな部品（cp 接頭辞）----
+function cpNote(s,a=1){txt(s||'架空の 1 件の例',1244,702,14,DIM,{al:'right',w:700,a})}
+// 演習の見出し（左上）：番号・3 拍子のどこか・題
+function cpBeat(c,cur,sub,a=1){
+  txt('演習 '+c,60,46,28,INK,{al:'left',w:900,a});
+  const L=['① 並べる','② 分ける','③ 決める'];let xx=190;
+  L.forEach((s,i)=>{const w=tw(s,18,700)+26;pill(s,xx+w/2,46,i===cur?cpC:DIM,{size:18,a:a*(i===cur?1:.5),tc:i===cur?INK:DIM});xx+=w+22});
+  if(sub)txt(sub,60,86,19,DIM,{al:'left',w:700,a})}
+// 考える間（ま）：細い棒が満ちる
+function cpThink(u,t0,t1,a=1,y=668){
+  const p=seg(u,t0,t1),al=a*seg(u,t0,t0+.4)*(1-seg(u,t1,t1+.5));if(al<=0)return;
+  pill('まず、自分で考える間',640,y-30,GOLD,{size:19,a:al});
+  rr(490,y,300,12,6,{stroke:GOLD,lw:2,a:al});rr(492,y+2,296*p,8,4,{fill:GOLD,a:al})}
+// 証拠の 1 枚（札）
+function cpItem(px,py,w,h,s,col,mk,a=1){
+  if(a<=0)return;
+  rr(px-w/2,py-h/2,w,h,12,{fill:'rgba(8,16,30,.94)',stroke:col,lw:2.5,a,glow:col,blur:10});
+  let z=19;while(z>15&&tw(s,z,600)>w-84)z--;
+  txt(s,px-w/2+62,py,z,INK,{al:'left',w:600,a});
+  if(mk==='ok')check(px-w/2+32,py,26,GREEN,a);
+  else if(mk==='no')K.cross(px-w/2+32,py,24,RED,a);
+  else K.badge('?',px-w/2+32,py,GOLD,{r:16,a})}
+function cpSlot(px,py,w,h,a=1){rr(px-w/2,py-h/2,w,h,12,{stroke:DIM,lw:2,dash:[8,7],a:a*.6})}
+// 落ちてきて机に置かれる
+function cpDrop(u,t0){return ease(seg(u,t0,t0+.7))}
+
+// 1. 題 ----------------------------------------------------------------
+scene(7,'',TAG,(u,d,t)=>{
+  K.bg('desk',t);
+  const a=seg(u,.4,1.4);
+  title('証拠から次の一手','実務演習',a,{y:200,size:68,k:'答えを当てる前に',kc:cpC});
+  const k1=cpDrop(u,1.2),k2=cpDrop(u,1.6),k3=cpDrop(u,2);
+  K.doc(450,480-(1-k1)*60,{s:1.1,lines:4,a:k1});
+  K.file(640,480-(1-k2)*60,{s:1.1,ext:'.log',a:k2});
+  K.doc(830,480-(1-k3)*60,{s:1.1,lines:5,a:k3});
+  K.loupe(1010,470,{s:1.3,a:seg(u,2.6,3.2)});
+  K.burst(1010,470,seg(u,3,3.8),cpC);
+},'cool');
+cap(.5,6.5,'答えを当てる前に、机の上の証拠を見てみよう。');ev(.6,'ding');ev(1.4,'tick');ev(1.8,'tick');ev(2.2,'tick');ev(3,'ping');
+
+// 2. つかみ：問い -------------------------------------------------------
+scene(12,'証拠が足りないとき',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  K.qa(u,['証拠が足りないとき','次に、何を取りに行くか'],{sub:'どこまで確認済みか。何を見れば、仮説が変わるか。',col:cpC});
+},'cool');
+cap(.5,6.4,'証拠が足りないとき、次に何を取りに行くか、決められるか。');
+cap(6.8,11.6,'どこまで確認済みか、まず、そこから話す。');ev(.8,'ding');
+
+// 3. 3 拍子 -------------------------------------------------------------
+scene(12,'3 拍子で進める',TAG,(u,d,t)=>{
+  K.bg('paper',t);
+  txt('どの演習も、同じ 3 拍子で進める',640,70,32,INK,{w:900,a:seg(u,0,.7)});
+  K.steps(640,270,1100,[{label:['手もとの','証拠を並べる'],sub:'机の上'},{label:['分かる・分からないを','分ける'],sub:'線を引く'},{label:['次に取る','1 つを決める'],sub:'一手'}],seg(u,1,8)*3,{t,col:cpC});
+  const xs=[640-1100/2+1100/6,640,640+1100/2-1100/6];
+  K.doc(xs[0],500,{s:1,lines:3,a:seg(u,1.6,2.3),label:'証拠'});
+  K.eye(xs[1],500,{s:1,a:seg(u,4,4.7),label:'見分ける',look:Math.sin(t*1.5)*.8});
+  K.loupe(xs[2],500,{s:1,a:seg(u,6.5,7.2),label:'次の 1 つ'});
+  txt('答えを先に言わない。考える間を取る',640,640,22,GOLD,{w:700,a:seg(u,8.8,9.6)});
+},'cool');
+cap(.5,6.4,'まず、証拠を机に並べる。次に、分かることと、まだ分からないことを分ける。');
+cap(6.8,11.6,'最後に、次に取る証拠を、1 つ決める。');
+ev(1.6,'tick');ev(4,'tick');ev(6.5,'tick');
+
+// 4. 演習 1 ① 机に並べる ------------------------------------------------
+scene(14,'演習 1 ① 手もとの証拠を並べる',TAG,(u,d,t)=>{
+  K.bg('desk',t);
+  cpBeat(1,0,'Output は全件、通信は 0 件');
+  const X=[190,420,650,880,1100];
+  const k=[cpDrop(u,1),cpDrop(u,2.4),cpDrop(u,3.8),cpDrop(u,5.2)];
+  K.file(X[0],320-(1-k[0])*70,{s:1.6,ext:'.dat',label:'Output',sub:'全件ある',a:k[0]});
+  K.doc(X[1],320-(1-k[1])*70,{s:1.6,lines:4,label:'manifest',sub:'EID 対応は一致',a:k[1]});
+  K.tcu(X[2],320-(1-k[2])*70,{s:1.6,label:'通信',sub:'0 件',a:k[2],col:RED});
+  K.doc(X[3],320-(1-k[3])*70,{s:1.6,lines:3,label:'加入投入 ACK',sub:'未取得',a:k[3]*.55});
+  K.badge('?',X[3]+50,262,GOLD,{r:18,a:seg(u,5.8,6.3)});
+  cpSlot(X[4],320,150,130,seg(u,6.4,7)*.9);
+  txt('次は？',X[4],320,26,GOLD,{w:800,a:seg(u,6.8,7.4)});
+  cpThink(u,8,13,1,640);
+  cpNote();
+},'cool');
+cap(.5,6.4,'1 題目。Output は全件あるのに、通信は 0 件。');
+cap(6.8,13.2,'手もとにあるのは、この 4 つ。さあ、何が言えるだろう。');
+ev(1.4,'tick');ev(2.8,'tick');ev(4.2,'tick');ev(5.6,'blip');
+
+// 5. 演習 1 ② 分ける ---------------------------------------------------
+scene(14,'演習 1 ② 分かることと、まだ分からないこと',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  cpBeat(1,1,'Output は全件、通信は 0 件');
+  const [L,R]=K.split(seg(u,.4,1),{lt:'分かること',rt:'まだ分からないこと',lc:GREEN,rc:GOLD,y0:112,y1:604});
+  const lw=L[2]-40,rw=R[2]-40,lx=L[0]+L[2]/2,rx=R[0]+R[2]/2;
+  const Ly=i=>L[1]+110+i*92,Ry=i=>R[1]+110+i*92;
+  [0,1,2].forEach(i=>cpSlot(lx,Ly(i),lw,70,seg(u,1,1.6)*(1-seg(u,3+i*1.6,3.6+i*1.6))));
+  [0,1].forEach(i=>cpSlot(rx,Ry(i),rw,70,seg(u,1,1.6)*(1-seg(u,7+i*1.8,7.6+i*1.8))));
+  cpItem(lx,Ly(0),lw,70,'Output は全件ある',GREEN,'ok',seg(u,3,3.6));
+  cpItem(lx,Ly(1),lw,70,'manifest と EID の対応は一致',GREEN,'ok',seg(u,4.6,5.2));
+  cpItem(lx,Ly(2),lw,70,'通信は 0 件',GREEN,'ok',seg(u,6,6.6));
+  cpItem(rx,Ry(0),rw,70,'加入投入 ACK は、未取得',GOLD,'q',seg(u,7.4,8));
+  cpItem(rx,Ry(1),rw,70,'ベンダーが全 profile を誤生成した',GOLD,'q',seg(u,9.2,9.8));
+  K.stamp('断定できない',rx,Ry(1)+84,RED,seg(u,10.4,11),{size:26,fade:seg(u,12.5,13.2)});
+  cpThink(u,.6,2.8,1,648);
+  cpNote();
+},'cool');
+cap(.5,5.4,'次に、線を引く。分かることは、どれだろう。');
+cap(5.8,10.6,'対応は一致、通信は 0 件。投入の結果は、まだ不明。');
+cap(11,13.6,'誤生成とは、まだ断定できない。');
+ev(3.2,'ok');ev(4.8,'ok');ev(6.2,'ok');ev(7.6,'blip');ev(9.4,'blip');ev(10.6,'big');
+
+// 6. 演習 1 ③ 決める ---------------------------------------------------
+const cpT1=K.tree({nodes:[
+  {id:'q0',kind:'q',label:['manifest と','EID は一致？'],x:330,y:160,w:230},
+  {id:'a0',kind:'a',label:['この 1 件では','当てはまらない'],x:130,y:330,col:DIM,w:190},
+  {id:'q1',kind:'q',label:'ACK は取れた？',x:520,y:330,w:230},
+  {id:'a2',kind:'a',label:['この 1 件では','当てはまらない'],x:380,y:500,col:DIM,w:190},
+  {id:'a1',kind:'a',label:['投入結果と','APN 許可'],x:660,y:500,col:GOLD,w:190}],
+ edges:[{from:'q0',to:'a0',label:'いいえ'},{from:'q0',to:'q1',label:'はい'},{from:'q1',to:'a2',label:'はい'},{from:'q1',to:'a1',label:'いいえ'}]});
+scene(14,'演習 1 ③ 次に取る 1 つの証拠',TAG,(u,d,t)=>{
+  K.bg('paper',t);
+  cpBeat(1,2,'Output は全件、通信は 0 件');
+  cpT1.draw(u,1,{path:['q0','q1','a1'],k:seg(u,3.6,8.5)*2});
+  const m=seg(u,9,10);
+  K.node(1030,500,260,76,'MNO',{icon:'cell',col:TEAL,sub:'HSS/UDM 側',a:m,hit:seg(u,11.6,12.4)});
+  K.link([[800,500],[895,500]],GOLD,{k:seg(u,9.6,10.6),arrow:1,a:m});
+  pill('確認する',848,456,GOLD,{size:18,a:seg(u,10.2,10.8)});
+  pill('次に取る証拠は、1 つ',1030,372,GOLD,{size:20,a:seg(u,10.8,11.5)});
+  cpThink(u,.8,3.4,1,648);
+  cpNote();
+},'cool');
+cap(.5,4.6,'次に取る証拠は、どれか。1 つに絞ろう。');
+cap(5,9.2,'ACK が取れていない。ここが、分かれ道だ。');
+cap(9.4,13.9,'通信事業者に、投入結果と APN の許可を確認する。');
+ev(4,'tick');ev(6.4,'tick');ev(8.4,'ok');ev(10,'whoosh');ev(11.8,'ok');
+
+// 7. 演習 2 ① 机に並べる ------------------------------------------------
+scene(14,'演習 2 ① 手もとの証拠を並べる',TAG,(u,d,t)=>{
+  K.bg('desk',t,{dim:.1});
+  cpBeat(2,0,'API 受付は成功、車両は圏外');
+  const X=[170,400,630,860,1090],k=[0,1,2,3,4].map(i=>cpDrop(u,1+i*1.2));
+  K.cloud(X[0],320-(1-k[0])*70,{s:1.5,label:'API 受付',sub:'成功',a:k[0],col:GREEN});
+  K.mail(X[1],320-(1-k[1])*70,{s:1.5,label:'message ID',sub:'ID あり',a:k[1]});
+  K.clock(X[2],320-(1-k[2])*70,{s:1.5,label:'Pending',sub:'状態',a:k[2],h:10.5});
+  K.doc(X[3],320-(1-k[3])*70,{s:1.5,lines:3,label:'有効期限',sub:'期限内',a:k[3]});
+  K.tcu(X[4],320-(1-k[4])*70,{s:1.5,label:'車両',sub:'圏外',a:k[4],col:RED,on:.5});
+  K.cross(X[4]+52,262,22,RED,seg(u,6,6.5));
+  cpThink(u,8,13,1,640);
+  cpNote();
+},'cool');
+cap(.5,6.4,'2 題目。API の受付は成功した。でも、車両は圏外。');
+cap(6.8,13.2,'message ID、Pending、期限内。机の上は、これだけだ。');
+ev(1.2,'tick');ev(2.4,'tick');ev(3.6,'tick');ev(4.8,'tick');ev(6,'no');
+
+// 8. 演習 2 ② 分ける ---------------------------------------------------
+scene(13,'演習 2 ② 分かることと、まだ分からないこと',TAG,(u,d,t)=>{
+  K.bg('night',t,{dim:.15,ground:false});
+  cpBeat(2,1,'API 受付は成功、車両は圏外');
+  const [L,R]=K.split(seg(u,.4,1),{lt:'分かること',rt:'まだ分からないこと',lc:GREEN,rc:GOLD,y0:112,y1:604});
+  const lw=L[2]-40,rw=R[2]-40,lx=L[0]+L[2]/2,rx=R[0]+R[2]/2;
+  const Ly=i=>L[1]+100+i*84,Ry=i=>R[1]+100+i*84;
+  const sl=(a,k)=>(1-k)*60*a;
+  const A=[seg(u,3,3.6),seg(u,4.2,4.8),seg(u,5.4,6)],B=[seg(u,7,7.6),seg(u,8.4,9),seg(u,9.8,10.4)];
+  cpItem(lx-sl(1,A[0]),Ly(0),lw,68,'API の受付は成功（ID あり）',GREEN,'ok',A[0]);
+  cpItem(lx-sl(1,A[1]),Ly(1),lw,68,'状態は Pending',GREEN,'ok',A[1]);
+  cpItem(lx-sl(1,A[2]),Ly(2),lw,68,'有効期限の内側にある',GREEN,'ok',A[2]);
+  cpItem(rx+sl(1,B[0]),Ry(0),rw,68,'端末に届く予定は？',GOLD,'q',B[0]);
+  cpItem(rx+sl(1,B[1]),Ry(1),rw,68,'再試行は、どうなるか',GOLD,'q',B[1]);
+  cpItem(rx+sl(1,B[2]),Ry(2),rw,68,'故障の場所は TCU アプリか',GOLD,'q',B[2]);
+  K.stamp('断定できない',rx,Ry(2)+80,RED,seg(u,10.8,11.4),{size:24,fade:seg(u,12,12.6)});
+  cpThink(u,.6,2.8,1,648);
+  cpNote();
+},'cool');
+cap(.5,5.8,'線を引こう。受付と状態と期限は、分かっている。');
+cap(6.2,10.4,'届く予定と再試行は、まだ分からない。');
+cap(10.6,13,'アプリの故障と断定できない。');
+ev(3.2,'ok');ev(4.4,'ok');ev(5.6,'ok');ev(7.2,'blip');ev(8.6,'blip');ev(10,'blip');ev(11,'big');
+
+// 9. 演習 2 ③ 決める ---------------------------------------------------
+const cpT2=K.tree({nodes:[
+  {id:'q0',kind:'q',label:'まだ期限内？',x:330,y:170,w:230},
+  {id:'a0',kind:'a',label:['この 1 件では','当てはまらない'],x:130,y:370,col:DIM,w:190},
+  {id:'a1',kind:'a',label:['端末到達予定と','再試行'],x:520,y:370,col:GOLD,w:220}],
+ edges:[{from:'q0',to:'a0',label:'いいえ'},{from:'q0',to:'a1',label:'はい'}]});
+scene(14,'演習 2 ③ 次に取る 1 つの証拠',TAG,(u,d,t)=>{
+  K.bg('paper',t);
+  cpBeat(2,2,'API 受付は成功、車両は圏外');
+  cpT2.draw(u,1,{path:['q0','a1'],k:seg(u,3.4,6.2)*1});
+  pill('次に取る証拠',520,472,GOLD,{size:20,a:seg(u,6.4,7)});
+  const m=seg(u,6.6,7.6);
+  K.clock(960,250,{s:1.5,label:'有効期限',sub:'待てる時間',h:10.5+.5*seg(u,7,13),a:m});
+  K.mail(960,480,{s:1.2,label:'Pending',a:m,dot:true});
+  pill('必要なら、業務の期限を短く設計',700,590,GOLD,{size:20,a:seg(u,10.5,11.3)});
+  cpThink(u,.8,3.2,1,648);
+  cpNote();
+},'cool');
+cap(.5,3.8,'次に取る証拠は、どれか。');
+cap(4.2,9.8,'期限内なら、端末への到達予定と、再試行を確認する。');
+cap(10.2,13.8,'必要なら、業務の期限を短く設計する。');
+ev(3.8,'tick');ev(5.8,'ok');ev(7.2,'blip');ev(10.6,'tick');
+
+// 10. 言い切らない ------------------------------------------------------
+scene(13,'言い切らない',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  txt('2 題とも、言い切らなかったこと',640,56,30,INK,{w:900,a:seg(u,0,.7)});
+  const [L,R]=K.split(seg(u,.4,1),{lt:'演習 1',rt:'演習 2',lc:BLUE,rc:GREEN,y0:96,y1:622});
+  const Cx=[L[0]+L[2]/2,R[0]+R[2]/2];
+  const T=[['ベンダーが全 profile を','誤生成した','Output は全件、通信は 0 件'],['PF の受付成功だけで','TCU アプリの故障','API 受付は成功、車両は圏外']];
+  T.forEach((s,i)=>{
+    const a0=seg(u,1.6+i*.8,2.4+i*.8);
+    K.doc(Cx[i],250,{s:1.3,lines:3,a:a0,col:i?GREEN:BLUE});
+    txt(s[0],Cx[i],362,22,INK,{w:700,a:a0});txt(s[1],Cx[i],394,22,INK,{w:700,a:a0});
+    const w=Math.max(tw(s[0],22,700),tw(s[1],22,700))+20;
+    line(Cx[i]-w/2,394,Cx[i]+w/2,394,RED,3,{a:seg(u,5+i*1,5.8+i*1),glow:RED});
+    K.stamp('断定できない',Cx[i],480,RED,seg(u,6+i*1,6.6+i*1),{size:28,fade:seg(u,11,12)});
+    txt(s[2],Cx[i],580,17,DIM,{w:600,a:a0})});
+  pill('分かっていないことを、分かっていないと言う',640,664,GOLD,{size:20,a:seg(u,9,9.8)});
+  cpNote('演習の例');
+},'tense');
+cap(.5,6.2,'2 題とも、言い切らなかったことがある。');
+cap(6.6,12.4,'分かっていないことを、分かっていないと言うのも、仕事だ。');
+ev(2.2,'tick');ev(3,'tick');ev(6.2,'big');ev(7.2,'big');ev(9.2,'tick');
+
+// 11. AI に渡す：落とし穴 ----------------------------------------------
+scene(14,'落とし穴：AI に渡してよいもの',TAG,(u,d,t)=>{
+  K.bg('room',t,{dim:.35});
+  txt('AI に整理させるなら、照合作業から',640,50,28,INK,{w:900,a:seg(u,0,.7)});
+  const L=['目的: 通信障害の次の調査手順を整理する','環境: 国/網/RAT/TCU版を匿名化して記載','時系列: UTC、観測点、要求ID、結果、cause','確認済み: 登録 / AKA / session / IP / DNS / TLS / app ACK','依頼: 確認済みの事実と推測を分離','依頼: 仮説ごとに支持証拠と反証条件を提示','依頼: 次の観測点、依頼先、再試験条件を列挙'];
+  K.console(40,100,700,400,L,seg(u,1,8)*L.length,{title:'分析依頼のひな型（匿名化したログ）',col:cpC,t,size:20});
+  K.checklist(780,110,460,[{label:'実際の K / OPc',sub:'渡さない',ng:1},{label:'証明書の秘密鍵',sub:'渡さない',ng:1},{label:'API token',sub:'渡さない',ng:1},{label:'顧客識別・位置情報',sub:'渡さない',ng:1}],seg(u,6,9.5)*4,{rowH:62});
+  K.shield(1010,440,{s:.9,mark:'lock',a:seg(u,9,9.6)});
+  txt('承認されていない AI 環境へは',1010,520,18,INK,{w:700,a:seg(u,9.4,10)});
+  pill('AI の説明は、仮説として扱う',640,570,GOLD,{size:21,a:seg(u,10.6,11.3)});
+  pill('原典の版と、実際のログで検証する',640,630,GOLD,{size:21,a:seg(u,11.6,12.3)});
+},'tense');
+cap(.5,6.4,'AI には、匿名化したログの整理を頼める。事実と推測を分けさせる。');
+cap(6.6,10.8,'承認のない AI へ、鍵や token は渡さない。');
+cap(11,13.8,'説明は仮説。原典とログで確かめる。');
+ev(1.4,'tick');ev(6.8,'no');ev(7.6,'no');ev(8.4,'no');ev(9.2,'no');ev(10.7,'tick');
+
+// 12. 一続きで説明する --------------------------------------------------
+scene(13,'人に説明できるか',TAG,(u,d,t)=>{
+  K.bg('desk',t,{dim:.3});
+  txt('人に説明できれば、理解が進んでいる',640,66,32,INK,{w:900,a:seg(u,0,.7)});
+  K.steps(640,270,1180,[{label:['誰が','profile を作り'],sub:'作る'},{label:['どこが','番号と鍵を持ち'],sub:'持つ'},{label:['誰が加入を','有効にし'],sub:'有効'},{label:['どこで IP が','割り当たり'],sub:'IP'},{label:['どの境界で','SMS とデータを'],sub:'確認'}],seg(u,1,8)*5,{t,col:cpC});
+  const p=seg(u,8.6,9.3);
+  K.loupe(880,500,{s:1.5,a:p,label:'迷った所'});
+  K.burst(880,500,seg(u,9.2,10),GOLD);
+  txt('迷った場所が、次に学ぶ章になる',640,620,28,GOLD,{w:800,a:seg(u,10,10.8)});
+},'cool');
+cap(.5,6.6,'最後に、一続きで説明してみよう。誰が、どこが、どの境界で。');
+cap(7,12.6,'迷った場所が、次に学ぶ章になる。');
+ev(2,'tick');ev(3.6,'tick');ev(5.2,'tick');ev(6.8,'tick');ev(8.4,'tick');ev(9.4,'ping');
+
+// 13. まとめ ------------------------------------------------------------
+scene(9,'',TAG,(u,d,t)=>{
+  K.bg('grid',t);
+  K.recap(u,['手もとの証拠を、机に並べる','分かることと、まだ分からないことを分ける','次に取る証拠を、1 つ決める','言い切れないことは、言い切らない'],{col:cpC});
+},'bright');
+cap(.5,8.5,'並べて、分けて、1 つ決める。言い切れないことは、言い切らない。');
+
+// 14. しめ --------------------------------------------------------------
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'次の一手は、証拠が決める','証拠から次の一手'),'bright');
+cap(.5,7.5,'答えを当てるより、どこまで確認済みかを話せるように。');
+cap(8,13.5,'次に取る証拠が、言えれば十分だ。');ev(.6,'ding');
 
 });
 film({"slug": "spec-walk", "short": "規格の歩き方", "sub": "知りたいことから、文書へ", "say": [["Attach Request", "アタッチ リクエスト"], ["Presence", "プレゼンス"], ["should", "シュッド"], ["Rel-15", "リリース15"], ["shall", "シャル"], ["Rel-8", "リリース8"], ["Cause", "コーズ"], ["x.y.z", "エックス、ワイ、ゼット"], ["GSMA", "ジーエスエムエー"], ["3GPP", "スリージーピーピー"], ["NAS", "ナス"], ["ftp", "エフティーピー"], ["may", "メイ"], ["IE", "アイイー"], ["TS", "ティーエス"], ["TR", "ティーアール"], ["4G", "よんジー"], ["5G", "ごジー"]]},function(){

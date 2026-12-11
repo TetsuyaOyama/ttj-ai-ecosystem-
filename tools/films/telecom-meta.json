@@ -1,4 +1,8 @@
 {
+"acceptance": {
+"dur": 179,
+"scenes": 14
+},
 "apn-dnn": {
 "dur": 185,
 "scenes": 14
@@ -6,6 +10,10 @@
 "apn-exit": {
 "dur": 113,
 "scenes": 9
+},
+"at-commands": {
+"dur": 167,
+"scenes": 13
 },
 "attach-steps": {
 "dur": 119,
@@ -22,6 +30,10 @@
 "bearer-qos": {
 "dur": 119,
 "scenes": 11
+},
+"capstone": {
+"dur": 177,
+"scenes": 14
 },
 "car-to-server": {
 "dur": 199,
@@ -89,6 +101,10 @@
 },
 "file-roundtrip": {
 "dur": 193,
+"scenes": 14
+},
+"filtering": {
+"dur": 186,
 "scenes": 14
 },
 "five-states": {
@@ -163,6 +179,10 @@
 "dur": 121,
 "scenes": 10
 },
+"iot-practice": {
+"dur": 190,
+"scenes": 14
+},
 "ip-basics": {
 "dur": 189,
 "scenes": 14
@@ -170,6 +190,10 @@
 "ip-pool-dns": {
 "dur": 189,
 "scenes": 14
+},
+"kickoff": {
+"dur": 179,
+"scenes": 13
 },
 "line-01": {
 "dur": 968.2,
@@ -197,9 +221,9 @@
 "scenes": 90
 },
 "line-06": {
-"dur": 1063.6,
-"films": 6,
-"scenes": 88
+"dur": 1419.8,
+"films": 8,
+"scenes": 118
 },
 "line-07": {
 "dur": 1770.0,
@@ -207,14 +231,19 @@
 "scenes": 144
 },
 "line-08": {
-"dur": 350.8,
-"films": 3,
-"scenes": 34
+"dur": 717.0,
+"films": 5,
+"scenes": 64
+},
+"line-09": {
+"dur": 1195.2,
+"films": 7,
+"scenes": 101
 },
 "line-10": {
-"dur": 556.8,
-"films": 3,
-"scenes": 47
+"dur": 1270.2,
+"films": 7,
+"scenes": 106
 },
 "line-12": {
 "dur": 2035.2,
@@ -224,6 +253,10 @@
 "line-lifecycle": {
 "dur": 132,
 "scenes": 11
+},
+"log-triage": {
+"dur": 168,
+"scenes": 13
 },
 "net-skeleton": {
 "dur": 193,
@@ -257,9 +290,21 @@
 "dur": 185,
 "scenes": 14
 },
+"observe": {
+"dur": 200,
+"scenes": 14
+},
+"oem-ready": {
+"dur": 185,
+"scenes": 14
+},
 "packet-journey": {
 "dur": 95,
 "scenes": 8
+},
+"packet-to-invoice": {
+"dur": 177,
+"scenes": 14
 },
 "pdu-session": {
 "dur": 197,
@@ -295,6 +340,10 @@
 },
 "ref-points": {
 "dur": 189,
+"scenes": 14
+},
+"roam-s8hr-lbo": {
+"dur": 196,
 "scenes": 14
 },
 "roaming-border": {
@@ -337,6 +386,10 @@
 "dur": 191,
 "scenes": 14
 },
+"sms-trouble": {
+"dur": 182,
+"scenes": 14
+},
 "spec-walk": {
 "dur": 194,
 "scenes": 14
@@ -349,8 +402,16 @@
 "dur": 103,
 "scenes": 8
 },
+"sunset-plan": {
+"dur": 177,
+"scenes": 14
+},
 "tac-ledger": {
 "dur": 191,
+"scenes": 14
+},
+"tcu-ready": {
+"dur": 178,
 "scenes": 14
 },
 "tcu-switchover": {
