@@ -27,6 +27,14 @@
 "dur": 116,
 "scenes": 9
 },
+"backend-ops": {
+"dur": 187,
+"scenes": 14
+},
+"backend-security": {
+"dur": 183,
+"scenes": 13
+},
 "bearer-qos": {
 "dur": 119,
 "scenes": 11
@@ -241,9 +249,14 @@
 "scenes": 101
 },
 "line-10": {
-"dur": 1270.2,
-"films": 7,
-"scenes": 106
+"dur": 1638.4,
+"films": 9,
+"scenes": 135
+},
+"line-11": {
+"dur": 1115.6,
+"films": 6,
+"scenes": 91
 },
 "line-12": {
 "dur": 2035.2,
@@ -257,6 +270,10 @@
 "log-triage": {
 "dur": 168,
 "scenes": 13
+},
+"mno-security": {
+"dur": 195,
+"scenes": 14
 },
 "net-skeleton": {
 "dur": 193,
@@ -366,6 +383,10 @@
 "dur": 121,
 "scenes": 11
 },
+"security-study": {
+"dur": 183,
+"scenes": 14
+},
 "settlement": {
 "dur": 120,
 "scenes": 11
@@ -390,9 +411,17 @@
 "dur": 182,
 "scenes": 14
 },
+"spec-reading": {
+"dur": 197,
+"scenes": 14
+},
 "spec-walk": {
 "dur": 194,
 "scenes": 14
+},
+"standards-map": {
+"dur": 178,
+"scenes": 13
 },
 "states-mobility": {
 "dur": 196,
@@ -410,8 +439,16 @@
 "dur": 191,
 "scenes": 14
 },
+"tcu-lifecycle": {
+"dur": 188,
+"scenes": 14
+},
 "tcu-ready": {
 "dur": 178,
+"scenes": 14
+},
+"tcu-security": {
+"dur": 180,
 "scenes": 14
 },
 "tcu-switchover": {
