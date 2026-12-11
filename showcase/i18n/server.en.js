@@ -1,5 +1,12 @@
 /* TTJ server: Japanese -> English table (loaded only when English is chosen). */
 window.TTJ_I18N = {
+"アニメーション解説：<a href=\"server-inside.html\">▶ サーバーの中身</a> <a href=\"datacenter.html\">▶ データセンターのしくみ</a> <a href=\"liquid-cooling.html\">▶ 液冷のしくみ</a> <a href=\"job-day.html\">▶ 計算ジョブの一日</a> <a href=\"cpu-server.html\">▶ CPU サーバーの中身</a> <a href=\"power-path.html\">▶ 受電から機器までの電力の流れ</a> <a href=\"memory-interconnect.html\">▶ メモリと相互接続</a>": "Animated explainers: <a href=\"server-inside.html\">▶ Inside a server</a> <a href=\"datacenter.html\">▶ How a data center works</a> <a href=\"liquid-cooling.html\">▶ How liquid cooling works</a> <a href=\"job-day.html\">▶ A day in the life of a compute job</a> <a href=\"cpu-server.html\">▶ Inside a CPU Server</a> <a href=\"power-path.html\">▶ The Power Path from Grid to Equipment</a> <a href=\"memory-interconnect.html\">▶ Memory and Interconnects</a>",
+"▶ 受電から機器までの電力の流れ": "▶ The Power Path from Grid to Equipment",
+"▶ メモリと相互接続": "▶ Memory and Interconnects",
+"▶ まずアニメーションでつかむ：<a href=\"memory-interconnect.html\">メモリと相互接続（約3分10秒）</a>": "▶ First, get the idea from an animation: <a href=\"memory-interconnect.html\">Memory and Interconnects (about 3 min 10 s)</a>",
+"アニメーション解説：メモリと相互接続": "Animation guide: Memory and Interconnects",
+"▶ まずアニメーションでつかむ：<a href=\"power-path.html\">受電から機器までの電力の流れ（約3分30秒）</a>": "▶ First, get the idea from an animation: <a href=\"power-path.html\">The Power Path from Grid to Equipment (about 3 min 30 s)</a>",
+"アニメーション解説：受電から機器までの電力の流れ": "Animation guide: The Power Path from Grid to Equipment",
 "アニメーション解説：<a href=\"server-inside.html\">▶ サーバーの中身</a> <a href=\"datacenter.html\">▶ データセンターのしくみ</a> <a href=\"liquid-cooling.html\">▶ 液冷のしくみ</a> <a href=\"job-day.html\">▶ 計算ジョブの一日</a> <a href=\"cpu-server.html\">▶ CPU サーバーの中身</a>": "Animated explainers: <a href=\"server-inside.html\">▶ Inside a server</a> <a href=\"datacenter.html\">▶ How a data center works</a> <a href=\"liquid-cooling.html\">▶ How liquid cooling works</a> <a href=\"job-day.html\">▶ A day in the life of a compute job</a> <a href=\"cpu-server.html\">▶ Inside a CPU Server</a>",
 "▶ CPU サーバーの中身": "▶ Inside a CPU Server",
 "▶ まずアニメーションでつかむ：<a href=\"cpu-server.html\">CPU サーバーの中身（約3分30秒）</a>": "▶ First, get the idea from an animation: <a href=\"cpu-server.html\">Inside a CPU Server (about 3 min 30 s)</a>",
