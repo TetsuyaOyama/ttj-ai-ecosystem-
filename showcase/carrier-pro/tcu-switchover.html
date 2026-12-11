@@ -675,7 +675,7 @@ let nx=null;if(X.next&&!emb&&P.hbot){nx=document.createElement('a');nx.className
 // ---- つづきから（ロング版。前に見た位置が残っていれば、最初の画面に出す）
 let rs=null;if(long&&!emb&&P.hbot){const L=get(LK);if(L&&L.id===X.id&&L.t>8&&L.t<P.D-12){rs=document.createElement('button');rs.type='button';rs.className='nx rs';rs.textContent='つづきから（'+fmt(L.t)+'）▶';rs.onclick=e=>{e.stopPropagation();rs.hidden=true;P.seek(L.t,true)};P.hbot.appendChild(rs)}}
 // ---- ロング版：「#作品の名前」で開いたら、その作品の頭から
-if(long&&location.hash.length>1){const g=SEGS.find(g=>g[2]===decodeURIComponent(location.hash.slice(1)));if(g)setTimeout(()=>P.seek(g[0]+.02,false),0)}
+if(long&&location.hash.length>1){const g=SEGS.find(g=>g[2]===decodeURIComponent(location.hash.slice(1)));if(g)setTimeout(()=>P.seek(g[0]+.6,false),0)}
 let ci=-1,ck=-1,pt=0,lastSave=0;
 window.PX={tick(t,playing){
     if(rows.length){let i=SCENES.findIndex(s=>t>=s[0]&&t<s[1]);if(i<0)i=SCENES.length-1;if(i!==ci){if(rows[ci])rows[ci].classList.remove('cur');if(rows[i])rows[i].classList.add('cur');ci=i}}

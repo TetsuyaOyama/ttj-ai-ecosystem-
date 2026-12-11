@@ -2,6 +2,8 @@
 // どれも K.名前(px,py,o)。中心 (px,py)、s=1 でおよそ 96×96。o: s, a, col, on, label, sub （ほか、アイコンごとの o.*）
 (function(){
 const DK='rgba(8,16,30,.95)';
+// 14px を下回らない 1 行の字。入らなければ末尾を「…」で切る
+function fit14(s,px,py,maxW,size,col,o={}){let z=size;const w=o.w||500,mn=o.min||14;while(z>mn&&tw(s,z,w)>maxW)z--;if(tw(s,z,w)>maxW){let n=s.length;while(n>1&&tw(s.slice(0,n)+'…',z,w)>maxW)n--;s=s.slice(0,n)+'…'}txt(s,px,py,z,col,o);return z}
 let _c=TEAL,_L=2.8,_on=1;                       // いま描いているアイコンの色・線の太さ・点灯（ファイルの中だけ）
 function rgb(c){if(c[0]==='#')return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];const m=c.match(/[\d.]+/g);return[+m[0],+m[1],+m[2]]}
 function rgba(c,a){const v=rgb(c);return'rgba('+v[0]+','+v[1]+','+v[2]+','+a+')'}
@@ -18,7 +20,7 @@ function dot(px,py,r,col,b){x.save();x.globalAlpha*=clamp(b);x.fillStyle=col;if(
 // 共通の外枠：位置・倍率・色・濃さ・名前札
 function ico(name,defCol,body){K[name]=function(px,py,o={}){const s=o.s||1,a=o.a??1,on=o.on??1;_on=on;_L=2.8/Math.sqrt(s);_c=on>=1?(o.col||defCol):cmix('#66728a',o.col||defCol,on);
   x.save();x.globalAlpha*=a*(.5+.5*on);x.translate(px,py);x.scale(s,s);x.lineJoin='round';x.lineCap='round';body(o,s);x.restore();
-  if(o.label){K.fit(o.label,px,py+62*s,170*s,17,INK,{w:700,a});if(o.sub)K.fit(o.sub,px,py+62*s+22,170*s,14,DIM,{a})}}}
+  if(o.label){fit14(o.label,px,py+62*s,Math.max(120,170*s),17,INK,{w:700,a});if(o.sub)fit14(o.sub,px,py+62*s+22,Math.max(120,170*s),14,DIM,{a})}}}
 
 ico('phone',BLUE,(o)=>{R(-26,-46,52,92,10);S();R(-21,-31,42,65,3);F(_c,.09);D(.5,.5);
  C(0,-38.5,2.6);F(_c,.8);const nb=o.bars??4;
@@ -66,7 +68,7 @@ ico('doc',GOLD2,(o)=>{paper(-30,30,-44,44,20);const n=o.lines??4;P([[-20,-26],[-
 
 ico('file',BLUE,(o)=>{paper(-26,26,-44,16,18);P([[-16,-24],[-4,-24]]);D(.5,.8);P([[-16,-14],[10,-14]]);D(.35,.8);P([[-16,-4],[10,-4]]);D(.35,.8);
  R(-34,14,52,26,6);x.fillStyle=rgba(_c,.92);x.fill();x.save();x.shadowColor=_c;x.shadowBlur=8;x.strokeStyle=_c;x.lineWidth=_L;x.stroke();x.restore();
- K.fit(o.ext||'.dat',-8,28,44,16,'#08101e',{w:900});
+ fit14(o.ext||'.dat',-8,28,46,16,'#08101e',{w:900});
  if(o.lock){C(27,30,14);x.fillStyle=DK;x.fill();x.save();x.strokeStyle=GOLD;x.lineWidth=_L*.8;x.stroke();x.restore();lockIcon(27,28,15,GOLD)}});
 
 ico('mail',GOLD,(o)=>{R(-42,-28,84,58,7);S();P([[-39,-24],[0,6],[39,-24]]);D(.9,1);P([[-39,27],[-12,1]]);D(.4,.8);P([[39,27],[12,1]]);D(.4,.8);
@@ -144,7 +146,7 @@ ico('router',TEAL,(o)=>{x.translate(0,4);
  for(let i=0;i<3;i++){R(18+i*8,15,6,10,1.2);D(.7,.8)}
  for(const r of[12,22]){x.beginPath();x.arc(0,0,r,-2.2,-.94);D(.55-r/60,1.1)}});
 
-ico('laptop',BLUE,(o)=>{x.translate(0,6);R(-34,-38,68,48,4);S();R(-29,-33,58,38,2);F(_c,.09);D(.4,.6);K.mtxt('>_',0,-14,23,_c,{w:700});
+ico('laptop',BLUE,(o)=>{x.translate(0,6);R(-34,-38,68,48,4);S();R(-29,-33,58,38,2);F(_c,.09);D(.4,.6);P([[-17,-25],[-9,-18],[-17,-11]]);x.save();x.lineWidth=_L*1.4;x.strokeStyle=_c;x.shadowColor=_c;x.shadowBlur=6;x.stroke();x.restore();P([[-3,-9],[10,-9]]);x.save();x.lineWidth=_L*1.4;x.strokeStyle=_c;x.stroke();x.restore();
  x.beginPath();x.moveTo(-40,10);x.lineTo(40,10);x.lineTo(46,22);x.quadraticCurveTo(46,25,43,25);x.lineTo(-43,25);x.quadraticCurveTo(-46,25,-46,22);x.closePath();S();P([[-8,16],[8,16]]);D(.6,1)});
 
 ico('operator',TEAL,(o)=>{C(0,-18,16);S();
@@ -196,9 +198,10 @@ K.node=function(px,py,w,h,label,o={}){const col=o.col||TEAL,a=(o.a??1)*(1-.62*cl
  if(o.hit>0&&o.hit<1){const g=6+26*o.hit;rr(x0-g,y0-g,w+2*g,h+2*g,12+g,{stroke:col,lw:3*(1-o.hit)+1,a:(1-o.hit)*.85,glow:col,blur:16})}
  rr(x0,y0,w,h,12,{fill:'rgba(8,16,30,.93)',stroke:col,lw:2.5,glow:col,blur:12});
  x.save();x.beginPath();x.roundRect(x0,y0,w,h,12);x.clip();x.fillStyle=col;x.globalAlpha*=.9;x.fillRect(x0,y0,w,5);x.restore();
- let lx=px,al='center',mw=w-28;
- if(o.icon&&K[o.icon]){const is=Math.min((h-18)/96,.62),iw=96*is;K[o.icon](x0+12+iw/2,py+2,{s:is,col:o.icol||col});lx=x0+12+iw+12;mw=w-(lx-x0)-16;al='left'}
- const sz=h<56?17:20,ly=o.sub?py-7:py+3;K.fit(label,lx,ly+1,mw,sz,INK,{w:700,al});if(o.sub)K.fit(o.sub,lx,py+16,mw,14,DIM,{al});
+ const sz=h<56?17:20;let lx=px,al='center',mw=w-28;
+ if(o.icon&&K[o.icon]){const is=Math.min((h-18)/96,.62),iw=96*is,lx2=x0+12+iw+12,mw2=w-(lx2-x0)-16;
+  if(tw(label,14,700)<=mw2){K[o.icon](x0+12+iw/2,py+2,{s:is,col:o.icol||col});lx=lx2;mw=mw2;al='left'}}   // 名前が入らないときは、アイコンを外して字に幅を回す
+ const ly=o.sub?py-7:py+3;fit14(label,lx,ly+1,mw,sz,INK,{w:700,al});if(o.sub)fit14(o.sub,lx,py+16,mw,14,DIM,{al});
  if(o.led){const lc=o.led;circ(x0+w-14,y0+16,4.6,lc,{glow:lc,blur:12})}
  x.restore()};
 })();

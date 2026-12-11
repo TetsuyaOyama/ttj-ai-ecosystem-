@@ -3,7 +3,7 @@ OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'out')
 import sys, base64, io
 from playwright.sync_api import sync_playwright
 from PIL import Image
-slug=sys.argv[1]; pts=[float(a) for a in sys.argv[2:]]
+slug=sys.argv[1]; pts=[float(a) for a in sys.argv[2:]]; TAG='x' if pts else ''   # 秒を指定したときは <slug>_x0.jpg …（全場面の画像を上書きしない）
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"]); pg=b.new_page(viewport={"width":1280,"height":900}); errs=[]
     pg.on("pageerror",lambda e: errs.append(str(e))); pg.on("console",lambda m: errs.append(m.text) if m.type=="error" else None)
@@ -18,7 +18,7 @@ with sync_playwright() as p:
     for k in range(0,len(ims),6):
         part=ims[k:k+6]; sh=Image.new('RGB',(1280,360*((len(part)+1)//2)))
         for i,im in enumerate(part): sh.paste(im,((i%2)*640,(i//2)*360))
-        sh.save(OUT+'/%s_%d.jpg'%(slug,k//6),quality=84)
+        sh.save(OUT+'/%s_%s%d.jpg'%(slug,TAG,k//6),quality=84)
     # play test with audio at each scene start
     for s in sc:
         pg.evaluate("(t)=>{const b=document.getElementById('bar');b.value=t;b.dispatchEvent(new Event('input'))}",max(0,s[0]-.3)); pg.click("#pp"); pg.wait_for_timeout(700); pg.click("#pp")

@@ -26,10 +26,10 @@ cap(.5,9,'端末・基地局・登録の係・台帳が、順にやりとりし�
 
 // 1b. K.seq（5 人・長い名前・focus・番号つき）
 const _seqB=K.seq({num:true,x0:40,x1:1240,y0:96,y1:690,actors:[
-  {id:'a',label:'車載の通信ユニット（eUICC 搭載）',col:TEAL,icon:'tcu'},{id:'b',label:'訪問先の網の基地局',col:BLUE,icon:'cell'},{id:'c',label:'訪問先の登録の係',col:GREEN},{id:'d',label:'自国の登録の係',col:GOLD},{id:'e',label:'契約の台帳',col:RED,icon:'db'}],
- msgs:[{t:.8,from:'a',to:'b',label:'接続を要求'},{t:1.6,from:'b',to:'c',label:'登録を依頼'},{t:2.4,from:'c',to:'d',label:'国をまたいで、契約の確認をお願いする'},{t:3.2,from:'d',to:'e',label:'照会'},{t:4,from:'e',to:'d',label:'有効です',dash:true},{t:4.8,from:'d',to:'c',label:'確認できました',dash:true},{t:5.6,from:'c',to:'a',label:'つながりました（長い距離の矢印）',dash:true,note:'訪問先の網で通信できる'}]});
+  {id:'a',label:['車載の通信ユニット','（eUICC 搭載）'],col:TEAL,icon:'tcu'},{id:'b',label:'訪問先の網の基地局',col:BLUE,icon:'cell'},{id:'c',label:'訪問先の登録の係',col:GREEN},{id:'d',label:'自国の登録の係',col:GOLD},{id:'e',label:'契約の台帳',col:RED,icon:'db'}],
+ msgs:[{t:.8,from:'a',to:'b',label:'接続を要求'},{t:1.6,from:'b',to:'c',label:'登録を依頼'},{t:2.4,from:'c',to:'d',label:'国をまたいで、契約の確認をお願いする'},{t:3.4,from:'d',to:'e',label:'照会',fail:true,note:'応答がない（届かない）'},{t:4.6,from:'d',to:'e',label:'もう一度、照会'},{t:5.6,from:'e',to:'d',label:'有効です',dash:true},{t:6.5,from:'d',to:'c',label:'確認できました',dash:true}]});
 scene(8,'K.seq（5 人・focus・番号つき）',TAG,(u,d,t)=>{
-  _bg(t);_seqB.draw(u,1,{focus:u>6.6?2:null});
+  _bg(t);_seqB.draw(u,1,{focus:u>7.2?2:null});
 },'cool');
 cap(.5,7.5,'人数が多く、名前が長い場合も、札が重なりません。');
 
@@ -38,7 +38,7 @@ scene(8,'K.table（表・台帳）',TAG,(u,d,t)=>{
   _bg(t);
   txt('回線台帳（説明用の例）',640,64,26,INK,{w:800,a:seg(u,0,.6)});
   K.table(110,110,{cols:[{label:'回線の番号',w:250},{label:'車種の区分',w:220},{label:'状態',w:170,al:'c'},{label:'いまの契約の中身',w:330},{label:'更新',w:100,al:'r'}],
-    rows:[['001 01 0123400001','乗用車 A タイプ','開通','データ通信＋緊急通報','12/01'],['001 01 0123400002','乗用車 A タイプ','開通','データ通信＋緊急通報','12/01'],['001 01 0123400003','商用バン','休止','待ち受けのみ（更新を一時停止中）','11/20'],['001 01 0123400004','商用バン','試験','試験用の枠','11/28'],['001 01 0123400005','二輪車 向け','解約','—','10/15'],['001 01 0123400006','乗用車 B タイプ（長い名前の車種区分のテスト）','開通','データ通信','12/03']],
+    rows:[['001 01 0123400001','乗用車 A タイプ','開通','データ通信＋緊急通報','12/01'],['001 01 0123400002','乗用車 A タイプ','開通','データ通信＋緊急通報','12/01'],['001 01 0123400003','商用バン','休止','待ち受けのみ（更新を一時停止中）','11/20'],['001 01 0123400004','商用バン','試験','試験用の枠','11/28'],['001 01 0123400005','二輪車 向け','解約','—','10/15'],['001 01 0123400006','乗用車 B（長めの区分名）','開通','データ通信','12/03']],
     mono:false,k:seg(u,.5,4)*6,hl:[[2,2,GOLD],[3,-1,TEAL]],strike:[4],sk:seg(u,4.6,5.4),rowH:48,size:19,col:GOLD,
     cols_:0});
   K.table(110,490,{cols:[{label:'項目',w:200},{label:'値（等幅）',w:330,mono:true},{label:'メモ',w:300}],rows:[['加入者の番号','001010123456789','15 けた'],['端末の識別','352099001761481','機器の番号'],['台帳の更新','2026-12-11 09:30:15','最新']],k:seg(u,5,7)*3,rowH:42,col:TEAL,size:18});
@@ -55,10 +55,22 @@ scene(8,'K.digits（番号の解剖）',TAG,(u,d,t)=>{
 },'cool');
 cap(.5,7.5,'番号は、意味のある部分に区切ってできています。');
 
+// 3b. K.digits（強調・落とす・19 けた）/ K.table（行全体の強調）/ 返り値の使い方
+scene(9,'K.digits（mark・drop・19 けた）/ K.table（返り値の使い方）',TAG,(u,d,t)=>{
+  _bg(t);
+  txt('国内の書き方では、先頭に 0 がつく（説明用の例）',640,54,22,INK,{w:800,a:seg(u,0,.6)});
+  K.digits(640,130,'0901234567',[{n:1,label:'先頭の 0',sub:'国内だけの印',col:RED},{n:9,label:'ここから先は、国際の形でも同じ',col:BLUE}],{cell:48,k:seg(u,.6,1.8)*2,drop:[0],dropK:seg(u,2.6,4),mark:[1]});
+  txt('19 けたの番号（cell=46）',640,262,20,INK,{w:700,a:seg(u,4,4.6)});
+  K.digits(640,330,'8981100000000000001',[{n:2,label:'業種',col:GOLD},{n:2,label:'国',col:TEAL},{n:2,label:'事業者',col:GREEN},{n:12,label:'個別の番号',col:BLUE},{n:1,label:'検査',col:RED}],{cell:46,k:seg(u,4,7)*5,mark:[18],markCol:GOLD,a:seg(u,4,4.6)});
+  const T=K.table(150,470,{cols:[{label:'項目',w:260},{label:'状態',w:200,al:'c'},{label:'更新',w:200,al:'r'}],rows:[['回線 A','開通','12/01'],['回線 B','休止','11/20'],['回線 C','開通','12/03']],k:seg(u,1,3)*3,hl:[[1,-1,GOLD]],rowH:44,col:TEAL});
+  const ry=T.rowY(1);pill('← 返り値の rowY(1) に札を足した',T.colX(2)+T.colW(2)+160,ry,GOLD,{size:17,a:seg(u,5,5.6)});
+},'cool');
+cap(.5,8.5,'番号の一部を強調したり、落としたりできます。');
+
 // 4. K.stack / K.encap ------------------------------------------------
 scene(8,'K.stack（積み木）/ K.encap（包む）',TAG,(u,d,t)=>{
   _bg(t);
-  const L=[{label:'物理の層',sub:'電波・ケーブル',col:BLUE},{label:'リンクの層',sub:'隣の機器へ',col:TEAL},{label:'ネットワークの層',sub:'宛先を決める',col:GREEN},{label:'輸送の層',sub:'確実に届ける',col:GOLD},{label:'アプリケーションの層（長い名前のテスト）',sub:'メッセージの中身',col:RED}];
+  const L=[{label:'物理の層',sub:'電波・ケーブル',col:BLUE},{label:'リンクの層',sub:'隣の機器へ',col:TEAL},{label:'ネットワークの層',sub:'宛先を決める',col:GREEN},{label:'輸送の層',sub:'確実に届ける',col:GOLD},{label:'アプリケーションの層',sub:'メッセージの中身',col:RED}];
   const k=seg(u,.4,3.5)*5,hl=u>4?2:null;
   txt('端末側',250,92,22,INK,{w:800,a:seg(u,0,.6)});txt('サーバー側',790,92,22,INK,{w:800,a:seg(u,0,.6)});
   const ys=K.stack(250,290,360,L,{k,hl});
@@ -71,7 +83,7 @@ scene(8,'K.stack（積み木）/ K.encap（包む）',TAG,(u,d,t)=>{
 cap(.5,7.5,'層を積み、データは見出しで包まれていきます。');
 
 // 5. K.states ---------------------------------------------------------
-const _st=K.states({nodes:[{id:'s',label:'在庫',sub:'工場の棚',x:130,y:360,col:BLUE,w:130},{id:'t',label:'試験',sub:'つながるか確認',x:390,y:360,col:TEAL,w:130},{id:'a',label:'開通',sub:'使える',x:650,y:360,col:GREEN,w:130},{id:'p',label:'休止',sub:'いったん止める',x:910,y:360,col:GOLD,w:130},{id:'c',label:'解約',sub:'もう使わない',x:1160,y:360,col:RED,w:130},{id:'e',label:'再試験（長い名前の状態を入れた場合）',x:390,y:180,col:BLUE,w:250}],
+const _st=K.states({nodes:[{id:'s',label:'在庫',sub:'工場の棚',x:130,y:360,col:BLUE,w:130},{id:'t',label:'試験',sub:'つながるか確認',x:390,y:360,col:TEAL,w:130},{id:'a',label:'開通',sub:'使える',x:650,y:360,col:GREEN,w:130},{id:'p',label:'休止',sub:'いったん止める',x:910,y:360,col:GOLD,w:130},{id:'c',label:'解約',sub:'もう使わない',x:1160,y:360,col:RED,w:130},{id:'e',label:'再試験（やり直し）',x:390,y:180,col:BLUE,w:250}],
  edges:[{from:'s',to:'t',label:'出荷'},{from:'t',to:'a',label:'合格'},{from:'a',to:'p',label:'一時停止'},{from:'p',to:'a',label:'再開'},{from:'p',to:'c',label:'解約'},{from:'t',to:'e',label:'不合格'},{from:'e',to:'t',label:'やり直し'},{from:'a',to:'a',label:'更新'}]});
 scene(9,'K.states（状態の図）',TAG,(u,d,t)=>{
   _bg(t);
@@ -104,7 +116,7 @@ scene(9,'K.console（端末の窓）/ K.checklist（点検の表）',TAG,(u,d,t)
   const lines=['$ at-shell open /dev/ttyModem0','接続しました（通信モジュール）','> AT+CPIN?','+CPIN: READY','> AT+CREG?','+CREG: 0,1','$ send-sms --to=gateway "初回の登録を実行"','OK','> AT+CSQ','+CSQ: 21,99（電波は十分）'];
   K.console(50,100,640,300,lines,seg(u,.5,7.5)*lines.length,{title:'modem-console — 通信モジュールの確認',hl:u>6.5?7:null,hlc:GREEN,t});
   K.console(50,430,640,200,['$ show-state --line 4','state: 開通   updated: 2026-12-11','$ ota-update --check','新しい設定はありません（最新）'],seg(u,5,8.5)*4,{title:'ota — 設定の更新',col:GOLD,t});
-  K.checklist(740,128,500,['SIM が認識されている','基地局に登録できた',{label:'電波の強さが十分',sub:'21 / 31'},{label:'通知の送り先が設定されている',sub:'未設定',ng:true},'契約の状態が「開通」','緊急通報の試験（長い名前の点検項目を入れた場合のテスト）'],seg(u,1.5,8)*6,{rowH:52});
+  K.checklist(740,128,500,['SIM が認識されている','基地局に登録できた',{label:'電波の強さが十分',sub:'21 / 31'},{label:'通知の送り先が設定されている',sub:'未設定',ng:true},'契約の状態が「開通」','緊急通報の試験（長い名前の点検項目の例）'],seg(u,1.5,8)*6,{rowH:52});
   txt('起動後の点検',990,100,22,INK,{w:800,a:seg(u,0,.6)});
 },'cool');
 cap(.5,8.5,'命令と返事が 1 行ずつ出ます。右は点検の表です。');
@@ -136,7 +148,7 @@ scene(8,'K.steps（縦）/ K.gauge（3 色）/ K.bars（5 本）',TAG,(u,d,t)=>{
   K.steps(210,370,500,[{label:'ケーブルを外す',sub:'安全'},{label:'SIM を取り出す',sub:'手順 2'},{label:'新しい SIM を入れる',sub:'向きに注意'},{label:'ケーブルを戻す'},{label:'通信の試験',sub:'確認'}],seg(u,.8,6.5)*5,{vert:true,bw:360,t});
   txt('3 つの計器（色は値で変わる）',830,70,22,INK,{w:800,a:seg(u,0,.6)});
   const gv=[.18,.55,.92];gv.forEach((v,i)=>K.gauge(520+i*230+75,260,92,v*ease(seg(u,1,3)),['良好','注意','警告'][i],{val:['低','中','高'][i]}));
-  K.bars(470,360,700,280,[{label:'東',v:.4,val:'少',col:TEAL},{label:'西',v:.65,val:'中',col:BLUE},{label:'南',v:.9,val:'多',col:GOLD},{label:'北',v:.3,val:'少',col:GREEN},{label:'長い名前の地域',v:.55,val:'中',col:RED}],seg(u,2,5.5),{demo:true});
+  K.bars(470,360,700,280,[{label:'東',v:.4,val:'少',col:TEAL},{label:'西',v:.65,val:'中',col:BLUE},{label:'南',v:.9,val:'多',col:GOLD},{label:'北',v:.3,val:'少',col:GREEN},{label:'長めの地域名',v:.55,val:'中',col:RED}],seg(u,2,5.5),{demo:true});
 },'cool');
 cap(.5,7.5,'縦の工程、色が変わる計器、5 本の棒グラフです。');
 
@@ -153,4 +165,4 @@ scene(9,'K.recap（まとめ）',TAG,(u,d,t)=>{
   K.recap(u,['端末は、まず基地局に接続を要求する','登録の係が、台帳で契約を確かめる','許可が出ると、鍵が作られて通信が始まる','状態は「在庫→試験→開通」と移り変わる'],{});
 },'cool');
 cap(.5,8.5,'まとめの場面です。');
-scene(4,'',TAG,(u,d,t)=>endcard(u,t,'おわり','kit B'));
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'おわり','kit B'));

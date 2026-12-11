@@ -11,8 +11,9 @@
   HIDDEN   字が、あとから描いた箱や線の下に隠れている
   SMALL    字が小さい（13px 未満。スマホでは読めない）
   EMPTY    ほとんど何も描かれていない場面
+  SPARSE   絵がまばらな場面（間のびの目安。目で確かめる）
   CAP      字幕が長い（80 字超）／字幕どうしの時間が重なる／場面の外にはみ出す
-  PACE     字幕が、次の字幕（または場面の終わり）までに読み上げきれない長さ（1 秒 6.5 字で計算）
+  PACE     字幕が、次の字幕（または場面の終わり）までに読み上げきれない長さ（1 秒 6 字で計算）
   END      最後の場面が 14 秒より短い（通信の作品は、読み上げを待つため 14 秒）
   WORD     入っていてはいけない語（環境変数 FILMS_FORBIDDEN_WORDS。「|」区切り）
 終了コード：ERROR が 1 件でもあれば 1。
@@ -63,6 +64,7 @@ def main():
             for t in sorted(set([a+d*.35,a+d*.65,a+d*.9,max(a+.7,e-.7)])):
                 r=pg.evaluate('(t)=>__LINT(t)',t); T=[q for q in r['texts'] if q['a']>=.3 and not (0<=q['v0']<.3)]
                 if abs(t-(a+d*.9))<1e-6 and r['lit']<.004 and si not in (0,len(SC)-1): add('ERROR','EMPTY',name,t,'ほとんど何も描かれていない（明るい点 %.2f%%）'%(r['lit']*100))
+                if abs(t-(a+d*.9))<1e-6 and .004<=r['lit']<.012 and si not in (0,len(SC)-1): add('WARN','SPARSE',name,t,'絵がまばら（明るい点 %.1f%%）。間のびしていないか、目で確かめる'%(r['lit']*100))
                 for q in T:
                     k=('OFF',si,q['s'])
                     if (q['x0']<-3 or q['x1']>1283 or q['y0']<-3 or q['y1']>723) and q['a']>=.4 and k not in seen and abs(q['z']-1)<.02:   # カメラで寄っている間（倍率≠1）のはみ出しは数えない
@@ -99,7 +101,7 @@ def main():
         for n,u in enumerate(cs):
             si=next((i for i,s in enumerate(SC) if s[0]<=u[0]<s[1]),len(SC)-1)
             nxt=cs[n+1][0] if n+1<len(cs) and cs[n+1][0]<SC[si][1] else SC[si][1]
-            if (nxt-u[0])*6.5<len(u[2]): add('WARN','PACE','%d'%(si+1),u[0],'読み上げが間に合わないおそれ（%d 字を %.1f 秒で）：%s…'%(len(u[2]),nxt-u[0],u[2][:20]))
+            if (nxt-u[0])*6.0<len(u[2])-.5: add('WARN','PACE','%d'%(si+1),u[0],'読み上げが間に合わないおそれ（%d 字を %.1f 秒で）：%s…'%(len(u[2]),nxt-u[0],u[2][:20]))
         last=SC[-1]
         if last[1]-last[0]<13.9: add('WARN','END','%d'%len(SC),last[0],'最後の場面が %.0f 秒（通信の作品は 14 秒）'%(last[1]-last[0]))
         src=open(os.path.join(HERE,slug+'.js'),encoding='utf-8').read() if os.path.exists(os.path.join(HERE,slug+'.js')) else ''
