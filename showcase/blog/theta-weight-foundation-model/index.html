@@ -92,25 +92,25 @@ td .en,li .en{margin-top:6px}
 <text x="508" y="18" font-size="13" font-weight="700" fill="#14305A">歩数のレースと、1歩の罠</text>
 <g font-size="11.5" style="fill:var(--ink)" text-anchor="middle">
 <rect x="8" y="28" width="244" height="58" rx="8" fill="#F9ECE8" stroke="#B3402A" stroke-width="1.5"/>
-<text x="130" y="52">LLM（Claude Opus 5.5）が</text><text x="130" y="70">重みをテキストで書き出す</text>
+<text x="130" y="52" fill="#22304a">LLM（Claude Opus 5.5）が</text><text x="130" y="70" fill="#22304a">重みをテキストで書き出す</text>
 <rect x="8" y="104" width="244" height="58" rx="8" fill="#F9ECE8" stroke="#B3402A" stroke-width="1.5"/>
-<text x="130" y="128">約38,500トークンを生成</text><text x="130" y="146">数字の羅列を気合で書く</text>
+<text x="130" y="128" fill="#22304a">約38,500トークンを生成</text><text x="130" y="146" fill="#22304a">数字の羅列を気合で書く</text>
 <rect x="8" y="180" width="244" height="64" rx="8" fill="#F9ECE8" stroke="#B3402A" stroke-width="1.5"/>
-<text x="130" y="206" font-weight="700">壁：精度31.8%で頭打ち</text><text x="130" y="224">目標は66%だった</text>
+<text x="130" y="206" font-weight="700" fill="#22304a">壁：精度31.8%で頭打ち</text><text x="130" y="224" fill="#22304a">目標は66%だった</text>
 <rect x="258" y="28" width="244" height="58" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
-<text x="380" y="52">Hugging Faceから厳選した</text><text x="380" y="70">50,000個のモデルの重み</text>
+<text x="380" y="52" fill="#22304a">Hugging Faceから厳選した</text><text x="380" y="70" fill="#22304a">50,000個のモデルの重み</text>
 <rect x="258" y="104" width="244" height="58" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
-<text x="380" y="128">重みを256個ずつのトークンに分割</text><text x="380" y="146">→ 128次元の潜在表現へ2倍圧縮</text>
+<text x="380" y="128" fill="#22304a">重みを256個ずつのトークンに分割</text><text x="380" y="146" fill="#22304a">→ 128次元の潜在表現へ2倍圧縮</text>
 <rect x="258" y="180" width="244" height="64" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
-<text x="380" y="200" font-weight="700">潜在空間の「地図」</text><text x="380" y="218">ラベルなしで最近傍の</text><text x="380" y="234">ドメイン一致率94%／R²中央値0.87</text>
+<text x="380" y="200" font-weight="700" fill="#22304a">潜在空間の「地図」</text><text x="380" y="218" fill="#22304a">ラベルなしで最近傍の</text><text x="380" y="234" fill="#22304a">ドメイン一致率94%／R²中央値0.87</text>
 <rect x="258" y="262" width="244" height="62" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
-<text x="380" y="284">ResNet-50の往復：76.3%→60.4%</text><text x="380" y="300">→ 10ステップ微調整で67.4%</text><text x="380" y="316" font-size="9.5">※再構成後にBatchNorm統計の再計算が必要</text>
+<text x="380" y="284" fill="#22304a">ResNet-50の往復：76.3%→60.4%</text><text x="380" y="300" fill="#22304a">→ 10ステップ微調整で67.4%</text><text x="380" y="316" font-size="9.5" fill="#22304a">※再構成後にBatchNorm統計の再計算が必要</text>
 <rect x="508" y="28" width="244" height="58" rx="8" fill="#EEF2F7" stroke="#14305A" stroke-width="1.5"/>
-<text x="630" y="52">Adam（重みを直接最適化）</text><text x="630" y="70">7,934ステップ（1歩は軽い）</text>
+<text x="630" y="52" fill="#22304a">Adam（重みを直接最適化）</text><text x="630" y="70" fill="#22304a">7,934ステップ（1歩は軽い）</text>
 <rect x="508" y="104" width="244" height="66" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
-<text x="630" y="126" font-weight="700">Thetaの潜在最適化</text><text x="630" y="144">中央値2,822ステップ</text><text x="630" y="160">歩数は2.8倍少ない</text>
+<text x="630" y="126" font-weight="700" fill="#22304a">Thetaの潜在最適化</text><text x="630" y="144" fill="#22304a">中央値2,822ステップ</text><text x="630" y="160" fill="#22304a">歩数は2.8倍少ない</text>
 <rect x="508" y="186" width="244" height="66" rx="8" fill="#FBF3D9" stroke="#C9A227" stroke-width="1.5"/>
-<text x="630" y="208" font-weight="700">ただし1歩のコストは</text><text x="630" y="226">4〜6倍（小型Theta）</text><text x="630" y="242">〜約40倍（3Bモデル）</text>
+<text x="630" y="208" font-weight="700" fill="#22304a">ただし1歩のコストは</text><text x="630" y="226" fill="#22304a">4〜6倍（小型Theta）</text><text x="630" y="242" fill="#22304a">〜約40倍（3Bモデル）</text>
 </g>
 <g fill="#B3402A"><polygon points="124,90 136,90 130,100"/><polygon points="124,166 136,166 130,176"/></g>
 <g fill="#2E7D4F"><polygon points="374,90 386,90 380,100"/><polygon points="374,166 386,166 380,176"/><polygon points="374,248 386,248 380,258"/></g>
