@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>路線2 SIMと番号 — 通しで見るロング版（全2本） | TTJ</title>
-<meta name="description" content="通信 全アニメ化プロジェクトの路線2「SIMと番号」（だれの回線か、どの機器かを見分ける）。2本のアニメーション解説を、順番に 1 本につないだロング版。">
+<title>路線2 SIMと番号 — 通しで見るロング版（全7本） | TTJ</title>
+<meta name="description" content="通信 全アニメ化プロジェクトの路線2「SIMと番号」（だれの回線か、どの機器かを見分ける）。7本のアニメーション解説を、順番に 1 本につないだロング版。">
 <style>
 :root{--navy-900:#060F1D;--gold-400:#D9B84A;--gold-200:#EFDD9A;--ink:#F5F1E3;--ink-dim:#B9BDC9;--line:#33507A}
 *{box-sizing:border-box}html,body{margin:0;background:var(--navy-900);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif}
@@ -102,7 +102,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 </style></head>
 <body><div class="wrap">
 <div class="kicker">LONG VERSION ・ 路線 2 / 12</div>
-<h1>路線2 SIMと番号。だれの回線か、どの機器かを見分ける — 通しで見る（全2本）</h1>
+<h1>路線2 SIMと番号。だれの回線か、どの機器かを見分ける — 通しで見る（全7本）</h1>
 <div class="stage" id="stage"><canvas id="c" width="1280" height="720" aria-label="アニメーション本編"></canvas><button class="big" id="big" aria-label="再生">▶</button><div class="skip" id="skip" aria-hidden="true"></div><div class="pbar" id="pbar" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuenow="0"><i></i></div><button class="fsclose" id="fsx" aria-label="全画面を閉じる">×</button></div>
 <div class="scene" id="scene">&nbsp;</div>
 <div class="cap" id="cap" aria-live="off"></div>
@@ -113,7 +113,7 @@ footer{margin-top:28px;color:var(--ink-dim);font-size:12.5px;line-height:1.9;bor
 <p class="note">画面をタップで再生・一時停止。スマホでは、画面の左半分をすばやく2回タップで3秒戻り、右半分で3秒進みます。絵の下の細いバーを押すと、その位置へ飛べます。スマホは横向きや全画面にすると読みやすくなります。字幕は、場面の最初から、その場面の分がまとめて絵の左上に小さく出ます。題字の場面は止まらず、ほかの場面の終わりでは画面が止まって字幕を読み返せます。右下の数字が0になるか、数字をタップすると次へ進みます（「止め」ボタンで5秒・10秒・なしを切りかえ。ふだんは5秒）。PCでは ← → キーで3秒戻る・進み、止まっている間は → か Enter で次へ進みます。全画面では、絵と下の細いバーだけが出ます（バーを押すとその位置へ飛べます）。効果音と音楽はこのページが鳴らし、読み上げは端末の音声を使います（端末によって声が変わり、出ない場合もあります）。「速さ」で再生の速さを変えられます。絵の下の「場面の一覧」から、好きな場面へ飛べます。これはロング版です。路線の作品を、順番に 1 本につないでいます（作品ごとのしめの場面は短くしてあります）。「作品と場面の一覧」や「前の作品・次の作品」で、好きな所へ飛べます。前に見た位置は、この端末の中に覚えていて、「つづきから」で戻れます。しくみを伝えるための簡略化した図解で、実際の手順や信号の細部は省いています。</p>
 <footer>
   <span class="nextup">次の路線：<a href="line-03.html">▶ 路線3 4Gコア（ロング版）</a></span><br>
-  1 本ずつ見る：<a href="../telecom-anime/sim-anatomy.html">▶ SIMの解剖学</a>　｜　<a href="../core-network/identifiers.html">▶ 識別子</a><br>
+  1 本ずつ見る：<a href="../telecom-anime/sim-anatomy.html">▶ SIMの解剖学</a>　｜　<a href="../core-network/identifiers.html">▶ 識別子</a>　｜　<a href="../telecom-anime/numbering-ledger.html">▶ 採番と台帳</a>　｜　<a href="../telecom-anime/number-journey.html">▶ 番号情報の旅</a>　｜　<a href="../telecom-anime/imei-anatomy.html">▶ IMEIの解剖学</a>　｜　<a href="../telecom-anime/tac-ledger.html">▶ TACと機器台帳</a>　｜　<a href="../telecom-anime/imei-network.html">▶ IMEIとネットワーク</a><br>
   <a href="./index.html">路線図（通信 全アニメ化プロジェクト）に戻る</a>　｜　<a href="../index.html">ポートフォリオに戻る</a><br>
   © TTJ
   <p class="analytics-note" data-analytics-note hidden></p>
@@ -1115,7 +1115,7 @@ const LONG={init(o){Object.assign(this,o);this.tag=['路線'+o.n+' ・ ロング
    txt('TTJ',640,650,22,GOLD,{w:900,a:seg(u,3.4,4.2)})},'bright');
   cap(.6,10,'路線'+L.n+'、'+L.name+'は、ここまでです。'+(L.nextName?'次は、'+L.nextName.replace('　','、')+'です。':'全部の路線を、走りきりました。'));ev(.6,'big')}};
 
-LONG.init({"n": 2, "name": "SIMと番号", "sub": "だれの回線か、どの機器かを見分ける", "color": "#5CC3C7", "films": [{"slug": "sim-anatomy", "short": "SIMの解剖学"}, {"slug": "identifiers", "short": "識別子"}], "nextName": "路線3　4Gコア"});
+LONG.init({"n": 2, "name": "SIMと番号", "sub": "だれの回線か、どの機器かを見分ける", "color": "#5CC3C7", "films": [{"slug": "sim-anatomy", "short": "SIMの解剖学"}, {"slug": "identifiers", "short": "識別子"}, {"slug": "numbering-ledger", "short": "採番と台帳"}, {"slug": "number-journey", "short": "番号情報の旅"}, {"slug": "imei-anatomy", "short": "IMEIの解剖学"}, {"slug": "tac-ledger", "short": "TACと機器台帳"}, {"slug": "imei-network", "short": "IMEIとネットワーク"}], "nextName": "路線3　4Gコア"});
 LONG.open();
 film({"slug": "sim-anatomy", "short": "SIMの解剖学", "sub": "三つの番号と、本体である鍵", "say": [["TS 23.003", "ティーエス にじゅうさん てん ぜろぜろさん"], ["MSISDN", "エムエスアイエスディーエヌ"], ["23.003", "にじゅうさん てん ぜろぜろさん"], ["001-01", "ぜろぜろいち の ぜろいち"], ["ICCID", "アイシーシーアイディー"], ["ITU-T", "アイティーユーティー"], ["E.118", "イーいちいちはち"], ["E.212", "イーにいちに"], ["E.164", "イーいちろくよん"], ["eSIM", "イーシム"], ["IMSI", "アイエムエスアイ"], ["MSIN", "エムエスアイエヌ"], ["PLMN", "ピーエルエムエヌ"], ["Luhn", "ルーン"], ["3GPP", "スリージーピーピー"], ["MNC", "エムエヌシー"], ["MCC", "エムシーシー"], ["MII", "エムアイアイ"], ["AKA", "エーケーエー"], ["RSP", "アールエスピー"], ["SIM", "シム"], ["Ki", "ケーアイ"]]},function(){
 // SIMの解剖学 — 三つの番号と、本体である鍵（sdv-dojo 第3章）
@@ -1585,6 +1585,1197 @@ cap(7.4,11.8,'トンネルの番号 TEID は、受け取る側が決めて、送
 // ===== 11 終 =====
 scene(10,'',TAGI,(u,d,t)=>{endcard(u,t,'名札は、付け替わる。','識別子：何を指し、だれが決め、どこで見えるかで見分ける')},'bright');
 cap(.8,6.5,'5G では呼び方が変わる。けれど、見分ける軸は同じだ。');ev(2,'big');
+
+});
+film({"slug": "numbering-ledger", "short": "採番と台帳", "sub": "だれが出し、どこで突き合わせるか", "say": [["EF_MSISDN", "イーエフ エムエスアイエスディーエヌ"], ["MSISDN", "エムエスアイエスディーエヌ"], ["ICCID", "アイシーシーアイディー"], ["E.164", "イー ドット イチロクヨン"], ["IMSI", "アイエムエスアイ"], ["GPSI", "ジーピーエスアイ"], ["SUPI", "スーピ"], ["MSIN", "エムエスアイエヌ"], ["EID", "イーアイディー"], ["MCC", "エムシーシー"], ["MNC", "エムエヌシー"], ["TCU", "ティーシーユー"], ["VIN", "ヴィン"], ["PF", "プラットフォーム"], ["ID", "アイディー"]]},function(){
+// 採番と台帳 — IMSI・MSISDN・ICCID・EID（通信の講義室 第22章）
+// 筋：ICCID を変えたのに、SMS が旧い車両へ向かう 1 件。だれが番号を出し、どの台帳に載り、どこで突き合わせるか。
+const TAG=['NUMBERING LEDGER','#5CC3C7'];
+const NL_C='#5CC3C7';
+const NL_N={imsi:NL_C,msisdn:BLUE,iccid:GOLD,eid:GREEN};
+
+// 場面の右下の小さな注記
+function nl_note(s,a){txt(s,1240,700,14,DIM,{al:'right',a})}
+// 番号の名札
+function nl_chip(px,py,name,col,a=1,w=150){rr(px-w/2,py-24,w,48,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:2.5,a,glow:col,blur:10});K.fit(name,px,py+1,w-24,22,col,{w:900,a})}
+// 一言の帯
+function nl_band(s,px,py,w,col,a=1,size=21){rr(px-w/2,py-26,w,52,12,{fill:'rgba(8,16,30,.94)',stroke:col,lw:2.5,a,glow:col,blur:10});K.fit(s,px,py+1,w-36,size,INK,{w:700,a})}
+// 状態の図（y を変えて 2 場面で使う）
+function nl_states(y){const L=['利用可能','予約','払い出し','割当','使用中','解約','再利用待ち'],S=['','','製造・生成へ','加入者へ','','',''],C=[GREEN,GOLD,BLUE,NL_C,GREEN,RED,GOLD];
+  return K.states({nodes:L.map((s,i)=>({id:'n'+i,label:s,sub:S[i]||undefined,x:110+i*177,y,col:C[i],w:128})),edges:L.slice(1).map((s,i)=>({from:'n'+i,to:'n'+(i+1)}))})}
+const NL_ST1=nl_states(330),NL_ST2=nl_states(190);
+
+// ============================================================ 1 題
+scene(6,'',TAG,(u,d,t)=>{K.bg('grid',t);const a=seg(u,.4,1.2);
+  title('採番と台帳','IMSI・MSISDN・ICCID・EID',a,{y:200,size:84,k:'通信の講義室 第22章',kc:NL_C});
+  K.db(640,540,{s:1.3,label:'台帳',a:seg(u,.8,1.6)});
+  [['IMSI',NL_N.imsi,330],['MSISDN',NL_N.msisdn,520],['ICCID',NL_N.iccid,760],['EID',NL_N.eid,950]].forEach((n,i)=>{const e=seg(u,1.4+i*.45,2.2+i*.45);
+    nl_chip(n[2],400,n[0],n[1],e,n[0]==='MSISDN'?170:140);K.link([[n[2],426],[640,490]],n[1],{k:e,a:e*.8});
+    if(e>=1)K.flowDots([[n[2],426],[640,490]],t+i,n[1],{n:2,a:.8})});
+},'bright');
+cap(1,5.6,'番号がいくつも出てくる。だれが出し、どこに載るのか。');ev(.8,'ding');ev(2,'tick');ev(3,'tick');
+
+// ============================================================ 2 つかみ：ICCID を変えたのに
+scene(13,'ICCIDを変えたのに',TAG,(u,d,t)=>{K.bg('night',t,{ground:false});
+  const a1=seg(u,.2,.8);
+  K.tcu(240,450,{s:1.3,label:'旧車両',a:a1});K.tcu(1040,450,{s:1.3,label:'新車両',a:a1});
+  const e=seg(u,1.2,2);nl_chip(1040,330,'ICCID：更新済み',GOLD,e,230);if(e>0)check(1190,330,26,GREEN,seg(u,2,2.5));
+  K.cloud(640,190,{s:1.1,label:'サービス側',a:a1});
+  const L1=[[620,260],[260,390]],L2=[[660,260],[1020,390]];
+  K.link(L2,DIM,{dim:1,a:seg(u,2.4,3)});pill('届いてほしい先',800,352,DIM,{size:17,a:seg(u,2.6,3.2)});
+  const m=seg(u,3.4,6.2);if(m>0&&m<1){const q=along(L1,ease(m));K.mail(q[0],q[1],{s:.7})}
+  if(m>=1){K.mail(280,380,{s:.7,dot:true});K.burst(280,380,seg(u,6.2,7),RED,{r:60});K.stamp('旧車両へ',420,470,RED,seg(u,6.4,7.2),{size:30})}
+  K.link(L1,RED,{k:seg(u,3.2,6.2),a:seg(u,3.2,3.6)*.8});
+  const f=seg(u,8.6,9.4);if(f>0){nl_band('どこで、旧い値が使われたのか',640,610,640,GOLD,f,26)}
+  nl_note('架空の 1 件の例',seg(u,1,1.6));
+},'tense');
+cap(.4,6.4,'ICCIDを変えたのに、SMSが旧い車両へ向かう。');cap(8.4,12.6,'どこで、旧い値が使われたのだろう。');ev(1.4,'ok');ev(3.4,'whoosh');ev(6.4,'no');
+
+// ============================================================ 3 IMSI と電話番号は別の資源
+scene(14,'IMSIと電話番号は、別の資源',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.1});
+  const a1=seg(u,.3,1);
+  rr(70,150,480,250,16,{fill:'rgba(8,16,30,.94)',stroke:NL_N.imsi,lw:3,a:a1,glow:NL_N.imsi,blur:14});
+  txt('IMSI',310,200,40,NL_N.imsi,{w:900,a:a1});txt('加入契約を、網が識別する番号',310,262,21,INK,{w:700,a:a1});txt('MCC（3桁）・MNC（2桁か3桁）・MSIN',310,306,18,DIM,{w:600,a:a1});txt('全体で最大15桁',310,350,21,NL_N.imsi,{w:800,a:a1});
+  const b1=seg(u,1.8,2.5);
+  rr(730,150,480,250,16,{fill:'rgba(8,16,30,.94)',stroke:NL_N.msisdn,lw:3,a:b1,glow:NL_N.msisdn,blur:14});
+  txt('MSISDN',970,200,40,NL_N.msisdn,{w:900,a:b1});txt('E.164 の電話番号',970,262,21,INK,{w:700,a:b1});txt('いわゆる「電話番号」',970,306,18,DIM,{w:600,a:b1});txt('最大15桁',970,350,21,NL_N.msisdn,{w:800,a:b1});
+  const tl=seg(u,4.2,4.8);if(tl>0){rr(436,330,100,40,10,{stroke:GOLD,lw:3,a:tl,glow:GOLD,blur:10});pill('末尾',486,415,GOLD,{size:17,a:tl})}
+  K.link([[540,350],[736,350]],GOLD,{k:seg(u,4.8,6.2),arrow:1,a:tl});
+  pill('末尾から計算？',640,300,GOLD,{size:19,a:seg(u,5,5.6)});
+  K.cross(640,350,52,RED,seg(u,6.4,7));K.burst(640,350,seg(u,6.4,7.2),RED,{r:60});
+  const g=seg(u,7.2,8);if(g>0){nl_band('算出できる一般則は、ない',640,470,560,RED,g,24)}
+  const x1=seg(u,9.4,10),x2=seg(u,11.6,12.2);
+  if(x1>0)pill('電話番号を変えずに、SIM を交換する場合もある',640,560,NL_C,{size:20,a:x1});
+  if(x2>0)pill('データ専用で、電話番号を公開しない場合もある',640,622,NL_C,{size:20,a:x2});
+},'cool');
+cap(.4,4.4,'IMSIと電話番号は、別々の資源だ。');cap(4.8,9.2,'IMSIの末尾から電話番号を計算する、一般則はない。');cap(9.4,13.8,'番号を変えず交換する場合も、公開しない場合もある。');ev(1,'tick');ev(2.2,'tick');ev(6.5,'no');
+
+// ============================================================ 4 だれが番号を出し、管理するか
+scene(14,'だれが、番号を管理するか',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.15});
+  K.zone(50,110,580,470,'IMSI',NL_N.imsi,{a:seg(u,.2,.8),fill:'rgba(92,195,199,.05)'});
+  K.zone(670,110,560,470,'MSISDN',NL_N.msisdn,{a:seg(u,7,7.6),fill:'rgba(127,168,245,.05)'});
+  const a1=seg(u,.8,1.4);K.node(230,240,260,76,'通信事業者',{icon:'office',col:NL_N.imsi,sub:'割り当てを受けた範囲',a:a1,hit:seg(u,1.6,2.4)});
+  const r1=seg(u,2.6,3.4);if(r1>0){rr(110,320,240,50,12,{fill:'rgba(92,195,199,.16)',stroke:NL_N.imsi,lw:2.5,a:r1});txt('範囲の中で加入者部分',230,346,19,INK,{w:700,a:r1})}
+  const v=seg(u,4.4,5);K.node(440,470,200,70,'代行会社',{icon:'factory',col:GOLD,sub:'生成を代行',a:v});
+  K.link([[270,372],[400,436]],GOLD,{k:seg(u,5,5.8),a:v*.9,lw:2.5});
+  const w=seg(u,6,6.8);if(w>0){nl_band('使ってよい範囲は、発注・委任の取り決めで決まる',340,545,560,GOLD,w,19)}
+  const b1=seg(u,7.6,8.2);K.node(950,240,270,76,'番号管理',{icon:'db',col:NL_N.msisdn,sub:'通信事業者のシステム',a:b1,hit:seg(u,8.4,9.2)});
+  const b2=seg(u,9.4,10);K.node(950,430,240,76,'加入者',{icon:'phone',col:BLUE,sub:'番号を関連付ける',a:b2});
+  K.link([[950,282],[950,390]],NL_N.msisdn,{k:seg(u,10,10.8),arrow:1,a:b2});
+  pill('国内で割り当てられた番号帯など',950,520,NL_N.msisdn,{size:18,a:seg(u,11.2,11.8)});
+},'cool');
+cap(.4,5.8,'IMSIは、通信事業者が割り当てを受けた範囲の中で管理する。');cap(6,10.6,'生成を代行しても、範囲は取り決めで決まる。');cap(10.8,13.8,'電話番号は、加入者へ関連付ける。');ev(1.6,'tick');ev(5,'tick');ev(8.4,'tick');ev(10.4,'ok');
+
+// ============================================================ 5 識別子の連なり
+const NL_L=[{label:'MSISDN／GPSI',sub:'電話番号',col:NL_N.msisdn},{label:'IMSI／SUPI',sub:'加入者',col:NL_N.imsi},{label:'ICCID',sub:'プロファイル',col:NL_N.iccid},{label:'EID',sub:'eUICC本体',col:NL_N.eid},{label:'VIN・Device ID',sub:'車両・機器',col:TEAL}];
+const NL_CARD=[['車両、TCU、メーカーのサービス上の機器','取付・交換・所有者変更・廃棄の履歴を持つ'],['eUICC 本体の 32 桁の識別子','プロファイルを切り替えても同じ。TCU 交換では変わり得る'],['SIM／eSIM プロファイルの識別','eSIM では EID と同一ではない。複数持ち得る'],['加入者の恒久識別','5G では SUPI の代表形式が IMSI'],['電話番号／外部サービスから使う識別','番号があることと、音声契約が有効なことは別']];
+scene(16,'識別子は、別のものを指す',TAG,(u,d,t)=>{K.bg('grid',t);
+  const T0=[3.2,6.2,9.2,12,14];const idx=T0.reduce((p,s,i)=>u>=s?i:p,-1);
+  const hl=idx<0?undefined:4-idx;
+  K.stack(300,370,460,NL_L,{k:seg(u,.4,3)*5,hl,h:68,gap:10});
+  if(idx>=0){const e=seg(u,T0[idx],T0[idx]+.6),c=NL_L[4-idx].col;
+    rr(600,170,630,280,16,{fill:'rgba(8,16,30,.95)',stroke:c,lw:3,a:e,glow:c,blur:14});
+    txt(NL_L[4-idx].label,632,222,38,c,{w:900,al:'left',a:e});K.fit(NL_CARD[idx][0],632,290,570,25,INK,{w:800,al:'left',a:e});
+    K.fit(NL_CARD[idx][1],632,350,570,21,DIM,{w:600,al:'left',a:e});
+    const p1=seg(u,T0[idx]+1.2,T0[idx]+1.8),p2=seg(u,T0[idx]+2.4,T0[idx]+3);
+    if(idx===1){pill('プロファイルを切り替える → 同じ',790,500,GREEN,{size:19,a:p1});pill('TCU を交換する → 変わり得る',790,560,RED,{size:19,a:p2})}
+    if(idx===2)pill('1 つの eUICC に、複数の ICCID',790,500,NL_N.iccid,{size:19,a:p1});
+  }
+},'cool');
+cap(.4,5.6,'番号は似ていても、発行元も、使う装置も、変わる時も別。');cap(6,11.4,'EIDは本体、ICCIDはその中のプロファイル。');cap(11.6,15.6,'加入者の識別と電話番号は、さらに別だ。');ev(1,'tick');ev(3.3,'tick');ev(6.3,'tick');ev(9.3,'tick');ev(12.1,'tick');
+
+// ============================================================ 6 番号の状態
+scene(14,'番号の状態',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  txt('教材上の状態',640,130,26,NL_C,{w:900,a:seg(u,.2,.8)});
+  const step=1.25,t0=2.6,pos=Math.max(0,(u-t0)/step),idx=Math.min(5,Math.floor(pos)),fr=Math.min(1,pos-idx);
+  const run=u>=t0&&pos<6;
+  NL_ST1.draw(u,1,{cur:'n'+(run?idx:(pos>=6?6:0)),from:run?'n'+idx:undefined,to:run?'n'+(idx+1):undefined,k:run?ease(fr):0,show:seg(u,.5,2.2)*6,t,done:pos>=1?Array.from({length:Math.min(6,Math.floor(pos))},(_,i)=>'n'+i):[]});
+  const b=seg(u,10.4,11.2);
+  if(b>0){[1,4].forEach(i=>rr(110+i*177-72,330-48,144,96,14,{stroke:GOLD,lw:3.5,a:b,glow:GOLD,blur:14}));
+    K.link([[287,425],[287,470],[640,470]],GOLD,{k:b,a:b});K.link([[818,425],[818,470],[640,470]],GOLD,{k:b,a:b});
+    nl_band('予約と使用開始は、分ける',640,470,420,GOLD,b,22)}
+  txt('実際の名称や待機期間は、事業者や制度で異なる',640,610,19,DIM,{w:600,a:seg(u,11.6,12.2)});
+},'cool');
+cap(.4,5.4,'番号には状態がある。利用可能から、使用中、解約、再利用待ちへ。');cap(10.2,13.8,'予約と使用開始は、分けて持つ。');ev(2.8,'tick');ev(4.1,'tick');ev(5.4,'tick');ev(6.6,'tick');ev(7.9,'tick');ev(10.5,'ding');
+
+// ============================================================ 7 空きへ戻さない
+scene(13,'無条件で、空きへ戻さない',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.1});
+  NL_ST2.draw(u,1,{cur:'n0',show:6,t});
+  const I=[['使わなかった番号',240],['生成に失敗した番号',640],['返品された部品',1040]];
+  I.forEach((n,i)=>{const e=seg(u,1+i*.8,1.6+i*.8);pill(n[0],n[1],500,GOLD,{size:20,a:e});
+    K.link([[n[1],474],[n[1],340]],RED,{k:seg(u,3.6+i*.7,4.4+i*.7),a:seg(u,3.6+i*.7,4+i*.7)*.9,lw:3});
+    K.cross(n[1],410,38,RED,seg(u,4.6+i*.7,5.1+i*.7))});
+  K.link([[1040,340],[110,340],[110,240]],RED,{k:seg(u,6,7.2),arrow:1,a:seg(u,6,6.4)*.9,lw:3});
+  K.cross(110,300,40,RED,seg(u,7.2,7.7));
+  K.stamp('無条件では、戻さない',640,610,RED,seg(u,8,8.8),{size:34});
+  nl_note('状態の名前は教材上のもの',seg(u,.6,1.2));
+},'tense');
+cap(.4,5.2,'使わなかった番号、生成に失敗した番号、返品された部品。');cap(5.6,11.6,'どれも、無条件で空きへ戻してはいけない。');ev(1.2,'tick');ev(2,'tick');ev(2.8,'tick');ev(4.8,'no');ev(8.1,'big');
+
+// ============================================================ 8 管理レコード
+const NL_REC=['発注ID','ロット','番号範囲','個別の対応（組）','仕様の版','採番した主体','使用の開始・終了の時刻','廃止の理由'];
+scene(13,'1 件の管理レコード',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  const kk=seg(u,.8,7.4)*8;
+  txt('管理レコードに、持たせる',60,100,26,NL_C,{w:900,al:'left',a:seg(u,.2,.8)});
+  const C=K.checklist(60,130,540,NL_REC,kk,{rowH:52,col:NL_C});
+  K.doc(930,320,{s:2.1,lines:6,col:GOLD,label:'管理レコード',a:seg(u,.4,1)});
+  NL_REC.forEach((s,i)=>{const p=seg(u,.8+i*.825,1.7+i*.825);if(p>0&&p<1){const q=along([[610,C.rowY(i)],[860,320]],ease(p));circ(q[0],q[1],7,NL_C,{glow:NL_C,blur:14})}});
+  const e=seg(u,8.6,9.4);if(e>0){nl_band('始まりと終わりの時刻を、持たせる',930,560,500,GOLD,e,21)}
+},'cool');
+cap(.4,6.2,'発注、ロット、範囲、個別の対応、仕様の版、採番した主体。');cap(6.6,12.6,'使用の開始と終了の時刻、廃止の理由も、台帳へ。');ev(1,'tick');ev(3,'tick');ev(5,'tick');ev(7.2,'tick');ev(8.8,'ding');
+
+// ============================================================ 9 組のずれ
+scene(16,'件数が合っても、組がずれる',TAG,(u,d,t)=>{K.bg('desk',t,{dim:.25});
+  const R=[['ICCID ①','IMSI ①','IMSI ②'],['ICCID ②','IMSI ②','IMSI ③'],['ICCID ③','IMSI ③','IMSI ④'],['ICCID ④','IMSI ④','IMSI ①']];
+  const h=seg(u,5,6);
+  const T=K.table(60,130,{cols:[{label:'ICCID（例）',w:200},{label:'正しい組',w:200},{label:'登録された組',w:220}],rows:R.map(r=>[r[0],r[1],h>0?r[2]:'']),k:seg(u,.5,3)*4,hl:h>0?[0,1,2,3].map(i=>[i,2,RED]):[],rowH:50,size:20,col:NL_C});
+  const c=seg(u,3.4,4.2);if(c>0){pill('件数は一致',1010,200,GREEN,{size:21,a:c});check(1170,200,26,GREEN,seg(u,4,4.5))}
+  const s=seg(u,6.2,7);if(s>0){pill('組が 1 行ずれている',1010,290,RED,{size:21,a:s});K.cross(1170,290,26,RED,seg(u,6.6,7.1))}
+  K.stamp('誤開通',1050,390,RED,seg(u,7.6,8.4),{size:40});
+  const q=seg(u,9.6,10.2);
+  if(q>0){pill('表計算で数値にすると、先頭の 0 が消える',640,500,GOLD,{size:20,a:q});
+    const dk=seg(u,11,11.8);K.digits(640,590,'00123456',[{n:8,label:'数字の列（例）',col:NL_C}],{cell:44,k:1,a:q,drop:[0,1],dropK:dk});
+    const g=seg(u,12.6,13.4);if(g>0)pill('文字列で、全桁を保つ',1030,590,GREEN,{size:21,a:g})}
+  nl_note('架空の例',seg(u,.6,1.2));
+},'tense');
+cap(.4,5.8,'件数だけ合っていても、ICCIDとIMSIの組が1行ずれたら、誤開通になる。');cap(9.8,15.6,'番号は数値にせず、文字列で。先頭の0も全桁も守る。');ev(1,'tick');ev(5.2,'no');ev(7.7,'no');ev(11.2,'dn');ev(12.8,'ok');
+
+// ============================================================ 10 EF_MSISDN の表示値
+scene(12,'「自分の番号」が空でも',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.1});
+  K.phone(190,300,{s:1.6,label:'端末',a:seg(u,.2,.8)});
+  const e=seg(u,.8,1.4);nl_chip(190,500,'自分の番号：空',GOLD,e,230);
+  const f=seg(u,2.2,3);if(f>0){pill('EF_MSISDN の表示値は、正本にしない',350,600,RED,{size:19,a:f})}
+  const z=seg(u,3.6,4.2);K.zone(540,130,680,330,'照合する先',NL_C,{a:z,fill:'rgba(92,195,199,.05)'});
+  K.checklist(580,190,600,['通信事業者の番号管理','加入者管理','回線管理PFの反映時刻'],seg(u,4.4,8)*3,{rowH:68,col:NL_C});
+  const g=seg(u,8.6,9.4);if(g>0){nl_band('空だけでは、開通失敗と決めない',880,540,520,GOLD,g,22)}
+},'cool');
+cap(.4,5.4,'端末の「自分の番号」が空でも、それだけで失敗とは言えない。');cap(5.8,11.6,'番号管理、加入者管理、回線管理PFの反映時刻を照合する。');ev(1,'tick');ev(4.6,'tick');ev(5.8,'tick');ev(7,'tick');ev(8.8,'ding');
+
+// ============================================================ 11 有効期間付きの対応表
+scene(13,'有効期間付きの対応表',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  txt('変更の前と後を、1 つずつ',640,100,26,NL_C,{w:900,a:seg(u,.2,.8)});
+  const sk=seg(u,5.6,6.4);
+  K.table(200,140,{cols:[{label:'Device ID',w:220},{label:'ICCID',w:260},{label:'有効期間',w:280}],rows:[['車 A','旧 ICCID','変更前まで'],['車 A','新 ICCID','変更後から']],k:seg(u,.8,4.4)*2,strike:[0],sk,hl:[[1,-1,GOLD]],rowH:60,size:22,col:NL_C});
+  K.timeline(640,500,960,[{pos:.1,label:'変更前',col:RED},{pos:.5,label:'ICCID を変更',col:GOLD},{pos:.9,label:'変更後',col:GREEN}],seg(u,6.8,10.4),{col:NL_C});
+  nl_note('例の表記',seg(u,.8,1.4));
+},'cool');
+cap(.4,5.4,'ICCIDの変更は、前と後を、有効期間つきで残す。');cap(5.8,12.2,'変更前後の対応表を出せば、いつの値かを言える。');ev(1.5,'tick');ev(3.2,'tick');ev(5.8,'dn');ev(8.4,'tick');
+
+// ============================================================ 12 3 つの台帳を順に突合
+function nl_tabs(u,o){o=o||{};
+  const A=K.table(60,150,{cols:[{label:'Device ID',w:170},{label:'ICCID',w:170}],rows:[['車 A','ICCID 新']],k:seg(u,.4,1.2),rowH:50,size:20,col:TEAL,hl:o.h0?[[0,-1,GOLD]]:[]});
+  const B=K.table(450,150,{cols:[{label:'ICCID',w:170},{label:'電話番号',w:170}],rows:[['ICCID 新','番号 P']],k:seg(u,.7,1.5),rowH:50,size:20,col:GOLD,hl:o.h1?[[0,-1,GOLD]]:[]});
+  const C=K.table(840,150,{cols:[{label:'電話番号',w:170},{label:'経路先',w:170}],rows:o.old?[['番号 P','加入者 新'],['番号 O','旧車両']]:[['番号 P','加入者 新']],k:seg(u,1,1.8)*(o.old?2:1),hl:(o.h2?[[0,-1,GOLD]]:[]).concat(o.old?[[1,-1,RED]]:[]),rowH:50,size:20,col:NL_C});
+  return [A,B,C]}
+scene(18,'台帳を順に、突き合わせる',TAG,(u,d,t)=>{K.bg('room',t,{dim:.2});
+  const a1=seg(u,.3,.9);
+  txt('メーカーの車両台帳',240,112,20,TEAL,{w:800,a:a1});txt('回線管理PF',620,112,20,GOLD,{w:800,a:a1});txt('ネットワーク',1010,112,20,NL_C,{w:800,a:a1});
+  const S=[1.6,4.4,7.2],h0=u>=S[0],h1=u>=S[1],h2=u>=S[2],old=u>=11.4;
+  const [A,B,C]=nl_tabs(u,{h0,h1,h2,old});
+  if(u>=S[0])K.badge('1',130,112,GOLD,{r:16,fill:1,a:seg(u,S[0],S[0]+.5)});
+  const l1=seg(u,S[1]-.2,S[1]+.8);if(l1>0)K.link([[404,A.rowY(0)],[446,B.rowY(0)]],GOLD,{k:l1,arrow:1,a:l1,lw:3});
+  const l2=seg(u,S[2]-.2,S[2]+.8);if(l2>0)K.link([[794,B.rowY(0)],[836,C.rowY(0)]],GOLD,{k:l2,arrow:1,a:l2,lw:3});
+  if(u>=S[1])K.badge('2',510,112,GOLD,{r:16,fill:1,a:seg(u,S[1],S[1]+.5)});
+  if(u>=S[2])K.badge('3',895,112,GOLD,{r:16,fill:1,a:seg(u,S[2],S[2]+.5)});
+  // サービス側の控え
+  const cz=seg(u,8.8,9.6);
+  const D=K.table(450,420,{cols:[{label:'Device ID',w:170},{label:'電話番号の控え',w:210}],rows:[['車 A','番号 O（旧）']],k:cz,rowH:50,size:20,col:RED,hl:u>=11.4?[[0,-1,RED]]:[]});
+  txt('サービス側',560,396,20,RED,{w:800,a:cz});
+  const r=seg(u,11.4,12.6);
+  if(r>0){K.link([[870,D.rowY(0)],[925,D.rowY(0)],[925,C.rowY(1)+28]],RED,{k:r,arrow:1,a:r,lw:3});pill('想定：番号 O の経路は旧車両',1010,480,RED,{size:18,a:seg(u,12.4,13)})}
+  const sp=seg(u,13.6,14.4);
+  if(sp>0){K.spot(560,D.rowY(0),150,.7*sp);
+    K.table(450,420,{cols:[{label:'Device ID',w:170},{label:'電話番号の控え',w:210}],rows:[['車 A','番号 O（旧）']],rowH:50,size:20,col:RED,hl:[[0,-1,RED]],a:sp});
+    K.stamp('旧い値は、ここ',560,560,RED,seg(u,14.2,15),{size:32})}
+  nl_note('架空の 1 件の例',seg(u,.6,1.2));
+},'tense');
+cap(.4,6.4,'機器のIDから、ICCID、電話番号、経路へ。台帳を順にたどる。');cap(6.8,13.2,'ICCIDは新しい。でも、サービス側の電話番号の控えが旧い。');cap(13.6,17.6,'こうして、旧い値が使われた場所を説明できる。');ev(1.7,'tick');ev(4.5,'tick');ev(7.3,'tick');ev(9,'tick');ev(11.6,'no');ev(14.3,'big');
+
+// ============================================================ 13 まとめ
+scene(9,'まとめ',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.2});
+  K.recap(u,['番号は、出す所も、使う装置も別','予約と使用開始を分け、空きへは無条件で戻さない','組・時刻・理由を、文字列の台帳に残す','台帳を順に突き合わせ、旧い値を見つける'],{col:NL_C,t0:.8,step:1.5});
+},'bright');
+cap(.4,4.8,'番号は別々。状態を分けて、台帳に残す。');cap(5,8.8,'ずれたら、台帳を順に突き合わせる。');
+
+// ============================================================ 14 しめ
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'番号は、台帳で突き合わせる。','採番と台帳'),'bright');
+cap(.8,6.5,'だれが出し、どこに載り、どこで突き合わせるか。それが採番と台帳だ。');ev(2,'big');
+
+});
+film({"slug": "number-journey", "short": "番号情報の旅", "sub": "対応表が、在庫からサーバーへ", "say": [["Webhook", "ウェブフック"], ["MSISDN", "エムエスアイエスディーエヌ"], ["ICCID", "アイシーシーアイディー"], ["SFTP", "エスエフティーピー"], ["IMSI", "アイエムエスアイ"], ["API", "エーピーアイ"], ["HSS", "エイチエスエス"], ["UDP", "ユーディーピー"], ["SIM", "シム"]]},function(){
+// 番号情報の旅 — 対応表が、在庫からサービスサーバーへ届くまで（通信の講義室 第11章）
+// 筋：1 台の機器と 1 枚の SIM の対応表（ICCID・IMSI・MSISDN＋機器シリアル）を、6 手で追う。
+const TAG=['NUMBER JOURNEY','#5CC3C7'];
+const NJ_C='#5CC3C7';
+const NJ_IC=GOLD,NJ_IM=NJ_C,NJ_MS=BLUE,NJ_SN=GREEN;
+// 架空の例（画面にも「架空の例」と出す）
+const NJ_R=[['…4721','…8801','…5512','SN-A01'],['…4722','…8802','…5513','SN-A02'],['…4723','…8803','…5514','SN-A03']];
+
+// 旅の道：在庫 → 開通システム → サービスサーバー → 機器。hi は光らせる番号。
+function nj_road(u,t,hi,a,y){a=a??1;y=y||100;
+  const N=[[165,250,'SIM在庫','db'],[455,250,'開通システム','gear'],[770,270,'サービスサーバー','server'],[1090,220,'IoT機器','tcu']];
+  N.forEach((n,i)=>{const on=hi.indexOf(i)>=0;K.node(n[0],y,n[1],58,n[2],{icon:n[3],col:on?NJ_C:DIM,dim:on?0:.55,a})});
+  for(let i=0;i<3;i++){const x0=N[i][0]+N[i][1]/2,x1=N[i+1][0]-N[i+1][1]/2,on=hi.indexOf(i)>=0&&hi.indexOf(i+1)>=0;K.link([[x0,y],[x1,y]],on?NJ_C:DIM,{k:1,arrow:1,a:a*(on?1:.5)})}}
+// 手の見出し
+function nj_head(n,s,a){a=a??1;K.badge(String(n),52,168,NJ_C,{r:20,a});txt(s,86,168,30,NJ_C,{w:900,al:'left',a})}
+// 右下の注記
+function nj_note(s,a){txt(s,1240,700,15,DIM,{al:'right',a:a??1})}
+// 対応表の列の定義
+function nj_cols(w4){return [{label:'ICCID',w:w4[0],mono:true,col:NJ_IC},{label:'IMSI',w:w4[1],mono:true},{label:'MSISDN',w:w4[2],mono:true},{label:'機器シリアル',w:w4[3],mono:true}]}
+function nj_cardLabel(s,px,py,col,a){rr(px-92,py-18,184,36,10,{fill:'rgba(8,16,30,.94)',stroke:col,lw:2,a});K.fit(s,px,py+1,160,17,col,{w:800,a})}
+
+// ===== 1 題 =====
+scene(6,'',TAG,(u,d,t)=>{K.bg('grid',t);const a=seg(u,.4,1.2);
+  title('番号情報の旅','対応表が、在庫からサーバーへ届くまで',a,{y:190,size:84});
+  nj_road(u,t,[0,1,2,3],seg(u,.8,1.6),520);
+  const q=along([[165,430],[1090,430]],ease(seg(u,1.8,5.4)));
+  if(u>1.6){K.doc(q[0],q[1],{s:.8,a:seg(u,1.6,2.2),lines:3,col:NJ_C})}
+},'bright');
+cap(1,5.6,'SIMと番号の対応表は、旅をする。その道のりを追う。');ev(.8,'ding');ev(2.2,'whoosh');
+
+// ===== 2 つかみ：届かない SMS／知らない番号 =====
+scene(13,'届かないSMS、知らない番号',TAG,(u,d,t)=>{K.bg('room',t,{dim:.3});
+  const a0=seg(u,.2,.8);
+  K.server(190,330,{s:1.3,label:'サービスサーバー',a:a0,t});
+  const wake=1-seg(u,6,6.6);
+  K.tcu(1050,330,{s:1.3,label:'休眠中の機器',a:a0,on:.35});
+  // 起こす SMS
+  const L=[[290,330],[960,330]];
+  const e=seg(u,1.2,3.2);K.link([[290,330],[290+(960-290)*.7*e,330]],GOLD,{k:1,arrow:0,a:e});
+  if(e>0&&e<1){const q=along(L,e*.7);circ(q[0],q[1],8,GOLD2,{glow:GOLD2,blur:18});}
+  pill('起きて（SMS）',620,285,GOLD,{size:19,a:seg(u,1.4,2)});
+  K.cross(790,330,44,RED,seg(u,3.2,3.8));K.burst(790,330,seg(u,3.2,3.9),RED,{r:44});
+  txt('Zzz',1050,240,34,DIM,{w:900,a:seg(u,3.4,4)*(.6+.4*Math.sin(t*3))});
+  pill('届かない',790,385,RED,{size:20,a:seg(u,3.6,4.2)});
+  // 知らない番号から
+  const b0=seg(u,7,7.8);
+  K.tcu(640,570,{s:1.1,label:'見知らぬ機器',a:b0,on:1});
+  K.link([[560,540],[330,380]],RED,{k:seg(u,7.6,8.8),arrow:1,a:b0});
+  pill('知らない番号から通信',410,490,RED,{size:19,a:seg(u,8.4,9)});
+  K.badge('?',280,420,RED,{r:20,fill:1,a:seg(u,8.6,9.2)});
+  const f=seg(u,10,10.8);if(f>0){rr(250,170,780,60,30,{fill:'rgba(6,12,24,.95)',stroke:NJ_C,lw:3,a:f,glow:NJ_C,blur:16});txt('通信障害ではなく、台帳障害のことが多い',640,201,26,NJ_C,{w:900,a:f})}
+},'tense');
+cap(.4,6,'寝ている機器を起こすSMSが、届かない。');cap(6.6,9.8,'知らない番号から、通信が来る。');cap(10,12.8,'原因は、台帳のずれのことが多い。');ev(1.4,'whoosh');ev(3.3,'no');ev(8,'alarm');ev(10.2,'ding');
+
+// ===== 3 三点対応表 =====
+scene(14,'三点対応表',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  txt('この 1 枚の表が、旅をする',640,100,32,NJ_C,{w:900,a:seg(u,.2,.8)});
+  const roles=[['SIM／profile',NJ_IC],['加入者',NJ_IM],['電話番号',NJ_MS],['どの機器か',NJ_SN]];
+  const w4=[210,210,210,250],x0=150;
+  const hi=Math.min(3,Math.floor(Math.max(0,(u-1.2)/1.6)));const hl=u>1.2&&u<7.6?[[-1,hi,roles[hi][1]]]:[];
+  const T=K.table(x0,250,{cols:nj_cols(w4),rows:NJ_R,k:seg(u,.4,1.4)*0+Math.min(3,Math.max(0,(u-8)*1.5)),hl:[],rowH:62,size:24,hsize:22,col:NJ_C});
+  let xx=x0;
+  roles.forEach((r,i)=>{const cx=T.colX(i)+T.colW(i)/2,e=seg(u,1.2+i*1.6,1.8+i*1.6),act=hi===i&&u<7.6;
+    K.link([[cx,232],[cx,200]],r[1],{k:e,a:e});pill(r[0],cx,175,r[1],{size:20,a:e*(act?1:.6)});
+    if(act){rr(T.colX(i)-4,250,T.colW(i)+8,T.h+2,12,{stroke:r[1],lw:3,glow:r[1],blur:14,a:seg(u,1.2+i*1.6,1.6+i*1.6)})}});
+  if(u>7.6){NJ_R.forEach((_,i)=>{});}
+  const r1=seg(u,8.6,9.4);if(r1>0){const y=T.rowY(0);rr(x0-10,y-30,w4[0]+w4[1]+w4[2]+w4[3]+20,60,14,{stroke:GOLD,lw:3,glow:GOLD,blur:14,a:r1*(.5+.5*Math.sin(t*4))})}
+  const p=seg(u,10.2,11);if(p>0){rr(250,570,780,66,33,{fill:'rgba(6,12,24,.95)',stroke:NJ_C,lw:3,a:p,glow:NJ_C,blur:18});txt('1 行が、1 台の機器の身元になる',640,604,26,NJ_C,{w:900,a:p})}
+  nj_note('値は架空の例',seg(u,.6,1.2));
+},'cool');
+cap(.4,7.6,'ICCIDはSIM、IMSIは加入者、MSISDNは電話番号。それに、機器のシリアルを足す。');cap(8.2,13.6,'この表が、在庫からサーバーまで旅をする。');ev(1.3,'tick');ev(2.9,'tick');ev(4.5,'tick');ev(6.1,'tick');ev(8.8,'blip');
+
+// ===== 4 6 手の全体 =====
+scene(14,'旅の 6 手',TAG,(u,d,t)=>{K.bg('grid',t);
+  const cur=Math.min(6,seg(u,1.2,11.6)*6);
+  nj_road(u,t,[0,1,2,3],seg(u,.2,.8));
+  const IT=[{label:['製造時','ペアリング'],sub:'紐づけ'},{label:'開通',sub:'確定'},{label:['対応表','の配信'],sub:'配る'},{label:['初回接続','と突合'],sub:'弾く'},{label:['遠隔','起動'],sub:'引く'},{label:['変更','の同期'],sub:'直す'}];
+  K.steps(640,340,1160,IT,cur,{t});
+  const pos=[[165,100],[455,100],[770,100],[1090,100],[770,100],[1090,100]];
+  const k=Math.min(5,cur),i=Math.floor(k),f=k-i,p0=[[165,185],[455,185],[770,185],[1090,185],[770,185],[1090,185]];
+  const A=p0[Math.min(5,Math.max(0,Math.floor(cur-.001)))],Bp=p0[Math.min(5,Math.max(0,Math.floor(cur-.001))+1)];
+  const e=cur>0?ease(cur-Math.floor(cur-.001)):0;
+  if(u>1.2&&cur<6)K.doc(A[0]+(Bp[0]-A[0])*e,A[1]+(Bp[1]-A[1])*e,{s:.6,lines:3,col:NJ_C});
+  const t5=seg(u,12,12.8);if(t5>0){pill('①〜⑥を、1 手ずつ追う',640,520,GOLD,{size:26,a:t5})}
+},'bright');
+cap(.4,6,'道のりは、在庫、開通、サーバー、機器の順。手は全部で6つ。');cap(6.4,13.4,'作って、配って、突き合わせて、使って、変わったら直す。');ev(1.4,'tick');for(let i=1;i<6;i++)ev(1.4+i*1.7,'tick');
+
+// ===== 5 ① 製造時ペアリング =====
+scene(14,'① 製造時ペアリング',TAG,(u,d,t)=>{K.bg('factory',t,{dim:.35});
+  nj_road(u,t,[0,3],seg(u,.1,.6));nj_head(1,'製造時ペアリング',seg(u,.2,.8));
+  const a0=seg(u,.6,1.2);
+  K.sim(190,360,{s:1.2,label:'SIM',a:a0,on:1});K.tcu(190,560,{s:1.2,label:'機器',a:a0,on:1});
+  const T=K.table(520,290,{cols:[{label:'ICCID',w:200,mono:true,col:NJ_IC},{label:'機器シリアル',w:260,mono:true}],rows:[[NJ_R[0][0],NJ_R[0][3]],[NJ_R[1][0],{s:'（取り損ね）',col:RED}]],k:Math.min(1,seg(u,2,2.8))+seg(u,8,8.8),rowH:60,size:24,hsize:20,col:NJ_C});
+  const s1=seg(u,1.4,2.4),s2=seg(u,2.4,3.4);
+  K.link([[260,360],[500,330]],NJ_IC,{k:s1,arrow:1,a:s1});K.link([[260,560],[420,560],[420,340],[500,340]],NJ_SN,{k:s2,arrow:1,a:s2});
+  pill('スキャン',380,328,NJ_IC,{size:18,a:s1});pill('スキャン',350,590,NJ_SN,{size:18,a:s2});
+  K.burst(520,334,seg(u,3.2,4),GREEN,{r:46});
+  const h=seg(u,5,5.8);pill('profile変更・TCU交換でも、履歴を更新',760,520,GOLD,{size:20,a:h});
+  const m=seg(u,8.4,9.2);if(m>0){K.stamp('取り損ね',1080,400,RED,seg(u,9,9.8),{size:34});pill('後の工程の、全員が苦しむ',860,640,RED,{size:22,a:seg(u,9.8,10.5)})}
+  nj_note('架空の 1 件の例',seg(u,1,1.6));
+},'warm');
+cap(.4,5.2,'組込ラインで、SIMと機器のシリアルを、スキャンして紐づける。');cap(5.6,8.6,'あとの交換でも、履歴は更新する。');cap(9,13.6,'ここで取り損ねると、あとの工程の全員が苦しむ。');ev(1.8,'blip');ev(2.8,'blip');ev(3.3,'ok');ev(9,'no');
+
+// ===== 6 ② 開通 =====
+scene(15,'② 開通：三点が確定する',TAG,(u,d,t)=>{K.bg('room',t,{dim:.3});
+  nj_road(u,t,[0,1],seg(u,.1,.6));nj_head(2,'開通：三点が確定する',seg(u,.2,.8));
+  const a0=seg(u,.4,1);
+  const on=seg(u,3,4.2);
+  K.sim(180,400,{s:1.3,label:'SIM',sub:'在庫の状態',a:a0,on:.15+.85*on});
+  K.node(450,400,210,70,'HSS',{icon:'db',col:NJ_C,sub:'ここで有効化',a:a0,hit:seg(u,2.2,3)});
+  K.rings(450,400,t,NJ_C,{n:2,max:70,a:seg(u,2.2,3)*(1-seg(u,5.2,5.8)),clip:[345,365,210,70]});
+  K.db(450,590,{s:1,label:'MSISDNのプール',a:seg(u,5.4,6)});
+  const T=K.table(690,330,{cols:[{label:'ICCID',w:150,mono:true,col:NJ_IC},{label:'IMSI',w:150,mono:true},{label:'MSISDN',w:170,mono:true}],rows:[[NJ_R[0][0],NJ_R[0][1],seg(u,8,8.4)>.5?NJ_R[0][2]:{s:'？',col:RED}]],k:seg(u,3.6,4.4),rowH:62,size:24,hsize:20,col:NJ_C});
+  const q=seg(u,6.4,8);if(q>0&&q<1){const P=along([[520,590],[860,590],[860,420]],ease(q));pill(NJ_R[0][2],P[0],P[1],NJ_MS,{size:22,a:1})}
+  if(u>=8&&seg(u,8,8.4)>0){rr(T.colX(2)-4,330,T.colW(2)+8,T.h+2,12,{stroke:NJ_MS,lw:3,glow:NJ_MS,blur:14,a:seg(u,8,8.6)})}
+  K.burst(T.colX(2)+T.colW(2)/2,392,seg(u,8,8.9),NJ_MS,{r:48});
+  const s=seg(u,9.2,10);if(s>0)K.stamp('三点が確定',1010,520,GREEN,s,{size:32,a:1});
+  pill('製造時に固定する事業者もある',860,640,DIM,{size:19,a:seg(u,11.2,12)});
+  nj_note('架空の 1 件の例',seg(u,3.6,4.2));
+},'cool');
+cap(.4,4.6,'サービスが始まると、在庫のSIMを、HSSで有効にする。');cap(5,9.4,'MSISDNは、プールから払い出すのが典型だ。');cap(9.8,14.4,'ここで、ICCID・IMSI・MSISDNの三つがそろう。');ev(2.6,'up');ev(4,'blip');ev(8,'ding');ev(9.4,'big');
+
+// ===== 7 ③ 対応表の配信 =====
+scene(16,'③ 対応表の配信',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.1});
+  nj_road(u,t,[2],seg(u,.1,.6));nj_head(3,'対応表を、サーバーへ',seg(u,.2,.8));
+  const a0=seg(u,.4,1);
+  K.doc(180,420,{s:1.1,lines:4,col:NJ_C,label:'三点＋シリアル',a:a0});
+  K.server(1090,420,{s:1.3,label:'サービスサーバー',a:a0,t});
+  const top=[[250,410],[340,330],[1000,330]],bot=[[250,430],[340,520],[1000,520]];
+  K.link(top,GREEN,{k:seg(u,1,2),arrow:1,a:seg(u,1,1.4)});K.link(bot,GOLD,{k:seg(u,1,2),arrow:1,a:seg(u,1,1.4)});
+  pill('API／Webhook（即時）',650,284,GREEN,{size:20,a:seg(u,1.6,2.2)});pill('SFTPバッチ（日次）',650,568,GOLD,{size:20,a:seg(u,1.6,2.2)});
+  // 即時：粒がすぐ届く。
+  if(u>2.4)K.flowDots(top,t,GREEN,{n:5,speed:.45,a:seg(u,2.4,2.8)*(1-seg(u,9,9.6))});
+  const r1=seg(u,3.6,4.4);if(r1>0){K.burst(1000,330,seg(u,3.6,4.4),GREEN,{r:44});pill('届いた',1000,285,GREEN,{size:19,a:r1})}
+  // バッチ：待つ
+  const p=seg(u,3,14);if(p>0&&p<1){const q=along([[340,520],[1000,520]],p);K.doc(q[0],q[1],{s:.5,a:1,lines:3,col:GOLD})}
+  K.clock(650,455,{s:.7,h:(t*3)%12,a:seg(u,3,3.6)});
+  const bad=seg(u,9.6,10.4);
+  if(bad>0){K.stamp('即時性が要るのにバッチ：事故',640,640,RED,seg(u,10,10.8),{size:30})}
+},'warm');
+cap(.4,5,'確定した三点と機器のシリアルを、サーバーへ配る。');cap(5.4,9.4,'API・Webhookは即時。SFTPバッチは日次。');cap(9.8,15.6,'鮮度がそのまま品質だ。即時性が要るのにバッチは、事故になる。');ev(1.6,'whoosh');ev(3.7,'ok');ev(10.2,'no');
+
+// ===== 8 ④ 初回接続と突合 =====
+scene(15,'④ 初回接続と突合',TAG,(u,d,t)=>{K.bg('room',t,{dim:.3});
+  nj_road(u,t,[2,3],seg(u,.1,.6));nj_head(4,'初回接続と突合',seg(u,.2,.8));
+  const a0=seg(u,.4,1);
+  K.server(420,420,{s:1.2,label:'サービスサーバー',a:a0,t});
+  const T=K.table(660,260,{cols:[{label:'ICCID',w:150,mono:true,col:NJ_IC},{label:'機器シリアル',w:210,mono:true,col:NJ_SN}],rows:[[NJ_R[0][0],NJ_R[0][3]],[NJ_R[1][0],NJ_R[1][3]],[NJ_R[2][0],NJ_R[2][3]]],k:seg(u,.6,1.6)*3,hl:u>3.2&&u<7?[[0,-1,GREEN]]:[],rowH:56,size:22,hsize:20,col:NJ_C});
+  K.tcu(130,320,{s:1.1,label:'機器',sub:'SN-A01',a:seg(u,1.4,2),on:1});
+  const e1=seg(u,2,3.2);K.link([[200,320],[330,400]],GREEN,{k:e1,arrow:1,a:e1});pill('網に上がる・申告',250,355,GREEN,{size:18,a:seg(u,2.4,3)});
+  const okk=seg(u,4.2,5);if(okk>0){check(1170,T.rowY(0),26,GREEN,okk);K.burst(1170,T.rowY(0),seg(u,4.2,5),GREEN,{r:40})}
+  // 知らない SIM
+  const b0=seg(u,7.4,8.2);
+  K.tcu(130,560,{s:1.1,label:'知らないSIM',sub:'SN-X99',a:b0,on:1});
+  const e2=seg(u,8.2,9.4);K.link([[200,560],[330,470]],RED,{k:e2*.8,arrow:0,a:e2});K.cross(300,486,34,RED,seg(u,9.2,9.8));
+  const rr2=seg(u,9.2,10);if(rr2>0)K.stamp('弾く',470,600,RED,seg(u,9.4,10.2),{size:36});
+  pill('盗難SIM・入れ違い出荷も、ここで見つかる',830,560,GOLD,{size:19,a:seg(u,10.8,11.6)});
+  nj_note('架空の 1 件の例',seg(u,1.4,2));
+},'tense');
+cap(.4,3.6,'機器が網に上がると、シリアルを申告する。');cap(4,7.6,'サーバーは、申告と対応表を突き合わせる。');cap(8,14.4,'表にないものは、弾く。盗難SIMや入れ違いの検知点でもある。');ev(2.2,'whoosh');ev(4.3,'ok');ev(7.6,'alarm');ev(9.5,'no');
+
+// ===== 9 ⑤ 遠隔起動と、1 行のずれ =====
+scene(18,'⑤ 遠隔起動：1 行のずれ',TAG,(u,d,t)=>{K.bg('room',t,{dim:.35});
+  nj_road(u,t,[2,3],seg(u,.1,.6));nj_head(5,'遠隔起動：番号を引く',seg(u,.2,.8));
+  const a0=seg(u,.4,1);
+  const sh=u>8.4;
+  K.server(160,500,{s:1.1,label:'サーバー',a:a0,t});
+  const T=K.table(330,215,{cols:[{label:'機器',w:140,mono:true,col:NJ_SN},{label:'MSISDN',w:190,mono:true,col:NJ_MS}],rows:[['SN-A01',sh?{s:NJ_R[1][2],col:RED}:NJ_R[0][2]],['SN-A02',NJ_R[1][2]]],k:seg(u,.6,1.4)*2,hl:u>1.8&&u<5.5?[[0,-1,GOLD]]:(sh?[[0,1,RED]]:[]),rowH:56,size:23,hsize:20,col:NJ_C});
+  K.tcu(820,490,{s:1.1,label:'機器 A',sub:'SN-A01',a:a0,on:u>3.4&&u<7?1:.3});
+  K.tcu(1100,490,{s:1.1,label:'機器 B',sub:'SN-A02',a:a0,on:(u>12&&u<16.4)?1:.3});
+  // 正しい起動
+  const e1=seg(u,2.2,3.6)*(u<7?1:0);
+  if(e1>0){K.link([[240,470],[240,430],[820,430],[820,440]],GOLD,{k:e1,arrow:1,a:e1});pill('SMSで起こす',520,402,GOLD,{size:19,a:e1})}
+  K.burst(820,490,seg(u,3.4,4.2),GREEN,{r:50});
+  const ok=seg(u,4.2,5);if(ok>0&&u<7.6)pill('起きた',820,590,GREEN,{size:20,a:ok*(1-seg(u,7,7.6))});
+  // ずれた
+  const z=seg(u,8.4,9.2);if(z>0){pill('1 行ずれると',640,168,RED,{size:24,a:z*(1-seg(u,16,17))});rr(T.colX(1)-4,T.rowY(0)-28,T.colW(1)+8,56,10,{stroke:RED,lw:3,glow:RED,blur:12,a:z})}
+  const e2=seg(u,10,11.6);
+  if(e2>0){K.link([[240,540],[240,610],[1100,610],[1100,560]],RED,{k:e2,arrow:1,a:e2});pill('同じ番号へ',640,638,RED,{size:19,a:e2})}
+  K.burst(1100,490,seg(u,11.6,12.4),RED,{r:50});
+  const s1=seg(u,12.4,13.2);if(s1>0){pill('他人の機器が起きる',1100,402,RED,{size:19,a:s1});pill('機器 A は起きない',820,402,RED,{size:19,a:s1});K.cross(820,490,34,RED,s1)}
+  pill('他人の機器を起こすか、だれも起きない',640,678,GOLD,{size:22,a:seg(u,14,14.8)});
+  nj_note('架空の 1 件の例',seg(u,.8,1.4));
+},'tense');
+cap(.4,5,'休眠の機器を起こすとき、サーバーは表から番号を引く。');cap(5.4,8.2,'引いた番号へ、SMSを送る。');cap(8.8,13,'ところが、1行ずれていたら。');cap(13.4,17.6,'他人の機器が起きる。または、だれも起きない。');ev(2.4,'whoosh');ev(3.5,'ok');ev(8.6,'alarm');ev(11.7,'whoosh');ev(12.6,'no');
+
+// ===== 10 ⑥ 変更イベントの同期 =====
+scene(15,'⑥ 変更イベントの同期',TAG,(u,d,t)=>{K.bg('grid',t);
+  nj_road(u,t,[2],seg(u,.1,.6));nj_head(6,'変更は、イベントで同期',seg(u,.2,.8));
+  const a0=seg(u,.4,1);
+  const w4=[150,150,160,160];
+  const swap=u>3.4,chg=u>6,can=u>8.6;
+  const rows=[[swap?{s:'…4799',col:GOLD}:NJ_R[0][0],NJ_R[0][1],NJ_R[0][2],NJ_R[0][3]],[NJ_R[1][0],NJ_R[1][1],chg?{s:'…6001',col:BLUE}:NJ_R[1][2],NJ_R[1][3]],[NJ_R[2][0],NJ_R[2][1],NJ_R[2][2],NJ_R[2][3]]];
+  const T=K.table(520,250,{cols:nj_cols(w4),rows,k:seg(u,.6,1.6)*3,strike:[2],sk:seg(u,8.8,9.6),rowH:56,size:21,hsize:19,col:NJ_C});
+  const EV=[['SIM差替',GOLD,2.4,0],['番号変更',BLUE,5,1],['解約',RED,7.6,2]];
+  EV.forEach(v=>{const e=seg(u,v[2],v[2]+1.2),y=T.rowY(v[3]);if(e>0){pill(v[0],230,y,v[1],{size:22,a:e});K.link([[310,y],[500,y]],v[1],{k:e,arrow:1,a:e});rr(510,y-28,w4[0]+w4[1]+w4[2]+w4[3]+20,56,10,{stroke:v[1],lw:2.5,a:e*(1-seg(u,v[2]+2.4,v[2]+3.2)),glow:v[1],blur:10})}});
+  txt('更新イベント',230,215,20,DIM,{w:700,a:seg(u,2.4,3)});
+  // 監査
+  const lp=seg(u,10.6,11.4);if(lp>0){K.loupe(1090,560,{s:1.1,a:lp});}
+  const x=seg(u,11.6,12.4);if(x>0){pill('監査で不一致が出たら',560,590,GOLD,{size:22,a:x});pill('③〜⑥のどこかが欠けている',560,640,RED,{size:22,a:seg(u,12.2,13)})}
+  nj_note('架空の例',seg(u,.8,1.4));
+},'cool');
+cap(.4,5.4,'SIM差替、番号変更、解約。変わるたびに、更新イベントを配る。');cap(5.8,10,'台帳の鮮度を、守るためだ。');cap(10.6,14.8,'監査で不一致なら、③〜⑥のどこかが欠けている。');ev(3,'blip');ev(5.6,'blip');ev(8.2,'blip');ev(9.2,'down');ev(12.4,'alarm');
+
+// ===== 11 事業者ごとの違い（払い出し・配信） =====
+scene(15,'事業者ごとの違い ①②',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  K.zone(50,100,590,540,'① MSISDNの払い出しの時期',GOLD,{a:seg(u,.2,.8),fill:'rgba(20,30,50,.5)',tabW:560});
+  K.zone(660,100,570,540,'② 対応表の配信の手段',NJ_C,{a:seg(u,.2,.8),fill:'rgba(20,30,50,.5)',tabW:540});
+  // 左：2 本の時間の道
+  const A=seg(u,.6,1.2);
+  ['製造','開通'].forEach((s,i)=>{const x=i?540:150;circ(x,320,12,GOLD,{a:A});txt(s,x,268,22,INK,{w:800,a:A});circ(x,500,12,GOLD,{a:A});txt(s,x,448,22,INK,{w:800,a:A})});
+  K.link([[170,320],[520,320]],DIM,{k:A,a:A,arrow:1});K.link([[170,500],[520,500]],DIM,{k:A,a:A,arrow:1});
+  txt('製造時に固定',345,365,24,GOLD,{w:900,a:seg(u,1.4,2)});txt('開通時にプールから割り当て',345,545,24,NJ_C,{w:900,a:seg(u,5,5.6)});
+  const m1=seg(u,2,3);if(m1>0)pill('番号',150+0*m1,360-0*m1+0,NJ_MS,{size:19,a:0});
+  const q1=seg(u,2.2,3.2);pill('MSISDN',150,320-0,NJ_MS,{size:18,a:q1,w:700});
+  const q2=seg(u,5.6,6.6);if(q2>0)K.burst(540,500,q2,NJ_MS,{r:40});
+  pill('MSISDN',150+(540-150)*ease(seg(u,6.4,7.6)),500,NJ_MS,{size:18,a:seg(u,5.6,6.2)*1});
+  // 右：2 本の配る道
+  const B=seg(u,.8,1.4);
+  K.doc(730,330,{s:.6,a:B,lines:3,col:NJ_C});K.server(1150,330,{s:.7,a:B,t});K.doc(730,520,{s:.6,a:B,lines:3,col:NJ_C});K.server(1150,520,{s:.7,a:B,t});
+  K.link([[780,330],[1090,330]],GREEN,{k:B,a:B,arrow:1});K.link([[780,520],[1090,520]],GOLD,{k:B,a:B,arrow:1});
+  pill('リアルタイムAPI・Webhook',930,280,GREEN,{size:18,a:seg(u,8,8.6)});pill('日次のSFTPバッチ',930,470,GOLD,{size:18,a:seg(u,10.4,11)});
+  if(u>8.6)K.flowDots([[780,330],[1090,330]],t,GREEN,{n:4,speed:.5,a:seg(u,8.6,9)});
+  const p=seg(u,10.6,14.4);if(p>0&&p<1)K.doc(780+(1090-780)*p,520,{s:.4,lines:3,col:GOLD,a:1});
+  const f=seg(u,12.4,13.2);if(f>0)pill('事業者ごとに、ちがう',640,665,GOLD,{size:24,a:f});
+},'cool');
+cap(.4,6.4,'違いの一つ目は、番号の払い出しの時期。製造時に固定か、開通時にプールから割り当て。');cap(7.4,13.2,'二つ目は、配る手段。リアルタイムのAPIやWebhookか、日次のSFTPバッチか。');ev(2.4,'tick');ev(6,'blip');ev(8.8,'tick');ev(12.6,'ding');
+
+// ===== 12 MSISDNレス =====
+scene(14,'番号のない回線',TAG,(u,d,t)=>{K.bg('room',t,{dim:.3});
+  const a0=seg(u,.2,.8);
+  K.server(190,330,{s:1.3,label:'サービスサーバー',a:a0,t});
+  K.tcu(1050,330,{s:1.3,label:'データ専用の回線',a:a0,on:.5});
+  const T=K.table(430,150,{cols:[{label:'ICCID',w:130,mono:true},{label:'IMSI',w:130,mono:true},{label:'MSISDN',w:130,mono:true,col:RED}],rows:[[NJ_R[0][0],NJ_R[0][1],{s:'なし',col:RED}]],k:seg(u,.6,1.4),rowH:56,size:21,hsize:19,col:NJ_C});
+  const e=seg(u,2.4,4);K.link([[300,380],[300+(930-300)*.5*e,380]],GOLD,{k:1,a:e});pill('SMSで起こす',540,345,GOLD,{size:19,a:seg(u,2.4,3)});
+  K.cross(620,380,44,RED,seg(u,4,4.6));K.burst(620,380,seg(u,4,4.8),RED,{r:44});pill('宛先の番号がない',620,432,RED,{size:19,a:seg(u,4.2,4.8)});
+  const g=seg(u,6.6,7.4);
+  if(g>0){K.gear(640,545,{s:.8,rot:t*1.2,a:g,col:GOLD});
+    pill('網の側からのトリガ',310,570,NJ_C,{size:22,a:seg(u,7.4,8.2)});pill('UDPポーリング',970,570,NJ_C,{size:22,a:seg(u,8.4,9.2)});
+    pill('SMSではなく、設計を変える',640,650,GOLD,{size:24,a:seg(u,9.8,10.6)})}
+},'tense');
+cap(.4,6,'番号のない、データ専用の回線もある。SMSの宛先がない。');cap(6.6,13.4,'遠隔起動は、網の側のトリガか、UDPポーリングに、設計を変える。');ev(2.6,'whoosh');ev(4.1,'no');ev(7.4,'tick');ev(8.4,'tick');
+
+// ===== 13 まとめ =====
+scene(9,'まとめ',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.2});
+  K.recap(u,['製造時に、SIMと機器を紐づける','開通で三点が確定し、対応表が配られる','初回で突合、起動では番号を引く','変更は同期。ずれは台帳障害'],{col:NJ_C,t0:.8,step:1.6});
+},'bright');
+cap(.4,5,'作って、配って、突き合わせて、使って、直す。');cap(5.2,8.9,'届かないSMSは、台帳を疑う。');
+
+// ===== 14 しめ =====
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'届かないSMSは、台帳を見る。','番号情報の旅'),'bright');
+cap(.8,6.5,'対応表の旅は、台帳の鮮度で決まる。');ev(2,'big');
+
+});
+film({"slug": "imei-anatomy", "short": "IMEIの解剖学", "sub": "15けたの中身と、検査のけた", "say": [["IMEISV", "アイエムイーアイエスブイ"], ["MSISDN", "エムエスアイエスディーエヌ"], ["ATコマンド", "エーティーコマンド"], ["ICCID", "アイシーシーアイディー"], ["IMEI", "アイエムイーアイ"], ["IMSI", "アイエムエスアイ"], ["SUPI", "スーピ"], ["Luhn", "ルーン"], ["PEI", "ペイ"], ["TAC", "タック"], ["SNR", "エスエヌアール"], ["RBI", "アールビーアイ"], ["FAC", "エフエーシー"], ["SVN", "エスブイエヌ"], ["EID", "イーアイディー"], ["VIN", "ヴィン"], ["CD", "シーディー"], ["AT", "エーティー"]]},function(){
+// IMEIの解剖学 — 15けたの中身と、検査のけた（sdv-dojo 第53章）
+const TAG=['IMEI ANATOMY','#5CC3C7'];
+const IA_C='#5CC3C7';
+// 本文の架空例：TAC 00123456 ＋ SNR 123456 ＋ CD 2
+const IA_IMEI='001234561234562',IA_14='00123456123456';
+const IA_D=Array.from(IA_14).map(Number);
+const IA_DS=v=>v>9?Math.floor(v/10)+v%10:v;                       // 10 以上は各けたの和
+const IA_DBL=IA_D.map((v,i)=>i%2===1?v*2:null);                    // 左から偶数番目だけ 2 倍
+const IA_CON=IA_D.map((v,i)=>i%2===1?IA_DS(v*2):v);                // 寄与値
+const IA_CUM=[];IA_CON.reduce((s,v,i)=>(IA_CUM[i]=s+v),0);        // 合計の途中経過（最後は 48）
+const IA_EVEN=[1,3,5,7,9,11,13];                                    // 0 始まりで、左から偶数番目
+// 各けたのまとまりを、指定の秒から順に出す k（K.digits 用）
+function ia_k(u,ts,d=1.3){let k=0;ts.forEach(t0=>{k+=seg(u,t0,t0+d)});return k}
+function ia_idx(u,ts){let n=-1;ts.forEach((t0,i)=>{if(u>=t0)n=i});return n}
+function ia_ex(a=1,s='例（架空の値）',px=1150,py=692){pill(s,px,py,DIM,{size:15,a,w:700})}
+function ia_note(s,px,py,w,col,a=1){rr(px-w/2,py-26,w,52,12,{fill:'rgba(8,16,30,.94)',stroke:col,lw:2.5,a,glow:col,blur:10});K.fit(s,px,py+1,w-36,21,INK,{w:700,a})}
+function ia_cell(px,py,w,h,s,col,a=1,o={}){rr(px-w/2,py-h/2,w,h,8,{fill:o.fill||'rgba(8,16,30,.95)',stroke:col,lw:o.lw||2.5,a,glow:o.glow===false?null:col,blur:8});K.mtxt(s,px,py+1,o.size||26,o.tc||col,{w:700,a})}
+function ia_head(u,s){const a=seg(u,0,.6);K.tcu(110,140,{s:.75,on:1,a});txt(s,190,128,30,IA_C,{w:900,al:'left',a});ia_ex(seg(u,.2,.8),'例（架空の値）',250,168)}
+function ia_chip(px,py,s,col,a=1,w=190){rr(px-w/2,py-22,w,44,12,{fill:'rgba(8,16,30,.95)',stroke:col,lw:2.5,a,glow:col,blur:10});K.fit(s,px,py+1,w-24,20,col,{w:900,a})}
+// 偶数番目の 7 けたの位置（K.digits の cell=54、単一グループ、14 けたのとき）
+const ia_cx=(i,cell)=>640+(i-6.5)*(cell+4);
+
+// ===== 1 題 =====
+scene(6,'',TAG,(u,d,t)=>{K.bg('grid',t);const a=seg(u,.4,1.2);
+  title('IMEIの解剖学','15けたの中身と、検査のけた',a,{y:200,size:84});
+  K.digits(640,470,IA_IMEI,[{n:8,label:'TAC',sub:'型式',col:GOLD},{n:6,label:'SNR',sub:'製造番号',col:BLUE},{n:1,label:'CD',sub:'検査桁',col:RED}],{cell:48,gap:14,k:ia_k(u,[1.4,2.3,3.2],.9),a:seg(u,1.2,1.8)});
+  ia_ex(seg(u,1.6,2.2));
+},'bright');
+cap(1,5.6,'IMEIの15けたを、1けたずつ開けていく。');ev(.8,'ding');ev(1.6,'tick');ev(2.5,'tick');ev(3.4,'tick');
+
+// ===== 2 つかみ：ログの末尾が 0 =====
+scene(12,'ログの15けた目が0',TAG,(u,d,t)=>{K.bg('room',t,{dim:.25});
+  const a0=seg(u,.2,.8);
+  K.console(60,100,700,210,['… 接続を受け付けた','IMEI = 001234561234560','… 接続を受け付けた'],seg(u,.4,2.4)*3,{title:'網側のログ（架空の例）',hl:1,hlc:GOLD,t,size:21});
+  K.tcu(990,200,{s:1.4,label:'通信モジュール',a:a0,on:1});
+  const D=K.digits(640,500,'001234561234560',[{n:14,label:'先頭の14けた',col:IA_C},{n:1,label:'末尾',sub:'0 でいいの？',col:RED}],{cell:50,gap:16,k:seg(u,3,4.6)+seg(u,4.8,5.6),mark:u>5.8?[14]:[],markCol:RED});
+  K.burst(D.cx(14),500,seg(u,5.8,6.6),RED,{r:56});
+  txt('？',D.cx(14)+90,500,54,RED,{w:900,a:seg(u,6,6.6)*(.65+.35*Math.sin(t*5))});
+  ia_ex(seg(u,.8,1.4));
+},'warm');
+cap(.5,6.2,'ログのIMEIは15けた。でも、末尾が0だ。これは正しいのか。');cap(6.6,11.8,'答えは、番号の中にある。まず中身を開けよう。');ev(.6,'blip');ev(3.2,'tick');ev(5.8,'alarm');
+
+// ===== 3 15けたの三つ（と、古い書き方） =====
+scene(16,'15けたの三つの部分',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  ia_head(u,'IMEI を開ける');
+  K.digits(640,285,IA_IMEI,[{n:8,label:'TAC',sub:'型式割当コード',col:GOLD},{n:6,label:'SNR',sub:'製造番号',col:BLUE},{n:1,label:'CD',sub:'検査桁',col:RED}],{cell:50,gap:14,k:ia_k(u,[1,3.6,6.2])});
+  const o=seg(u,8.6,9.4);
+  if(o>0){txt('2004年以前の書き方',640,440,22,DIM,{w:800,a:o});
+    K.digits(640,515,IA_IMEI,[{n:6,label:'TAC',sub:'6けた',col:GOLD},{n:2,label:'FAC',sub:'最終組立工場',col:GREEN},{n:6,label:'SNR',col:BLUE},{n:1,label:'CD',col:RED}],{cell:44,gap:14,k:ia_k(u,[9.4,10.2,11,11.8],.8),a:o});
+    ia_note('区切りがちがっても、全体が15けたなら同じIMEI',640,668,860,GOLD,seg(u,12.8,13.6))}
+},'cool');
+cap(.4,8.2,'IMEIは15けた。型式のTAC、製造番号のSNR、検査のけたのCD。');cap(8.6,15.6,'古い資料はTAC6けたとFAC2けた。全体が15けたなら同じ番号だ。');ev(1.1,'tick');ev(3.7,'tick');ev(6.3,'tick');ev(12.9,'ding');
+
+// ===== 4 TAC と SNR を開ける（寄る） =====
+scene(18,'TACとSNR',TAG,(u,d,t)=>{K.bg('grid',t);
+  const e1=ease(seg(u,1,3)),e2=ease(seg(u,9.6,11.4)),e3=ease(seg(u,15.6,17.4));
+  const cx=640+(432-640)*e1+(836-432)*e2+(640-836)*e3,z=1+.6*e1+.1*e2-.7*e3;
+  const mk=(u>5.6&&u<9.4)?[0,1]:(u>=11.6&&u<15.6)?[8,9,10,11,12,13]:[];
+  K.cam(cx,330,z,()=>{K.digits(640,330,IA_IMEI,[{n:8,label:'TAC',sub:'型式割当コード',col:GOLD},{n:6,label:'SNR',sub:'製造番号',col:BLUE},{n:1,label:'CD',sub:'検査桁',col:RED}],{cell:52,gap:12,mark:mk,markCol:mk[0]===0?GOLD:BLUE})});
+  ia_head(u,'前の14けたを開ける');
+  const n1=seg(u,3.2,3.8)*(1-seg(u,5.6,6)),n2=seg(u,6,6.6)*(1-seg(u,9,9.4)),n3=seg(u,11.8,12.4)*(1-seg(u,15.4,15.8));
+  if(n1>0)ia_note('TAC：機種（型式・派生）ごとに割り当てられる',640,620,880,GOLD,n1);
+  if(n2>0){ia_note('はじめの2けたがRBI：TACを割り当てた機関を示す',640,620,880,GOLD,n2);K.callout(371,300,470,232,'RBI',GOLD,{a:n2,size:20})}
+  const f=seg(u,11,11.8)*(1-seg(u,15.4,15.8));
+  if(f>0){K.factory(1100,215,{s:.9,label:'製造者',a:f,t});K.link([[1050,270],[960,335]],BLUE,{k:seg(u,11.4,12.2),arrow:1,a:f});ia_note('SNR：同じTACの中で、製造者が個体ごとに付ける',640,620,900,BLUE,n3)}
+  ia_ex(seg(u,.8,1.4));
+},'cool');
+cap(.4,6,'前の8けたがTAC。機種ごとに割り当てる、型式の番号。');cap(6.4,11.6,'そのうち先頭2けたはRBI。割り当てた機関を示す。');cap(12,17.6,'後ろの6けたがSNR。製造者が、個体ごとに付ける。');ev(1.2,'whoosh');ev(6.2,'tick');ev(9.8,'whoosh');ev(12,'tick');
+
+// ===== 5 Luhn ①：偶数番目に印 → 2 倍 =====
+scene(16,'検査のけたを計算する ①',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  ia_head(u,'検査のけたを計算する');
+  const D=K.digits(640,275,IA_14,[{n:14,label:'',col:IA_C}],{cell:54,gap:12,k:seg(u,.5,2),mark:IA_EVEN.filter((_,j)=>u>4+j*.5)});
+  const p=seg(u,2.4,3.2);
+  for(let i=0;i<14;i++)txt(String(i+1),D.cx(i),222,18,DIM,{w:700,a:p});
+  txt('左から',215,222,17,DIM,{w:700,al:'right',a:p});
+  IA_EVEN.forEach((i,j)=>{const e=seg(u,4+j*.5,4.4+j*.5);txt('×2',D.cx(i),355,24,GOLD,{w:900,a:e})});
+  txt('2倍',215,440,18,GOLD,{w:800,al:'right',a:seg(u,8.6,9.2)});
+  IA_EVEN.forEach((i,j)=>{const t0=9+j*.6,e=seg(u,t0,t0+.5),v=IA_DBL[i];
+    line(D.cx(i),372,D.cx(i),414,GOLD,2.5,{a:e*.8});ia_cell(D.cx(i),440,50,46,String(v),v>9?RED:GOLD,e,{size:24})});
+  ia_note('左から偶数番目の7けたを、2倍した',640,560,760,IA_C,seg(u,13.6,14.4));
+  K.burst(D.cx(13),440,seg(u,12.8,13.6),RED,{r:44});
+  ia_ex(seg(u,.8,1.4));
+},'cool');
+cap(.4,3.8,'検査のけたは、前の14けたから計算する。');cap(4.2,8.6,'左から数えて偶数番目の7けたに、2倍の印をつける。');cap(9,15.6,'印をつけたけたを、1つずつ2倍していく。');ev(4,'tick');ev(5.5,'tick');ev(7,'tick');ev(9,'blip');ev(11,'blip');ev(13,'blip');
+
+// ===== 6 Luhn ②：10 以上は、けたの和 =====
+scene(16,'検査のけたを計算する ②',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  ia_head(u,'10以上は、けたの和');
+  const D=K.digits(640,215,IA_14,[{n:14,label:'',col:IA_C}],{cell:46,gap:12});
+  const X=i=>D.cx(i),yb=310,yc=440;
+  txt('数字',275,215,17,DIM,{w:700,al:'right'});txt('2倍した値',275,yb,17,GOLD,{w:800,al:'right'});txt('寄与値',275,yc+(0),17,IA_C,{w:800,al:'right',a:seg(u,7.6,8.2)});
+  IA_EVEN.forEach(i=>{const v=IA_DBL[i];ia_cell(X(i),yb,46,44,String(v),v>9?RED:GOLD,1,{size:22})});
+  // 12 の二つを順に
+  [7,13].forEach((i,j)=>{const t0=2.4+j*3.4,s=seg(u,t0,t0+.6)*(1-seg(u,t0+3,t0+3.4));
+    if(s>0){K.spot(X(i),yb,90,.72*s);ia_cell(X(i),yb,46,44,'12',RED,1,{size:22,fill:'rgba(40,12,16,.96)'});pill('12 → 1＋2＝3',X(i),yb+52,GOLD,{size:20,a:s})}});
+  // 寄与値の行（左から順に）
+  IA_CON.forEach((v,i)=>{const t0=8.2+i*.34,e=seg(u,t0,t0+.4),ch=IA_DBL[i]!==null&&IA_DBL[i]>9;
+    if(e>0){if(IA_DBL[i]!==null)line(X(i),yb+22,X(i),yc-24,rgba2(ch?RED:GOLD),2,{a:e*.6});
+      ia_cell(X(i),yc,46,48,String(v),ch?GOLD:IA_C,e,{size:24})}});
+  ia_note('2倍しなかったけたは、そのまま。これで14個の値がそろう',640,560,880,IA_C,seg(u,13.2,14));
+  ia_ex(seg(u,.8,1.4));
+},'cool');
+cap(.4,5.8,'2倍して10以上になったら、各けたを足す。12なら1＋2で3。');cap(6,8.2,'もう1つの12も同じ。');cap(8.4,15.6,'そのままのけたと合わせて、14個の値がそろった。');ev(2.5,'tick');ev(5.9,'tick');ev(8.3,'blip');ev(11,'blip');
+function rgba2(c){return c===RED?'rgba(240,117,106,.9)':'rgba(217,184,74,.9)'}
+
+// ===== 7 Luhn ③：合計 → CD =====
+scene(17,'検査のけたを計算する ③',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  ia_head(u,'足して、CD を出す');
+  const Xi=i=>ia_cx(i,46),yc=205,ys=268;
+  txt('値',262,yc,17,IA_C,{w:800,al:'right'});txt('合計',262,ys,17,GOLD,{w:800,al:'right',a:seg(u,1,1.6)});
+  IA_CON.forEach((v,i)=>{const t0=1.4+i*.34,e=seg(u,t0,t0+.35),hot=u>=t0&&u<t0+.45;
+    ia_cell(Xi(i),yc,46,46,String(v),hot?GOLD:IA_C,1,{size:24});
+    if(e>0)txt(String(IA_CUM[i]),Xi(i),ys,22,i===13?GOLD:INK,{w:i===13?900:700,a:e})});
+  K.burst(Xi(13),ys,seg(u,6,6.8),GOLD,{r:40});
+  const S=K.steps(640,395,1100,[{label:'合計',sub:'48'},{label:['10で割った','あまり'],sub:'8'},{label:'10 − 8',sub:'2'},{label:'CD',sub:'2'}],seg(u,7.2,12.4)*4,{t});
+  ia_note('CDを入れた15けたの合計は50。ちょうど10の倍数になる',640,508,900,GREEN,seg(u,14.2,15));
+  const D=K.digits(640,598,IA_IMEI,[{n:14,label:'TAC＋SNR',col:IA_C},{n:1,label:'CD',col:RED}],{cell:40,gap:14,k:seg(u,11.8,12.8)+seg(u,12.9,13.6),mark:u>13.2?[14]:[],markCol:RED});
+  K.burst(D.cx(14),598,seg(u,13.2,14),RED,{r:46});
+  ia_ex(seg(u,.8,1.4));
+},'bright');
+cap(.4,5.4,'14個の値を、左から順に足していく。');cap(5.8,10.2,'合計は48。10で割ったあまりは8。');cap(10.6,14.2,'10から8を引いて、CDは2。');cap(14.4,16.8,'検算も合う。');ev(2,'blip');ev(6,'ding');ev(8.8,'tick');ev(10.4,'tick');ev(12.4,'ok');ev(13.3,'ding');
+
+// ===== 8 落とし穴：打ちまちがいは見つかる。改ざんは防げない =====
+scene(14,'打ちまちがいを見つける',TAG,(u,d,t)=>{K.bg('grid',t);
+  ia_head(u,'入力をまちがえたら');
+  const W='001234561234662';                                      // SNR の 5 けた目を 5→6（13 けた目）
+  const D=K.digits(640,215,W,[{n:8,label:'TAC',col:GOLD},{n:6,label:'SNR',col:BLUE},{n:1,label:'CD',col:RED}],{cell:50,gap:14,k:seg(u,.4,1.6)*3,mark:u>2.4?[12]:[],markCol:RED});
+  K.callout(D.cx(12),170,D.cx(12)-200,125,'1けた打ちまちがえた',RED,{a:seg(u,2.4,3),size:19});
+  K.link([[640,316],[640,350]],GOLD,{k:seg(u,3.4,4.2),arrow:1,a:seg(u,3.4,3.8)});
+  K.node(640,392,280,70,'Luhn の計算',{icon:'gear',col:GOLD,a:seg(u,3.2,4),hit:seg(u,4.6,5.4)});
+  const r=seg(u,5.4,6.2);
+  K.link([[790,392],[850,392]],GOLD,{k:r,arrow:1,a:r});
+  txt('計算値',925,345,18,DIM,{w:700,a:r});ia_cell(925,392,90,56,'1',IA_C,r,{size:32});
+  txt('入力のCD',1115,345,18,DIM,{w:700,a:seg(u,6.2,6.8)});ia_cell(1115,392,90,56,'2',RED,seg(u,6.2,6.8),{size:32});
+  txt('≠',1020,392,44,RED,{w:900,a:seg(u,6.8,7.4)});
+  K.stamp('合わない',1020,478,RED,seg(u,7.4,8.2),{size:34});
+  ia_note('打ちまちがいは、検査のけたで気づける',640,590,820,IA_C,seg(u,8.6,9.4)*(1-seg(u,11,11.5)));
+  ia_note('ただし、改ざんや偽造は防げない',640,590,820,GOLD,seg(u,11.4,12.2));
+  ia_ex(seg(u,.8,1.4));
+},'tense');
+cap(.4,6.2,'SNRの1けたを、打ちまちがえたとする。計算値は1。入力のCDは2。');cap(6.6,10.4,'合わないので、まちがいに気づける。');cap(10.8,13.6,'ただし、改ざんや偽造は防げない。');ev(3.4,'tick');ev(5.4,'blip');ev(7.6,'no');ev(11.4,'tick');
+
+// ===== 9 ログの 0 の答え =====
+const IA_SQ=K.seq({x0:200,x1:1080,y0:92,y1:330,rowH:96,actors:[{id:'m',label:'移動機',icon:'tcu',col:IA_C},{id:'n',label:'網',icon:'server',col:BLUE}],
+  msgs:[{t:1,from:'m',to:'n',label:'IMEI（CDの位置は0）',note:'CDは、無線では送られない'}]});
+scene(15,'末尾の0の正体',TAG,(u,d,t)=>{K.bg('room',t,{dim:.3});
+  IA_SQ.draw(u,1,{});
+  const D=K.digits(640,470,'001234561234560',[{n:14,label:'先頭の14けた',col:IA_C},{n:1,label:'15けた目',sub:'予備の0',col:RED}],{cell:50,gap:16,k:seg(u,4.4,5.8)+seg(u,6,6.6),mark:u>7?[14]:[],markCol:RED});
+  ia_note('14けたから計算したCDは2。ログの0とは別',640,628,820,GOLD,seg(u,7.6,8.4)*(1-seg(u,10.6,11)));
+  ia_note('ログの0は、検査のけたではなく予備の桁。異常ではない',640,628,900,GREEN,seg(u,11,11.8));
+  K.burst(D.cx(14),470,seg(u,10.8,11.6),GREEN,{r:56});
+  ia_ex(seg(u,.8,1.4));
+},'warm');
+cap(.4,6.6,'移動機は、CDを無線で送らない。送るなら、CDの位置に0を入れる。');cap(7,11.4,'だから、15けた目が0でも、それだけでは異常ではない。');cap(11.5,14.8,'正しいかは、自分で計算して確かめる。');ev(1.6,'whoosh');ev(7.8,'tick');ev(11,'ok');
+
+// ===== 10 IMEISV =====
+scene(16,'IMEISVは16けた',TAG,(u,d,t)=>{K.bg('grid',t);
+  txt('IMEISV：検査のけたの代わりに、SVN',640,78,30,IA_C,{w:900,a:seg(u,0,.6)});
+  K.digits(640,175,IA_IMEI,[{n:8,label:'TAC',col:GOLD},{n:6,label:'SNR',col:BLUE},{n:1,label:'CD',sub:'IMEISVには無い',col:RED}],{cell:46,gap:14,k:3,drop:[14],dropK:seg(u,2.2,3.6)});
+  const D=K.digits(640,335,IA_IMEI.slice(0,14)+'00',[{n:8,label:'TAC',col:GOLD},{n:6,label:'SNR',col:BLUE},{n:2,label:'SVN',sub:'ソフト版番号',col:GREEN}],{cell:46,gap:14,k:ia_k(u,[4,4.8,5.6],.8),mask:[14,15],mark:u>6.6?[14,15]:[],markCol:GREEN});
+  K.burst(D.cx(15),335,seg(u,6.6,7.4),GREEN,{r:50});
+  const p=seg(u,7.4,8.2);ia_note('SVN 99は、将来用に予約されている',1000,510,440,GREEN,p);
+  K.console(60,470,680,210,['> AT+CGSN=1','→ IMEI（15けた）','> AT+CGSN=2','→ IMEISV（16けた）','> AT+CGSN=3','→ SVN（2けた）'],seg(u,9,13.4)*6,{title:'モジュールへの問い合わせ（ATコマンド）',t,size:19});
+  ia_note('全機種が対応しているとは限らない',1000,590,440,GOLD,seg(u,13.6,14.4));
+  ia_ex(seg(u,.8,1.4),'例（架空の値。SVNは伏せ字）',1090,692);
+},'cool');
+cap(.4,5.8,'IMEISVは16けた。CDが消えて、SVNがつく。');cap(6,8.6,'SVNは、ソフトウェアの版の番号。');cap(8.8,15,'モジュールには、ATコマンドで問い合わせて取り出す。');ev(2.4,'dn');ev(5.2,'tick');ev(6.8,'ding');
+
+// ===== 11 5G の PEI =====
+scene(16,'5GのPEI',TAG,(u,d,t)=>{K.bg('desk',t,{dim:.2});
+  const xa=300,xb=980,py=420;
+  txt('PEI：端末の識別子　／　SUPI：加入者の識別子',640,78,26,INK,{w:800,a:seg(u,0,.6)});
+  K.phone(xa,py,{s:1.3,label:'端末ア',a:seg(u,.2,.8)});K.phone(xb,py,{s:1.3,label:'端末イ',a:seg(u,.2,.8)});
+  // SIM の位置と、いま入っている SIM
+  const mv=ease(seg(u,5.2,7)),swap=seg(u,10.6,11.4);
+  const q=along([[xa,py],[640,py-170],[xb,py]],mv);
+  const s1x=mv<=0?xa:mv>=1?xb:q[0],s1y=mv<=0?py:mv>=1?py:q[1];
+  const s1a=1-seg(u,10,10.6);
+  if(u>=1)K.sim(s1x,s1y,{s:.55,a:seg(u,1,1.6)*s1a,on:1});
+  if(swap>0)K.sim(xb,py,{s:.55,a:swap,on:1,col:BLUE});
+  // 端末ごとの PEI（端末の札）
+  ia_chip(xa,300,'PEI：ア',GOLD,seg(u,1.6,2.4),180);ia_chip(xb,300,'PEI：イ',GOLD,seg(u,1.6,2.4),180);
+  // SUPI は SIM について行く
+  const sx=mv>0&&mv<1?q[0]:(mv>=1?xb:xa);
+  ia_chip(sx,py+150,'SUPI：①',GREEN,seg(u,2.4,3.2)*(1-seg(u,10,10.6)),180);
+  ia_chip(xb,py+150,'SUPI：②',BLUE,seg(u,10.8,11.6),180);
+  // 網に見える組み合わせ
+  const pa=seg(u,3.4,4.2);
+  txt('網に見える組み合わせ',640,128,19,DIM,{w:700,a:pa});
+  const peiV=u<7.4?'ア':'イ',supV=u<10.8?'①':'②';
+  ia_chip(500,178,'SUPI：'+supV,u<10.8?GREEN:BLUE,pa,200);ia_chip(780,178,'PEI：'+peiV,GOLD,pa,200);
+  const c1=seg(u,7.4,8.2)*(1-seg(u,10,10.4)),c2=seg(u,11.2,12);
+  if(c1>0){rr(780-110,178-30,220,60,14,{stroke:RED,lw:3.5,a:c1,glow:RED,blur:14});pill('PEIが変わった',780,232,RED,{size:19,a:c1});pill('SUPIは同じ',500,232,GREEN,{size:19,a:seg(u,8,8.6)*(1-seg(u,10,10.4))})}
+  if(c2>0){rr(500-110,178-30,220,60,14,{stroke:RED,lw:3.5,a:c2,glow:RED,blur:14});pill('SUPIが変わった',500,232,RED,{size:19,a:c2});pill('PEIは同じ',780,232,GREEN,{size:19,a:seg(u,11.8,12.4)})}
+  K.burst(780,178,seg(u,7.4,8.2),RED,{r:52});K.burst(500,178,seg(u,11.2,12),RED,{r:52});
+  pill('ア・イ・①・② は説明用の記号',640,690,DIM,{size:15,a:seg(u,.8,1.4),w:700});
+},'warm');
+cap(.4,6.2,'5Gでは、端末の識別子をPEIという。加入者のSUPIとは別だ。');cap(6.6,10.4,'SIMを別の端末へ移すと、PEIだけが変わる。');cap(10.8,15.4,'同じ端末でSIMを替えると、SUPIだけが変わる。');ev(2,'tick');ev(5.4,'whoosh');ev(7.5,'no');ev(10.8,'whoosh');ev(12,'no');
+
+// ===== 12 ほかの番号との役割のちがい =====
+scene(15,'番号の役割のちがい',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.1});
+  const rows=[['IMEI／IMEISV','端末・通信モジュール','製造者','モジュール交換で変わる'],['IMSI／SUPI','加入者','事業者','SIM交換で（通常）変わる'],['ICCID','SIM／eSIMプロファイル','SIMの発行者','SIM交換・切替で変わる'],['EID','eUICCチップ（32けた）','チップの製造者','チップごと交換で変わる'],['MSISDN','電話番号','事業者','運用次第'],['VIN','車両','車両メーカー','モジュール・SIMでは変わらない']];
+  const r=u<11.5?Math.min(5,Math.floor((u-5.2)/1.1)):0;
+  K.table(100,110,{cols:[{label:'番号',w:210,mono:true},{label:'識別する対象',w:290},{label:'採番する側',w:200},{label:'変わるのは',w:360}],rows,k:seg(u,.5,4.6)*6,rowH:62,hdrH:48,size:21,col:IA_C,hl:u>=5.2?[[r,-1,u>=11.5?GOLD:IA_C]]:[]});
+  pill('この作品の主役は、一番上のIMEI',640,590,GOLD,{size:22,a:seg(u,11.8,12.6)});
+  ia_note('どれも別の物。混ぜない',640,650,520,IA_C,seg(u,13,13.8));
+},'cool');
+cap(.4,5.4,'IMEIは端末、IMSIは加入者、ICCIDはSIMの番号。');cap(5.6,11.4,'EIDはeSIMのチップ、MSISDNは電話番号、VINは車両の番号。');cap(11.8,14.6,'どれも別の物。混ぜない。');ev(1,'tick');ev(5.4,'tick');ev(11.8,'ding');
+
+// ===== 13 まとめ =====
+scene(9,'まとめ',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.2});
+  K.recap(u,['IMEIは15けた：TAC＋SNR＋CD','IMEISVは16けた：CDの代わりにSVN','CDはLuhnで計算。無線では送られない','PEIは端末の識別子。SUPIとは別'],{col:IA_C,t0:.6,step:1.5});
+},'bright');
+cap(.3,5.2,'IMEIはTAC・SNR・CD。IMEISVはSVNつき。');cap(5.4,8.9,'CDはLuhnで計算。PEIは端末の識別子。');
+
+// ===== 14 しめ =====
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'IMEIは、端末の番号。','IMEIの解剖学'),'bright');
+cap(.8,6.5,'番号の意味が分かれば、ログの0も怖くない。');ev(2,'big');
+
+});
+film({"slug": "tac-ledger", "short": "TACと機器台帳", "sub": "型式を読む、交換で変わるもの", "say": [["IMEISV", "アイエムイーアイエスブイ"], ["MSISDN", "エムエスアイエスディーエヌ"], ["PTCRB", "ピーティーシーアールビー"], ["ICCID", "アイシーシーアイディー"], ["IMEI", "アイエムイーアイ"], ["IMSI", "アイエムエスアイ"], ["GSMA", "ジーエスエムエー"], ["GCF", "ジーシーエフ"], ["TAC", "タック"], ["RBI", "アールビーアイ"], ["SNR", "エスエヌアール"], ["VIN", "ヴィン"], ["EID", "イーアイディー"], ["FW", "ファームウェア"], ["CD", "シーディー"]]},function(){
+// TACと機器台帳 — 型式を読む、交換で変わるもの（sdv-dojo 第54章）
+const TAG=['TAC LEDGER','#5CC3C7'];
+const TL_C='#5CC3C7';
+// 本文の架空例（教材用の架空値）
+const TL_IMEI='001234561234562';
+// 各けたのまとまりを、指定の秒から順に出すための k（K.digits 用）
+function tl_k(u,ts,d=1.3){let k=0;ts.forEach(t0=>{k+=seg(u,t0,t0+d)});return k}
+// 最後に過ぎた時刻の番号（-1 なら、まだ）
+function tl_idx(u,ts){let n=-1;ts.forEach((t0,i)=>{if(u>=t0)n=i});return n}
+// 説明の帯
+function tl_note(s,px,py,w,col,a=1,size=21){rr(px-w/2,py-26,w,52,12,{fill:'rgba(8,16,30,.94)',stroke:col,lw:2.5,a,glow:col,blur:10});K.fit(s,px,py+1,w-36,size,INK,{w:700,a})}
+// 番号の名札（等幅）
+function tl_chip(px,py,s,col,a=1,w=190){rr(px-w/2,py-20,w,40,10,{fill:'rgba(8,16,30,.95)',stroke:col,lw:2.5,a,glow:col,blur:8});K.mtxt(s,px,py+1,19,col,{a})}
+// 右下の小さな注記
+function tl_ex(s,a=1){txt(s,1240,692,15,DIM,{w:600,al:'right',a})}
+
+// ===== 1 題 =====
+scene(6,'',TAG,(u,d,t)=>{K.bg('grid',t);const a=seg(u,.4,1.2);
+  title('TACと機器台帳','型式を読む、交換で変わるもの',a,{y:200,size:84});
+  const p=[[480,500],[800,500]];
+  K.tcu(340,490,{s:1.3,a:seg(u,.8,1.6),label:'通信モジュール'});K.db(940,490,{s:1.3,a:seg(u,1,1.8),label:'機器台帳'});
+  const e=seg(u,1.6,2.6);K.link(p,TL_C,{k:e,arrow:1,a:e});if(u>2.6)K.flowDots(p,t,TL_C,{n:3,a:seg(u,2.6,3)});
+  tl_chip(640,440,'00123456',TL_C,seg(u,2,2.8),180);
+},'bright');
+cap(1,5.6,'車の通信機の番号を、台帳でどう結ぶか。');ev(.8,'ding');ev(2.2,'tick');
+
+// ===== 2 つかみ：修理のあとの警告 =====
+scene(13,'修理のあとで',TAG,(u,d,t)=>{K.bg('night',t,{dim:.2});
+  const a=seg(u,.2,.9);
+  car(250,430,{a});
+  pill('VIN：車両A（例）',250,262,TL_C,{size:20,a});
+  const oldA=seg(u,.6,1.2)*(1-seg(u,3.4,4.2)),newA=seg(u,4.2,5);
+  K.link([[420,390],[590,390]],DIM,{dim:1,a:a});
+  K.tcu(690,390,{s:1.3,a:oldA,label:'旧モジュール'});K.tcu(690,390,{s:1.3,a:newA,label:'新モジュール'});
+  K.burst(690,390,seg(u,4.4,5.2),GREEN,{r:70});
+  const w=seg(u,1.6,2.2)*(1-seg(u,5.4,6));
+  if(w>0)K.wrench(690,230+Math.sin(t*5)*6,{s:1.1,a:w});
+  if(w>0)pill('修理：モジュールを交換',690,160,GOLD,{size:19,a:w});
+  const b=seg(u,6.4,7);
+  K.bell(1060,380,{s:1.4,col:RED,a:b,ring:seg(u,6.6,7.4),t});
+  pill('他機器で使用された',1060,490,RED,{size:19,a:seg(u,7,7.6)});
+  const f=seg(u,9.6,10.4);if(f>0){rr(310,580,660,70,35,{fill:'rgba(6,12,24,.95)',stroke:GOLD,lw:3,a:f,glow:GOLD,blur:20});txt('車は同じ。なのに、警告。',640,616,30,GOLD,{w:900,a:f})}
+  tl_ex('架空の1件の例',seg(u,7,7.6));
+},'warm');
+cap(.5,6,'車を修理して、通信モジュールを交換した。');cap(6.2,12.6,'すると、「他機器で使用された」と警告が出た。');ev(4.4,'ok');ev(6.6,'alarm');ev(9.8,'tick');
+
+// ===== 3 TAC を読む =====
+scene(15,'TACは型式の番号',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.2});
+  const T=[.8,2.8,4.8,6.2];
+  const D=K.digits(640,215,TL_IMEI,[{n:2,label:'RBI',sub:'割当の団体',col:GOLD},{n:6,label:'TACの続き',sub:'型式を表す',col:TL_C},{n:6,label:'SNR',sub:'個体の番号',col:BLUE},{n:1,label:'CD',sub:'SNRの情報を含む',col:RED}],{cell:50,gap:14,k:tl_k(u,T)});
+  pill('例（教材用の架空値）',170,120,DIM,{size:17,a:seg(u,.3,.9)});
+  const b=seg(u,8,8.8);
+  if(b>0){const x0=D.cx(0)-26,x1=D.cx(7)+26;rr(x0,215-34,x1-x0,68,12,{stroke:TL_C,lw:3.5,a:b,glow:TL_C,blur:14});pill('先頭8けた＝TAC',(x0+x1)/2,120,TL_C,{size:22,a:b,w:900})}
+  // 割り当ての鎖
+  const e=[seg(u,9.6,10.4),seg(u,10.8,11.6),seg(u,12,12.8)];
+  K.node(230,500,300,78,'GSMA',{icon:'globe',col:GOLD,sub:'TAC全体を管理',a:e[0]});
+  K.node(640,500,300,78,'認証機関・団体',{icon:'office',col:TL_C,sub:'Reporting Body',a:e[1]});
+  K.node(1050,500,300,78,'機種ごと',{icon:'tcu',col:BLUE,sub:'型式・派生の単位',a:e[2]});
+  K.link([[380,500],[490,500]],GOLD,{k:e[1],arrow:1,a:e[1]});K.link([[790,500],[900,500]],TL_C,{k:e[2],arrow:1,a:e[2]});
+  pill('を通じて',435,462,GOLD,{size:16,a:e[1]});pill('割り当てる',845,462,TL_C,{size:16,a:e[2]});
+},'cool');
+cap(.4,5.2,'IMEIの先頭8けたが、TAC。型式の番号だ。');cap(5.4,9.4,'先頭2桁のRBIは、割り当てた団体を示す。');cap(9.6,14.8,'GSMAが全体を管理し、団体を通じて機種ごとに割り当てる。');ev(.9,'tick');ev(2.9,'tick');ev(4.9,'tick');ev(8.1,'ding');
+
+// ===== 4 同じTAC＝同じ型式 =====
+scene(13,'同じTACは同じ型式',TAG,(u,d,t)=>{K.bg('grid',t);
+  const z=seg(u,8.4,9);
+  K.zone(50,110,660,400,'同じTACの機器',z>0?RED:TL_C,{a:seg(u,.2,.8)});
+  [['個体A',190],['個体B',380],['個体C',570]].forEach((n,i)=>{const e=seg(u,.6+i*.4,1.4+i*.4);
+    tl_chip(n[1],215,'00123456',TL_C,e,170);
+    K.tcu(n[1],330,{s:1.15,a:e,label:n[0],sub:'SNRは別'});
+    if(z>0)K.warn(n[1]+52,276,{s:.55,a:z});
+  });
+  const e1=seg(u,3.4,4.2);
+  K.link([[710,300],[830,300]],TL_C,{dim:1,a:e1});pill('TACで引く',770,264,TL_C,{size:16,a:e1});
+  K.db(930,300,{s:1.2,a:e1,label:'IMEIのDB',sub:'GSMAが管理'});
+  const e2=seg(u,5,5.8);
+  if(e2>0){rr(800,420,260,130,14,{fill:'rgba(8,16,30,.94)',stroke:TL_C,lw:2.5,a:e2,glow:TL_C,blur:10});['機種名','製造者','対応するバンド'].forEach((s,i)=>txt(s,930,452+i*38,20,INK,{w:700,a:e2}))}
+  txt('利用条件は、提供元の規約による',930,590,16,DIM,{w:600,a:e2});
+  const f=seg(u,9.4,10.2);if(f>0){rr(80,560,600,70,35,{fill:'rgba(6,12,24,.95)',stroke:RED,lw:3,a:f,glow:RED,blur:20});txt('TAC単位でまとめると、機種の不具合が見える',380,596,24,INK,{w:800,a:f})}
+  tl_ex('架空の1件の例',seg(u,8.4,9));
+},'tense');
+cap(.4,4.8,'同じTACの機器は、同じ型式。個体はSNRで見分ける。');cap(5,8.6,'TACから、機種名や製造者などが引ける。');cap(8.8,12.8,'障害は、TAC単位でまとめると見つけやすい。');ev(1.5,'tick');ev(5,'ping');ev(8.5,'alarm');
+
+// ===== 5 IMEIは、モジュールの番号 =====
+scene(14,'IMEIはモジュールの番号',TAG,(u,d,t)=>{K.bg('night',t,{dim:.25,ground:false});
+  const a=seg(u,.2,.9);
+  car(250,350,{a});
+  const vs=seg(u,7,7.8);
+  pill(vs>0.5?'VIN：同じ':'VIN：車両そのもの',250,170,vs>0.5?GREEN:GOLD,{size:20,a});if(vs>0.5)check(385,170,24,GREEN,vs);
+  const oldA=seg(u,.6,1.2)*(1-seg(u,5.4,6.2)),newA=seg(u,6.2,7);
+  K.link([[420,310],[570,260]],DIM,{dim:1,a});
+  K.tcu(700,250,{s:1.2,a:oldA,label:'モジュール①'});K.tcu(700,250,{s:1.2,a:newA,label:'モジュール②'});
+  K.burst(700,250,seg(u,6.4,7.2),GREEN,{r:70});
+  const ic=seg(u,2.2,3);
+  tl_chip(940,230,'IMEI',TL_C,ic,150);txt('モジュールの番号',940,274,18,INK,{w:700,a:ic});
+  K.link([[780,250],[860,230]],TL_C,{dim:1,a:ic});
+  const v=seg(u,7,7.8);
+  if(v>0){pill('IMEI：変わる',940,330,GOLD,{size:19,a:v});}
+  const c1=seg(u,9.4,10.2),c2=seg(u,11,11.8);
+  if(c1>0){rr(60,440,570,150,16,{fill:'rgba(8,16,30,.94)',stroke:GREEN,lw:3,a:c1,glow:GREEN,blur:14});check(110,500,28,GREEN,c1);txt('VINを軸にする',365,480,26,GREEN,{w:900,a:c1});txt('旧モジュールの履歴を引き継げる',365,530,20,INK,{w:700,a:c1})}
+  if(c2>0){rr(650,440,570,150,16,{fill:'rgba(8,16,30,.94)',stroke:RED,lw:3,a:c2,glow:RED,blur:14});K.cross(700,500,28,RED,c2);txt('IMEIをVINの代わりにする',945,480,26,RED,{w:900,a:c2});txt('修理や部品交換で、履歴が途切れる',945,530,20,INK,{w:700,a:c2})}
+},'cool');
+cap(.4,5,'車のIMEIは、機器本体ではなく、載せたモジュールの番号。');cap(5.2,9.4,'モジュールを替えれば、車が同じでもIMEIは変わる。');cap(9.6,13.6,'IMEIをVINの代わりにすると、履歴が途切れる。');ev(2.3,'tick');ev(6.4,'ok');ev(9.5,'ok');ev(11.1,'no');
+
+// ===== 6 機器台帳：履歴で持つ =====
+const TL_COLS=[{label:'VIN',w:120,mono:true},{label:'IMEI',w:200,mono:true},{label:'ICCID',w:120,mono:true},{label:'IMSI',w:120,mono:true},{label:'MSISDN',w:140,mono:true},{label:'開始',w:140,al:'c'},{label:'終了',w:140,al:'c'}];
+scene(15,'機器台帳',TAG,(u,d,t)=>{K.bg('desk',t,{dim:.3});
+  const T=K.table(165,230,{cols:TL_COLS,rows:[['車両A','モジュール①','SIM①','加入者①','電話番号①','導入の日','—']],k:seg(u,1.2,2.2),rowH:60,size:19,col:TL_C});
+  const e1=seg(u,2.6,3.4),e2=seg(u,4.6,5.4);
+  const xa=T.colX(0)-6,xb=T.colX(4)+T.colW(4)+6,xc=T.colX(5)-6,xd=T.colX(6)+T.colW(6)+6;
+  if(e1>0){line(xa,205,xb,205,TL_C,3,{a:e1});line(xa,205,xa,215,TL_C,3,{a:e1});line(xb,205,xb,215,TL_C,3,{a:e1});pill('五つの番号を結ぶ',(xa+xb)/2,172,TL_C,{size:21,a:e1})}
+  if(e2>0){line(xc,205,xd,205,GOLD,3,{a:e2});line(xc,205,xc,215,GOLD,3,{a:e2});line(xd,205,xd,215,GOLD,3,{a:e2});pill('有効期間',(xc+xd)/2,172,GOLD,{size:21,a:e2})}
+  const g=seg(u,6.6,7.4);
+  if(g>0){txt('1行は、上書きする「いまの対応」ではなく、',640,390,22,INK,{w:700,a:g});txt('開始と終了のある、履歴の1行。',640,426,26,GOLD,{w:900,a:g})}
+  const q=seg(u,9.4,10.2);
+  if(q>0){K.clock(250,570,{s:1.2,a:q,h:10.5});rr(380,525,640,90,16,{fill:'rgba(8,16,30,.95)',stroke:GREEN,lw:3,a:q,glow:GREEN,blur:14});txt('その日、その車両は',700,555,22,INK,{w:700,a:q});txt('どのIMEIと、どのSIMだったか？',700,591,24,GREEN,{w:900,a:q})}
+  tl_ex('表の値は説明用の記号',seg(u,1.2,2));
+},'warm');
+cap(.4,5.8,'台帳は、VIN、IMEI、ICCID、IMSI、MSISDNを結ぶ。');cap(6,10.4,'現在の対応を上書きせず、有効期間つきの履歴にする。');cap(10.6,14.6,'後から、その日の対応を再現できるからだ。');ev(1.3,'tick');ev(2.7,'tick');ev(4.7,'tick');ev(9.6,'ding');
+
+// ===== 7 交換の日：台帳が書きかわる =====
+scene(16,'交換の日の台帳',TAG,(u,d,t)=>{K.bg('desk',t,{dim:.3});
+  const cl=u>=3.4,two=seg(u,3.4,4.4);
+  const hl=u>=6?[[1,0,GREEN],[1,1,GOLD],[1,2,GREEN],[1,3,GREEN],[1,4,GREEN]]:[];
+  const rows=[['車両A','モジュール①','SIM①','加入者①','電話番号①','導入の日',cl?{s:'交換の日',col:GOLD}:'—'],['車両A','モジュール②','SIM①','加入者①','電話番号①','交換の日','—']];
+  const T=K.table(165,170,{cols:TL_COLS,rows,k:1+two,rowH:64,size:19,col:TL_C,hl});
+  tl_ex('表の値は説明用の記号',1);
+  const n1=seg(u,1.6,2.4)*(1-seg(u,3.4,4));if(n1>0)tl_note('いまの対応（1行目）',640,430,420,TL_C,n1);
+  const n2=seg(u,3.4,4.2)*(1-seg(u,5.4,6));if(n2>0)tl_note('旧い行を閉じて、新しい行を開く',640,430,520,GOLD,n2);
+  const rp=seg(u,10.6,11.2);
+  if(rp>0){pill('退役',T.colX(1)+T.colW(1)-30,T.rowY(0),DIM,{size:14,a:rp})}
+  const sp=seg(u,6.2,6.8)*(1-seg(u,10.2,10.8));
+  if(sp>0){K.spot(T.colX(1)+T.colW(1)/2,T.rowY(1),150,.7*sp);pill('ここだけ変わる',T.colX(1)+T.colW(1)/2,T.rowY(1)+58,GOLD,{size:20,a:sp,w:900})}
+  const lg=seg(u,10.8,11.6);
+  if(lg>0){circ(300,470,10,GOLD,{a:lg});txt('変わる',335,470,20,INK,{w:700,al:'left',a:lg});circ(470,470,10,GREEN,{a:lg});txt('同じ',505,470,20,INK,{w:700,al:'left',a:lg});
+    tl_note('ICCID・IMSI・MSISDNの対応は、新しいIMEIへ付け替える',640,570,900,GREEN,seg(u,11.6,12.4),21);txt('値そのものは同じ',640,624,19,DIM,{w:600,a:seg(u,12.4,13)})}
+},'cool');
+cap(.4,4.6,'交換の日に、旧い行を閉じて、新しい行を開く。');cap(4.8,10.4,'変わるのはIMEI。VINと、SIMの番号は同じまま。');cap(10.6,15.6,'旧いIMEIは「退役」として、履歴に残る。');ev(3.5,'tick');ev(4.5,'whoosh');ev(6.4,'ping');
+
+// ===== 8 どの欄が変わるか =====
+const TL_IDS=['VIN','IMEI','IMEISV','EID','ICCID','IMSI','MSISDN'];
+const TL_OPS=['モジュール交換（SIM／eUICCを移す）','モジュール交換（一体型eUICC）','SIM交換（モジュールは同じ）','eSIMプロファイル切替','FW更新'];
+// c=変わる s=同じ q=要確認
+const TL_M=['sccssss','scccccq','sssqccq','ssssccq','ssqssss'];
+const TL_SYM={c:['▲','変わる',GOLD],s:['●','同じ',GREEN],q:['？','要確認',BLUE]};
+const TL_R=[1,5.6,10.4,12.2,14.8];
+scene(19,'どの欄が変わるか',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.1});
+  const X0=70,LW=300,CW=110,YH=165,Y0=205,RH=76;
+  txt('操作のあとで、どの欄が変わるか',70,100,28,TL_C,{w:900,al:'left',a:seg(u,.2,.8)});
+  rr(X0-10,YH-26,LW+CW*7+20,RH*5+66,16,{fill:'rgba(8,16,30,.78)',stroke:TL_C,lw:2,a:seg(u,.2,.8)});
+  TL_IDS.forEach((s,i)=>txt(s,X0+LW+CW*i+CW/2,YH,18,TL_C,{w:900,a:seg(u,.4,1)}));
+  const cur=tl_idx(u,TL_R);
+  TL_OPS.forEach((o,r)=>{const e=seg(u,TL_R[r],TL_R[r]+.6);if(e<=0)return;const py=Y0+r*RH+RH/2,act=cur===r,al=act?1:.5;
+    if(act)rr(X0,py-RH/2+4,LW+CW*7,RH-8,12,{fill:'rgba(92,195,199,.10)',stroke:TL_C,lw:2.5,a:e,glow:TL_C,blur:10});
+    K.fit(o,X0+16,py,LW-30,19,INK,{w:700,al:'left',a:e*al,min:15});
+    TL_M[r].split('').forEach((c,i)=>{const sy=TL_SYM[c],px=X0+LW+CW*i+CW/2,pop=seg(u,TL_R[r]+.3+i*.07,TL_R[r]+.7+i*.07);
+      txt(sy[0],px,py-9,26+6*(1-pop),sy[2],{w:900,a:pop*al});txt(sy[1],px,py+19,15,sy[2],{w:700,a:pop*al})});
+  });
+  const L=seg(u,1.2,1.8);
+  txt('？ 要確認：契約・事業者・製造者の運用で分かれる',640,640,19,INK,{w:700,a:L});
+  const fw=seg(u,16,16.8);
+  if(fw>0){const px=X0+LW+CW*1,y0=Y0+2*RH+8,y1=Y0+5*RH-8;rr(px+6,y0,CW-12,y1-y0,12,{stroke:GREEN,lw:3.5,a:fw,glow:GREEN,blur:14});
+    pill('IMEIは、変わってはならない',930,100,GREEN,{size:21,a:fw,w:900})}
+  tl_ex('「変わる」のIMSIは、通常は新しい加入情報になるという一般則',seg(u,5,5.8));
+},'cool');
+cap(.4,5.4,'まず、SIMを移す交換。変わるのはIMEIとIMEISV。');cap(5.6,10.2,'一体型なら、EID・ICCID・IMSIも変わる。');cap(10.4,14.8,'SIM交換やプロファイル切替では、IMEIは同じ。');cap(15,19,'FW更新でも、IMEIは変わってはならない。');ev(1.3,'tick');ev(5.7,'tick');ev(10.5,'tick');ev(12.3,'tick');ev(14.9,'tick');ev(16.2,'ok');
+
+// ===== 9 IMEIロック =====
+scene(17,'IMEIロック',TAG,(u,d,t)=>{K.bg('room',t,{dim:.35});
+  const a=seg(u,.2,.9);
+  const bad=seg(u,6.4,7)*(1-seg(u,10.2,10.8)),good=seg(u,10.6,11.4);
+  const oldA=1-seg(u,5.6,6.2),newA=seg(u,6.2,7);
+  K.node(640,150,380,78,'ロックの台帳',{icon:'db',col:GOLD,sub:'回線管理の機能',a:seg(u,1.4,2.2),led:good>0?GREEN:(bad>0?RED:GOLD)});
+  const pr=seg(u,2.4,3.2);
+  if(pr>0){const s=good>0?'SIM① ＝ モジュール②':'SIM① ＝ モジュール①';pill(s,640,250,good>0?GREEN:GOLD,{size:22,a:pr,w:900})}
+  const nt=seg(u,3.4,4.2)*(1-seg(u,5.6,6.2));if(nt>0)tl_note('最初に使われたIMEIを記録、または事前に登録',640,340,640,GOLD,nt,20);
+  K.sim(330,470,{s:1.1,a,on:1,label:'SIM①'});
+  K.tcu(760,470,{s:1.2,a:oldA*a,label:'モジュール①'});K.tcu(760,470,{s:1.2,a:newA,label:'モジュール②'});
+  const lc=bad>0?RED:(good>0?GREEN:GOLD);
+  K.link([[400,470],[690,470]],lc,{dim:bad>0?1:0,lw:3,a:a});
+  lockIcon(545,470,34,lc,a);
+  if(bad>0)K.cross(545,430,22,RED,bad);
+  if(good>0){check(545,420,26,GREEN,good);K.burst(545,470,seg(u,10.8,11.6),GREEN,{r:60})}
+  K.burst(760,470,seg(u,6.4,7.2),GOLD,{r:70});
+  K.bell(1060,450,{s:1.3,col:RED,a:bad,ring:bad,t});
+  pill('不一致',1060,540,RED,{size:20,a:bad});
+  const f=seg(u,7.6,8.4)*(1-seg(u,10.2,10.8));if(f>0)tl_note('正規の交換でも、不一致として出る',640,620,640,RED,f,21);
+  const g=seg(u,11.6,12.4);if(g>0)tl_note('手順に「ロックの付け替え」を入れる',640,620,640,GREEN,g*(1-seg(u,13.8,14.4)),21);
+  const h=seg(u,14,14.8);if(h>0)tl_note('IMEIは書き換えられる場合も。万能ではなく、手掛かり',640,620,820,GOLD,h,21);
+},'tense');
+cap(.4,5,'SIMとIMEIの組を固定する、IMEIロックがある。');cap(5.2,9.4,'IMEIが違うと、SIMの抜き取りを疑って検知する。');cap(9.6,13,'正規の交換でも出る。付け替えが要る。');cap(13.2,16.9,'ただし万能ではなく、気づくための手掛かり。');ev(2.5,'tick');ev(6.4,'alarm');ev(10.8,'ok');ev(14,'tick');
+
+// ===== 10 ログ共有のマスキング =====
+scene(13,'ログ共有のマスキング',TAG,(u,d,t)=>{K.bg('paper',t,{dim:.25});
+  const z=ease(seg(u,6.6,7.8))*(1-ease(seg(u,11,12)));
+  K.camTo(z,[640,360,1],[640,440,1.4],()=>{
+    K.digits(640,215,TL_IMEI,[{n:8,label:'TAC',sub:'型式',col:TL_C},{n:6,label:'SNR',sub:'個体',col:BLUE},{n:1,label:'CD',col:RED}],{cell:50,gap:16,k:tl_k(u,[.6,1.6,2.4],1),a:1-z});
+    const m=seg(u,4,5);
+    const D2=K.digits(640,470,TL_IMEI,[{n:8,label:'TAC',sub:'残す',col:GREEN},{n:6,label:'SNR',sub:'伏せる',col:RED},{n:1,label:'CD',sub:'伏せる',col:RED}],{cell:50,gap:16,k:3*seg(u,3.4,4.4),mask:u>=5?[8,9,10,11,12,13,14]:[]});
+  });
+  txt('元のIMEI（教材用の架空値）',640,120,22,INK,{w:700,a:seg(u,.3,.9)*(1-z)});
+  const s=seg(u,3,3.8);
+  K.shield(120,350,{s:.8,a:s*(1-z),mark:'lock',col:GREEN,label:'マスキング'});
+  txt('社外へ共有するログ',640,360,22,GREEN,{w:900,a:s*(1-z)});
+  const f=seg(u,8.2,9);if(f>0)K.mtxt('00123456-******-*',640,640,32,GOLD,{a:f*(1-seg(u,11,11.6)),glow:GOLD,blur:12});
+  const g=seg(u,9.2,10)*(1-seg(u,11,11.6));if(g>0)txt('（TACのみ残す）',640,680,18,DIM,{w:600,a:g});
+  const h=seg(u,11.6,12.4);if(h>0)tl_note('TACが残れば、機種の切り分けはできる',640,620,760,GREEN,h);
+},'cool');
+cap(.4,4.8,'ログを社外に共有するときは、IMEIをマスキングする。');cap(5,9,'TACは残して、SNRを伏せる。CDもいっしょに。');cap(9.2,12.8,'TACが残れば、機種の切り分けはできる。');ev(.7,'tick');ev(4.4,'whoosh');ev(8.4,'ding');
+
+// ===== 11 実務例：警告の判断 =====
+const TL_TR=K.tree({nodes:[{id:'q',kind:'q',label:['警告の日に','IMEIが変わった？'],x:640,y:170,w:320,col:GOLD},
+  {id:'a1',kind:'a',label:'付け替え漏れ',sub:'正規の交換だった',x:300,y:420,col:GREEN,w:320},{id:'a2',kind:'a',label:'SIMの移動を疑う',sub:'他の機器に入った？',x:980,y:420,col:RED,w:320}],
+  edges:[{from:'q',to:'a1',label:'はい'},{from:'q',to:'a2',label:'いいえ'}]});
+scene(14,'実務例：警告の判断',TAG,(u,d,t)=>{K.bg('desk',t,{dim:.3});
+  K.doc(120,150,{s:.8,a:seg(u,.2,.8),label:'台帳の履歴',lines:3});
+  const w=u>=9.4?['q','a2']:(u>=5.4?['q','a1']:['q']);
+  TL_TR.draw(u,1,{path:w,k:1});
+  K.burst(300,420,seg(u,5.6,6.4),GREEN,{r:70});K.burst(980,420,seg(u,9.6,10.4),RED,{r:70});
+  const f=seg(u,11.4,12.2);if(f>0){rr(240,580,800,64,32,{fill:'rgba(6,12,24,.95)',stroke:GREEN,lw:3,a:f,glow:GREEN,blur:18});txt('履歴つきの台帳なら、数分で判断できる',640,613,26,GREEN,{w:900,a:f})}
+  tl_ex('架空の1件の例',seg(u,5.4,6));
+},'tense');
+cap(.4,5,'警告が出たら、台帳の履歴を開く。');cap(5.2,9.8,'警告の日にIMEIが新しくなっていれば、付け替え漏れ。');cap(10,13.8,'切り替わっていなければ、SIMの移動を疑う。');ev(1,'tick');ev(5.6,'ok');ev(9.6,'no');ev(11.5,'ding');
+
+// ===== 12 認証と量産準備 =====
+scene(13,'認証とTACの確認',TAG,(u,d,t)=>{K.bg('factory',t,{dim:.35});
+  K.steps(640,200,1100,[{label:'型式の確定'},{label:'認証',sub:'GCF・PTCRBなど'},{label:'TACの取得'},{label:'量産'}],seg(u,.8,5)*4,{t});
+  const p=seg(u,5.4,6.2);if(p>0)pill('必要な認証・順序・期間は、枠組み・地域・事業者で違う',640,320,DIM,{size:18,a:p});
+  const e=seg(u,7.4,8.2);
+  K.tcu(260,500,{s:1.2,a:e,label:'モジュール'});tl_chip(260,430,'TAC',TL_C,e,110);
+  K.node(920,500,320,80,'許可対象',{icon:'shield',col:GREEN,sub:'事業者側の扱い',a:e});
+  K.link([[360,500],[740,500]],TL_C,{dim:1,a:e});pill('入っている？',550,466,GOLD,{size:19,a:e});
+  const c=seg(u,9.6,10.4);if(c>0){check(550,535,34,GREEN,c);K.burst(550,535,seg(u,9.8,10.6),GREEN,{r:60});pill('量産の前に確認',550,590,GREEN,{size:19,a:c})}
+},'cool');
+cap(.4,5,'型式の確定、認証、TACの取得、そして量産の順。');cap(5.2,9.2,'GCFやPTCRBなどの認証。期間は枠組みで違う。');cap(9.4,12.9,'量産の前に、TACが許可対象か確かめる。');ev(1.5,'tick');ev(3,'tick');ev(4.5,'tick');ev(9.8,'ok');
+
+// ===== 13 まとめ =====
+scene(9,'まとめ',TAG,(u,d,t)=>{K.bg('grid',t,{dim:.2});
+  K.recap(u,['同じTACは、同じ型式','IMEIは、モジュールの番号','台帳は、交換のたびに行を閉じて開く','ロックは付け替え。ログはSNRを伏せる'],{col:TL_C,t0:.8,step:1.6});
+},'bright');
+cap(.4,5.2,'同じTACは同じ型式。IMEIはモジュールの番号。');cap(5.4,8.9,'台帳は履歴で持つ。ロックは付け替える。');
+
+// ===== 14 しめ =====
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'番号は台帳で結び、履歴で残す。','TACと機器台帳'),'bright');
+cap(.8,6.5,'番号は台帳で結んで、履歴で残す。');ev(2,'big');
+
+});
+film({"slug": "imei-network", "short": "IMEIとネットワーク", "sub": "網が尋ね、EIRに照会する", "say": [["N5g-eir_EquipmentIdentityCheck", "エヌ ファイブジー イーアイアール イクイップメント アイデンティティ チェック"], ["ME-Identity-Check-Request", "エムイー アイデンティティ チェック リクエスト"], ["ME-Identity-Check-Answer", "エムイー アイデンティティ チェック アンサー"], ["Security Mode Complete", "セキュリティ モード コンプリート"], ["Security Mode Command", "セキュリティ モード コマンド"], ["Registration Request", "レジストレーション リクエスト"], ["Terminal-Information", "ターミナル インフォメーション"], ["Identity Response", "アイデンティティ レスポンス"], ["Identity Request", "アイデンティティ リクエスト"], ["Equipment-Status", "イクイップメント ステータス"], ["Context Release", "コンテキスト リリース"], ["Attach Request", "アタッチ リクエスト"], ["Attach Reject", "アタッチ リジェクト"], ["BLACKLISTED", "ブラックリステッド"], ["TS 22.016", "ティーエス ニジュウニ ゼロイチロク"], ["Release", "リリース"], ["5G-EIR", "ファイブジー イーアイアール"], ["IMEISV", "アイエムイーアイエスブイ"], ["Attach", "アタッチ"], ["IMEI", "アイエムイーアイ"], ["SUCI", "スーシ"], ["IMSI", "アイエムエスアイ"], ["PEI", "ペイ"], ["EIR", "イーアイアール"], ["ECR", "イーシーアール"], ["ECA", "イーシーエー"], ["MME", "エムエムイー"], ["AMF", "エーエムエフ"], ["NAS", "ナス"], ["TAC", "タック"], ["SNR", "エスエヌアール"], ["SVN", "エスブイエヌ"], ["EPS", "イーピーエス"], ["5GS", "ファイブジーエス"], ["S13", "エスサーティーン"], ["N17", "エヌジュウナナ"], ["FW", "ファームウェア"]]},function(){
+// IMEIとネットワーク — 照会・EIR・保護（通信の講義室 第55章）
+// 筋：LTE の Attach に失敗する 1 台の車載モジュール（架空の 1 件）。網が IMEI を尋ね、EIR に照会し、ブラックと返って拒否されるまでを追う。
+const IC='#5CC3C7';
+const TAG=['IMEI & NETWORK',IC];
+const IW={ue:IC,mme:GOLD,eir:'#F28FB3',amf:GREEN};
+
+// 場面の右下の小さな注記
+function iw_note(s,a=1){txt(s||'架空の 1 件の例',1244,702,14,DIM,{al:'right',w:700,a})}
+// 章のログ 8 行（本文の文面のまま）
+const IW_LOG=[
+ '10:02:11.204 MME  S1AP InitialUEMessage: NAS Attach Request received  imsi=00101*********',
+ '10:02:11.310 MME  NAS Authentication Response received: RES matches (authentication OK)',
+ '10:02:11.355 MME  NAS Security Mode Complete received  imeisv=00123456******01',
+ '10:02:11.402 MME  S6a ULA from HSS: result=DIAMETER_SUCCESS (subscription data received)',
+ '10:02:11.405 MME  S13 ECR sent to EIR: imei=00123456******',
+ '10:02:11.431 MME  S13 ECA from EIR: result=DIAMETER_SUCCESS equipment-status=BLACKLISTED',
+ '10:02:11.433 MME  NAS Attach Reject sent  emm-cause=6 (Illegal ME)',
+ '10:02:11.440 MME  S1AP UE Context Release Command sent'];
+
+// ============================================================ 1. 題
+scene(7,'',TAG,(u,d,t)=>{K.bg('grid',t);
+  K.tcu(250,480,{s:1.3,a:seg(u,.2,.8)});K.server(640,480,{s:1.3,a:seg(u,.4,1),t});K.db(1030,480,{s:1.3,a:seg(u,.6,1.2)});
+  K.link([[330,480],[550,480]],IC,{k:seg(u,1.6,3),arrow:1});K.link([[730,480],[950,480]],'#F28FB3',{k:seg(u,2.4,3.8),arrow:1});
+  K.flowDots([[330,480],[550,480],[730,480],[950,480]],t,GOLD2,{n:7,a:seg(u,3.8,4.4)});
+  title('IMEIとネットワーク','照会・EIR・保護',seg(u,.4,1.4),{y:210,size:72,k:'通信の講義室 第55章',kc:IC})},'cool');
+cap(.6,6.4,'網は、端末の番号を尋ねて、台帳に照会する。その手順を追います。');ev(.5,'ping');ev(3,'whoosh');
+
+// ============================================================ 2. つかみ：SIM は同じ。この機器だけ弾かれる
+scene(14,'同じSIMなのに、この機器だけ',TAG,(u,d,t)=>{K.bg('grid',t);
+  const a1=seg(u,.2,.8);
+  K.tcu(180,230,{s:1,label:'車載モジュール',a:a1});
+  K.phone(180,480,{s:1,label:'別の機器',a:seg(u,.5,1.1)});
+  K.node(1060,355,220,76,'MME',{icon:'server',col:GOLD,sub:'4G の受付',led:GREEN,a:a1});
+  const L1=[[250,230],[1060,230],[1060,317]],L2=[[250,480],[1060,480],[1060,393]];
+  K.link(L1,RED,{dim:1,k:seg(u,1.4,2.6),a:seg(u,1.4,2)});
+  K.cross(700,230,32,RED,seg(u,2.8,3.3));K.burst(700,230,seg(u,2.8,3.5),RED);
+  pill('Attach に失敗',700,176,RED,{size:19,a:seg(u,3,3.6)});
+  // SIM が、上の段から下の段へ移る
+  const mv=ease(seg(u,5,6.6));
+  K.sim(430,230+(480-230)*mv,{s:.8,label:'SIM',a:seg(u,3.8,4.4)});
+  K.link(L2,GREEN,{k:seg(u,6.8,7.8),arrow:1,a:seg(u,6.6,7)});
+  check(700,480,34,GREEN,seg(u,8,8.5));K.burst(700,480,seg(u,8,8.7),GREEN);
+  pill('つながる',700,534,GREEN,{size:19,a:seg(u,8.2,8.8)});
+  K.badge('?',640,355,GOLD,{r:26,fill:1,a:seg(u,10,10.6)});
+  pill('SIMは正常。なのに、この機器だけが弾かれる',640,640,GOLD,{size:21,a:seg(u,10.4,11.2)});
+  iw_note()},'tense');
+cap(.5,6,'車載モジュールが、Attachに失敗する。');
+cap(6.4,13.5,'同じSIMを別の機器に入れると、つながる。何が弾かれたのか。');ev(2.8,'no');ev(5,'whoosh');ev(8,'ok');ev(10.2,'ping');
+
+// ============================================================ 3. 4G：網が尋ねて、EIR に照会する
+const iw_s3=K.seq({x0:60,x1:770,y0:92,y1:684,rowH:106,num:true,actors:[
+  {id:'u',label:'端末',sub:'車載モジュール',col:IW.ue,icon:'tcu'},
+  {id:'m',label:'MME',sub:'4G（EPS）',col:IW.mme,icon:'server'},
+  {id:'e',label:'EIR',sub:'機器識別台帳',col:IW.eir,icon:'db'}],
+ msgs:[
+  {t:1,from:'u',to:'m',label:'Attach Request',note:'IMEIは、まだ網に渡っていない'},
+  {t:3,from:'m',to:'u',label:'Identity Request（IMEISV）',note:'identity type：IMEIかIMEISV'},
+  {t:5,from:'u',to:'m',label:'Identity Response（IMEISV）',dash:true,note:'IMEIまたはIMEISVを返す'},
+  {t:8,from:'m',to:'e',label:'ME-Identity-Check-Request',note:'S13・Terminal-Information'},
+  {t:10.4,from:'e',to:'m',label:'ME-Identity-Check-Answer',dash:true,note:'Equipment-Statusで判定'}]});
+scene(17,'4G：網が尋ねて、EIRに照会する',TAG,(u,d,t)=>{K.bg('grid',t);iw_s3.draw(u,1,{});
+  const ta=seg(u,11.8,12.4);
+  txt('IMEISVを取る別の形もある',1015,128,19,IW.mme,{w:700,a:ta});
+  K.table(800,160,{cols:[{label:'4G の別の形',w:430}],rows:[['Security Mode Command で要求'],['Security Mode Complete で受け取る']],k:seg(u,12.2,14.4)*2,rowH:56,size:17,col:IW.mme,a:ta});
+  pill('網が尋ねて、受け取る',1015,400,IC,{size:22,a:seg(u,14.6,15.2)});
+  pill('照会するかどうかは、事業者・国の方針',1015,470,GOLD,{size:17,a:seg(u,15.4,16)});
+  },'cool');
+cap(.5,4.8,'IMEIは、網が尋ねて受け取るのが基本。');
+cap(5,7.8,'MMEが尋ね、端末が答える。');
+cap(8,11.8,'MMEは、受け取ったIMEIをEIRに照会する。');
+cap(12.2,16.6,'EIRは判定を返す。照会するかは、事業者・国の方針。');
+ev(1,'up');ev(3,'dn');ev(5,'up');ev(8,'whoosh');ev(10.4,'dn');ev(14.8,'ok');
+
+// ============================================================ 4. 5G：AMF が PEI を取得して、5G-EIR に照会する
+const iw_s4=K.seq({x0:60,x1:1230,y0:92,y1:684,num:true,actors:[
+  {id:'u',label:'端末',sub:'車載モジュール',col:IW.ue,icon:'tcu'},
+  {id:'a',label:'AMF',sub:'登録の係',col:IW.amf,icon:'operator'},
+  {id:'e',label:'5G-EIR',sub:'機器識別台帳',col:IW.eir,icon:'db'}],
+ msgs:[
+  {t:1,from:'u',to:'a',label:'Registration Request（SUCI）',note:'PEIはまだ含まれない'},
+  {t:3,from:'a',to:'a',label:'NASセキュリティ確立',note:'認証のあと'},
+  {t:5,from:'a',to:'u',label:'Identity Request（PEI）',note:'AMFがPEIを要求'},
+  {t:6.8,from:'u',to:'a',label:'Identity Response（PEI）',dash:true,note:'保護された状態で。IMEIまたはIMEISV'},
+  {t:9.6,from:'a',to:'e',label:'N5g-eir_EquipmentIdentityCheck',note:'PEIを照会（参照点 N17）'},
+  {t:11.8,from:'e',to:'a',label:'機器の状態を返す',dash:true,note:'ホワイト／グレー／ブラック'}]});
+scene(17,'5G：AMFがPEIを取得して、照会する',TAG,(u,d,t)=>{K.bg('room',t,{dim:.25});iw_s4.draw(u,1,{});
+  const sa=seg(u,14,14.7);if(sa>0){K.shield(1130,330,{s:.8,mark:'lock',a:sa});pill('PEIも、平文で流さない',1130,420,GREEN,{size:16,a:sa})}
+  },'cool');
+cap(.5,4.6,'5Gでは、AMFがPEIを取得する。');
+cap(4.8,9.4,'PEIは、認証とNASセキュリティのあとに、保護して送る。');
+cap(9.7,13.9,'AMFは、PEIを5G-EIRに照会する。');
+cap(14.2,16.7,'ここも、照会するかは方針しだい。');
+ev(1,'up');ev(3,'tick');ev(5,'dn');ev(6.8,'up');ev(9.6,'whoosh');ev(11.8,'dn');ev(14.2,'ok');
+
+// ============================================================ 5. 4G と 5G を並べる
+scene(13,'4Gと5Gを並べる',TAG,(u,d,t)=>{K.bg('paper',t);
+  txt('4G と 5G：呼び名と道が違う',640,60,28,INK,{w:900,a:seg(u,0,.7)});
+  const B=BLUE,G=GREEN;
+  K.table(110,110,{cols:[{label:'',w:170},{label:'4G（EPS）',w:330},{label:'5G（5GS）',w:500}],
+    rows:[['取得する係',{s:'MME',col:B},{s:'AMF',col:G}],
+          ['端末の番号',{s:'IMEI／IMEISV',col:B},{s:'PEI（IMEIまたはIMEISV）',col:G}],
+          ['尋ね方',{s:'Identity Request',col:B},{s:'NASセキュリティ確立後に要求',col:G}],
+          ['照会の道',{s:'S13・ECR／ECA',col:B},{s:'N17・N5g-eir_EquipmentIdentityCheck',col:G}],
+          ['規格',{s:'TS 24.301・TS 29.272',col:B},{s:'TS 24.501・TS 29.511',col:G}]],
+    k:seg(u,.8,9)*5,rowH:66,size:20,hsize:22,col:IC,hdrH:52,hl:u>9.6?[[3,-1,GOLD]]:[]});
+  pill('どちらも、網が尋ねて、台帳に照会する',640,560,IC,{size:22,a:seg(u,9.8,10.6)});
+  },'cool');
+cap(.5,6.6,'4Gも5Gも、網が尋ねて、台帳に照会する。呼び名と道が違う。');
+cap(7,12.5,'照会の道は、4GがS13、5GがN17。規格もそれぞれ別。');
+ev(1,'tick');ev(3.2,'tick');ev(5.4,'tick');ev(7.6,'tick');ev(9.8,'ok');
+
+// ============================================================ 6. ホワイト・グレー・ブラック、そして方針
+scene(16,'三つの区分と、運用の方針',TAG,(u,d,t)=>{K.bg('world',t,{dim:.45});
+  const a1=seg(u,.2,.8);
+  K.db(190,330,{s:1.2,label:'EIR',sub:'機器識別台帳',col:IW.eir,a:a1});
+  const Y=[185,330,475],C=[GREEN,GOLD,RED],N=['ホワイト','グレー','ブラック'],R=['Attach Accept（継続）','Attach Accept（継続・監視）','Attach Reject（拒否）'],W=['許可','監視','拒否'];
+  Y.forEach((y,i)=>{const s0=1.2+i*1.6;
+    K.link([[260,330],[300,330],[300,y],[520,y]],C[i],{k:seg(u,s0,s0+.9),arrow:1,a:a1});
+    K.node(640,y,230,70,N[i],{col:C[i],sub:W[i],led:C[i],a:seg(u,s0+.5,s0+1.2),hit:seg(u,s0+.8,s0+1.5)});
+    K.link([[755,y],[850,y]],C[i],{k:seg(u,s0+1,s0+1.5),arrow:1,a:seg(u,s0+1,s0+1.5)});
+    pill(R[i],1050,y,C[i],{size:17,a:seg(u,s0+1.3,s0+1.9)})});
+  txt('4G の Attach の場合',1050,120,17,DIM,{a:seg(u,2,2.6)});
+  const z=seg(u,9.6,10.2);
+  K.zone(60,545,1160,140,'リストの運用は、事業者や国の方針で決まる',GOLD,{a:z,fill:'rgba(240,200,120,.05)'});
+  pill('盗難端末のブラックリストを共有する国もある',380,620,GOLD,{size:19,a:seg(u,10.6,11.2)});
+  pill('EIR照会そのものを行わない網もある',920,620,GOLD,{size:19,a:seg(u,12,12.6)});
+  },'cool');
+cap(.5,5.5,'台帳の答えは、ホワイト、グレー、ブラックの三つ。');
+cap(5.8,10.8,'ホワイトは許可、グレーは監視、ブラックは拒否。');
+cap(11.2,15.7,'ただし、その運用は事業者や国の方針しだい。');
+ev(1.4,'tick');ev(3,'tick');ev(4.6,'no');ev(10,'ping');ev(10.8,'tick');ev(12.2,'tick');
+
+// ============================================================ 7. ログを読む（1）：原因ではない行
+scene(15,'ログを読む：ここまでは原因ではない',TAG,(u,d,t)=>{K.bg('desk',t,{dim:.3});
+  K.console(50,84,1180,300,IW_LOG,seg(u,.6,8.4)*5,{title:'MME のログ（試験用の値・一部伏せ字）',size:16,t});
+  const k=seg(u,1.3,1.8)+seg(u,2.9,3.4)+seg(u,4.4,4.9)+seg(u,5.9,6.4)+seg(u,7.4,7.9);
+  K.checklist(70,420,1100,['入口：Attach の要求が届いただけ。原因はまだ決まらない','認証は成功：SIMは正当。SIMの故障や鍵の不一致は消える','IMEISV を受け取れた：ここまでは失敗していない','加入者データの取得も成功：契約・回線の側は除外できる','ECR を送っただけ：結果は、まだ分からない'],k,{rowH:46,col:IC});
+  iw_note('架空の 1 件の例（PLMN は試験用の値）')},'tense');
+cap(.5,6,'まず、拒否に至る手前の行から読みます。');
+cap(6.4,11,'認証も、加入者データの取得も、成功しています。');
+cap(11.4,14.6,'SIMや契約の疑いは、ここで消える。');
+ev(1,'tick');ev(2.9,'ok');ev(4.4,'ok');ev(5.9,'ok');ev(7.4,'tick');
+
+// ============================================================ 8. ログを読む（2）：決め手の 1 行
+scene(16,'ログを読む：決め手の1行',TAG,(u,d,t)=>{K.bg('desk',t,{dim:.3});
+  const zk=seg(u,1.6,3.2)-seg(u,8,9.4);
+  K.camTo(zk,[640,360,1],[490,290,1.45],()=>{
+    K.console(50,84,1180,300,IW_LOG,5+seg(u,.4,1.2)+seg(u,9.6,10.4)+seg(u,11.6,12.4),{title:'MME のログ（試験用の値・一部伏せ字）',size:16,t,hl:u>1.2?(u>9.6?[5,6]:5):null,hlc:u>9.6?GOLD:GOLD})});
+  // カメラの外：寄っている間の札
+  const p1=seg(u,3.4,4)*(1-seg(u,8,8.6));
+  pill('照会は成功（Result）。でも、判定がブラック',640,600,GOLD,{size:22,a:p1});
+  K.stamp('ブラック',1040,500,RED,seg(u,5,5.6),{size:34,fade:seg(u,7.4,8)});
+  // 引いたあと：行の役割の表
+  const ta=seg(u,8.4,9);
+  K.table(50,425,{cols:[{label:'行',w:230},{label:'役',w:140,al:'c'},{label:'読み方',w:780}],
+    rows:[['ECA（EIRの応答）',{s:'決め手',col:GOLD},'Resultは成功。でも Equipment-Status が BLACKLISTED'],
+          ['Attach Reject',{s:'症状',col:RED},'emm-cause=6（Illegal ME）。端末側と見当はつく'],
+          ['UE Context Release',{s:'後始末',col:DIM},'原因ではない']],
+    k:seg(u,9,12.4)*3,rowH:62,size:19,col:GOLD,hdrH:44,a:ta});
+  iw_note('架空の 1 件の例')},'tense');
+cap(.5,4.6,'決め手は、EIRの応答の1行です。');
+cap(4.8,9.8,'照会は成功でも、判定がブラックなら、拒否される。');
+cap(10,14.6,'Attach Rejectは症状、Releaseは後始末。原因ではない。');
+ev(1.2,'tick');ev(5,'big');ev(9.2,'tick');ev(11,'no');ev(12.6,'tick');
+
+// ============================================================ 9. 次に確かめること
+scene(13,'次に、確かめること',TAG,(u,d,t)=>{K.bg('grid',t);
+  const a1=seg(u,.2,.8);
+  K.tcu(190,230,{s:1.05,label:'車載モジュール',a:a1});
+  K.doc(560,230,{s:1.05,label:'MME のログ',lines:5,a:a1});
+  K.operator(1010,230,{s:1.05,label:'事業者の窓口',sub:'運用窓口',a:seg(u,4.6,5.2)});
+  K.link([[260,230],[480,230]],IC,{k:seg(u,1.2,2.2),arrow:1,a:seg(u,1.2,1.6)});
+  pill('*#06# または AT+CGSN=1',375,176,IC,{size:17,a:seg(u,1.6,2.2)});
+  pill('先頭14桁は、一致する？',560,330,GOLD,{size:19,a:seg(u,2.6,3.2)});
+  K.link([[640,230],[930,230]],GOLD,{k:seg(u,5.2,6.2),arrow:1,a:seg(u,5.2,5.6)});
+  pill('登録の事実と理由、解除の手順',790,176,GOLD,{size:17,a:seg(u,5.8,6.4)});
+  const cur=seg(u,1,1.6)+seg(u,4.2,4.8)+seg(u,8,8.6);
+  K.steps(640,500,1100,[{label:['端末の IMEI','を読む'],sub:'ログと見比べる'},{label:['事業者に','確認する'],sub:'登録と解除'},{label:['TACで','集計する'],sub:'ほかの車両も'}],cur,{t});
+  iw_note()},'cool');
+cap(.5,5.2,'端末のIMEIを読み、ログの先頭14桁と見比べる。');
+cap(5.4,9.4,'登録の理由や解除の手順は、事業者に確認。');
+cap(9.6,12.6,'同じTACの他の車両も、見ておく。');
+ev(1.2,'tick');ev(2.8,'ping');ev(5.2,'whoosh');ev(8.2,'tick');
+
+// ============================================================ 10. TAC 単位で切り分ける
+scene(15,'TAC単位で切り分ける',TAG,(u,d,t)=>{K.bg('grid',t);
+  const D=K.digits(640,170,'00123456000000',[{n:8,label:'TAC',sub:'先頭8桁',col:IC},{n:6,label:'SNR',sub:'伏せて渡す',col:DIM}],{k:seg(u,.5,3.5)*2,mask:[8,9,10,11,12,13],cell:48});
+  const sp=K.split(seg(u,3.6,4.2),{y0:300,y1:670,lt:'TACごとに、拒否を数える',rt:'SVNごとに、拒否を数える',lc:IC,rc:GOLD});
+  const L=sp[0],R=sp[1];
+  K.bars(L[0]+30,L[1]+20,L[2]-60,170,[{label:'TAC ア',v:.9,col:RED},{label:'TAC イ',v:.18,col:DIM},{label:'TAC ウ',v:.12,col:DIM}],seg(u,4.6,7),{demo:true,a:seg(u,4.4,5)});
+  K.bars(R[0]+30,R[1]+20,R[2]-60,170,[{label:'SVN 甲',v:.12,col:DIM},{label:'SVN 乙',v:.85,col:RED},{label:'SVN 丙',v:.15,col:DIM}],seg(u,8.4,10.8),{demo:true,a:seg(u,8,8.6)});
+  pill('偏る → 機種・FWを疑う',L[0]+L[2]/2,L[1]+L[3]-30,IC,{size:18,a:seg(u,7.4,8)});
+  pill('偏る → FW版を疑う',R[0]+R[2]/2,R[1]+R[3]-30,GOLD,{size:18,a:seg(u,11,11.6)});
+  },'cool');
+cap(.5,5.8,'ログのIMEIは、先頭8桁のTACで数える。');
+cap(6.2,10,'同じTACに偏れば、機種やFWを疑う。');
+cap(10.4,14.6,'FW更新のあとは、IMEISVのSVN別に数える。');
+ev(1,'tick');ev(2.2,'tick');ev(5.4,'up');ev(8.6,'up');ev(11,'ok');
+
+// ============================================================ 11. 落とし穴：複数SIM
+scene(13,'落とし穴：複数SIMの端末',TAG,(u,d,t)=>{K.bg('desk',t,{dim:.3});
+  const a1=seg(u,.2,.8);
+  K.phone(150,330,{s:1.2,label:'複数SIM端末',a:a1});
+  [['スロット 1',230,IC],['スロット 2',440,GOLD]].forEach((s,i)=>{const t0=1+i*.9;
+    K.sim(330,s[1],{s:.6,a:seg(u,t0,t0+.6)});txt(s[0],330,s[1]+46,16,s[2],{w:700,a:seg(u,t0,t0+.6)});
+    K.link([[385,s[1]],[470,s[1]]],s[2],{k:seg(u,t0+.4,t0+1),arrow:1,a:seg(u,t0+.4,t0+.8)});
+    pill('IMEI '+(i+1),540,s[1],s[2],{size:19,a:seg(u,t0+.8,t0+1.4)})});
+  const z=seg(u,4.2,4.8);
+  txt('台帳に、IMEIが1つだけだと',930,160,21,RED,{w:700,a:z*(1-seg(u,7.6,8.2))});
+  K.table(780,200,{cols:[{label:'台帳',w:300}],rows:[['端末の IMEI']],k:1,rowH:56,size:20,col:RED,a:z*(1-seg(u,7.6,8.2))});
+  K.badge('?',930,340,RED,{r:24,fill:1,a:seg(u,5.4,6)*(1-seg(u,7.6,8.2))});
+  pill('どちらのスロットか、分からない',930,400,RED,{size:18,a:seg(u,6,6.6)*(1-seg(u,7.6,8.2))});
+  const g=seg(u,8.2,8.8);
+  txt('IMEIとスロット番号を、一緒に記録',930,160,21,GREEN,{w:700,a:g});
+  K.table(780,200,{cols:[{label:'スロット',w:130},{label:'IMEI',w:200}],rows:[['1','IMEI 1'],['2','IMEI 2']],k:seg(u,8.6,10.4)*2,rowH:56,size:20,col:GREEN,a:g});
+  iw_note('IMEI の表記は、説明用')},'cool');
+cap(.5,6.4,'複数SIM端末は、スロットごとにIMEIを持つのが一般的。');
+cap(6.8,12.4,'台帳には、スロット番号との対応も一緒に残す。');
+ev(1,'tick');ev(1.9,'tick');ev(5.4,'no');ev(8.6,'ok');
+
+// ============================================================ 12. 落とし穴：SIMなしの緊急通報、書き換え
+scene(14,'落とし穴：緊急通報と書き換え',TAG,(u,d,t)=>{K.bg('grid',t);
+  const sp=K.split(seg(u,0,.6),{lt:'SIMなしの緊急通報',rt:'IMEIの保護と書き換え',lc:RED,rc:GREEN,y0:92,y1:680});
+  const L=sp[0],R=sp[1],lx=L[0]+L[2]/2,rx=R[0]+R[2]/2;
+  K.phone(lx-120,300,{s:1,label:'端末',a:seg(u,.8,1.4)});
+  K.sim(lx+90,300,{s:.8,label:'SIM なし',on:0,a:seg(u,1.2,1.8)});K.cross(lx+90,300,34,RED,seg(u,1.8,2.3));
+  pill('IMSIがないので、IMEIが識別に使われる',lx,440,RED,{size:18,a:seg(u,3,3.6)});
+  pill('制限付きのサービス',lx,495,RED,{size:19,a:seg(u,4.2,4.8)});
+  pill('緊急通報はできる ≠ 通常の通信ができる',lx,590,GOLD,{size:18,a:seg(u,5.4,6)});
+  K.shield(rx,290,{s:1.1,mark:'lock',label:'IMEI',a:seg(u,6.6,7.2)});
+  pill('改ざんに耐える保護（TS 22.016）',rx,420,GREEN,{size:18,a:seg(u,7.4,8)});
+  pill('書き換えは、多くの国で違法になり得る',rx,490,GOLD,{size:18,a:seg(u,9,9.6)});
+  pill('関わるなら、法務や規制の担当に確認',rx,560,GOLD,{size:18,a:seg(u,10.2,10.8)});
+  },'tense');
+cap(.5,6.2,'SIMがなくても、緊急通報はできる国が多い。通常の通信とは別。');
+cap(6.6,12.8,'IMEIは改ざんに耐える保護が要る。書き換えは法務に確認。');
+ev(1.8,'no');ev(3,'tick');ev(7,'ok');ev(9,'alarm');
+
+// ============================================================ 13. まとめ
+scene(9,'',TAG,(u,d,t)=>{K.bg('grid',t);
+  K.recap(u,['網が尋ねてIMEI／PEIを受け取り、EIRに照会','区分の運用は、事業者や国の方針しだい','照会が成功でも、判定がブラックなら拒否','拒否はTACで集計。偏れば機種・FWを疑う'],{col:IC});
+},'bright');
+cap(.5,8.5,'尋ねて、照会して、区分で決まる。拒否は、TACで切り分ける。');
+
+// ============================================================ 14. しめ
+scene(14,'',TAG,(u,d,t)=>endcard(u,t,'尋ねて、照会して、切り分ける','IMEIとネットワーク'),'bright');
+cap(.5,7.5,'SIMが正常でも、端末の番号で弾かれることがある。');
+cap(8,13.5,'ログの1行を、順に読んでいこう。');ev(.6,'ding');
 
 });
 LONG.close();

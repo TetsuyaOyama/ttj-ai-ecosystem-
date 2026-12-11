@@ -1,4 +1,8 @@
 {
+"apn-dnn": {
+"dur": 185,
+"scenes": 14
+},
 "apn-exit": {
 "dur": 113,
 "scenes": 9
@@ -19,6 +23,10 @@
 "dur": 119,
 "scenes": 11
 },
+"car-to-server": {
+"dur": 199,
+"scenes": 14
+},
 "charging-core": {
 "dur": 124,
 "scenes": 11
@@ -26,6 +34,14 @@
 "charging-policy": {
 "dur": 109,
 "scenes": 10
+},
+"cmp-layers": {
+"dur": 176,
+"scenes": 14
+},
+"cmp-limits": {
+"dur": 199,
+"scenes": 14
 },
 "core-4g-to-5g": {
 "dur": 102,
@@ -39,6 +55,10 @@
 "dur": 124,
 "scenes": 11
 },
+"cup-split": {
+"dur": 193,
+"scenes": 14
+},
 "data-trouble": {
 "dur": 175,
 "scenes": 14
@@ -46,6 +66,10 @@
 "ecall-report": {
 "dur": 115,
 "scenes": 9
+},
+"ecall-service": {
+"dur": 185,
+"scenes": 13
 },
 "edge-upf": {
 "dur": 123,
@@ -61,6 +85,18 @@
 },
 "fault-view": {
 "dur": 178,
+"scenes": 14
+},
+"file-roundtrip": {
+"dur": 193,
+"scenes": 14
+},
+"five-states": {
+"dur": 181,
+"scenes": 14
+},
+"fiveg-change": {
+"dur": 194,
 "scenes": 14
 },
 "fiveg-register": {
@@ -91,6 +127,14 @@
 "dur": 197,
 "scenes": 14
 },
+"imei-anatomy": {
+"dur": 200,
+"scenes": 14
+},
+"imei-network": {
+"dur": 193,
+"scenes": 14
+},
 "incident-loop": {
 "dur": 120,
 "scenes": 10
@@ -107,6 +151,10 @@
 "dur": 120.5,
 "scenes": 11
 },
+"io-file": {
+"dur": 192,
+"scenes": 14
+},
 "iot-design": {
 "dur": 120,
 "scenes": 10
@@ -115,30 +163,48 @@
 "dur": 121,
 "scenes": 10
 },
+"ip-basics": {
+"dur": 189,
+"scenes": 14
+},
+"ip-pool-dns": {
+"dur": 189,
+"scenes": 14
+},
 "line-01": {
 "dur": 968.2,
 "films": 7,
 "scenes": 80
 },
 "line-02": {
-"dur": 323.2,
-"films": 2,
-"scenes": 29
+"dur": 1267.2,
+"films": 7,
+"scenes": 104
 },
 "line-03": {
-"dur": 1023.8,
-"films": 8,
-"scenes": 94
+"dur": 1213.4,
+"films": 9,
+"scenes": 109
 },
 "line-04": {
-"dur": 1953.2,
-"films": 12,
-"scenes": 163
+"dur": 2143.8,
+"films": 13,
+"scenes": 178
 },
 "line-05": {
-"dur": 499.4,
-"films": 4,
-"scenes": 46
+"dur": 1051.2,
+"films": 7,
+"scenes": 90
+},
+"line-06": {
+"dur": 1063.6,
+"films": 6,
+"scenes": 88
+},
+"line-07": {
+"dur": 1770.0,
+"films": 10,
+"scenes": 144
 },
 "line-08": {
 "dur": 350.8,
@@ -179,9 +245,17 @@
 "dur": 115,
 "scenes": 10
 },
+"number-journey": {
+"dur": 192,
+"scenes": 14
+},
 "number-pool": {
 "dur": 122,
 "scenes": 11
+},
+"numbering-ledger": {
+"dur": 185,
+"scenes": 14
 },
 "packet-journey": {
 "dur": 95,
@@ -195,9 +269,17 @@
 "dur": 121,
 "scenes": 10
 },
+"pool-nat-v6": {
+"dur": 189,
+"scenes": 14
+},
 "pro-map": {
 "dur": 120,
 "scenes": 11
+},
+"profile-anatomy": {
+"dur": 194,
+"scenes": 14
 },
 "provisioning": {
 "dur": 124,
@@ -218,6 +300,10 @@
 "roaming-border": {
 "dur": 102,
 "scenes": 8
+},
+"rsp-routes": {
+"dur": 181,
+"scenes": 13
 },
 "rsp-three-ways": {
 "dur": 92,
@@ -247,6 +333,10 @@
 "dur": 126,
 "scenes": 10
 },
+"sms-routes": {
+"dur": 191,
+"scenes": 14
+},
 "spec-walk": {
 "dur": 194,
 "scenes": 14
@@ -259,9 +349,17 @@
 "dur": 103,
 "scenes": 8
 },
+"tac-ledger": {
+"dur": 191,
+"scenes": 14
+},
 "tcu-switchover": {
 "dur": 119,
 "scenes": 10
+},
+"voice-shift": {
+"dur": 186,
+"scenes": 14
 },
 "volte-call": {
 "dur": 131,
@@ -273,6 +371,14 @@
 },
 "what-is-core": {
 "dur": 199,
+"scenes": 14
+},
+"who-burns": {
+"dur": 193,
+"scenes": 14
+},
+"who-does-what": {
+"dur": 183,
 "scenes": 14
 }
 }
