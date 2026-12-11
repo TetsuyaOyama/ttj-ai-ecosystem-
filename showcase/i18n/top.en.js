@@ -1,5 +1,8 @@
 /* TTJ showcase top page: Japanese -> English table (loaded only when English is chosen). Keys are the normalized innerHTML / text of the Japanese page. */
 window.TTJ_I18N = {
+"▶ CPU サーバーの中身": "▶ Inside a CPU Server",
+"▶ 破綻処理と損失の負担の順序": "▶ Default Management and the Loss Waterfall",
+"▶ プット・コール・パリティ": "▶ Put-Call Parity",
 "▶ 短期金利先物": "▶ Short-Term Interest Rate Futures",
 "▶ 国債先物": "▶ Government Bond Futures",
 "▶ マッチングエンジン": "▶ The Matching Engine",

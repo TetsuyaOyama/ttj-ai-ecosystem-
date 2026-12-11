@@ -1,5 +1,9 @@
 /* TTJ server: Japanese -> English table (loaded only when English is chosen). */
 window.TTJ_I18N = {
+"アニメーション解説：<a href=\"server-inside.html\">▶ サーバーの中身</a> <a href=\"datacenter.html\">▶ データセンターのしくみ</a> <a href=\"liquid-cooling.html\">▶ 液冷のしくみ</a> <a href=\"job-day.html\">▶ 計算ジョブの一日</a> <a href=\"cpu-server.html\">▶ CPU サーバーの中身</a>": "Animated explainers: <a href=\"server-inside.html\">▶ Inside a server</a> <a href=\"datacenter.html\">▶ How a data center works</a> <a href=\"liquid-cooling.html\">▶ How liquid cooling works</a> <a href=\"job-day.html\">▶ A day in the life of a compute job</a> <a href=\"cpu-server.html\">▶ Inside a CPU Server</a>",
+"▶ CPU サーバーの中身": "▶ Inside a CPU Server",
+"▶ まずアニメーションでつかむ：<a href=\"cpu-server.html\">CPU サーバーの中身（約3分30秒）</a>": "▶ First, get the idea from an animation: <a href=\"cpu-server.html\">Inside a CPU Server (about 3 min 30 s)</a>",
+"アニメーション解説：CPU サーバーの中身": "Animation guide: Inside a CPU Server",
 "(a) 過去の伸び：TOP500 首位の性能は、時期で伸びの速さが違う": "(a) Past growth: the performance of the TOP500 leader has grown at different speeds in different periods",
 "(b) 公表されている計画：目標であって、稼働ではない": "(b) Published plans: these are targets, not systems in operation",
 "(c) もし、この伸びが続いたら：外挿の装置（予測ではありません）": "(c) If this growth continued: a device for extrapolation (not a forecast)",
