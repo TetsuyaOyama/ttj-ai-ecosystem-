@@ -18,6 +18,10 @@ a{color:#6fd3ff}
 .caution{color:#ffc9a3;font-size:14px}
 .btn{display:inline-block;background:#0e5a7a;color:#fff!important;border-radius:8px;padding:6px 14px;margin-top:8px;text-decoration:none;font-weight:bold}
 .src{font-size:14px}
+.filters{margin:14px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:#12233c;color:#e8f1f8;border:1px solid #2c4a6b;border-radius:999px;padding:7px 16px;font-size:15px;cursor:pointer}
+.filters button.on{background:#0e5a7a;border-color:#6fd3ff;font-weight:bold}
+
 </style>
 </head>
 <body>
@@ -36,7 +40,18 @@ a{color:#6fd3ff}
 </div>
 
 
-<div class="card">
+
+<div class="filters" id="filters">
+<button data-f="all" class="on">すべて</button>
+<button data-f="がん">がん</button>
+<button data-f="再生医療・長寿">再生医療・長寿</button>
+<button data-f="創薬">創薬</button>
+<button data-f="医療AI">医療AI</button>
+<button data-f="脳科学・関連">脳科学・関連</button>
+<button data-f="予防医療">予防医療</button>
+</div>
+
+<div class="card" data-cat="がん">
 <div class="meta">特集 第6号｜2026年12月9日（AACR発表）｜がん</div>
 <h2>トリプルネガティブ乳がん、「強い薬」を抜ける患者を選べる可能性 ― NeoTRACT試験</h2>
 <div><span class="badge">第II相</span><span class="imp imp-high">重要度 ★8/10</span></div>
@@ -45,7 +60,7 @@ a{color:#6fd3ff}
 <p class="src">一次ソース：<a href="https://www.aacr.org/about-the-aacr/newsroom/news-releases/skipping-anthracycline-based-chemoimmunotherapy-may-be-an-option-for-some-patients-with-triple-negative-breast-cancer/">AACRニュースリリース（2026-12-09）</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="がん">
 <div class="meta">特集 第5号｜2026年11月11日（NEJM掲載）｜がん</div>
 <h2>個別化mRNAがんワクチンの効き目は「半年後から」現れる ― INTerpath-001 第3相</h2>
 <div><span class="badge">第3相</span><span class="imp imp-high">重要度 ★9/10</span></div>
@@ -54,7 +69,7 @@ a{color:#6fd3ff}
 <p class="src">一次ソース：<a href="https://clinicaltrials.gov/study/NCT05933577">ClinicalTrials.gov NCT05933577（INTerpath-001）</a>／NEJM 2026</p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="がん">
 <div class="meta">特集 第4号｜2026年11月30日（Lancet Oncology掲載）｜がん</div>
 <h2>転移性乳がん・髄膜転移の実験治療で生存期間中央値36.2か月 ― INSPIRE-LM 第2相</h2>
 <div><span class="badge">第2相・単群</span><span class="imp imp-high">重要度 ★8/10</span></div>
@@ -63,7 +78,7 @@ a{color:#6fd3ff}
 <p class="src">一次ソース：<a href="https://www.thelancet.com/journals/lanonc/article/PIIS1470-2045(26)00559-0/abstract">The Lancet Oncology 論文</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="がん">
 <div class="meta">特集 第3号｜2026年12月3日発表｜がん・医療機器</div>
 <h2>子どものがん細胞で薬を試す技術「xDRIVE」にFDAがブレークスルー・デバイス指定</h2>
 <div><span class="badge">規制マイルストーン</span><span class="imp imp-high">重要度 ★8/10</span></div>
@@ -73,7 +88,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/cellgemma-cancer/">おすすめ｜関連ブログ（CellGemma）で詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="がん">
 <div class="meta">特集 第2号｜2026年8月19日（Science Translational Medicine）｜がん</div>
 <h2>がん転移を解き明かす「多臓器チップ」 ― コロンビア大学</h2>
 <div><span class="badge">研究プラットフォーム</span><span class="imp">重要度 ★7/10</span></div>
@@ -83,7 +98,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/digital-prostate-model/">おすすめ｜関連ブログ（デジタル前立腺モデル）で詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="がん">
 <div class="meta">特集 第1号｜2026年12月6日報道｜がん</div>
 <h2>がん治療薬が、意図せずがん細胞の生き残りを助けていた ― RTK融合と薬剤耐性</h2>
 <div><span class="badge">細胞実験</span><span class="imp">重要度 ★6/10</span></div>
@@ -93,7 +108,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/cellgemma-cancer/">おすすめ｜関連ブログ（CellGemma）で詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="脳科学・関連 医療AI">
 <div class="meta">ブログ Blog 077｜医療AI・脳</div>
 <h2>アルツハイマー保護変異P522R ―「炎症の火種が増えたのに火事にならない」設計図</h2>
 <div><span class="imp">重要度 ★6/10</span></div>
@@ -101,7 +116,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/microglia-protective-variant/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="再生医療・長寿">
 <div class="meta">ブログ Blog 074｜再生医療・長寿</div>
 <h2>Altos Labs「老化細胞だけを狙い撃つ」部分的リプログラミングOSK</h2>
 <div><span class="imp imp-high">重要度 ★8/10</span></div>
@@ -109,7 +124,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/targeted-osk/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="医療AI">
 <div class="meta">ブログ Blog 065｜医療AI</div>
 <h2>DeepMind「AlphaGenome 2」―「どの細胞で読むか」をやっと覚えたAI</h2>
 <div><span class="imp imp-high">重要度 ★8/10</span></div>
@@ -117,7 +132,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/alphagenome-2/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="創薬">
 <div class="meta">ブログ Blog 059｜創薬基盤</div>
 <h2>タンパク質折りたたみと生物学AI ― AnfinsenBench</h2>
 <div><span class="imp">重要度 ★5/10</span></div>
@@ -125,7 +140,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/anfinsenbench-folding/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="再生医療・長寿">
 <div class="meta">ブログ Blog 051｜再生医療</div>
 <h2>老化酵素15-PGDHを止めたら、すり減った膝軟骨が生え直した</h2>
 <div><span class="imp imp-high">重要度 ★8/10</span></div>
@@ -133,7 +148,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/cartilage-gerozyme/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="医療AI">
 <div class="meta">ブログ Blog 044｜医療AI</div>
 <h2>デジタル前立腺モデル（DPM）― 20万人超のデータで作られた「デジタル臓器」</h2>
 <div><span class="imp">重要度 ★7/10</span></div>
@@ -141,7 +156,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/digital-prostate-model/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="創薬">
 <div class="meta">ブログ Blog 042｜創薬</div>
 <h2>Halmos Labs ― AIエージェントが実ラボに発注して抗菌ペプチドを合成</h2>
 <div><span class="imp">重要度 ★6/10</span></div>
@@ -149,7 +164,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/halmos-agent-labs/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="脳科学・関連">
 <div class="meta">ブログ Blog 039｜脳科学・関連</div>
 <h2>NeuroAIこそ次の大物？ ― BengioやLeCunらの論文が裏にあった件</h2>
 <div><span class="imp">重要度 ★5/10</span></div>
@@ -157,7 +172,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/neuroai-next-big-thing/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="創薬">
 <div class="meta">ブログ Blog 038｜創薬</div>
 <h2>Isomorphic Labs ― 77億ドル集めて臨床試験ゼロ、それでも強気な理由</h2>
 <div><span class="imp">重要度 ★6/10</span></div>
@@ -165,7 +180,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/isomorphic-drug-design/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="予防医療">
 <div class="meta">ブログ Blog 036｜予防医療</div>
 <h2>1953年イギリスの砂糖配給が示した、乳児期の砂糖と成人病リスク</h2>
 <div><span class="imp">重要度 ★7/10</span></div>
@@ -173,7 +188,7 @@ a{color:#6fd3ff}
 <p><a class="btn" href="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/sugar-ration-cancer/">おすすめ｜ブログで詳しく読む</a></p>
 </div>
 
-<div class="card">
+<div class="card" data-cat="医療AI がん">
 <div class="meta">ブログ Blog 031｜医療AI</div>
 <h2>Google DeepMind「CellGemma」― GPU1枚でがん細胞×薬剤反応を予測</h2>
 <div><span class="imp imp-high">重要度 ★8/10</span></div>
@@ -182,5 +197,17 @@ a{color:#6fd3ff}
 </div>
 
 <footer class="sub" style="margin-top:24px">TTJ 医療の発達 特集。各記事の数値・段階は一次ソースで確認した範囲で記載しています。医療情報は研究段階のものを含み、治療の推奨ではありません。</footer>
+
+<script>
+document.getElementById('filters').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  this.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  var f=b.getAttribute('data-f');
+  document.querySelectorAll('.card[data-cat]').forEach(function(c){
+    c.style.display=(f==='all'||c.getAttribute('data-cat').split(' ').indexOf(f)>=0)?'':'none';
+  });
+});
+</script>
 </body>
 </html>
