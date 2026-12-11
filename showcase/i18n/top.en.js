@@ -1,5 +1,10 @@
 /* TTJ showcase top page: Japanese -> English table (loaded only when English is chosen). Keys are the normalized innerHTML / text of the Japanese page. */
 window.TTJ_I18N = {
+"▶ デュレーションとコンベクシティ": "▶ Duration and Convexity",
+"▶ レポ取引": "▶ Repo Transactions",
+"▶ イールドカーブ": "▶ The Yield Curve",
+"▶ 短期金利の誘導": "▶ Steering Short-Term Rates",
+"▶ 量的緩和と保有資産の縮小": "▶ Quantitative Easing and Balance-Sheet Reduction",
 "作品へスキップ": "Skip to content",
 "<span>AI エージェント</span> × <span>通信</span> × <span>半導体</span> × <span>計算サーバー</span> × <span>発電</span> × <span>金融</span>": "<span>AI agents</span> × <span>telecom</span> × <span>semiconductors</span> × <span>compute servers</span> × <span>power generation</span> × <span>finance</span>",
 "作者のこれまでの経験を活かしつつ、Claude Code を軸にした AI 開発環境と、通信・半導体・計算サーバー・発電・金融・現場の仕事（配管溶接・ハイヤー）を、学べる形にまとめた学習用作品です。": "Learning materials built from the author's own career: an AI development environment centered on Claude Code, plus courses on telecom, semiconductors, compute servers, power generation, finance and hands-on trades (pipe welding and chauffeur work).",

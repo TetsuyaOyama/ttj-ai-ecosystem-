@@ -105,6 +105,9 @@ def main():
         last=SC[-1]
         if last[1]-last[0]<13.9: add('WARN','END','%d'%len(SC),last[0],'最後の場面が %.0f 秒（通信の作品は 14 秒）'%(last[1]-last[0]))
         src=open(os.path.join(HERE,slug+'.js'),encoding='utf-8').read() if os.path.exists(os.path.join(HERE,slug+'.js')) else ''
+        import re as _re
+        for m in _re.finditer(r"\},\s*'([a-z]+)'(?:\s*,\s*'[a-z]*')?\s*\)\s*;?\s*$",src,_re.M):
+            if m.group(1) not in ('warm','road','tense','bright','cool','deep'): add('ERROR','MOOD','',0,"scene の音の雰囲気が「%s」（warm / road / tense / bright / cool / deep のどれかにする。再生で止まる）"%m.group(1))
         for w in [w for w in os.environ.get('FILMS_FORBIDDEN_WORDS','').split('|') if w]:
             if w in src: add('ERROR','WORD','',0,'入っていてはいけない語がある（語は表示しません）')
         b.close()

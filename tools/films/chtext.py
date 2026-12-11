@@ -5,7 +5,8 @@
   python3 tools/films/chtext.py sdv-dojo <章番号 例 3 / 27>          通信の講義室（1 枚の大きなページ）
 
 通信の講義室は、本文の一部が、ページの中のスクリプト（押して動かす図のデータ）に入っている。
-その章の図が使うデータも、本文のあとに「=== この章の図のデータ ===」として出す。"""
+その章の図が使うデータも、本文のあとに「=== この章の図のデータ ===」として出す。
+共通基盤の講座も、表・図・実験台の中身はスクリプト（CN.add）にあるので、本文のあとに「=== この章の図と表のデータ ===」として出す。"""
 import sys,re,html,os
 d,c=sys.argv[1],sys.argv[2]
 s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','showcase',d,'index.html'),encoding='utf-8').read()
@@ -46,4 +47,34 @@ if d=='sdv-dojo':
     if out: print('\n=== この章の図のデータ（押して動かす図の中の文） ===\n'+'\n\n'.join(out))
 else:
     i=s.index('<article id="%s"'%c); j=s.index('</article>',i)
-    print(plain(s[i:j]))
+    art=s[i:j]
+    art=re.sub(r'<section class="anim-embed"[\s\S]*?</section>','',art)
+    # 表・図・実験台は、本文の中では <div data-widget="…" data-src="ID"> という置き場だけで、中身はページのスクリプト（CN.add('種類','ID',{…})）にある。
+    # 置き場の所に目印を入れ、中身を本文のあとにまとめて出す。
+    srcs=[]
+    def mark(m):
+        srcs.append(m.group(2)); return '<p>【%s：%s ＝ 下の「この章の図と表のデータ」を見る】</p>'%(m.group(1),m.group(2))
+    art=re.sub(r'<div[^>]*data-widget="([^"]+)"[^>]*data-src="([^"]+)"[^>]*>',mark,art)
+    print(plain(art))
+    def call_at(k):
+        # k は「CN.add(」の開きかっこの位置。文字列の中のかっこを数えずに、対応する閉じかっこまでを返す
+        dep=0; q=None; n=k
+        while n<len(s):
+            ch=s[n]
+            if q:
+                if ch=='\\': n+=2; continue
+                if ch==q: q=None
+            elif ch in '"\'`': q=ch
+            elif ch=='(': dep+=1
+            elif ch==')':
+                dep-=1
+                if dep==0: return s[k:n+1]
+            n+=1
+        return s[k:k+4000]
+    out=[]
+    for sid in dict.fromkeys(srcs):
+        for m in re.finditer(r"CN\.add\(\s*'([^']+)'\s*,\s*'%s'\s*,"%re.escape(sid),s):
+            body=call_at(m.start()+len('CN.add'))
+            body=re.sub(r'<[^>]+>','',html.unescape(body)); body=re.sub(r'[ \t]+',' ',body)
+            out.append('--- %s：%s ---\n%s'%(m.group(1),sid,body))
+    if out: print('\n=== この章の図と表のデータ（本文の一部。表・図・実験台・確認問題の中身） ===\n'+'\n\n'.join(out))
