@@ -1,5 +1,18 @@
 /* TTJ ird: Japanese -> English table (loaded only when English is chosen). */
 window.TTJ_I18N = {
+"アニメーション解説：<a href=\"rate-swap.html\">▶ 金利スワップ</a> <a href=\"order-clearing.html\">▶ 注文が約定して、清算されるまで</a> <a href=\"stir-futures.html\">▶ 短期金利先物</a> <a href=\"bond-futures.html\">▶ 国債先物</a> <a href=\"matching-engine.html\">▶ マッチングエンジン</a> <a href=\"margin-flow.html\">▶ 証拠金と値洗い</a>": "Animated explanations: <a href=\"rate-swap.html\">▶ Interest Rate Swaps</a> <a href=\"order-clearing.html\">▶ From Order Execution to Clearing</a> <a href=\"stir-futures.html\">▶ Short-Term Interest Rate Futures</a> <a href=\"bond-futures.html\">▶ Government Bond Futures</a> <a href=\"matching-engine.html\">▶ The Matching Engine</a> <a href=\"margin-flow.html\">▶ Margin and Mark-to-Market</a>",
+"▶ 短期金利先物": "▶ Short-Term Interest Rate Futures",
+"▶ 国債先物": "▶ Government Bond Futures",
+"▶ マッチングエンジン": "▶ The Matching Engine",
+"▶ 証拠金と値洗い": "▶ Margin and Mark-to-Market",
+"▶ まずアニメーションでつかむ：<a href=\"stir-futures.html\">短期金利先物（約3分30秒）</a>": "▶ First, get the idea from an animation: <a href=\"stir-futures.html\">Short-Term Interest Rate Futures (about 3 min 30 s)</a>",
+"アニメーション解説：短期金利先物": "Animation guide: Short-Term Interest Rate Futures",
+"▶ まずアニメーションでつかむ：<a href=\"bond-futures.html\">国債先物（約3分20秒）</a>": "▶ First, get the idea from an animation: <a href=\"bond-futures.html\">Government Bond Futures (about 3 min 20 s)</a>",
+"アニメーション解説：国債先物": "Animation guide: Government Bond Futures",
+"▶ まずアニメーションでつかむ：<a href=\"matching-engine.html\">マッチングエンジン（約3分30秒）</a>": "▶ First, get the idea from an animation: <a href=\"matching-engine.html\">The Matching Engine (about 3 min 30 s)</a>",
+"アニメーション解説：マッチングエンジン": "Animation guide: The Matching Engine",
+"▶ まずアニメーションでつかむ：<a href=\"margin-flow.html\">証拠金と値洗い（約3分30秒）</a>": "▶ First, get the idea from an animation: <a href=\"margin-flow.html\">Margin and Mark-to-Market (about 3 min 30 s)</a>",
+"アニメーション解説：証拠金と値洗い": "Animation guide: Margin and Mark-to-Market",
 "\"bidding or offering with the intent to cancel the bid or offer before execution\"（CEA の spoofing）": "\"bidding or offering with the intent to cancel the bid or offer before execution\" (spoofing under the CEA)",
 "(139.90 − 140.00) × 1,000,000 ＝ −100,000、(140.15 − 139.90) × 1,000,000 ＝ ＋250,000。合計は (140.15 − 140.00) × 1,000,000 と同じ": "(139.90 − 140.00) × 1,000,000 = −100,000, (140.15 − 139.90) × 1,000,000 = +250,000. The total is the same as (140.15 − 140.00) × 1,000,000",
 "0 km（同じ建物の中の簡略）": "0 km (simplified as within the same building)",
