@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆「AIは数学とコーディングだけ」という安心感、賞味期限切れのお知らせ――Benjamin Todd論考が示す「数年遅れの全領域アップデート」 | TTJ Blog 096</title>
+<meta name="description" content="「AIは検証可能なタスクでしか伸びていない」――80,000 Hours共同創業者のBenjamin Toddが、その通説にベンチマークと市場データで反論する論考を読み解く。法律0%→16%、哲学的推論は2028年前半に専門家並み（外挿予測）、嘘つきゲームでElo+400。ただし本稿は論考（オピニオン）の紹介であり、数字はすべてToddの二次引用、到達時期はトレンド外挿である。">
+<meta property="og:title" content="🏆「AIは数学とコーディングだけ」という安心感、賞味期限切れのお知らせ――Benjamin Todd論考が示す「数年遅れの全領域アップデート」 | TTJ Blog 096">
+<meta property="og:description" content="「検証しにくい」は「伸びていない」ではない。水準は低くても傾きは同じ――Todd論考が示す「数年遅れの全領域アップデート」を、帰属と留保を明示して読む。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/beyond-verifiable-tasks/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#20060D;--hdr2:#571C2E;--hdr3:#8A5A18}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 096 · AI ISN'T ONLY GETTING BETTER AT MATHS AND CODING</p>
+<h1><span class="ja">🏆「AIは数学とコーディングだけ」という安心感、賞味期限切れのお知らせ――Benjamin Todd論考が示す「数年遅れの全領域アップデート」</span><span class="en">🏆 "AI Is Only Good at Maths and Coding" — That Comfort Blanket Has Expired: Benjamin Todd's Essay and the "Years Behind, Everywhere" Update</span></h1>
+<p class="sub"><span class="ja">「検証しにくい仕事はまだ安全」――その前提に、80,000 Hours共同創業者のBenjamin Toddがベンチマークと市場データを並べて待ったをかけた。哲学・法律・嘘つきゲームまで、改善の「傾き」はどこも同じだという。ただしこれは論考（オピニオン）であり、数字はすべて彼の二次引用。その割り引き方も含めて読む。</span><span class="en">"Work that is hard to verify is still safe" — Benjamin Todd, co-founder of 80,000 Hours, lines up benchmarks and market data to challenge exactly that premise: the slope of improvement, he argues, is the same everywhere, from philosophy to law to bluffing games. But this is an opinion essay, and every figure in it is his secondary citation. We read it with that discount applied.</span></p>
+<p class="meta"><span class="ja">2026年12月11日</span><span class="en">December 11, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">「AIがすごいのは認める。でも、あれって数学とかプログラミングとか、答えがハッキリしている仕事だけでしょ？ 法律の微妙な判断とか、研究のセンスとか、人間同士の駆け引きはまだまだ無理だよね」</span><span class="en">"Sure, AI is impressive. But isn't that only at jobs with clear-cut answers — maths, programming, that sort of thing? The delicate judgement calls in law, a researcher's taste, the mind games between people — surely those are still beyond it, right?"</span></p>
+<p><span class="ja">私たちが大切にしてきたこの“最後の防波堤”に、真正面からツッコミを入れる論考が登場しました。80,000 Hoursの共同創業者であるBenjamin Todd氏による「AI isn't only getting better at maths and coding（AIは数学とコーディングだけで賢くなっているわけではない）」です。</span><span class="en">An essay has appeared that takes direct aim at this "last breakwater" we have been quietly treasuring. It is "AI isn't only getting better at maths and coding," by Benjamin Todd, co-founder of 80,000 Hours.</span></p>
+<p><span class="ja">最初に大事な前置きをしておきます。本記事で紹介するのは、あくまでTodd氏による論考（オピニオン）であり、査読を経た学術論文ではありません。また、Todd氏は「AIの急速な進歩」を前提にキャリア助言を行う組織の共同創業者という立場にあります。</span><span class="en">An important preface first. What this article introduces is Todd's essay — an opinion piece — not a peer-reviewed academic paper. Todd is also the co-founder of an organization whose career advice rests on the premise of rapid AI progress, and that standpoint matters.</span></p>
+<p><span class="ja">記事内で登場する個別の数値はすべてTodd氏が論考内でリンク・引用している各ベンチマークの二次引用であり、将来の到達時期に関する記述はトレンドの外挿による予測です。</span><span class="en">Every individual figure that appears here is a secondary citation — a benchmark that Todd links to and quotes in his essay — and every statement about future arrival dates is a prediction extrapolated from current trends.</span></p>
+<p><span class="ja">その前提を踏まえたうえで、Todd氏の主張・引用データ・将来予測を切り分けながら見ていくと――これがなかなか、笑っていられないほど面白い内容なのです。</span><span class="en">With that premise in mind, separating Todd's claims from his cited data and his forecasts turns out to be — uncomfortably, un-laughably — fascinating.</span></p>
+<h2><span class="ja">Todd氏の核心的な主張：「伸びていない」のではなく「数年遅れているだけ」</span><span class="en">Todd's Core Claim: Not "Not Improving" — Just "a Few Years Behind"</span></h2>
+<p><span class="ja">「検証可能なタスク（数学やコーディング）でしかAIは伸びていない」という通説に対し、Todd氏の主張は明快です。検証しにくいタスクでAIが伸びていないのではなく、単に「数年遅れているだけ」だというのです。</span><span class="en">Against the conventional wisdom — "AI is only improving at verifiable tasks (maths and coding)" — Todd's claim is crisp: AI is not failing to improve at hard-to-verify tasks; it is simply "a few years behind" there.</span></p>
+<p><span class="ja">Todd氏は、AIがこなせるタスクの長さ（時間ホライズン）の倍増スピードについて、以下の3層の結論を提示しています。</span><span class="en">On how fast the length of tasks AI can complete — the time horizon — is doubling, Todd offers a three-tier conclusion:</span></p>
+<ul class="compact">
+<li><span class="ja">ほとんどのタスク：2〜5か月で倍増</span><span class="en">Most tasks: horizons doubling every 2–5 months</span></li>
+<li><span class="ja">最も検証しやすいタスク：1〜2か月で倍増</span><span class="en">The most verifiable tasks: doubling every 1–2 months</span></li>
+<li><span class="ja">最も検証しにくいタスク：3〜10か月で倍増（遅いが、それでも速い）</span><span class="en">The least verifiable tasks: doubling every 3–10 months (slow — but still fast)</span></li>
+</ul>
+<p><span class="ja">「3〜10か月で倍増」を「遅い」と呼んでしまうあたり、すでにAI業界の時間感覚がバグり始めています。</span><span class="en">The fact that "doubling every 3–10 months" gets called "slow" tells you the AI world's sense of time is already starting to glitch.</span></p>
+<figure><svg viewBox="0 0 760 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="時間差の3レーン図">
+<text x="8" y="18" font-size="13" font-weight="700" fill="#14305A">AIの進歩は「時間差の3レーン」で進む（Todd論考の概念図）</text>
+<line x1="70" y1="36" x2="70" y2="298" stroke="#8a94a6" stroke-width="1.5"/>
+<line x1="70" y1="298" x2="742" y2="298" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text transform="translate(24,168) rotate(-90)" text-anchor="middle" font-size="11" style="fill:var(--ink)">AIがこなせるタスクの長さ（時間ホライズン・対数）</text>
+<text x="742" y="290" text-anchor="end" font-size="11" style="fill:var(--ink)">時間 →</text>
+<polyline points="80,232 300,168 520,104 716,52" fill="none" stroke="#B3402A" stroke-width="3"/>
+<polyline points="80,258 300,208 520,158 716,116" fill="none" stroke="#2E7D4F" stroke-width="3"/>
+<polyline points="80,282 300,248 520,214 716,182" fill="none" stroke="#14305A" stroke-width="3"/>
+<g fill="#B3402A"><circle cx="80" cy="232" r="4"/><circle cx="716" cy="52" r="4"/></g>
+<g fill="#2E7D4F"><circle cx="80" cy="258" r="4"/><circle cx="716" cy="116" r="4"/></g>
+<g fill="#14305A"><circle cx="80" cy="282" r="4"/><circle cx="716" cy="182" r="4"/></g>
+<g font-size="11.5" style="fill:var(--ink)" text-anchor="end">
+<text x="742" y="38" font-weight="700" fill="#B3402A">最速レーン：最も検証しやすい（数学・コーディング）</text>
+<text x="742" y="70">倍増 1〜2か月／TH2の「より検証可能」は1.6か月</text>
+<text x="742" y="102" font-weight="700" fill="#2E7D4F">中央レーン：ほとんどのタスク</text>
+<text x="742" y="134">倍増 2〜5か月（METR全体 3〜5か月／Upwork・実験設計は約3か月）</text>
+<text x="742" y="166" font-weight="700" fill="#14305A">後続レーン：最も検証しにくい（哲学・法律実務など）</text>
+<text x="742" y="198">倍増 3〜10か月</text>
+</g>
+<rect x="70" y="306" width="672" height="42" fill="#FBF3D9" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g style="fill:var(--ink)">
+<text x="82" y="326" font-size="11.5" font-weight="700">地下（まだ測れない領域）：TASTEベンチマーク／社会科学の「問い選び」</text>
+<text x="82" y="342" font-size="9.5">Todd氏：Frontier MathでGPT-1〜GPT-4が全て約0%だった頃と同じ状態かもしれない</text>
+</g>
+</svg><figcaption><span class="ja">「時間差の3レーン」――水準は違っても、傾きはどこも右肩上がり（Todd論考の概念図）</span><span class="en">"Three lanes, separated by time" — the levels differ, but every slope points up and to the right (a conceptual diagram of Todd's essay)</span><br><span class="ja">倍増時間はいずれもTodd氏が引用するMETR等の測定値・推計</span><span class="en">All doubling times are measurements and estimates Todd cites from METR and others</span></figcaption></figure>
+<h2><span class="ja">なぜ「曖昧な仕事」でも強化学習が効くのか？</span><span class="en">Why Does Reinforcement Learning Work Even on "Fuzzy" Work?</span></h2>
+<p><span class="ja">Todd氏は、その仕組みをこう説明します。</span><span class="en">Todd explains the mechanism as follows.</span></p>
+<p><span class="ja">まず、「検証可能性」は白黒の二択ではなく、程度の問題です。採点に時間がかかるタスクであっても、実効計算量が年約10倍のペースで増えているため、数学やコーディングと同じ強化学習の手法が効いていきます。Todd氏はこれを「同じ速度で、より長い道を進んでいる」と表現しています。</span><span class="en">First, "verifiability" is not a black-or-white binary but a matter of degree. Even for tasks that take a long time to grade, the same reinforcement-learning techniques used for maths and coding start to work, because effective compute is growing at roughly tenfold per year. Todd puts it this way: AI is "travelling at a similar speed, but along a longer road."</span></p>
+<p><span class="ja">さらに大きいのが「推論習慣の汎化」です。検証可能なタスクの訓練で身につけた「自分の答えを見直す」「行き詰まったら引き返す」といった推論のクセは、数学やコードの世界にとどまらず、他の領域にもそのまま持ち込まれるというのです。</span><span class="en">Bigger still is the "generalisation of reasoning habits." The habits trained on verifiable tasks — "double-check your answer," "backtrack when stuck" — do not stay inside the world of maths and code; they carry over, as-is, into other domains.</span></p>
+<h2><span class="ja">「曖昧な領域」で何が起きているのか？――Todd氏が引用する測定値と実例</span><span class="en">What Is Happening in the "Fuzzy" Zones? — The Measurements and Cases Todd Cites</span></h2>
+<p><span class="ja">具体的にどの分野でどれくらい伸びているのか、Todd氏が論考内で引用している測定値と事例を分野別に見てみましょう。</span><span class="en">So, concretely: in which fields, and by how much? Let us walk through the measurements and cases Todd cites in his essay, field by field.</span></p>
+<h3><span class="ja">1. 金融：4か月で起きた「手のひら返し」</span><span class="en">1. Finance: The Four-Month About-Face</span></h3>
+<p><span class="ja">もっとも分かりやすく、かつ人間味があるのが金融界のエピソードです。Todd氏によれば、CitadelのKen Griffin氏は2026年1月に「AIの出力はほぼゴミ」と切り捨てていました。ところが、わずか4か月後には「修士・博士が数週間〜数か月かける仕事を、AIエージェントが数時間〜数日でこなす」と発言を一変させたといいます。人間の意見が4か月でここまで変わるのは、よほどの衝撃があったに違いありません。</span><span class="en">The most vivid — and most human — episode comes from finance. According to Todd, Citadel's Ken Griffin dismissed AI's output in January 2026 as mostly "garbage." Barely four months later, he had reversed himself completely: work that people with masters and PhDs in finance would take weeks or months over, he said, was being done by AI agents in hours or days. For a human opinion to swing that far in four months, the shock must have been considerable.</span></p>
+<h3><span class="ja">2. 法律：0%から16%へ、支出は3倍</span><span class="en">2. Law: From 0% to 16%, and Spending Tripled</span></h3>
+<p><span class="ja">実務的な法律タスクを評価する「Harvey LAB」について、Todd氏が引用するデータによれば、2026年3月にGPT-5.4のスコアが0%だったタスクを、同年11月にはGPT-6.2が約16%こなせるようになりました。あわせて、法律AIへの支出は2026年に約3倍に増えています。</span><span class="en">On Harvey LAB, which evaluates realistic legal tasks, the data Todd cites says that tasks on which GPT-5.4 scored 0% in March 2026 were being completed about 16% of the time by GPT-6.2 by November. Alongside that, spending on AI for law applications roughly tripled in 2026.</span></p>
+<h3><span class="ja">3. 概念的・哲学的推論：専門家が採点するベンチマークで急改善</span><span class="en">3. Conceptual and Philosophical Reasoning: Rapid Gains on an Expert-Graded Benchmark</span></h3>
+<p><span class="ja">「哲学的な議論なんてAIにできるわけがない」と思いたくなりますが、Todd氏が引用する非営利団体Redwood Research作成のベンチマーク「LMCA」（1,000超の概念論証を専門家が採点）では、過去3年で急激な改善が見られました。</span><span class="en">"Philosophical argument is surely beyond AI," one wants to say — but in LMCA, the benchmark built by the non-profit Redwood Research that Todd cites (over a thousand conceptual arguments, graded by experts), the last three years have seen rapid improvement.</span></p>
+<p><span class="ja">ここから先はTodd氏の外挿予測ですが、2023年以降のトレンドをそのまま延長すると、2028年前半には人間専門家と同等に到達すると予測しています。</span><span class="en">What follows is Todd's extrapolation, not a measurement: extending the post-2023 trend forward, he projects parity with human experts in the first half of 2028.</span></p>
+<h3><span class="ja">4. 研究の「センス」：実験設計の倍増時間は約3か月</span><span class="en">4. Research "Taste": Experiment Design Now Doubles in About Three Months</span></h3>
+<p><span class="ja">科学者ならではの領域と思われていた「実験設計」のベンチマークでも、Todd氏の引用によれば2026年初頭から改善が加速し、2025年10月以降の倍増時間は約3か月となっています。</span><span class="en">Even in experiment design — long considered the scientist's own territory — the benchmark Todd cites shows improvement accelerating from the start of 2026, with a doubling time of about three months since October 2025.</span></p>
+<h3><span class="ja">5. 社会性：嘘つきゲームとディベート</span><span class="en">5. Social Skills: Bluffing Games and Debate</span></h3>
+<p><span class="ja">「人間の機微や心理戦は別」という希望も揺らいでいます。Todd氏が引用するデータによると、嘘と戦略が飛び交うゲーム「Blood on the Clocktower」において、GPT-6 AstraはOpus 4.6比でEloレート+400超という大幅な伸びを記録しました。</span><span class="en">The hope that "human subtlety and psychological warfare are different" is also wobbling. In the data Todd cites, on Blood on the Clocktower — a game of deception and strategy — GPT-6 Astra recorded an Elo more than 400 points above Opus 4.6.</span></p>
+<p><span class="ja">また、2025年12月時点で、最良モデルはテキストによる説得で世界チャンピオンのディベーターを上回ったとされています。</span><span class="en">And as of December 2025, the best models were reportedly more persuasive in text chat than world champion debaters.</span></p>
+<h3><span class="ja">6. 創作：NYTクイズで過半数、ただしTodd氏自身の留保つき</span><span class="en">6. Creative Writing: A Majority in the NYT Quiz — with Todd's Own Caveat</span></h3>
+<p><span class="ja">2026年のニューヨーク・タイムズのクイズでは、読者は伝説的作家の文章よりもAI生成文を過半数で好んだとTodd氏は紹介しています。</span><span class="en">In a 2026 New York Times quiz, Todd reports, readers preferred AI-generated text to that of "legendary authors" more than half the time.</span></p>
+<p><span class="ja">ただし、ここはTodd氏自身が冷静な留保を付けています。創作ライティングにおけるEloの伸びは他分野より小さめであり、Opus 5.5は1年前の最良モデル比で約+100にとどまっているとのことです。</span><span class="en">Here, though, Todd himself attaches a sober caveat: the Elo gains in creative writing are smaller than in other areas, with Opus 5.5 only about 100 points above the best model of a year earlier.</span></p>
+<h3><span class="ja">7. 「曖昧さ」と「実世界」の検証：METRとUpwork</span><span class="en">7. "Messiness" and the Real World: METR and Upwork</span></h3>
+<p><span class="ja">こうした個別分野だけでなく、より広範な評価指標も引用されています。</span><span class="en">Beyond individual fields, Todd also cites broader yardsticks.</span></p>
+<p><span class="ja">METRの時間ホライズン：Todd氏の引用によれば、2024年以降3〜5か月で倍増しています。タスクを「曖昧さ（messiness）」で分類しても、曖昧なタスクは水準こそ低いものの、改善速度は同じでした。2026年11月20日の新しい評価「TH2」でも採点コストの高いタスクが同程度に改善していますが、TH2の内訳では「より検証可能」なタスクの倍増時間が1.6か月とさらに速いことも示されています。</span><span class="en">METR's time horizons: by Todd's citation, these have been doubling every 3–5 months since 2024. Even when tasks are sorted by "messiness," the messy tasks, while lower in level, were improving at the same rate. The newer TH2 evaluation (November 20, 2026) likewise found tasks that are costlier to build and score improving about as fast — though the TH2 breakdown also shows the "more verifiable" tasks doubling even faster, every 1.6 months.</span></p>
+<p><span class="ja">実世界の仕事と企業支出：Upwork由来の10〜30時間のリモートワーク課題でも、倍増時間は約3か月です。企業のフロンティアモデルへの支出は2026年の最初の9か月で6倍に膨れ上がり、年率1,000億ドル超に達しています。</span><span class="en">Real-world work and corporate spending: on remote-work tasks of 10–30 hours drawn from Upwork, the doubling time is again about three months. And company spending on frontier models grew sixfold in the first nine months of 2026, reaching over $100 billion annualised.</span></p>
+<h2><span class="ja">Todd氏自身が認める「まだ改善が見えない領域」</span><span class="en">The Areas Todd Himself Admits Show No Improvement Yet</span></h2>
+<p><span class="ja">ここまで読むと「もうAIに勝てる場所はないのか」と頭を抱えたくなりますが、Todd氏は自身の主張にとって都合の悪い例外もきちんと挙げています。</span><span class="en">By this point you may be clutching your head — "is there anywhere left where AI isn't coming?" — but Todd is careful to list the exceptions that cut against his own argument.</span></p>
+<p><span class="ja">現在、改善が見えていない領域として彼が挙げるのは、以下の2つです。</span><span class="en">The two areas he names as showing no visible improvement yet are these:</span></p>
+<ul class="compact">
+<li><span class="ja">AnthropicのTASTEベンチマーク（さらに難しい研究センスを測る評価）</span><span class="en">Anthropic's TASTE benchmark (an even harder evaluation of research taste)</span></li>
+<li><span class="ja">社会科学において「どの問いに取り組むか」を選ぶ能力</span><span class="en">In social science, the ability to choose which questions to work on in the first place</span></li>
+</ul>
+<p><span class="ja">「ほら、やっぱり研究の核心や問いを立てる力は人間だけのものだ！」と胸をなで下ろしたくなりますが、Todd氏はそこに不穏なひと言を付け加えています。</span><span class="en">"See? The core of research — the power to frame the question — is still ours alone!" You may want to sigh with relief, but Todd appends an ominous footnote.</span></p>
+<p><span class="ja">それは、「測定できるほど育っていないだけかもしれない」という可能性です。かつて数学ベンチマーク「Frontier Math」で、GPT-1からGPT-4までがすべて約0%だったのとまったく同じ状態にあるだけかもしれない――というのがTodd氏の見立てです。</span><span class="en">It is the possibility that these areas have "simply not yet grown enough to measure." They may be in exactly the state Frontier Math was in when GPT-1 through GPT-4 all scored roughly 0% on it — that is Todd's reading.</span></p>
+<h2><span class="ja">論考としてどう読むべきか</span><span class="en">How to Read This Essay</span></h2>
+<p><span class="ja">「検証しにくい仕事は安全圏」という無意識の前提に対し、多様なベンチマークと市場データを並べて疑問を突きつけてくるのが、本論考の読みどころです。</span><span class="en">The heart of the essay is this: against our unconscious premise that "hard-to-verify work is a safe zone," it arrays a spread of benchmarks and market data and asks whether the premise still holds.</span></p>
+<p><span class="ja">著者の立場や、二次引用・外挿予測であるという前提は割り引いて見る必要があります。</span><span class="en">The author's standpoint, and the fact that these are secondary citations and extrapolated forecasts, must be discounted accordingly.</span></p>
+<p><span class="ja">それでも、「数学とコーディングだけだから大丈夫」と安心する前に、後ろのレーンを走る新幹線がどれくらいの速度で迫っているのか、一度振り返っておく価値はありそうです。</span><span class="en">Even so — before relaxing into "it's only maths and coding, we're fine" — it is worth glancing back once to check how fast the shinkansen on the rear lane is actually closing in.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>「検証しにくい」は「伸びていない」ではない。水準は低くても傾きは同じ――その時間差こそが、私たちの残り時間だ。</span><span class="en"><strong>Editor's One-Liner:</strong> "Hard to verify" does not mean "not improving." The level is lower, but the slope is the same — and that time lag is exactly the time we have left.</span></div>
+<h2><span class="ja">出典・参考</span><span class="en">Sources</span></h2>
+<ul class="src">
+<li><span class="ja">Benjamin Todd論考「AI isn't only getting better at maths and coding」（benjamintodd.org）※本記事の一次ソース</span><span class="en">Benjamin Todd's essay, "AI isn't only getting better at maths and coding" (benjamintodd.org) — the primary source for this article</span> <a href="https://benjamintodd.org/p/verifiable-tasks">benjamintodd.org</a></li>
+<li><span class="ja">※ 本記事は論考（オピニオン）の紹介であり、査読論文ではない。本文中の数値はすべてTodd氏が各ベンチマークから引用した二次引用であり、到達時期の記述はトレンドの外挿による予測である。</span><span class="en">Note: This article introduces an opinion essay, not a peer-reviewed paper. Every figure in the text is a secondary citation by Todd from the respective benchmarks, and the arrival dates are extrapolations of current trends.</span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 096 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../theta-weight-foundation-model/">Blog 095 ― AIの「脳みそ」を5万個まとめて圧縮してみた――重みそのものを学習する基盤モデル「Theta」が、LLMの重み手書きを数百倍の差で置き去りにした日</a> ／ 次の記事：<a href="../model-7-risk-update/">Blog 105 ― 🏆「事件は起きていない。ただ、物差しが折れた」——Anthropicが未公開モデル「Model 7」でリスク評価を引き上げた本当の理由</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../theta-weight-foundation-model/">Blog 095 — We Compressed 50,000 AI Brains in One Go — The Day Theta, the Foundation Model That Learns from Weights Themselves, Left the LLM's Hand-Written Weights Behind by a Factor of Hundreds</a> / Next: <a href="../model-7-risk-update/">Blog 105 — 🏆'Nothing Happened. The Ruler Just Snapped' — Why Anthropic Raised Its Risk Ratings Over the Unreleased 'Model 7'</a></span></div></footer>
+<script>
+(function(){
+try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
