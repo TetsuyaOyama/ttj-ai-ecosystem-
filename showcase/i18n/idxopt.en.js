@@ -1,5 +1,12 @@
 /* TTJ idxopt: Japanese -> English table (loaded only when English is chosen). */
 window.TTJ_I18N = {
+"アニメーション解説：<a href=\"option-payoff.html\">▶ オプションの損益図</a> <a href=\"straddle-range.html\">▶ 組み合わせの損益図</a> <a href=\"put-call-parity.html\">▶ プット・コール・パリティ</a> <a href=\"iv-skew.html\">▶ インプライド・ボラティリティとスキュー</a> <a href=\"delta-gamma.html\">▶ デルタとガンマ</a>": "Animation explainers: <a href=\"option-payoff.html\">▶ Option Payoff Diagrams</a> <a href=\"straddle-range.html\">▶ Payoff Diagrams of Combinations</a> <a href=\"put-call-parity.html\">▶ Put-Call Parity</a> <a href=\"iv-skew.html\">▶ Implied Volatility and Skew</a> <a href=\"delta-gamma.html\">▶ Delta and Gamma</a>",
+"▶ インプライド・ボラティリティとスキュー": "▶ Implied Volatility and Skew",
+"▶ デルタとガンマ": "▶ Delta and Gamma",
+"▶ まずアニメーションでつかむ：<a href=\"iv-skew.html\">インプライド・ボラティリティとスキュー（約3分30秒）</a>": "▶ First, get the idea from an animation: <a href=\"iv-skew.html\">Implied Volatility and Skew (about 3 min 30 s)</a>",
+"アニメーション解説：インプライド・ボラティリティとスキュー": "Animation guide: Implied Volatility and Skew",
+"▶ まずアニメーションでつかむ：<a href=\"delta-gamma.html\">デルタとガンマ（約3分30秒）</a>": "▶ First, get the idea from an animation: <a href=\"delta-gamma.html\">Delta and Gamma (about 3 min 30 s)</a>",
+"アニメーション解説：デルタとガンマ": "Animation guide: Delta and Gamma",
 "アニメーション解説：<a href=\"option-payoff.html\">▶ オプションの損益図</a> <a href=\"straddle-range.html\">▶ 組み合わせの損益図</a> <a href=\"put-call-parity.html\">▶ プット・コール・パリティ</a>": "Animation explainers: <a href=\"option-payoff.html\">▶ Option Payoff Diagrams</a> <a href=\"straddle-range.html\">▶ Payoff Diagrams of Combinations</a> <a href=\"put-call-parity.html\">▶ Put-Call Parity</a>",
 "▶ プット・コール・パリティ": "▶ Put-Call Parity",
 "▶ まずアニメーションでつかむ：<a href=\"put-call-parity.html\">プット・コール・パリティ（約3分20秒）</a>": "▶ First, get the idea from an animation: <a href=\"put-call-parity.html\">Put-Call Parity (about 3 min 20 s)</a>",
