@@ -1,5 +1,7 @@
 /* TTJ showcase top page: Japanese -> English table (loaded only when English is chosen). Keys are the normalized innerHTML / text of the Japanese page. */
 window.TTJ_I18N = {
+"▶ 受電から機器までの電力の流れ": "▶ The Power Path from Grid to Equipment",
+"▶ メモリと相互接続": "▶ Memory and Interconnects",
 "▶ CPU サーバーの中身": "▶ Inside a CPU Server",
 "▶ 破綻処理と損失の負担の順序": "▶ Default Management and the Loss Waterfall",
 "▶ プット・コール・パリティ": "▶ Put-Call Parity",
