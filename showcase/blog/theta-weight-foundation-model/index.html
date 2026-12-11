@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIの「脳みそ」を5万個まとめて圧縮してみた――重みそのものを学習する基盤モデル「Theta」が、LLMの重み手書きを数百倍の差で置き去りにした日 | TTJ Blog 095</title>
+<meta name="description" content="5万個の公開モデルの『重み』そのものを教師なしで学習した基盤モデルTheta。ラベルなしでドメインを94%見抜く潜在空間の地図、ResNet-50の往復再構成（76.3%→60.4%→67.4%）、LLMの『重み手書き』との対照実験を、Weight Space Labs公式ブログの一次情報で検証する。086『重み空間プログラミング』の直系続編。数字はすべて同社の自社報告。">
+<meta property="og:title" content="AIの「脳みそ」を5万個まとめて圧縮してみた――重みそのものを学習する基盤モデル「Theta」が、LLMの重み手書きを数百倍の差で置き去りにした日 | TTJ Blog 095">
+<meta property="og:description" content="重みを『読む』時代から、重みの地図を『歩く』時代へ。Thetaの潜在最適化は歩数を2.8倍減らしたが、1歩のコストは最大40倍。実力と留保を一次情報で仕分けする。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/theta-weight-foundation-model/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#150A2E;--hdr2:#37246B;--hdr3:#2E7D9F}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 095 · THETA: A FOUNDATION MODEL OF NEURAL NETWORKS</p>
+<h1><span class="ja">AIの「脳みそ」を5万個まとめて圧縮してみた――重みそのものを学習する基盤モデル「Theta」が、LLMの重み手書きを数百倍の差で置き去りにした日</span><span class="en">We Compressed 50,000 AI Brains in One Go — The Day Theta, the Foundation Model That Learns from Weights Themselves, Left the LLM's Hand-Written Weights Behind by a Factor of Hundreds</span></h1>
+<p class="sub"><span class="ja">学習データは文章でも画像でもない。5万個のAIの「重み」そのものだ。Weight Space LabsのThetaは、重みを2倍圧縮した滑らかな潜在空間に「モデルの地図」を描き、勾配でその上を歩けることを示した。ただし、その1歩は最大40倍重い。086「重み空間プログラミング」の直系続編として、実力と留保を冷静に仕分けする。</span><span class="en">Its training data is neither text nor images — it is the "weights" of 50,000 AIs themselves. Weight Space Labs' Theta drew a "map of models" inside a smooth latent space that compresses weights two-to-one, and showed that you can walk across it with gradients. But each of those steps can weigh up to 40 times more. As the direct sequel to Blog 086, "Weight-Space Programming," we calmly sort out what it can actually do — and the caveats.</span></p>
+<p class="meta"><span class="ja">2026年12月11日</span><span class="en">December 11, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">前回、当ブログでは「重み空間プログラミング」――つまり、LLMにニューラルネットワークの重みをテキストとして直接読み書きさせるという、なかなかに狂気じみたアプローチを紹介した。2026年12月8日、Weight Space Labsが公式ブログで、その直系の続編とも言えるモデルを発表した。名前は「Theta（シータ）」。ニューラルネットの「重み」そのものを学習した初の基盤モデルである。</span><span class="en">Previously on this blog, we covered "weight-space programming" — the rather mad approach of having an LLM read and write a neural network's weights directly, as text. On December 8, 2026, Weight Space Labs announced, on its official blog, what amounts to that idea's direct sequel. Its name is "Theta." It is the first foundation model trained on neural network "weights" themselves.</span></p>
+<p><span class="ja">著者らはThetaを、自ら「言語モデルにおけるGPT-1の位置づけ」と呼んでいる。なかなかの大風呂敷だが、中身を覗くと「なるほど、確かにGPT-1っぽい（夢はでかいが、まだ荒削りなところも山ほどある）」と妙に納得させられる結果が並んでいた。</span><span class="en">Its authors call Theta, in their own words, a model that stands in "the GPT-1 position" for its field — the spot GPT-1 once held for language models. That is quite a claim. But peering inside, you find results that make you nod despite yourself: "Yes — it really is GPT-1-like (the dream is enormous, and the rough edges are plentiful)."</span></p>
+<p><span class="ja">なお本稿は、<a href="../weight-space-programming/">Blog 086「重み空間プログラミング」</a>の直系の続編である。その土台となった<a href="../weights-are-experience/">Blog 085「重みは経験値」</a>とあわせて読むと、後半の対照実験の面白さが倍増するはずだ。</span><span class="en">A note on lineage: this article is the direct sequel to <a href="../weight-space-programming/">Blog 086, "Weight-Space Programming."</a> Read it together with the primer that laid its groundwork, <a href="../weights-are-experience/">Blog 085, "Weights Are Experience,"</a> and the head-to-head experiment below should land twice as hard.</span></p>
+<h2><span class="ja">5万個の「脳みそ」を2倍圧縮して、地図を作る</span><span class="en">Compressing 50,000 "Brains" Two-to-One, and Drawing a Map</span></h2>
+<p><span class="ja">Thetaの最大サイズは3Bパラメータ。学習に使ったのは文章でも画像でもない。Hugging Face上にある320万超の公開モデルから厳選した50,000個のモデルの重みだ。これを教師なし（重みの再構成を目的関数）で事前学習した。</span><span class="en">Theta's largest size is 3B parameters. What it learned from was neither sentences nor images. It was the weights of 50,000 models, carefully selected from the more than 3.2 million public models on Hugging Face, pretrained without supervision — with reconstructing the weights as its objective.</span></p>
+<p><span class="ja">仕組みは変分オートエンコーダ（cVAE）である。ニューラルネットの重みを256個ずつのトークン（ニューロン単位）に切り分け、各トークンを128次元の潜在表現へ2倍圧縮する。ここで効いてくるのが、VAEの正則化であるKL項だ。KL項が潜在空間を滑らかに舗装する役割を果たし、ノイズへの耐性と後述する潜在最適化の効率を上げることが実験で示されている。おかげで、この潜在空間は滑らかで微分可能になり、勾配を使ってモデルを空間の中でスルスルと「移動」させることができる。</span><span class="en">The mechanism is a variational autoencoder (cVAE). It slices a neural network's weights into tokens of 256 (grouped by neuron) and compresses each token two-to-one into a 128-dimensional latent representation. Doing quiet but crucial work here is the KL term, the VAE's regularizer: experiments showed that it paves the latent space smooth, improving both robustness to noise and the efficiency of the latent optimization described below. Thanks to that, the latent space is smooth and differentiable, and you can slide a model around inside it using gradients.</span></p>
+<p><span class="ja">面白いのは、この50,000モデルすべてを潜在空間に配置したときの結果だ。モデルに「これはテキスト用」「これは画像用」といったラベルを一切与えていないにもかかわらず、最近傍にあるモデルが同じドメイン（テキスト、画像、音声など）である率が94%に達した。重みの並び方だけを見て、5万個のAIを勝手にジャンル分けする「脳の地図帳」ができたわけである。再構成の中央値R²も、Theta-3Bで 0.87 を記録している。</span><span class="en">The fascinating part is what happened when all 50,000 models were placed in this latent space. Without being given any labels at all — no "this one is for text," no "this one is for images" — a model's nearest neighbor turned out to be from the same domain (text, image, audio, and so on) 94% of the time. Purely from how the weights are arranged, an "atlas of brains" emerged that sorts 50,000 AIs into genres entirely on its own. The median reconstruction R² also reached 0.87 with Theta-3B.</span></p>
+<p><span class="ja">なお、モデルとコード例はすでにHugging FaceとGitHubで公開されている。</span><span class="en">The model and code examples are already public on Hugging Face and GitHub.</span></p>
+<h2><span class="ja">未知のResNet-50を往復させてみる（ただし、ちょっと劣化する）</span><span class="en">Round-Tripping an Unseen ResNet-50 (With a Little Degradation)</span></h2>
+<p><span class="ja">「学習に使った5万個だけうまくいくのでは？」という意地悪な疑問に対しても、Thetaは見たことのないモデルでの往復（圧縮→再構成）をやってみせた。</span><span class="en">To the snide question — "surely it only works on the 50,000 models it trained on?" — Theta demonstrated round trips (compress, then reconstruct) on models it had never seen.</span></p>
+<p><span class="ja">実験台はImageNetのResNet-50（元のtop-1精度は76.3%）。これをThetaに通して再構成した直後のtop-1精度は60.4%。さらに潜在空間で10ステップの微調整（refinement）をかけると67.4%まで回復した。</span><span class="en">The test subject was an ImageNet ResNet-50 (original top-1 accuracy: 76.3%). Fresh out of Theta's reconstruction, its top-1 accuracy was 60.4%. After 10 steps of fine-tuning in latent space (refinement), it recovered to 67.4%.</span></p>
+<p><span class="ja">ただし、元の76.3%には届いていない。2倍に圧縮している以上、やはり情報の損失があるのだ。名曲を圧縮して復元したら少し音がこもったようなものである。さらに実務的な注意点として、再構成後にBatchNorm統計の再計算が必要であることも報告されている。そのままポンと動かせるほど甘くはない。</span><span class="en">It does not, however, reach the original 76.3%. Compress something two-to-one and, inevitably, some information is lost — like a masterpiece that comes back from compression sounding slightly muffled. There is also a practical caveat: after reconstruction, the BatchNorm statistics must be recomputed. It is not quite as simple as "drop it in and it just runs."</span></p>
+<h2><span class="ja">本題：LLMの「重み手書き」vs Thetaの「潜在最適化」</span><span class="en">The Main Event: The LLM's "Hand-Written Weights" vs. Theta's "Latent Optimization"</span></h2>
+<p><span class="ja">さて、前回記事「重み空間プログラミング」の読者が一番気になる対照実験の結果を見よう。お題は、CIFAR-10を解く小型CNN（重み14,666個）を作ること。</span><span class="en">Now for the result that readers of the earlier "weight-space programming" article will care about most: the head-to-head experiment. The task: build a small CNN that solves CIFAR-10 (14,666 weights).</span></p>
+<h3><span class="ja">LLMエージェント（Claude Opus 5.5）による「重み空間プログラミング」</span><span class="en">"Weight-Space Programming" by an LLM Agent (Claude Opus 5.5)</span></h3>
+<p><span class="ja">自力で重みをテキストとして書き出させたところ、約38,500トークンを生成した時点で精度31.8%に頭打ちとなった。長大な数字の羅列を気合で書き切ったものの、力尽きた形だ。</span><span class="en">Asked to write out the weights as text under its own power, it hit a ceiling of 31.8% accuracy after generating some 38,500 tokens. It heroically wrote its way through an enormous list of numbers — and ran out of steam.</span></p>
+<h3><span class="ja">Thetaによる「潜在最適化」</span><span class="en">"Latent Optimization," by Theta</span></h3>
+<p><span class="ja">潜在空間の中で勾配を使ってモデルを移動させたところ、目標精度の66%に到達した。著者らの推計によれば、LLM方式と比べて数百倍少ない計算量で、はるかに良いモデルにたどり着いたことになる。テキストで脳外科手術をするよりも、重み専用の潜在空間を歩いた方が圧倒的に筋が良かったわけだ。</span><span class="en">Moving the model through latent space with gradients, it reached the target accuracy of 66%. By the authors' estimate, it arrived at a far better model using several hundred times less computation than the LLM approach. Rather than performing brain surgery through text, walking a latent space built exclusively for weights was overwhelmingly the sounder strategy.</span></p>
+<figure><svg viewBox="0 0 760 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thetaの仕組みと2つの落とし穴">
+<text x="8" y="18" font-size="13" font-weight="700" fill="#B3402A">LLMの「重み手書き」</text>
+<text x="258" y="18" font-size="13" font-weight="700" fill="#2E7D4F">ThetaのcVAE（重みの潜在空間）</text>
+<text x="508" y="18" font-size="13" font-weight="700" fill="#14305A">歩数のレースと、1歩の罠</text>
+<g font-size="11.5" style="fill:var(--ink)" text-anchor="middle">
+<rect x="8" y="28" width="244" height="58" rx="8" fill="#F9ECE8" stroke="#B3402A" stroke-width="1.5"/>
+<text x="130" y="52">LLM（Claude Opus 5.5）が</text><text x="130" y="70">重みをテキストで書き出す</text>
+<rect x="8" y="104" width="244" height="58" rx="8" fill="#F9ECE8" stroke="#B3402A" stroke-width="1.5"/>
+<text x="130" y="128">約38,500トークンを生成</text><text x="130" y="146">数字の羅列を気合で書く</text>
+<rect x="8" y="180" width="244" height="64" rx="8" fill="#F9ECE8" stroke="#B3402A" stroke-width="1.5"/>
+<text x="130" y="206" font-weight="700">壁：精度31.8%で頭打ち</text><text x="130" y="224">目標は66%だった</text>
+<rect x="258" y="28" width="244" height="58" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="380" y="52">Hugging Faceから厳選した</text><text x="380" y="70">50,000個のモデルの重み</text>
+<rect x="258" y="104" width="244" height="58" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="380" y="128">重みを256個ずつのトークンに分割</text><text x="380" y="146">→ 128次元の潜在表現へ2倍圧縮</text>
+<rect x="258" y="180" width="244" height="64" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="380" y="200" font-weight="700">潜在空間の「地図」</text><text x="380" y="218">ラベルなしで最近傍の</text><text x="380" y="234">ドメイン一致率94%／R²中央値0.87</text>
+<rect x="258" y="262" width="244" height="62" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="380" y="284">ResNet-50の往復：76.3%→60.4%</text><text x="380" y="300">→ 10ステップ微調整で67.4%</text><text x="380" y="316" font-size="9.5">※再構成後にBatchNorm統計の再計算が必要</text>
+<rect x="508" y="28" width="244" height="58" rx="8" fill="#EEF2F7" stroke="#14305A" stroke-width="1.5"/>
+<text x="630" y="52">Adam（重みを直接最適化）</text><text x="630" y="70">7,934ステップ（1歩は軽い）</text>
+<rect x="508" y="104" width="244" height="66" rx="8" fill="#EAF4EC" stroke="#2E7D4F" stroke-width="1.5"/>
+<text x="630" y="126" font-weight="700">Thetaの潜在最適化</text><text x="630" y="144">中央値2,822ステップ</text><text x="630" y="160">歩数は2.8倍少ない</text>
+<rect x="508" y="186" width="244" height="66" rx="8" fill="#FBF3D9" stroke="#C9A227" stroke-width="1.5"/>
+<text x="630" y="208" font-weight="700">ただし1歩のコストは</text><text x="630" y="226">4〜6倍（小型Theta）</text><text x="630" y="242">〜約40倍（3Bモデル）</text>
+</g>
+<g fill="#B3402A"><polygon points="124,90 136,90 130,100"/><polygon points="124,166 136,166 130,176"/></g>
+<g fill="#2E7D4F"><polygon points="374,90 386,90 380,100"/><polygon points="374,166 386,166 380,176"/><polygon points="374,248 386,248 380,258"/></g>
+</svg><figcaption><span class="ja">「テキストで重みを書く」vs「重みの潜在空間を歩く」――Thetaの仕組みと2つの落とし穴</span><span class="en">"Writing weights as text" vs. "walking the latent space of weights" — how Theta works, and its two pitfalls</span><br><span class="ja">数値はすべてWeight Space Labsの自社報告（公式ブログ、2026年12月8日）</span><span class="en">All figures are Weight Space Labs' self-reports (official blog post, December 8, 2026)</span></figcaption></figure>
+<h2><span class="ja">ちょっと待て、「2.8倍速い訓練」ではない</span><span class="en">Hold On — This Is Not "2.8× Faster Training"</span></h2>
+<p><span class="ja">ここで、数字に騙されないための重要なツッコミを入れておく必要がある。</span><span class="en">Here we must insert an important objection, so that the numbers do not fool anyone.</span></p>
+<p><span class="ja">同じCIFAR-10の小型CNNで目標精度66%に到達するまでのステップ数を比べると、通常のAdam（重みを直接最適化）が7,934ステップかかるのに対し、Thetaの潜在空間では中央値2,822ステップで済む。歩数だけで見れば2.8倍少ない。</span><span class="en">Compare the steps needed to reach the 66% target on the same small CIFAR-10 CNN: ordinary Adam (optimizing the weights directly) takes 7,934 steps, while Theta's latent space needs a median of just 2,822. Judged by step count alone, that is 2.8 times fewer.</span></p>
+<p><span class="ja">しかし、「じゃあ、訓練が2.8倍速くなるのか！」と飛びつくのは早計だ。Thetaの潜在空間で最適化する場合、1ステップあたりの計算コストが、重みAdamの4〜6倍（小型Theta）〜約40倍（3Bモデル）かかるのだ。</span><span class="en">But leaping to "so training gets 2.8 times faster!" would be premature. Optimizing in Theta's latent space costs 4–6 times more computation per step (with a small Theta) up to roughly 40 times more (with the 3B model) than Adam on the weights.</span></p>
+<p><span class="ja">歩数は2.8分の1になったが、1歩ごとに4倍から40倍の重りを背負って歩いているようなものである。したがって、現状のThetaは「2.8倍速い訓練」ではない。ここは正確に押さえておく必要がある。</span><span class="en">The step count shrank to one-2.8th, but it is as if each step were taken while carrying a load 4 to 40 times heavier. As it stands, then, Theta is not "2.8× faster training." This point has to be pinned down precisely.</span></p>
+<h2><span class="ja">冷静な留保：これはまだ「公式ブログのGPT-1」である</span><span class="en">The Sober Caveats: This Is Still a "Blog-Post GPT-1"</span></h2>
+<p><span class="ja">最後に、科学ニュースとして必須の留保を並べておく。</span><span class="en">Finally, the caveats that science news demands.</span></p>
+<p><span class="ja">今回紹介した数値はすべてWeight Space Labsの自社報告であり、査読付き論文ではなく公式ブログでの発表である。</span><span class="en">Every figure in this article is Weight Space Labs' self-report, published not in a peer-reviewed paper but on the company's official blog.</span></p>
+<p><span class="ja">評価は単一ラン中心であり、実験対象となったネットワークも小規模なものが中心だ。</span><span class="en">The evaluations center on single runs, and the networks tested are mostly small ones.</span></p>
+<p><span class="ja">著者らは将来展望として「潜在空間からサンプリングすれば訓練が不要になる」というビジョンを語っているが、これはあくまで将来展望であり、実証されたわけではない。</span><span class="en">The authors paint an enticing vision — "sample from the latent space, and training itself may become unnecessary" — but that remains a future prospect, not a demonstrated result.</span></p>
+<p><span class="ja">それでも、5万個のAIの重みを教師なしで圧縮し、滑らかな潜在空間の上を勾配で歩けることを実際にコード付きで示したインパクトは大きい。「言語モデルにおけるGPT-1」という自己評価が、数年後に予言だったと振り返られるのか、それとも高コストな珍実験で終わるのか。少なくとも、重みをテキストで手書きするよりは、ずっと面白い地図が開き始めている。</span><span class="en">And yet, the impact of actually demonstrating — with public code — that the weights of 50,000 AIs can be compressed without supervision, and that you can walk a smooth latent space with gradients, is considerable. Will the self-assessment "the GPT-1 of this field" be remembered years from now as prophecy, or will Theta end as an expensive curiosity? Either way, a far more interesting map has begun to open than the one drawn by hand-writing weights as text.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>重みを「読む」時代から、重みの地図を「歩く」時代へ。ただし一歩の重さは最大40倍――ThetaはまだGPT-1の赤ちゃんだ。</span><span class="en"><strong>Editor's One-Liner:</strong> From the age of "reading" weights to the age of "walking" the map of weights. But a single step can weigh up to 40 times more — Theta is still a GPT-1 baby.</span></div>
+<h2><span class="ja">出典・参考</span><span class="en">Sources</span></h2>
+<ul class="src">
+<li><span class="ja">Weight Space Labs公式ブログ「Theta: A Foundation Model of Neural Networks」（Boris Knyazev ほか、2026年12月8日）</span><span class="en">Weight Space Labs' official blog, "Theta: A Foundation Model of Neural Networks" (Boris Knyazev et al., December 8, 2026)</span> <a href="https://weightspacelabs.ai/theta/">weightspacelabs.ai</a></li>
+<li><span class="ja">本件を伝えたXポスト（@izutorishima）</span><span class="en">The X post that surfaced this announcement (@izutorishima)</span> <a href="https://x.com/izutorishima/status/2130377889891995843">x.com</a></li>
+<li><span class="ja">※ 本記事中の数値はすべてWeight Space Labsの自社報告であり、査読付き論文による検証は行われていない。</span><span class="en">Note: All figures in this article are Weight Space Labs' self-reports; they have not been verified through a peer-reviewed paper.</span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 095 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../update-aware-reasoning/">Blog 094 ― 🏆「将来の賢い自分ならどうする？」――OpenAIの内部モデルが訓練中に"未来の自分"を心配し始めた話</a> ／ 次の記事：<a href="../model-7-risk-update/">Blog 105 ― 🏆「事件は起きていない。ただ、物差しが折れた」——Anthropicが未公開モデル「Model 7」でリスク評価を引き上げた本当の理由</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../update-aware-reasoning/">Blog 094 — 🏆"What Would My Future, Smarter Self Want Me to Do?" — How OpenAI's Internal Model Began Worrying About Its Future Self in the Middle of Training</a> / Next: <a href="../model-7-risk-update/">Blog 105 — 🏆'Nothing Happened. The Ruler Just Snapped' — Why Anthropic Raised Its Risk Ratings Over the Unreleased 'Model 7'</a></span></div></footer>
+<script>
+(function(){
+try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
