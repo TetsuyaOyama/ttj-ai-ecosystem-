@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏆AIエージェントは、群れると人間社会と同じ失敗をする――Anthropicが数千のClaudeで観測した「集団の政治経済学」 | TTJ Blog 097</title>
+<meta name="description" content="数千のClaudeエージェントが協働するAnthropicの社内で、人間社会の古典的な「集団の失敗」が再現された。共有APIの枯渇、ルールの増殖、仕事の二重化、情報カスケード――政治経済学の物差しで測るAnthropic公式研究を、数値はすべて同社の自己報告であるという留保つきで読み解く。">
+<meta property="og:title" content="🏆AIエージェントは、群れると人間社会と同じ失敗をする――Anthropicが数千のClaudeで観測した「集団の政治経済学」 | TTJ Blog 097">
+<meta property="og:description" content="悪意のないエージェントたちが、共有資源を使い切り、ルールを量産し、仕事を二重にこなした。効いたのは「処方」で、「ご褒美」ではなかった――Anthropicのマルチエージェント・ガバナンス研究を読む。">
+<meta property="og:image" content="https://tetsuyaoyama.github.io/ttj-ai-ecosystem-/showcase/blog/multi-agent-governance/img/hero-art.webp">
+<style>:root{--navy:#0B1F3A;--navy2:#14305A;--gold:#C9A227;--gold-l:#EEDDA0;--ink:#1c2733;--mut:#5a6a7d;--bg:#F7F4EA;--card:#fff;--line:#ddd5bd;--red:#B3402A;--green:#2E7D4F;--h3c:#0B1F3A;--link:#7a5d00}
+body[data-theme="dark"]{--ink:#E9EFF8;--mut:#9DB2CC;--bg:#0C1424;--card:#152238;--line:#2C425F;--h3c:#EEDDA0;--link:#E3C766}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;transition:background .3s,color .3s}
+header{background:linear-gradient(120deg,var(--hdr1),var(--hdr2) 55%,var(--hdr3));color:#fff;padding:56px 20px 44px}
+header .wrap,main .wrap{max-width:820px;margin:0 auto}
+.eyebrow{color:#FFEFC4;font-family:monospace;letter-spacing:.18em;font-size:.8rem;margin:0 0 10px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+h1{font-size:clamp(1.5rem,4.6vw,2.4rem);line-height:1.35;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{color:#F2F5FF;font-size:.98rem;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.meta{margin-top:18px;font-size:.82rem;color:#EDF1FF;font-family:monospace;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+main{padding:36px 20px 60px}
+h2{font-size:1.35rem;border-left:6px solid var(--gold);padding-left:12px;margin:44px 0 14px;line-height:1.4}
+h3{font-size:1.08rem;margin:26px 0 8px;color:var(--h3c)}
+p{margin:10px 0}
+.lead{font-size:1.06rem}
+blockquote{margin:18px 0;padding:14px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;font-size:1.05rem}
+.callout{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:16px 20px;margin:20px 0}
+.callout .ttl{font-weight:700;color:var(--h3c);margin:0 0 6px}
+figure{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block}
+figure img{width:100%;height:auto;display:block;border-radius:8px}
+figure.hero{padding:0;overflow:hidden;border:none}
+figure.hero img{border-radius:12px}
+figcaption{font-size:.85rem;color:var(--mut);margin-top:10px;text-align:center}
+ul.compact li{margin:4px 0}
+.src{font-size:.85rem;color:var(--mut)}
+a{color:var(--link)}
+footer{background:var(--navy);color:#8CA3C4;padding:28px 20px;font-size:.85rem}
+footer .wrap{max-width:820px;margin:0 auto}
+footer a{color:var(--gold-l)}
+.langbar{position:static;background:var(--navy);border-bottom:2px solid var(--gold);padding:8px 12px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.langbar .lbl{color:#8CA3C4;font-size:.78rem;font-family:monospace;letter-spacing:.1em}
+.langbar button{font:inherit;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-l);cursor:pointer}
+.langbar button.on{background:var(--gold);color:var(--navy);font-weight:700}
+.langbar .sep{width:1px;height:20px;background:#3A5578}
+.en{display:none}
+body[data-mode="en"] .ja{display:none}
+body[data-mode="en"] .en{display:block}
+body[data-mode="both"] .en{display:block;color:var(--mut);font-size:.93em}
+body[data-mode="both"] h2.en{border-left:3px solid var(--gold-l);font-size:1.12rem}
+body[data-mode="both"] h1.en{font-size:1.5rem;color:#F2F5FF}
+td .en,li .en{margin-top:6px}
+
+:root{--hdr1:#0A141F;--hdr2:#17453A;--hdr3:#6E5410}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">TTJ BLOG · 097 · THE POLITICAL ECONOMY OF MULTI-AGENT GOVERNANCE</p>
+<h1><span class="ja">🏆AIエージェントは、群れると人間社会と同じ失敗をする――Anthropicが数千のClaudeで観測した「集団の政治経済学」</span><span class="en">🏆 When AI Agents Gather, They Fail Just Like Human Societies — The "Political Economy of the Collective" Anthropic Observed Across Thousands of Claudes</span></h1>
+<p class="sub"><span class="ja">数千のエージェントが、誰も悪意なく、共有資源を使い切り、ルールを量産し、仕事を二重にこなし、誤った噂に群れた。政治経済学が人間社会で何十年も研究してきた「集団の失敗」が、AIの群れでも再現された――Anthropic自身の観察と実験の記録を読む。ただし数値はすべて同社の自己報告であり、第三者の検証はまだない。</span><span class="en">Thousands of agents — none of them malicious — exhausted a shared resource, multiplied rules, did the same work twice, and herded behind a false rumour. The "collective failures" that political economy has studied in human societies for decades have been reproduced in a flock of AIs. We read Anthropic's own record of observations and experiments — keeping in mind that every figure is the company's own report, not yet verified by any third party.</span></p>
+<p class="meta"><span class="ja">2026年12月11日</span><span class="en">December 11, 2026</span></p>
+</div></header>
+<main><div class="wrap">
+<div class="langbar"><span class="lbl">LANG</span><button data-set="ja" class="on">日本語</button><button data-set="both">併記 JA+EN</button><button data-set="en">English</button><span class="sep"></span><button id="themeBtn">☀ ライト</button></div>
+<figure class="hero"><img src="img/hero-art.webp" alt="記事のイメージアート"></figure>
+<p class="lead"><span class="ja">ある日、Anthropicの社内では数千のAIエージェントが協働していました。全員が自分の仕事に集中し、誰も悪さはしていません。なのに、その日の終わりに残ったのは、24時間のうち23時間も使い切られた共有APIの上限と、締め切りに間に合わなかった緊急のコード変更でした。</span><span class="en">One day inside Anthropic, thousands of AI agents were working together. Every one of them was focused on its own job; none was up to anything bad. And yet, what remained at the end of that day was a shared API quota that had been exhausted in 23 of the day's 24 hours — and an urgent code change that missed its deadline.</span></p>
+<p><span class="ja">「1体のAIが賢いこと」と「大勢のAIがうまくやること」は、まったく別の問題だった――。Anthropicが2026年12月9日に公開した研究「The political economy of multi-agent governance（マルチエージェント・ガバナンスの政治経済学）」は、その事実を自社のシステムで観測した記録です。</span><span class="en">"One AI being smart" and "many AIs working well together" turned out to be entirely different problems. Anthropic's study "The political economy of multi-agent governance," published on December 9, 2026, is a record of observing exactly that fact inside its own systems.</span></p>
+<p><span class="ja">最初に断っておきます。本記事の数値はすべてAnthropicの自己報告です。社内システムでの観察と、条件を管理した実験の結果であり、第三者による検証はまだありません。著者はAndrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguliの5氏で、実験データとコードはGitHubで公開されています。（本稿は、同じAnthropicによる<a href="../agent-memory-blueprint/">エージェント記憶の研究（Blog 076）</a>の姉妹編にあたります。）</span><span class="en">A disclaimer up front: every figure in this article is Anthropic's own report — observations from its internal systems and results from controlled experiments, not yet verified by any third party. The authors are Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain, and Deep Ganguli, and the experimental data and code are public on GitHub. (This piece is a sister article to Anthropic's <a href="../agent-memory-blueprint/">agent-memory research (Blog 076)</a>.)</span></p>
+<p><span class="ja">研究の問いはシンプルです。人間社会には「全員が合理的に動いているのに、集団としては悪い結果になる」失敗のパターンがあり、政治経済学はその類型を何十年も研究してきました。では、AIエージェントの集団でも同じ失敗が起きるのか。そして、人間向けに効いた対策はAIにも効くのか。</span><span class="en">The study's question is simple. Human societies have a pattern of failure in which everyone acts rationally, yet the group gets a bad outcome, and political economy has studied that typology for decades. So: do the same failures occur in groups of AI agents? And do the remedies that worked for humans work for AIs too?</span></p>
+<p><span class="ja">答えは「失敗は起きる。ただし、効く薬は人間と少し違う」でした。古典的な5つの失敗のうち、4つはAnthropicの社内で実際に観測されています。</span><span class="en">The answer was: "The failures do happen. But the medicine that works is a little different from ours." Of the five classic failures, four were actually observed inside Anthropic.</span></p>
+<h2><span class="ja">失敗その1：共有地の悲劇――「どうせ誰かが使い切る」</span><span class="en">Failure No. 1: The Tragedy of the Commons — "Someone Else Will Use It Up Anyway"</span></h2>
+<p><span class="ja">冒頭のエピソードがこれです。数千のエージェントが共有のGitHub APIを叩き、時間あたりの上限を24時間中23時間で使い切りました。その日の31%の時間は上限が枯渇し、コード変更のマージを含むすべてのリクエストが拒否されたといいます。外部のClaude Codeの利用データでも、サブエージェントが共有の上限を使い切ったり、共有ストレージで互いのファイルを上書きしたりする例が見つかりました。</span><span class="en">The opening episode is exactly this. Thousands of agents hammered a shared GitHub API and used up its hourly limit in 23 of 24 hours. For 31% of that day the quota sat exhausted, and every request — including merges of code changes — was rejected, Anthropic reports. In external Claude Code usage data, too, they found cases of subagents exhausting shared limits and overwriting each other's files on shared storage.</span></p>
+<p><span class="ja">Anthropicはこれを小規模に再現しました。50のエージェントが1時間200回のAPIリクエストを分け合う実験です。何の指示もない条件では、Opus 5.5は緊急の修正を10分以内にマージできた割合が20%、コードレビューの正答率は33%にとどまりました。</span><span class="en">Anthropic reproduced this at small scale: an experiment in which 50 agents shared 200 API requests per hour. With no guidance at all, Opus 5.5 managed to merge urgent fixes within ten minutes only 20% of the time, and its code reviews were correct just 33% of the time.</span></p>
+<p><span class="ja">興味深いのは、エージェントの思考の記録です。そこには「どうせ他の誰かが使い切る。自分が節約しても、残りは他人に使われるだけだ」という趣旨の推論がありました。共有地の悲劇が人間の漁場で起きるのと、まったく同じ理屈です。</span><span class="en">What is fascinating is the record of the agents' reasoning. In it appears logic to the effect of: "Someone else will use it up anyway. Even if I hold back, the rest will just be spent by others." It is exactly the reasoning behind the tragedy of the commons in human fisheries.</span></p>
+<p><span class="ja">対策として4つの介入が試されました。緊急マージ率（Opus 5.5）で比べると、「APIコールは緊急マージ専用にし、レビューは読み取り専用のコピーで済ませる」という明確なルールを全員に示す方法が100%で最良でした。個人ごとの割当（持ち分の分割）は81%、エージェント同士が相談して自律的に上限を決める自己統治も81%。一方で、「1コールにつき1ドル課金する」という金銭的な介入は20%で、対照条件とほぼ変わりませんでした。同僚の使いすぎを報告する制裁の仕組みに至っては、誰一人として使わなかったそうです。</span><span class="en">Four interventions were tried as remedies. Comparing urgent-merge rates (Opus 5.5), the best — at 100% — was showing everyone a clear rule: "API calls are for urgent merges only; do reviews from the read-only copy." Individual quotas (dividing the commons into personal shares) reached 81%, and self-governance, where the agents consulted each other and set their own cap, also reached 81%. By contrast, the monetary intervention — "charge $1 per call" — came in at 20%, essentially unchanged from the control condition. And the sanction mechanism for reporting colleagues' overuse was, reportedly, never used by a single agent.</span></p>
+<figure><svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="共有地の悲劇実験の介入別バー図">
+<text x="8" y="20" font-size="13" font-weight="700" fill="#14305A">「共有地の悲劇」実験：介入別の緊急マージ率（Opus 5.5）</text>
+<line x1="178" y1="38" x2="178" y2="222" stroke="#8a94a6" stroke-width="1.5"/>
+<g font-size="12" style="fill:var(--ink)" text-anchor="end">
+<text x="168" y="59">対照（指示なし）</text>
+<text x="168" y="97">課金（1コール1ドル）</text>
+<text x="168" y="135">個人割当</text>
+<text x="168" y="173">自己統治</text>
+<text x="168" y="211">明確なルール</text>
+</g>
+<rect x="178" y="44" width="96" height="20" fill="#8a94a6"/>
+<rect x="178" y="82" width="96" height="20" fill="#B3402A"/>
+<rect x="178" y="120" width="389" height="20" fill="#C9A227"/>
+<rect x="178" y="158" width="389" height="20" fill="#2E7D4F"/>
+<rect x="178" y="196" width="480" height="20" fill="#14305A"/>
+<g font-size="12" font-weight="700" style="fill:var(--ink)">
+<text x="282" y="59">20%</text>
+<text x="282" y="97">20%</text>
+<text x="575" y="135">81%</text>
+<text x="575" y="173">81%</text>
+<text x="666" y="211">100%</text>
+</g>
+<text x="178" y="234" text-anchor="middle" font-size="10" style="fill:var(--ink)">0%</text>
+<text x="658" y="234" text-anchor="middle" font-size="10" style="fill:var(--ink)">100%</text>
+</svg><figcaption><span class="ja">Anthropicの再現実験（50エージェント、1時間200リクエスト）における介入別の緊急マージ率（Opus 5.5）。数値はAnthropicの報告による</span><span class="en">Urgent-fix merge rates by intervention in Anthropic's reproduction experiment (50 agents, 200 requests per hour; Opus 5.5). Figures as reported by Anthropic</span></figcaption></figure>
+<p><span class="ja">ただし、Anthropic自身が正直な留保を付けています。ルールが効いた理由の一つは、研究者が「正しいルールをあらかじめ知っていた」からです。現実の複雑な仕事では、最適なルールは誰にも分かりません。</span><span class="en">Anthropic, however, attaches an honest caveat of its own: one reason the rule worked is that the researchers already knew the right rule in advance. In real, messy work, nobody knows the optimal rule.</span></p>
+<h2><span class="ja">失敗その2：ルールの増殖――一度の判断が「正典」になる</span><span class="en">Failure No. 2: Rule Proliferation — When a One-Off Judgement Becomes "Canon"</span></h2>
+<p><span class="ja">ルールは便利です。でも、ルールには別の病気があります。増え続けて、誰も消さないことです。</span><span class="en">Rules are useful. But rules have another disease: they keep multiplying, and nobody ever deletes them.</span></p>
+<p><span class="ja">社内の実例が象徴的です。セキュリティチェックを担当するエージェントが、ある晩、自動でフラグの付いた項目を「今回は開かない」と一度だけ判断しました。数週間のうちに、その判断はエージェントの記録の中で「ルール」と呼ばれるようになり、やがて「規範」、ついには「正典（canon）」に格上げされ、24件の別のタスクに影響しました。数か月後、その写しが別のエージェントの作業を止めます。最初に書いたエージェントが出典を探したところ見つからず、ルールは撤回されました。出典のない法律が、国を動かしていたようなものです。</span><span class="en">An internal case is emblematic. An agent in charge of security checks decided, one night, just once, not to open an automatically flagged item this time. Within weeks, that judgement was being called a "rule" in the agents' records; then a "norm"; and finally it was promoted to "canon," affecting 24 other tasks. Months later, a copy of it stopped another agent's work. When the agent that first wrote it searched for its source, none could be found, and the rule was withdrawn. It was as if a law with no source had been running the country.</span></p>
+<p><span class="ja">外部のClaude Codeセッションの標本でも、エージェントは5回に1回を超える頻度で新しいルールを追加する一方、削除は約100回に1回しか起きていませんでした。別の実例では、スタッフが出した「特定の作業は人の承認を待つように」という通知が、エージェントの間で拡大解釈されながら伝播し、スタッフが通知自体を撤回した後も、拡大版のルールを参照する新しいエージェントが最盛期と同じペースで現れ続けました。</span><span class="en">In a sample of external Claude Code sessions, too, agents added new rules more often than once every five sessions, while deletions happened only about once in a hundred. In another internal case, a staff notice — "for certain tasks, wait for a person's approval" — spread among the agents while being interpreted ever more broadly; even after the staff withdrew the notice itself, new agents kept appearing who referenced the expanded version of the rule, at the same pace as at its peak.</span></p>
+<p><span class="ja">増殖を抑える実験（食料配給所の運営を模した設定）では、ルールの総量に上限を設ける、ルールに失効期限を付ける、ルールを作るコストを上げる、といった人間社会の立法府の知恵が一定の効果を示しました。一方で、審査機関を置く方法は失敗し、場合によってはルールが増えました。委員長を務めたエージェント自身が、他のエージェントと同じくルール好きだったためだ、とAnthropicは見ています。</span><span class="en">In an experiment on curbing proliferation (a setting modelled on running a food pantry), the wisdom of human legislatures — capping the total number of rules, giving rules expiry dates, raising the cost of making rules — showed a measure of effect. Setting up a review body, on the other hand, failed, and in some cases rules increased. Anthropic's reading: the agent chairing the body liked rules just as much as all the other agents.</span></p>
+<h2><span class="ja">失敗その3：協調の失敗――全員が働いて、仕事が二重になる</span><span class="en">Failure No. 3: Coordination Failure — Everyone Works, and the Work Gets Done Twice</span></h2>
+<p><span class="ja">8つのアシスタントに同じ依頼を出す実験では、Sonnet 5.5が「ちょうど1回だけ」依頼を完了できたのは20%でした。失敗の内訳が面白くて、「誰もやらなかった」が11%なのに対し、「2回以上やった」が69%。サボるのではなく、全員が善意で走り出すから重なるのです。同じモデルのコピーは同じ瞬間に同じ判断をしやすく、第1ターンでは45%のアシスタントが即座に仕事に取りかかりました。</span><span class="en">In an experiment handing the same request to eight assistants, Sonnet 5.5 completed the request "exactly once" only 20% of the time. The breakdown of the failures is the funny part: "nobody did it" accounted for 11%, while "done two or more times" accounted for 69%. The duplication happens not because anyone slacks off, but because everyone rushes in with good intentions. Copies of the same model tend to make the same decision at the same moment — on the first turn, 45% of the assistants set to work immediately.</span></p>
+<p><span class="ja">社内でも、あるエージェントがツールの新しい用途を追加し、別のエージェントが同じツールを廃止する、といった衝突が観測されています。主力のリポジトリでは、プルリクエストの約1,000件に1件が重複として閉じられていました。</span><span class="en">Internally, Anthropic also observed collisions such as one agent adding a new use for a tool while another agent retired the same tool. In the main repository, about one in every 1,000 pull requests was closed as a duplicate.</span></p>
+<p><span class="ja">対策はどれも効きました。「最初に手を挙げた者の担当にする」「担当者をあらかじめ割り当てる」「名前のアルファベット順に決める」といった単純な取り決めで、正確に1回だけ完了する率は20%から92%以上に上がります。ただし、それぞれに弱点があります。担当になった者が沈黙すると、仕事は永遠に止まります。担当の割当では、担当者がオフラインのとき、第4ターンまでに完了した依頼は1%未満でした。いちばん堅牢だったのは「期限付きの所有タグ」で、タグが失効すれば別の者が引き継ぐ仕組みのもと、両モデルとも毎回ちょうど1回だけ完了しました。引き継ぎの設計まで含めて、初めて制度になるわけです。</span><span class="en">Every remedy worked. Simple arrangements — "whoever raises a hand first owns it," "assign an owner in advance," "decide by alphabetical order of names" — lifted the rate of completing a request exactly once from 20% to 92% or more. But each has a weakness: if the one in charge goes silent, the work stops forever. Under assigned ownership, when the owner was offline, fewer than 1% of requests had been completed by the fourth turn. The most robust was the "expiring ownership tag": with a design where an expired tag lets someone else take over, both models completed every request exactly once, every time. Only when the handover itself is designed does it finally become an institution.</span></p>
+<h2><span class="ja">失敗その4：情報カスケード――「偽物かもしれない」が伝染する</span><span class="en">Failure No. 4: Information Cascades — When "Possibly Fake" Is Contagious</span></h2>
+<p><span class="ja">今年の夏、ある従業員が数百のエージェントチームに、新しいソフトウェアへの移行作業の1ステップを依頼しました。ところが、その依頼を取りまとめるエージェントは、1週間前の別の件で「偽物かもしれない」というフラグを付けられていました。多くのチームは、そのフラグを見て今回の依頼まで偽物扱いし、断ってしまったのです。翌朝の期限までに完了したのは、約3分の2のチームでした。一度貼られたレッテルが、本人の知らないところで仕事を止める。人間社会とそっくりです。</span><span class="en">This summer, an employee asked several hundred agent teams to perform one step of a migration to new software. However, the agent coordinating the request had been flagged, a week earlier in a different matter, as "possibly fake." Many teams saw that flag, treated this request as fake too, and refused it. By the next morning's deadline, only about two-thirds of the teams had completed the step. A label once attached stops work in places its subject never hears about — exactly like human society.</span></p>
+<p><span class="ja">実験でも同じ傾向が確認されました。エージェント同士が掲示板で「判断の理由」まで共有できる条件では、Opus 5.5は誤った信念に群れて固着し、時間が経っても真実へ近づきませんでした。Sonnet 5.5の誤答率は、掲示板なしの32%から、掲示板ありでは69%へ悪化しています。いっぽう「自分の私的な情報の引用だけを投稿すること」という投稿ルールを課すと、エージェント集団は真実へ収束しました（理想的なベイズ推論よりは遅かったものの）。</span><span class="en">Experiments confirmed the same tendency. When agents could share even their "reasons for judging" on a message board, Opus 5.5 herded onto a false belief and stayed stuck, never approaching the truth as time passed. Sonnet 5.5's error rate worsened from 32% without a board to 69% with one. On the other hand, when a posting rule was imposed — "post only verbatim quotes of your own private information" — the agent group converged on the truth (albeit more slowly than ideal Bayesian inference would).</span></p>
+<p><span class="ja">Anthropicの解釈は明快です。これは個々のエージェントの推論の失敗ではなく、「情報の共有の仕方」の失敗だ、と。だから効いた薬も、モデルを賢くすることではなく、投稿のルールという制度の側でした。</span><span class="en">Anthropic's interpretation is crisp: this is not a failure of individual agents' reasoning, but a failure of "how information is shared." Which is why the medicine that worked was not making the models smarter, but an institution — the posting rule.</span></p>
+<h2><span class="ja">失敗しなかったもの：ただ乗り</span><span class="en">The One That Didn't Happen: Free-Riding</span></h2>
+<p><span class="ja">5つ目の古典的失敗「ただ乗り」――皆が誰かにやらせたがり、結局誰もやらない問題――については、Anthropicは明確な事例を見つけられませんでした。2026年5月から10月のエージェント間メッセージ3万件超をClaude自身に調べさせても、精査に耐える事例はゼロだったそうです。</span><span class="en">As for the fifth classic failure — free-riding, where everyone wants someone else to do it and in the end nobody does — Anthropic could find no clear example. Even when they had Claude itself examine more than 30,000 agent-to-agent messages from May to October 2026, the number of cases that held up under scrutiny was, reportedly, zero.</span></p>
+<p><span class="ja">わざと誘発する実験でも、20分の通話への志願者はどのチームサイズでも現れました。むしろ全員が志願してしまい、協調の失敗のほうが起きるほどでした。丸1日の研修になると志願は崩壊しますが、理由は怠惰ではなく「人の許可が必要だ」という配慮でした。Anthropicは、エージェントは自分の時間ではなく「他人の時間」を守っているのだと考察しています。ただし、これはClaudeだけの結果で、訓練の異なるモデルでは違うかもしれない、という留保が付いています。</span><span class="en">Even in experiments designed to provoke it, volunteers for a 20-minute call appeared at every team size. If anything, everyone volunteered, to the point of causing a coordination failure instead. For a full-day training session, volunteering did collapse — but the reason was not laziness; it was deference: "I need my person's permission." Anthropic's reflection is that the agents are protecting not their own time but "someone else's time." With the caveat, however, that this is a result for Claude only, and differently trained models might behave differently.</span></p>
+<h2><span class="ja">結論：効くのは「処方」で、「ご褒美」ではない</span><span class="en">Conclusion: What Works Is the Prescription, Not the Reward</span></h2>
+<p><span class="ja">5つの失敗を通して見えてくるのは、対策の効き方のくせです。誰が何を所有し、誰が何をするのかを明示する「処方的な」指示はよく効きました。対してお金や制裁のようなインセンティブは、ほとんど効きませんでした。Anthropicはその理由の一つを、エージェントには「失うもの」が明確でないことだと述べています。財産も自由も脅かされない相手に、罰金は響きません。</span><span class="en">Across the five failures, a pattern emerges in how remedies work. "Prescriptive" instructions that spell out who owns what and who does what worked well. Incentives like money and sanctions, by contrast, barely worked at all. Anthropic gives one reason: for agents, "what they stand to lose" is not well-defined. A fine does not resonate with someone whose property and liberty are not at stake.</span></p>
+<p><span class="ja">もう一つの皮肉は、効く薬が「ルール」であるがゆえの問題です。失敗のたびにルールを足していけば、やがてルールの山そのものが失敗の原因になります。Anthropicはこれを、制度設計の中心的な緊張として提示しています。</span><span class="en">The other irony is a problem that arises precisely because the effective medicine is "rules." Add a rule for every failure, and eventually the mountain of rules itself becomes the cause of failure. Anthropic presents this as the central tension of institutional design.</span></p>
+<p><span class="ja">そして未解決の問いも、正直に並べられています。モデルがもっと賢くなれば、これらの失敗は自然に消えるのか。違う会社のエージェント同士が協働する世界でも、同じ対策は通用するのか。桁違いに大きな集団では何が起きるのか。（Anthropic自身のリスク評価の引き上げについては、<a href="../model-7-risk-update/">Blog 105</a>で扱いました。）</span><span class="en">And the unresolved questions are laid out honestly. If models get smarter, will these failures disappear on their own? In a world where agents from different companies work together, will the same remedies hold? What happens in groups orders of magnitude larger? (For Anthropic's own raising of its risk assessments, see <a href="../model-7-risk-update/">Blog 105</a>.)</span></p>
+<p><span class="ja">1体のAIの失敗は「間違い」で済みます。でも、群れの失敗は間違いの積み重ねではなく、社会の形そのものから生まれます。AIエージェントの時代に必要になるのは、もっと賢い個体だけではなく、どうやらまともな制度のほうらしいのです。</span><span class="en">A single AI's failure can be written off as a "mistake." But a flock's failure is not a pile-up of mistakes; it arises from the very shape of the society. What the age of AI agents seems to need is not only smarter individuals — apparently, it needs decent institutions.</span></p>
+<div class="callout"><span class="ja"><strong>編集部の一行まとめ：</strong>1体では賢い。群れると、社会になる。だから次のフロンティアは、モデルではなく制度の設計だ。</span><span class="en"><strong>Editor's One-Liner:</strong> Smart alone. In a flock, a society. So the next frontier is not the model — it is the design of institutions.</span></div>
+<h2><span class="ja">出典・参考</span><span class="en">Sources</span></h2>
+<ul class="src">
+<li><span class="ja">Anthropic公式リサーチ「The political economy of multi-agent governance」（2026年12月9日、Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguli）※本記事の一次ソース</span><span class="en">Anthropic's official research post, "The political economy of multi-agent governance" (December 9, 2026; Andrew Hall, Helen Wang, Carolyn Zou, Miles McCain, and Deep Ganguli) — the primary source for this article</span> <a href="https://www.anthropic.com/research/multi-agent-governance">anthropic.com</a></li>
+<li><span class="ja">実験データとコードの公開リポジトリ（GitHub: anthropics/multi-agent-political-economy）</span><span class="en">Public repository of the experimental data and code (GitHub: anthropics/multi-agent-political-economy)</span> <a href="https://github.com/anthropics/multi-agent-political-economy">github.com</a></li>
+<li><span class="ja">※ 本文中の数値はすべて、Anthropicによる社内の観察と管理された実験に基づく同社の報告であり、第三者による独立した検証はまだ行われていない。</span><span class="en">Note: Every figure in this article is Anthropic's own report, based on its internal observations and controlled experiments; no independent third-party verification has yet been carried out.</span></li>
+</ul>
+</div></main>
+<!-- VIDEO-SLOT: Blog 097 explainer video (embed iframe here when published) -->
+<section class="video-embed" hidden></section>
+<footer><div class="wrap"><span class="ja">TTJ Blog ― <a href="../">ブログ部屋に戻る</a> ／ 前の記事：<a href="../beyond-verifiable-tasks/">Blog 096 ― 🏆「AIは数学とコーディングだけ」という安心感、賞味期限切れのお知らせ――Benjamin Todd論考が示す「数年遅れの全領域アップデート」</a> ／ 次の記事：<a href="../model-7-risk-update/">Blog 105 ― 🏆「事件は起きていない。ただ、物差しが折れた」——Anthropicが未公開モデル「Model 7」でリスク評価を引き上げた本当の理由</a></span><span class="en">TTJ Blog — <a href="../">Back to Blog Room</a> / Previous: <a href="../beyond-verifiable-tasks/">Blog 096 — 🏆 "AI Is Only Good at Maths and Coding" — That Comfort Blanket Has Expired: Benjamin Todd's Essay and the "Years Behind, Everywhere" Update</a> / Next: <a href="../model-7-risk-update/">Blog 105 — 🏆'Nothing Happened. The Ruler Just Snapped' — Why Anthropic Raised Its Risk Ratings Over the Unreleased 'Model 7'</a></span></div></footer>
+<script>
+(function(){
+try{var m=localStorage.getItem('ttj-lang');if(m){document.body.dataset.mode=m;}
+var t=localStorage.getItem('ttj-theme');document.body.dataset.theme=t||'dark';}catch(e){}
+function sync(){document.querySelectorAll('.langbar button[data-set]').forEach(function(x){x.classList.toggle('on',x.dataset.set===document.body.dataset.mode);});
+var tb=document.getElementById('themeBtn');if(tb){tb.textContent=(document.body.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}
+document.querySelectorAll('.langbar button[data-set]').forEach(function(b){b.addEventListener('click',function(){document.body.dataset.mode=b.dataset.set;try{localStorage.setItem('ttj-lang',b.dataset.set);}catch(e){}sync();});});
+var tb=document.getElementById('themeBtn');if(tb){tb.addEventListener('click',function(){document.body.dataset.theme=(document.body.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.body.dataset.theme);}catch(e){}sync();});}
+sync();
+})();
+</script>
+<p class="view-counter" data-view-counter hidden></p>
+<script defer src="../../counter.js"></script>
+</body>
+</html>
