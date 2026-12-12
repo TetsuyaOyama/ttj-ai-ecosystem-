@@ -1,5 +1,7 @@
 /* TTJ showcase top page: Japanese -> English table (loaded only when English is chosen). Keys are the normalized innerHTML / text of the Japanese page. */
 window.TTJ_I18N = {
+"▶ 熱の捨て方と効率の指標": "▶ Heat Rejection and Efficiency Metrics",
+"▶ ファームウェアと起動": "▶ Firmware and Boot",
 "▶ ネットワーク機器と光トランシーバ": "▶ Network Gear and Optical Transceivers",
 "▶ 無停電電源・蓄電・非常用発電": "▶ UPS, Batteries and Backup Generators",
 "▶ GPU サーバー": "▶ GPU Servers",
@@ -184,7 +186,7 @@ window.TTJ_I18N = {
 "半導体講義を開く": "Open the Semiconductor Course",
 "計算サーバー": "Compute Servers",
 "アニメーション解説 — 見て、聞いて学ぶ計算サーバー": "Animated Explainers — Watch and Learn How Servers Work",
-"サーバー1台の中身から、データセンター全体の電力・冷却・ネットワークまで。1本2分半ほどのアニメーションにまとめました。音と読み上げつき。": "From the inside of a single server to the power, cooling and networking of an entire data center. Condensed into animations of about two and a half minutes each. With sound and narration.",
+"サーバー1台の中身から、データセンター全体の電力・冷却・ネットワークまで。1本2分半から3分半ほどのアニメーションにまとめました。音と読み上げつき。": "From the inside of a single server to the power, cooling and networking of an entire data center. Condensed into animations of about two and a half to three and a half minutes each. With sound and narration.",
 "▶ サーバーの中身": "▶ Inside a Server",
 "▶ データセンターのしくみ": "▶ How a Data Center Works",
 "▶ 液冷のしくみ": "▶ How Liquid Cooling Works",
@@ -240,7 +242,7 @@ window.TTJ_I18N = {
 "発電講義を開く": "Open the Power Generation Course",
 "金融": "Finance",
 "アニメーション解説 — 見て、聞いて学ぶ金融": "Animated Explainers — Watch and Learn How Finance Works",
-"金利とは何か、国債はどう動くのか、オプションの損益図はどう読むのか。1本2分ほどのアニメーションにまとめました。数字はすべて説明用の例で、投資の助言ではありません。音と読み上げつき。": "What are interest rates, how do government bonds move, and how do you read an option payoff diagram? Condensed into animations of about two minutes each. All numbers are illustrative examples, not investment advice. With sound and narration.",
+"金利とは何か、国債はどう動くのか、オプションの損益図はどう読むのか。1本2分から3分半ほどのアニメーションにまとめました。数字はすべて説明用の例で、投資の助言ではありません。音と読み上げつき。": "What are interest rates, how do government bonds move, and how do you read an option payoff diagram? Condensed into animations of about two to three and a half minutes each. All numbers are illustrative examples, not investment advice. With sound and narration.",
 "▶ 金利とは何か": "▶ What Interest Rates Are",
 "▶ 国債のしくみ": "▶ How Government Bonds Work",
 "▶ オプションの損益図": "▶ Option Payoff Diagrams",
