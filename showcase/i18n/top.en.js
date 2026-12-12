@@ -1,5 +1,7 @@
 /* TTJ showcase top page: Japanese -> English table (loaded only when English is chosen). Keys are the normalized innerHTML / text of the Japanese page. */
 window.TTJ_I18N = {
+"▶ ネットワーク機器と光トランシーバ": "▶ Network Gear and Optical Transceivers",
+"▶ 無停電電源・蓄電・非常用発電": "▶ UPS, Batteries and Backup Generators",
 "▶ GPU サーバー": "▶ GPU Servers",
 "▶ セータとベガ": "▶ Theta and Vega",
 "▶ インプライド・ボラティリティとスキュー": "▶ Implied Volatility and Skew",
