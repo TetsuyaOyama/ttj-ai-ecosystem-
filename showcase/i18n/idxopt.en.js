@@ -1,5 +1,9 @@
 /* TTJ idxopt: Japanese -> English table (loaded only when English is chosen). */
 window.TTJ_I18N = {
+"アニメーション解説：<a href=\"option-payoff.html\">▶ オプションの損益図</a> <a href=\"straddle-range.html\">▶ 組み合わせの損益図</a> <a href=\"put-call-parity.html\">▶ プット・コール・パリティ</a> <a href=\"iv-skew.html\">▶ インプライド・ボラティリティとスキュー</a> <a href=\"delta-gamma.html\">▶ デルタとガンマ</a> <a href=\"theta-vega.html\">▶ セータとベガ</a>": "Animation explainers: <a href=\"option-payoff.html\">▶ Option Payoff Diagrams</a> <a href=\"straddle-range.html\">▶ Payoff Diagrams of Combinations</a> <a href=\"put-call-parity.html\">▶ Put-Call Parity</a> <a href=\"iv-skew.html\">▶ Implied Volatility and Skew</a> <a href=\"delta-gamma.html\">▶ Delta and Gamma</a> <a href=\"theta-vega.html\">▶ Theta and Vega</a>",
+"▶ セータとベガ": "▶ Theta and Vega",
+"▶ まずアニメーションでつかむ：<a href=\"theta-vega.html\">セータとベガ（約3分20秒）</a>": "▶ First, get the idea from an animation: <a href=\"theta-vega.html\">Theta and Vega (about 3 min 20 s)</a>",
+"アニメーション解説：セータとベガ": "Animation guide: Theta and Vega",
 "アニメーション解説：<a href=\"option-payoff.html\">▶ オプションの損益図</a> <a href=\"straddle-range.html\">▶ 組み合わせの損益図</a> <a href=\"put-call-parity.html\">▶ プット・コール・パリティ</a> <a href=\"iv-skew.html\">▶ インプライド・ボラティリティとスキュー</a> <a href=\"delta-gamma.html\">▶ デルタとガンマ</a>": "Animation explainers: <a href=\"option-payoff.html\">▶ Option Payoff Diagrams</a> <a href=\"straddle-range.html\">▶ Payoff Diagrams of Combinations</a> <a href=\"put-call-parity.html\">▶ Put-Call Parity</a> <a href=\"iv-skew.html\">▶ Implied Volatility and Skew</a> <a href=\"delta-gamma.html\">▶ Delta and Gamma</a>",
 "▶ インプライド・ボラティリティとスキュー": "▶ Implied Volatility and Skew",
 "▶ デルタとガンマ": "▶ Delta and Gamma",
