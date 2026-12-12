@@ -361,6 +361,23 @@ html[data-theme="light"] .feat-nav a{border-color:rgba(138,109,31,.4);color:#7A5
 html[data-theme="light"] .feat-nav a:hover{color:#5E4708;border-color:rgba(94,71,8,.65);background:rgba(201,162,39,.12)}
 html[data-theme="light"] .feat-nav a.special{border-color:rgba(190,60,120,.45);color:#B03070;background:none}
 html[data-theme="light"] .feat-nav a.special:hover{color:#8F2456;border-color:rgba(143,36,86,.7);background:rgba(244,114,182,.08)}
+/* Prediction market dashboard */
+.pm-sec{margin:4px 0 30px}
+.pm-h{font-size:1.25rem;margin:0 0 6px}
+.pm-h .en{display:block;font-family:var(--ttj-font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ttj-accent-strong);margin-top:5px}
+.pm-note{margin:0 0 6px;font-size:.88rem;color:var(--ttj-text-muted);line-height:1.7;max-width:720px}
+.pm-updated{margin:0 0 14px;font-size:.78rem;color:var(--ttj-text-muted);font-family:var(--ttj-font-mono)}
+.pm-grid{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:640px){.pm-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.pm-grid{grid-template-columns:repeat(3,1fr)}}
+.pm-card{background:var(--ttj-bg-raised,var(--ttj-bg-subtle));border:1px solid var(--ttj-border);border-radius:12px;padding:14px 16px;box-shadow:var(--ttj-shadow-sm)}
+.pm-title{font-size:.95rem;font-weight:700;line-height:1.5;margin:0 0 8px;color:var(--ttj-text);font-family:var(--ttj-font-sans)}
+.pm-title .en{display:block;font-size:.78rem;font-weight:400;color:var(--ttj-text-muted);margin-top:2px;line-height:1.45}
+.pm-pct{font-size:2rem;font-weight:700;line-height:1.1;color:var(--ttj-accent-strong);font-family:var(--ttj-font-mono)}
+.pm-bar{height:8px;border-radius:999px;background:var(--ttj-accent-soft);margin:9px 0 10px;overflow:hidden}
+.pm-bar i{display:block;height:100%;background:var(--ttj-accent);border-radius:999px;transition:width .6s ease}
+.pm-deadline{font-size:.8rem;color:var(--ttj-text-muted);margin:0 0 8px}
+.pm-link{font-size:.8rem;font-weight:700;color:var(--ttj-link)}
 </style>
 </head>
 <body>
@@ -378,6 +395,62 @@ html[data-theme="light"] .feat-nav a.special:hover{color:#8F2456;border-color:rg
 <button type="button" id="themeBtn" class="theme-toggle">☀ ライト</button>
 <div class="feat-nav"><a href="#card-004">004</a><a href="#featured-start">013</a><a class="special" href="#card-018">018</a><a href="#card-019">019</a><a class="special" href="#card-024">024</a><a href="#card-029">029</a><a href="#card-030">030</a><a href="#card-036">036</a><a href="#card-041">041</a><a href="#card-046">046</a><a href="#card-049">049</a><a href="#card-060">060</a><a href="#card-063">063</a><a href="#card-066">066</a><a href="#card-072">072</a><a class="special" href="#card-075">075</a><a class="special" href="#card-076">076</a><a class="special" href="#card-078">078</a><a class="special" href="#card-079">079</a><a href="#card-081">081</a><a href="#card-087">087</a><a href="#card-089">089</a><a href="#card-093">093</a><a href="#card-094">094</a><a href="#card-096">096</a><a href="#card-097">097</a><a href="#card-105">105</a><a href="#card-bangai">番外編</a><a href="gallery/">🎨 画廊</a></div>
 </div>
+<section class="pm-sec" id="pm-dash">
+<h2 class="pm-h"><span class="ja">予測市場ダッシュボード ― AGI級リリースの実現確率</span><span class="en">Prediction Market Dashboard — Odds of AGI-Class Releases</span></h2>
+<p class="pm-note"><span class="ja">Polymarketの市場価格をページ表示時に自動取得して表示します。価格は市場の見方であり、実現を保証するものではありません。</span><span class="en">Prices are fetched live from Polymarket when this page loads. They reflect the market's view, not a guarantee.</span></p>
+<p class="pm-updated"><span class="ja">最終更新：<span class="pm-time-ja">2026年12月12日</span><span class="pm-live-ja">（参考値）</span></span><span class="en">Last updated: <span class="pm-time-en">Dec 12, 2026</span><span class="pm-live-en">(reference values)</span></span></p>
+<div class="pm-grid">
+<article class="pm-card" data-slug="gpt-7-released-byptptpt" data-question="GPT-7 released by June 30, 2027?">
+<h3 class="pm-title"><span class="ja">GPT-7が2027年6月30日までにリリース</span><span class="en">GPT-7 released by June 30, 2027?</span></h3>
+<div class="pm-pct"><span class="pm-num">50</span>%</div>
+<div class="pm-bar"><i style="width:50%"></i></div>
+<p class="pm-deadline"><span class="ja">期限：2027年6月30日</span><span class="en">Deadline: Jun 30, 2027</span></p>
+<a class="pm-link" href="https://polymarket.com/event/gpt-7-released-byptptpt" target="_blank" rel="noopener">Polymarket ↗</a>
+</article>
+<article class="pm-card" data-slug="gpt-7-released-byptptpt" data-question="GPT-7 released by December 31, 2027?">
+<h3 class="pm-title"><span class="ja">GPT-7が2027年12月31日までにリリース</span><span class="en">GPT-7 released by December 31, 2027?</span></h3>
+<div class="pm-pct"><span class="pm-num">87</span>%</div>
+<div class="pm-bar"><i style="width:87%"></i></div>
+<p class="pm-deadline"><span class="ja">期限：2027年12月31日</span><span class="en">Deadline: Dec 31, 2027</span></p>
+<a class="pm-link" href="https://polymarket.com/event/gpt-7-released-byptptpt" target="_blank" rel="noopener">Polymarket ↗</a>
+</article>
+<article class="pm-card" data-slug="openai-announces-it-has-achieved-agi-before-2028" data-question="OpenAI announces it has achieved AGI before 2028?">
+<h3 class="pm-title"><span class="ja">OpenAIが2028年までにAGI達成を発表</span><span class="en">OpenAI announces it has achieved AGI before 2028?</span></h3>
+<div class="pm-pct"><span class="pm-num">36</span>%</div>
+<div class="pm-bar"><i style="width:36%"></i></div>
+<p class="pm-deadline"><span class="ja">期限：2027年12月31日</span><span class="en">Deadline: Dec 31, 2027</span></p>
+<a class="pm-link" href="https://polymarket.com/event/openai-announces-it-has-achieved-agi-before-2028" target="_blank" rel="noopener">Polymarket ↗</a>
+</article>
+<article class="pm-card" data-slug="anthropic-announces-it-has-achieved-agi-before-2028" data-question="Anthropic announces it has achieved AGI before 2028?">
+<h3 class="pm-title"><span class="ja">Anthropicが2028年までにAGI達成を発表</span><span class="en">Anthropic announces it has achieved AGI before 2028?</span></h3>
+<div class="pm-pct"><span class="pm-num">32</span>%</div>
+<div class="pm-bar"><i style="width:32%"></i></div>
+<p class="pm-deadline"><span class="ja">期限：2027年12月31日</span><span class="en">Deadline: Dec 31, 2027</span></p>
+<a class="pm-link" href="https://polymarket.com/event/anthropic-announces-it-has-achieved-agi-before-2028" target="_blank" rel="noopener">Polymarket ↗</a>
+</article>
+<article class="pm-card" data-slug="google-announces-it-has-achieved-agi-before-2028" data-question="Google announces it has achieved AGI before 2028?">
+<h3 class="pm-title"><span class="ja">Google DeepMindが2028年までにAGI達成を発表</span><span class="en">Google announces it has achieved AGI before 2028?</span></h3>
+<div class="pm-pct"><span class="pm-num">30</span>%</div>
+<div class="pm-bar"><i style="width:30%"></i></div>
+<p class="pm-deadline"><span class="ja">期限：2027年12月31日</span><span class="en">Deadline: Dec 31, 2027</span></p>
+<a class="pm-link" href="https://polymarket.com/event/google-announces-it-has-achieved-agi-before-2028" target="_blank" rel="noopener">Polymarket ↗</a>
+</article>
+<article class="pm-card" data-slug="next-claude-opus-released-byptptpt-20260923144500000" data-question="Next Claude Opus (5.6+) released by December 31, 2026?">
+<h3 class="pm-title"><span class="ja">次のClaude Opus（5.6+）が2026年12月31日までにリリース</span><span class="en">Next Claude Opus (5.6+) released by December 31, 2026?</span></h3>
+<div class="pm-pct"><span class="pm-num">63</span>%</div>
+<div class="pm-bar"><i style="width:63%"></i></div>
+<p class="pm-deadline"><span class="ja">期限：2026年12月31日</span><span class="en">Deadline: Dec 31, 2026</span></p>
+<a class="pm-link" href="https://polymarket.com/event/next-claude-opus-released-byptptpt-20260923144500000" target="_blank" rel="noopener">Polymarket ↗</a>
+</article>
+<article class="pm-card" data-slug="next-google-gemini-pro-model-released-byptptpt" data-question="Will the next Google Gemini Pro model be released by December 31, 2026?">
+<h3 class="pm-title"><span class="ja">次のGemini Proモデルが2026年12月31日までにリリース</span><span class="en">Will the next Google Gemini Pro model be released by December 31, 2026?</span></h3>
+<div class="pm-pct"><span class="pm-num">12</span>%</div>
+<div class="pm-bar"><i style="width:12%"></i></div>
+<p class="pm-deadline"><span class="ja">期限：2026年12月31日</span><span class="en">Deadline: Dec 31, 2026</span></p>
+<a class="pm-link" href="https://polymarket.com/event/next-google-gemini-pro-model-released-byptptpt" target="_blank" rel="noopener">Polymarket ↗</a>
+</article>
+</div>
+</section>
 <section class="genre-sec" id="genres">
 <h2 class="genre-h"><span class="ja">ジャンルから探す</span><span class="en">Browse by Genre</span></h2>
 <p class="genre-lead"><span class="ja">全98話＋番外編を、テーマ別に並べました。気になるジャンルを開いてどうぞ。</span><span class="en">All 98 episodes plus a special edition, grouped by theme. Open a genre to browse.</span></p>
@@ -1600,5 +1673,75 @@ html[data-theme="light"] .feat-nav a.special:hover{color:#8F2456;border-color:rg
 <p class="view-counter" data-view-counter hidden></p>
 <script>(function(){var b=document.getElementById('themeBtn');function sync(){if(b){b.textContent=(document.documentElement.dataset.theme==='dark')?'☀ ライト':'🌙 ダーク';}}if(b){b.addEventListener('click',function(){document.documentElement.dataset.theme=(document.documentElement.dataset.theme==='dark')?'light':'dark';try{localStorage.setItem('ttj-theme',document.documentElement.dataset.theme);}catch(e){}sync();});}sync();})();</script>
 <script defer src="../counter.js"></script>
+<script>
+(function () {
+  try {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#pm-dash .pm-card[data-slug][data-question]'));
+    if (!cards.length || typeof fetch !== 'function') return;
+    var slugs = [];
+    cards.forEach(function (c) {
+      var sl = c.getAttribute('data-slug');
+      if (sl && slugs.indexOf(sl) < 0) slugs.push(sl);
+    });
+    if (!slugs.length) return;
+    var done = 0, okAny = false;
+    function finish() {
+      done++;
+      if (done < slugs.length || !okAny) return;
+      var now = new Date();
+      Array.prototype.forEach.call(document.querySelectorAll('#pm-dash .pm-time-ja'), function (el) {
+        el.textContent = now.toLocaleString('ja-JP');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#pm-dash .pm-time-en'), function (el) {
+        el.textContent = now.toLocaleString('en-US');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#pm-dash .pm-live-ja'), function (el) {
+        el.textContent = '（ライブ取得）';
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#pm-dash .pm-live-en'), function (el) {
+        el.textContent = '(live)';
+      });
+    }
+    slugs.forEach(function (slug) {
+      var settled = false;
+      function settle() { if (!settled) { settled = true; finish(); } }
+      fetch('https://gamma-api.polymarket.com/events?slug=' + encodeURIComponent(slug))
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          try {
+            var ev = (data && data.length) ? data[0] : null;
+            if (ev && ev.markets) {
+              cards.forEach(function (c) {
+                if (c.getAttribute('data-slug') !== slug) return;
+                var q = c.getAttribute('data-question');
+                for (var i = 0; i < ev.markets.length; i++) {
+                  var m = ev.markets[i];
+                  if (!m || m.question !== q) continue;
+                  var prices = m.outcomePrices;
+                  if (typeof prices === 'string') {
+                    try { prices = JSON.parse(prices); } catch (e) { prices = null; }
+                  }
+                  if (prices && prices.length) {
+                    var p = Math.round(parseFloat(prices[0]) * 100);
+                    if (!isNaN(p) && p >= 0 && p <= 100) {
+                      var num = c.querySelector('.pm-num');
+                      if (num) num.textContent = String(p);
+                      var bar = c.querySelector('.pm-bar i');
+                      if (bar) bar.style.width = p + '%';
+                      okAny = true;
+                    }
+                  }
+                  break;
+                }
+              });
+            }
+          } catch (e) { /* leave fallback values in place */ }
+          settle();
+        })
+        .catch(function () { settle(); });
+    });
+  } catch (e) { /* dashboard is decorative; never break the page */ }
+})();
+</script>
 </body>
 </html>
