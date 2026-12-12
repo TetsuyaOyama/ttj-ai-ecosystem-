@@ -75,6 +75,6 @@ else:
     for sid in dict.fromkeys(srcs):
         for m in re.finditer(r"CN\.add\(\s*'([^']+)'\s*,\s*'%s'\s*,"%re.escape(sid),s):
             body=call_at(m.start()+len('CN.add'))
-            body=re.sub(r'<[^>]+>','',html.unescape(body)); body=re.sub(r'[ \t]+',' ',body)
+            body=re.sub(r'</?[A-Za-z][^<>]*>','',html.unescape(body))   # タグだけを消す（条件式の「<」「>」は残す）; body=re.sub(r'[ \t]+',' ',body)
             out.append('--- %s：%s ---\n%s'%(m.group(1),sid,body))
     if out: print('\n=== この章の図と表のデータ（本文の一部。表・図・実験台・確認問題の中身） ===\n'+'\n\n'.join(out))
