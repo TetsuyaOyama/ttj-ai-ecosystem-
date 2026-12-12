@@ -152,7 +152,7 @@ python3 tools/films/textof.py <slug>         # 画面の字と字幕を全部出
 | memory-interconnect | メモリと相互接続 — DIMM・PCIe・CXL | `python3 tools/films/chtext.py server ch07` | BLUE | server-inside |
 | gpu-server | GPU サーバー — アクセラレータを積んだ 1 台の中 | `python3 tools/films/chtext.py server ch08` | BLUE | server-inside |
 | network-optics | ネットワーク機器と光トランシーバ — 電気を光に変えて、つなぐ | `python3 tools/films/chtext.py server ch10` | BLUE | datacenter（リーフとスパインに少しふれている） |
-| power-path | 受電から機器までの電力の流れ — 高い電圧から、チップの 1 ボルトまで | `python3 tools/films/chtext.py server ch12`（ch14 も参考） | BLUE | datacenter（電気の道に少しふれている） |
-| ups-genset | 無停電電源・蓄電・非常用発電 — 停電の瞬間から、数十秒 | `python3 tools/films/chtext.py server ch13` | BLUE | datacenter |
+| power-path | 受電から機器までの電力の流れ — 高い電圧から、チップまで | `python3 tools/films/chtext.py server ch12`（ch14 も参考） | BLUE | datacenter（電気の道に少しふれている） |
+| ups-genset | 無停電電源・蓄電・非常用発電 — 停電の瞬間から、復電まで | `python3 tools/films/chtext.py server ch13` | BLUE | datacenter |
 | heat-rejection | 熱の捨て方と効率の指標 — 冷熱源・水・PUE | `python3 tools/films/chtext.py server ch17`（ch15 も参考） | BLUE | datacenter, liquid-cooling |
 | firmware-boot | ファームウェアと起動 — 電源を入れてから、OS が立ち上がるまで | `python3 tools/films/chtext.py server ch20`（ch19 も参考） | BLUE | — |
