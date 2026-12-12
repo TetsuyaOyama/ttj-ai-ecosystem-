@@ -94,7 +94,7 @@
 ## 確かめ方（全部やる）
 
 ```sh
-cd /home/claude/wt-fs
+cd <リポジトリの根>
 python3 tools/films/build.py <slug>          # tools/films/out/<slug>.html（--repo は付けない）
 python3 tools/films/sheet.py <slug>          # 各場面の絵 → out/<slug>_0.jpg, _1.jpg, …
 python3 tools/films/sheet.py <slug> 31 47.5  # 動きの途中、場面の終わりぎわ
