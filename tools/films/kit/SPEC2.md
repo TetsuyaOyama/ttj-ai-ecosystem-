@@ -118,7 +118,7 @@
 ## 確かめ方（C・D 共通。全部やる）
 
 ```sh
-cd /home/claude/wt-fs
+cd <リポジトリの根>
 python3 tools/films/build.py kitdemo-c        # または kitdemo-d。tools/films/out/ に出る
 python3 tools/films/sheet.py kitdemo-c        # 各場面の絵 → out/kitdemo-c_0.jpg …（Read で全部見る）
 python3 tools/films/sheet.py kitdemo-c 5 12.5 # 動きの途中も見る
