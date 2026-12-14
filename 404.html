@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>移転しました | TTJ Showcase</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  var base = '/ttj-ai-ecosystem-';
+  var p = window.location.pathname;
+  var rest = p.indexOf(base) === 0 ? p.slice(base.length) : p;
+  if (rest.indexOf('/showcase') === 0) rest = rest.slice('/showcase'.length);
+  if (rest === '') rest = '/';
+  window.location.replace('https://ttj-showcase.pages.dev' + rest + window.location.search + window.location.hash);
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=https://ttj-showcase.pages.dev/">
+</head>
+<body>
+<p>このサイトは <a href="https://ttj-showcase.pages.dev/">https://ttj-showcase.pages.dev/</a> へ移転しました。自動で転送されない場合はリンクをタップしてください。</p>
+</body>
+</html>
